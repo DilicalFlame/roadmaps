@@ -1,0 +1,383 @@
+% pixelquest.sty
+% Shared pixel art theme for every roadmap codex.
+%
+% Usage (XeLaTeX or LuaLaTeX):
+%   \def\pqAssets{../../../assets}   % path to the assets folder, no trailing slash
+%   \usepackage[dark]{pixelquest}    % or [light] for printing
+%
+% Colors are tokens defined once below. Keep the palette small: one system
+% accent, one elite accent for S and N, red for bosses, gold for XP.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pixelquest}[2026/11/05 Pixel leveling theme]
+
+\newif\ifpq@light
+\DeclareOption{light}{\pq@lighttrue}
+\DeclareOption{dark}{\pq@lightfalse}
+\ProcessOptions\relax
+
+\RequirePackage{fontspec}
+\RequirePackage[a4paper,margin=17mm,top=20mm,bottom=24mm]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{refcount}
+\RequirePackage{enumitem}
+\RequirePackage{array}
+\RequirePackage{calc}
+\RequirePackage{needspace}
+\RequirePackage{xstring}
+\RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\providecommand\pqAssets{../../../assets}
+
+% ---------------------------------------------------------------------------
+% Color tokens
+
+\ifpq@light
+  \definecolor{pqBg}{HTML}{FFFFFF}
+  \definecolor{pqPanel}{HTML}{F3F5FA}
+  \definecolor{pqLine}{HTML}{C9D1E3}
+  \definecolor{pqInk}{HTML}{1B2233}
+  \definecolor{pqBright}{HTML}{000000}
+  \definecolor{pqDim}{HTML}{5B6782}
+  \definecolor{pqSys}{HTML}{0077C8}
+  \definecolor{pqElite}{HTML}{6D4AE0}
+  \definecolor{pqDanger}{HTML}{D7263D}
+  \definecolor{pqGold}{HTML}{B07A00}
+  \definecolor{pqShade}{HTML}{8FA0C2}
+  \definecolor{pqDark}{HTML}{1B2233}
+\else
+  \definecolor{pqBg}{HTML}{0B0F1C}
+  \definecolor{pqPanel}{HTML}{121A2E}
+  \definecolor{pqLine}{HTML}{25304D}
+  \definecolor{pqInk}{HTML}{CBD5E6}
+  \definecolor{pqBright}{HTML}{F4F7FC}
+  \definecolor{pqDim}{HTML}{7A88A6}
+  \definecolor{pqSys}{HTML}{4FC3F7}
+  \definecolor{pqElite}{HTML}{A78BFA}
+  \definecolor{pqDanger}{HTML}{FF6B6B}
+  \definecolor{pqGold}{HTML}{FFD166}
+  \definecolor{pqShade}{HTML}{2E5E8C}
+  \definecolor{pqDark}{HTML}{05070D}
+\fi
+
+% The current accent. Rank sections switch it between system blue and
+% the elite purple; boss content uses danger red locally.
+\colorlet{pqAccent}{pqSys}
+\newcommand\pqUseAccent[1]{\colorlet{pqAccent}{#1}\def\pq@palette{#1}}
+\def\pq@palette{pqSys}
+
+\pagecolor{pqBg}
+\color{pqInk}
+
+% ---------------------------------------------------------------------------
+% Fonts
+
+\setmainfont{IBMPlexMono-Regular.ttf}[
+  Path=\pqAssets/fonts/ibm-plex-mono/,
+  BoldFont=IBMPlexMono-Bold.ttf,
+  ItalicFont=IBMPlexMono-Italic.ttf,
+  Ligatures=NoCommon]
+\setmonofont{IBMPlexMono-Regular.ttf}[
+  Path=\pqAssets/fonts/ibm-plex-mono/,
+  BoldFont=IBMPlexMono-Bold.ttf]
+\newfontfamily\pqPixel{PressStart2P-Regular.ttf}[Path=\pqAssets/fonts/press-start-2p/]
+\newfontfamily\pqLabel{Silkscreen-Regular.ttf}[
+  Path=\pqAssets/fonts/silkscreen/,
+  BoldFont=Silkscreen-Bold.ttf]
+\newfontfamily\pqSemi{IBMPlexMono-SemiBold.ttf}[Path=\pqAssets/fonts/ibm-plex-mono/]
+
+\renewcommand\normalsize{\fontsize{9.2pt}{12.6pt}\selectfont}
+\normalsize
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\linespread{1.0}
+\raggedright
+\frenchspacing
+
+% ---------------------------------------------------------------------------
+% Pixel sprites
+%
+% \pqDefineSprite{name}{row,row,row}   rows are strings of palette letters:
+%   .  transparent        a  current accent      b  accent shade
+%   w  bright             d  dim                 k  outline (dark)
+%   g  gold               r  danger red          p  elite purple
+%   s  system blue
+% \pqSprite[size of one pixel]{name}    draws it inline (baseline at bottom)
+%
+% Runs of equal letters on a row are merged into one rectangle. A sprite is
+% rendered once per palette and cached in a box.
+
+\ExplSyntaxOn
+\int_new:N \l__pq_row_int
+\int_new:N \l__pq_col_int
+\int_new:N \l__pq_start_int
+\int_new:N \l__pq_height_int
+\tl_new:N \l__pq_run_tl
+\prop_new:N \g__pq_sprites_prop
+
+\tl_new:N \l__pq_color_tl
+\cs_new:Npn \__pq_color_for:n #1
+  {
+    \str_case:nnF {#1}
+      {
+        {a} {pqAccent}
+        {b} {pqShade}
+        {w} {pqBright}
+        {d} {pqDim}
+        {k} {pqDark}
+        {g} {pqGold}
+        {r} {pqDanger}
+        {p} {pqElite}
+        {s} {pqSys}
+      }
+      {pqInk}
+  }
+
+\cs_new_protected:Npn \__pq_flush_run:
+  {
+    \tl_if_eq:NnF \l__pq_run_tl { . }
+      {
+        \tl_if_empty:NF \l__pq_run_tl
+          {
+            \tl_set:Nx \l__pq_color_tl { \__pq_color_for:V \l__pq_run_tl }
+            \fill [ color = \l__pq_color_tl ]
+              ( \int_use:N \l__pq_start_int , \int_eval:n { \l__pq_height_int - \l__pq_row_int } )
+              rectangle
+              ( \int_use:N \l__pq_col_int , \int_eval:n { \l__pq_height_int - \l__pq_row_int - 1 } ) ;
+          }
+      }
+  }
+\cs_generate_variant:Nn \__pq_color_for:n { V }
+
+\cs_new_protected:Npn \__pq_draw_rows:n #1
+  {
+    \int_set:Nn \l__pq_height_int { \clist_count:n {#1} }
+    \int_zero:N \l__pq_row_int
+    \clist_map_inline:nn {#1}
+      {
+        \int_zero:N \l__pq_col_int
+        \int_zero:N \l__pq_start_int
+        \tl_clear:N \l__pq_run_tl
+        \tl_map_inline:nn {##1}
+          {
+            \tl_if_eq:NnF \l__pq_run_tl {####1}
+              {
+                \__pq_flush_run:
+                \tl_set:Nn \l__pq_run_tl {####1}
+                \int_set_eq:NN \l__pq_start_int \l__pq_col_int
+              }
+            \int_incr:N \l__pq_col_int
+          }
+        \__pq_flush_run:
+        \int_incr:N \l__pq_row_int
+      }
+  }
+
+\NewDocumentCommand \pqDefineSprite { m m }
+  { \prop_gput:Nnn \g__pq_sprites_prop {#1} {#2} }
+
+\NewDocumentCommand \pqSprite { O{0.9pt} m }
+  {
+    \prop_get:NnNF \g__pq_sprites_prop {#2} \l_tmpa_tl
+      { \msg_error:nnn { pixelquest } { unknown-sprite } {#2} }
+    \box_if_exist:cF { g__pq_sprite_#2_ \pq@palette _box }
+      {
+        \box_new:c { g__pq_sprite_#2_ \pq@palette _box }
+        \hbox_gset:cn { g__pq_sprite_#2_ \pq@palette _box }
+          {
+            \begin{tikzpicture} [ x = 1pt , y = 1pt ]
+              \exp_args:NV \__pq_draw_rows:n \l_tmpa_tl
+            \end{tikzpicture}
+          }
+      }
+    \scalebox { \fp_eval:n { \dim_to_decimal_in_unit:nn {#1} { 1pt } } }
+      { \box_use:c { g__pq_sprite_#2_ \pq@palette _box } }
+  }
+\msg_new:nnn { pixelquest } { unknown-sprite } { Unknown~sprite~'#1'. }
+\ExplSyntaxOff
+
+\input{pqsprites.tex}
+
+% ---------------------------------------------------------------------------
+% Pixel frames: stepped corners instead of rounded ones.
+% \pq@stepped{inset}{step} draws the stepped outline of the current box.
+
+\newcommand\pq@steppedpath[3]{% #1 south west, #2 north east, #3 step
+  ($(#1)+(#3,0)$) -- ($(#2|-#1)+(-#3,0)$) -- ($(#2|-#1)+(-#3,#3)$) -- ($(#2|-#1)+(0,#3)$)
+  -- ($(#2)+(0,-#3)$) -- ($(#2)+(-#3,-#3)$) -- ($(#2)+(-#3,0)$)
+  -- ($(#1|-#2)+(#3,0)$) -- ($(#1|-#2)+(#3,-#3)$) -- ($(#1|-#2)+(0,-#3)$)
+  -- ($(#1)+(0,#3)$) -- ($(#1)+(#3,#3)$) -- cycle}
+\usetikzlibrary{calc}
+
+\tcbset{
+  pq/.style={
+    enhanced, breakable=false, boxrule=0pt, arc=0pt, outer arc=0pt,
+    left=8pt, right=8pt, top=7pt, bottom=7pt,
+    colback=pqPanel, colframe=pqAccent, coltext=pqInk,
+    frame code={
+      \fill[pqAccent] \pq@steppedpath{frame.south west}{frame.north east}{3pt};
+      \coordinate (pqIA) at ($(frame.south west)+(1.6pt,1.6pt)$);
+      \coordinate (pqIB) at ($(frame.north east)+(-1.6pt,-1.6pt)$);
+      \fill[pqPanel] \pq@steppedpath{pqIA}{pqIB}{3pt};
+    },
+    interior code={},
+  },
+  pqtitled/.style={
+    pq, top=15pt,
+    overlay={
+      \node[anchor=west, fill=pqAccent, text=pqBg, inner xsep=5pt, inner ysep=2.5pt, font=\pqLabel\bfseries\footnotesize]
+        at ($(frame.north west)+(10pt,-1pt)$) {#1};
+    },
+  },
+}
+
+% [ SYSTEM ] style window
+\newtcolorbox{pqWindow}[1][SYSTEM]{pqtitled={[ #1 ]}}
+% Danger window for bosses
+\newtcolorbox{pqBossWindow}[1][BOSS]{pqtitled={[ #1 ]}, colframe=pqDanger,
+  frame code={
+    \fill[pqDanger] \pq@steppedpath{frame.south west}{frame.north east}{3pt};
+    \coordinate (pqIA) at ($(frame.south west)+(1.6pt,1.6pt)$);
+      \coordinate (pqIB) at ($(frame.north east)+(-1.6pt,-1.6pt)$);
+      \fill[pqPanel] \pq@steppedpath{pqIA}{pqIB}{3pt};
+  },
+  overlay={
+    \node[anchor=west, fill=pqDanger, text=pqBg, inner xsep=5pt, inner ysep=2.5pt, font=\pqLabel\bfseries\footnotesize]
+      at ($(frame.north west)+(10pt,-1pt)$) {[ #1 ]};
+  }}
+
+% ---------------------------------------------------------------------------
+% Small building blocks
+
+\newcommand\pqTag[1]{{\pqLabel\footnotesize\color{pqAccent}#1}}
+\newcommand\pqDimText[1]{{\color{pqDim}#1}}
+\newcommand\pqXP[1]{{\pqLabel\bfseries\color{pqGold}+#1 XP}}
+\newcommand\pqSep{\hspace{0.45em}{\color{pqLine}\rule[0.2ex]{2.2pt}{2.2pt}}\hspace{0.45em}}
+
+% Pixel checkbox, optionally checked
+\newcommand\pqBox[1][]{%
+  \tikz[baseline=-0.5pt]{%
+    \fill[pqDim] (0,0) rectangle (7pt,7pt);
+    \fill[pqBg] (1.1pt,1.1pt) rectangle (5.9pt,5.9pt);
+    \ifx\relax#1\relax\else\fill[pqAccent] (2.2pt,2.2pt) rectangle (4.8pt,4.8pt);\fi}}
+
+% Segmented pixel bar: \pqBar{width}{segments}{fraction 0..1}{color}
+\newcommand\pqBar[4]{%
+  \begin{tikzpicture}[baseline=0pt]
+    \pgfmathsetmacro\pq@seg{(#1)/(#2)}
+    \pgfmathtruncatemacro\pq@filled{round((#2)*(#3))}
+    \foreach \i in {1,...,#2}{%
+      \pgfmathsetmacro\pq@x{(\i-1)*\pq@seg}
+      \ifnum\i>\pq@filled\relax
+        \fill[pqLine] (\pq@x pt,0) rectangle ++(\pq@seg pt - 1.2pt, 5pt);
+      \else
+        \fill[#4] (\pq@x pt,0) rectangle ++(\pq@seg pt - 1.2pt, 5pt);
+      \fi}
+  \end{tikzpicture}}
+
+% Dotted pixel separator between quests
+\newcommand\pqRule{%
+  \par\vspace{1pt}\noindent
+  \begin{tikzpicture}
+    \foreach \x in {0,6,...,\linewidth}{\fill[pqLine] (\x pt,0) rectangle ++(2pt,1.2pt);}
+  \end{tikzpicture}\par\vspace{2pt}}
+
+% ---------------------------------------------------------------------------
+% Page style: rank and section in the header, an XP style progress bar of
+% the document in the footer.
+
+\newcommand\pqRunningRank{}
+\newcommand\pqRunningTitle{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0pt}
+\fancyhead[L]{\pqLabel\footnotesize\color{pqDim}\pqRunningTitle}
+\fancyhead[R]{\pqLabel\footnotesize\color{pqAccent}\pqRunningRank}
+\fancyfoot[L]{%
+  \pqLabel\footnotesize\color{pqDim}PAGE \thepage/\pageref{LastPage}}
+\fancyfoot[R]{%
+  \edef\pq@last{\getpagerefnumber{LastPage}}%
+  \ifnum\pq@last=0 \def\pq@last{1}\fi
+  \pqBar{120}{24}{\thepage/\pq@last}{pqAccent}}
+\fancypagestyle{plain}{\fancyhf{}}
+
+% ---------------------------------------------------------------------------
+% Headings
+
+\newcommand\pqChapter[2][]{% optional sprite, title
+  \clearpage
+  \phantomsection\addcontentsline{toc}{section}{#2}%
+  \pdfbookmark[0]{#2}{\detokenize{#2}}%
+  {\centering
+   \ifx\relax#1\relax\else\pqSprite[2.2pt]{#1}\par\vspace{8pt}\fi
+   {\pqPixel\fontsize{15pt}{22pt}\selectfont\color{pqBright}#2\par}
+   \vspace{6pt}{\color{pqAccent}\rule{60pt}{3pt}}\par}
+  \vspace{14pt}}
+
+\newcommand\pqSection[1]{%
+  \par\needspace{5\baselineskip}\vspace{8pt}%
+  {\pqPixel\fontsize{9pt}{13pt}\selectfont\color{pqAccent}> #1\par}\vspace{4pt}}
+
+\newcommand\pqSub[1]{%
+  \par\vspace{4pt}{\pqLabel\bfseries\color{pqBright}#1\par}\vspace{1pt}}
+
+% ---------------------------------------------------------------------------
+% Quest cards
+%
+% \begin{pqQuest}{kind}{number}{title}{xp}{TRACK}{level}{checked 0/1}
+%   brief ... \pqSkills{...} \pqBonus{...}
+% \end{pqQuest}
+% pqBossQuest takes the same arguments and draws a red boss window.
+
+\newlength\pqIconCol
+\setlength\pqIconCol{15mm}
+\newcommand\pqSkills[1]{\par\vspace{1.5pt}{\pqLabel\scriptsize\color{pqDim}SKILLS}\enspace{\small\color{pqDim}#1}}
+\newcommand\pqBonus[1]{\par\vspace{1.5pt}{\pqLabel\scriptsize\color{pqGold}BONUS}\enspace{\small #1}}
+
+\newcommand\pq@iconcolumn[4]{% kind, number, checked, sprite size
+  \begin{minipage}[t]{\pqIconCol}\vspace{2pt}\centering
+    \pqSprite[#4]{#1}\par\vspace{3pt}
+    {\pqLabel\scriptsize\color{pqDim}\##2}\par\vspace{3pt}
+    \ifnum#3=1 \pqBox[x]\else\pqBox\fi
+  \end{minipage}}
+
+\newcommand\pq@questhead[5]{% kind, title, xp, track, level
+  {\pqSemi\color{pqBright}#2}\hfill\pqXP{#3}\par\vspace{1pt}
+  {\pqLabel\scriptsize\color{pqAccent}\MakeUppercase{#1}}\pqSep
+  {\pqLabel\scriptsize\color{pqDim}#4}\pqSep
+  {\pqLabel\scriptsize\color{pqDim}LV #5}\par\vspace{2pt}}
+
+\newenvironment{pqQuest}[7]{%
+  \par\needspace{5\baselineskip}\noindent
+  \pq@iconcolumn{#1}{#2}{#7}{1.25pt}%
+  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}
+  \pq@questhead{#1}{#3}{#4}{#5}{#6}%
+}{%
+  \end{minipage}\par\pqRule}
+
+\newenvironment{pqBossQuest}[7]{%
+  \par\needspace{9\baselineskip}\vspace{6pt}
+  \begingroup\colorlet{pqAccent}{pqDanger}%
+  \pqBossWindow[BOSS \##2]%
+  \noindent\pq@iconcolumn{#1}{#2}{#7}{1.7pt}%
+  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}
+  \pq@questhead{#1}{#3}{#4}{#5}{#6}%
+}{%
+  \end{minipage}\endpqBossWindow\endgroup\vspace{6pt}}
+
+% Lists in the theme
+\setlist[itemize]{leftmargin=14pt, itemsep=2pt, topsep=3pt,
+  label={\color{pqAccent}\rule[0.25ex]{3pt}{3pt}}}
+\setlist[enumerate]{leftmargin=18pt, itemsep=2pt, topsep=3pt,
+  label={\pqLabel\color{pqAccent}\arabic*.}}
+
+% Tables
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand\arraystretch{1.25}
+
+\endinput
