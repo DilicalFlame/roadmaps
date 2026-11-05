@@ -1,0 +1,99 @@
+# Authoring a Roadmap
+
+How to add a new field. The C roadmap in `roadmaps/c` is the reference example.
+
+## Files
+
+```
+roadmaps/<id>/
+├── roadmap.toml       title, quest_count, rank themes, tracks
+├── quests/E.toml      one file per rank: E, D, C, B, A, S, N
+├── assessment.toml    question bank
+├── latex/*.tex        hand written chapters, included in file name order after the shared rules
+├── README.md          short index of the folder
+├── build.sh           calls system.py build <id>
+└── CATALOG.md         generated, committed so it can be browsed on GitHub
+```
+
+Anything a second roadmap could reuse (sprites, fonts, theme macros, shared chapters) belongs in `assets/`, not in the roadmap folder.
+
+## roadmap.toml
+
+```toml
+id = "c"
+title = "The C Programming Language"
+subtitle = "From the weakest hunter to national level"
+quest_count = 500
+
+[rank.E]
+theme = "Awakening"
+summary = "What this rank covers, one or two sentences."
+unlocks = "What you can do after clearing it."
+
+[[track]]
+id = "core"              # lowercase, used in quests and questions
+name = "Core Language"
+stat = "STR"             # short label for status windows
+summary = "What the track trains."
+precheck = "Have you ...?"   # yes or no question that opens the track in the assessment
+```
+
+All seven `[rank.X]` sections are required.
+
+## Quests
+
+```toml
+[[quest]]
+id = "hash-table-chaining"   # unique in the roadmap, lowercase and hyphens, never change it once published
+title = "Hash Table, Chaining"
+track = "dsa"
+kind = "quest"               # drill, quest, dungeon, raid or boss
+brief = "The specification: what to build and what it must do."
+skills = ["hash maps", "load factor"]
+stretch = "Optional bonus objective."
+```
+
+- **Order matters.** Quests appear in file order, and file order is the recommended path. Put the boss last in its rank.
+- **IDs are forever.** Hunter logs track progress by id. Renaming an id silently unchecks that quest for everyone.
+- **A brief is a spec, not a tutorial.** Say what to build and how to know it works. Do not explain how.
+- **Size honestly.** A drill is under an hour for someone at that rank, a raid is weeks.
+- **Cover every track at every rank where it makes sense**, and make sure a learner placed at C-Rank in most tracks still has at least `quest_count` quests ahead. Check with `python3 system.py stats <id>`.
+
+## Assessment questions
+
+```toml
+[[question]]
+track = "core"
+gate = "C"                   # E, D, C, B or A
+prompt = "What is the result of i + 1 when i is INT_MAX?"
+code = '''
+optional code shown under the prompt
+'''
+options = ["INT_MIN", "0", "Undefined behavior", "An implementation defined value"]
+answer = 3                   # 1 based
+explain = "Shown when the answer is missed."
+```
+
+A gate question should be instant for someone who could clear every quest of that rank in that track, and unanswerable by guessing for someone who could not. Write at least two per gate. Lint reports every gate without a question.
+
+## Style rules
+
+- **No en dashes or em dashes**, anywhere: catalog, chapters, docs, commit messages. Use a hyphen, comma, colon or a new sentence. `lint` rejects them, and the LaTeX renderer splits `--` so it never becomes a dash.
+- **Go easy on color.** The palette is system blue, elite purple (S and N), danger red (bosses) and gold (XP), plus neutrals. All colors are tokens in `assets/latex/pixelquest.sty`. Do not add new ones for decoration.
+- **Pixel art is shared.** New sprites go in `assets/latex/pqsprites.tex` using the palette letters documented at its top.
+
+## Checklist
+
+```bash
+python3 system.py lint <id>
+```
+
+```bash
+python3 system.py stats <id>
+```
+
+```bash
+python3 system.py build <id>
+```
+
+Commit the TOML sources, `CATALOG.md` and the chapters. PDFs, profiles and hunter logs stay out of git.

@@ -31,7 +31,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 
 | Roadmap | Folder | Quests |
 |---------|--------|--------|
-| The C Programming Language | [roadmaps/c](roadmaps/c) | see `python3 system.py stats c` |
+| The C Programming Language | [roadmaps/c](roadmaps/c) | 858 quests, 12 tracks, 108 assessment questions |
 
 ## Quick start
 

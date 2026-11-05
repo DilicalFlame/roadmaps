@@ -60,7 +60,7 @@ KINDS: tuple[Kind, ...] = (
 KIND_BY_CODE = {k.code: k for k in KINDS}
 
 # Characters that must never appear in authored text.
-FORBIDDEN_CHARS = {"–": "en dash", "—": "em dash", "‒": "figure dash", "―": "horizontal bar"}
+FORBIDDEN_CHARS = {"\u2013": "en dash", "\u2014": "em dash", "\u2012": "figure dash", "\u2015": "horizontal bar"}
 
 
 @dataclass
