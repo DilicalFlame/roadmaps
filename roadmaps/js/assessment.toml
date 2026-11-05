@@ -1,3 +1,1066 @@
-# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
-# where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint js` to see which gates still need questions.
+# Assessment bank for the JavaScript roadmap. Two questions per (track, gate) for every
+# gate E, D, C, B, A where the track has quests. answer is the 1 based index of the right
+# option. The CLI shuffles options and adds "I don't know".
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+console.log(typeof null);
+'''
+options = ["null", "object", "undefined", "NaN"]
+answer = 2
+explain = "typeof null is 'object', a historical quirk of the language."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+const a = [1, 2, 3];
+a.push(4);
+console.log(a.length);
+'''
+options = ["4", "3", "TypeError: Assignment to constant variable", "undefined"]
+answer = 1
+explain = "const stops rebinding the name, not mutating the array it points to."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+function make() { let n = 0; return () => ++n; }
+const f = make();
+const g = make();
+f(); f(); g();
+console.log(f());
+'''
+options = ["1", "2", "4", "3"]
+answer = 4
+explain = "Each call to make creates its own n; f has been called three times by the log."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+class A { greet() { return 'A'; } }
+class B extends A { greet() { return 'B' + super.greet(); } }
+console.log(new B().greet());
+'''
+options = ["B", "AB", "BA", "TypeError"]
+answer = 3
+explain = "B overrides greet and calls the parent method through super."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+const p = new Proxy({}, { get: (t, k) => k in t ? t[k] : `no ${String(k)}` });
+p.a = 1;
+console.log(p.a, p.b);
+'''
+options = ["1 undefined", "1 no b", "undefined no b", "TypeError"]
+answer = 2
+explain = "Without a set trap the assignment goes to the target; the get trap answers for missing keys."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does main.js print?"
+code = '''
+// counter.js
+export let count = 0;
+export function inc() { count++; }
+
+// main.js
+import { count, inc } from './counter.js';
+inc(); inc();
+console.log(count);
+'''
+options = ["2", "0", "TypeError", "undefined"]
+answer = 1
+explain = "Imports are live bindings to the exporting module's variable."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+console.log(Object.keys({ b: 1, 2: 1, a: 1, 1: 1 }).join());
+'''
+options = ["b,2,a,1", "a,b,1,2", "It is implementation dependent", "1,2,b,a"]
+answer = 4
+explain = "Integer like keys come first in ascending order, then strings in insertion order."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What is the result of [1, , 3].map(x => x * 2)?"
+options = ["[2, NaN, 6]", "[2, undefined, 6]", "[2, empty, 6], the hole is kept", "[2, 6]"]
+answer = 3
+explain = "map only calls the callback for indices where HasProperty is true and preserves holes."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "In the specification, what do the ? and ! shorthands in front of an abstract operation call unwrap?"
+options = ["A Reference Record", "A Completion Record", "A Property Descriptor", "An Environment Record"]
+answer = 2
+explain = "? returns early on an abrupt completion, ! asserts the completion is normal."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "In an observed remove set CRDT, replica A adds x while replica B concurrently removes x, having only seen an older add. After both merge, is x in the set?"
+options = ["Yes, the concurrent add wins", "No, remove always wins", "It depends on which replica merges first", "The merge reports a conflict"]
+answer = 1
+explain = "The remove only covers the add tags it observed, so the new add survives."
+
+[[question]]
+track = "async"
+gate = "E"
+prompt = "What is printed, in order?"
+code = '''
+console.log('a');
+setTimeout(() => console.log('b'), 0);
+console.log('c');
+'''
+options = ["a b c", "b a c", "c a b", "a c b"]
+answer = 4
+explain = "A timeout callback waits for the current script to finish, even with 0 ms."
+
+[[question]]
+track = "async"
+gate = "E"
+prompt = "Which call stops the timer created by const id = setInterval(tick, 1000)?"
+options = ["id.stop()", "clearInterval(tick)", "clearInterval(id)", "setInterval(null)"]
+answer = 3
+explain = "Timers are cancelled by the id they return, not by the callback."
+
+[[question]]
+track = "async"
+gate = "D"
+prompt = "What is printed, in order?"
+code = '''
+console.log(1);
+setTimeout(() => console.log(2));
+Promise.resolve().then(() => console.log(3));
+console.log(4);
+'''
+options = ["1 2 3 4", "1 4 3 2", "1 4 2 3", "1 3 4 2"]
+answer = 2
+explain = "Synchronous code first, then the microtask queue, then the timer task."
+
+[[question]]
+track = "async"
+gate = "D"
+prompt = "Inside an async function, what does this print?"
+code = '''
+const results = await Promise.allSettled([Promise.resolve(1), Promise.reject(new Error('x'))]);
+console.log(results.map(r => r.status).join());
+'''
+options = ["fulfilled,rejected", "resolved,rejected", "It throws Error: x", "1,x"]
+answer = 1
+explain = "allSettled never rejects; each result has status fulfilled or rejected."
+
+[[question]]
+track = "async"
+gate = "C"
+prompt = "Inside an async function, what is printed?"
+code = '''
+async function* gen() {
+  try { yield 1; yield 2; } finally { console.log('cleanup'); }
+}
+for await (const x of gen()) { console.log(x); break; }
+'''
+options = ["1", "1, then 2, then cleanup", "cleanup, then 1", "1, then cleanup"]
+answer = 4
+explain = "break calls the generator's return method, which runs the finally block."
+
+[[question]]
+track = "async"
+gate = "C"
+prompt = "Per Promises/A+, when p is already fulfilled, when does the callback in p.then(cb) run?"
+options = ["Synchronously inside then", "Only on the next setTimeout tick", "Asynchronously, after the current call stack is empty", "Never, only on future fulfillments"]
+answer = 3
+explain = "then callbacks must never run before then returns; they run as microtasks."
+
+[[question]]
+track = "async"
+gate = "B"
+prompt = "What does this print in Node?"
+code = '''
+const fs = require('fs');
+fs.readFile(__filename, () => {
+  setTimeout(() => console.log('timeout'), 0);
+  setImmediate(() => console.log('immediate'));
+});
+'''
+options = ["timeout, then immediate, always", "immediate, then timeout, always", "Either order, it is random", "Only immediate"]
+answer = 2
+explain = "Inside an I/O callback the check phase comes before the next timers phase."
+
+[[question]]
+track = "async"
+gate = "B"
+prompt = "What happens when Atomics.wait is called on the main thread of a browser page?"
+options = ["It throws a TypeError, the main thread may not block", "It blocks the page until notified", "It returns 'ok' at once", "It returns a promise"]
+answer = 1
+explain = "Blocking waits are only allowed in agents that can suspend, such as workers; use waitAsync instead."
+
+[[question]]
+track = "async"
+gate = "A"
+prompt = "What is the cost of starting a timer in a hierarchical timing wheel?"
+options = ["O(log n)", "O(n)", "O(n log n)", "O(1)"]
+answer = 4
+explain = "A timer is dropped into the slot for its expiry; no ordering structure is maintained."
+
+[[question]]
+track = "async"
+gate = "A"
+prompt = "An AIMD concurrency limiter sees a request time out. What does it do to its limit?"
+options = ["Adds one", "Resets it to the maximum", "Multiplies it by a factor below one, such as halving it", "Leaves it unchanged until the next success"]
+answer = 3
+explain = "Additive increase on success, multiplicative decrease on congestion signals."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "Roughly how many steps does binary search need in the worst case for 1,000,000 sorted items?"
+options = ["About 1,000", "About 20", "About 500,000", "About 1,000,000"]
+answer = 2
+explain = "Each step halves the range: 2 to the 20th is about a million."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "Bubble sort with an early exit when a pass makes no swaps runs on an already sorted array. How much work is that?"
+options = ["O(n), one pass", "O(n log n)", "O(n squared)", "O(1)"]
+answer = 1
+explain = "The first pass makes no swaps, so it stops after n - 1 comparisons."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Which sort is stable and always O(n log n)?"
+options = ["Quicksort with random pivots", "Selection sort", "Heap sort", "Merge sort"]
+answer = 4
+explain = "Merge sort keeps equal items in order and always splits evenly; heap sort is not stable."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "An LRU cache with O(1) get and set is classically built from which pair?"
+options = ["A heap and an array", "Two stacks", "A hash map and a doubly linked list", "A binary search tree and a queue"]
+answer = 3
+explain = "The map finds the node, the list moves it to the front and evicts from the back in O(1)."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Dijkstra's algorithm can give wrong answers when the graph has:"
+options = ["Cycles", "Negative edge weights", "More than one shortest path", "Undirected edges"]
+answer = 2
+explain = "It assumes a settled node can never get a shorter distance later."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "In a binary heap stored in an array with the root at index 0, what are the children of index i?"
+options = ["2i + 1 and 2i + 2", "i + 1 and i + 2", "2i and 2i + 1", "i / 2 and i / 2 + 1"]
+answer = 1
+explain = "2i and 2i + 1 is the layout when the root sits at index 1."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "A Bloom filter says an item is present. What do you know?"
+options = ["It is definitely present", "It is definitely absent", "Nothing, false negatives are common", "It is probably present, false positives are possible"]
+answer = 4
+explain = "Bloom filters have no false negatives, only false positives."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "In a B tree of minimum degree t, how many keys can a non root node hold?"
+options = ["Exactly t", "Between 1 and t", "Between t - 1 and 2t - 1", "Between t and t squared"]
+answer = 3
+explain = "Nodes split at 2t - 1 keys and merge or borrow below t - 1."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What does a CDCL SAT solver add when it reaches a conflict?"
+options = ["A new variable", "A learned clause derived from the conflict", "Nothing, it only restarts", "Nothing, it backtracks one level"]
+answer = 2
+explain = "Conflict analysis learns a clause and backjumps non chronologically."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What is the main purpose of compaction in an LSM tree?"
+options = ["Merging sorted runs to bound read cost and drop overwritten and deleted keys", "Encrypting old data", "Building the write ahead log", "Converting rows to columns"]
+answer = 1
+explain = "Without compaction reads must check ever more tables and dead data is never reclaimed."
+
+[[question]]
+track = "dom"
+gate = "E"
+prompt = "Which property puts user typed text into an element without interpreting it as HTML?"
+options = ["innerHTML", "outerHTML", "insertAdjacentHTML", "textContent"]
+answer = 4
+explain = "textContent always creates a text node, so markup in the text is shown, not run."
+
+[[question]]
+track = "dom"
+gate = "E"
+prompt = "A classic script in the head, without defer, runs document.querySelector('#app') where #app is in the body. What does it return?"
+options = ["The element", "undefined", "null", "It throws a ReferenceError"]
+answer = 3
+explain = "The script runs before the parser reaches the body, so the element does not exist yet."
+
+[[question]]
+track = "dom"
+gate = "D"
+prompt = "A button sits inside a div. Both have click listeners added with default options. In which order do they run on a click?"
+options = ["The div, then the button", "The button, then the div", "Only the button", "In random order"]
+answer = 2
+explain = "Default listeners run in the bubbling phase, from the target outward."
+
+[[question]]
+track = "dom"
+gate = "D"
+prompt = "fetch('/missing') gets a 404 response. What happens?"
+options = ["The promise resolves with response.ok set to false", "The promise rejects with a TypeError", "The promise never settles", "It throws synchronously"]
+answer = 1
+explain = "fetch only rejects on network failures; HTTP errors must be checked with ok or status."
+
+[[question]]
+track = "dom"
+gate = "C"
+prompt = "Which custom element callback runs each time the element is inserted into a document?"
+options = ["constructor", "adoptedCallback", "attributeChangedCallback", "connectedCallback"]
+answer = 4
+explain = "The constructor runs once on creation; connectedCallback on every insertion."
+
+[[question]]
+track = "dom"
+gate = "C"
+prompt = "A service worker serves app.js cache first. You deploy a new app.js at the same URL. What do returning users get?"
+options = ["The new file on the next load", "A network error", "The old cached file until the service worker updates its cache", "Both files merged"]
+answer = 3
+explain = "Cache first never asks the network, so versioned URLs or an update step are needed."
+
+[[question]]
+track = "dom"
+gate = "B"
+prompt = "Animating which property can usually run on the compositor without layout or paint?"
+options = ["top", "transform", "width", "margin-left"]
+answer = 2
+explain = "transform and opacity can be handled by the compositor on their own layer."
+
+[[question]]
+track = "dom"
+gate = "B"
+prompt = "Your page receives a message event from an embedded iframe. What must you check before trusting it?"
+options = ["event.origin against an allow list", "Only event.data.type", "That event.source is not null", "Nothing, postMessage is same origin only"]
+answer = 1
+explain = "Any window can post messages to you; the origin is the only reliable sender identity."
+
+[[question]]
+track = "dom"
+gate = "A"
+prompt = "Which headers make a page cross origin isolated so it can use SharedArrayBuffer?"
+options = ["Content-Security-Policy and X-Frame-Options", "Access-Control-Allow-Origin: * and Vary: Origin", "Strict-Transport-Security and Referrer-Policy", "Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp"]
+answer = 4
+explain = "COOP and COEP together enable crossOriginIsolated."
+
+[[question]]
+track = "dom"
+gate = "A"
+prompt = "In the ARIA grid pattern, how many cells should be in the page's tab sequence at a time?"
+options = ["Every cell", "None, the grid is reached only with arrow keys", "One, using a roving tabindex or aria-activedescendant", "One per row"]
+answer = 3
+explain = "Tab enters and leaves the grid; arrow keys move between cells."
+
+[[question]]
+track = "ui"
+gate = "D"
+prompt = "Why is the array index a bad key for a list whose items can be reordered?"
+options = ["Indexes are not allowed as keys", "Component state and DOM can stay attached to the wrong item", "It makes rendering quadratic", "It leaks memory"]
+answer = 2
+explain = "The key tells the framework which element is which across renders."
+
+[[question]]
+track = "ui"
+gate = "D"
+prompt = "You keep todos in state and show the number of open ones. What is the best approach?"
+options = ["Derive the count from todos during render", "Store openCount in state and update it in every handler", "Recompute it in a timer", "Store it in localStorage"]
+answer = 1
+explain = "Duplicated state drifts out of sync; derive what you can."
+
+[[question]]
+track = "ui"
+gate = "C"
+prompt = "With a glitch free signals library, what does this log?"
+code = '''
+const a = signal(1);
+const b = computed(() => a.get() * 2);
+const c = computed(() => a.get() + b.get());
+effect(() => console.log(c.get()));
+a.set(2);
+'''
+options = ["3, then 4, then 6", "6 only", "3 only", "3, then 6"]
+answer = 4
+explain = "c is recomputed once after both a and b are up to date, never with a stale b."
+
+[[question]]
+track = "ui"
+gate = "C"
+prompt = "A component adds a window resize listener in an effect without cleanup, and is mounted and unmounted ten times. What remains?"
+options = ["None, the browser removes them", "Only the last listener", "Ten listeners still attached", "Nothing, the framework throws"]
+answer = 3
+explain = "Without a cleanup function the framework cannot remove what the effect added."
+
+[[question]]
+track = "ui"
+gate = "B"
+prompt = "During hydration, what does the client do with the server rendered DOM?"
+options = ["Deletes it and renders from scratch", "Reuses the existing nodes and attaches listeners and state", "Sends it back to the server", "Converts it to a canvas"]
+answer = 2
+explain = "Hydration walks the existing DOM alongside the component tree instead of recreating it."
+
+[[question]]
+track = "ui"
+gate = "B"
+prompt = "A keyed diff goes from children [a, b, c, d] to [d, a, b, c]. What is the minimal DOM work?"
+options = ["Move d before a", "Recreate all four nodes", "Move a, b and c after d", "Remove d and insert a new d"]
+answer = 1
+explain = "One move of an existing node is enough; a good diff finds it."
+
+[[question]]
+track = "ui"
+gate = "A"
+prompt = "What distinguishes resumability from hydration?"
+options = ["The server sends no HTML", "Components render twice on the client", "It requires a virtual DOM", "The client continues from serialized state without re-running components on load"]
+answer = 4
+explain = "Resumable apps serialize enough state and handler references to skip replaying the tree."
+
+[[question]]
+track = "ui"
+gate = "A"
+prompt = "What can a server component not do that a client component can?"
+options = ["Read from a database", "Render other components", "Hold state and handle browser events", "Receive props"]
+answer = 3
+explain = "Server components run once on the server and ship only their output."
+
+[[question]]
+track = "gfx"
+gate = "E"
+prompt = "Inside requestAnimationFrame a ball moves with x += speed each frame. What changes on a 120 Hz screen compared with 60 Hz?"
+options = ["It moves half as fast", "It moves twice as fast", "Nothing changes", "It stops"]
+answer = 2
+explain = "Frames come twice as often; scale movement by elapsed time instead."
+
+[[question]]
+track = "gfx"
+gate = "E"
+prompt = "On a canvas 2D context, where is the point (0, 0) by default?"
+options = ["The top left corner", "The bottom left corner", "The center", "The top right corner"]
+answer = 1
+explain = "y grows downward from the top left corner."
+
+[[question]]
+track = "gfx"
+gate = "D"
+prompt = "Two axis aligned rectangles a and b, each with x, y, w, h, overlap when:"
+options = ["a.x === b.x || a.y === b.y", "a.w + b.w > a.h + b.h", "Math.abs(a.x - b.x) < a.w", "a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h"]
+answer = 4
+explain = "They overlap when their intervals overlap on both axes."
+
+[[question]]
+track = "gfx"
+gate = "D"
+prompt = "Your particle system allocates a new object for each particle each frame and stutters. What is the usual fix?"
+options = ["Calling the garbage collector manually", "Using var instead of let", "An object pool that reuses dead particles", "Lowering the canvas resolution"]
+answer = 3
+explain = "Reusing objects removes the garbage that causes collection pauses."
+
+[[question]]
+track = "gfx"
+gate = "C"
+prompt = "A fixed timestep loop with a 16 ms step gets a 40 ms frame. How many physics steps run and what stays in the accumulator?"
+options = ["3 steps, 0 ms left", "2 steps, 8 ms left", "1 step, 24 ms left", "2.5 steps, nothing left"]
+answer = 2
+explain = "Run whole steps while the accumulator holds at least one step, then interpolate with the rest."
+
+[[question]]
+track = "gfx"
+gate = "C"
+prompt = "A canvas shown at 300 by 150 CSS pixels on a screen with devicePixelRatio 2 looks blurry. What fixes it?"
+options = ["Set canvas.width to 600 and height to 300, keep the CSS size, and scale the context by 2", "Set canvas.style.width to 600px", "Turn imageSmoothingEnabled on", "Nothing, the browser handles it"]
+answer = 1
+explain = "The backing store must have as many pixels as the device shows."
+
+[[question]]
+track = "gfx"
+gate = "B"
+prompt = "In WebGL, what value does a varying written by the vertex shader have in the fragment shader?"
+options = ["The value of the first vertex", "A uniform shared by every fragment", "Undefined unless set per fragment", "An interpolation of the vertex outputs across the primitive"]
+answer = 4
+explain = "The rasterizer interpolates vertex outputs for each fragment."
+
+[[question]]
+track = "gfx"
+gate = "B"
+prompt = "Why transform normals with the inverse transpose of the model view matrix?"
+options = ["To move them into screen space", "To normalize them", "So they stay perpendicular to surfaces under non uniform scaling", "To apply perspective division"]
+answer = 3
+explain = "Plain transformation skews normals when the scale differs per axis."
+
+[[question]]
+track = "gfx"
+gate = "A"
+prompt = "What is shadow acne and the usual fix?"
+options = ["Blurry edges, fixed with more lights", "Self shadowing stripes from limited depth precision, fixed with a depth bias", "Missing shadows, fixed by disabling the depth test", "Texture aliasing, fixed with mipmaps"]
+answer = 2
+explain = "Surfaces compare against their own stored depth; a small bias removes the stripes."
+
+[[question]]
+track = "gfx"
+gate = "A"
+prompt = "Results of a WebGPU compute pass must be read in JavaScript. Which flow is right?"
+options = ["Copy into a buffer with MAP_READ usage, await mapAsync, then read getMappedRange", "Read the storage buffer directly from JavaScript", "Call device.readBuffer synchronously", "Draw it to a canvas and call getImageData"]
+answer = 1
+explain = "Storage buffers cannot be mapped; copy to a mappable staging buffer."
+
+[[question]]
+track = "node"
+gate = "E"
+prompt = "Running node greet.js Ana Bo, what is process.argv[2]?"
+options = ["'greet.js'", "'Bo'", "The path to the node binary", "'Ana'"]
+answer = 4
+explain = "argv[0] is node, argv[1] the script, and the user arguments follow."
+
+[[question]]
+track = "node"
+gate = "E"
+prompt = "Which exit code means success by convention?"
+options = ["1", "-1", "0", "200"]
+answer = 3
+explain = "Any non zero exit code signals failure to the shell."
+
+[[question]]
+track = "node"
+gate = "D"
+prompt = "You load a 4 GB log with fs.readFileSync. What happens?"
+options = ["It works for any size", "It fails or exhausts memory; stream it line by line instead", "Node streams it automatically", "It reads only the first 64 KB"]
+answer = 2
+explain = "Buffers have a size limit and the whole file would sit in memory."
+
+[[question]]
+track = "node"
+gate = "D"
+prompt = "Why prefer execFile('git', ['log', userInput]) over exec(`git log ${userInput}`)?"
+options = ["execFile passes arguments without a shell, so input cannot inject commands", "execFile is always faster", "exec cannot capture output", "exec is deprecated"]
+answer = 1
+explain = "exec runs a shell that interprets metacharacters in the input."
+
+[[question]]
+track = "node"
+gate = "C"
+prompt = "writable.write(chunk) returns false. What should a well behaved producer do?"
+options = ["Retry the same chunk at once", "Close the stream", "Ignore it, it is only advice", "Stop writing until the 'drain' event"]
+answer = 4
+explain = "false means the internal buffer is full; that is backpressure."
+
+[[question]]
+track = "node"
+gate = "C"
+prompt = "How do you save a file so a crash never leaves it half written?"
+options = ["Use appendFile", "Call writeFile twice", "Write a temporary file in the same folder, then rename it over the original", "Use a larger buffer"]
+answer = 3
+explain = "A rename within one file system replaces the file atomically."
+
+[[question]]
+track = "node"
+gate = "B"
+prompt = "Which of these does not use the libuv thread pool?"
+options = ["fs.readFile", "TCP socket reads and writes", "crypto.pbkdf2 with a callback", "zlib.gzip with a callback"]
+answer = 2
+explain = "Network I/O uses the operating system's readiness notification, not the pool."
+
+[[question]]
+track = "node"
+gate = "B"
+prompt = "Is node:vm a security boundary for untrusted code?"
+options = ["No, code can reach the host through shared objects", "Yes, contexts are fully isolated", "Yes, with runInNewContext", "Only with an experimental flag"]
+answer = 1
+explain = "The Node docs state vm is not a security mechanism."
+
+[[question]]
+track = "node"
+gate = "A"
+prompt = "In HTTP/2, what does HPACK compress?"
+options = ["Response bodies with gzip", "TLS handshakes", "Only cookies", "Headers, with static and dynamic tables and Huffman coding"]
+answer = 4
+explain = "Bodies are compressed separately with content encodings."
+
+[[question]]
+track = "node"
+gate = "A"
+prompt = "What does DNS name compression do?"
+options = ["Gzips the whole packet", "Removes the TTL field", "Replaces repeated names with pointers to earlier offsets in the message", "Shortens names to their first label"]
+answer = 3
+explain = "A two byte pointer refers back to a name already written in the packet."
+
+[[question]]
+track = "backend"
+gate = "D"
+prompt = "Which status code fits a POST that created a new resource?"
+options = ["200 OK", "201 Created", "204 No Content", "302 Found"]
+answer = 2
+explain = "201 says something was created, usually with a Location header."
+
+[[question]]
+track = "backend"
+gate = "D"
+prompt = "Your static file server joins the URL path to its root. A request asks for /../../etc/passwd. What must it do?"
+options = ["Resolve the path and refuse anything outside the root", "Serve it if the file exists", "Decode the URL twice", "Return 500"]
+answer = 1
+explain = "Path traversal is prevented by checking the resolved path stays inside the root."
+
+[[question]]
+track = "backend"
+gate = "C"
+prompt = "Which way of running a query with a user supplied name is safe from SQL injection?"
+options = ["A template literal that puts the value inside quotes", "String concatenation after removing single quotes", "Inserting JSON.stringify of the value into the SQL", "A prepared statement with a placeholder and the value passed separately"]
+answer = 4
+explain = "Only parameters keep data from ever being parsed as SQL."
+
+[[question]]
+track = "backend"
+gate = "C"
+prompt = "Why hash passwords with scrypt or argon2 rather than SHA 256?"
+options = ["SHA 256 can be reversed", "They give shorter hashes", "They are slow and memory hard on purpose, making guessing expensive", "They need no salt"]
+answer = 3
+explain = "Fast hashes let attackers test billions of guesses per second."
+
+[[question]]
+track = "backend"
+gate = "B"
+prompt = "Which anomaly can still happen under snapshot isolation?"
+options = ["Dirty reads", "Write skew", "Lost updates to the same row", "Non repeatable reads"]
+answer = 2
+explain = "Two transactions can read overlapping data and write different rows, breaking an invariant."
+
+[[question]]
+track = "backend"
+gate = "B"
+prompt = "A client retries POST /payments after a timeout. What prevents a double charge?"
+options = ["An idempotency key that the server stores with the first result", "Switching to PUT with no other change", "A longer timeout", "Returning 202 Accepted"]
+answer = 1
+explain = "The server recognizes the repeated key and returns the stored response."
+
+[[question]]
+track = "backend"
+gate = "A"
+prompt = "In Raft, when may a leader treat a new entry from its current term as committed?"
+options = ["When the leader writes it to its own disk", "When every follower has it", "When the client acknowledges it", "When it is stored on a majority of servers"]
+answer = 4
+explain = "A majority guarantees any future leader has the entry."
+
+[[question]]
+track = "backend"
+gate = "A"
+prompt = "What problem does the transactional outbox pattern solve?"
+options = ["Speeding up reads", "Encrypting events", "Updating the database and publishing an event atomically without two phase commit", "Ordering messages across all partitions"]
+answer = 3
+explain = "The event is written in the same transaction and relayed afterwards."
+
+[[question]]
+track = "ts"
+gate = "D"
+prompt = "Does this compile with strict on?"
+code = '''
+type Shape = { kind: 'circle'; r: number } | { kind: 'square'; s: number };
+function area(x: Shape) {
+  if (x.kind === 'circle') return Math.PI * x.r ** 2;
+  return x.s ** 2;
+}
+'''
+options = ["No, x.s may not exist", "Yes, x is narrowed to the square shape on the last line", "No, kind must be an enum", "Only with a type assertion"]
+answer = 2
+explain = "Returning in the circle branch leaves only the square member of the union."
+
+[[question]]
+track = "ts"
+gate = "D"
+prompt = "What is the difference between unknown and any?"
+options = ["unknown must be narrowed before use, any allows everything unchecked", "There is no difference", "any must be narrowed before use", "unknown can only hold primitives"]
+answer = 1
+explain = "unknown is the type safe top type."
+
+[[question]]
+track = "ts"
+gate = "C"
+prompt = "What is T?"
+code = '''
+type ElementType<X> = X extends (infer E)[] ? E : X;
+type T = ElementType<string[] | number>;
+'''
+options = ["string", "never", "(string | number)[]", "string | number"]
+answer = 4
+explain = "Conditional types distribute over a union in their checked type parameter."
+
+[[question]]
+track = "ts"
+gate = "C"
+prompt = "What is K?"
+code = '''
+type K = keyof { a: 1; b: 2 };
+'''
+options = ["string", "1 | 2", "'a' | 'b'", "{ a: 1; b: 2 }"]
+answer = 3
+explain = "keyof gives the union of an object type's property names."
+
+[[question]]
+track = "ts"
+gate = "B"
+prompt = "With strictFunctionTypes, which marked line is an error?"
+code = '''
+let f: (x: string | number) => void = (x) => {};
+let g: (x: string) => void = f; // A
+f = g;                          // B
+'''
+options = ["Only A", "Only B", "Both", "Neither"]
+answer = 2
+explain = "Parameters are contravariant: a function taking string cannot stand in for one taking string or number."
+
+[[question]]
+track = "ts"
+gate = "B"
+prompt = "What is P?"
+code = '''
+const config = { port: 3000, host: 'localhost' } satisfies Record<string, string | number>;
+type P = typeof config.port;
+'''
+options = ["number", "string | number", "3000", "unknown"]
+answer = 1
+explain = "satisfies checks against the annotation but keeps the inferred type, widened without as const."
+
+[[question]]
+track = "ts"
+gate = "A"
+prompt = "What is the type of r?"
+code = '''
+declare function pipe<A, B>(a: A, f: (a: A) => B): B;
+const r = pipe(5, (n) => n.toFixed(1));
+'''
+options = ["unknown", "any", "number", "string"]
+answer = 4
+explain = "A is inferred from 5 as number, which contextually types n, and B from the callback's return."
+
+[[question]]
+track = "ts"
+gate = "A"
+prompt = "This compiles. What is true at runtime afterwards?"
+code = '''
+const xs: string[] = ['a'];
+const ys: (string | number)[] = xs;
+ys.push(1);
+'''
+options = ["The second line fails to compile", "push fails to compile", "xs, typed string[], now holds a number", "push throws at runtime"]
+answer = 3
+explain = "Arrays are covariant in TypeScript, one of its deliberate unsound spots."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which file records the exact installed version of every dependency so installs repeat exactly?"
+options = ["package.json", "package-lock.json", ".npmrc", "node_modules/.bin"]
+answer = 2
+explain = "package.json holds ranges; the lockfile pins the resolved versions."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "What does the line node_modules/ in .gitignore do?"
+options = ["Stops git from tracking that folder", "Deletes the folder", "Hides it from npm", "Makes it read only"]
+answer = 1
+explain = "Ignored paths are left out of git status and commits."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Which versions does the range ^1.4.2 allow?"
+options = [">=1.4.2 and <1.5.0", "Exactly 1.4.2", "Any version", ">=1.4.2 and <2.0.0"]
+answer = 4
+explain = "The caret allows minor and patch updates within the same major version."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "What does git bisect find?"
+options = ["The largest file in the repo", "Merge conflicts", "The commit that introduced a bug, by binary search over history", "Unused branches"]
+answer = 3
+explain = "You mark good and bad commits and git halves the range each step."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Why does a bundler sometimes keep an unused export in the bundle?"
+options = ["Bundlers never remove exports", "Its module may have side effects, so dropping it might change behavior", "Source maps need it", "Minifiers add it back"]
+answer = 2
+explain = "The sideEffects field tells the bundler a module is safe to drop."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "In a package.json exports map, what does the types condition point to?"
+options = ["The declaration file TypeScript should use", "The test files", "The CSS entry", "The CommonJS build"]
+answer = 1
+explain = "TypeScript resolves types through the types condition of exports."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Module A imports B and accepts hot updates of B. B changes and has no accept handler of its own. What happens?"
+options = ["The page reloads", "Nothing until the user refreshes", "Both modules re-run and the page reloads", "A's accept handler runs with the new B, without a page reload"]
+answer = 4
+explain = "An update bubbles up to the nearest module that accepts it."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "In a Wadler style pretty printer, what does a group do?"
+options = ["Indents everything by two spaces", "Sorts imports", "Prints its content on one line if it fits the width, otherwise breaks its line breaks", "Removes comments"]
+answer = 3
+explain = "Groups are the unit of the fits or breaks decision."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Why does a minifier need scope analysis to mangle names?"
+options = ["To compute gzip size", "To rename local bindings consistently and leave names reachable through globals, eval or with alone", "To sort functions", "To remove whitespace"]
+answer = 2
+explain = "Renaming must preserve every reference and anything dynamically reachable."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What does a content addressed package store key each file by?"
+options = ["A hash of the file's contents", "The package name and version", "The install time", "Its path in node_modules"]
+answer = 1
+explain = "Identical files in different versions are stored once."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Which error does this throw?"
+code = '''
+const user = undefined;
+console.log(user.name);
+'''
+options = ["ReferenceError", "SyntaxError", "None, it prints undefined", "TypeError"]
+answer = 4
+explain = "Reading a property of undefined is a TypeError; the variable itself exists."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Paused in the debugger on a line that calls a function, what does step over do?"
+options = ["Enters the function", "Leaves the current function", "Runs the whole call and stops at the next line", "Resumes until the next breakpoint"]
+answer = 3
+explain = "Step into enters the call, step out finishes the current function."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "What is wrong with this test?"
+code = '''
+test('loads the user', () => {
+  fetchUser().then(u => assert.equal(u.name, 'x'));
+});
+'''
+options = ["assert.equal cannot compare strings", "The promise is neither returned nor awaited, so the test ends before the assertion runs", "then is not allowed in tests", "Nothing"]
+answer = 2
+explain = "Return or await the promise so the runner waits for it and sees failures."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "What do fake timers let a test do?"
+options = ["Advance time instantly to test debounce and retry code without waiting", "Measure real performance", "Run tests in parallel", "Mock fetch"]
+answer = 1
+explain = "The test controls the clock instead of sleeping."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "A property based test fails on a large random input. What does shrinking do?"
+options = ["Runs fewer cases", "Compresses the output", "Deletes the failing test", "Searches for a smaller input that still fails"]
+answer = 4
+explain = "A minimal counterexample makes the bug easy to see."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "Which locator is most robust in an end to end test?"
+options = ["A CSS path like div > div:nth-child(3) > button", "A generated class name", "The role and accessible name, such as the button named Save", "An XPath by position"]
+answer = 3
+explain = "Users find elements by role and label, and so should tests."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "Mutation testing reports a surviving mutant. What does that mean?"
+options = ["A test crashed", "The code was changed and no test failed", "Coverage is 100 percent", "The mutant fixed a bug"]
+answer = 2
+explain = "Surviving mutants point at behavior no test checks."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "Deterministic simulation testing replaces what with seeded, controllable versions?"
+options = ["Time, randomness, scheduling and I/O", "Only the assertion library", "The CPU", "The source code"]
+answer = 1
+explain = "With every source of nondeterminism seeded, a failing run can be replayed exactly."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What is coordinated omission in load testing?"
+options = ["Two testers running at once", "Skipping the warmup", "Deleting failed requests from the logs", "The generator waits on slow responses before sending more, hiding real latency"]
+answer = 4
+explain = "Requests that should have been sent during a stall are never measured."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "A history of operations on a key value store is linearizable when:"
+options = ["All operations finish in call order", "No two operations overlap", "Every operation appears to take effect atomically between its call and its return", "Each node's reads return its own latest write"]
+answer = 3
+explain = "Linearizability orders operations consistently with real time."
+
+[[question]]
+track = "lang"
+gate = "D"
+prompt = "What is the value of the postfix expression 3 4 + 2 *?"
+options = ["11", "14", "10", "24"]
+answer = 2
+explain = "3 4 + gives 7, then 7 2 * gives 14."
+
+[[question]]
+track = "lang"
+gate = "D"
+prompt = "What postfix does the shunting yard algorithm produce for 1 + 2 * 3?"
+options = ["1 2 3 * +", "1 2 + 3 *", "+ 1 * 2 3", "1 2 3 + *"]
+answer = 1
+explain = "* binds tighter, so it is applied to 2 and 3 before +."
+
+[[question]]
+track = "lang"
+gate = "C"
+prompt = "Why can't a JavaScript tokenizer decide what a / means without context?"
+options = ["Slash is not a valid token", "It always starts a comment", "It depends on the file extension", "It may start a regular expression literal or be division, depending on the previous token"]
+answer = 4
+explain = "After an operand it is division; where an expression may start it begins a regex."
+
+[[question]]
+track = "lang"
+gate = "C"
+prompt = "In a Pratt parser, what makes ** right associative?"
+options = ["Giving it the highest precedence", "Handling it in the tokenizer", "Parsing its right operand with a binding power just below its own", "Reversing the token list"]
+answer = 3
+explain = "A lower right binding power lets another ** bind to the right first."
+
+[[question]]
+track = "lang"
+gate = "B"
+prompt = "In a bytecode VM, what is an upvalue?"
+options = ["A constant in the constant pool", "A reference to an enclosing function's variable captured by a closure", "A return address", "A global variable"]
+answer = 2
+explain = "Upvalues point into the stack while open and move to the heap when closed."
+
+[[question]]
+track = "lang"
+gate = "B"
+prompt = "Your mark and sweep collector frees an object that was reachable only from a VM register. What is the bug?"
+options = ["The register was not scanned as a root", "The sweep ran twice", "The heap was too small", "Objects must be freed manually"]
+answer = 1
+explain = "Every place the VM can hold a reference must be treated as a root."
+
+[[question]]
+track = "lang"
+gate = "A"
+prompt = "What is on stack replacement used for in a JIT?"
+options = ["Replacing the call stack with a heap", "Inlining functions at parse time", "Swapping garbage collectors", "Switching a long running loop from interpreted to compiled code while it runs"]
+answer = 4
+explain = "Without it a hot loop would stay in the interpreter until its function is called again."
+
+[[question]]
+track = "lang"
+gate = "A"
+prompt = "In SSA form, what is a phi function?"
+options = ["A hash function", "A call into the runtime", "A node that picks a value depending on which predecessor block control came from", "The entry point of every function"]
+answer = 3
+explain = "Phis merge the different definitions of a variable at join points."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why is this loop slow for many items?"
+code = '''
+for (const el of items) {
+  el.style.width = box.offsetWidth + 'px';
+}
+'''
+options = ["for of loops are slow", "Reading offsetWidth after each style write forces a synchronous layout on every iteration", "style.width is read only", "String concatenation is slow"]
+answer = 2
+explain = "Read once before the loop, then write."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "A benchmark runs a function once and reports the time. What is most wrong with it?"
+options = ["No warmup and a single sample, so JIT tiers and noise dominate", "It uses performance.now", "It runs in Node", "Nothing"]
+answer = 1
+explain = "Warm up, take many samples and report a distribution."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "One property access site sees objects of twenty different shapes. What state is its inline cache in?"
+options = ["Monomorphic", "Polymorphic with four entries", "Uninitialized", "Megamorphic"]
+answer = 4
+explain = "Past a small number of shapes the cache gives up and uses a slow generic lookup."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Which code makes V8 store the array as holey, with slower element access?"
+options = ["a.push(1) on a packed array", "Array.from({ length: 3 }, (_, i) => i)", "const a = []; a[1000] = 1;", "[1, 2, 3].map(x => x)"]
+answer = 3
+explain = "Writing far past the end leaves holes, and elements kinds never go back to packed."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What does escape analysis let an optimizing compiler do?"
+options = ["Remove try and catch", "Avoid allocating objects that never leave a function by keeping their fields in registers", "Catch out of bounds errors", "Escape strings for HTML"]
+answer = 2
+explain = "This is scalar replacement of allocations that do not escape."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Heap snapshots an hour apart show a growing number of detached DOM elements. What do you inspect next?"
+options = ["Their retainer paths, to find what still references them", "The CPU profile", "The network panel", "The bundle size"]
+answer = 1
+explain = "Retainers show the chain of references keeping the nodes alive."
