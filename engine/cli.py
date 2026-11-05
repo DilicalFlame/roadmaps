@@ -180,7 +180,7 @@ def cmd_show(args) -> int:
     kind = model.KIND_BY_CODE[q.kind]
     lines = [
         c(f"#{q.number:04d} {q.title}", "bold"),
-        f"{rank_label(q.rank)} · {kind.label} ({kind.effort}) · {c(str(q.xp) + ' XP', 'gold')} · {rm.track_by_id[q.track].name}",
+        *wrap(f"{rank_label(q.rank)} · {kind.label} ({kind.effort}) · {q.xp} XP · {rm.track_by_id[q.track].name}").splitlines(),
         f"id: {q.id}",
         "",
         *wrap(q.brief, 0).splitlines(),
