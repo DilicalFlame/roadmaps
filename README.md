@@ -1,23 +1,72 @@
 # Roadmaps
 
-A collection of comprehensive, project-driven learning roadmaps designed to take you from absolute beginner to the frontiers of a discipline.
+Project driven roadmaps that take you from knowing nothing about a field to operating at its frontier, presented as a pixel art leveling system.
 
-Each roadmap consists of 500 carefully ordered works, exercises, and projects, arranged by difficulty on a logarithmic scale. Every successive level represents a substantially greater challenge in conceptual depth, technical complexity, and practical application.
+Every roadmap is a large catalog of quests (drills, projects, dungeons and boss fights) ordered on a logarithmic difficulty curve across seven hunter ranks. A short assessment figures out what you already know, clears those quests for you, and hands you the next **500 quests** that are actually worth your time.
 
-The goal isn't merely to help you learn a subject. It's to take you from knowing nothing about a field to developing the expertise required to push its boundaries, contribute original work, and operate at the frontier of the discipline.
+## Why
 
-## Philosophy
+Good roadmaps must assume you know nothing. That is great for a beginner and painful for anyone who already has some general computer science behind them: you are left guessing which early items you can skip, and a long column of unchecked beginner boxes is just noise. When you are solving the roadmap live on stream, beginner material also makes for slow content.
 
-- Logarithmic Difficulty: Learning progresses through increasingly demanding levels, rather than a linear collection of topics.
-- Project-Driven Learning: Emphasis on building, solving, experimenting, and creating rather than passively consuming material.
-- Progressive Mastery: Each roadmap starts with foundational concepts and gradually advances towards professional practice, advanced engineering, and frontier research.
-- Measurable Progress: Every work is represented as a task, allowing learners to track their progress through the roadmap.
+So each roadmap here is built in two layers:
 
-## Build System
+1. **The catalog.** A complete, researched list of everything worth building in the field, from the first `hello world` to research level work. It is much larger than 500 items, so that no matter where you start, there are 500 meaningful quests ahead of you.
+2. **The System.** A small command line tool that assesses you with simple questions per skill track, places you at the right rank in each track, auto clears what you have already mastered (you still get the XP), and generates your personal quest log.
 
-Each roadmap is authored in LaTeX and compiled into two complementary formats:
+## The ranks
 
-- PDF: A typeset, structured learning document.
-- Markdown: An interactive-friendly checklist of all works and projects.
+| Rank | Title | What it means |
+|------|-------|---------------|
+| E | Awakened | You just got the power. Tools, syntax, first programs. |
+| D | Initiate | The fundamentals of the field, used correctly. |
+| C | Hunter | Real programs with real structure and real tooling. |
+| B | Gate Breaker | Systems, internals and projects that take days. |
+| A | Elite | Professional depth. Things companies pay for. |
+| S | Sovereign | Rare skill. Building the things other people build on. |
+| N | National Level | The frontier. Original work, research, contribution. |
 
-Both formats are generated from the same script, ensuring consistency.
+Quests award XP that doubles with every rank, so your level (1 to 100) grows quickly at first and slows down as the real challenges begin. Clearing the boss quest of a rank is how you rank up. The full rules live in [docs/THE_SYSTEM.md](docs/THE_SYSTEM.md).
+
+## Roadmaps
+
+| Roadmap | Folder | Quests |
+|---------|--------|--------|
+| The C Programming Language | [roadmaps/c](roadmaps/c) | see `python3 system.py stats c` |
+
+## Quick start
+
+Requirements: Python 3.11 or newer (standard library only). For PDFs: a TeX distribution with XeLaTeX and `latexmk`.
+
+```bash
+python3 system.py assess c
+```
+
+```bash
+python3 system.py quests c
+```
+
+```bash
+python3 system.py build c
+```
+
+```bash
+python3 system.py status c
+```
+
+`assess` asks the questions and saves your profile, `quests` writes your personal 500 quest Markdown tasklist, `build` renders the PDF codex (one book per rank, a full codex and your personal hunter log) and `status` reads your checked boxes and prints your level, rank and XP. Run `python3 system.py --help` for every option.
+
+## Repository layout
+
+```
+assets/        shared fonts, LaTeX theme and pixel art used by every roadmap
+docs/          rules of the system and the guide for authoring new roadmaps
+engine/        the Python engine behind system.py (catalog, assessment, renderers)
+roadmaps/<id>/ one folder per field: catalog, assessment, LaTeX chapters, build script
+system.py      the command line entry point
+```
+
+Each roadmap folder is self contained apart from the shared `assets/` and `engine/`. See [docs/AUTHORING.md](docs/AUTHORING.md) to add a new field.
+
+## License
+
+Fonts in `assets/fonts` are distributed under the SIL Open Font License, see the license files next to them.
