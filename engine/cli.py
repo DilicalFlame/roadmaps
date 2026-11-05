@@ -114,7 +114,7 @@ def cmd_assess(args) -> int:
     lines = []
     for t in rm.tracks:
         placed = profile.placement.get(t.id)
-        lines.append(f"{t.name:<28} {c(placed + '-Rank' if placed else 'unranked', 'gold')}")
+        lines.append(f"{t.name:<32} {c(placed + '-Rank' if placed else 'unranked', 'gold')}")
     lines += ["", f"Quests cleared by assessment: {len(cleared)}", f"Starting XP: {xp}   Starting level: {c(str(lvl), 'gold', 'bold')}"]
     print()
     print(window("ASSESSMENT COMPLETE", lines))
@@ -194,8 +194,6 @@ def cmd_show(args) -> int:
 
 
 def cmd_build(args) -> int:
-    from . import latex
-
     rm = model.load(args.roadmap)
     problems = model.lint(rm)
     if problems:
@@ -207,6 +205,8 @@ def cmd_build(args) -> int:
     print(c(f"[SYSTEM] Catalog written: {catalog}", "green"))
     if args.markdown_only:
         return 0
+    from . import latex
+
     profile = None
     log = _log_path(rm, args.log)
     ppath = Path(args.profile) if args.profile else profile_path(rm)

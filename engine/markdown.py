@@ -19,13 +19,20 @@ from .progression import (
 ITEM_RE = re.compile(r"^\s*[-*] \[([ xX])\] .*<!-- q:([a-z0-9-]+)( auto)? -->\s*$")
 
 
+def esc(text: str) -> str:
+    """Escape authored text so Markdown shows it literally."""
+    for ch in "\\`*_":
+        text = text.replace(ch, "\\" + ch)
+    return text.replace("<", "&lt;")
+
+
 def _item(rm: Roadmap, q: Quest, checked: bool = False, auto: bool = False) -> str:
     kind = KIND_BY_CODE[q.kind].label.upper()
     track = rm.track_by_id[q.track].name
     box = "x" if checked else " "
-    line = f"- [{box}] **#{q.number:04d} {q.title}** · `{kind}` · {q.xp} XP · _{track}_<br>{q.brief}"
+    line = f"- [{box}] **#{q.number:04d} {esc(q.title)}** · `{kind}` · {q.xp} XP · _{track}_<br>{esc(q.brief)}"
     if q.stretch:
-        line += f" **Bonus:** {q.stretch}"
+        line += f" **Bonus:** {esc(q.stretch)}"
     marker = f"q:{q.id} auto" if auto else f"q:{q.id}"
     return f"{line} <!-- {marker} -->"
 
@@ -34,7 +41,7 @@ def _rank_heading(rm: Roadmap, code: str, spans: dict[str, tuple[int, int]]) -> 
     info = rm.ranks.get(code)
     lo, hi = spans.get(code, (1, 1))
     theme = f": {info.theme}" if info and info.theme else ""
-    lines = [f"## {rank_label(code)}{theme}", ""]
+    lines = [f"## {code}-Rank Gate{theme}", ""]
     lines.append(f"> **[SYSTEM]** Gate {code} opened. Levels {lo} to {hi}.")
     if info and info.summary:
         lines.append(f"> {info.summary}")
