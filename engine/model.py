@@ -244,10 +244,13 @@ def lint(rm: Roadmap) -> list[str]:
     track_ids = {t.id for t in rm.tracks}
 
     def check_text(where: str, text: str) -> None:
+        if "TODO" in text:
+            problems.append(f"{where}: still contains a TODO placeholder")
         for ch, name in FORBIDDEN_CHARS.items():
             if ch in text:
                 problems.append(f"{where}: contains an {name}, use a hyphen, comma or colon instead")
 
+    check_text("roadmap.toml", " ".join([rm.title, rm.subtitle]))
     for t in rm.tracks:
         check_text(f"track {t.id}", " ".join([t.name, t.summary, t.precheck]))
         if not t.precheck:
@@ -298,6 +301,9 @@ def lint(rm: Roadmap) -> list[str]:
         if len(set(qu.options)) != len(qu.options):
             problems.append(f"{where}: duplicate options")
         check_text(where, " ".join([qu.prompt, qu.explain, qu.code, *qu.options]))
+
+    for tex_file in sorted((rm.folder / "latex").glob("*.tex")):
+        check_text(f"latex/{tex_file.name}", tex_file.read_text(encoding="utf-8"))
 
     # every assessable gate that has quests should have at least one question
     if rm.questions:

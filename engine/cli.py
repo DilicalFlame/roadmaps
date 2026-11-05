@@ -66,6 +66,24 @@ def cmd_stats(args) -> int:
         row = f"{t.id:<14}" + "".join(f"{sum(1 for q in rm.quests if q.track == t.id and q.rank == r.code):>6}" for r in RANKS)
         nq = sum(1 for qu in rm.questions if qu.track == t.id)
         print(row + f"{sum(1 for q in rm.quests if q.track == t.id):>8}{nq:>11}")
+    print()
+    print(c("open quests left if placed at the same rank in every track", "bold"))
+    parts = []
+    for code in model.ASSESSABLE:
+        order = RANK_BY_CODE[code].order
+        left = sum(1 for q in rm.quests if RANK_BY_CODE[q.rank].order > order)
+        mark = "ok" if left >= rm.quest_count else f"below {rm.quest_count}"
+        parts.append(f"{code}: {left} ({mark})")
+    print("  " + "   ".join(parts))
+    return 0
+
+
+def cmd_new(args) -> int:
+    from . import scaffold
+
+    folder = scaffold.create(args.roadmap, args.title)
+    print(c(f"[SYSTEM] New gate created: {folder}", "green"))
+    print("         Fill every TODO, then run: python3 system.py lint " + args.roadmap)
     return 0
 
 
@@ -222,6 +240,11 @@ def main(argv: list[str] | None = None) -> int:
 
     s = sub.add_parser("list", help="list available roadmaps")
     s.set_defaults(fn=cmd_list)
+
+    s = sub.add_parser("new", help="scaffold a new roadmap folder full of TODOs")
+    s.add_argument("roadmap", help="id, lowercase with hyphens, e.g. rust or linear-algebra")
+    s.add_argument("--title", required=True, help='full title, e.g. "The Rust Programming Language"')
+    s.set_defaults(fn=cmd_new)
 
     s = sub.add_parser("stats", help="quest counts per rank, kind and track")
     s.add_argument("roadmap")
