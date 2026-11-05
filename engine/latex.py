@@ -155,9 +155,10 @@ def _rank_opener(rm: Roadmap, code: str) -> str:
         if n:
             counts.append(rf"\pqSprite[1pt]{{{k.code}}}\,{n} {k.label.upper()}")
     lines = [
+        r"\clearpage",
         rf"\pqUseAccent{{{_accent(code)}}}",
         rf"\renewcommand\pqRunningRank{{{code}-RANK GATE}}",
-        r"\clearpage\thispagestyle{empty}",
+        r"\thispagestyle{empty}",
         rf"\phantomsection\pdfbookmark[0]{{{code}-Rank: {tex(info.theme if info else '')}}}{{rank{code}}}",
         r"\vspace*{18mm}{\centering",
         r"\pqSprite[3.4pt]{portal}\par\vspace{10mm}",
@@ -180,7 +181,7 @@ def _rank_opener(rm: Roadmap, code: str) -> str:
     return "\n".join(lines)
 
 
-def _cover(rm: Roadmap, kicker: str, window_lines: list[str], sprite: str = "portal") -> str:
+def _cover(rm: Roadmap, kicker: str, window_lines: list[str], sprite: str = "portal", sprite_px: float = 4.2, compact: bool = False) -> str:
     words = rm.title.upper().split()
     # break the title into lines of at most ~12 characters for the pixel font
     title_lines, cur = [], ""
@@ -195,13 +196,13 @@ def _cover(rm: Roadmap, kicker: str, window_lines: list[str], sprite: str = "por
         [
             r"\pqUseAccent{pqSys}",
             r"\thispagestyle{empty}\pdfbookmark[0]{Cover}{cover}",
-            r"\vspace*{14mm}{\centering",
-            rf"\pqSprite[4.2pt]{{{sprite}}}\par\vspace{{12mm}}",
+            r"\vspace*{%s}{\centering" % ("4mm" if compact else "14mm"),
+            rf"\pqSprite[{sprite_px}pt]{{{sprite}}}\par\vspace{{{6 if compact else 12}mm}}",
             rf"{{\pqLabel\large\color{{pqAccent}}{tex(kicker)}}}\par\vspace{{7mm}}",
             r"{\pqPixel\fontsize{24pt}{36pt}\selectfont\color{pqBright}" + r"\\".join(tex(t) for t in title_lines) + r"\par}",
             r"\vspace{6mm}",
             rf"{{\pqLabel\color{{pqDim}}{tex(rm.subtitle.upper())}}}\par}}",
-            r"\vfill",
+            r"\vspace{8mm}" if compact else r"\vfill",
             r"\begin{pqWindow}[SYSTEM]",
             "\n".join(window_lines),
             r"\end{pqWindow}",
@@ -305,7 +306,7 @@ def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], count: int, th
         *stats,
         r"\end{tabular}",
     ]
-    cover = _cover(rm, "HUNTER LOG", window)
+    cover = _cover(rm, "HUNTER LOG", window, sprite_px=2.4, compact=True)
     body = [_preamble(rm, theme, f"{rm.title}: Hunter Log"), cover]
     visible = {q.id for q in sel.visible}
     for r in RANKS:
