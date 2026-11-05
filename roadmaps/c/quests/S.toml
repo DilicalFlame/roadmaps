@@ -1,0 +1,537 @@
+# S-Rank: Sovereign Domain
+# Build what others build on. Long multi part campaigns: an operating
+# system, a self hosting C compiler, a libc, a TCP/IP stack, a
+# hypervisor, a SQL engine, a browser engine and more.
+
+# --- Campaign: the operating system -------------------------------------
+
+[[quest]]
+id = "os-boot"
+title = "OS 1: Boot"
+track = "systems"
+kind = "dungeon"
+brief = "Boot your own kernel in QEMU through Multiboot2 or Limine, set up a stack, print to the serial port and a framebuffer, and halt cleanly."
+skills = ["boot protocols", "freestanding C"]
+
+[[quest]]
+id = "os-interrupts"
+title = "OS 2: Interrupts"
+track = "systems"
+kind = "dungeon"
+brief = "Set up the GDT and IDT (or the RISC-V trap vector), handle exceptions with readable crash dumps, and drive the timer and keyboard interrupts."
+skills = ["IDT", "exception frames", "interrupt controllers"]
+
+[[quest]]
+id = "os-memory"
+title = "OS 3: Physical and Virtual Memory"
+track = "systems"
+kind = "raid"
+brief = "Parse the memory map, write a physical page allocator, build page tables for a higher half kernel, and add a kernel heap on top."
+skills = ["paging", "higher half kernels", "frame allocators"]
+
+[[quest]]
+id = "os-scheduler"
+title = "OS 4: Threads and Scheduling"
+track = "systems"
+kind = "raid"
+brief = "Add kernel threads with context switching, a preemptive round robin scheduler, sleep and wakeup, and kernel mutexes."
+skills = ["context switch", "preemption", "wait queues"]
+
+[[quest]]
+id = "os-userspace"
+title = "OS 5: User Space"
+track = "systems"
+kind = "raid"
+brief = "Load ELF programs into separate address spaces, drop to user mode, and implement system calls for write, exit, fork, exec and wait."
+skills = ["privilege levels", "syscall entry", "address spaces"]
+
+[[quest]]
+id = "os-vfs"
+title = "OS 6: Filesystem"
+track = "systems"
+kind = "raid"
+brief = "Add a VFS layer with file descriptors, an initrd, and a real on disk filesystem (ext2 or your own) on a virtio block driver."
+skills = ["VFS", "ext2", "virtio"]
+
+[[quest]]
+id = "os-shell"
+title = "OS 7: Userland"
+track = "systems"
+kind = "raid"
+brief = "Port your libc subset, your shell and your text tools to your OS, and use it interactively from boot."
+skills = ["porting", "userland"]
+
+[[quest]]
+id = "os-smp"
+title = "OS 8: Multicore"
+track = "systems"
+kind = "raid"
+brief = "Bring up the other CPU cores, add per CPU data and spinlocks with interrupt control, and make the scheduler run on all cores safely."
+skills = ["SMP bring up", "per CPU data", "lock discipline"]
+
+[[quest]]
+id = "os-network"
+title = "OS 9: Networking"
+track = "systems"
+kind = "raid"
+brief = "Write a virtio-net or e1000 driver and connect your TCP/IP stack to it, then serve a page from inside your OS."
+skills = ["NIC drivers", "DMA rings"]
+
+[[quest]]
+id = "os-cow-mmap"
+title = "OS 10: Virtual Memory Tricks"
+track = "systems"
+kind = "raid"
+brief = "Implement copy on write fork, demand paging, mmap of files and swap to disk, with a page replacement policy."
+skills = ["copy on write", "demand paging", "page replacement"]
+
+[[quest]]
+id = "linux-module"
+title = "Linux Kernel Module"
+track = "systems"
+kind = "dungeon"
+brief = "Write a Linux character device driver as a loadable module with read, write, ioctl and a /proc or sysfs interface, tested in a VM."
+skills = ["kernel modules", "kernel APIs"]
+
+[[quest]]
+id = "linux-block-driver"
+title = "Linux Block Driver"
+track = "systems"
+kind = "raid"
+brief = "Write a RAM backed block device driver with blk-mq, format it with a real filesystem and benchmark it."
+skills = ["block layer", "blk-mq"]
+
+[[quest]]
+id = "ebpf-tools"
+title = "eBPF Observability"
+track = "systems"
+kind = "dungeon"
+brief = "Write eBPF programs with libbpf that trace syscall latency and TCP retransmits across the whole system, and display histograms from user space."
+skills = ["eBPF", "libbpf", "CO-RE"]
+
+[[quest]]
+id = "filesystem-journal"
+title = "Journaling Filesystem"
+track = "systems"
+kind = "raid"
+brief = "Design and implement your own journaling filesystem (as a FUSE or kernel filesystem) with metadata journaling, crash recovery and an fsck tool."
+skills = ["journaling", "fsck", "crash consistency"]
+
+# --- Campaign: the compiler ---------------------------------------------
+
+[[quest]]
+id = "cc-full-c11"
+title = "Compiler 1: All of C11"
+track = "langs"
+kind = "raid"
+brief = "Complete your C compiler: floating point, variadic functions, bit fields, designated initializers, the full preprocessor and every statement and declaration form."
+skills = ["full language coverage"]
+
+[[quest]]
+id = "cc-self-host"
+title = "Compiler 2: Self Hosting"
+track = "langs"
+kind = "raid"
+brief = "Compile your compiler with itself, then compile it again with the result, and confirm the second and third stage binaries are identical."
+skills = ["bootstrapping", "stage comparison"]
+
+[[quest]]
+id = "cc-real-programs"
+title = "Compiler 3: Real Programs"
+track = "langs"
+kind = "raid"
+brief = "Compile and pass the test suites of real projects such as SQLite, Lua and zlib with your compiler."
+skills = ["compatibility", "ABI correctness"]
+
+[[quest]]
+id = "cc-optimizer"
+title = "Compiler 4: Optimizer"
+track = "langs"
+kind = "raid"
+brief = "Add an SSA middle end to your C compiler with inlining, global value numbering, loop invariant code motion and a graph coloring register allocator."
+skills = ["GVN", "LICM", "graph coloring"]
+
+[[quest]]
+id = "cc-second-target"
+title = "Compiler 5: Second Target"
+track = "langs"
+kind = "raid"
+brief = "Add a second backend (ARM64 or RISC-V) with instruction selection by tree pattern matching, and run the test suite under qemu."
+skills = ["instruction selection", "retargeting"]
+
+[[quest]]
+id = "cc-debug-info"
+title = "Compiler 6: Debug Info"
+track = "langs"
+kind = "dungeon"
+brief = "Emit DWARF line tables and variable locations so gdb can step through and inspect programs built with your compiler."
+skills = ["emitting DWARF"]
+
+[[quest]]
+id = "llvm-backend"
+title = "LLVM Frontend"
+track = "langs"
+kind = "raid"
+brief = "Retarget your own language to LLVM IR through the LLVM C API, getting optimization and many targets for free, and compare against your backend."
+skills = ["LLVM C API", "IR generation"]
+
+[[quest]]
+id = "tracing-jit"
+title = "Tracing JIT"
+track = "langs"
+kind = "raid"
+brief = "Record hot loops in your interpreter as traces, optimize them with type guards, and compile them to machine code with side exits back to the interpreter."
+skills = ["tracing", "guards", "deoptimization"]
+
+[[quest]]
+id = "wasm-jit"
+title = "Wasm Runtime"
+track = "langs"
+kind = "raid"
+brief = "Turn your WebAssembly interpreter into a JIT runtime with WASI support and run real programs compiled from C."
+skills = ["WASI", "sandboxed execution"]
+
+# --- Campaign: libc and the runtime -------------------------------------
+
+[[quest]]
+id = "libc-core"
+title = "libc 1: Strings and Memory"
+track = "core"
+kind = "dungeon"
+brief = "Start your own libc: string.h, ctype.h, stdlib conversions and qsort, with optimized versions of the hottest functions and a full test suite."
+skills = ["freestanding implementation", "conformance"]
+
+[[quest]]
+id = "libc-stdio"
+title = "libc 2: stdio"
+track = "core"
+kind = "raid"
+brief = "Implement FILE buffering modes, printf with every conversion including correct floating point formatting, scanf and fseek."
+skills = ["printf internals", "float formatting"]
+
+[[quest]]
+id = "libc-float-print"
+title = "libc 3: Shortest Floats"
+track = "core"
+kind = "dungeon"
+brief = "Implement correctly rounded shortest round trip double to string conversion (Ryu or Grisu with fallback) and strtod, verified against billions of random values."
+skills = ["Ryu", "correct rounding"]
+
+[[quest]]
+id = "libc-startup"
+title = "libc 4: Startup and Syscalls"
+track = "core"
+kind = "raid"
+brief = "Write crt startup code, errno as thread local, atexit, environment handling and system call wrappers, so ordinary programs link against your libc only."
+skills = ["crt0", "TLS setup"]
+
+[[quest]]
+id = "libc-pthreads"
+title = "libc 5: Threads"
+track = "core"
+kind = "raid"
+brief = "Implement pthread creation with clone, thread local storage, mutexes and condition variables on futexes, and thread cancellation basics."
+skills = ["clone", "TLS", "futex synchronization"]
+
+[[quest]]
+id = "libc-math"
+title = "libc 6: Math"
+track = "core"
+kind = "raid"
+brief = "Implement sin, cos, exp, log and pow with documented error bounds using range reduction and minimax polynomials, and measure ulp error."
+skills = ["range reduction", "minimax", "ulp error"]
+
+# --- Campaign: networking stack -----------------------------------------
+
+[[quest]]
+id = "tcpip-arp-ip"
+title = "Stack 1: Ethernet, ARP, IP"
+track = "network"
+kind = "raid"
+brief = "Build a user space network stack on a TAP device: Ethernet framing, ARP with a cache, IPv4 with checksums and ICMP echo so ping works."
+skills = ["TAP devices", "ARP", "IPv4"]
+
+[[quest]]
+id = "tcpip-udp"
+title = "Stack 2: UDP and Sockets"
+track = "network"
+kind = "dungeon"
+brief = "Add UDP and a socket like API to your stack, and run your DNS client on top of it."
+skills = ["demultiplexing", "socket APIs"]
+
+[[quest]]
+id = "tcpip-tcp"
+title = "Stack 3: TCP"
+track = "network"
+kind = "raid"
+brief = "Implement TCP: the state machine, handshake, sequence numbers, retransmission timers with RTT estimation, flow control and teardown, talking to real hosts."
+skills = ["TCP state machine", "RTO", "windows"]
+
+[[quest]]
+id = "tcpip-congestion"
+title = "Stack 4: Congestion Control"
+track = "network"
+kind = "raid"
+brief = "Add slow start, congestion avoidance, fast retransmit and recovery, then CUBIC, and plot throughput over a lossy emulated link."
+skills = ["congestion control", "CUBIC"]
+
+[[quest]]
+id = "quic-study"
+title = "QUIC"
+track = "network"
+kind = "raid"
+brief = "Implement enough of QUIC (using a vetted TLS library for the handshake) to complete a connection and fetch an HTTP/3 page from a public server."
+skills = ["QUIC", "HTTP/3"]
+
+[[quest]]
+id = "kernel-bypass"
+title = "Kernel Bypass"
+track = "network"
+kind = "raid"
+brief = "Process packets with AF_XDP or DPDK at line rate on a multi queue NIC, and compare against the kernel path."
+skills = ["AF_XDP", "DPDK", "polling"]
+
+# --- Campaign: virtualization -------------------------------------------
+
+[[quest]]
+id = "kvm-vmm"
+title = "KVM Monitor"
+track = "embedded"
+kind = "raid"
+brief = "Write a virtual machine monitor on the KVM API that boots a Linux kernel with a serial console and a virtio block device."
+skills = ["KVM API", "virtio devices", "Linux boot protocol"]
+
+[[quest]]
+id = "hypervisor-bare"
+title = "Bare Metal Hypervisor"
+track = "embedded"
+kind = "raid"
+brief = "Write a type 1 hypervisor that uses Intel VT-x or AMD-V directly from your own kernel to run a guest OS, handling VM exits."
+skills = ["VMX", "EPT", "VM exits"]
+
+[[quest]]
+id = "system-emulator"
+title = "Full System Emulator"
+track = "embedded"
+kind = "raid"
+brief = "Emulate an RV64 machine with an MMU, CLINT, PLIC, UART and virtio, good enough to boot Linux to a shell."
+skills = ["MMU emulation", "device models"]
+
+[[quest]]
+id = "dynamic-recompiler"
+title = "Dynamic Recompiler"
+track = "embedded"
+kind = "raid"
+brief = "Speed up one of your CPU emulators with dynamic binary translation to host code, block caching and invalidation on self modifying code."
+skills = ["binary translation", "code caches"]
+
+[[quest]]
+id = "ps1-emulator"
+title = "32 Bit Console"
+track = "embedded"
+kind = "raid"
+brief = "Emulate a 32 bit era game console (for example the MIPS based PlayStation): CPU, GTE, GPU, DMA and timers, running homebrew demos."
+skills = ["MIPS", "GPU emulation"]
+
+[[quest]]
+id = "fpga-softcore"
+title = "Soft CPU"
+track = "embedded"
+kind = "raid"
+brief = "Design a small RISC-V CPU in an HDL, run it on an FPGA or in Verilator, and compile and run your C programs on it."
+skills = ["hardware design", "Verilator"]
+
+# --- Campaign: data systems ---------------------------------------------
+
+[[quest]]
+id = "sql-engine"
+title = "SQL Engine"
+track = "data"
+kind = "raid"
+brief = "Grow your database into a real SQL engine: joins, aggregates, subqueries, secondary indexes, transactions and recovery, passing a large set of sqllogictest cases."
+skills = ["SQL semantics", "sqllogictest"]
+
+[[quest]]
+id = "postgres-wire"
+title = "Speak PostgreSQL"
+track = "data"
+kind = "dungeon"
+brief = "Implement the PostgreSQL wire protocol in front of your engine so psql and standard drivers can connect."
+skills = ["wire protocols"]
+
+[[quest]]
+id = "distributed-kv"
+title = "Distributed Store"
+track = "data"
+kind = "raid"
+brief = "Build a sharded, replicated key value store on your Raft implementation with rebalancing, and test it with deterministic fault injection."
+skills = ["sharding", "replication", "fault injection"]
+
+[[quest]]
+id = "time-series-db"
+title = "Time Series Database"
+track = "data"
+kind = "raid"
+brief = "Store metrics with Gorilla style compression, downsampling and retention, and answer range queries over billions of points."
+skills = ["Gorilla compression", "retention"]
+
+[[quest]]
+id = "search-engine"
+title = "Search Engine"
+track = "data"
+kind = "raid"
+brief = "Index a large text corpus with an inverted index, compressed posting lists, BM25 ranking and phrase queries, and serve it over HTTP."
+skills = ["inverted indexes", "BM25"]
+
+[[quest]]
+id = "git-implementation"
+title = "Version Control"
+track = "data"
+kind = "raid"
+brief = "Implement enough of git (objects, index, commits, branches, packfiles, and the smart HTTP protocol) to clone a real repository and commit to it."
+skills = ["content addressed storage", "packfiles"]
+
+[[quest]]
+id = "video-codec"
+title = "Video Codec"
+track = "data"
+kind = "raid"
+brief = "Write a simple video codec with motion estimation, a block transform, quantization and entropy coding, and plot quality against bitrate."
+skills = ["motion compensation", "rate distortion"]
+
+# --- Graphics and engines -----------------------------------------------
+
+[[quest]]
+id = "browser-engine"
+title = "Browser Engine"
+track = "graphics"
+kind = "raid"
+brief = "Parse HTML and CSS, build a style tree, compute block and inline layout, and paint real pages from the web into a window."
+skills = ["HTML parsing", "CSS cascade", "layout"]
+
+[[quest]]
+id = "game-engine"
+title = "Game Engine"
+track = "graphics"
+kind = "raid"
+brief = "Build a small 3D engine with a renderer, asset pipeline, ECS, physics, audio and hot reloading of game code, and ship a short game on it."
+skills = ["engine architecture", "hot reload"]
+
+[[quest]]
+id = "gpu-compute"
+title = "GPU Compute"
+track = "graphics"
+kind = "dungeon"
+brief = "Move your path tracer or matrix multiply onto the GPU with compute shaders or CUDA from C, and profile occupancy and memory bandwidth."
+skills = ["GPU programming", "occupancy"]
+
+[[quest]]
+id = "text-shaping"
+title = "Text Layout"
+track = "graphics"
+kind = "raid"
+brief = "Render international text: shape with HarfBuzz or your own simple shaper, bidirectional ordering, line breaking and glyph caching in a texture atlas."
+skills = ["bidi", "line breaking", "glyph atlases"]
+
+[[quest]]
+id = "realtime-gi"
+title = "Real Time Lighting"
+track = "graphics"
+kind = "raid"
+brief = "Add physically based materials, image based lighting and a real time global illumination technique to your GPU renderer."
+skills = ["PBR", "global illumination"]
+
+# --- Performance mastery -------------------------------------------------
+
+[[quest]]
+id = "low-latency-engine"
+title = "Low Latency Engine"
+track = "perf"
+kind = "raid"
+brief = "Build an order matching engine with a lock free input queue, a cache friendly order book and a single threaded core that keeps p99 latency under a few microseconds."
+skills = ["latency engineering", "busy polling", "mechanical sympathy"]
+
+[[quest]]
+id = "vectorized-query"
+title = "Vectorized Execution"
+track = "perf"
+kind = "raid"
+brief = "Execute analytical queries in your columnar engine with SIMD vectorized operators, and beat a row at a time engine by an order of magnitude."
+skills = ["vectorized operators"]
+
+[[quest]]
+id = "perf-regression-lab"
+title = "Performance Lab"
+track = "perf"
+kind = "dungeon"
+brief = "Build continuous benchmarking for one of your big projects: isolated cores, frequency pinning, statistical change detection and alerts on regressions."
+skills = ["noise reduction", "change detection"]
+
+[[quest]]
+id = "compiler-explorer-study"
+title = "Assembly Fluency"
+track = "perf"
+kind = "dungeon"
+brief = "Read the generated assembly of every hot loop in one large project, and land three measurable speedups by restructuring code the optimizer could not."
+skills = ["reading compiler output", "optimization barriers"]
+
+# --- Concurrency mastery -------------------------------------------------
+
+[[quest]]
+id = "concurrent-hash-map"
+title = "Concurrent Hash Map"
+track = "concurrency"
+kind = "raid"
+brief = "Build a concurrent hash map that scales to many cores with lock striping, then a lock free resizable version, and verify it with your model checker."
+skills = ["scalable data structures", "concurrent resizing"]
+
+[[quest]]
+id = "transactional-memory"
+title = "Software Transactional Memory"
+track = "concurrency"
+kind = "raid"
+brief = "Implement word based software transactional memory with versioned locks (TL2 style) and compare it against locks on your data structures."
+skills = ["STM", "versioned locks"]
+
+[[quest]]
+id = "actor-runtime"
+title = "Actor Runtime"
+track = "concurrency"
+kind = "raid"
+brief = "Build an actor runtime with mailboxes, supervision trees and location transparent messaging across machines."
+skills = ["actors", "supervision"]
+
+# --- Tooling mastery -----------------------------------------------------
+
+[[quest]]
+id = "static-analyzer"
+title = "Static Analyzer"
+track = "tooling"
+kind = "raid"
+brief = "Write a static analyzer for C that finds null dereferences, leaks and use after free along paths using abstract interpretation over your compiler's IR."
+skills = ["abstract interpretation", "path sensitivity"]
+
+[[quest]]
+id = "record-replay"
+title = "Record and Replay"
+track = "tooling"
+kind = "raid"
+brief = "Record a program's nondeterminism (system call results, signals, thread schedule) and replay the run exactly, enabling reverse debugging of your own programs."
+skills = ["deterministic replay"]
+
+[[quest]]
+id = "sanitizer-runtime"
+title = "Sanitizer Runtime"
+track = "tooling"
+kind = "raid"
+brief = "Build a data race detector based on vector clocks with compiler instrumentation, and find real races in your concurrent projects."
+skills = ["happens before", "vector clocks"]
+
+[[quest]]
+id = "s-boss-sovereign"
+title = "BOSS: The Sovereign System"
+track = "systems"
+kind = "boss"
+brief = "Bring it all together in your own operating system: built entirely by your own C compiler, linked against your own libc, with your TCP/IP stack, your filesystem, multicore scheduling, and your HTTP server and language runtime serving a site from inside it in a VM."
+skills = ["everything from S-Rank"]
+stretch = "Boot it on real hardware."
