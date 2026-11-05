@@ -30,7 +30,7 @@ Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, p
 
 1. `python3 system.py new <id> --title "<Full Title>"` creates the folder with every file stubbed with `TODO`.
 2. **Plan before writing.** In a scratch file outside the repo, draft: 8 to 14 tracks, the seven rank themes, and a track x rank matrix of quest counts that meets the targets below. Research the field end to end, from absolute zero to its research frontier. Most of the effort belongs here.
-3. Fill `roadmap.toml` (rank themes, tracks). Commit.
+3. Fill `roadmap.toml` (colors, rank themes, tracks). Commit.
 4. Write `quests/E.toml`, run `lint` and `stats`, commit. Repeat for D, C, B, A, S, N, **one commit per rank file**.
 5. Run `stats` and check the "open quests left" line. Add quests to C, B and A until placement at C still leaves about 450 or more. Commit each expansion.
 6. Write `assessment.toml` until `lint` reports no missing gates. Commit.
@@ -49,6 +49,10 @@ title = "The Rust Programming Language"
 subtitle = "From the weakest hunter to national level"
 language = "Rust"
 quest_count = 500
+
+[colors]                 # PDF theme from the field's logo or mascot, 6 digit hex
+paper = "FBF3EC"         # page: very light tint (lightness about 95%), never dark
+accent = "B7410E"        # headings, frames, tags: a darker brand color, readable as text on paper
 
 [rank.E]                 # all seven: E D C B A S N
 theme = "Awakening"      # short evocative name for the gate
@@ -128,7 +132,8 @@ A gate question must be instant for someone who could clear every quest of that 
 ## Style rules (enforced by lint where possible)
 
 - **No en dashes or em dashes anywhere**: TOML, LaTeX, Markdown, commit messages. Use a hyphen, comma, colon or a new sentence. `lint` rejects them, and `TODO` placeholders.
-- Go easy on color. Never add colors: the palette is system blue, elite purple (S and N), danger red (bosses), gold (XP). New sprites go in `assets/latex/pqsprites.tex` (palette letters documented there).
+- Go easy on color. Never add colors: the palette is the roadmap's accent (`[colors]`), elite purple (S and N), danger red (bosses), gold (XP). Panels, rules and sprite shades are mixed from `paper` and `accent` automatically, so a roadmap sets only those two. If the brand color is too light to read (a yellow), use its dark partner as accent and the brand color as the paper tint. Avoid red, purple and gold accents: they clash with bosses, elite ranks and XP. New sprites go in `assets/latex/pqsprites.tex` (palette letters documented there).
+- Fonts are shared: Inter for body text, Plex Mono for code (`backticks` in briefs render as code), pixel fonts for headings and labels. Do not add fonts per roadmap.
 - Anything a second roadmap could reuse belongs in `assets/`.
 - Keep docs separate and focused. Do not pad READMEs.
 
