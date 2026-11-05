@@ -32,7 +32,13 @@ def window(title: str, lines: list[str], color: str = "blue") -> str:
     w = width()
     top = "╔═[ " + title + " ]" + "═" * max(0, w - len(title) - 7) + "╗"
     out = [c(top, color)]
+    fitted = []
     for line in lines:
+        if len(_strip(line)) > w - 4 and _strip(line) == line:
+            fitted += textwrap.wrap(line, w - 4) or [""]
+        else:
+            fitted.append(line)
+    for line in fitted:
         plain = _strip(line)
         pad = max(0, w - 4 - len(plain))
         out.append(c("║ ", color) + line + " " * pad + c(" ║", color))
