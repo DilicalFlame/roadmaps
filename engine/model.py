@@ -120,6 +120,7 @@ class Roadmap:
     ranks: dict[str, RankInfo]
     quests: list[Quest]
     questions: list[Question]
+    colors: dict[str, str] = field(default_factory=dict)
 
     @property
     def track_by_id(self) -> dict[str, Track]:
@@ -235,6 +236,7 @@ def load(roadmap_id: str) -> Roadmap:
         ranks=ranks,
         quests=quests,
         questions=questions,
+        colors={k: str(v).lstrip("#").upper() for k, v in meta.get("colors", {}).items()},
     )
 
 
@@ -262,6 +264,14 @@ def lint(rm: Roadmap) -> list[str]:
     for r in RANKS:
         if r.code not in rm.ranks:
             problems.append(f"roadmap.toml: missing [rank.{r.code}] section")
+    for key in ("paper", "accent"):
+        if key not in rm.colors:
+            problems.append(f"roadmap.toml: missing [colors] {key}, a 6 digit hex like \"F2F5FA\"")
+    for key, value in rm.colors.items():
+        if key not in ("paper", "accent"):
+            problems.append(f"roadmap.toml: unknown [colors] key '{key}', only paper and accent")
+        elif len(value) != 6 or any(c not in "0123456789ABCDEF" for c in value):
+            problems.append(f"roadmap.toml: [colors] {key} = '{value}' is not a 6 digit hex color")
 
     seen: dict[str, Quest] = {}
     for q in rm.quests:

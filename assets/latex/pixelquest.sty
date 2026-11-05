@@ -3,15 +3,20 @@
 %
 % Usage (XeLaTeX or LuaLaTeX):
 %   \def\pqAssets{../../../assets}   % path to the assets folder, no trailing slash
-%   \usepackage[dark]{pixelquest}    % or [light] for printing
+%   \def\pqPaperHex{F2F5FA}          % optional: page tint for this roadmap
+%   \def\pqAccentHex{34489C}         % optional: system accent for this roadmap
+%   \usepackage{pixelquest}          % light by default, [dark] for screens
 %
 % Colors are tokens defined once below. Keep the palette small: one system
-% accent, one elite accent for S and N, red for bosses, gold for XP.
+% accent (per roadmap), one elite accent for S and N, red for bosses, gold
+% for XP. Panels, rules and sprite shades are mixed from paper and accent,
+% so a roadmap only ever sets those two.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{pixelquest}[2026/11/05 Pixel leveling theme]
 
 \newif\ifpq@light
+\pq@lighttrue
 \DeclareOption{light}{\pq@lighttrue}
 \DeclareOption{dark}{\pq@lightfalse}
 \ProcessOptions\relax
@@ -38,17 +43,19 @@
 % Color tokens
 
 \ifpq@light
-  \definecolor{pqBg}{HTML}{FFFFFF}
-  \definecolor{pqPanel}{HTML}{F3F5FA}
-  \definecolor{pqLine}{HTML}{C9D1E3}
-  \definecolor{pqInk}{HTML}{1B2233}
-  \definecolor{pqBright}{HTML}{000000}
-  \definecolor{pqDim}{HTML}{5B6782}
-  \definecolor{pqSys}{HTML}{0077C8}
+  \providecommand\pqPaperHex{F7F8FB}
+  \providecommand\pqAccentHex{0077C8}
+  \definecolor{pqBg}{HTML}{\pqPaperHex}
+  \definecolor{pqSys}{HTML}{\pqAccentHex}
+  \definecolor{pqInk}{HTML}{1F2430}
+  \definecolor{pqBright}{HTML}{0E1118}
+  \definecolor{pqDim}{HTML}{5E6575}
+  \colorlet{pqPanel}{pqSys!5!white}
+  \colorlet{pqLine}{pqSys!22!pqBg}
+  \colorlet{pqShade}{pqSys!45!pqBg}
   \definecolor{pqElite}{HTML}{6D4AE0}
-  \definecolor{pqDanger}{HTML}{D7263D}
-  \definecolor{pqGold}{HTML}{B07A00}
-  \definecolor{pqShade}{HTML}{8FA0C2}
+  \definecolor{pqDanger}{HTML}{C8283C}
+  \definecolor{pqGold}{HTML}{A06A00}
   \definecolor{pqDark}{HTML}{1B2233}
 \else
   \definecolor{pqBg}{HTML}{0B0F1C}
@@ -77,11 +84,13 @@
 % ---------------------------------------------------------------------------
 % Fonts
 
-\setmainfont{IBMPlexMono-Regular.ttf}[
-  Path=\pqAssets/fonts/ibm-plex-mono/,
-  BoldFont=IBMPlexMono-Bold.ttf,
-  ItalicFont=IBMPlexMono-Italic.ttf,
-  Ligatures=NoCommon]
+% Body text is Inter, a sans designed for reading on screens. Pixel fonts
+% stay for headings and labels, Plex Mono for code.
+\setmainfont{Inter-Regular.otf}[
+  Path=\pqAssets/fonts/inter/,
+  BoldFont=Inter-Bold.otf,
+  ItalicFont=Inter-Italic.otf,
+  BoldItalicFont=Inter-BoldItalic.otf]
 \setmonofont{IBMPlexMono-Regular.ttf}[
   Path=\pqAssets/fonts/ibm-plex-mono/,
   BoldFont=IBMPlexMono-Bold.ttf]
@@ -89,9 +98,9 @@
 \newfontfamily\pqLabel{Silkscreen-Regular.ttf}[
   Path=\pqAssets/fonts/silkscreen/,
   BoldFont=Silkscreen-Bold.ttf]
-\newfontfamily\pqSemi{IBMPlexMono-SemiBold.ttf}[Path=\pqAssets/fonts/ibm-plex-mono/]
+\newfontfamily\pqSemi{Inter-SemiBold.otf}[Path=\pqAssets/fonts/inter/]
 
-\renewcommand\normalsize{\fontsize{9.2pt}{12.6pt}\selectfont}
+\renewcommand\normalsize{\fontsize{9.5pt}{13.4pt}\selectfont}
 \normalsize
 \setlength\parindent{0pt}
 \setlength\parskip{4pt}
@@ -256,6 +265,8 @@
 
 \newcommand\pqTag[1]{{\pqLabel\footnotesize\color{pqAccent}#1}}
 \newcommand\pqDimText[1]{{\color{pqDim}#1}}
+% Inline code from `backticks` in quest text
+\newcommand\pqCode[1]{{\ttfamily\fontsize{0.94em}{1em}\selectfont\color{pqBright}#1}}
 \newcommand\pqXP[1]{{\pqLabel\bfseries\color{pqGold}+#1 XP}}
 \newcommand\pqSep{\hspace{0.45em}{\color{pqLine}\rule[0.2ex]{2.2pt}{2.2pt}}\hspace{0.45em}}
 
@@ -355,7 +366,7 @@
 \newenvironment{pqQuest}[7]{%
   \par\needspace{5\baselineskip}\noindent
   \pq@iconcolumn{#1}{#2}{#7}{1.25pt}%
-  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}
+  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}\raggedright
   \pq@questhead{#1}{#3}{#4}{#5}{#6}%
 }{%
   \end{minipage}\par\pqRule}
@@ -365,7 +376,7 @@
   \begingroup\colorlet{pqAccent}{pqDanger}%
   \pqBossWindow[BOSS \##2]%
   \noindent\pq@iconcolumn{#1}{#2}{#7}{1.7pt}%
-  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}
+  \begin{minipage}[t]{\linewidth-\pqIconCol}\vspace{0pt}\raggedright
   \pq@questhead{#1}{#3}{#4}{#5}{#6}%
 }{%
   \end{minipage}\endpqBossWindow\endgroup\vspace{6pt}}

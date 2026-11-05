@@ -31,6 +31,10 @@ title = "The C Programming Language"
 subtitle = "From the weakest hunter to national level"
 quest_count = 500
 
+[colors]
+paper = "F1F4F9"         # page tint for the PDFs, very light
+accent = "34489C"        # headings, frames and tags, dark enough to read on paper
+
 [rank.E]
 theme = "Awakening"
 summary = "What this rank covers, one or two sentences."
@@ -45,6 +49,8 @@ precheck = "Have you ...?"   # yes or no question that opens the track in the as
 ```
 
 All seven `[rank.X]` sections are required.
+
+`[colors]` themes the PDFs after the field, usually its logo: C is steel blue on a cool white, Rust is rust orange on cream, JavaScript is charcoal on a pale yellow. Both keys are 6 digit hex values and `lint` checks them. Everything else (panels, rules, sprite shades) is mixed from these two.
 
 ## Quests
 
@@ -85,7 +91,7 @@ A gate question should be instant for someone who could clear every quest of tha
 ## Style rules
 
 - **No en dashes or em dashes**, anywhere: catalog, chapters, docs, commit messages. Use a hyphen, comma, colon or a new sentence. `lint` rejects them, and the LaTeX renderer splits `--` so it never becomes a dash.
-- **Go easy on color.** The palette is system blue, elite purple (S and N), danger red (bosses) and gold (XP), plus neutrals. All colors are tokens in `assets/latex/pixelquest.sty`. Do not add new ones for decoration.
+- **Go easy on color.** The palette is the roadmap accent from `[colors]`, elite purple (S and N), danger red (bosses) and gold (XP), plus neutrals. All colors are tokens in `assets/latex/pixelquest.sty`. Do not add new ones for decoration, and pick an accent that is not red, purple or gold.
 - **Pixel art is shared.** New sprites go in `assets/latex/pqsprites.tex` using the palette letters documented at its top.
 
 ## Checklist

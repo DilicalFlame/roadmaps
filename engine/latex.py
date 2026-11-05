@@ -41,12 +41,20 @@ _TEX_ESCAPES = {
 }
 
 
-def tex(text: str) -> str:
-    """Escape plain text for LaTeX. Double hyphens are split so they never become dashes."""
+def _escape(text: str) -> str:
     out = "".join(_TEX_ESCAPES.get(ch, ch) for ch in text)
     while "--" in out:
         out = out.replace("--", "-{}-")
     return out
+
+
+def tex(text: str) -> str:
+    """Escape plain text for LaTeX. Double hyphens are split so they never become dashes.
+    Spans in `backticks` are set as code, in the mono font."""
+    parts = text.split("`")
+    if len(parts) % 2 == 0:  # unbalanced backtick: keep it literal
+        return _escape(text)
+    return "".join(_escape(p) if i % 2 == 0 else rf"\pqCode{{{_escape(p)}}}" for i, p in enumerate(parts))
 
 
 def _accent(rank: str) -> str:
@@ -63,6 +71,7 @@ def _preamble(rm: Roadmap, theme: str, title: str) -> str:
         [
             r"\documentclass{article}",
             rf"\def\pqAssets{{{assets}}}",
+            *(rf"\def\pq{name}Hex{{{rm.colors[key]}}}" for key, name in (("paper", "Paper"), ("accent", "Accent")) if key in rm.colors),
             rf"\usepackage[{theme}]{{pixelquest}}",
             rf"\hypersetup{{pdftitle={{{tex(title)}}}, pdfauthor={{The System}}}}",
             rf"\renewcommand\pqRunningTitle{{{tex(rm.title.upper())}}}",
@@ -355,7 +364,7 @@ def _compile(rm: Roadmap, tex_path: Path) -> bool:
 
 
 def build(rm: Roadmap, ranks=None, profile: Profile | None = None, log: Path | None = None,
-          count: int = 500, compile_pdf: bool = True, hunter_only: bool = False, theme: str = "dark") -> int:
+          count: int = 500, compile_pdf: bool = True, hunter_only: bool = False, theme: str = "light") -> int:
     from . import markdown
 
     rm.build_dir.mkdir(parents=True, exist_ok=True)
