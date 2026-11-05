@@ -1,0 +1,102 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>      start a quest in playground.c (the old playground is stashed first)
+#   ./q save [-f]            archive playground.c to quests/<rank>/<id>.c and reset it
+#   ./q load <rank>/<id>     copy an archived quest back into playground.c to keep working on it
+#   ./q run <rank>/<id> [args...]   build and run an archived quest without touching playground.c
+#   ./q play [args...]       build and run playground.c
+#   ./q list                 list archived quests
+#   ./q stash                list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` copies the
+# quest brief into the playground header:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground.c
+TEMPLATE=templates/playground.c
+ROADMAP_ID=${ROADMAP_ID:-c}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() {   # prints rank/id from the "Quest:" header line, or "none"
+    sed -n 's/^ \* Quest: *\([^ ]*\).*/\1/p' "$1" 2>/dev/null | head -n 1
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY" ] || return 0
+    cmp -s "$PLAY" "$TEMPLATE" && return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && cmp -s "$PLAY" "quests/$q.c"; then return 0; fi
+    mkdir -p .stash
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -).c"
+    cp "$PLAY" "$dest"
+    echo "q: stashed the previous playground in $dest"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -eq 2 ] || die "usage: ./q new <rank> <quest-id>   (for example: ./q new e awakening)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2
+    [ -f "quests/$rank/$id.c" ] && die "quests/$rank/$id.c already exists. Use ./q load $rank/$id"
+    stash
+    {
+        echo "/*"
+        echo " * Quest: $rank/$id"
+        echo " * Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo " *"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's/^/ * /' || true
+        fi
+        echo " */"
+        sed '1,/\*\//d' "$TEMPLATE"
+    } > "$PLAY"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    [ -f "$PLAY" ] || die "no playground.c to save"
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "playground.c has no 'Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest="quests/$q.c"
+    if [ -f "$dest" ] && [ $force -eq 0 ] && ! cmp -s "$PLAY" "$dest"; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    mkdir -p "$(dirname "$dest")"
+    cp "$PLAY" "$dest"
+    cp "$TEMPLATE" "$PLAY"
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="quests/${1%.c}.c"
+    [ -f "$src" ] || die "no such quest: $src"
+    stash
+    cp "$src" "$PLAY"
+    echo "q: loaded $src into playground.c"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="quests/${1%.c}.c"; shift
+    [ -f "$src" ] || die "no such quest: $src"
+    exec make --no-print-directory run Q="$src" ARGS="$*"
+    ;;
+play)
+    exec make --no-print-directory play ARGS="$*"
+    ;;
+list)
+    find quests -name '*.c' | sed 's|^quests/||; s|\.c$||' | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac
