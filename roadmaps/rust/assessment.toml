@@ -1,0 +1,1099 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+# Run `python3 system.py lint rust` to see which gates still need questions.
+
+# E gate
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this program print?"
+code = '''
+let x = 5;
+let x = x * 2;
+{
+    let x = x + 1;
+    println!("{x}");
+}
+println!("{x}");
+'''
+options = ["11, then 10", "11, then 11", "10, then 10", "It does not compile: x is immutable"]
+answer = 1
+explain = "Each let creates a new binding; the inner shadow ends with its block."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What is the value of m?"
+code = '''
+let n: u8 = 255;
+let m = n.checked_add(1);
+'''
+options = ["Some(0)", "None", "Some(256)", "The program panics"]
+answer = 2
+explain = "checked_add returns None on overflow instead of wrapping or panicking."
+
+[[question]]
+track = "own"
+gate = "E"
+prompt = "What happens when you compile this?"
+code = '''
+let s1 = String::from("hi");
+let s2 = s1;
+println!("{s1} {s2}");
+'''
+options = ["It prints hi hi", "It prints an empty string, then hi", "A compile error: borrow of moved value s1", "It compiles but panics at runtime"]
+answer = 3
+explain = "Assigning a String moves it; s1 can no longer be used."
+
+[[question]]
+track = "own"
+gate = "E"
+prompt = "How many mutable references to the same String can be alive at the same time?"
+options = ["Two", "Any number, as long as they are in one function", "None: a String can never be borrowed mutably", "One, and no shared references alongside it"]
+answer = 4
+explain = "The borrow rules allow one &mut or any number of &, never both."
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "What do you need so that println!(\"{:?}\", p) compiles for your own struct Point?"
+options = ["#[derive(Debug)] on Point (or a manual impl of Debug)", "An impl of Display for Point", "#[derive(Clone)] on Point", "Nothing: every struct can be printed with {:?}"]
+answer = 1
+explain = "{:?} uses the Debug trait."
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "You wrote impl From<Celsius> for Fahrenheit. Which line now also compiles without more code?"
+options = ["let c: Celsius = f.into();", "let f: Fahrenheit = c.into();", "let c = Celsius::from(f);", "let f = Fahrenheit::new(c);"]
+answer = 2
+explain = "Into is implemented automatically for every From impl."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+let mut v = vec![1, 2, 3];
+v.push(4);
+v.remove(0);
+println!("{:?}", v);
+'''
+options = ["[1, 2, 3]", "[4, 2, 3]", "[2, 3, 4]", "[1, 2, 3, 4]"]
+answer = 3
+explain = "push appends 4, remove(0) shifts everything left."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What is x?"
+code = '''
+let v = vec![10, 20, 30];
+let x = v.get(5);
+'''
+options = ["The program panics with index out of bounds", "Some(0)", "A compile error", "None"]
+answer = 4
+explain = "get returns an Option; only v[5] would panic."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command finds type and borrow errors fastest, without producing a binary?"
+options = ["cargo check", "cargo build", "cargo run", "cargo test --no-run"]
+answer = 1
+explain = "cargo check skips code generation."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Where does cargo build --release put the binary of a crate named app?"
+options = ["target/debug/app", "target/release/app", "bin/app", "~/.cargo/bin/app"]
+answer = 2
+explain = "Release builds go to target/release, debug builds to target/debug."
+
+[[question]]
+track = "systems"
+gate = "E"
+prompt = "What does std::env::args().next() usually return?"
+options = ["The first argument typed after the program name", "Always None", "The path or name the program was started with", "The current working directory"]
+answer = 3
+explain = "The first element of args is the program itself."
+
+[[question]]
+track = "systems"
+gate = "E"
+prompt = "What does fs::read_to_string(\"missing.txt\") return when the file does not exist?"
+options = ["Ok with an empty String", "It panics", "Ok(None)", "An Err holding an io::Error of kind NotFound"]
+answer = 4
+explain = "File system functions report failures through io::Result."
+
+[[question]]
+track = "graphics"
+gate = "E"
+prompt = "In a plain text PPM file (P3), what comes right after the P3 magic number?"
+options = ["The width and height, then the maximum color value", "The maximum color value only", "The RGB values of the first pixel", "The file size in bytes"]
+answer = 1
+explain = "The header is P3, width, height, maxval, then pixel triples."
+
+[[question]]
+track = "graphics"
+gate = "E"
+prompt = "What does printing the escape sequence \\x1b[31m do in most terminals?"
+options = ["Clears the screen", "Sets the foreground color to red", "Moves the cursor up 31 lines", "Turns on bold text"]
+answer = 2
+explain = "SGR code 31 selects a red foreground."
+
+# D gate
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "MyError implements From<ParseIntError>. What does the ? do when parse fails?"
+code = '''
+fn parse(s: &str) -> Result<i32, MyError> {
+    let n: i32 = s.trim().parse()?;
+    Ok(n * 2)
+}
+'''
+options = ["Panics with the parse error", "Fails to compile because the error types differ", "Converts the ParseIntError into MyError with From and returns it early", "Returns Ok(0)"]
+answer = 3
+explain = "? calls From::from on the error before returning."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does f(&[1, 2]) return?"
+code = '''
+fn f(v: &[i32]) -> &'static str {
+    match v {
+        [] => "empty",
+        [_] => "one",
+        [_, .., _] => "many",
+    }
+}
+'''
+options = ["\"one\"", "\"empty\"", "It does not compile: the match is not exhaustive", "\"many\""]
+answer = 4
+explain = "[_, .., _] matches any slice of length two or more."
+
+[[question]]
+track = "own"
+gate = "D"
+prompt = "How does lifetime elision handle this signature?"
+code = '''
+fn pick(a: &str, b: &str) -> &str
+'''
+options = ["It does not apply: there are two input lifetimes, so the code fails to compile", "The output is tied to a", "The output is tied to b", "The output gets 'static"]
+answer = 1
+explain = "Elision only picks the output lifetime from a single input or from &self."
+
+[[question]]
+track = "own"
+gate = "D"
+prompt = "Noisy prints its name when dropped. What is printed when main ends?"
+code = '''
+fn main() {
+    let _a = Noisy("a");
+    let _b = Noisy("b");
+}
+'''
+options = ["a, then b", "b, then a", "Nothing: locals are not dropped at the end of main", "The order is unspecified"]
+answer = 2
+explain = "Locals are dropped in reverse order of declaration."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "A closure moves a captured String out of itself when it is called. Which traits does it implement?"
+options = ["Fn, FnMut and FnOnce", "FnMut and FnOnce", "Only FnOnce", "Only Fn"]
+answer = 3
+explain = "Moving out of a capture means it can run only once."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What is r?"
+code = '''
+let r: Result<Vec<i32>, _> = ["1", "x", "3"]
+    .iter()
+    .map(|s| s.parse::<i32>())
+    .collect();
+'''
+options = ["Ok(vec![1, 3])", "Ok(vec![1, 0, 3])", "A compile error: collect cannot build a Result", "An Err with the error for \"x\""]
+answer = 4
+explain = "Collecting into Result stops at the first Err."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "What does pop return?"
+code = '''
+let mut h = std::collections::BinaryHeap::from(vec![3, 1, 4, 1, 5]);
+let top = h.pop();
+'''
+options = ["Some(5)", "Some(1)", "Some(3)", "5"]
+answer = 1
+explain = "BinaryHeap is a max heap and pop returns an Option."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "How does this sort people?"
+code = '''
+people.sort_by_key(|p| std::cmp::Reverse(p.age));
+'''
+options = ["By age ascending", "By age descending, keeping the original order of equal ages", "By age descending, in any order for equal ages", "It does not compile: Reverse is not a key"]
+answer = 2
+explain = "Reverse flips the order and sort_by_key is stable."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "What can an integration test in the tests/ folder use from your library crate?"
+options = ["Every private function", "Only items marked #[cfg(test)]", "Only its public API, like any other crate", "Nothing: integration tests only run the binary"]
+answer = 3
+explain = "Each file in tests/ is compiled as a separate crate."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Which command runs only the tests marked #[ignore]?"
+options = ["cargo test --ignored", "cargo test -- --include-ignored", "cargo test --all-targets", "cargo test -- --ignored"]
+answer = 4
+explain = "--ignored is a flag of the test binary, after --; --include-ignored runs all."
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "What happens to the child's standard output with Command::new(\"ls\").output()?"
+options = ["It is captured into Output.stdout as a Vec<u8>", "It is printed to your terminal", "It is discarded", "It is captured as a String"]
+answer = 1
+explain = "output() captures stdout and stderr by default."
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "What does Path::new(\"/tmp/archive.tar.gz\").extension() return?"
+options = ["Some(\"tar.gz\")", "Some(\"gz\")", "Some(\".gz\")", "None"]
+answer = 2
+explain = "The extension is the part after the last dot of the file name."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "What does TcpListener::bind(\"127.0.0.1:0\") do?"
+options = ["Fails because port 0 is invalid", "Binds to port 80", "Binds to a free port picked by the OS, readable with local_addr", "Binds to every port"]
+answer = 3
+explain = "Port 0 asks the OS for any free port."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "What does UdpSocket::send_to guarantee?"
+options = ["Delivery but not ordering", "Delivery and ordering", "Delivery, when the socket is connected", "Nothing about delivery or ordering"]
+answer = 4
+explain = "UDP datagrams can be lost, duplicated or reordered."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "Why does this fail to compile?"
+code = '''
+let v = vec![1, 2, 3];
+let h = std::thread::spawn(|| println!("{}", v.len()));
+h.join().unwrap();
+'''
+options = ["The closure borrows v but the thread may outlive the function: it needs move", "Vec is not Send", "println! cannot be used in threads", "join must be called before spawn"]
+answer = 1
+explain = "thread::spawn requires a 'static closure."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "When does rx.recv() on an mpsc channel return Err?"
+options = ["Whenever the channel is empty", "When every Sender has been dropped and the channel is empty", "After a timeout of one second", "Never: it blocks forever"]
+answer = 2
+explain = "recv blocks until a message arrives or all senders are gone."
+
+[[question]]
+track = "macros"
+gate = "D"
+prompt = "Which fragment specifier accepts a + b * 2 as a single macro argument?"
+options = ["$x:ident", "$x:ty", "$x:expr", "$x:literal"]
+answer = 3
+explain = "expr matches any expression."
+
+[[question]]
+track = "macros"
+gate = "D"
+prompt = "What does sq!(1 + 2) evaluate to?"
+code = '''
+macro_rules! sq {
+    ($x:expr) => { $x * $x };
+}
+'''
+options = ["5", "7", "It does not compile", "9"]
+answer = 4
+explain = "An expr fragment stays one expression, unlike textual substitution."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "With expr = term (('+' or '-') term)* evaluated left to right, what is 2 - 3 - 4?"
+options = ["-5", "3", "1", "-9"]
+answer = 1
+explain = "The loop makes subtraction left associative: (2 - 3) - 4."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "What is the value of the RPN expression 3 4 + 2 * ?"
+options = ["11", "14", "10", "24"]
+answer = 2
+explain = "(3 + 4) * 2."
+
+[[question]]
+track = "graphics"
+gate = "D"
+prompt = "What does Bresenham's line algorithm avoid?"
+options = ["Drawing diagonal lines", "Clipping", "Floating point math: it steps with an integer error term", "Any branching"]
+answer = 3
+explain = "It accumulates an integer error to decide each step."
+
+[[question]]
+track = "graphics"
+gate = "D"
+prompt = "What changes when crossterm enables raw mode?"
+options = ["Colors become available", "The screen is cleared", "The mouse is captured", "Keys arrive one at a time with no line buffering or echo"]
+answer = 4
+explain = "Raw mode turns off the terminal's line discipline."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Why are timings from a debug build misleading?"
+options = ["Optimizations are off and extra checks like overflow checks are on", "Debug builds run on one core", "The timer is less precise in debug builds", "Debug builds use a different allocator"]
+answer = 1
+explain = "Debug uses opt-level 0 and debug assertions."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "You call Vec::with_capacity(n) and then push exactly n items. How many reallocations happen?"
+options = ["About log2(n)", "Zero", "n", "Exactly one"]
+answer = 2
+explain = "The capacity is already large enough."
+
+# C gate
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does #[from] on this thiserror variant generate?"
+code = '''
+#[derive(Debug, thiserror::Error)]
+enum AppError {
+    #[error("io failed")]
+    Io(#[from] std::io::Error),
+}
+'''
+options = ["Only the Display message", "A Deref to io::Error", "impl From<io::Error> for AppError, and the io::Error as source", "Nothing beyond Debug"]
+answer = 3
+explain = "#[from] adds a From impl and marks the field as the source."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "Crate x has #[non_exhaustive] pub enum E { A, B }. Another crate matches on E with arms for E::A and E::B only. What happens?"
+options = ["It compiles; a new variant would panic at runtime", "It compiles with a warning only", "It compiles because every variant is listed", "A compile error: a wildcard arm is required"]
+answer = 4
+explain = "Outside the defining crate, non_exhaustive enums need a catch all arm."
+
+[[question]]
+track = "own"
+gate = "C"
+prompt = "What happens?"
+code = '''
+let c = std::cell::RefCell::new(5);
+let a = c.borrow_mut();
+let b = c.borrow_mut();
+'''
+options = ["A panic at runtime: already mutably borrowed", "A compile error", "It works: b waits for a", "A deadlock"]
+answer = 1
+explain = "RefCell checks borrows at runtime and panics on conflicts."
+
+[[question]]
+track = "own"
+gate = "C"
+prompt = "On a 64 bit target, what are size_of::<Option<Box<u64>>>() and size_of::<Box<u64>>()?"
+options = ["16 and 8", "8 and 8", "9 and 8", "8 and 16"]
+answer = 2
+explain = "Box is never null, so None uses the null niche."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "Which method makes trait Shape impossible to use as dyn Shape?"
+options = ["fn area(&self) -> f64", "fn name(&self) -> &str", "fn same<T: Shape>(&self, other: &T) -> bool", "fn boxed_area(self: Box<Self>) -> f64"]
+answer = 3
+explain = "Generic methods cannot be put in a vtable."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "You have impl<T: Display> Summary for T {}. What happens when you add impl Summary for MyType {} where MyType: Display?"
+options = ["The more specific impl wins", "The blanket impl wins", "It works only if MyType is defined in the same crate", "A compile error: conflicting implementations"]
+answer = 4
+explain = "Coherence forbids overlapping impls; specialization is unstable."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Why do Dijkstra implementations push Reverse((dist, node)) into a BinaryHeap?"
+options = ["BinaryHeap is a max heap, and Reverse makes it pop the smallest distance first", "Reverse removes duplicate entries", "It makes the heap stable", "It is needed for Ord on tuples"]
+answer = 1
+explain = "Reverse flips the ordering."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "What is the amortized cost per operation of union find with path compression and union by rank?"
+options = ["O(log n)", "The inverse Ackermann function, effectively constant", "O(1) in the worst case", "O(sqrt n)"]
+answer = 2
+explain = "Tarjan's analysis gives alpha(n)."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Crate A enables feature json of crate C; crate B depends on C without it. Both are in your dependency graph. What does B see?"
+options = ["C built without json", "Two copies of C", "C built with json enabled: features are unified and additive", "A resolver error"]
+answer = 3
+explain = "Cargo builds one copy with the union of features."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "How many Cargo.lock files does a workspace with five member crates have?"
+options = ["Five, one per member", "One per binary crate", "None until you publish", "One, at the workspace root"]
+answer = 4
+explain = "Workspace members share a lock file and target directory."
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "Why write a new file to a temporary path in the same directory and then rename it over the old one?"
+options = ["Rename within one file system is atomic: readers see the old or the new file, never half", "Rename is faster than write", "Temporary files are never cached", "It avoids needing write permission"]
+answer = 1
+explain = "rename replaces the directory entry atomically."
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "A library calls log::info! but the application never installs a logger. What happens?"
+options = ["They are printed to stderr", "The messages are discarded", "The program panics", "It does not compile"]
+answer = 2
+explain = "Without a logger the log facade is a no-op."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "How does an HTTP/1.1 body with Transfer-Encoding: chunked signal its end?"
+options = ["Closing the connection", "A Content-Length header at the end", "A chunk of size zero", "A blank line after every chunk"]
+answer = 3
+explain = "The last chunk has size 0, followed by optional trailers."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "Why can a single read on a TcpStream return half a message or two messages?"
+options = ["The kernel is buggy", "Nagle's algorithm only", "Only UDP preserves bytes", "TCP is a byte stream with no message boundaries"]
+answer = 4
+explain = "Framing must be done by your protocol."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "Why is Rc<T> not Send?"
+options = ["Its reference count is not atomic, so clones on two threads would race", "It is too large to move", "It has a Drop impl", "It holds a raw pointer, and raw pointers can never cross threads"]
+answer = 1
+explain = "Arc uses atomic counts for that reason."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "Why is Condvar::wait called in a loop that rechecks the condition?"
+options = ["wait returns immediately the first time", "Spurious wakeups, and another thread may change the state first", "To release the mutex", "The loop is only for style"]
+answer = 2
+explain = "A wakeup does not mean the condition holds."
+
+[[question]]
+track = "unsafe"
+gate = "C"
+prompt = "Which of these needs an unsafe block?"
+options = ["Creating a raw pointer from a reference", "Comparing two raw pointers", "Dereferencing a raw pointer", "Casting a raw pointer to usize"]
+answer = 3
+explain = "Only the dereference can touch invalid memory."
+
+[[question]]
+track = "unsafe"
+gate = "C"
+prompt = "What is size_of::<S>() on a typical 64 bit target?"
+code = '''
+#[repr(C)]
+struct S { a: u8, b: u32, c: u8 }
+'''
+options = ["6", "8", "9", "12"]
+answer = 4
+explain = "repr(C) keeps field order: 1, 3 padding, 4, 1, 3 padding."
+
+[[question]]
+track = "macros"
+gate = "C"
+prompt = "Why do exported macros write $crate::path::to::item?"
+options = ["So the path resolves to the defining crate whatever the caller imported or renamed", "To make the macro faster", "Because macros cannot use use statements", "It is required for hygiene of local variables"]
+answer = 1
+explain = "$crate expands to the crate where the macro is defined."
+
+[[question]]
+track = "macros"
+gate = "C"
+prompt = "What does printing cargo:rerun-if-changed=data.csv from build.rs do?"
+options = ["Copies data.csv into the target directory", "Reruns the build script only when data.csv changes", "Rebuilds the crate on every change to any file", "Embeds data.csv into the binary"]
+answer = 2
+explain = "Without it, Cargo reruns the script on any package file change."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "In a Pratt parser with left and right binding powers per operator, how do you make ^ right associative?"
+options = ["Give it a right binding power higher than its left", "Make both powers equal", "Give it a right binding power lower than its left binding power", "Parse it in a separate pass"]
+answer = 3
+explain = "A lower right power lets the next ^ bind first."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "How does a Thompson NFA simulation behave on a pathological pattern like (a*)*b against aaaaaaaaaaaa?"
+options = ["Exponential, like backtracking", "It never terminates", "It needs a DFA with exponential states first", "Linear in the input length times the NFA size"]
+answer = 4
+explain = "It tracks the set of states at once, no backtracking."
+
+[[question]]
+track = "embedded"
+gate = "C"
+prompt = "What must a no_std binary define that std normally provides?"
+options = ["A #[panic_handler] function", "A global allocator in every case", "A function called main", "An implementation of std::io"]
+answer = 1
+explain = "Without std, the binary decides what a panic does."
+
+[[question]]
+track = "embedded"
+gate = "C"
+prompt = "What does the alloc crate add on top of core?"
+options = ["Threads", "Heap types such as Box, Vec and String, given a global allocator", "Files and sockets", "Floating point math"]
+answer = 2
+explain = "alloc needs an allocator but no operating system."
+
+[[question]]
+track = "graphics"
+gate = "C"
+prompt = "What is the range of one sample in 16 bit PCM WAV audio?"
+options = ["0 to 65535, unsigned", "-1.0 to 1.0 floats", "-32768 to 32767, signed little endian", "0 to 255"]
+answer = 3
+explain = "16 bit PCM samples are signed."
+
+[[question]]
+track = "graphics"
+gate = "C"
+prompt = "What is the standard alpha blending formula for drawing src over dst with alpha a?"
+options = ["src + dst * a", "src * dst", "max(src, dst) * a", "src * a + dst * (1 - a)"]
+answer = 4
+explain = "This is the over operator for non premultiplied color."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why is summing a large row major 2D array by columns slower than by rows?"
+options = ["Strided access wastes cache lines and defeats the prefetcher", "Columns are bounds checked twice", "The compiler cannot vectorize additions", "Column sums overflow"]
+answer = 1
+explain = "Rows are contiguous in memory."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Which hasher does std HashMap use by default, and why?"
+options = ["FxHash, for speed", "SipHash 1-3, to resist hash flooding attacks", "The identity hash, for integers", "MurmurHash3, for distribution"]
+answer = 2
+explain = "Keyed SipHash protects against HashDoS."
+
+# B gate
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "With panic = \"abort\" in the profile, what does catch_unwind do when the closure panics?"
+options = ["It returns Err as usual", "It returns Ok", "Nothing can be caught: the process aborts", "It restarts the closure"]
+answer = 3
+explain = "abort strategy never unwinds."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What is \"e\\u{301}\".chars().count(), where U+0301 is a combining acute accent?"
+options = ["1", "3", "4", "2"]
+answer = 4
+explain = "Two code points form one grapheme cluster."
+
+[[question]]
+track = "own"
+gate = "B"
+prompt = "Why does this fail to compile?"
+code = '''
+fn assign<'a>(r: &mut &'a str, s: &'a str) { *r = s; }
+
+let mut r: &'static str = "hi";
+let owned = String::from("tmp");
+assign(&mut r, &owned);
+'''
+options = ["&mut T is invariant in T, so 'a must be 'static and owned is not", "Strings cannot be assigned through references", "assign needs two lifetime parameters to compile at all", "r must be declared mut twice"]
+answer = 1
+explain = "Invariance stops the compiler from shrinking 'static to the shorter borrow."
+
+[[question]]
+track = "own"
+gate = "B"
+prompt = "What does Pin<&mut T> guarantee when T is !Unpin?"
+options = ["The value lives forever", "The value will not be moved again until it is dropped", "The value is on the heap", "The value cannot be mutated"]
+answer = 2
+explain = "Pin restricts moving, not mutation or location."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "Why can't std's Iterator yield overlapping &mut windows into its own buffer?"
+options = ["Iterator items must be Copy", "Mutable references cannot be stored in Option", "Item cannot borrow from the &mut self of next, which a lending iterator with a GAT allows", "Iterator requires Sized items only"]
+answer = 3
+explain = "The Item type is fixed independent of the borrow of self."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "How does the sealed trait pattern stop other crates from implementing a public trait?"
+options = ["The trait is marked #[sealed]", "The trait has no methods", "The trait is unsafe", "The trait has a supertrait in a private module that outside crates cannot name"]
+answer = 4
+explain = "Implementing requires implementing the unnameable supertrait."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "In a B tree of minimum degree t, how many keys does every non root node hold?"
+options = ["Between t - 1 and 2t - 1", "Between t and 2t", "Exactly t", "Between 1 and t"]
+answer = 1
+explain = "Splits and merges keep nodes at least half full."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "What is the standard error of HyperLogLog with m registers?"
+options = ["About 1 / m", "About 1.04 / sqrt(m)", "About log(m) / m", "A constant 2 percent"]
+answer = 2
+explain = "More registers shrink the error with the square root."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Which toolchain does cargo fuzz need by default?"
+options = ["Stable", "Miri", "Nightly, for the sanitizer coverage flags", "The MSRV toolchain"]
+answer = 3
+explain = "It passes -Z sanitizer options to rustc."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What does a surviving mutant reported by cargo mutants mean?"
+options = ["A test crashed", "A memory leak", "A flaky test", "The code was changed and every test still passed, so that behavior is untested"]
+answer = 4
+explain = "Tests should fail when behavior changes."
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "Why does a job control shell put each pipeline in its own process group?"
+options = ["So terminal signals like Ctrl C and Ctrl Z reach the whole foreground job and not the shell", "To share file descriptors", "To speed up fork", "So children inherit environment variables"]
+answer = 1
+explain = "The terminal sends signals to the foreground process group."
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "Why does rsync use a rolling checksum?"
+options = ["It is cryptographically secure", "The checksum of a window shifted by one byte is computed in O(1), so matches are found at any offset", "It compresses the data", "It replaces timestamps"]
+answer = 2
+explain = "Weak rolling sums find candidates, strong hashes confirm."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "Why must futures spawned on Tokio's default runtime be Send?"
+options = ["Futures are serialized to disk", "Send makes them faster", "Worker threads can move tasks between them", "Only for futures that use the network"]
+answer = 3
+explain = "The multi threaded scheduler steals tasks across threads."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What does a rustls client check about the server certificate by default?"
+options = ["Only that it is not expired", "Only the key size", "Nothing until you enable verification", "The chain to a trusted root and that it is valid for the requested host name"]
+answer = 4
+explain = "Verification is on by default and checks name and chain."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "In tokio::select!, one branch completes. What happens to the other branch futures?"
+options = ["They are dropped, which cancels them", "They keep running in the background", "They are polled once more", "They are paused and resumed next select"]
+answer = 1
+explain = "Dropping a future is cancellation."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "A future returns Poll::Pending. Who makes sure it is polled again?"
+options = ["The executor polls it in a loop", "The future, by arranging for the Waker from the Context to be woken", "The operating system", "Nobody: Pending means finished"]
+answer = 2
+explain = "Without a registered wake, it may never run again."
+
+[[question]]
+track = "unsafe"
+gate = "B"
+prompt = "What is special about a Vec implementation for zero sized types?"
+options = ["They must be boxed", "Their capacity is always zero", "No allocation is needed and the pointer stays dangling but aligned", "They are not allowed"]
+answer = 3
+explain = "Every ZST element lives at the same address."
+
+[[question]]
+track = "unsafe"
+gate = "B"
+prompt = "Which of these is undefined behavior?"
+options = ["Having two *mut pointers to the same value", "Casting a reference to a raw pointer", "Reading through a valid, aligned *const", "Having two live &mut references to the same value"]
+answer = 4
+explain = "&mut must be unique while it is live."
+
+[[question]]
+track = "macros"
+gate = "B"
+prompt = "What can a derive macro do to the item it is attached to?"
+options = ["Only add new items after it; it cannot change the item", "Rewrite the item completely", "Remove fields", "Change the item's visibility"]
+answer = 1
+explain = "Attribute macros can rewrite, derives only append."
+
+[[question]]
+track = "macros"
+gate = "B"
+prompt = "How should a proc macro report an error at a specific field?"
+options = ["panic! with the message", "Return syn::Error::new_spanned(field, msg).to_compile_error()", "Print it with eprintln!", "Call std::process::exit"]
+answer = 2
+explain = "compile_error with the field's span points the user at it."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "In a Lua style VM, what happens to an open upvalue when its enclosing function returns?"
+options = ["It becomes nil", "The closure is freed", "It is closed: the value moves from the stack slot into the upvalue object", "The stack frame is kept alive"]
+answer = 3
+explain = "Closing lets closures outlive the frame."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "Why does let id = fun x -> x in (id 1, id true) type check in Hindley Milner?"
+options = ["x has type Any", "Booleans are integers", "It does not type check", "Let generalizes id to forall a. a -> a"]
+answer = 4
+explain = "Let bound values are generalized, lambda parameters are not."
+
+[[question]]
+track = "embedded"
+gate = "B"
+prompt = "Why is shared state between an interrupt handler and main wrapped in a critical section mutex?"
+options = ["The interrupt can preempt main in the middle of an access", "Interrupts run on another core", "It saves power", "static values cannot be read"]
+answer = 1
+explain = "Disabling interrupts makes the access atomic."
+
+[[question]]
+track = "embedded"
+gate = "B"
+prompt = "What is the point of the embedded-hal traits?"
+options = ["They make code faster", "Drivers written once work with any HAL that implements them", "They replace the PAC", "They are needed for no_std"]
+answer = 2
+explain = "They decouple drivers from chips."
+
+[[question]]
+track = "graphics"
+gate = "B"
+prompt = "What does the depth buffer hold for each pixel?"
+options = ["The color before shading", "The number of triangles covering it", "The depth of the nearest fragment drawn so far", "The distance to the light"]
+answer = 3
+explain = "New fragments behind it are discarded."
+
+[[question]]
+track = "graphics"
+gate = "B"
+prompt = "In which space is the @builtin(position) output of a WGSL vertex shader?"
+options = ["Screen pixels", "World space", "Tangent space", "Clip space, before the perspective divide"]
+answer = 4
+explain = "The GPU divides by w after the vertex stage."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why does a branchless filter beat a branchy one on random data but not on sorted data?"
+options = ["Random data makes the branch unpredictable, sorted data makes it predictable", "Sorted data is cached", "Branchless code uses SIMD only on random data", "The compiler removes the branch for sorted input"]
+answer = 1
+explain = "Mispredictions cost many cycles each."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What does profile guided optimization use?"
+options = ["Comments in the code", "Profiles from running an instrumented build on representative input", "The size of the binary", "Static analysis only"]
+answer = 2
+explain = "The compiler uses real counts for inlining and layout."
+
+# A gate
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "What is the semver trick?"
+options = ["Publishing two crates with the same name", "Yanking the old version", "The old major version depends on the new one and re-exports its types, so both versions share them", "Using wildcard versions"]
+answer = 3
+explain = "It lets 1.x and 2.x types interoperate."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Which of these cannot panic in safe Rust?"
+options = ["v[i] on a slice", "a / b on integers", "opt.unwrap()", "a.wrapping_add(b)"]
+answer = 4
+explain = "wrapping arithmetic never panics; indexing, division by zero and unwrap can."
+
+[[question]]
+track = "own"
+gate = "A"
+prompt = "Why does a GhostCell style token need an invariant brand lifetime?"
+options = ["So the compiler cannot unify two brands and let one token unlock another's cells", "So the token can be Copy", "To make it Send", "Invariance makes it faster"]
+answer = 1
+explain = "Variance would let a brand be widened or shrunk to match another."
+
+[[question]]
+track = "own"
+gate = "A"
+prompt = "How does today's borrow checker treat this, given map: &mut HashMap<K, V>?"
+code = '''
+if let Some(v) = map.get_mut(&k) {
+    return v;
+}
+map.insert(k, V::default());
+'''
+options = ["It accepts it", "It rejects it though it is sound; Polonius accepts it", "It rejects it because it is unsound", "It compiles but is undefined behavior"]
+answer = 2
+explain = "This is the known conditional return of a borrow problem."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "How do frameworks like axum accept handler functions with any number of extractor arguments?"
+options = ["Variadic generics", "Runtime reflection", "A macro implements the Handler trait for functions of each arity with extractor bounds on every argument", "Each handler takes a single tuple"]
+answer = 3
+explain = "There is one impl per arity up to a limit."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "How does type erasure in the style of erased-serde make a generic trait usable as dyn?"
+options = ["Transmuting to dyn", "Boxing every generic parameter", "A proc macro that removes generics", "An object safe mirror trait with a blanket impl for every T of the original, and the original implemented for dyn Mirror"]
+answer = 4
+explain = "The mirror trait has no generic methods."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "How does an FM index count occurrences of a pattern of length m?"
+options = ["Backward search over the BWT with m rounds of rank queries", "Binary search over all suffixes", "Scanning the text", "Hashing every substring"]
+answer = 1
+explain = "Each step narrows a range using LF mapping."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "Up to how many values does a Roaring bitmap keep a container as a sorted array?"
+options = ["65536", "4096", "256", "1024"]
+answer = 2
+explain = "Above 4096 values a bitmap of 8 KB is smaller."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What does Kani do with a proof harness?"
+options = ["Random testing with many seeds", "Runs the code under Miri", "Bounded model checking over all inputs within the bounds", "Fuzzes with coverage feedback"]
+answer = 3
+explain = "It explores every input symbolically."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What does deterministic simulation testing require?"
+options = ["Running tests on one core", "A real cluster", "Disabling logging", "All time, randomness, IO and scheduling come from a seeded simulator so a failing seed replays exactly"]
+answer = 4
+explain = "Replay is what makes found bugs fixable."
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "Which system calls create new namespaces for a container process?"
+options = ["clone or unshare with CLONE_NEW flags", "chroot", "setuid", "mount alone"]
+answer = 1
+explain = "Namespaces are created by flags to clone and unshare."
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "How does a debugger set a software breakpoint on x86-64?"
+options = ["It asks the CPU to stop at every instruction", "It writes an int3 byte (0xCC) at the address and restores the original byte when hit", "It recompiles the program", "It sets a page read only"]
+answer = 2
+explain = "After the trap it rewinds the instruction pointer by one."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "When may a Raft leader mark a log entry committed by counting replicas?"
+options = ["When any follower has it", "When it is in the leader's log", "When it is on a majority and from the leader's current term; earlier entries commit with it", "When all nodes have it"]
+answer = 3
+explain = "Counting replicas of older term entries is unsafe."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "What is HPACK in HTTP/2?"
+options = ["Packet encryption", "Flow control", "Stream multiplexing", "Header compression with a static table, a dynamic table and Huffman coding"]
+answer = 4
+explain = "It shrinks repeated headers."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "Why can't a lock free stack free a node immediately after popping it with compare and swap?"
+options = ["Another thread may still be reading that node", "The CAS has not finished", "Freeing is not atomic", "The allocator is not thread safe"]
+answer = 1
+explain = "Reclamation schemes like epochs or hazard pointers delay frees."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "In a Chase Lev work stealing deque, where do the owner and the thieves operate?"
+options = ["Everyone uses the top", "The owner pushes and pops at the bottom, thieves steal from the top", "Thieves push at the bottom", "The owner only steals"]
+answer = 2
+explain = "Contention happens only when one item is left."
+
+[[question]]
+track = "unsafe"
+gate = "A"
+prompt = "What does #[may_dangle] on a Drop impl promise?"
+options = ["The type can be leaked", "The type is Copy", "The destructor will not access values of that type parameter except to drop them", "The pointer may be null"]
+answer = 3
+explain = "It lets T hold borrows that expire before the container."
+
+[[question]]
+track = "unsafe"
+gate = "A"
+prompt = "What does W xor X mean for a JIT?"
+options = ["Write before execute", "Executable pages are freed after use", "Code must be position independent", "Pages are never writable and executable at the same time"]
+answer = 4
+explain = "Write the code, then switch the pages to read and execute."
+
+[[question]]
+track = "macros"
+gate = "A"
+prompt = "Why do proc macro dependencies slow clean builds?"
+options = ["Proc macro crates and their dependencies like syn must be built for the host before any crate that uses them", "They run at link time", "They disable incremental compilation", "They are always built in debug mode for the target"]
+answer = 1
+explain = "They sit on the critical path of the build graph."
+
+[[question]]
+track = "macros"
+gate = "A"
+prompt = "What does an async trait macro turn async fn get(&self) -> u32 into?"
+options = ["fn get(&self) -> u32 with block_on inside", "fn get<'a>(&'a self) -> Pin<Box<dyn Future<Output = u32> + Send + 'a>>", "fn get(&self) -> impl Future<Output = u32> in every case", "A thread spawned per call"]
+answer = 2
+explain = "Boxing gives the future a nameable type."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "What does a phi node do in SSA form?"
+options = ["Marks a variable as constant", "Allocates a register", "Selects a value depending on which predecessor block control came from", "Calls a function"]
+answer = 3
+explain = "Phis merge definitions at join points."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "In linear scan register allocation, what happens when no register is free for a new interval?"
+options = ["Abort compilation", "Allocate a new register", "Restart allocation", "Spill the interval whose end is furthest away, which may be the new one"]
+answer = 4
+explain = "Spilling the longest lived interval frees a register longest."
+
+[[question]]
+track = "embedded"
+gate = "A"
+prompt = "Why do Cortex-M kernels switch contexts in the PendSV handler?"
+options = ["It runs at the lowest priority, after all other interrupts have finished", "It is the only handler that can touch registers", "It is the fastest interrupt", "It disables the MPU"]
+answer = 1
+explain = "Deferring the switch avoids preempting other ISRs."
+
+[[question]]
+track = "embedded"
+gate = "A"
+prompt = "What problem does priority inheritance solve?"
+options = ["Starvation of idle tasks", "Priority inversion: a low priority task holding a mutex runs at the priority of the highest waiter", "Stack overflow", "Interrupt latency"]
+answer = 2
+explain = "It stops medium tasks from blocking the high one indirectly."
+
+[[question]]
+track = "graphics"
+gate = "A"
+prompt = "How does shadow mapping decide that a fragment is in shadow?"
+options = ["It casts a ray per pixel", "It counts lights", "It compares the fragment's depth from the light with a depth map rendered from the light", "It uses the normal only"]
+answer = 3
+explain = "Farther than the stored depth means occluded."
+
+[[question]]
+track = "graphics"
+gate = "A"
+prompt = "What does the GJK algorithm decide?"
+options = ["The shortest path in a mesh", "Triangle winding", "The light direction", "Whether two convex shapes intersect, through their Minkowski difference"]
+answer = 4
+explain = "EPA then finds the penetration depth."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What is coordinated omission in latency benchmarking?"
+options = ["The load generator waits on slow responses and skips requests it should have sent, hiding tail latency", "Two benchmarks running together", "Omitting warmup", "Rounding latencies"]
+answer = 1
+explain = "Measure from the intended send time instead."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Why write a generic function as a thin wrapper around a non generic inner function?"
+code = '''
+fn read<P: AsRef<Path>>(p: P) -> io::Result<Vec<u8>> {
+    fn inner(p: &Path) -> io::Result<Vec<u8>> { /* ... */ }
+    inner(p.as_ref())
+}
+'''
+options = ["It makes the function inline", "Only the thin wrapper is instantiated per type, cutting code size and compile time", "It avoids the borrow checker", "It is required by AsRef"]
+answer = 2
+explain = "Monomorphization copies only the small outer function."
