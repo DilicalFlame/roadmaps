@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Rust roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,67 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Rust gives you the control of C with a compiler that proves your memory and your threads safe.
+It runs in browsers, kernels, microcontrollers, databases and the command line tools you use every day.
+The borrow checker will fight you at first. Every rank of this roadmap is a step toward fighting on its side.
 \end{pqWindow}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{All systems}: install the toolchain with {\ttfamily rustup} from rustup.rs. It gives you
+        {\ttfamily rustc}, {\ttfamily cargo}, {\ttfamily clippy}, {\ttfamily rustfmt} and offline docs,
+        and lets you add a nightly toolchain and cross compilation targets later.
+  \item \textbf{Linux}: a C toolchain for linking and FFI quests ({\ttfamily sudo apt install build-essential
+        pkg-config}), plus {\ttfamily gdb} or {\ttfamily lldb} and {\ttfamily perf}.
+  \item \textbf{macOS}: the Xcode command line tools ({\ttfamily xcode-select -{}-install}). Many systems
+        quests assume Linux: keep a Linux VM or container ready.
+  \item \textbf{Windows}: the MSVC build tools work for most quests. For the systems track, use WSL2 with Ubuntu
+        and follow the Linux steps.
+  \item An editor with rust-analyzer, and Git from the very first quest.
+  \item Later ranks: {\ttfamily rustup toolchain install nightly}, Miri ({\ttfamily rustup +nightly component add
+        miri}), {\ttfamily cargo-fuzz}, QEMU, {\ttfamily probe-rs} and a cheap microcontroller board for the
+        embedded track.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{The Rust Programming Language} (the Book): free online and with {\ttfamily rustup doc -{}-book}.
+  \item \emph{Rust by Example} and the Rustlings exercises for quick syntax lookups.
+  \item The standard library documentation: {\ttfamily rustup doc -{}-std}. Read it often.
+  \item \emph{Rust for Rustaceans} by Jon Gjengset: the step from C-Rank to A-Rank.
+  \item \emph{Rust Atomics and Locks} by Mara Bos: the concurrency track, free online.
+  \item \emph{The Rustonomicon} and the Rust Reference: the final word on unsafe code and on what Rust means.
+  \item \emph{The Embedded Rust Book} and the Embassy docs for the embedded track; the Tokio tutorial for async.
+  \item The Rust API Guidelines, for every crate you publish.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one Cargo workspace. The roadmap folder contains a ready template
+({\ttfamily roadmaps/rust/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/src/main.rs} is ignored by git and holds the quest you are working on right now.
+        {\ttfamily ./q play} runs it.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it as a binary in
+        {\ttfamily quests/src/bin/<rank>-<id>.rs}. {\ttfamily ./q load} brings any old quest back, and
+        {\ttfamily ./q run} runs it without touching your playground.
+  \item Anything you write twice moves into the {\ttfamily hunter} library crate, with tests. Later quests
+        build on it instead of starting from zero.
+  \item Dungeons, raids and bosses get their own crate under {\ttfamily projects/}, which joins the workspace
+        automatically. {\ttfamily ./q test} runs every test you have ever written.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
