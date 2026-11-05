@@ -1,0 +1,1385 @@
+# B-Rank: Gate Breaker
+# Talk to the operating system. A shell, IPC, daemons and event loops,
+# real servers and protocols, thread pools, a full interpreter, codecs,
+# a ray tracer and an 8 bit CPU emulator.
+
+[[quest]]
+id = "malloc-from-scratch"
+title = "Your Own malloc"
+track = "memory"
+kind = "dungeon"
+brief = "Implement malloc, free, calloc and realloc on top of sbrk or mmap with an explicit free list, block splitting and coalescing. Load it with LD_PRELOAD and run real programs on it."
+skills = ["heap internals", "coalescing", "LD_PRELOAD"]
+
+[[quest]]
+id = "malloc-size-classes"
+title = "Size Classes"
+track = "memory"
+kind = "quest"
+brief = "Add segregated free lists by size class to your allocator, measure fragmentation and speed with a trace driven benchmark."
+skills = ["segregated fits", "fragmentation"]
+
+[[quest]]
+id = "mmap-anonymous"
+title = "Pages"
+track = "memory"
+kind = "drill"
+brief = "Allocate memory with anonymous mmap, change protection with mprotect, and catch the fault of writing to a read only page with a SIGSEGV handler."
+skills = ["mmap", "mprotect", "page faults"]
+
+[[quest]]
+id = "guard-page-allocator"
+title = "Guard Pages"
+track = "memory"
+kind = "quest"
+brief = "Write an allocator mode that places every allocation right before an inaccessible page so the first overflow byte crashes immediately, like Electric Fence."
+skills = ["guard pages", "debug allocators"]
+
+[[quest]]
+id = "reference-counting"
+title = "Reference Counting"
+track = "memory"
+kind = "quest"
+brief = "Add reference counted objects with retain and release to your JSON tree, and detect leaks caused by cycles."
+skills = ["refcounting", "cycles"]
+
+[[quest]]
+id = "mark-sweep-gc"
+title = "Mark and Sweep"
+track = "memory"
+kind = "dungeon"
+brief = "Write a mark and sweep garbage collector for a small object graph with explicit roots, then add a stress mode that collects on every allocation."
+skills = ["garbage collection", "roots", "stress testing"]
+
+[[quest]]
+id = "conservative-gc"
+title = "Conservative Collector"
+track = "memory"
+kind = "dungeon"
+brief = "Scan the C stack and registers conservatively for pointers into your heap so plain C programs can use your collector without explicit roots."
+skills = ["conservative scanning", "stack scanning"]
+
+[[quest]]
+id = "memory-profiler"
+title = "Heap Profiler"
+track = "memory"
+kind = "quest"
+brief = "Intercept malloc and free with LD_PRELOAD, record call stacks with backtrace, and print the top allocation sites by bytes and count at exit."
+skills = ["interposition", "backtrace"]
+
+[[quest]]
+id = "shell-basic"
+title = "Shell, Part 1"
+track = "systems"
+kind = "dungeon"
+brief = "Write a shell that reads lines, splits arguments with quotes, runs programs with fork and execvp, and supports cd, exit and the exit status in $?."
+skills = ["REPL", "builtins", "process creation"]
+
+[[quest]]
+id = "shell-pipes-redirects"
+title = "Shell, Part 2"
+track = "systems"
+kind = "dungeon"
+brief = "Add pipelines of any length, input and output redirection, append, and 2>&1 to your shell."
+skills = ["pipelines", "dup2 plumbing"]
+
+[[quest]]
+id = "shell-job-control"
+title = "Shell, Part 3"
+track = "systems"
+kind = "dungeon"
+brief = "Add job control: background jobs with &, process groups, the terminal foreground group, Ctrl-Z, fg, bg and jobs."
+skills = ["process groups", "tcsetpgrp", "SIGCHLD"]
+
+[[quest]]
+id = "shell-scripting"
+title = "Shell, Part 4"
+track = "systems"
+kind = "quest"
+brief = "Add variables, environment export, glob expansion, if and while blocks, and run script files with your shell."
+skills = ["expansion", "control flow in shells"]
+
+[[quest]]
+id = "signal-self-pipe"
+title = "Self Pipe"
+track = "systems"
+kind = "drill"
+brief = "Handle signals safely in an event driven program with the self pipe trick, then with signalfd on Linux."
+skills = ["self pipe trick", "signalfd"]
+
+[[quest]]
+id = "daemon"
+title = "Daemon"
+track = "systems"
+kind = "quest"
+brief = "Turn a program into a well behaved daemon with a pid file, logging to syslog, reload on SIGHUP and clean shutdown on SIGTERM. Then write the systemd unit instead."
+skills = ["daemons", "syslog", "systemd units"]
+
+[[quest]]
+id = "ipc-pipes-fifos"
+title = "Named Pipes"
+track = "systems"
+kind = "drill"
+brief = "Build a client and server that talk through FIFOs, with one well known request FIFO and a private reply FIFO per client."
+skills = ["mkfifo", "IPC design"]
+
+[[quest]]
+id = "shared-memory"
+title = "Shared Memory"
+track = "systems"
+kind = "quest"
+brief = "Share a ring buffer between two processes with shm_open and mmap, and synchronize it with process shared semaphores."
+skills = ["POSIX shared memory", "semaphores"]
+
+[[quest]]
+id = "message-queues"
+title = "Message Queues"
+track = "systems"
+kind = "drill"
+brief = "Pass typed messages between processes with POSIX message queues, with priorities and non blocking receive."
+skills = ["mq_open"]
+
+[[quest]]
+id = "unix-sockets"
+title = "Unix Sockets"
+track = "systems"
+kind = "quest"
+brief = "Write a local service over a Unix domain socket and pass an open file descriptor from one process to another with SCM_RIGHTS."
+skills = ["AF_UNIX", "fd passing"]
+
+[[quest]]
+id = "file-locking"
+title = "File Locks"
+track = "systems"
+kind = "drill"
+brief = "Make your key value store safe for several processes with fcntl record locks and flock, and show what happens without them."
+skills = ["fcntl locks", "flock"]
+
+[[quest]]
+id = "inotify-watcher"
+title = "Watcher"
+track = "systems"
+kind = "quest"
+brief = "Watch a directory tree with inotify and rerun a command whenever a source file changes, debounced, like entr."
+skills = ["inotify", "debouncing"]
+
+[[quest]]
+id = "pty-terminal"
+title = "Pseudo Terminals"
+track = "systems"
+kind = "quest"
+brief = "Run a program inside a pseudo terminal with posix_openpt and record everything it prints with timing, like the script command."
+skills = ["pty", "terminal sessions"]
+
+[[quest]]
+id = "resource-limits"
+title = "Limits"
+track = "systems"
+kind = "drill"
+brief = "Run a child with setrlimit limits on CPU time, memory and open files, and report which limit killed it."
+skills = ["setrlimit", "rusage"]
+
+[[quest]]
+id = "proc-explorer"
+title = "top"
+track = "systems"
+kind = "quest"
+brief = "Write a process monitor that reads /proc to show processes with CPU and memory usage, sorted and refreshed every second in raw mode."
+skills = ["/proc", "CPU accounting"]
+
+[[quest]]
+id = "strace-lite"
+title = "System Call Tracer"
+track = "systems"
+kind = "dungeon"
+brief = "Trace the system calls of a child process with ptrace, printing names, arguments and return values, like a small strace."
+skills = ["ptrace", "syscall ABI"]
+
+[[quest]]
+id = "elf-reader"
+title = "ELF Reader"
+track = "tooling"
+kind = "dungeon"
+brief = "Parse ELF64 files: headers, sections, segments and the symbol table, and print them like readelf. Validate every offset before using it."
+skills = ["ELF", "bounds checked parsing"]
+
+[[quest]]
+id = "linker-script"
+title = "Linker Scripts"
+track = "tooling"
+kind = "quest"
+brief = "Write a linker script that places a custom section at a chosen address, and collect registered tests automatically through a section array."
+skills = ["linker scripts", "section tricks"]
+
+[[quest]]
+id = "no-libc-hello"
+title = "No libc"
+track = "tooling"
+kind = "quest"
+brief = "Write a static program with no libc: your own _start, system calls through inline assembly, and write and exit only. Check the binary size."
+skills = ["_start", "inline asm", "-nostdlib"]
+
+[[quest]]
+id = "calling-convention"
+title = "Calling Conventions"
+track = "tooling"
+kind = "drill"
+brief = "Call a function written in assembly from C and back, following the System V AMD64 or AAPCS64 calling convention, and inspect the stack frame in gdb."
+skills = ["ABI", "assembly interop"]
+
+[[quest]]
+id = "build-tool"
+title = "Your Own make"
+track = "tooling"
+kind = "dungeon"
+brief = "Write a build tool that reads a simple rules file, builds a dependency graph, rebuilds only stale targets by timestamp or hash, and runs jobs in parallel."
+skills = ["dependency graphs", "parallel jobs"]
+
+[[quest]]
+id = "fuzz-everything"
+title = "Fuzz Campaign"
+track = "tooling"
+kind = "quest"
+brief = "Run AFL++ and libFuzzer on three of your parsers for a day each, with dictionaries and seed corpora, and keep a findings log."
+skills = ["AFL++", "corpus management"]
+
+[[quest]]
+id = "abi-stability"
+title = "ABI Stability"
+track = "tooling"
+kind = "quest"
+brief = "Version your shared library with a soname, add a function without breaking old binaries, and break the ABI on purpose to see the failure."
+skills = ["soname", "ABI compatibility"]
+
+[[quest]]
+id = "cross-compile"
+title = "Cross Compiling"
+track = "tooling"
+kind = "quest"
+brief = "Cross compile your toolkit for ARM64 or RISC-V and run it under qemu user mode, then fix any endianness or size assumptions it reveals."
+skills = ["cross toolchains", "qemu-user"]
+
+[[quest]]
+id = "select-server"
+title = "select"
+track = "network"
+kind = "quest"
+brief = "Serve many echo clients from one thread with select, handling partial reads, slow clients and disconnects."
+skills = ["I/O multiplexing", "non blocking sockets"]
+
+[[quest]]
+id = "epoll-server"
+title = "epoll"
+track = "network"
+kind = "quest"
+brief = "Rewrite the multi client server with epoll in edge triggered mode and benchmark ten thousand connections."
+skills = ["epoll", "edge triggered I/O"]
+
+[[quest]]
+id = "chat-server"
+title = "Chat Server"
+track = "network"
+kind = "dungeon"
+brief = "A multi room chat server over TCP with nicknames, commands, private messages and broadcast, built on your event loop, plus a terminal client."
+skills = ["protocol design", "broadcast"]
+
+[[quest]]
+id = "http-server-static"
+title = "HTTP Server"
+track = "network"
+kind = "dungeon"
+brief = "Serve static files over HTTP/1.1 with correct parsing of request lines and headers, keep alive, MIME types, directory listings and safe path handling."
+skills = ["HTTP/1.1", "path normalization"]
+
+[[quest]]
+id = "http-client"
+title = "HTTP Client"
+track = "network"
+kind = "quest"
+brief = "Write a curl like client with redirects, chunked transfer decoding, Content-Length handling and timeouts."
+skills = ["chunked encoding", "timeouts"]
+
+[[quest]]
+id = "url-parser"
+title = "URL Parser"
+track = "network"
+kind = "drill"
+brief = "Parse URLs into scheme, host, port, path, query and fragment, with percent decoding, and test against tricky cases from the specification."
+skills = ["RFC 3986"]
+
+[[quest]]
+id = "dns-client"
+title = "DNS Client"
+track = "network"
+kind = "dungeon"
+brief = "Build DNS queries by hand, send them over UDP, and parse answers including name compression for A, AAAA, MX and CNAME records."
+skills = ["DNS wire format", "name compression"]
+
+[[quest]]
+id = "ping"
+title = "ping"
+track = "network"
+kind = "quest"
+brief = "Send ICMP echo requests with a raw or ICMP datagram socket, compute checksums, and print round trip times and loss statistics."
+skills = ["ICMP", "checksums"]
+
+[[quest]]
+id = "port-scanner-local"
+title = "Service Checker"
+track = "network"
+kind = "drill"
+brief = "Check which ports on your own machine accept TCP connections using non blocking connect with a timeout, to audit what you are running."
+skills = ["non blocking connect"]
+
+[[quest]]
+id = "tcp-proxy"
+title = "TCP Proxy"
+track = "network"
+kind = "quest"
+brief = "Forward connections from a local port to a remote host with an event loop, logging bytes in each direction."
+skills = ["bidirectional forwarding", "backpressure"]
+
+[[quest]]
+id = "redis-protocol"
+title = "Speak RESP"
+track = "network"
+kind = "dungeon"
+brief = "Put your key value store behind a server that speaks the Redis RESP protocol, so redis-cli works against it, with GET, SET, DEL, EXPIRE and pipelining."
+skills = ["RESP", "pipelining"]
+
+[[quest]]
+id = "websocket-server"
+title = "WebSockets"
+track = "network"
+kind = "dungeon"
+brief = "Upgrade HTTP connections to WebSocket with the handshake (SHA-1 and Base64), frame parsing, masking and ping pong, and build a live counter page."
+skills = ["WebSocket framing"]
+
+[[quest]]
+id = "tftp"
+title = "TFTP"
+track = "network"
+kind = "quest"
+brief = "Implement a TFTP client and server over UDP with timeouts and retransmission, and transfer files reliably on a lossy link simulated with netem."
+skills = ["reliable transfer over UDP", "retransmission"]
+
+[[quest]]
+id = "tls-client-lib"
+title = "TLS With a Library"
+track = "network"
+kind = "quest"
+brief = "Add HTTPS to your HTTP client with OpenSSL or mbedTLS, verify certificates and host names correctly, and make it fail loudly on a bad certificate."
+skills = ["TLS libraries", "certificate verification"]
+
+[[quest]]
+id = "mutex-condvar"
+title = "Condition Variables"
+track = "concurrency"
+kind = "quest"
+brief = "Build a bounded blocking queue with a mutex and two condition variables, and explain spurious wakeups and why the wait sits in a loop."
+skills = ["condition variables", "spurious wakeups"]
+
+[[quest]]
+id = "producer-consumer"
+title = "Producers and Consumers"
+track = "concurrency"
+kind = "drill"
+brief = "Run many producers and consumers over your queue, verify no item is lost or duplicated, and shut down cleanly with a poison value."
+skills = ["shutdown protocols"]
+
+[[quest]]
+id = "thread-pool"
+title = "Thread Pool"
+track = "concurrency"
+kind = "dungeon"
+brief = "Write a thread pool with a task queue, futures you can wait on, graceful shutdown and a parallel for helper. Use it in your HTTP server."
+skills = ["thread pools", "futures"]
+
+[[quest]]
+id = "rwlock"
+title = "Readers and Writers"
+track = "concurrency"
+kind = "quest"
+brief = "Implement a reader writer lock with a mutex and condition variables that does not starve writers, and compare with pthread_rwlock."
+skills = ["rwlocks", "fairness"]
+
+[[quest]]
+id = "deadlock"
+title = "Deadlock"
+track = "concurrency"
+kind = "drill"
+brief = "Cause a deadlock with two locks, find it in gdb by looking at every thread, and fix it with lock ordering."
+skills = ["deadlock", "lock ordering"]
+
+[[quest]]
+id = "dining-philosophers"
+title = "Dining Philosophers"
+track = "concurrency"
+kind = "drill"
+brief = "Solve dining philosophers three ways: resource ordering, a waiter, and Chandy Misra style tokens, and test for starvation."
+skills = ["classic sync problems"]
+
+[[quest]]
+id = "barrier-latch"
+title = "Barriers and Latches"
+track = "concurrency"
+kind = "drill"
+brief = "Implement a reusable barrier and a countdown latch from a mutex and condition variable, and use the barrier in a parallel simulation."
+skills = ["barriers", "generations"]
+
+[[quest]]
+id = "c11-threads"
+title = "C11 Threads"
+track = "concurrency"
+kind = "drill"
+brief = "Port a pthread program to C11 threads.h and note what is missing compared to pthreads."
+skills = ["threads.h"]
+
+[[quest]]
+id = "atomics-basics"
+title = "Atomics"
+track = "concurrency"
+kind = "quest"
+brief = "Use stdatomic.h for a counter, a flag and a spinlock with test and set, and measure contention against a mutex as threads grow."
+skills = ["atomic_flag", "spinlocks", "contention"]
+
+[[quest]]
+id = "parallel-merge-sort"
+title = "Parallel Sort"
+track = "concurrency"
+kind = "quest"
+brief = "Parallelize merge sort with your thread pool, choose a sequential cutoff, and plot speedup against thread count."
+skills = ["fork join", "granularity"]
+
+[[quest]]
+id = "parallel-grep"
+title = "Parallel grep"
+track = "concurrency"
+kind = "quest"
+brief = "Search a large directory tree with a pool of worker threads fed by a directory walker, and keep output lines from interleaving."
+skills = ["pipelines of threads", "output ordering"]
+
+[[quest]]
+id = "false-sharing"
+title = "False Sharing"
+track = "perf"
+kind = "drill"
+brief = "Give each thread its own counter in one array, measure the slowdown, then pad counters to cache line size and measure again."
+skills = ["false sharing", "cache lines"]
+
+[[quest]]
+id = "perf-counters"
+title = "Hardware Counters"
+track = "perf"
+kind = "quest"
+brief = "Use perf stat to read cycles, instructions, cache misses and branch misses for your sorts and containers, and explain the numbers."
+skills = ["perf stat", "IPC"]
+
+[[quest]]
+id = "flamegraph"
+title = "Flame Graphs"
+track = "perf"
+kind = "drill"
+brief = "Record your HTTP server under load with perf record, generate a flame graph, and remove the widest unnecessary stack."
+skills = ["sampling profiles", "flame graphs"]
+
+[[quest]]
+id = "benchmark-harness"
+title = "Benchmark Harness"
+track = "perf"
+kind = "quest"
+brief = "Build a micro benchmark library with warmup, auto chosen iteration counts, outlier aware statistics and comparison between runs."
+skills = ["statistics for benchmarks"]
+
+[[quest]]
+id = "simd-intro"
+title = "First SIMD"
+track = "perf"
+kind = "quest"
+brief = "Write a float array sum and dot product with SSE or NEON intrinsics, handle the tail, and compare with what auto vectorization produces."
+skills = ["intrinsics", "vectorization reports"]
+
+[[quest]]
+id = "branchless"
+title = "Branchless"
+track = "perf"
+kind = "drill"
+brief = "Write branchless min, max, abs and clamp, and a branchless binary search. Measure when they help and when they hurt."
+skills = ["conditional moves"]
+
+[[quest]]
+id = "matrix-multiply-fast"
+title = "Fast Matrix Multiply"
+track = "perf"
+kind = "dungeon"
+brief = "Speed up a naive matrix multiply step by step: loop order, blocking for cache, SIMD and threads. Record GFLOPS after each step."
+skills = ["loop tiling", "roofline thinking"]
+
+[[quest]]
+id = "string-search-fast"
+title = "Fast Search"
+track = "perf"
+kind = "quest"
+brief = "Implement Boyer-Moore-Horspool and a memchr based search, and benchmark them against your naive strstr on large texts."
+skills = ["string search algorithms"]
+
+[[quest]]
+id = "hash-map-fast"
+title = "Fast Hash Map"
+track = "perf"
+kind = "dungeon"
+brief = "Tune your open addressing map for speed: metadata bytes, SIMD probing in groups as in Swiss tables, and a good hash. Benchmark against your earlier versions."
+skills = ["Swiss tables", "probe groups"]
+
+[[quest]]
+id = "lisp-interpreter"
+title = "Lisp Interpreter"
+track = "langs"
+kind = "dungeon"
+brief = "Write a Lisp with a reader, environments, lambdas with closures, define, if, quote, lists and a REPL. Run a recursive Fibonacci in it."
+skills = ["reader", "closures", "eval apply"]
+
+[[quest]]
+id = "lisp-gc"
+title = "Lisp With a Collector"
+track = "langs"
+kind = "quest"
+brief = "Move your Lisp onto your mark and sweep collector, with roots from the environment and the evaluation stack, and run it under GC stress mode."
+skills = ["integrating a GC"]
+
+[[quest]]
+id = "lisp-tco-macros"
+title = "Tail Calls and Macros"
+track = "langs"
+kind = "quest"
+brief = "Add proper tail calls so deep loops do not grow the C stack, then add defmacro and quasiquote."
+skills = ["tail call elimination", "macros"]
+
+[[quest]]
+id = "forth"
+title = "Forth"
+track = "langs"
+kind = "dungeon"
+brief = "Implement a Forth with a data stack, return stack, dictionary, colon definitions, IF THEN ELSE and loops, and write programs in it."
+skills = ["threaded code", "dictionaries"]
+
+[[quest]]
+id = "tree-walk-interpreter"
+title = "Your Own Language"
+track = "langs"
+kind = "dungeon"
+brief = "Design a small scripting language with variables, functions, closures, if, while and arrays, and implement a tree walking interpreter with good error messages."
+skills = ["language design", "scoping", "runtime errors"]
+
+[[quest]]
+id = "bytecode-compiler"
+title = "Bytecode Compiler"
+track = "langs"
+kind = "dungeon"
+brief = "Compile your language to bytecode for a stack VM with a constant pool, locals in slots, jumps and calls. Compare speed with the tree walker."
+skills = ["single pass compilation", "VM design"]
+
+[[quest]]
+id = "vm-closures"
+title = "Closures in a VM"
+track = "langs"
+kind = "quest"
+brief = "Add closures with upvalues to your bytecode VM, closing over variables when they leave the stack."
+skills = ["upvalues"]
+
+[[quest]]
+id = "disassembler-vm"
+title = "Disassembler"
+track = "langs"
+kind = "drill"
+brief = "Add a disassembler and an instruction trace mode to your VM so you can debug compiled programs."
+skills = ["debug tooling for VMs"]
+
+[[quest]]
+id = "regex-nfa"
+title = "Regex Engine"
+track = "langs"
+kind = "dungeon"
+brief = "Compile regular expressions to an NFA with Thompson's construction and simulate it, so matching is linear time with no catastrophic backtracking."
+skills = ["Thompson NFA", "automata"]
+
+[[quest]]
+id = "markdown-to-html"
+title = "Markdown to HTML"
+track = "langs"
+kind = "dungeon"
+brief = "Convert a useful subset of Markdown (headings, lists, code blocks, emphasis, links) to HTML with escaping, and test it against reference outputs."
+skills = ["block and inline parsing"]
+
+[[quest]]
+id = "c-preprocessor"
+title = "Preprocessor"
+track = "langs"
+kind = "dungeon"
+brief = "Write a C preprocessor with #include, object and function like macros, #if expressions and #ifdef, and compare its output with cpp on real files."
+skills = ["macro expansion", "conditional inclusion"]
+
+[[quest]]
+id = "assembler-x86-subset"
+title = "Assembler"
+track = "langs"
+kind = "dungeon"
+brief = "Assemble a small subset of x86-64 or RISC-V into machine code with labels and two passes, and write an ELF executable that runs."
+skills = ["instruction encoding", "two pass assembly"]
+
+[[quest]]
+id = "inflate"
+title = "Inflate"
+track = "data"
+kind = "dungeon"
+brief = "Implement a DEFLATE decompressor for stored, fixed and dynamic Huffman blocks, and decompress gzip files byte for byte like gunzip."
+skills = ["DEFLATE", "gzip format"]
+
+[[quest]]
+id = "deflate"
+title = "Deflate"
+track = "data"
+kind = "dungeon"
+brief = "Write a DEFLATE compressor with LZ77 matching and dynamic Huffman blocks that real gunzip accepts, and compare ratios with gzip -6."
+skills = ["compressor design"]
+
+[[quest]]
+id = "png-decoder"
+title = "PNG Decoder"
+track = "data"
+kind = "dungeon"
+brief = "Decode PNG images with your inflate: chunks, CRC checks, all five filters, palettes and alpha, and convert them to PPM."
+skills = ["PNG", "scanline filters"]
+
+[[quest]]
+id = "png-encoder"
+title = "PNG Encoder"
+track = "data"
+kind = "quest"
+brief = "Write PNG files from your canvas with your deflate and adaptive filter choice, so your renderers can output PNG."
+skills = ["filter heuristics"]
+
+[[quest]]
+id = "tar-archiver"
+title = "tar"
+track = "data"
+kind = "quest"
+brief = "Create and extract ustar archives with paths, modes and times, and refuse entries that would escape the target directory."
+skills = ["tar format", "safe extraction"]
+
+[[quest]]
+id = "zip-reader"
+title = "zip"
+track = "data"
+kind = "dungeon"
+brief = "List and extract zip archives using the central directory and your inflate, verifying CRCs and rejecting unsafe paths."
+skills = ["zip format"]
+
+[[quest]]
+id = "btree"
+title = "B-Tree"
+track = "data"
+kind = "dungeon"
+brief = "Implement an on disk B+ tree with fixed size pages, insert, search, range scans and deletion, and test it against an in memory map."
+skills = ["B+ trees", "paging"]
+
+[[quest]]
+id = "page-cache"
+title = "Buffer Pool"
+track = "data"
+kind = "quest"
+brief = "Put a buffer pool with LRU eviction and dirty page tracking under your B+ tree, and count disk reads with and without it."
+skills = ["buffer management"]
+
+[[quest]]
+id = "sql-tokenize-parse"
+title = "SQL Parser"
+track = "data"
+kind = "dungeon"
+brief = "Parse a subset of SQL (CREATE TABLE, INSERT, SELECT with WHERE and ORDER BY) into an AST with useful error messages."
+skills = ["SQL grammar"]
+
+[[quest]]
+id = "tiny-database"
+title = "Tiny Database"
+track = "data"
+kind = "raid"
+brief = "Join your SQL parser and B+ tree into a single file database with a REPL: tables, primary keys, inserts, selects with filters and a simple query executor."
+skills = ["query execution", "storage engines"]
+
+[[quest]]
+id = "msgpack"
+title = "Binary Serialization"
+track = "data"
+kind = "quest"
+brief = "Implement a MessagePack encoder and decoder and convert between JSON and MessagePack with your JSON tree."
+skills = ["MessagePack", "format conversion"]
+
+[[quest]]
+id = "base-encodings-all"
+title = "Encoding Suite"
+track = "data"
+kind = "drill"
+brief = "Add Base32, Base58 and hex encoders to your toolkit with one shared interface and one shared test suite."
+skills = ["interface reuse"]
+
+[[quest]]
+id = "uuid-time"
+title = "Identifiers"
+track = "data"
+kind = "drill"
+brief = "Generate UUID version 4 from a good random source and time ordered UUID version 7, and format and parse both."
+skills = ["UUIDs", "getrandom"]
+
+[[quest]]
+id = "raytracer-weekend"
+title = "Ray Tracer"
+track = "graphics"
+kind = "dungeon"
+brief = "Write a ray tracer with spheres, diffuse, metal and glass materials, antialiasing and a movable camera, outputting PNG."
+skills = ["ray tracing", "Monte Carlo"]
+
+[[quest]]
+id = "raytracer-threads"
+title = "Ray Tracer, Parallel"
+track = "graphics"
+kind = "quest"
+brief = "Render with your thread pool in tiles and show a live progress bar, measuring speedup on all cores."
+skills = ["tile rendering"]
+
+[[quest]]
+id = "software-rasterizer"
+title = "Software Rasterizer"
+track = "graphics"
+kind = "dungeon"
+brief = "Render a textured OBJ model with your own rasterizer: transforms, perspective, a depth buffer, barycentric interpolation and simple lighting."
+skills = ["rasterization", "z buffer", "barycentrics"]
+
+[[quest]]
+id = "wireframe-3d"
+title = "Wireframe"
+track = "graphics"
+kind = "quest"
+brief = "Rotate a 3D wireframe cube and an OBJ model in a window with matrix math you wrote yourself."
+skills = ["3D transforms", "projection"]
+
+[[quest]]
+id = "raycaster"
+title = "Raycaster"
+track = "graphics"
+kind = "dungeon"
+brief = "A first person maze with a raycasting engine (DDA over a grid), textured walls, a minimap and smooth movement."
+skills = ["DDA", "texture mapping"]
+
+[[quest]]
+id = "particles"
+title = "Particles"
+track = "graphics"
+kind = "quest"
+brief = "A particle system with thousands of particles, gravity, emitters and fading, stored as struct of arrays and drawn every frame."
+skills = ["simulation loops"]
+
+[[quest]]
+id = "physics-2d"
+title = "2D Physics"
+track = "graphics"
+kind = "dungeon"
+brief = "Simulate circles and boxes with impulse based collision, friction and a spatial grid for broad phase, with a stable fixed timestep."
+skills = ["impulses", "broad phase"]
+
+[[quest]]
+id = "platformer"
+title = "Platformer"
+track = "graphics"
+kind = "dungeon"
+brief = "A small platformer with tile maps from a file, sprites, animation, camera scrolling and collision, using your own pixel art."
+skills = ["tile maps", "sprite animation"]
+
+[[quest]]
+id = "audio-player"
+title = "Audio Player"
+track = "graphics"
+kind = "quest"
+brief = "Play WAV files through ALSA or SDL audio with a callback, a ring buffer between decoder and device, and volume and seek."
+skills = ["audio callbacks", "real time constraints"]
+
+[[quest]]
+id = "fft"
+title = "FFT"
+track = "graphics"
+kind = "quest"
+brief = "Implement the radix 2 FFT, verify against a slow DFT, and draw a live spectrum of a WAV file as it plays."
+skills = ["FFT", "spectra"]
+
+[[quest]]
+id = "image-resize"
+title = "Image Scaling"
+track = "graphics"
+kind = "quest"
+brief = "Resize images with nearest, bilinear and bicubic filtering, and compare quality on text and photos."
+skills = ["resampling"]
+
+[[quest]]
+id = "dithering"
+title = "Dithering"
+track = "graphics"
+kind = "drill"
+brief = "Reduce images to a small palette with ordered and Floyd Steinberg dithering for a pixel art look."
+skills = ["error diffusion", "palettes"]
+
+[[quest]]
+id = "emulator-8080"
+title = "8080 Emulator"
+track = "embedded"
+kind = "raid"
+brief = "Emulate the Intel 8080 CPU with every instruction and flag, pass a CPU exerciser test ROM, and run a simple CP/M program."
+skills = ["CPU emulation", "flags", "test ROMs"]
+
+[[quest]]
+id = "emulator-6502"
+title = "6502 Emulator"
+track = "embedded"
+kind = "raid"
+brief = "Emulate the 6502 with all addressing modes and pass a functional test suite, cycle counting included."
+skills = ["addressing modes", "cycle counts"]
+
+[[quest]]
+id = "riscv-emulator"
+title = "RISC-V Emulator"
+track = "embedded"
+kind = "dungeon"
+brief = "Emulate RV32I: decode, execute, memory and a few system calls, and run C programs compiled with a RISC-V cross compiler."
+skills = ["RISC-V", "ELF loading"]
+
+[[quest]]
+id = "avr-blink"
+title = "Bare Metal Blink"
+track = "embedded"
+kind = "quest"
+brief = "Blink an LED on an AVR or ARM microcontroller board writing registers directly, without the vendor framework, and flash it from the command line."
+skills = ["memory mapped I/O", "toolchains for MCUs"]
+
+[[quest]]
+id = "uart-driver"
+title = "UART"
+track = "embedded"
+kind = "quest"
+brief = "Write an interrupt driven UART driver with ring buffers, and build a small command shell over the serial port."
+skills = ["interrupts", "serial"]
+
+[[quest]]
+id = "timer-pwm"
+title = "Timers and PWM"
+track = "embedded"
+kind = "quest"
+brief = "Configure a hardware timer to fade an LED with PWM and to keep a millisecond tick, and avoid races between the interrupt and main loop."
+skills = ["timers", "PWM", "ISR sharing"]
+
+[[quest]]
+id = "i2c-sensor"
+title = "I2C Sensor"
+track = "embedded"
+kind = "quest"
+brief = "Read a temperature or motion sensor over I2C with your own driver from the datasheet, and print values over UART."
+skills = ["I2C", "datasheets"]
+
+[[quest]]
+id = "debounce"
+title = "Debounce"
+track = "embedded"
+kind = "drill"
+brief = "Read a push button reliably with software debouncing in a timer interrupt, and count presses correctly."
+skills = ["debouncing"]
+
+[[quest]]
+id = "embedded-sim"
+title = "Host Simulation"
+track = "embedded"
+kind = "quest"
+brief = "Split your firmware into a hardware layer and logic, and run the logic in unit tests on your PC with fake hardware."
+skills = ["hardware abstraction", "testing firmware"]
+
+[[quest]]
+id = "c-object-model"
+title = "Objects in C"
+track = "core"
+kind = "quest"
+brief = "Implement interfaces with vtables of function pointers: a shape hierarchy with draw and area, plus a downcast helper. Compare with a switch on a tag."
+skills = ["vtables", "polymorphism in C"]
+
+[[quest]]
+id = "coroutines-switch"
+title = "Coroutines"
+track = "core"
+kind = "quest"
+brief = "Implement stackless coroutines with a switch on a saved line number (the Duff's device trick), then stackful ones with ucontext, and compare."
+skills = ["coroutines", "ucontext"]
+
+[[quest]]
+id = "generic-containers-lib"
+title = "Container Library"
+track = "core"
+kind = "dungeon"
+brief = "Turn your vector, map, list and heap into one consistent, documented, tested library with a single naming scheme and allocator hooks."
+skills = ["library design", "allocator interfaces"]
+
+[[quest]]
+id = "macro-metaprogramming"
+title = "Macro Metaprogramming"
+track = "core"
+kind = "quest"
+brief = "Count macro arguments, iterate over them with a FOR_EACH macro, and generate struct printers from a single field list."
+skills = ["variadic macros", "preprocessor tricks"]
+
+[[quest]]
+id = "defer-cleanup"
+title = "Scoped Cleanup"
+track = "core"
+kind = "drill"
+brief = "Use the GCC and clang cleanup attribute to free resources automatically at scope exit, and wrap it in a DEFER style macro."
+skills = ["__attribute__((cleanup))"]
+
+[[quest]]
+id = "attributes"
+title = "Attributes"
+track = "core"
+kind = "drill"
+brief = "Annotate your library with nodiscard, format, nonnull, pure, malloc and noreturn attributes, and show the extra warnings they produce."
+skills = ["function attributes"]
+
+# --- Advanced algorithms -------------------------------------------------
+
+[[quest]]
+id = "fenwick-tree"
+title = "Fenwick Tree"
+track = "dsa"
+kind = "drill"
+brief = "Implement a Fenwick tree for prefix sums with point updates, then range updates with two trees, and check it against brute force."
+skills = ["binary indexed trees"]
+
+[[quest]]
+id = "segment-tree"
+title = "Segment Tree"
+track = "dsa"
+kind = "quest"
+brief = "Build a segment tree with range queries for sum, min and max, and lazy propagation for range assignment and range add."
+skills = ["segment trees", "lazy propagation"]
+
+[[quest]]
+id = "sparse-table-rmq"
+title = "Range Minimum"
+track = "dsa"
+kind = "drill"
+brief = "Answer range minimum queries in constant time with a sparse table, and use it for lowest common ancestor queries on a tree through an Euler tour."
+skills = ["sparse tables", "Euler tour"]
+
+[[quest]]
+id = "kmp-z"
+title = "KMP and Z"
+track = "dsa"
+kind = "quest"
+brief = "Implement Knuth Morris Pratt with its failure function and the Z algorithm, and use them to find periods and borders of strings."
+skills = ["prefix function", "Z function"]
+
+[[quest]]
+id = "rabin-karp"
+title = "Rolling Hash"
+track = "dsa"
+kind = "drill"
+brief = "Find repeated substrings with a Rabin Karp rolling hash, and handle collisions by verification. Use two moduli to make collisions rare."
+skills = ["rolling hash"]
+
+[[quest]]
+id = "aho-corasick"
+title = "Aho Corasick"
+track = "dsa"
+kind = "quest"
+brief = "Search a text for thousands of patterns at once with an Aho Corasick automaton built on your trie, and add it to your grep as -F with a pattern file."
+skills = ["multi pattern matching", "failure links"]
+
+[[quest]]
+id = "suffix-array"
+title = "Suffix Array"
+track = "dsa"
+kind = "dungeon"
+brief = "Build a suffix array with prefix doubling and the LCP array with Kasai, then answer substring search, longest repeated substring and distinct substring count."
+skills = ["suffix arrays", "LCP"]
+
+[[quest]]
+id = "bwt-compressor"
+title = "Burrows Wheeler"
+track = "dsa"
+kind = "dungeon"
+brief = "Compress files with the Burrows Wheeler transform from your suffix array, move to front, run length and Huffman coding, like a small bzip2."
+skills = ["BWT", "move to front"]
+
+[[quest]]
+id = "max-flow"
+title = "Maximum Flow"
+track = "dsa"
+kind = "quest"
+brief = "Compute maximum flow with Edmonds Karp, then Dinic, and use it for bipartite matching and minimum cut."
+skills = ["network flow", "min cut"]
+
+[[quest]]
+id = "strongly-connected"
+title = "Strong Components"
+track = "dsa"
+kind = "drill"
+brief = "Find strongly connected components with Tarjan's and Kosaraju's algorithms, and solve 2-SAT with them."
+skills = ["SCC", "2-SAT"]
+
+[[quest]]
+id = "bellman-floyd"
+title = "All the Shortest Paths"
+track = "dsa"
+kind = "drill"
+brief = "Implement Bellman Ford with negative cycle detection and Floyd Warshall with path reconstruction, and know when to use each over Dijkstra."
+skills = ["negative weights", "all pairs paths"]
+
+[[quest]]
+id = "bridges-articulation"
+title = "Weak Points"
+track = "dsa"
+kind = "drill"
+brief = "Find bridges and articulation points of a network graph with one DFS using discovery times and low links."
+skills = ["low link values"]
+
+[[quest]]
+id = "convex-hull"
+title = "Convex Hull"
+track = "dsa"
+kind = "quest"
+brief = "Compute convex hulls with Andrew's monotone chain using exact integer cross products, and draw the result as an image."
+skills = ["computational geometry", "orientation tests"]
+
+[[quest]]
+id = "segment-intersection"
+title = "Line Sweep"
+track = "dsa"
+kind = "dungeon"
+brief = "Report all intersections among many line segments with a sweep line and a balanced tree, and compare with the quadratic method."
+skills = ["sweep line", "event queues"]
+
+[[quest]]
+id = "kd-tree"
+title = "k-d Tree"
+track = "dsa"
+kind = "quest"
+brief = "Build a k-d tree over points and answer nearest neighbor and range queries, and compare with brute force as dimension grows."
+skills = ["spatial indexes", "curse of dimensionality"]
+
+[[quest]]
+id = "quadtree"
+title = "Quadtree"
+track = "dsa"
+kind = "drill"
+brief = "Index moving objects in a quadtree for collision queries in your particle system, and measure the speedup."
+skills = ["quadtrees"]
+
+[[quest]]
+id = "red-black-tree"
+title = "Red Black Tree"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement a red black tree with insert and delete, verify all invariants after each operation, and compare with your AVL tree."
+skills = ["red black invariants"]
+
+[[quest]]
+id = "treap-rope"
+title = "Treap and Rope"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement an implicit treap with split and merge, and build a rope on it so your text editor can insert in the middle of huge files quickly."
+skills = ["implicit keys", "ropes"]
+
+[[quest]]
+id = "gap-buffer-piece-table"
+title = "Editor Buffers"
+track = "dsa"
+kind = "quest"
+brief = "Implement a gap buffer and a piece table, plug each into your text editor, and compare memory and speed on large files with undo."
+skills = ["gap buffers", "piece tables"]
+
+[[quest]]
+id = "dp-advanced"
+title = "Harder DP"
+track = "dsa"
+kind = "quest"
+brief = "Solve bitmask DP for the traveling salesman on 20 cities, interval DP for matrix chain order, and DP over trees for maximum independent set."
+skills = ["bitmask DP", "interval DP", "tree DP"]
+
+[[quest]]
+id = "number-theory"
+title = "Number Theory Toolkit"
+track = "dsa"
+kind = "quest"
+brief = "Implement modular inverse, fast modular exponentiation, the Chinese remainder theorem and Miller Rabin primality for 64 bit numbers with 128 bit products."
+skills = ["modular arithmetic", "Miller Rabin"]
+
+[[quest]]
+id = "bignum-library"
+title = "Bignum Library"
+track = "dsa"
+kind = "dungeon"
+brief = "Write an arbitrary precision integer library in base 2^32 with add, sub, Karatsuba multiplication, long division and conversion to decimal."
+skills = ["multi precision arithmetic", "Karatsuba"]
+
+[[quest]]
+id = "pi-digits"
+title = "A Million Digits"
+track = "dsa"
+kind = "quest"
+brief = "Compute a million digits of pi with your bignum library and a fast series, and verify them against a published source."
+skills = ["binary splitting"]
+
+[[quest]]
+id = "linear-algebra"
+title = "Linear Algebra"
+track = "dsa"
+kind = "quest"
+brief = "Implement Gaussian elimination with partial pivoting, LU decomposition and least squares fitting, and check stability on ill conditioned matrices."
+skills = ["pivoting", "numerical stability"]
+
+[[quest]]
+id = "simplex"
+title = "Optimization"
+track = "dsa"
+kind = "dungeon"
+brief = "Solve linear programs with the simplex method and use it on a real scheduling or diet problem."
+skills = ["linear programming"]
+
+[[quest]]
+id = "sat-solver-dpll"
+title = "SAT Solver"
+track = "dsa"
+kind = "dungeon"
+brief = "Write a DPLL SAT solver with unit propagation and watched literals, read DIMACS files, and solve sudoku by encoding it as SAT."
+skills = ["DPLL", "watched literals"]
+
+[[quest]]
+id = "consistent-hashing"
+title = "Consistent Hashing"
+track = "dsa"
+kind = "drill"
+brief = "Implement consistent hashing with virtual nodes and jump hash, and measure how many keys move when a node joins or leaves."
+skills = ["consistent hashing"]
+
+[[quest]]
+id = "hyperloglog"
+title = "Counting Uniques"
+track = "dsa"
+kind = "quest"
+brief = "Estimate distinct counts in a huge stream with HyperLogLog, and heavy hitters with a count min sketch, comparing memory and error with exact counting."
+skills = ["sketches", "probabilistic counting"]
+
+[[quest]]
+id = "reservoir-sampling"
+title = "Reservoir"
+track = "dsa"
+kind = "drill"
+brief = "Sample k random lines uniformly from a stream of unknown length with reservoir sampling, and verify uniformity statistically."
+skills = ["reservoir sampling"]
+
+# --- More core, memory, tooling, systems ---------------------------------
+
+[[quest]]
+id = "error-library"
+title = "Error Context"
+track = "core"
+kind = "quest"
+brief = "Design an error type that carries a code, a message and a chain of context added at each layer, and print it like a stack of causes."
+skills = ["error chains", "context"]
+
+[[quest]]
+id = "unicode-normalize"
+title = "Unicode Tables"
+track = "data"
+kind = "dungeon"
+brief = "Generate compact lookup tables from the Unicode Character Database for categories and case mapping, and implement case folding and NFC normalization."
+skills = ["table generation", "normalization"]
+
+[[quest]]
+id = "config-language"
+title = "Config Format"
+track = "data"
+kind = "dungeon"
+brief = "Implement a TOML parser that passes the official toml-test suite, with dates, inline tables and arrays of tables."
+skills = ["spec conformance", "test suites"]
+
+[[quest]]
+id = "object-pool-generations"
+title = "Generational Handles"
+track = "memory"
+kind = "quest"
+brief = "Replace pointers in your game objects with index plus generation handles, so stale references are detected instead of dangling."
+skills = ["handles", "use after free prevention"]
+
+[[quest]]
+id = "copy-on-write-strings"
+title = "Copy on Write"
+track = "memory"
+kind = "drill"
+brief = "Implement reference counted strings that are copied only when written, and measure the savings in a text processing pipeline."
+skills = ["copy on write"]
+
+[[quest]]
+id = "small-buffer"
+title = "Small Buffer Optimization"
+track = "memory"
+kind = "drill"
+brief = "Store short strings inline inside the string struct and long ones on the heap, and measure allocation counts before and after."
+skills = ["SSO", "allocation avoidance"]
+
+[[quest]]
+id = "valgrind-tools"
+title = "Beyond Memcheck"
+track = "tooling"
+kind = "drill"
+brief = "Use Cachegrind, Callgrind with KCachegrind and Massif on your projects, and write down one thing each tool revealed."
+skills = ["cachegrind", "massif"]
+
+[[quest]]
+id = "core-dump-analysis"
+title = "Post Mortem"
+track = "tooling"
+kind = "quest"
+brief = "Configure core dumps, crash a multithreaded server, and find the cause from the core file alone, writing a short incident report."
+skills = ["core dumps", "post mortem debugging"]
+
+[[quest]]
+id = "symbols-and-stripping"
+title = "Symbols"
+track = "tooling"
+kind = "drill"
+brief = "Ship a stripped binary with separate debug info files, and symbolize a crash later with addr2line and the saved debug info."
+skills = ["debug info files", "addr2line"]
+
+[[quest]]
+id = "c-and-cpp"
+title = "Living With C++"
+track = "tooling"
+kind = "drill"
+brief = "Call your C library from C++ and C++ code from C with extern C, and list the C constructs that are not valid C++."
+skills = ["extern C", "language interop"]
+
+[[quest]]
+id = "posix-timers"
+title = "Timers"
+track = "systems"
+kind = "drill"
+brief = "Schedule periodic work with timerfd and POSIX timers, and compare drift and jitter with a sleep loop."
+skills = ["timerfd", "jitter"]
+
+[[quest]]
+id = "capabilities-privdrop"
+title = "Dropping Privileges"
+track = "systems"
+kind = "quest"
+brief = "Start a server that binds port 80, then drops root, keeps only the capabilities it needs and chroots, and test that it cannot regain them."
+skills = ["setuid", "capabilities", "least privilege"]
+
+[[quest]]
+id = "terminal-multiplexer"
+title = "Terminal Multiplexer"
+track = "systems"
+kind = "raid"
+brief = "Build a small tmux: several shells in pseudo terminals, a VT100 parser to keep a screen model, split panes, detach and reattach."
+skills = ["VT100 emulation", "pty multiplexing"]
+
+[[quest]]
+id = "cron-scheduler"
+title = "Scheduler Daemon"
+track = "systems"
+kind = "quest"
+brief = "Write a cron like daemon that parses crontab expressions, computes next run times correctly across months and DST, and runs jobs with logging."
+skills = ["time calculations", "job supervision"]
+
+[[quest]]
+id = "dsp-filters-embedded"
+title = "Fixed Point DSP"
+track = "embedded"
+kind = "quest"
+brief = "Implement FIR and IIR filters in fixed point for a microcontroller, and compare their output with a floating point reference."
+skills = ["fixed point DSP", "quantization error"]
+
+[[quest]]
+id = "can-bus"
+title = "CAN Bus"
+track = "embedded"
+kind = "quest"
+brief = "Send and receive CAN frames between two boards (or with SocketCAN on Linux virtual CAN), with filtering and a small protocol on top."
+skills = ["CAN", "SocketCAN"]
+
+[[quest]]
+id = "spi-flash-fs"
+title = "Flash Storage"
+track = "embedded"
+kind = "dungeon"
+brief = "Write a wear leveling log structured storage layer for SPI flash that survives power loss at any point."
+skills = ["wear leveling", "power fail safety"]
+
+[[quest]]
+id = "intel-8086-emu"
+title = "x86 Real Mode"
+track = "embedded"
+kind = "raid"
+brief = "Emulate a 16 bit 8086 with segmented memory and enough BIOS services to boot a small DOS era program."
+skills = ["x86 decoding", "segmentation"]
+
+[[quest]]
+id = "autovectorization"
+title = "Help the Vectorizer"
+track = "perf"
+kind = "quest"
+brief = "Take five loops the compiler refuses to vectorize, read the optimization remarks, and restructure them until it does."
+skills = ["-Rpass", "-fopt-info", "vectorization"]
+
+[[quest]]
+id = "huge-pages"
+title = "Huge Pages"
+track = "perf"
+kind = "drill"
+brief = "Run a large hash table workload with normal and huge pages, measure TLB misses with perf, and explain the difference."
+skills = ["TLB", "huge pages"]
+
+[[quest]]
+id = "io-performance"
+title = "Disk Speed"
+track = "perf"
+kind = "quest"
+brief = "Measure sequential and random I/O with buffered, direct and mmap access at several block sizes, and choose the best strategy for your database."
+skills = ["O_DIRECT", "I/O patterns"]
+
+[[quest]]
+id = "graphics-shader-cpu"
+title = "CPU Shaders"
+track = "graphics"
+kind = "quest"
+brief = "Write a tiny shader style renderer: a function per pixel that computes color from coordinates and time, animated in a window like a shader toy."
+skills = ["procedural graphics", "signed distance functions"]
+
+[[quest]]
+id = "voxel-renderer"
+title = "Voxels"
+track = "graphics"
+kind = "dungeon"
+brief = "Render a voxel terrain generated from Perlin noise with chunking, greedy meshing and frustum culling."
+skills = ["noise", "meshing", "culling"]
+
+[[quest]]
+id = "midi-player"
+title = "MIDI"
+track = "graphics"
+kind = "quest"
+brief = "Parse standard MIDI files and play them with your synthesizer, with tempo changes and several instruments."
+skills = ["MIDI format", "event scheduling"]
+
+[[quest]]
+id = "b-boss-web-stack"
+title = "BOSS: The Gate Server"
+track = "network"
+kind = "boss"
+brief = "Build a production style HTTP/1.1 server: epoll event loop, thread pool for file work, keep alive, range requests, gzip with your deflate, access logs, graceful reload on SIGHUP, configuration file, a load test showing 10k concurrent connections, fuzzed request parser, and zero sanitizer reports."
+skills = ["everything from B-Rank"]
+stretch = "Add a small scripting hook: route requests to handlers written in your own language."

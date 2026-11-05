@@ -1,0 +1,1141 @@
+# Assessment bank for the C roadmap.
+#
+# Each gate (track x rank) has questions that someone who could clear
+# every quest of that rank in that track answers instantly. Passing a
+# gate clears those quests. `answer` is the 1 based index of the right
+# option; the CLI shuffles options and always adds "I don't know".
+# Assume a typical 64 bit Linux machine with gcc or clang unless a
+# question says otherwise.
+
+# ============================== CORE ======================================
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+int x = 7 / 2;
+printf("%d\n", x);
+'''
+options = ["3.5", "3", "4", "3.0"]
+answer = 2
+explain = "Both operands are int, so this is integer division, which truncates toward zero."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+for (int i = 0; i < 3; i++)
+    printf("%d", i);
+'''
+options = ["012", "0123", "123", "Nothing"]
+answer = 1
+explain = "i takes the values 0, 1 and 2; the loop stops when i becomes 3."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What is sizeof s?"
+code = '''
+char s[] = "hi";
+'''
+options = ["2", "3", "8", "It depends on the compiler"]
+answer = 2
+explain = "The array holds 'h', 'i' and the terminating zero byte."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What is a.x after this code runs?"
+code = '''
+struct p { int x; };
+struct p a = { 1 };
+struct p b = a;
+b.x = 5;
+'''
+options = ["1", "5", "Undefined", "It does not compile"]
+answer = 1
+explain = "Struct assignment copies the value. b is an independent copy of a."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "With int i = INT_MAX, what is the result of i + 1?"
+options = ["INT_MIN", "0", "Undefined behavior", "An implementation defined value"]
+answer = 3
+explain = "Signed integer overflow is undefined behavior. Optimizers rely on it never happening."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "Which C standard introduced _Generic and _Static_assert?"
+options = ["C89", "C99", "C11", "C23"]
+answer = 3
+explain = "Both arrived in C11, along with threads.h, stdatomic.h and anonymous unions."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What is the value of r?"
+code = '''
+unsigned char a = 200, b = 100;
+int r = a + b;
+'''
+options = ["44", "300", "Undefined", "-212"]
+answer = 2
+explain = "Both operands are promoted to int before the addition, so no wraparound happens."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "On a typical 64 bit system, what does this condition evaluate to?"
+code = '''
+if (-1 < sizeof(int)) ...
+'''
+options = ["True", "False", "Undefined behavior", "It does not compile"]
+answer = 2
+explain = "sizeof yields size_t, so -1 is converted to a huge unsigned value and the comparison is false."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "In C17, what is the behavior of this statement?"
+code = '''
+a[i] = i++;
+'''
+options = ["Stores the old i into a[old i]", "Stores into a[i + 1]", "Undefined behavior", "Unspecified order but well defined"]
+answer = 3
+explain = "The read of i for the index and the side effect of i++ are unsequenced, which is undefined behavior."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "A header defines `inline int sq(int x) { return x * x; }` (no static, no extern). A program using it builds at -O2 but fails to link at -O0 with an undefined reference to sq. Why?"
+options = [
+  "No translation unit provides the external definition that a plain inline definition requires",
+  "inline functions cannot be put in headers",
+  "-O0 disables the inline keyword entirely",
+  "The linker cannot handle functions that return int by value",
+]
+answer = 1
+explain = "In C, a plain inline definition is not an external definition. One .c file must say `extern inline int sq(int);` (or the function must be static inline)."
+
+# ============================== MEMORY ====================================
+
+[[question]]
+track = "memory"
+gate = "E"
+prompt = "What is sizeof(char) in C?"
+options = ["1, always", "It depends on the platform", "8", "2 on Unicode systems"]
+answer = 1
+explain = "sizeof counts in units of char, so sizeof(char) is 1 by definition."
+
+[[question]]
+track = "memory"
+gate = "E"
+prompt = "In printf(\"%p\", (void *)&x), what does &x give?"
+options = ["The address of x", "The value of x", "A copy of x", "The size of x"]
+answer = 1
+explain = "The & operator yields the address of its operand."
+
+[[question]]
+track = "memory"
+gate = "D"
+prompt = "After this code, what does p point to?"
+code = '''
+int a[5];
+int *p = a;
+p += 2;
+'''
+options = ["a[2]", "2 bytes past the start of a", "The value a[0] + 2", "Undefined"]
+answer = 1
+explain = "Pointer arithmetic is scaled by the size of the pointed to type."
+
+[[question]]
+track = "memory"
+gate = "D"
+prompt = "After f(q) returns, what is q?"
+code = '''
+void f(int *p) { p = NULL; }
+
+int x;
+int *q = &x;
+f(q);
+'''
+options = ["NULL", "Still &x", "Undefined", "The value of x"]
+answer = 2
+explain = "The pointer itself is passed by value. f changes its own copy, not q."
+
+[[question]]
+track = "memory"
+gate = "C"
+prompt = "What is the bug in `p = realloc(p, n);`?"
+options = [
+  "If realloc fails it returns NULL and the original block leaks",
+  "realloc cannot grow memory obtained from malloc",
+  "realloc always moves the block, so p is invalid",
+  "There is no bug",
+]
+answer = 1
+explain = "Keep the result in a temporary, check it, then assign."
+
+[[question]]
+track = "memory"
+gate = "C"
+prompt = "After free(p), what can you say about p?"
+options = [
+  "Its value is indeterminate and any use of it is undefined behavior",
+  "free sets it to NULL",
+  "It still points to valid memory until the next malloc",
+  "It points to the start of the free list",
+]
+answer = 1
+explain = "free does not change your variable, but the pointer is now dangling. Even comparing it is undefined behavior in principle."
+
+[[question]]
+track = "memory"
+gate = "B"
+prompt = "On x86-64 Linux, what is sizeof this struct?"
+code = '''
+struct s { char c; double d; char e; };
+'''
+options = ["10", "16", "24", "17"]
+answer = 3
+explain = "d needs 8 byte alignment: 1 + 7 padding + 8 + 1 + 7 tail padding = 24."
+
+[[question]]
+track = "memory"
+gate = "B"
+prompt = "Which is the portable, defined way to get the bit pattern of a float f as a uint32_t?"
+options = ["*(uint32_t *)&f", "memcpy(&u, &f, sizeof u)", "(uint32_t)f", "There is no portable way"]
+answer = 2
+explain = "Casting the pointer violates strict aliasing. memcpy is defined and compiles to a single move."
+
+[[question]]
+track = "memory"
+gate = "A"
+prompt = "In a generational garbage collector, why does the write barrier record stores of young pointers into old objects?"
+options = [
+  "So a minor collection can find young objects referenced from the old generation without scanning all of it",
+  "To make every write atomic",
+  "To promote the old object back into the young generation",
+  "To count references for cycle detection",
+]
+answer = 1
+explain = "The remembered set built by the barrier acts as extra roots for minor collections."
+
+[[question]]
+track = "memory"
+gate = "A"
+prompt = "A binary buddy allocator frees a 64 KiB block at offset 192 KiB from the start of its region. Where is its buddy?"
+options = ["128 KiB", "256 KiB", "64 KiB", "160 KiB"]
+answer = 1
+explain = "The buddy offset is the block offset XOR the block size: 192 XOR 64 = 128."
+
+# ============================== DSA =======================================
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "Using Euclid's algorithm, what is gcd(48, 18)?"
+options = ["6", "3", "9", "2"]
+answer = 1
+explain = "48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "How many times does the loop body run?"
+code = '''
+for (int i = 1; i < 100; i *= 2) { /* body */ }
+'''
+options = ["7", "6", "50", "99"]
+answer = 1
+explain = "i is 1, 2, 4, 8, 16, 32 and 64."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Binary search over a sorted array of one million elements needs at most about how many comparisons?"
+options = ["20", "1000", "500000", "100"]
+answer = 1
+explain = "log2(1,000,000) is just under 20."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Which of these sorts is stable as usually implemented?"
+options = ["Insertion sort", "Selection sort", "Quicksort", "Heapsort"]
+answer = 1
+explain = "Insertion sort only moves an element past strictly greater ones, keeping equal elements in order."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "What is the average cost of a lookup in a hash table with a good hash function and a bounded load factor?"
+options = ["O(1)", "O(log n)", "O(n)", "O(n log n)"]
+answer = 1
+explain = "Resizing keeps chains or probe sequences short on average."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Which structure gives Dijkstra's algorithm its common O((V + E) log V) running time?"
+options = ["A binary heap priority queue", "A FIFO queue", "A hash set", "A sorted linked list"]
+answer = 1
+explain = "Each edge relaxation may push into the heap at log cost."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "What is the KMP prefix function (failure function) of the string aabaaab?"
+options = ["0 1 0 1 2 2 3", "0 1 0 1 2 3 3", "0 0 0 1 2 2 3", "0 1 0 1 2 2 2"]
+answer = 1
+explain = "pi[i] is the length of the longest proper prefix of s[0..i] that is also a suffix of it."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "By the max flow min cut theorem, the maximum flow from s to t equals:"
+options = [
+  "The capacity of a minimum s-t cut",
+  "The sum of all edge capacities",
+  "The capacity of the smallest edge on the shortest path",
+  "The number of edge disjoint paths times the average capacity",
+]
+answer = 1
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What does an HNSW index give up in exchange for fast nearest neighbor search?"
+options = [
+  "Exactness: results are approximate and recall can be below 100%",
+  "The ability to insert new vectors",
+  "Support for more than two dimensions",
+  "Memory: it stores every pairwise distance",
+]
+answer = 1
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "In a persistent (immutable) tree based vector, what does updating one element cost?"
+options = [
+  "Copying the nodes on the path from the root to the changed leaf",
+  "Copying the whole vector",
+  "Nothing extra: the element is changed in place",
+  "Rebuilding the tree from scratch",
+]
+answer = 1
+explain = "Path copying shares every untouched subtree between the old and new versions."
+
+# ============================== TOOLING ===================================
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which flag makes gcc compile a .c file into an object file without linking?"
+options = ["-c", "-o", "-S", "-E"]
+answer = 1
+explain = "-S stops at assembly and -E after preprocessing."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "What does -Wall do?"
+options = [
+  "Enables a common set of useful warnings, not literally all of them",
+  "Enables every warning the compiler has",
+  "Treats warnings as errors",
+  "Turns on optimizations",
+]
+answer = 1
+explain = "-Wextra and others add more. -Werror turns warnings into errors."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "A Makefile has `app: main.o util.o` and `util.o: util.c`. You edit util.c and run make. What happens?"
+options = [
+  "util.o is rebuilt, then app is relinked",
+  "Everything is rebuilt",
+  "Only app is relinked",
+  "Nothing, because main.o did not change",
+]
+answer = 1
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Two .c files each contain `int counter = 0;` at file scope and are linked together with a modern gcc or clang. What happens?"
+options = [
+  "Link error: multiple definition of counter",
+  "They silently share one variable",
+  "Each file gets its own private copy",
+  "A compile error in the second file",
+]
+answer = 1
+explain = "Both are external definitions. Use static to make each private, or extern in one file to share."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Which tool reports heap-use-after-free along with the stack where the memory was freed?"
+options = ["AddressSanitizer", "gprof", "strip", "clang-format"]
+answer = 1
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What is -fPIC for?"
+options = [
+  "Generating position independent code, needed for shared libraries",
+  "Profiling instruction counts",
+  "Packing structs without padding",
+  "Pinning code to a fixed address",
+]
+answer = 1
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "In an ELF executable, what tells the loader how to map the file into memory?"
+options = ["The program headers (segments)", "The section headers", "The symbol table", "The .comment section"]
+answer = 1
+explain = "Sections are for the linker and tools. Segments are what the loader uses."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "libfoo.a calls functions defined in libbar.a. Which link order works with GNU ld?"
+options = ["cc main.o -lfoo -lbar", "cc main.o -lbar -lfoo", "Either order", "Neither: static libraries cannot depend on each other"]
+answer = 1
+explain = "The linker scans archives left to right and only pulls in what is still undefined at that point."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "How does a coverage guided fuzzer decide whether to keep a mutated input in its corpus?"
+options = [
+  "It keeps inputs that reach new coverage, such as new edges",
+  "It keeps every input that does not crash",
+  "It keeps inputs that are shorter than the original",
+  "It keeps inputs chosen at random",
+]
+answer = 1
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What is profile guided optimization (PGO)?"
+options = [
+  "Building an instrumented binary, running it on representative input, and recompiling using the recorded profile",
+  "Running a profiler on the compiler itself",
+  "Letting the linker remove unused functions",
+  "Optimizing only functions marked hot by hand",
+]
+answer = 1
+
+# ============================== SYSTEMS ===================================
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "fopen returned NULL. How do you find out why?"
+options = ["Check errno, for example with perror or strerror", "Call ferror on the NULL pointer", "Read the return value of fclose", "You cannot find out"]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "What does `./prog < in.txt > out.txt` do?"
+options = [
+  "prog reads standard input from in.txt and writes standard output to out.txt",
+  "prog receives the two file names in argv",
+  "It compares in.txt and out.txt",
+  "It copies in.txt to out.txt and then runs prog",
+]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "What does fork() return in the child process?"
+options = ["0", "The child's PID", "The parent's PID", "-1"]
+answer = 1
+explain = "The parent receives the child's PID and the child receives 0."
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "read() asked for 4096 bytes and returned 1000. What does that mean?"
+options = [
+  "A short read, which is allowed: keep reading until it returns 0 for end of file or fails",
+  "An error occurred and errno is set",
+  "The file is exactly 1000 bytes long, guaranteed",
+  "The descriptor is now closed",
+]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "A shell runs `a | b`. Why must the shell close both ends of the pipe after forking the two children?"
+options = [
+  "Otherwise a write end stays open and b never sees end of file",
+  "Pipes can only be open in two processes at a time",
+  "To release the children from waitpid",
+  "Closing is optional and only saves memory",
+]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "Which functions may a signal handler safely call?"
+options = [
+  "Only async signal safe functions such as write and _exit",
+  "Any libc function",
+  "printf and malloc only",
+  "None: handlers may not call functions",
+]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "How does a program talk to the kernel through io_uring?"
+options = [
+  "Through submission and completion ring buffers shared with the kernel",
+  "Through a new system call per operation, like read and write",
+  "Through signals delivered for each completion",
+  "Through a special file in /proc",
+]
+answer = 1
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "Which Linux feature controls what a container process can see, such as its own PID tree and mount table?"
+options = ["Namespaces", "cgroups", "seccomp", "inotify"]
+answer = 1
+explain = "cgroups limit resources, seccomp filters system calls, namespaces isolate views."
+
+# ============================== NETWORK ===================================
+
+[[question]]
+track = "network"
+gate = "C"
+prompt = "Which function turns a host name and service into socket addresses in modern code?"
+options = ["getaddrinfo", "gethostbyname", "inet_pton", "socket"]
+answer = 1
+explain = "gethostbyname is obsolete and IPv4 only. inet_pton parses numeric addresses only."
+
+[[question]]
+track = "network"
+gate = "C"
+prompt = "A TCP server calls socket, bind and listen. Which call gives it a connected socket for each client?"
+options = ["accept", "connect", "recv", "select"]
+answer = 1
+
+[[question]]
+track = "network"
+gate = "B"
+prompt = "A client sends a 300 byte message over TCP, but the server's recv returns 100 bytes. Why?"
+options = [
+  "TCP is a byte stream and does not preserve message boundaries",
+  "The message was corrupted",
+  "The socket buffer is limited to 100 bytes",
+  "The server must use recvfrom instead",
+]
+answer = 1
+explain = "Framing (length prefixes or delimiters) is your job. Keep reading until the message is complete."
+
+[[question]]
+track = "network"
+gate = "B"
+prompt = "With edge triggered epoll, what must you do when a socket is reported readable?"
+options = [
+  "Read until the call fails with EAGAIN",
+  "Read exactly once",
+  "Re-add the socket to the epoll set",
+  "Switch the socket to blocking mode",
+]
+answer = 1
+explain = "You are only notified on changes. Leftover data will not trigger another event."
+
+[[question]]
+track = "network"
+gate = "A"
+prompt = "In Raft, when does a leader consider an entry from its current term committed?"
+options = [
+  "When it is stored on a majority of the servers",
+  "When the leader writes it to its own log",
+  "When every follower acknowledges it",
+  "When the next election starts",
+]
+answer = 1
+
+[[question]]
+track = "network"
+gate = "A"
+prompt = "What does HPACK do in HTTP/2?"
+options = ["Compresses headers", "Encrypts frames", "Multiplexes streams", "Controls congestion"]
+answer = 1
+
+# ============================== CONCURRENCY ===============================
+
+[[question]]
+track = "concurrency"
+gate = "C"
+prompt = "Two threads each run counter++ one million times on a shared int with no synchronization. What can you say about the result?"
+options = [
+  "It is a data race (undefined behavior) and the total is often below two million",
+  "It is always exactly two million",
+  "It is always exactly one million",
+  "The program fails to compile",
+]
+answer = 1
+
+[[question]]
+track = "concurrency"
+gate = "C"
+prompt = "What must happen to a thread created with pthread_create that is not detached?"
+options = ["Another thread must join it with pthread_join", "It must call exit", "It must be killed with a signal", "Nothing"]
+answer = 1
+explain = "Otherwise its resources are never reclaimed, much like a zombie process."
+
+[[question]]
+track = "concurrency"
+gate = "B"
+prompt = "Why is pthread_cond_wait always called inside a loop that checks the condition?"
+options = [
+  "Wakeups can be spurious and another thread may change the state before this one runs",
+  "To keep the mutex locked during the wait",
+  "Because the call returns immediately the first time",
+  "To avoid a compiler warning",
+]
+answer = 1
+
+[[question]]
+track = "concurrency"
+gate = "B"
+prompt = "Thread 1 locks A then B. Thread 2 locks B then A. What is the standard fix for the deadlock?"
+options = [
+  "Always acquire locks in one global order",
+  "Use a recursive mutex",
+  "Add a sleep between the two locks",
+  "Use more threads",
+]
+answer = 1
+
+[[question]]
+track = "concurrency"
+gate = "A"
+prompt = "Thread 2 spins until it sees ready == 1, then reads data. What value of data is it guaranteed to read?"
+code = '''
+// thread 1
+data = 42;
+atomic_store_explicit(&ready, 1, memory_order_release);
+
+// thread 2
+while (atomic_load_explicit(&ready, memory_order_acquire) != 1) {}
+int v = data;
+'''
+options = ["42, on every architecture", "42 on x86 only, possibly 0 on ARM", "Possibly 0 everywhere", "Undefined unless data is atomic"]
+answer = 1
+explain = "The release store synchronizes with the acquire load, so the write to data happens before the read."
+
+[[question]]
+track = "concurrency"
+gate = "A"
+prompt = "What is the ABA problem in lock free code?"
+options = [
+  "A compare and swap succeeds because a value changed from A to B and back to A, hiding the change",
+  "Two threads acquire locks in opposite order",
+  "A thread is starved by higher priority threads",
+  "A value is read before it is written",
+]
+answer = 1
+
+# ============================== LANGS =====================================
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "What does the reverse Polish expression `3 4 + 2 *` evaluate to?"
+options = ["14", "11", "10", "24"]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "1 + 2 * 3 is parsed with normal precedence into a tree. Which operator is at the root?"
+options = ["+", "*", "Both are siblings under a list node", "It depends on evaluation order"]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "A recursive descent parser follows `expr = term ('+' term)*`, `term = factor ('*' factor)*`, `factor = NUMBER | '(' expr ')'`. Which function handles parentheses?"
+options = ["factor", "expr", "term", "The lexer"]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "Why does a naive backtracking regex matcher become extremely slow on (a*)*b against a long string of a characters?"
+options = [
+  "It tries an exponential number of ways to split the input before failing",
+  "Because * is not supported",
+  "Because the string has no b and the matcher loops forever",
+  "Because of stack overflow in the lexer",
+]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "What is a closure?"
+options = [
+  "A function together with the environment of variables it captured",
+  "A function that never returns",
+  "The final pass of a compiler",
+  "A block with no free variables",
+]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "Thompson's construction converts a regular expression into:"
+options = ["An NFA", "A minimal DFA", "A context free grammar", "A suffix tree"]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "In SSA form, what is a phi node for?"
+options = [
+  "Choosing a value depending on which predecessor block control came from",
+  "Marking a function as pure",
+  "Allocating a register",
+  "Calling another function",
+]
+answer = 1
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "Linear scan register allocation works on:"
+options = ["Live intervals of virtual registers", "The parse tree", "The source tokens", "The call graph only"]
+answer = 1
+
+# ============================== DATA ======================================
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "What is 0x1F in decimal?"
+options = ["31", "15", "17", "32"]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "What is binary 1010 in decimal?"
+options = ["10", "12", "5", "1010"]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "How many Base64 characters encode 3 bytes of input?"
+options = ["4", "3", "6", "2"]
+answer = 1
+explain = "24 bits split into four groups of 6 bits."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "The 32 bit value 0x12345678 is stored in little endian order. What is the first byte in memory?"
+options = ["0x78", "0x12", "0x56", "0x34"]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "How many bytes does U+20AC (the euro sign) take in UTF-8?"
+options = ["3", "2", "1", "4"]
+answer = 1
+explain = "Code points from U+0800 to U+FFFF take three bytes."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "Why must a Huffman compressed file include the code table or the code lengths?"
+options = [
+  "The decoder has to rebuild exactly the same codes",
+  "To verify the checksum",
+  "Because Huffman codes change for every byte",
+  "It does not need to",
+]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "DEFLATE (used by gzip, zip and PNG) combines which two techniques?"
+options = ["LZ77 and Huffman coding", "RLE and arithmetic coding", "BWT and move to front", "Delta encoding and CRC32"]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "In a B+ tree, where are the records (or pointers to them) stored?"
+options = [
+  "Only in the leaves; internal nodes hold keys for routing",
+  "Only in the root",
+  "In every node equally",
+  "In a separate hash table",
+]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What is compaction in an LSM tree?"
+options = [
+  "Merging sorted tables to drop overwritten and deleted entries and limit read amplification",
+  "Compressing the write ahead log",
+  "Moving the memtable into the CPU cache",
+  "Splitting a full B-tree node",
+]
+answer = 1
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What does a write ahead log guarantee?"
+options = [
+  "Changes are durably logged before being applied, so recovery can replay or undo them after a crash",
+  "Writes are faster than reads",
+  "Data is never written twice",
+  "Readers never block writers",
+]
+answer = 1
+
+# ============================== GRAPHICS ==================================
+
+[[question]]
+track = "graphics"
+gate = "E"
+prompt = "In a centered star pyramid, row i (counting from 0) has how many stars?"
+options = ["2i + 1", "i", "i + 1", "2i"]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "E"
+prompt = "What does printing the escape sequence ESC [ 0 m do in a terminal?"
+options = ["Resets colors and text attributes", "Clears the screen", "Moves the cursor home", "Makes text bold"]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "D"
+prompt = "A binary PPM (P6) image is 4 pixels wide and 2 pixels high with maxval 255. How many bytes of pixel data follow the header?"
+options = ["24", "8", "32", "16"]
+answer = 1
+explain = "3 bytes per pixel times 8 pixels."
+
+[[question]]
+track = "graphics"
+gate = "D"
+prompt = "In Conway's Game of Life, what happens to a live cell with exactly three live neighbors?"
+options = ["It survives", "It dies", "It splits into two cells", "It depends on its age"]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "C"
+prompt = "What is the main benefit of a fixed timestep game loop?"
+options = [
+  "Physics behaves the same regardless of frame rate",
+  "It renders more frames per second",
+  "It removes the need for input handling",
+  "It uses less memory",
+]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "C"
+prompt = "What does putting the terminal in raw mode with termios turn off?"
+options = [
+  "Canonical line buffering and echo, among other processing",
+  "Colors",
+  "The ability to read from standard input",
+  "UTF-8 support",
+]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "B"
+prompt = "Solving the ray and sphere intersection gives a quadratic. The ray hits the sphere when the discriminant is:"
+options = ["Greater than or equal to zero", "Negative", "Exactly one", "Irrelevant"]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "B"
+prompt = "What does a z-buffer store for each pixel?"
+options = [
+  "The depth of the closest surface drawn so far",
+  "The final color",
+  "The number of triangles touching it",
+  "The texture coordinates",
+]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "A"
+prompt = "What does a bounding volume hierarchy (BVH) speed up in a ray tracer?"
+options = [
+  "Finding ray and scene intersections, by skipping groups of primitives whose bounds the ray misses",
+  "Texture filtering",
+  "Writing the output image",
+  "Random number generation",
+]
+answer = 1
+
+[[question]]
+track = "graphics"
+gate = "A"
+prompt = "What is the key rule inside a real time audio callback?"
+options = [
+  "Never block: no locks, no allocation, no file or network I/O",
+  "Always print debug output",
+  "Allocate a fresh buffer for every call",
+  "Call sleep to align with the sample rate",
+]
+answer = 1
+
+# ============================== EMBEDDED ==================================
+
+[[question]]
+track = "embedded"
+gate = "E"
+prompt = "What does the expression x & (1u << 3) test?"
+options = ["Whether bit 3 of x is set", "Whether x is divisible by 3", "Whether x is greater than 8", "It sets bit 3 of x"]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "E"
+prompt = "With file mode 750 (octal), what permissions does the owner have?"
+options = ["rwx", "rw-", "r-x", "---"]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "D"
+prompt = "Which statement clears bit 5 of reg and leaves the others unchanged?"
+options = ["reg &= ~(1u << 5);", "reg |= (1u << 5);", "reg ^= (1u << 5);", "reg &= (1u << 5);"]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "D"
+prompt = "Why are C bit fields risky for matching a hardware register layout?"
+options = [
+  "Their bit order, packing and padding are implementation defined",
+  "They cannot hold more than one bit",
+  "They are not allowed in structs",
+  "They always use 64 bits",
+]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "C"
+prompt = "Why does a loop that polls a memory mapped status register need volatile?"
+options = [
+  "Without it the compiler may read the register once and loop forever on the cached value",
+  "volatile makes the read atomic",
+  "volatile makes the loop run faster",
+  "volatile is needed for any pointer",
+]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "C"
+prompt = "How do you multiply two 16.16 fixed point numbers a and b correctly?"
+options = [
+  "Multiply into a 64 bit integer, then shift right by 16",
+  "Multiply as 32 bit integers and keep the result",
+  "Shift both right by 16, then multiply",
+  "Convert to float first, it is the only way",
+]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "B"
+prompt = "An interrupt handler increments a 32 bit counter that the main loop reads on an 8 bit microcontroller. What is the danger?"
+options = [
+  "A torn read: the interrupt can fire between the byte reads, so briefly disable interrupts or use an atomic access",
+  "None, reads of variables are always atomic",
+  "The counter overflows faster",
+  "The interrupt can never fire during the main loop",
+]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "B"
+prompt = "What is memory mapped I/O?"
+options = [
+  "Device registers appear at memory addresses, so loads and stores talk to hardware",
+  "Mapping files into memory with mmap",
+  "Copying I/O data into RAM before use",
+  "A cache for disk blocks",
+]
+answer = 1
+
+[[question]]
+track = "embedded"
+gate = "A"
+prompt = "What is priority inversion?"
+options = [
+  "A high priority task waits for a lock held by a low priority task, which is preempted by a medium priority task",
+  "Two tasks swap priorities on purpose",
+  "The idle task runs before every other task",
+  "Interrupts run at a lower priority than tasks",
+]
+answer = 1
+explain = "Priority inheritance or priority ceiling protocols fix it."
+
+[[question]]
+track = "embedded"
+gate = "A"
+prompt = "On Cortex-M, why is the RTOS context switch usually done in the PendSV exception?"
+options = [
+  "It runs at the lowest priority, so the switch happens after other interrupts have finished",
+  "It is the only exception that can access the stack",
+  "It runs with interrupts permanently disabled",
+  "It is triggered automatically by every function call",
+]
+answer = 1
+
+# ============================== PERF ======================================
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Compared with -O0, what does -O2 usually give you?"
+options = [
+  "Faster code that is harder to step through in a debugger",
+  "Slower but safer code",
+  "Exactly the same machine code",
+  "Code with bounds checks",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "The time command reports real and user. What is real?"
+options = ["Wall clock time from start to finish", "CPU time spent in your code", "CPU time spent in the kernel", "The time the program was compiled"]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Why is summing a large 2D C array column by column usually slower than row by row?"
+options = [
+  "C arrays are row major, so column order jumps across memory and wastes cache lines",
+  "Columns are stored in a different memory chip",
+  "The compiler cannot add numbers in columns",
+  "It is not slower",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Sorting the input array made a loop containing `if (x > 128)` much faster. What is the most likely cause?"
+options = ["Branch prediction", "Smaller memory use", "The compiler removed the loop", "Disk caching"]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why should a benchmark repeat measurements and report something like the median?"
+options = [
+  "Individual runs are noisy because of caches, frequency scaling and other processes",
+  "The first run is always correct",
+  "To make the program run longer",
+  "Compilers require it",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "A loop updates only the x field of a million particles. Why is a struct of arrays layout usually faster than an array of structs here?"
+options = [
+  "Every cache line loaded contains only useful x values",
+  "Structs cannot be stored in arrays",
+  "Struct of arrays uses fewer instructions per addition",
+  "It is never faster",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What is false sharing?"
+options = [
+  "Threads writing different variables that sit in the same cache line, causing coherence traffic",
+  "Two threads sharing a lock they do not need",
+  "Reading uninitialized shared memory",
+  "Sharing a pointer between processes",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "perf stat shows about 0.3 instructions per cycle for a linked list traversal. What is the most likely bottleneck?"
+options = ["Memory latency from cache misses", "Too many arithmetic instructions", "Branch mispredictions in the loop counter", "Disk I/O"]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What does the roofline model tell you about a kernel?"
+options = [
+  "Whether it is limited by compute or by memory bandwidth, given its arithmetic intensity",
+  "How many lines of code it has",
+  "Its worst case latency",
+  "Whether it is thread safe",
+]
+answer = 1
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "When are non temporal (streaming) stores worth using?"
+options = [
+  "When writing large amounts of data that will not be read again soon, to avoid evicting useful cache lines",
+  "For small structs that are read immediately",
+  "For every store in a tight loop",
+  "When writing to the stack",
+]
+answer = 1

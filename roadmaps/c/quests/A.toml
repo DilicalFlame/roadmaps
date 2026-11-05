@@ -1,0 +1,1102 @@
+# A-Rank: Elite Raids
+# Professional depth. Production allocators, lock free structures and
+# the memory model, io_uring, containers, debuggers and profilers, JIT
+# and C compilers, LSM storage, path tracing, console emulators, an RTOS
+# and SIMD heavy hot paths.
+
+[[quest]]
+id = "slab-allocator"
+title = "Slab Allocator"
+track = "memory"
+kind = "dungeon"
+brief = "Implement a slab allocator for fixed size objects with per slab free lists, partial and full lists, and object constructors, as in kernel allocators."
+skills = ["slabs", "object caching"]
+
+[[quest]]
+id = "thread-cache-allocator"
+title = "Thread Caching malloc"
+track = "memory"
+kind = "raid"
+brief = "Make your malloc scale across threads with thread local caches, a central heap, size classes and batching, and benchmark against glibc malloc under a multithreaded workload."
+skills = ["thread local storage", "allocator scalability"]
+
+[[quest]]
+id = "buddy-allocator"
+title = "Buddy Allocator"
+track = "memory"
+kind = "quest"
+brief = "Implement a binary buddy allocator over a fixed region with split and merge, and visualize its fragmentation over a trace."
+skills = ["buddy system"]
+
+[[quest]]
+id = "generational-gc"
+title = "Generational GC"
+track = "memory"
+kind = "raid"
+brief = "Add a copying young generation with a write barrier and remembered set to your language runtime, and measure pause times against mark and sweep."
+skills = ["copying collection", "write barriers"]
+
+[[quest]]
+id = "incremental-gc"
+title = "Incremental GC"
+track = "memory"
+kind = "dungeon"
+brief = "Make your collector incremental with tri color marking and a barrier, so long running programs never pause for more than a set budget."
+skills = ["tri color invariant"]
+
+[[quest]]
+id = "memory-tagging-tool"
+title = "Shadow Memory"
+track = "memory"
+kind = "dungeon"
+brief = "Build a tiny AddressSanitizer: shadow memory, redzones around heap blocks, and compiler instrumentation through a plugin or a source rewriter that checks every load and store."
+skills = ["shadow memory", "instrumentation"]
+
+[[quest]]
+id = "memory-model"
+title = "The Memory Model"
+track = "concurrency"
+kind = "quest"
+brief = "Demonstrate store buffering and message passing litmus tests on real hardware, then fix each with the weakest correct memory_order and explain why."
+skills = ["acquire and release", "litmus tests"]
+
+[[quest]]
+id = "spsc-queue"
+title = "SPSC Queue"
+track = "concurrency"
+kind = "quest"
+brief = "Write a lock free single producer single consumer ring buffer with acquire and release ordering and cached indices, and push it past 100 million items per second."
+skills = ["lock free ring", "cache friendly indices"]
+
+[[quest]]
+id = "mpmc-queue"
+title = "MPMC Queue"
+track = "concurrency"
+kind = "dungeon"
+brief = "Implement a bounded multi producer multi consumer queue with per slot sequence numbers (Vyukov style), and stress test it for lost or duplicated items."
+skills = ["sequence numbers", "stress testing"]
+
+[[quest]]
+id = "treiber-stack-aba"
+title = "Lock Free Stack and ABA"
+track = "concurrency"
+kind = "quest"
+brief = "Build a Treiber stack with compare and swap, reproduce the ABA problem, and fix it with tagged pointers."
+skills = ["CAS loops", "ABA"]
+
+[[quest]]
+id = "hazard-pointers"
+title = "Hazard Pointers"
+track = "concurrency"
+kind = "dungeon"
+brief = "Add safe memory reclamation to a lock free list with hazard pointers, then with epoch based reclamation, and compare overhead."
+skills = ["safe reclamation", "epochs"]
+
+[[quest]]
+id = "rcu-lite"
+title = "Read Copy Update"
+track = "concurrency"
+kind = "dungeon"
+brief = "Implement a user space RCU with grace periods for a read mostly configuration table, so readers never take a lock."
+skills = ["RCU", "grace periods"]
+
+[[quest]]
+id = "futex-mutex"
+title = "Futex Mutex"
+track = "concurrency"
+kind = "quest"
+brief = "Implement a mutex and a condition variable directly on the Linux futex system call with the three state algorithm, and compare with pthreads."
+skills = ["futex", "fast paths"]
+
+[[quest]]
+id = "seqlock"
+title = "Seqlock"
+track = "concurrency"
+kind = "drill"
+brief = "Implement a sequence lock for a frequently read timestamp struct, and prove with a stress test that readers never see torn values."
+skills = ["seqlocks"]
+
+[[quest]]
+id = "work-stealing"
+title = "Work Stealing"
+track = "concurrency"
+kind = "raid"
+brief = "Build a work stealing scheduler with per worker Chase Lev deques, and use it to run a parallel quicksort and a parallel tree search."
+skills = ["Chase Lev deque", "work stealing"]
+
+[[quest]]
+id = "green-threads"
+title = "Green Threads"
+track = "concurrency"
+kind = "dungeon"
+brief = "Implement user space threads with your own context switch in assembly, a scheduler, sleep, channels, and many thousands of threads in one process."
+skills = ["context switching", "M to 1 scheduling"]
+
+[[quest]]
+id = "async-runtime"
+title = "Async Runtime"
+track = "concurrency"
+kind = "raid"
+brief = "Combine green threads with epoll so blocking style socket code transparently yields, and run your chat server on it with one OS thread."
+skills = ["async I/O integration"]
+
+[[quest]]
+id = "model-checking-concurrency"
+title = "Check the Interleavings"
+track = "concurrency"
+kind = "dungeon"
+brief = "Write a small model checker that runs a concurrent algorithm under every thread interleaving up to a bound, and find a bug in a broken lock it would take hours to hit randomly."
+skills = ["systematic testing", "state space search"]
+
+[[quest]]
+id = "io-uring"
+title = "io_uring"
+track = "systems"
+kind = "dungeon"
+brief = "Rewrite your file copy and echo server on io_uring with submission batching and fixed buffers, and benchmark against epoll and blocking I/O."
+skills = ["io_uring", "batching"]
+
+[[quest]]
+id = "event-loop-library"
+title = "Event Loop Library"
+track = "systems"
+kind = "raid"
+brief = "Build a portable event loop library (epoll and kqueue backends) with timers in a heap, signals, child processes and a thread pool for blocking work, like a small libuv."
+skills = ["backends", "timer heaps", "portable APIs"]
+
+[[quest]]
+id = "debugger"
+title = "Debugger"
+track = "systems"
+kind = "raid"
+brief = "Write a debugger with ptrace: breakpoints by patching int3, single stepping, register and memory inspection, and source line breakpoints using DWARF line tables."
+skills = ["ptrace", "breakpoints", "DWARF"]
+
+[[quest]]
+id = "sampling-profiler"
+title = "Sampling Profiler"
+track = "systems"
+kind = "dungeon"
+brief = "Profile any program by sampling it with SIGPROF timers or perf_event_open, unwind stacks with frame pointers, and emit flame graph input."
+skills = ["perf_event_open", "stack unwinding"]
+
+[[quest]]
+id = "container-runtime"
+title = "Containers"
+track = "systems"
+kind = "raid"
+brief = "Run a process in its own container: user, PID, mount, UTS and network namespaces, a pivot_root into an image, cgroup limits for memory and CPU."
+skills = ["namespaces", "cgroups", "pivot_root"]
+
+[[quest]]
+id = "sandbox-seccomp"
+title = "Sandbox"
+track = "systems"
+kind = "dungeon"
+brief = "Confine a parser process with seccomp BPF filters and Landlock rules so it can only read its input and write its output, and test that forbidden calls fail."
+skills = ["seccomp", "Landlock", "least privilege"]
+
+[[quest]]
+id = "fuse-filesystem"
+title = "FUSE Filesystem"
+track = "systems"
+kind = "dungeon"
+brief = "Mount your key value store or a zip archive as a filesystem with FUSE, supporting directories, reads, writes and stat."
+skills = ["FUSE", "VFS operations"]
+
+[[quest]]
+id = "init-system"
+title = "Init"
+track = "systems"
+kind = "dungeon"
+brief = "Write a minimal init for a VM: mount pseudo filesystems, reap zombies, start services from config files with dependencies and restart policies."
+skills = ["PID 1 duties", "service supervision"]
+
+[[quest]]
+id = "dynamic-loader"
+title = "Dynamic Loader"
+track = "systems"
+kind = "raid"
+brief = "Load and run a dynamically linked ELF program yourself: map segments, process relocations, resolve symbols against libc and jump to the entry point."
+skills = ["relocations", "symbol resolution"]
+
+[[quest]]
+id = "linker"
+title = "Static Linker"
+track = "tooling"
+kind = "raid"
+brief = "Link several object files into an executable: merge sections, resolve symbols, apply relocations and write a working ELF."
+skills = ["linking", "relocation types"]
+
+[[quest]]
+id = "dwarf-reader"
+title = "DWARF Reader"
+track = "tooling"
+kind = "dungeon"
+brief = "Parse DWARF debug info to map addresses to functions, files and lines, and turn raw backtrace addresses into readable stack traces."
+skills = ["DWARF", "symbolization"]
+
+[[quest]]
+id = "coverage-tool"
+title = "Coverage Tool"
+track = "tooling"
+kind = "dungeon"
+brief = "Implement basic block coverage with -finstrument-functions or SanitizerCoverage callbacks, and produce an annotated source report."
+skills = ["SanitizerCoverage"]
+
+[[quest]]
+id = "fuzzer-from-scratch"
+title = "Your Own Fuzzer"
+track = "tooling"
+kind = "raid"
+brief = "Write a coverage guided fuzzer: SanitizerCoverage feedback, a mutation engine, corpus minimization and crash deduplication. Find a bug in one of your old parsers with it."
+skills = ["coverage guidance", "mutation strategies"]
+
+[[quest]]
+id = "pgo-lto"
+title = "PGO and LTO"
+track = "tooling"
+kind = "quest"
+brief = "Build your interpreter with link time optimization and profile guided optimization, and measure what each one gains and why."
+skills = ["LTO", "PGO"]
+
+[[quest]]
+id = "reproducible-builds"
+title = "Reproducible Builds"
+track = "tooling"
+kind = "quest"
+brief = "Make two builds of your project on different machines produce identical binaries: strip timestamps and paths, sort inputs, and verify the hash."
+skills = ["reproducibility"]
+
+[[quest]]
+id = "package-release"
+title = "Release Engineering"
+track = "tooling"
+kind = "quest"
+brief = "Ship your container library like a real open source project: semver, changelog, pkg-config file, install targets, Debian or Homebrew packaging and CI release builds."
+skills = ["pkg-config", "packaging"]
+
+[[quest]]
+id = "c-compiler-subset"
+title = "C Compiler, Part 1"
+track = "langs"
+kind = "raid"
+brief = "Write a compiler for a C subset (int, pointers, arrays, functions, control flow) that emits x86-64 or RISC-V assembly, tested by compiling and running hundreds of small programs."
+skills = ["code generation", "stack frames", "test driven compilers"]
+
+[[quest]]
+id = "c-compiler-types"
+title = "C Compiler, Part 2"
+track = "langs"
+kind = "raid"
+brief = "Extend your compiler with structs, unions, the full integer type system with conversions, strings, globals, and calls into libc."
+skills = ["type checking", "ABI conformance"]
+
+[[quest]]
+id = "jit-compiler"
+title = "JIT"
+track = "langs"
+kind = "raid"
+brief = "JIT compile your bytecode to machine code in mmap'd executable memory, starting with a template JIT, and measure the speedup on benchmarks."
+skills = ["JIT", "executable memory", "W xor X"]
+
+[[quest]]
+id = "register-allocation"
+title = "Register Allocation"
+track = "langs"
+kind = "dungeon"
+brief = "Replace stack only code generation with linear scan register allocation over live intervals, and measure the gain."
+skills = ["liveness", "linear scan"]
+
+[[quest]]
+id = "ssa-ir"
+title = "SSA Form"
+track = "langs"
+kind = "raid"
+brief = "Lower your language to an SSA intermediate representation with a CFG, dominators and phi nodes, then implement constant propagation and dead code elimination."
+skills = ["SSA", "dominators", "dataflow"]
+
+[[quest]]
+id = "type-inference"
+title = "Type Inference"
+track = "langs"
+kind = "dungeon"
+brief = "Add Hindley Milner type inference with unification and let polymorphism to a small functional language."
+skills = ["unification", "polymorphism"]
+
+[[quest]]
+id = "wasm-interpreter"
+title = "WebAssembly Interpreter"
+track = "langs"
+kind = "raid"
+brief = "Load and validate WebAssembly binary modules and interpret them, passing a large part of the official spec test suite."
+skills = ["Wasm binary format", "validation"]
+
+[[quest]]
+id = "lua-embed"
+title = "Embedding a Language"
+track = "langs"
+kind = "quest"
+brief = "Embed Lua in one of your C programs, expose C functions and userdata to scripts, and keep the C and Lua stacks consistent on errors."
+skills = ["embedding APIs", "language bindings"]
+
+[[quest]]
+id = "parser-generator"
+title = "Parser Generator"
+track = "langs"
+kind = "raid"
+brief = "Write an LL(1) or LALR(1) parser generator that reads a grammar file and emits a C parser, and use it to regenerate your SQL parser."
+skills = ["FIRST and FOLLOW", "LR automata"]
+
+[[quest]]
+id = "language-server"
+title = "Language Server"
+track = "langs"
+kind = "dungeon"
+brief = "Give your language editor support through the Language Server Protocol: diagnostics, go to definition and completion over JSON-RPC on stdio."
+skills = ["LSP", "JSON-RPC"]
+
+[[quest]]
+id = "lsm-tree"
+title = "LSM Tree"
+track = "data"
+kind = "raid"
+brief = "Build an LSM storage engine: memtable, write ahead log, immutable sorted tables with block indexes and Bloom filters, and background compaction."
+skills = ["LSM trees", "compaction", "SSTables"]
+
+[[quest]]
+id = "wal-recovery"
+title = "Write Ahead Log"
+track = "data"
+kind = "dungeon"
+brief = "Add a write ahead log with checksums, group commit and fsync discipline to your B+ tree database, and prove recovery by killing the process at random points in a loop."
+skills = ["durability", "crash testing"]
+
+[[quest]]
+id = "mvcc"
+title = "MVCC"
+track = "data"
+kind = "raid"
+brief = "Add transactions with multi version concurrency control and snapshot isolation to your database, with tests for every classic anomaly."
+skills = ["MVCC", "isolation levels"]
+
+[[quest]]
+id = "query-optimizer"
+title = "Query Planner"
+track = "data"
+kind = "dungeon"
+brief = "Add joins, indexes and a cost based planner that chooses between scans, index lookups and hash joins using table statistics."
+skills = ["query planning", "join algorithms"]
+
+[[quest]]
+id = "columnar-format"
+title = "Columnar Storage"
+track = "data"
+kind = "dungeon"
+brief = "Store tables column by column with run length, dictionary and delta encoding, and run aggregations over a hundred million rows quickly."
+skills = ["columnar encoding", "vectorized execution"]
+
+[[quest]]
+id = "chacha20-poly1305"
+title = "AEAD From the Spec"
+track = "data"
+kind = "dungeon"
+brief = "Implement ChaCha20-Poly1305 from RFC 8439 in constant time, pass the RFC test vectors, and compare output with a vetted library. Learn why you still ship the vetted one."
+skills = ["AEAD", "constant time code", "test vectors"]
+
+[[quest]]
+id = "x25519"
+title = "X25519"
+track = "data"
+kind = "dungeon"
+brief = "Implement X25519 key exchange with field arithmetic in radix 2^51 and a constant time Montgomery ladder, verified against RFC 7748 vectors."
+skills = ["field arithmetic", "Montgomery ladder"]
+
+[[quest]]
+id = "zstd-decoder"
+title = "Zstandard Decoder"
+track = "data"
+kind = "raid"
+brief = "Decode Zstandard frames: FSE and Huffman entropy tables, sequences and the repeat offset logic, verified against the reference tool."
+skills = ["FSE", "ANS entropy coding"]
+
+[[quest]]
+id = "jpeg-decoder"
+title = "JPEG Decoder"
+track = "data"
+kind = "raid"
+brief = "Decode baseline JPEG: markers, Huffman tables, the inverse DCT, chroma upsampling and color conversion, and view the result."
+skills = ["DCT", "Huffman decoding"]
+
+[[quest]]
+id = "flac-decoder"
+title = "FLAC Decoder"
+track = "data"
+kind = "dungeon"
+brief = "Decode FLAC audio: frames, subframes, linear prediction and Rice coding, and play the output through your audio player."
+skills = ["LPC", "Rice codes"]
+
+[[quest]]
+id = "path-tracer"
+title = "Path Tracer"
+track = "graphics"
+kind = "raid"
+brief = "Write a physically based path tracer with triangle meshes, a BVH built with the surface area heuristic, importance sampling and next event estimation."
+skills = ["BVH", "SAH", "importance sampling"]
+
+[[quest]]
+id = "opengl-renderer"
+title = "GPU Renderer"
+track = "graphics"
+kind = "raid"
+brief = "Render scenes on the GPU with OpenGL or Vulkan from C: shaders, textures, shadow maps and a free camera, loading glTF models."
+skills = ["graphics APIs", "shadow mapping"]
+
+[[quest]]
+id = "game-engine-ecs"
+title = "Entity Component System"
+track = "graphics"
+kind = "dungeon"
+brief = "Build an ECS with archetype storage, queries and systems, and run a scene with a hundred thousand moving entities at 60 frames per second."
+skills = ["ECS", "archetypes"]
+
+[[quest]]
+id = "audio-dsp"
+title = "Audio Effects"
+track = "graphics"
+kind = "dungeon"
+brief = "Implement real time audio effects (biquad filters, delay, reverb, compressor) in a low latency callback that never allocates or locks."
+skills = ["DSP", "real time audio rules"]
+
+[[quest]]
+id = "font-rasterizer"
+title = "Font Rasterizer"
+track = "graphics"
+kind = "dungeon"
+brief = "Parse TrueType glyph outlines and rasterize them with antialiasing using signed area coverage, and render a paragraph of text."
+skills = ["TrueType", "coverage rasterization"]
+
+[[quest]]
+id = "video-player"
+title = "Video Player"
+track = "graphics"
+kind = "dungeon"
+brief = "Play a video file with FFmpeg's libraries: decode frames, keep audio and video in sync with a clock, and support pause and seek."
+skills = ["A/V sync", "libavcodec"]
+
+[[quest]]
+id = "game-boy-emulator"
+title = "Game Boy Emulator"
+track = "embedded"
+kind = "raid"
+brief = "Emulate the Game Boy: the SM83 CPU, memory banking, timers, interrupts and the pixel processing unit, passing the common test ROMs and running homebrew games."
+skills = ["system emulation", "PPU timing"]
+
+[[quest]]
+id = "nes-emulator"
+title = "NES Emulator"
+track = "embedded"
+kind = "raid"
+brief = "Extend your 6502 core into an NES emulator with PPU, mappers 0 and 1, controllers and audio, running homebrew ROMs."
+skills = ["mappers", "cycle accuracy"]
+
+[[quest]]
+id = "rtos-scheduler"
+title = "RTOS Kernel"
+track = "embedded"
+kind = "raid"
+brief = "Write a small preemptive RTOS for a Cortex-M board: context switch in PendSV, priority scheduling, delays, semaphores and queues."
+skills = ["preemption", "PendSV", "priority inversion"]
+
+[[quest]]
+id = "bootloader-mcu"
+title = "Firmware Updater"
+track = "embedded"
+kind = "dungeon"
+brief = "Write a bootloader that receives firmware over UART, verifies a checksum and signature, flashes it into the other slot and falls back if the new image fails."
+skills = ["A/B updates", "flash programming"]
+
+[[quest]]
+id = "usb-device"
+title = "USB Device"
+track = "embedded"
+kind = "raid"
+brief = "Make a microcontroller enumerate as a USB HID keyboard or CDC serial device by writing the descriptors and endpoint handling yourself."
+skills = ["USB descriptors", "endpoints"]
+
+[[quest]]
+id = "dma-driver"
+title = "DMA"
+track = "embedded"
+kind = "dungeon"
+brief = "Drive an SPI display through DMA with double buffering, and measure CPU load before and after."
+skills = ["DMA", "cache coherency on MCUs"]
+
+[[quest]]
+id = "low-power"
+title = "Low Power"
+track = "embedded"
+kind = "quest"
+brief = "Make a sensor node sleep between readings using the deepest sleep mode, wake on a timer or pin, and measure the current draw."
+skills = ["sleep modes", "power budgets"]
+
+[[quest]]
+id = "simd-utf8"
+title = "SIMD UTF-8 Validation"
+track = "perf"
+kind = "dungeon"
+brief = "Validate UTF-8 at gigabytes per second with SIMD lookup tables, and verify against your scalar validator with fuzzing."
+skills = ["SIMD lookup tricks", "differential fuzzing"]
+
+[[quest]]
+id = "simd-json"
+title = "SIMD Parsing"
+track = "perf"
+kind = "raid"
+brief = "Speed up JSON parsing with SIMD structural character detection in a first stage and a fast tape builder in a second, as in simdjson."
+skills = ["two stage parsing", "bit manipulation at scale"]
+
+[[quest]]
+id = "memcpy-fast"
+title = "Fast memcpy"
+track = "perf"
+kind = "dungeon"
+brief = "Write a memcpy that beats a naive loop for every size range using wide loads, alignment handling and non temporal stores for huge copies."
+skills = ["size classes", "non temporal stores"]
+
+[[quest]]
+id = "cache-oblivious"
+title = "Cache Oblivious"
+track = "perf"
+kind = "quest"
+brief = "Implement a cache oblivious matrix transpose and a van Emde Boas layout search tree, and measure them against the obvious versions."
+skills = ["cache oblivious algorithms"]
+
+[[quest]]
+id = "prefetching"
+title = "Prefetching"
+track = "perf"
+kind = "drill"
+brief = "Speed up a pointer chasing workload with software prefetch and by reordering data, and measure the effect on cache misses."
+skills = ["__builtin_prefetch", "memory latency"]
+
+[[quest]]
+id = "numa-aware"
+title = "NUMA"
+track = "perf"
+kind = "quest"
+brief = "On a multi socket machine or VM, measure local and remote memory latency, then pin threads and memory to nodes for a parallel workload."
+skills = ["NUMA", "thread pinning"]
+
+[[quest]]
+id = "latency-tail"
+title = "Tail Latency"
+track = "perf"
+kind = "dungeon"
+brief = "Measure p50, p99 and p99.9 latency of your server with HDR histograms, find the sources of the tail and cut it."
+skills = ["latency histograms", "tail sources"]
+
+[[quest]]
+id = "http2"
+title = "HTTP/2"
+track = "network"
+kind = "raid"
+brief = "Add HTTP/2 to your server: frames, streams, flow control and HPACK header compression, working with real browsers over TLS."
+skills = ["HTTP/2", "HPACK", "flow control"]
+
+[[quest]]
+id = "load-balancer"
+title = "Load Balancer"
+track = "network"
+kind = "dungeon"
+brief = "Build a layer 4 and layer 7 load balancer with health checks, round robin and least connections, and zero downtime config reloads."
+skills = ["health checks", "balancing policies"]
+
+[[quest]]
+id = "packet-capture"
+title = "Packet Sniffer"
+track = "network"
+kind = "dungeon"
+brief = "Capture your own machine's traffic with libpcap or AF_PACKET, and decode Ethernet, IP, TCP, UDP and DNS headers like a small tcpdump."
+skills = ["packet parsing", "protocol layers"]
+
+[[quest]]
+id = "rpc-framework"
+title = "RPC Framework"
+track = "network"
+kind = "raid"
+brief = "Generate client and server stubs from an interface file, with a binary wire format, request multiplexing over one connection, deadlines and retries."
+skills = ["IDL", "code generation", "deadlines"]
+
+[[quest]]
+id = "raft"
+title = "Raft"
+track = "network"
+kind = "raid"
+brief = "Implement Raft consensus with leader election and log replication for your key value store, and test it under partitions and crashes with a simulated network."
+skills = ["consensus", "deterministic simulation"]
+
+[[quest]]
+id = "gossip"
+title = "Gossip Membership"
+track = "network"
+kind = "dungeon"
+brief = "Implement SWIM style membership with failure detection and gossip dissemination over UDP for a cluster of processes."
+skills = ["failure detectors", "gossip"]
+
+[[quest]]
+id = "vpn-tun"
+title = "Tunnel"
+track = "network"
+kind = "dungeon"
+brief = "Create a TUN device and tunnel IP packets between two of your machines over UDP, using a vetted crypto library for encryption."
+skills = ["TUN devices", "tunneling"]
+
+[[quest]]
+id = "tls-handshake-study"
+title = "TLS 1.3 Handshake"
+track = "network"
+kind = "raid"
+brief = "Implement the client side of a TLS 1.3 handshake as a study project with your X25519 and AEAD code, and complete a handshake with a real server. Never use it in production."
+skills = ["TLS 1.3", "key schedule"]
+
+[[quest]]
+id = "c-ffi-bindings"
+title = "Bindings"
+track = "core"
+kind = "quest"
+brief = "Expose your container library to Python with a C extension module and to another language through its FFI, handling ownership across the boundary."
+skills = ["FFI", "extension modules"]
+
+[[quest]]
+id = "stable-api-design"
+title = "API Review"
+track = "core"
+kind = "quest"
+brief = "Study the public APIs of SQLite, libcurl and zlib. Write a review comparing error handling, ownership, extensibility and versioning, and apply the lessons to your library."
+skills = ["API design", "reading great code"]
+
+[[quest]]
+id = "read-sqlite"
+title = "Read SQLite"
+track = "core"
+kind = "dungeon"
+brief = "Read the SQLite source around the pager and B-tree modules and write a guide to how a page goes from disk to a query result."
+skills = ["code reading", "architecture"]
+
+[[quest]]
+id = "read-redis"
+title = "Read Redis"
+track = "core"
+kind = "quest"
+brief = "Read the Redis event loop, dict and object code, and write notes on how incremental rehashing works and why."
+skills = ["code reading"]
+
+# --- Advanced data structures --------------------------------------------
+
+[[quest]]
+id = "persistent-structures"
+title = "Persistent Structures"
+track = "dsa"
+kind = "dungeon"
+brief = "Build a persistent vector (a 32 way trie with path copying) and a persistent map (a HAMT), so every update keeps the old version readable."
+skills = ["path copying", "HAMT"]
+
+[[quest]]
+id = "adaptive-radix-tree"
+title = "Adaptive Radix Tree"
+track = "dsa"
+kind = "raid"
+brief = "Implement an adaptive radix tree with node sizes 4, 16, 48 and 256, path compression and lazy expansion, and benchmark it as an in memory index."
+skills = ["ART", "SIMD node search"]
+
+[[quest]]
+id = "cuckoo-hashing"
+title = "Cuckoo Hashing"
+track = "dsa"
+kind = "quest"
+brief = "Implement a bucketized cuckoo hash table with constant worst case lookups, and a cuckoo filter that supports deletion unlike a Bloom filter."
+skills = ["cuckoo hashing", "cuckoo filters"]
+
+[[quest]]
+id = "succinct-bitvector"
+title = "Succinct Structures"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement a bit vector with constant time rank and select using little extra space, and build a wavelet tree on top of it."
+skills = ["rank and select", "wavelet trees"]
+
+[[quest]]
+id = "fm-index"
+title = "FM Index"
+track = "dsa"
+kind = "raid"
+brief = "Build a compressed full text index from the BWT with an FM index, and count and locate patterns in a genome sized text without decompressing it."
+skills = ["FM index", "backward search"]
+
+[[quest]]
+id = "interval-tree"
+title = "Interval Tree"
+track = "dsa"
+kind = "quest"
+brief = "Store intervals in an augmented balanced tree and answer all overlaps with a query interval, as used by calendars and genome browsers."
+skills = ["augmented trees"]
+
+[[quest]]
+id = "pairing-heap"
+title = "Mergeable Heaps"
+track = "dsa"
+kind = "quest"
+brief = "Implement a pairing heap with decrease key, use it in Dijkstra, and compare with your binary heap on large road graphs."
+skills = ["pairing heaps", "decrease key"]
+
+[[quest]]
+id = "veb-tree"
+title = "van Emde Boas"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement a van Emde Boas tree for integer keys with O(log log U) successor queries, and find out when it beats a sorted array in practice."
+skills = ["integer data structures"]
+
+[[quest]]
+id = "hnsw"
+title = "Vector Search"
+track = "dsa"
+kind = "raid"
+brief = "Build approximate nearest neighbor search over embeddings with an HNSW graph, and measure recall against exact search at different speeds."
+skills = ["HNSW", "recall versus latency"]
+
+[[quest]]
+id = "crdt"
+title = "CRDTs"
+track = "dsa"
+kind = "raid"
+brief = "Implement state based counters and sets, then a sequence CRDT for collaborative text, and let two instances of your editor merge edits offline."
+skills = ["CRDTs", "eventual consistency"]
+
+[[quest]]
+id = "dfa-minimize"
+title = "Regex to DFA"
+track = "dsa"
+kind = "dungeon"
+brief = "Turn your NFA regex engine into a lazy DFA with a state cache, minimize DFAs with Hopcroft's algorithm, and benchmark against grep."
+skills = ["subset construction", "DFA minimization"]
+
+[[quest]]
+id = "b-epsilon-tree"
+title = "B Epsilon Tree"
+track = "dsa"
+kind = "raid"
+brief = "Implement a write optimized B epsilon tree with message buffers in internal nodes, and compare insert throughput with your B+ tree."
+skills = ["write optimization", "buffered updates"]
+
+[[quest]]
+id = "graph-algorithms-advanced"
+title = "Hard Graphs"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement Hopcroft Karp matching, the Hungarian algorithm for assignment, and min cost max flow, and use them on a real scheduling dataset."
+skills = ["matching", "min cost flow"]
+
+[[quest]]
+id = "suffix-automaton"
+title = "Suffix Automaton"
+track = "dsa"
+kind = "dungeon"
+brief = "Build a suffix automaton in linear time and use it for distinct substrings, longest common substring of two texts and occurrence counting."
+skills = ["suffix automata"]
+
+# --- Languages -----------------------------------------------------------
+
+[[quest]]
+id = "scheme-callcc"
+title = "Scheme With call/cc"
+track = "langs"
+kind = "raid"
+brief = "Write a Scheme with first class continuations using a CPS transform or heap allocated frames, and implement generators and exceptions with call/cc."
+skills = ["continuations", "CPS"]
+
+[[quest]]
+id = "prolog"
+title = "Prolog"
+track = "langs"
+kind = "dungeon"
+brief = "Implement a Prolog interpreter with unification, backtracking with choice points, cut, and a few built ins, and solve logic puzzles in it."
+skills = ["unification", "backtracking search"]
+
+[[quest]]
+id = "peg-generator"
+title = "PEG Parser Generator"
+track = "langs"
+kind = "dungeon"
+brief = "Write a PEG parser generator with packrat memoization and good error reporting, and generate your JSON and config parsers with it."
+skills = ["PEG", "packrat parsing"]
+
+[[quest]]
+id = "incremental-parsing"
+title = "Incremental Parser"
+track = "langs"
+kind = "raid"
+brief = "Make your language parser incremental so that small edits reparse only affected nodes, and power live syntax highlighting in your editor with it."
+skills = ["incremental parsing", "syntax trees"]
+
+[[quest]]
+id = "ml-compiler"
+title = "Functional Compiler"
+track = "langs"
+kind = "raid"
+brief = "Compile a small ML style language with closures and algebraic data types to C or assembly, with closure conversion and pattern match compilation."
+skills = ["closure conversion", "pattern matching"]
+
+[[quest]]
+id = "inline-caches"
+title = "Inline Caches"
+track = "langs"
+kind = "dungeon"
+brief = "Add hidden classes and inline caches to the property access of your dynamic language, and measure the speedup on object heavy benchmarks."
+skills = ["hidden classes", "inline caching"]
+
+[[quest]]
+id = "nan-boxing"
+title = "NaN Boxing"
+track = "langs"
+kind = "quest"
+brief = "Represent your VM values as NaN boxed doubles with pointer tagging, and compare speed and memory with the tagged union representation."
+skills = ["value representation", "pointer tagging"]
+
+# --- Systems and networking ----------------------------------------------
+
+[[quest]]
+id = "rsync-algorithm"
+title = "rsync"
+track = "systems"
+kind = "dungeon"
+brief = "Synchronize files over the network with the rsync algorithm: rolling checksums, strong hashes and delta transfer, with resumable transfers."
+skills = ["delta sync", "rolling checksums"]
+
+[[quest]]
+id = "backup-dedup"
+title = "Deduplicating Backup"
+track = "systems"
+kind = "raid"
+brief = "Write a backup tool with content defined chunking, deduplicated encrypted storage using a vetted library, snapshots and restore with verification."
+skills = ["content defined chunking", "dedup"]
+
+[[quest]]
+id = "checkpoint-restore"
+title = "Checkpoint and Restore"
+track = "systems"
+kind = "raid"
+brief = "Checkpoint a running single threaded process (memory, registers, open files) to disk with ptrace and /proc, and restore it later."
+skills = ["process state", "restore"]
+
+[[quest]]
+id = "bittorrent"
+title = "BitTorrent Client"
+track = "network"
+kind = "raid"
+brief = "Download real torrents: bencode parsing, tracker announce, the peer wire protocol, piece selection with rarest first, and hash verification."
+skills = ["peer to peer", "piece selection"]
+
+[[quest]]
+id = "mqtt-broker"
+title = "MQTT Broker"
+track = "network"
+kind = "dungeon"
+brief = "Implement an MQTT 3.1.1 broker with topic wildcards, QoS 0 and 1, retained messages and persistent sessions, tested with standard clients."
+skills = ["publish subscribe", "topic matching"]
+
+[[quest]]
+id = "ntp-client"
+title = "Time Sync"
+track = "network"
+kind = "quest"
+brief = "Implement an SNTP client that computes clock offset and delay from four timestamps, and slew your local clock gradually."
+skills = ["clock offset", "NTP"]
+
+[[quest]]
+id = "smtp-imap"
+title = "Mail"
+track = "network"
+kind = "dungeon"
+brief = "Implement an SMTP sender and a small IMAP client over TLS that lists folders and fetches messages, with MIME multipart parsing."
+skills = ["SMTP", "IMAP", "MIME"]
+
+[[quest]]
+id = "ssh-client-lib"
+title = "SSH With a Library"
+track = "network"
+kind = "quest"
+brief = "Build a small remote command runner on libssh2 or libssh with host key verification, agent authentication and parallel hosts."
+skills = ["SSH", "host key verification"]
+
+[[quest]]
+id = "protobuf"
+title = "Protocol Buffers"
+track = "data"
+kind = "dungeon"
+brief = "Generate C code from .proto files for encoding and decoding with varints and length delimited fields, compatible with the official library."
+skills = ["varints", "schema code generation"]
+
+[[quest]]
+id = "parquet-reader"
+title = "Parquet Reader"
+track = "data"
+kind = "raid"
+brief = "Read Parquet files: Thrift metadata, row groups, column chunks, dictionary and RLE bit packed encodings, and print selected columns."
+skills = ["columnar file formats", "Thrift compact protocol"]
+
+[[quest]]
+id = "concurrent-btree"
+title = "Concurrent B+ Tree"
+track = "concurrency"
+kind = "raid"
+brief = "Make your B+ tree safe for many threads with latch crabbing, then with optimistic lock coupling, and measure scalability."
+skills = ["latch coupling", "optimistic locking"]
+
+[[quest]]
+id = "lock-free-skiplist"
+title = "Lock Free Skip List"
+track = "concurrency"
+kind = "raid"
+brief = "Implement a lock free skip list with marked pointers for logical deletion and epoch reclamation, and stress test it under heavy contention."
+skills = ["marked pointers", "lock free deletion"]
+
+[[quest]]
+id = "parallel-gc"
+title = "Parallel Marking"
+track = "concurrency"
+kind = "raid"
+brief = "Parallelize the mark phase of your garbage collector with work stealing mark stacks, and measure pause reduction on many cores."
+skills = ["parallel marking"]
+
+# --- Graphics, embedded, perf --------------------------------------------
+
+[[quest]]
+id = "vector-rasterizer"
+title = "Vector Graphics"
+track = "graphics"
+kind = "raid"
+brief = "Rasterize an SVG subset (paths, Bezier curves, fills with even odd and nonzero rules, strokes, gradients) with exact area antialiasing."
+skills = ["Bezier flattening", "fill rules", "stroking"]
+
+[[quest]]
+id = "image-editor"
+title = "Image Editor"
+track = "graphics"
+kind = "raid"
+brief = "Build a layer based image editor with brushes, selections, undo history and PNG and JPEG import and export, all on your own codecs."
+skills = ["layers", "undo history"]
+
+[[quest]]
+id = "deferred-renderer"
+title = "Deferred Rendering"
+track = "graphics"
+kind = "dungeon"
+brief = "Add a deferred shading pipeline with a G-buffer to your GPU renderer, and light a scene with hundreds of point lights."
+skills = ["G-buffer", "light culling"]
+
+[[quest]]
+id = "pid-control"
+title = "PID Control"
+track = "embedded"
+kind = "dungeon"
+brief = "Control a motor or a heater with a PID loop on a microcontroller, tune it, and log step responses over UART to plot on your PC."
+skills = ["PID", "control loops"]
+
+[[quest]]
+id = "ble-peripheral"
+title = "Bluetooth Low Energy"
+track = "embedded"
+kind = "raid"
+brief = "Make a board advertise a custom BLE service with readable and notifying characteristics, and read it from your phone."
+skills = ["GATT", "BLE stacks"]
+
+[[quest]]
+id = "logic-analyzer"
+title = "Logic Analyzer"
+track = "embedded"
+kind = "dungeon"
+brief = "Turn a microcontroller into a logic analyzer that samples pins with DMA, streams to the PC over USB and decodes UART, I2C and SPI captures."
+skills = ["high speed sampling", "protocol decoding"]
+
+[[quest]]
+id = "simd-sort"
+title = "SIMD Sorting"
+track = "perf"
+kind = "raid"
+brief = "Sort integers with SIMD sorting networks for small blocks and vectorized merging, and beat your radix sort on some sizes."
+skills = ["sorting networks", "vectorized merge"]
+
+[[quest]]
+id = "hash-join"
+title = "Hash Joins"
+track = "perf"
+kind = "dungeon"
+brief = "Implement radix partitioned hash joins that fit partitions in cache, and compare with a naive hash join on hundreds of millions of rows."
+skills = ["radix partitioning", "cache conscious joins"]
+
+[[quest]]
+id = "jit-regex-perf"
+title = "Compiled Regex"
+track = "perf"
+kind = "raid"
+brief = "JIT compile your DFA regex engine to machine code and benchmark it against PCRE2 JIT and RE2 on real workloads."
+skills = ["specialized code generation"]
+
+[[quest]]
+id = "build-system-advanced"
+title = "Hermetic Builds"
+track = "tooling"
+kind = "dungeon"
+brief = "Build a multi library project with Meson and with Bazel or a similar hermetic system, with caching, and compare build times and ergonomics with CMake."
+skills = ["Meson", "build caching"]
+
+[[quest]]
+id = "clang-tidy-check"
+title = "Custom Lint Rule"
+track = "tooling"
+kind = "dungeon"
+brief = "Write your own clang-tidy check or Coccinelle script that enforces a rule from your library (for example, every create has a matching destroy) across a codebase."
+skills = ["AST matchers", "semantic patches"]
+
+[[quest]]
+id = "locale-wide"
+title = "Locales and Wide Characters"
+track = "core"
+kind = "quest"
+brief = "Explore setlocale, wchar_t, mbrtowc and the C11 uchar.h functions, and write down why most modern code uses UTF-8 everywhere instead."
+skills = ["locales", "multibyte conversion"]
+
+[[quest]]
+id = "reentrancy-audit"
+title = "Reentrancy Audit"
+track = "core"
+kind = "quest"
+brief = "Audit a library for hidden global state, non reentrant calls (strtok, localtime) and signal safety, and make it fully thread safe."
+skills = ["reentrancy", "thread safety"]
+
+[[quest]]
+id = "style-guide"
+title = "House Rules"
+track = "core"
+kind = "quest"
+brief = "Write the C style and safety guide your future team would follow, with reasons for every rule drawn from bugs you have actually hit."
+skills = ["engineering judgment"]
+
+[[quest]]
+id = "read-linux-list"
+title = "Read the Kernel"
+track = "core"
+kind = "dungeon"
+brief = "Read the Linux kernel's list.h, rbtree, workqueue and slab code, and write notes on the C idioms that make kernel code what it is."
+skills = ["kernel idioms", "code reading"]
+
+[[quest]]
+id = "a-boss-runtime"
+title = "BOSS: The Elite Runtime"
+track = "langs"
+kind = "boss"
+brief = "Ship a complete language runtime: your language compiled to SSA, a JIT for hot functions with an interpreter fallback, a generational GC, green threads on an async I/O loop, a standard library with files, sockets and JSON, a package of benchmarks against Lua, and a fuzzed, sanitizer clean test suite."
+skills = ["everything from A-Rank"]
+stretch = "Write a small web framework in your language and serve a real site with it."
