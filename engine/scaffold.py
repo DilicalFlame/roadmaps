@@ -27,6 +27,12 @@ subtitle = "TODO one line subtitle"
 language = ""
 quest_count = 500
 
+# PDF colors drawn from the field (its logo or mascot). paper is a very
+# light page tint, accent a darker brand color that reads on it.
+[colors]
+paper = "TODO"
+accent = "TODO"
+
 # Rank themes for this field. All seven are required.
 {ranks}
 # Skill tracks: 8 to 14 is a good range. Every quest belongs to one.
