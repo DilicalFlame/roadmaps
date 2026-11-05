@@ -28,7 +28,11 @@ def wrap(text: str, indent: int = 0) -> str:
 
 
 def window(title: str, lines: list[str], color: str = "blue") -> str:
-    """A boxed system window. Lines may contain ANSI codes; width is from the plain text."""
+    """A boxed system window. Lines may contain ANSI codes; width is from the plain text.
+
+    Plain lines longer than the window are wrapped here, so pass text unwrapped: wrapping it
+    first at another width splits it twice and strands single words on their own lines.
+    """
     w = width()
     top = "╔═[ " + title + " ]" + "═" * max(0, w - len(title) - 7) + "╗"
     out = [c(top, color)]

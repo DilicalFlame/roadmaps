@@ -32,6 +32,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Roadmap | Folder | Quests |
 |---------|--------|--------|
 | The C Programming Language | [roadmaps/c](roadmaps/c) | 858 quests, 12 tracks, 108 assessment questions |
+| The JavaScript Programming Language | [roadmaps/js](roadmaps/js) | 901 quests, 13 tracks, 118 assessment questions |
 | The Rust Programming Language | [roadmaps/rust](roadmaps/rust) | 894 quests, 14 tracks, 122 assessment questions |
 
 ## Quick start

@@ -19,7 +19,7 @@ from .progression import (
     select,
     xp_for_level,
 )
-from .term import bar, c, window, wrap
+from .term import bar, c, window
 
 
 def _log_path(rm, given: str | None) -> Path:
@@ -198,15 +198,15 @@ def cmd_show(args) -> int:
     kind = model.KIND_BY_CODE[q.kind]
     lines = [
         c(f"#{q.number:04d} {q.title}", "bold"),
-        *wrap(f"{rank_label(q.rank)} · {kind.label} ({kind.effort}) · {q.xp} XP · {rm.track_by_id[q.track].name}").splitlines(),
+        f"{rank_label(q.rank)} · {kind.label} ({kind.effort}) · {q.xp} XP · {rm.track_by_id[q.track].name}",
         f"id: {q.id}",
         "",
-        *wrap(q.brief, 0).splitlines(),
+        q.brief,
     ]
     if q.skills:
         lines += ["", "Skills: " + ", ".join(q.skills)]
     if q.stretch:
-        lines += ["", *wrap("Bonus: " + q.stretch).splitlines()]
+        lines += ["", "Bonus: " + q.stretch]
     print(window("QUEST", lines, "red" if q.kind == "boss" else "blue"))
     return 0
 
