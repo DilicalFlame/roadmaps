@@ -1,6 +1,12 @@
 # Authoring a Roadmap
 
-How to add a new field. The C roadmap in `roadmaps/c` is the reference example.
+How to add a new field. The C roadmap in `roadmaps/c` is the reference example. AI agents: read `AGENTS.md` instead, it is self contained.
+
+Start with the scaffold, which stubs every file with `TODO` placeholders that `lint` reports until they are filled:
+
+```bash
+python3 system.py new <id> --title "The Full Title"
+```
 
 ## Files
 
@@ -57,7 +63,7 @@ stretch = "Optional bonus objective."
 - **IDs are forever.** Hunter logs track progress by id. Renaming an id silently unchecks that quest for everyone.
 - **A brief is a spec, not a tutorial.** Say what to build and how to know it works. Do not explain how.
 - **Size honestly.** A drill is under an hour for someone at that rank, a raid is weeks.
-- **Cover every track at every rank where it makes sense**, and make sure a learner placed at C-Rank in most tracks still has at least `quest_count` quests ahead. Check with `python3 system.py stats <id>`.
+- **Cover every track at every rank where it makes sense**, and make sure a learner placed at D in every track still has at least `quest_count` open quests ahead (about 450 or more when placed at C). `python3 system.py stats <id>` prints how many open quests remain for each uniform placement.
 
 ## Assessment questions
 

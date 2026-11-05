@@ -63,9 +63,10 @@ docs/          rules of the system and the guide for authoring new roadmaps
 engine/        the Python engine behind system.py (catalog, assessment, renderers)
 roadmaps/<id>/ one folder per field: catalog, assessment, LaTeX chapters, build script
 system.py      the command line entry point
+AGENTS.md      self contained instructions for AI agents (CLAUDE.md imports it)
 ```
 
-Each roadmap folder is self contained apart from the shared `assets/` and `engine/`. See [docs/AUTHORING.md](docs/AUTHORING.md) to add a new field.
+Each roadmap folder is self contained apart from the shared `assets/` and `engine/`. See [docs/AUTHORING.md](docs/AUTHORING.md) to add a new field, or start with `python3 system.py new <id> --title "..."`.
 
 ## License
 
