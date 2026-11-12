@@ -1,0 +1,135 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>      start a quest in playground/quest.cs (the old playground is stashed first)
+#   ./q save [-f]            archive the playground to quests/<rank>-<id>.cs and reset it
+#   ./q load <rank>/<id>     copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q play [args...]       run the playground (add --release before the args for an optimized build)
+#   ./q test                 run the solution's tests and build every archived quest
+#   ./q add <Package>@<ver>  add a NuGet package to the playground with a #:package directive
+#   ./q list                 list archived quests
+#   ./q stash                list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` copies the
+# quest brief into the playground header:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground/quest.cs
+TEMPLATE=templates/quest.cs
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-csharp}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() {   # prints rank/id from the "Quest:" header line, or "none"
+    sed -n 's|^// Quest: *\([^ ]*\).*|\1|p' "$1" 2>/dev/null | head -n 1
+}
+
+archived() {   # rank/id -> path of the archived file
+    echo "$ARCHIVE/$(echo "$1" | sed 's|\.cs$||; s|/|-|').cs"
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY" ] || return 0
+    cmp -s "$PLAY" "$TEMPLATE" && return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && cmp -s "$PLAY" "$(archived "$q")"; then return 0; fi
+    mkdir -p .stash
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -).cs"
+    cp "$PLAY" "$dest"
+    echo "q: stashed the previous playground in $dest"
+}
+
+# A fresh clone has no playground yet, so it gets the template.
+[ -f "$PLAY" ] || cp "$TEMPLATE" "$PLAY"
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -eq 2 ] || die "usage: ./q new <rank> <quest-id>   (for example: ./q new e hello-dotnet)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2
+    [ -f "$(archived "$rank/$id")" ] && die "$(archived "$rank/$id") already exists. Use ./q load $rank/$id"
+    stash
+    {
+        echo "// Quest: $rank/$id"
+        echo "// Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo "//"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's|^|// |; s| *$||' || true
+        fi
+        echo
+        sed '1,/^$/d' "$TEMPLATE"
+    } > "$PLAY"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "the playground has no '// Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest=$(archived "$q")
+    if [ -f "$dest" ] && [ $force -eq 0 ] && ! cmp -s "$PLAY" "$dest"; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    cp "$PLAY" "$dest"
+    cp "$TEMPLATE" "$PLAY"
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src=$(archived "$1")
+    [ -f "$src" ] || die "no such quest: $src"
+    stash
+    cp "$src" "$PLAY"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src=$(archived "$1"); shift
+    [ -f "$src" ] || die "no such quest: $src"
+    exec dotnet run "$src" -- "$@"
+    ;;
+play)
+    if [ "${1:-}" = "--release" ]; then shift; exec dotnet run -c Release "$PLAY" -- "$@"; fi
+    exec dotnet run "$PLAY" -- "$@"
+    ;;
+test)
+    dotnet test hunter.slnx "$@"
+    failed=0
+    for f in "$ARCHIVE"/*.cs; do
+        [ -f "$f" ] || continue
+        dotnet build -v q "$f" > /dev/null 2>&1 || { echo "q: $f no longer builds"; failed=1; }
+    done
+    [ $failed -eq 0 ] || die "some archived quests are broken: run ./q load <rank>/<id> and fix them"
+    echo "q: every archived quest builds"
+    ;;
+add)
+    [ $# -eq 1 ] || die "usage: ./q add <Package>@<version>   (for example: ./q add Spectre.Console@0.49.1)"
+    case "$1" in *@*) ;; *) die "give a version: ./q add $1@<version>" ;; esac
+    directive="#:package $1"
+    grep -qxF "$directive" "$PLAY" && die "the playground already has $directive"
+    tmp=$(mktemp)
+    if grep -q '^#:' "$PLAY"; then
+        last=$(grep -n '^#:' "$PLAY" | tail -n 1 | cut -d: -f1)
+        awk -v n="$last" -v d="$directive" '{ print } NR == n { print d }' "$PLAY" > "$tmp"
+    else
+        awk -v d="$directive" 'done == 0 && /^$/ { print; print d; done = 1; next } { print }' "$PLAY" > "$tmp"
+    fi
+    cat "$tmp" > "$PLAY" && rm -f "$tmp"
+    echo "q: added $directive to the playground"
+    ;;
+list)
+    find "$ARCHIVE" -name '*.cs' | sed "s|^$ARCHIVE/||; s|\.cs$||; s|-|/|" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac
