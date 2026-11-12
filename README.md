@@ -38,6 +38,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Build Systems: Make, CMake and Beyond | [roadmaps/build-systems](roadmaps/build-systems) | 889 quests, 14 tracks, 118 assessment questions |
 | Shell Scripting: Bash, PowerShell, cmd | [roadmaps/shell](roadmaps/shell) | 883 quests, 14 tracks, 122 assessment questions |
 | The Python Programming Language | [roadmaps/python](roadmaps/python) | 890 quests, 14 tracks, 122 assessment questions |
+| Relational Databases: SQL, Engines and Beyond | [roadmaps/rdb](roadmaps/rdb) | 884 quests, 13 tracks, 122 assessment questions |
 
 ## Quick start
 

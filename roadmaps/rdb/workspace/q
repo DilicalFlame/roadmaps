@@ -1,0 +1,157 @@
+#!/bin/sh
+# q: manage the SQL playground, the archive of cleared quests and your databases.
+#
+#   ./q new <rank> <id> [pg|sqlite|duckdb]   start a quest in playground.sql (the old playground is stashed first)
+#   ./q play [engine...]           run the playground on its engine, or on the engines named
+#   ./q save [-f]                  archive the playground to quests/<rank>/<id>.sql and reset it
+#   ./q load <rank>/<id>           copy an archived quest back into the playground
+#   ./q run <rank>/<id> [engine...]   run an archived quest without touching the playground
+#   ./q shell [engine]             open psql, sqlite3 or duckdb on the hunter database
+#   ./q reset <schema> [engine]    rebuild schemas/<schema> from its schema.sql and seed.sql
+#   ./q test                       run every archived quest on its engine, then cargo test in code/
+#   ./q list                       list archived quests
+#   ./q stash                      list stashed playgrounds (nothing is ever thrown away)
+#
+# PostgreSQL connects with $HUNTER_PG (default: dbname=hunter). SQLite and DuckDB use
+# dbs/hunter.sqlite and dbs/hunter.duckdb. If ROADMAPS points to your clone of the
+# roadmaps repository, `new` copies the quest brief into the playground header.
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground.sql
+TEMPLATE=templates/playground.sql
+PG=${HUNTER_PG:-dbname=hunter}
+ROADMAP_ID=${ROADMAP_ID:-rdb}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+header() {     # header <field> <file>: value of a "-- Field:" line
+    sed -n "s|^-- $1: *\([^ ]*\).*|\1|p" "$2" 2>/dev/null | head -n 1
+}
+
+archived() {   # rank/id -> path of the archived file
+    echo "quests/$(echo "$1" | sed 's|\.sql$||').sql"
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY" ] || return 0
+    cmp -s "$PLAY" "$TEMPLATE" && return 0
+    q=$(header Quest "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && cmp -s "$PLAY" "$(archived "$q")"; then return 0; fi
+    mkdir -p .stash
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -).sql"
+    cp "$PLAY" "$dest"
+    echo "q: stashed the previous playground in $dest"
+}
+
+engine_ok() {
+    case "$1" in pg|sqlite|duckdb) ;; *) die "unknown engine '$1' (use pg, sqlite or duckdb)" ;; esac
+}
+
+exec_sql() {   # exec_sql <engine> <file>: run a file and stop at the first error
+    echo "q: $2 on $1"
+    case "$1" in
+    pg)     psql -X -q -v ON_ERROR_STOP=1 -d "$PG" -f "$2" ;;
+    sqlite) sqlite3 -bail -header -box dbs/hunter.sqlite < "$2" ;;
+    duckdb) duckdb dbs/hunter.duckdb < "$2" ;;
+    esac
+}
+
+run_file() {   # run_file <file> [engine...]
+    f=$1; shift
+    if [ $# -eq 0 ]; then
+        e=$(header Engine "$f"); set -- "${e:-pg}"
+    fi
+    for e in "$@"; do engine_ok "$e"; exec_sql "$e" "$f"; done
+}
+
+[ -f "$PLAY" ] || cp "$TEMPLATE" "$PLAY"
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -ge 2 ] || die "usage: ./q new <rank> <quest-id> [pg|sqlite|duckdb]"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2; eng=${3:-pg}
+    engine_ok "$eng"
+    [ -f "$(archived "$rank/$id")" ] && die "$(archived "$rank/$id") already exists. Use ./q load $rank/$id"
+    stash
+    {
+        echo "-- Quest: $rank/$id"
+        echo "-- Engine: $eng"
+        echo "-- Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo "--"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's|^|-- |' || true
+        fi
+        echo
+    } > "$PLAY"
+    echo "q: playground ready for $rank/$id on $eng"
+    ;;
+play)
+    run_file "$PLAY" "$@"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(header Quest "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "the playground has no '-- Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest=$(archived "$q")
+    if [ -f "$dest" ] && [ $force -eq 0 ] && ! cmp -s "$PLAY" "$dest"; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    mkdir -p "$(dirname "$dest")"
+    cp "$PLAY" "$dest"
+    cp "$TEMPLATE" "$PLAY"
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src=$(archived "$1")
+    [ -f "$src" ] || die "no such quest: $src"
+    stash
+    cp "$src" "$PLAY"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [engine...]"
+    src=$(archived "$1"); shift
+    [ -f "$src" ] || die "no such quest: $src"
+    run_file "$src" "$@"
+    ;;
+shell)
+    eng=${1:-pg}; engine_ok "$eng"
+    case "$eng" in
+    pg)     exec psql -X -d "$PG" ;;
+    sqlite) exec sqlite3 -header -box dbs/hunter.sqlite ;;
+    duckdb) exec duckdb dbs/hunter.duckdb ;;
+    esac
+    ;;
+reset)
+    [ $# -ge 1 ] || die "usage: ./q reset <schema> [engine]"
+    dir=schemas/$1; eng=${2:-pg}; engine_ok "$eng"
+    [ -f "$dir/schema.sql" ] || die "no such file: $dir/schema.sql"
+    exec_sql "$eng" "$dir/schema.sql"
+    if [ -f "$dir/seed.sql" ]; then exec_sql "$eng" "$dir/seed.sql"; fi
+    echo "q: rebuilt $1 on $eng"
+    ;;
+test)
+    failed=0
+    for f in $(find quests -name '*.sql' | sort); do
+        run_file "$f" > /dev/null 2>&1 || { echo "q: FAILED $f"; failed=$((failed + 1)); }
+    done
+    if [ -f code/Cargo.toml ]; then (cd code && cargo test --workspace -q) || failed=$((failed + 1)); fi
+    [ $failed -eq 0 ] && echo "q: all green" || die "$failed failure(s)"
+    ;;
+list)
+    find quests -name '*.sql' | sed 's|^quests/||; s|\.sql$||' | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

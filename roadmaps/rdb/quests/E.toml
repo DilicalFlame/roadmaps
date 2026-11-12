@@ -1,0 +1,907 @@
+# E-Rank: Awakening
+# Level of this rank: Absolute beginner. Tools, first tables, first queries, core vocabulary. Mostly drills.
+# Recommended order. The boss block is last.
+
+[[quest]]
+id = "install-sqlite"
+title = "Install SQLite"
+track = "ops"
+kind = "drill"
+brief = "Install the `sqlite3` command line shell, create a database file called `first.db`, and print `select sqlite_version();`. Close the shell, reopen the file and prove it still exists."
+skills = ["installation", "sqlite3 shell"]
+
+[[quest]]
+id = "install-postgres"
+title = "Install PostgreSQL"
+track = "ops"
+kind = "drill"
+brief = "Install a current PostgreSQL server with your package manager or the official installer, start it, connect with `psql` and run `select version();`. Write down where it was installed and how to start and stop it."
+skills = ["installation", "psql"]
+
+[[quest]]
+id = "sqlite-dot-commands"
+title = "SQLite Dot Commands"
+track = "ops"
+kind = "drill"
+brief = "Use `.tables`, `.schema`, `.mode box`, `.headers on`, `.read`, `.output` and `.quit` on your database, and keep a one page cheat sheet of them in your notes."
+skills = ["sqlite3 shell"]
+
+[[quest]]
+id = "psql-meta-commands"
+title = "psql Meta Commands"
+track = "ops"
+kind = "drill"
+brief = "Use `\\l`, `\\c`, `\\dt`, `\\d table`, `\\du`, `\\x`, `\\timing`, `\\e` and `\\?` in a real session, and add each to your cheat sheet with one line on what it does."
+skills = ["psql"]
+
+[[quest]]
+id = "create-table-first"
+title = "Your First Table"
+track = "model"
+kind = "drill"
+brief = "Create a `books` table with an id, title, author, year and price in both SQLite and PostgreSQL, insert five rows, and read them back."
+skills = ["CREATE TABLE"]
+
+[[quest]]
+id = "select-star"
+title = "SELECT and Columns"
+track = "sql"
+kind = "drill"
+brief = "Select every column, then only some, then computed columns with aliases such as `price * 1.2 as price_with_tax`, on your `books` table."
+skills = ["SELECT", "aliases"]
+
+[[quest]]
+id = "where-basics"
+title = "Filtering with WHERE"
+track = "sql"
+kind = "drill"
+brief = "Write ten filters with `=`, `<>`, `<`, `>=`, `AND`, `OR` and `NOT`, including one where missing parentheses around `OR` silently return the wrong rows. Fix it and explain the precedence."
+skills = ["WHERE", "boolean logic"]
+
+[[quest]]
+id = "order-by"
+title = "Sorting"
+track = "sql"
+kind = "drill"
+brief = "Sort by one column, then two, ascending and descending, and place NULLs first and last with `NULLS FIRST` and `NULLS LAST`. Note which default each of your two databases uses."
+skills = ["ORDER BY"]
+
+[[quest]]
+id = "limit-offset"
+title = "Top N and Pages"
+track = "sql"
+kind = "drill"
+brief = "Return the three most expensive books, then page through the table five rows at a time with `LIMIT` and `OFFSET`, and rewrite one query with the standard `FETCH FIRST n ROWS ONLY`."
+skills = ["LIMIT", "pagination"]
+
+[[quest]]
+id = "distinct-values"
+title = "DISTINCT"
+track = "sql"
+kind = "drill"
+brief = "List the distinct authors, the distinct (author, year) pairs, and count the distinct authors in one query."
+skills = ["DISTINCT"]
+
+[[quest]]
+id = "data-types-tour"
+title = "A Tour of Column Types"
+track = "model"
+kind = "drill"
+brief = "Create a PostgreSQL table with `integer`, `bigint`, `numeric(10,2)`, `real`, `text`, `varchar(20)`, `boolean`, `date` and `timestamptz` columns. Insert values that fit and values that do not, and record every error message."
+skills = ["data types"]
+
+[[quest]]
+id = "sqlite-type-affinity"
+title = "SQLite Type Affinity"
+track = "model"
+kind = "drill"
+brief = "Store the text `'abc'` in an `INTEGER` column in SQLite and inspect it with `typeof()`. Recreate the table as `STRICT` and show the same insert now fails."
+skills = ["type affinity", "STRICT"]
+
+[[quest]]
+id = "primary-key"
+title = "Primary Keys"
+track = "model"
+kind = "drill"
+brief = "Give `books` a primary key, try to insert a duplicate and a NULL key in both databases, and explain the SQLite result for a non integer primary key."
+skills = ["primary key"]
+
+[[quest]]
+id = "identity-columns"
+title = "Generated Keys"
+track = "model"
+kind = "drill"
+brief = "Generate ids with `generated always as identity` and with `serial` in PostgreSQL and with `INTEGER PRIMARY KEY` in SQLite. Show what happens to the next id after you delete the last row."
+skills = ["identity", "rowid"]
+
+[[quest]]
+id = "not-null-default"
+title = "NOT NULL and DEFAULT"
+track = "model"
+kind = "drill"
+brief = "Add `NOT NULL` and `DEFAULT` to a `notes` table, including a `created_at` that defaults to the current time, and insert rows that omit columns to see the defaults."
+skills = ["NOT NULL", "DEFAULT"]
+
+[[quest]]
+id = "insert-variants"
+title = "Ways to INSERT"
+track = "sql"
+kind = "drill"
+brief = "Insert a single row, several rows in one statement, the result of a SELECT, and a row with only some columns named."
+skills = ["INSERT"]
+
+[[quest]]
+id = "insert-returning"
+title = "INSERT RETURNING"
+track = "sql"
+kind = "drill"
+brief = "Insert rows and get the generated ids back with `RETURNING` in both PostgreSQL and SQLite, without a second query."
+skills = ["RETURNING"]
+
+[[quest]]
+id = "update-where"
+title = "UPDATE"
+track = "sql"
+kind = "drill"
+brief = "Raise the price of every book before 2000 by ten percent, set one column from another, and count the affected rows. Then preview the same change as a SELECT first, a habit you keep from now on."
+skills = ["UPDATE"]
+
+[[quest]]
+id = "delete-where"
+title = "DELETE"
+track = "sql"
+kind = "drill"
+brief = "Delete rows by condition, then delete with a subquery that finds the rows to remove, and count what was deleted each time."
+skills = ["DELETE"]
+
+[[quest]]
+id = "run-sql-files"
+title = "Schema and Seed Files"
+track = "ops"
+kind = "drill"
+brief = "Keep your schema in `schema.sql` and your data in `seed.sql`. Run them with `psql -f` and with `sqlite3 db < file`, and make both safe to run twice with `IF EXISTS` and `IF NOT EXISTS`."
+skills = ["scripts", "idempotence"]
+
+[[quest]]
+id = "like-patterns"
+title = "Pattern Matching"
+track = "sql"
+kind = "drill"
+brief = "Find titles that start with, end with and contain a word with `LIKE`, ignore case with `ILIKE` and `lower()`, and match a literal `%` with `ESCAPE`."
+skills = ["LIKE", "ILIKE"]
+
+[[quest]]
+id = "in-between"
+title = "IN and BETWEEN"
+track = "sql"
+kind = "drill"
+brief = "Filter with `IN` lists and `BETWEEN`, and show the classic bug where `BETWEEN '2024-01-01' AND '2024-01-31'` on a timestamp column misses most of the last day."
+skills = ["IN", "BETWEEN"]
+
+[[quest]]
+id = "null-basics"
+title = "NULL"
+track = "sql"
+kind = "drill"
+brief = "Show that `= NULL` never matches, use `IS NULL` and `IS NOT NULL`, replace NULLs with `COALESCE`, and turn empty strings into NULL with `NULLIF`."
+skills = ["NULL", "COALESCE"]
+
+[[quest]]
+id = "three-valued-logic"
+title = "Three Valued Logic"
+track = "sql"
+kind = "drill"
+brief = "Build the full truth table of `AND`, `OR` and `NOT` over TRUE, FALSE and NULL with a single SELECT, then predict and check what `NOT IN (1, NULL)` returns."
+skills = ["NULL logic"]
+
+[[quest]]
+id = "expressions-functions"
+title = "Expressions"
+track = "sql"
+kind = "drill"
+brief = "Compute with `+ - * / %`, show integer division `7 / 2` against `7.0 / 2`, round with `round`, and concatenate strings with `||` in both databases."
+skills = ["operators", "functions"]
+
+[[quest]]
+id = "string-functions"
+title = "String Functions"
+track = "sql"
+kind = "drill"
+brief = "Clean a column of messy names with `trim`, `upper`, `lower`, `replace`, `substring`, `position` and `length`, and split an email into user and domain."
+skills = ["strings"]
+
+[[quest]]
+id = "date-functions"
+title = "Dates and Times"
+track = "sql"
+kind = "drill"
+brief = "Use `now()`, `current_date`, `extract`, `date_trunc`, interval arithmetic and `age` in PostgreSQL, and do the same tasks with SQLite's `date()` and `strftime()`."
+skills = ["dates", "intervals"]
+
+[[quest]]
+id = "case-expression"
+title = "CASE"
+track = "sql"
+kind = "drill"
+brief = "Label each book cheap, normal or expensive with a `CASE` expression, then sort by a custom order using `CASE` in `ORDER BY`."
+skills = ["CASE"]
+
+[[quest]]
+id = "casting"
+title = "Casting"
+track = "sql"
+kind = "drill"
+brief = "Convert between text, integer, numeric, date and boolean with `CAST` and `::`. Collect the error from a bad cast in PostgreSQL and compare SQLite's silent result."
+skills = ["CAST"]
+
+[[quest]]
+id = "money-numeric"
+title = "Money Is Not a Float"
+track = "model"
+kind = "drill"
+brief = "Sum `0.1` ten times as `real` and as `numeric` and compare to `1`. Write one rule for how you will store money from now on."
+skills = ["numeric", "floating point"]
+
+[[quest]]
+id = "timestamps-time-zones"
+title = "timestamp vs timestamptz"
+track = "model"
+kind = "drill"
+brief = "Insert the same moment into `timestamp` and `timestamptz` columns, change `SET TIME ZONE` twice, and explain why the values you see change for only one of them."
+skills = ["time zones"]
+
+[[quest]]
+id = "begin-commit"
+title = "BEGIN, COMMIT, ROLLBACK"
+track = "txn"
+kind = "drill"
+brief = "Insert rows inside `BEGIN` and `COMMIT`, then inside `BEGIN` and `ROLLBACK`, and show which rows survive in both databases."
+skills = ["transactions"]
+
+[[quest]]
+id = "autocommit-mode"
+title = "Autocommit"
+track = "txn"
+kind = "drill"
+brief = "Show that every statement in `psql` is its own transaction by default. Turn on `\\set AUTOCOMMIT off`, forget to commit, quit, and see what was lost."
+skills = ["autocommit"]
+
+[[quest]]
+id = "count-sum-avg"
+title = "Aggregates"
+track = "sql"
+kind = "drill"
+brief = "Compute the count, sum, average, minimum and maximum price of all books, and show the difference between `count(*)` and `count(price)` when some prices are NULL."
+skills = ["COUNT", "SUM", "AVG"]
+
+[[quest]]
+id = "group-by"
+title = "GROUP BY"
+track = "sql"
+kind = "drill"
+brief = "Count books and average price per author, and per author and decade."
+skills = ["GROUP BY"]
+
+[[quest]]
+id = "having-filter"
+title = "HAVING"
+track = "sql"
+kind = "drill"
+brief = "Keep only authors with at least three books and explain why that filter cannot go in `WHERE`."
+skills = ["HAVING"]
+
+[[quest]]
+id = "group-by-errors"
+title = "Grouping Mistakes"
+track = "sql"
+kind = "drill"
+brief = "Select a column that is neither grouped nor aggregated. Read PostgreSQL's error, see which row SQLite picks silently, and fix the query properly."
+skills = ["GROUP BY rules"]
+
+[[quest]]
+id = "logical-order"
+title = "Logical Query Order"
+track = "sql"
+kind = "drill"
+brief = "Write down the logical order FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT and prove it with two queries: one that cannot use a SELECT alias in WHERE and one that can use it in ORDER BY."
+skills = ["query processing"]
+
+[[quest]]
+id = "foreign-key-first"
+title = "Foreign Keys"
+track = "model"
+kind = "drill"
+brief = "Split `books` into `authors` and `books` with a foreign key. Insert a book with an unknown author in both databases, and turn on `PRAGMA foreign_keys` in SQLite to make it fail there too."
+skills = ["foreign keys"]
+
+[[quest]]
+id = "inner-join-first"
+title = "INNER JOIN"
+track = "sql"
+kind = "drill"
+brief = "List every book with its author's name using `JOIN ... ON`, then the same with `USING`."
+skills = ["joins"]
+
+[[quest]]
+id = "left-join"
+title = "LEFT JOIN"
+track = "sql"
+kind = "drill"
+brief = "List every author with their book count including authors with no books, and find those authors with a `LEFT JOIN` and `IS NULL`."
+skills = ["outer joins"]
+
+[[quest]]
+id = "join-three-tables"
+title = "Three Table Joins"
+track = "sql"
+kind = "drill"
+brief = "Add `publishers` and list book, author and publisher in one query. Show what happens to row counts when one join condition is wrong."
+skills = ["joins"]
+
+[[quest]]
+id = "table-aliases"
+title = "Aliases and Qualified Names"
+track = "sql"
+kind = "drill"
+brief = "Rewrite your join queries with short table aliases and fully qualified columns, and produce the ambiguous column error on purpose."
+skills = ["aliases"]
+
+[[quest]]
+id = "comments-format"
+title = "Readable SQL"
+track = "sql"
+kind = "drill"
+brief = "Take a 300 character one line query, format it with one clause per line, consistent case and comments, and write a short SQL style guide you will follow."
+skills = ["style"]
+
+[[quest]]
+id = "check-constraint"
+title = "CHECK Constraints"
+track = "model"
+kind = "drill"
+brief = "Add checks for price at least zero, a rating from 1 to 5 and an end date after a start date, and trigger each violation."
+skills = ["CHECK"]
+
+[[quest]]
+id = "unique-constraint"
+title = "UNIQUE"
+track = "model"
+kind = "drill"
+brief = "Make email unique on a `users` table, show that two NULL emails are both allowed, and that `Bob@x.com` and `bob@x.com` are different values."
+skills = ["UNIQUE"]
+
+[[quest]]
+id = "on-delete-actions"
+title = "ON DELETE"
+track = "model"
+kind = "drill"
+brief = "Compare `CASCADE`, `SET NULL` and `RESTRICT` on the authors to books key by deleting an author under each rule."
+skills = ["referential actions"]
+
+[[quest]]
+id = "alter-table"
+title = "ALTER TABLE"
+track = "model"
+kind = "drill"
+brief = "Add a column, rename a column, change a type with `USING`, add a constraint and drop a column in PostgreSQL. Note which of these SQLite supports directly."
+skills = ["ALTER TABLE"]
+
+[[quest]]
+id = "one-to-many"
+title = "One to Many"
+track = "model"
+kind = "drill"
+brief = "Model customers and orders, insert data, and list each customer's order count and total."
+skills = ["relationships"]
+
+[[quest]]
+id = "many-to-many"
+title = "Many to Many"
+track = "model"
+kind = "drill"
+brief = "Model students and courses with an enrollments table that has a composite primary key and a grade, and list each student's courses."
+skills = ["junction tables"]
+
+[[quest]]
+id = "one-to-one"
+title = "One to One"
+track = "model"
+kind = "drill"
+brief = "Model users and profiles so a user has at most one profile, enforced by the schema and not by your code."
+skills = ["relationships"]
+
+[[quest]]
+id = "enum-vs-lookup"
+title = "Enum, CHECK or Lookup Table"
+track = "model"
+kind = "drill"
+brief = "Model order status three ways: a CHECK list, a PostgreSQL enum type and a lookup table. Add a new status to each and compare the effort."
+skills = ["enumerations"]
+
+[[quest]]
+id = "naming-conventions"
+title = "Naming Conventions"
+track = "model"
+kind = "drill"
+brief = "Write a naming convention for tables, columns, keys and constraints, then rename a deliberately messy five table schema to follow it."
+skills = ["naming"]
+
+[[quest]]
+id = "er-diagram"
+title = "ER Diagrams"
+track = "model"
+kind = "drill"
+brief = "Draw an entity relationship diagram for a small library with members, books, copies and loans, in Mermaid or on paper, with cardinalities, then create the schema from it."
+skills = ["ER modeling"]
+
+[[quest]]
+id = "two-sessions"
+title = "Two Sessions"
+track = "txn"
+kind = "drill"
+brief = "Open two `psql` sessions. Insert in one without committing and show the other cannot see the row until the commit."
+skills = ["visibility"]
+
+[[quest]]
+id = "transfer-money"
+title = "All or Nothing"
+track = "txn"
+kind = "drill"
+brief = "Write a transfer between two accounts as one transaction, make the second update fail on a `CHECK (balance >= 0)`, and show the first update was undone too."
+skills = ["atomicity"]
+
+[[quest]]
+id = "error-aborts-transaction"
+title = "Errors Inside a Transaction"
+track = "txn"
+kind = "drill"
+brief = "Cause an error in the middle of a PostgreSQL transaction and read `current transaction is aborted`. Compare what SQLite does after the same error."
+skills = ["aborted transactions"]
+
+[[quest]]
+id = "savepoints"
+title = "Savepoints"
+track = "txn"
+kind = "drill"
+brief = "Use `SAVEPOINT` and `ROLLBACK TO SAVEPOINT` to undo half of a transaction and commit the rest."
+skills = ["SAVEPOINT"]
+
+[[quest]]
+id = "ddl-in-transaction"
+title = "Transactional DDL"
+track = "txn"
+kind = "drill"
+brief = "Create a table and insert into it inside a transaction, roll back, and show the table is gone in PostgreSQL and SQLite. Note that MySQL commits implicitly on DDL."
+skills = ["DDL"]
+
+[[quest]]
+id = "sqlite-locked"
+title = "database is locked"
+track = "txn"
+kind = "drill"
+brief = "Start a write transaction in one `sqlite3` shell and write from another to get `database is locked`, then set `.timeout 5000` and watch the second writer wait."
+skills = ["locking", "busy timeout"]
+
+[[quest]]
+id = "import-csv-sqlite"
+title = "Import CSV into SQLite"
+track = "ops"
+kind = "drill"
+brief = "Import a public CSV dataset with `.import --csv`, inspect the column types it got, then import again into a table you created first with proper types."
+skills = ["CSV import"]
+
+[[quest]]
+id = "copy-csv-postgres"
+title = "COPY and \\copy"
+track = "ops"
+kind = "drill"
+brief = "Load the same CSV into PostgreSQL with `\\copy`, export a query result back to CSV, and explain the difference between server side `COPY` and client side `\\copy`."
+skills = ["COPY"]
+
+[[quest]]
+id = "sample-database"
+title = "A Sample Database"
+track = "ops"
+kind = "drill"
+brief = "Load a well known sample database such as Pagila or Chinook into PostgreSQL and SQLite and count the rows of every table in each."
+skills = ["sample data"]
+
+[[quest]]
+id = "sql-quiz"
+title = "Twenty Five Questions"
+track = "sql"
+kind = "quest"
+brief = "Write 25 questions about your sample database, from easy to hard, and answer each with one query in a `.sql` file with the expected output in a comment underneath."
+skills = ["querying"]
+
+[[quest]]
+id = "connection-strings"
+title = "Connection Strings"
+track = "ops"
+kind = "drill"
+brief = "Connect to PostgreSQL with flags, with a URI, with `PGHOST` style variables and with a `.pgpass` file, and find out which wins when they disagree."
+skills = ["connections"]
+
+[[quest]]
+id = "psqlrc-setup"
+title = "Your .psqlrc"
+track = "ops"
+kind = "drill"
+brief = "Configure `~/.psqlrc` to show NULLs visibly, turn on timing, set a prompt with user and database, and keep separate history per database."
+skills = ["psql"]
+
+[[quest]]
+id = "docker-postgres"
+title = "PostgreSQL in a Container"
+track = "ops"
+kind = "drill"
+brief = "Run PostgreSQL in a container with a named volume, delete and recreate the container, and prove the data survived. Then delete the volume and prove it did not."
+skills = ["containers", "volumes"]
+
+[[quest]]
+id = "data-directory-tour"
+title = "The Data Directory"
+track = "ops"
+kind = "drill"
+brief = "Find `data_directory`, look inside `base`, `global` and `pg_wal`, and match the folder names in `base` to database OIDs from `pg_database`."
+skills = ["data directory"]
+
+[[quest]]
+id = "config-files"
+title = "Configuration Files"
+track = "ops"
+kind = "drill"
+brief = "Find `postgresql.conf` and `pg_hba.conf`, change `log_min_duration_statement`, reload without restarting and verify with `SHOW` and `pg_settings`."
+skills = ["postgresql.conf"]
+
+[[quest]]
+id = "server-logs"
+title = "Reading the Server Log"
+track = "ops"
+kind = "drill"
+brief = "Find the PostgreSQL log, cause a syntax error, a unique violation and a slow query, and find all three in the log."
+skills = ["logging"]
+
+[[quest]]
+id = "createdb-dropdb"
+title = "Creating Databases"
+track = "ops"
+kind = "drill"
+brief = "Create and drop databases with `createdb`, `dropdb` and SQL, copy one with `CREATE DATABASE ... TEMPLATE`, and list sizes with `\\l+`."
+skills = ["databases"]
+
+[[quest]]
+id = "pg-dump-first"
+title = "Your First Dump"
+track = "ops"
+kind = "drill"
+brief = "Dump a database to plain SQL with `pg_dump`, restore it into a new database and compare row counts table by table."
+skills = ["pg_dump"]
+
+[[quest]]
+id = "sqlite-backup"
+title = "Backing Up SQLite"
+track = "ops"
+kind = "drill"
+brief = "Back up a live SQLite database with `.backup` and with `VACUUM INTO`, restore one of them, and explain why plain `cp` is unsafe while a writer is active."
+skills = ["backup"]
+
+[[quest]]
+id = "roles-and-login"
+title = "Roles and Logins"
+track = "sec"
+kind = "drill"
+brief = "Create a role that can log in with a password, connect as it, and list roles with `\\du`."
+skills = ["roles"]
+
+[[quest]]
+id = "daily-role"
+title = "Stop Using the Superuser"
+track = "sec"
+kind = "drill"
+brief = "List every superuser, create a normal role that owns your own databases, and use it for every quest from now on."
+skills = ["least privilege"]
+
+[[quest]]
+id = "grant-select"
+title = "GRANT and REVOKE"
+track = "sec"
+kind = "drill"
+brief = "Grant a reporting role SELECT on one table only, show `permission denied` on another, then revoke the grant."
+skills = ["privileges"]
+
+[[quest]]
+id = "pg-hba-basics"
+title = "pg_hba.conf"
+track = "sec"
+kind = "drill"
+brief = "Read every line of `pg_hba.conf`, switch local TCP connections from `trust` to `scram-sha-256`, reload and prove a wrong password is now rejected."
+skills = ["authentication"]
+
+[[quest]]
+id = "injection-see-it"
+title = "See an Injection Bug"
+track = "sec"
+kind = "drill"
+brief = "In a small program of your own, build a query by string concatenation and break it with a name containing a quote. Fix it with a bound parameter and show the same input is now harmless."
+skills = ["SQL injection", "parameters"]
+
+[[quest]]
+id = "sqlite-file-permissions"
+title = "SQLite Is a File"
+track = "sec"
+kind = "drill"
+brief = "Show that anyone who can read a SQLite file can read all of its data. Restrict the file mode, and open it read only with `-readonly` and with a `mode=ro` URI."
+skills = ["file permissions"]
+
+[[quest]]
+id = "bulk-test-data"
+title = "Generating Test Data"
+track = "index"
+kind = "drill"
+brief = "Fill a table with one million rows of realistic fake users with `generate_series` and `random()` in PostgreSQL, and the same in SQLite with the `generate_series` table valued function."
+skills = ["generate_series"]
+
+[[quest]]
+id = "what-is-an-index"
+title = "Your First Index"
+track = "index"
+kind = "drill"
+brief = "Time a lookup by email on your million rows, add an index, time it again, and record both numbers."
+skills = ["indexes"]
+
+[[quest]]
+id = "automatic-indexes"
+title = "Indexes You Already Have"
+track = "index"
+kind = "drill"
+brief = "Show that primary keys and unique constraints create indexes automatically, using `\\d` in PostgreSQL and `.indexes` in SQLite."
+skills = ["constraints"]
+
+[[quest]]
+id = "index-order-by"
+title = "Indexes and ORDER BY"
+track = "index"
+kind = "drill"
+brief = "Time `ORDER BY created_at DESC LIMIT 10` before and after indexing `created_at`."
+skills = ["sorted reads"]
+
+[[quest]]
+id = "index-write-cost"
+title = "The Cost of Indexes"
+track = "index"
+kind = "drill"
+brief = "Time inserting 100 000 rows into the same table with zero, one and five indexes, and chart the result."
+skills = ["write overhead"]
+
+[[quest]]
+id = "index-size"
+title = "How Big Is an Index"
+track = "index"
+kind = "drill"
+brief = "Compare the size of your table and each of its indexes with `pg_relation_size` and `pg_indexes_size`, and in SQLite with the `dbstat` table."
+skills = ["storage"]
+
+[[quest]]
+id = "list-drop-indexes"
+title = "Listing and Dropping Indexes"
+track = "index"
+kind = "drill"
+brief = "List every index in a database from `pg_indexes`, drop one, and recreate it with `CREATE INDEX CONCURRENTLY`."
+skills = ["catalog"]
+
+[[quest]]
+id = "composite-guess"
+title = "Multi Column Index Guessing"
+track = "index"
+kind = "drill"
+brief = "Create an index on `(last_name, first_name)`, predict which of four queries can use it, and check each with EXPLAIN."
+skills = ["composite indexes"]
+
+[[quest]]
+id = "foreign-key-index"
+title = "Index Your Foreign Keys"
+track = "index"
+kind = "drill"
+brief = "Show that PostgreSQL does not index the referencing column of a foreign key, time deleting a parent row with a million children, then add the index and time it again."
+skills = ["foreign keys"]
+
+[[quest]]
+id = "like-prefix-index"
+title = "LIKE and Indexes"
+track = "index"
+kind = "drill"
+brief = "Show that `LIKE 'abc%'` can use an index and `LIKE '%abc'` cannot, and fix the first in a non C collation with `text_pattern_ops`."
+skills = ["pattern indexes"]
+
+[[quest]]
+id = "explain-first"
+title = "EXPLAIN"
+track = "plan"
+kind = "drill"
+brief = "Run EXPLAIN on five queries and label each plan node as a sequential scan, index scan, sort or join."
+skills = ["EXPLAIN"]
+
+[[quest]]
+id = "explain-query-plan-sqlite"
+title = "EXPLAIN QUERY PLAN"
+track = "plan"
+kind = "drill"
+brief = "Run `EXPLAIN QUERY PLAN` on the same five queries in SQLite and match `SCAN` and `SEARCH` to what PostgreSQL showed."
+skills = ["SQLite plans"]
+
+[[quest]]
+id = "timing-queries"
+title = "Timing Queries Fairly"
+track = "plan"
+kind = "drill"
+brief = "Time one query ten times with `\\timing` and `.timer on`, note how the first run differs from the rest, and write how you will measure queries from now on."
+skills = ["measurement"]
+
+[[quest]]
+id = "sqlite-file-header"
+title = "The SQLite File Header"
+track = "engine"
+kind = "drill"
+brief = "Hex dump the first 100 bytes of a SQLite file and find the magic string, the page size and the database size in pages, checking each against the file format documentation."
+skills = ["file format"]
+
+[[quest]]
+id = "pages-grow"
+title = "Watching Pages Grow"
+track = "engine"
+kind = "drill"
+brief = "Insert rows into a fresh SQLite database one batch at a time and log the file size and `PRAGMA page_count`, and explain why the file grows in steps."
+skills = ["pages"]
+
+[[quest]]
+id = "where-rows-live"
+title = "Where Rows Live"
+track = "engine"
+kind = "drill"
+brief = "Find the file of a PostgreSQL table with `pg_relation_filepath`, insert rows, and watch the file grow in 8 KB pages."
+skills = ["heap files"]
+
+[[quest]]
+id = "first-program-sqlite"
+title = "SQLite from Code"
+track = "app"
+kind = "drill"
+brief = "Write a program that opens a SQLite file, creates a table, inserts three rows and prints them, using `rusqlite` or the driver of your language."
+skills = ["drivers"]
+
+[[quest]]
+id = "first-program-postgres"
+title = "PostgreSQL from Code"
+track = "app"
+kind = "drill"
+brief = "Write a program that connects to PostgreSQL, runs `select version()` and a query on your own table, and prints the result."
+skills = ["drivers"]
+
+[[quest]]
+id = "env-config"
+title = "DATABASE_URL"
+track = "app"
+kind = "drill"
+brief = "Read the connection string from a `DATABASE_URL` environment variable, fail with a clear message when it is missing, and keep passwords out of your source code and Git history."
+skills = ["configuration"]
+
+[[quest]]
+id = "query-parameters"
+title = "Bound Parameters"
+track = "app"
+kind = "drill"
+brief = "Insert and query with placeholders (`$1` for PostgreSQL, `?` for SQLite) and never build SQL by string formatting again."
+skills = ["parameters"]
+
+[[quest]]
+id = "rows-to-structs"
+title = "Rows into Structs"
+track = "app"
+kind = "drill"
+brief = "Read rows into structs in your language and map nullable columns to `Option` or its equivalent, so a NULL never crashes your program."
+skills = ["mapping", "NULL"]
+
+[[quest]]
+id = "handle-db-errors"
+title = "Database Errors in Code"
+track = "app"
+kind = "drill"
+brief = "Detect a unique violation by its SQLSTATE code `23505` instead of the message text, and show the user a friendly error."
+skills = ["SQLSTATE"]
+
+[[quest]]
+id = "dates-in-code"
+title = "Timestamps Round Trip"
+track = "app"
+kind = "drill"
+brief = "Write a `timestamptz` from your program, read it back, and prove the instant is unchanged when the server and the client use different time zones."
+skills = ["time types"]
+
+[[quest]]
+id = "batch-insert-speed"
+title = "One Transaction, Many Rows"
+track = "app"
+kind = "drill"
+brief = "Insert 100 000 rows into SQLite with autocommit, then inside one transaction with a prepared statement, and record the speedup."
+skills = ["batching"]
+
+[[quest]]
+id = "csv-loader"
+title = "CSV Loader"
+track = "app"
+kind = "drill"
+brief = "Write a program that reads a CSV file and loads it into a table with a prepared statement, rejecting and reporting bad rows instead of stopping."
+skills = ["ETL"]
+
+[[quest]]
+id = "watch-connections"
+title = "Watching Connections"
+track = "app"
+kind = "drill"
+brief = "Run a program that opens connections without closing them and watch them pile up in `pg_stat_activity` until you hit `max_connections`. Then fix the leak."
+skills = ["pg_stat_activity"]
+
+[[quest]]
+id = "cli-todo"
+title = "Todo List on SQLite"
+track = "app"
+kind = "quest"
+brief = "Build a command line todo app on SQLite with add, list, done, edit and delete, which creates its schema on first run."
+skills = ["CRUD", "CLI"]
+
+[[quest]]
+id = "expense-tracker"
+title = "Expense Tracker"
+track = "app"
+kind = "quest"
+brief = "Build a CLI that imports a bank statement CSV into PostgreSQL, categorizes transactions by rules stored in a table, and prints monthly totals per category computed in SQL."
+skills = ["reports"]
+
+[[quest]]
+id = "duckdb-install"
+title = "Meet DuckDB"
+track = "olap"
+kind = "drill"
+brief = "Install the DuckDB CLI and query a CSV file directly with `select * from 'file.csv'` without creating a table first."
+skills = ["DuckDB"]
+
+[[quest]]
+id = "duckdb-summarize"
+title = "Profiling Data with DuckDB"
+track = "olap"
+kind = "drill"
+brief = "Use `DESCRIBE` and `SUMMARIZE` on a CSV to find column types, NULL counts and value ranges before you write any query."
+skills = ["profiling"]
+
+[[quest]]
+id = "duckdb-vs-sqlite"
+title = "Same Query, Two Engines"
+track = "olap"
+kind = "drill"
+brief = "Run the same GROUP BY over a five million row file in SQLite and in DuckDB, compare the times, and note the question to answer later: why is one so much faster."
+skills = ["OLAP vs OLTP"]
+
+[[quest]]
+id = "personal-db-kit"
+title = "Personal Database Kit"
+track = "ops"
+kind = "quest"
+brief = "Write a script that creates a fresh development database, applies `schema.sql` and `seed.sql`, runs a smoke query and prints the connection string, for both SQLite and PostgreSQL."
+skills = ["automation"]
+
+[[quest]]
+id = "recipe-box"
+title = "Recipe Box Schema"
+track = "model"
+kind = "quest"
+brief = "Design recipes, ingredients, quantities, units and tags with every key and constraint you know, load twenty real recipes, and answer five questions such as which recipes use both garlic and lemon."
+skills = ["schema design"]
+
+[[quest]]
+id = "e-boss-archive"
+title = "BOSS: Your Own Archive"
+track = "sql"
+kind = "boss"
+brief = "Build a database of a collection you own (books, games, films or music) in SQLite and PostgreSQL: a constrained schema of at least five tables, two hundred rows imported from CSV, twenty report queries with joins and grouping, a dedicated non superuser role, a tested backup and restore, and a script that rebuilds it all from nothing."
+skills = ["everything from E-Rank"]
