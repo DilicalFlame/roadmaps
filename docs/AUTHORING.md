@@ -93,6 +93,7 @@ A gate question should be instant for someone who could clear every quest of tha
 - **No en dashes or em dashes**, anywhere: catalog, chapters, docs, commit messages. Use a hyphen, comma, colon or a new sentence. `lint` rejects them, and the LaTeX renderer splits `--` so it never becomes a dash.
 - **Go easy on color.** The palette is the roadmap accent from `[colors]`, elite purple (S and N), danger red (bosses) and gold (XP), plus neutrals. All colors are tokens in `assets/latex/pixelquest.sty`. Do not add new ones for decoration, and pick an accent that is not red, purple or gold.
 - **Pixel art is shared.** New sprites go in `assets/latex/pqsprites.tex` using the palette letters documented at its top.
+- **One silhouette per quest kind.** The kind icons are shared by every roadmap: drill a dumbbell, quest a sword, dungeon a gate, raid a skull, boss a horned skull. Do not override them per roadmap, and never give two kinds the same shape.
 
 ## Checklist
 
