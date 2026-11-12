@@ -1,0 +1,74 @@
+% C# roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+C\# is a modern, garbage collected language on an open source, cross platform runtime.
+It runs web services, desktop and mobile apps, games, cloud functions, tools and even operating system kernels.
+Underneath its friendly surface sits a runtime you can drive down to SIMD and raw memory. Every rank of this roadmap takes you one layer deeper.
+\end{pqWindow}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{All systems}: the current LTS .NET SDK from dot.net (.NET 10 or newer). It gives you
+        {\ttfamily dotnet}, the C\# compiler, NuGet, the test runner and file based apps
+        ({\ttfamily dotnet run quest.cs}).
+  \item \textbf{Linux}: install the SDK from your distribution or Microsoft's packages, plus {\ttfamily git},
+        {\ttfamily clang} for native interop quests, and {\ttfamily lldb} for dump analysis.
+  \item \textbf{macOS}: the SDK installer and the Xcode command line tools ({\ttfamily xcode-select -{}-install}).
+  \item \textbf{Windows}: the SDK installer, or Visual Studio with the .NET workloads. Keep WSL2 ready for the
+        Linux only quests of the runtime and async tracks.
+  \item An editor with C\# support: Visual Studio, Rider, or VS Code with the C\# Dev Kit.
+  \item Later ranks: the diagnostic tools ({\ttfamily dotnet tool install -g dotnet-counters dotnet-trace dotnet-dump}),
+        ILSpy, BenchmarkDotNet, Docker, PostgreSQL and Redis containers, QEMU for the OS campaign, and the
+        MAUI and Android workloads for the mobile quests.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item The official C\# and .NET documentation at learn.microsoft.com: the tour of C\#, the language reference
+        and the what's new pages of every version.
+  \item \emph{C\# in Depth} by Jon Skeet: how the language really works, feature by feature.
+  \item \emph{Framework Design Guidelines} by Cwalina, Barton and Abrams: for every library you publish.
+  \item \emph{Pro .NET Memory Management} by Konrad Kokosa and \emph{Writing High Performance .NET Code}
+        by Ben Watson: the runtime and performance tracks.
+  \item \emph{Concurrency in C\# Cookbook} by Stephen Cleary, and Stephen Toub's posts on async and performance
+        in the .NET blog.
+  \item The Book of the Runtime in the dotnet/runtime repository: how the CLR works inside.
+  \item The C\# language specification and the csharplang repository: the final word on what C\# means.
+  \item \emph{Crafting Interpreters} by Robert Nystrom and \emph{Designing Data Intensive Applications} by
+        Martin Kleppmann: the compiler, data and distributed tracks.
+\end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one workspace. The roadmap folder contains a ready template
+({\ttfamily roadmaps/csharp/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/quest.cs} is a file based app ignored by git and holds the quest you are working on
+        right now. {\ttfamily ./q play} runs it.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it as {\ttfamily quests/<rank>-<id>.cs}.
+        {\ttfamily ./q load} brings any old quest back, and {\ttfamily ./q run} runs it without touching your playground.
+  \item Anything you write twice moves into the {\ttfamily Hunter} class library, with tests. Quests reference it
+        with a {\ttfamily \#:project} directive and build on it instead of starting from zero.
+  \item Dungeons, raids and bosses get their own projects under {\ttfamily projects/}. {\ttfamily ./q test} runs
+        every test of the solution and checks that every archived quest still builds.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
