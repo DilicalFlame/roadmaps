@@ -133,6 +133,7 @@ A gate question must be instant for someone who could clear every quest of that 
 
 - **No en dashes or em dashes anywhere**: TOML, LaTeX, Markdown, commit messages. Use a hyphen, comma, colon or a new sentence. `lint` rejects them, and `TODO` placeholders.
 - Go easy on color. Never add colors: the palette is the roadmap's accent (`[colors]`), elite purple (S and N), danger red (bosses), gold (XP). Panels, rules and sprite shades are mixed from `paper` and `accent` automatically, so a roadmap sets only those two. If the brand color is too light to read (a yellow), use its dark partner as accent and the brand color as the paper tint. Avoid red, purple and gold accents: they clash with bosses, elite ranks and XP. New sprites go in `assets/latex/pqsprites.tex` (palette letters documented there).
+- Quest kind icons are shared by every roadmap and must each have a distinct silhouette: drill a dumbbell, quest a sword, dungeon a gate, raid a skull, boss a horned skull. Never override them per roadmap, and never give two kinds the same shape (a new kind gets a new silhouette).
 - Fonts are shared: Inter for body text, Plex Mono for code (`backticks` in briefs render as code), pixel fonts for headings and labels. Do not add fonts per roadmap.
 - Anything a second roadmap could reuse belongs in `assets/`.
 - Keep docs separate and focused. Do not pad READMEs.
