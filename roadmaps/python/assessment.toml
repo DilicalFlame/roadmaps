@@ -1,0 +1,1149 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+print(7 // 2, 7 % 2)
+'''
+options = ["3 1", "3.5 1", "3 0.5", "4 1"]
+answer = 1
+explain = "`//` is floor division and `%` the remainder."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+x = [1, 2, 3]
+y = x
+y.append(4)
+print(len(x))
+'''
+options = ["3", "4", "None", "An error"]
+answer = 2
+explain = "`y = x` binds a second name to the same list, so appending through y changes x."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+print([n * n for n in range(5) if n % 2])
+'''
+options = ["[1, 9]", "[0, 4, 16]", "[1, 4, 9]", "[0, 1, 4, 9, 16]"]
+answer = 1
+explain = "Only the odd n (1 and 3) pass the condition, giving their squares."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+g = (x for x in range(3))
+print(sum(g), sum(g))
+'''
+options = ["3 3", "3 0", "0 3", "TypeError"]
+answer = 2
+explain = "A generator is exhausted after one pass, so the second sum sees nothing."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+def f():
+    try:
+        return "try"
+    finally:
+        print("finally", end=" ")
+print(f())
+'''
+options = ["finally try", "try", "try finally", "finally"]
+answer = 1
+explain = "The finally block runs before the function actually returns its value."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+fs = [lambda: i for i in range(3)]
+print([f() for f in fs])
+'''
+options = ["[2, 2, 2]", "[0, 1, 2]", "[0, 0, 0]", "NameError"]
+answer = 1
+explain = "Closures look up i when called, after the loop has finished with i = 2."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+def gen():
+    x = yield 1
+    yield x * 2
+g = gen()
+print(next(g), g.send(5))
+'''
+options = ["1 10", "1 2", "1 None", "TypeError"]
+answer = 1
+explain = "`send(5)` resumes the generator with 5 as the value of the yield expression."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "Which feature cannot be matched by a pure finite automaton regex engine?"
+options = ["Backreferences like (a+)\\1", "Alternation like a|b", "Character classes like [a-z]", "The + quantifier"]
+answer = 1
+explain = "Backreferences need memory of the matched text, which a finite automaton does not have."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Why does a codemod tool use a concrete syntax tree such as LibCST instead of the ast module?"
+options = ["ast drops comments and formatting, so code rewritten from it loses them", "ast cannot parse modern syntax", "LibCST is faster than ast", "ast trees cannot be modified"]
+answer = 1
+explain = "A concrete syntax tree keeps every token, comment and whitespace, so unchanged code stays untouched."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "What problem does macro hygiene solve?"
+options = ["Names introduced by a macro expansion accidentally capturing or shadowing names at the use site", "Macros expanding too slowly", "Macros not being able to call themselves", "Macros changing line numbers in tracebacks"]
+answer = 1
+explain = "Hygiene keeps the macro's own names and the caller's names from colliding."
+
+[[question]]
+track = "objects"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+class Point:
+    def __init__(self, x):
+        self.x = x
+print(Point(1) == Point(1))
+'''
+options = ["False", "True", "None", "An error"]
+answer = 1
+explain = "Without `__eq__`, equality falls back to identity, and these are two different objects."
+
+[[question]]
+track = "objects"
+gate = "E"
+prompt = "A class defines both `__str__` and `__repr__`. Which one does `print(obj)` use?"
+options = ["__str__", "__repr__", "__format__", "Whichever was defined first"]
+answer = 1
+explain = "print calls str(), which uses `__str__` and only falls back to `__repr__` when it is missing."
+
+[[question]]
+track = "objects"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+from dataclasses import dataclass
+@dataclass
+class P:
+    x: int
+    y: int = 0
+print(P(1) == P(1, 0), P(2))
+'''
+options = ["True P(x=2, y=0)", "False P(x=2, y=0)", "True P(2)", "TypeError"]
+answer = 1
+explain = "Dataclasses generate `__eq__` comparing fields and a `__repr__` listing them."
+
+[[question]]
+track = "objects"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+class A:
+    def hi(self):
+        return "A"
+class B(A):
+    def hi(self):
+        return "B" + super().hi()
+print(B().hi())
+'''
+options = ["BA", "B", "AB", "A"]
+answer = 1
+explain = "B's method runs and adds the result of A's method through super()."
+
+[[question]]
+track = "objects"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+class A: pass
+class B(A): pass
+class C(A): pass
+class D(B, C): pass
+print([k.__name__ for k in D.__mro__])
+'''
+options = ["['D', 'B', 'C', 'A', 'object']", "['D', 'B', 'A', 'C', 'object']", "['D', 'C', 'B', 'A', 'object']", "['D', 'B', 'A', 'object']"]
+answer = 1
+explain = "C3 linearization keeps A after both of its subclasses B and C."
+
+[[question]]
+track = "objects"
+gate = "C"
+prompt = "What should `__add__` return when it does not support the type of the other operand?"
+options = ["NotImplemented", "None", "NotImplementedError()", "False"]
+answer = 1
+explain = "Returning NotImplemented lets Python try the reflected `__radd__` of the other operand before raising TypeError."
+
+[[question]]
+track = "objects"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+class D:
+    def __get__(self, obj, objtype=None):
+        return "descriptor"
+class C:
+    attr = D()
+c = C()
+c.__dict__["attr"] = "instance"
+print(c.attr)
+'''
+options = ["instance", "descriptor", "AttributeError", "None"]
+answer = 1
+explain = "D defines only `__get__`, so it is a non data descriptor and the instance dict wins."
+
+[[question]]
+track = "objects"
+gate = "B"
+prompt = "How many times does this code print a line starting with creating?"
+code = '''
+class Meta(type):
+    def __new__(mcls, name, bases, ns):
+        print("creating", name)
+        return super().__new__(mcls, name, bases, ns)
+class A(metaclass=Meta): pass
+class B(A): pass
+'''
+options = ["2", "1", "0", "It raises TypeError"]
+answer = 1
+explain = "The metaclass is inherited, so it creates both A and its subclass B."
+
+[[question]]
+track = "objects"
+gate = "A"
+prompt = "An ORM session uses an identity map. What happens when the same row is loaded twice in one session?"
+options = ["The same Python object is returned both times", "Two equal but distinct objects are returned", "The second load raises an error", "The first object is discarded and replaced"]
+answer = 1
+explain = "The identity map guarantees one object per row per session."
+
+[[question]]
+track = "objects"
+gate = "A"
+prompt = "What is the safest way to load files written by older versions of your classes?"
+options = ["Store a schema version in each file and migrate step by step to the current version", "Pickle the classes so old files load automatically", "Ignore unknown fields and use defaults for the rest", "Keep guessing the version from the fields present"]
+answer = 1
+explain = "Explicit versions with migrations make every old format load deliberately and testably."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "At most how many comparisons does binary search need on a sorted list of 1000 items?"
+options = ["About 10", "About 500", "1000", "About 100"]
+answer = 1
+explain = "Each comparison halves the range, and 2 to the 10th is 1024."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+nums = [3, 1, 2]
+print(sorted(nums), nums)
+'''
+options = ["[1, 2, 3] [3, 1, 2]", "[1, 2, 3] [1, 2, 3]", "None [1, 2, 3]", "[3, 2, 1] [3, 1, 2]"]
+answer = 1
+explain = "`sorted` returns a new list and leaves the original alone."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "What is the running time of quicksort that always picks the first element as pivot, on input that is already sorted?"
+options = ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"]
+answer = 1
+explain = "Every partition is maximally unbalanced, giving n levels of linear work."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import heapq
+h = [5, 1, 4]
+heapq.heapify(h)
+heapq.heappush(h, 0)
+print(heapq.heappop(h), heapq.heappop(h))
+'''
+options = ["0 1", "5 4", "1 4", "0 5"]
+answer = 1
+explain = "heapq is a min heap, so pops come out smallest first."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Why does Dijkstra's algorithm give wrong answers with negative edge weights?"
+options = ["A node is final when popped, but a negative edge found later could still shorten its path", "The heap cannot store negative numbers", "It loops forever on any negative edge", "It only works on undirected graphs"]
+answer = 1
+explain = "Dijkstra relies on paths never getting shorter by adding edges."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "In an open addressing hash table, why does deleting a key leave a tombstone instead of an empty slot?"
+options = ["An empty slot would stop later probes and hide keys that were placed after a collision", "Tombstones make the table use less memory", "Empty slots cannot be reused", "Tombstones keep insertion order"]
+answer = 1
+explain = "Lookups stop at the first empty slot, so a hole in a probe chain loses keys behind it."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "A Bloom filter reports that a key is present. What do you know?"
+options = ["It is probably present, but it may be a false positive", "It is definitely present", "It is definitely absent", "Nothing, Bloom filters only answer absence reliably"]
+answer = 1
+explain = "Bloom filters have no false negatives but can have false positives."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "Why do databases use B trees with many keys per node instead of binary search trees?"
+options = ["Each node fills a disk page, so a lookup touches very few pages", "B trees need no balancing", "Binary trees cannot store strings", "B trees allow duplicate keys and binary trees do not"]
+answer = 1
+explain = "High fanout keeps the tree shallow, and each level costs one page read."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What does compaction do in an LSM tree?"
+options = ["Merges sorted runs and drops overwritten and deleted entries, bounding read cost and space", "Compresses the write ahead log", "Sorts the memtable before every write", "Rebalances the tree after deletes"]
+answer = 1
+explain = "Without compaction, reads check ever more runs and dead data piles up."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What does recall measure for an approximate nearest neighbor index?"
+options = ["The fraction of the true nearest neighbors that the index returns", "The time a query takes", "The memory the index uses", "How many vectors fit in one node"]
+answer = 1
+explain = "Recall is measured against an exact brute force search."
+
+[[question]]
+track = "stdlib"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+from pathlib import Path
+p = Path("notes/today.txt")
+print(p.suffix, p.stem, p.parent)
+'''
+options = [".txt today notes", "txt today notes", ".txt today.txt notes", "txt today /notes"]
+answer = 1
+explain = "suffix keeps the dot, stem drops the suffix, parent is the folder."
+
+[[question]]
+track = "stdlib"
+gate = "E"
+prompt = "Why open files with `with open(...) as f:`?"
+options = ["The file is closed even if an error happens inside the block", "It makes reading faster", "It is the only way to read text files", "It locks the file against other programs"]
+answer = 1
+explain = "The with statement guarantees cleanup on every exit path."
+
+[[question]]
+track = "stdlib"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+from collections import Counter
+print(Counter("banana").most_common(1))
+'''
+options = ["[('a', 3)]", "[('b', 1)]", "[('n', 2)]", "('a', 3)"]
+answer = 1
+explain = "most_common returns a list of (item, count) pairs, highest count first."
+
+[[question]]
+track = "stdlib"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import re
+m = re.match(r"(\d+)-(\d+)", "10-20 and 30-40")
+print(m.group(2))
+'''
+options = ["20", "10", "40", "30-40"]
+answer = 1
+explain = "re.match anchors at the start, and group 2 is the second captured number."
+
+[[question]]
+track = "stdlib"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+import struct
+print(struct.pack("<H", 1))
+'''
+options = ["b'\\x01\\x00'", "b'\\x00\\x01'", "b'1'", "b'\\x01'"]
+answer = 1
+explain = "`<H` is a little endian unsigned 16 bit integer, low byte first."
+
+[[question]]
+track = "stdlib"
+gate = "C"
+prompt = "A logger has level DEBUG and its only handler has level WARNING. Is an INFO record written by that handler?"
+options = ["No, the handler level filters it out", "Yes, the logger level wins", "Only if propagate is False", "Only to standard error"]
+answer = 1
+explain = "Records pass the logger level first and then each handler's own level."
+
+[[question]]
+track = "stdlib"
+gate = "B"
+prompt = "Why is extracting an untrusted tar archive without a filter dangerous?"
+options = ["Member names with .. or absolute paths can write files outside the target folder", "Tar files cannot be read in streaming mode", "Extraction always runs scripts inside the archive", "Compression bombs are impossible in tar"]
+answer = 1
+explain = "Use the data extraction filter or validate every path against the target folder."
+
+[[question]]
+track = "stdlib"
+gate = "B"
+prompt = "What does `mmap` give you for a large file?"
+options = ["The file's bytes mapped into memory and paged in by the OS on access, without reading it all first", "A copy of the file in a bytes object", "A compressed view of the file", "A lock on the file"]
+answer = 1
+explain = "The OS loads pages lazily, so you can index a huge file like a bytes object."
+
+[[question]]
+track = "stdlib"
+gate = "A"
+prompt = "Why does a deduplicating backup tool use content defined chunking instead of fixed size chunks?"
+options = ["Inserting one byte shifts every fixed chunk after it, while content defined boundaries move with the data", "Fixed chunks cannot be hashed", "Content defined chunks are always smaller", "It makes encryption possible"]
+answer = 1
+explain = "Boundaries chosen by a rolling hash of the content resynchronize after an edit."
+
+[[question]]
+track = "stdlib"
+gate = "A"
+prompt = "A shell runs `a | b`. What must the parent shell do with the pipe after forking both children?"
+options = ["Close both ends, or b never sees end of file", "Keep the write end open for later commands", "Read from the pipe to forward data", "Nothing, the kernel closes it"]
+answer = 1
+explain = "The reader gets end of file only when every copy of the write end is closed."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "What does `python -m venv .venv` create?"
+options = ["An isolated environment with its own site-packages that uses that Python", "A copy of every installed package", "A new Python version", "A Docker container"]
+answer = 1
+explain = "Packages installed into the venv do not affect the system Python."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command installs a package for exactly the interpreter you are running?"
+options = ["python -m pip install rich", "pip install rich", "sudo pip install rich", "python install rich"]
+answer = 1
+explain = "`python -m pip` uses the pip of that interpreter, while a bare `pip` may belong to another one."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "What does `pip install -e .` do?"
+options = ["Installs the project in editable mode so code changes apply without reinstalling", "Installs only the tests", "Exports the environment to a file", "Installs the project and its extras"]
+answer = 1
+explain = "The installed package points back at your source tree."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Where does a modern package declare its runtime dependencies?"
+options = ["In pyproject.toml, as dependencies in the [project] table", "In a [deps] table of setup.cfg", "Only in requirements.txt", "In the [packages] table of pyproject.toml"]
+answer = 1
+explain = "The [project] table of pyproject.toml is the standard metadata location."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What is the difference between a wheel and an sdist?"
+options = ["A wheel is a built archive ready to unpack and install, an sdist is source that must be built first", "A wheel contains only binary code", "An sdist installs faster", "They are the same format with different names"]
+answer = 1
+explain = "Installers prefer wheels because no build step runs on the target machine."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Where does `importlib.metadata.version(\"pkg\")` read the version from?"
+options = ["The METADATA file in the installed .dist-info directory", "The __version__ attribute of the package", "setup.py", "The Git tag of the project"]
+answer = 1
+explain = "Installed distributions carry their metadata in .dist-info."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What happens at startup to a line starting with `import` in a .pth file in site-packages?"
+options = ["The site module executes it", "It is ignored", "It is added to sys.path as a folder", "It raises a warning"]
+answer = 1
+explain = "site executes import lines in .pth files, which is how some editable installs hook in."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Why are manylinux wheels built against an old glibc?"
+options = ["So they run on any Linux with that glibc version or newer", "Old glibc is faster", "New glibc cannot build Python extensions", "PyPI rejects wheels built on a new glibc for no reason"]
+answer = 1
+explain = "glibc is backward compatible but not forward compatible."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Why does a universal lock file need environment markers such as sys_platform == \"win32\"?"
+options = ["Different platforms and Python versions need different packages, so each pin records where it applies", "Markers make resolution faster", "pip requires a marker on every line", "Markers sign the lock file"]
+answer = 1
+explain = "One lock for every platform must say which entries apply where."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Which hook must every PEP 517 build backend provide?"
+options = ["build_wheel", "install", "setup", "prepare_metadata_for_build_editable"]
+answer = 1
+explain = "build_wheel and build_sdist are mandatory, the other hooks are optional."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "What does `python -m doctest -v` report for this function?"
+code = '''
+def add(a, b):
+    """
+    >>> add(2, 2)
+    5
+    """
+    return a + b
+'''
+options = ["One failure: expected 5, got 4", "It passes", "A syntax error", "Nothing, doctest skips functions"]
+answer = 1
+explain = "doctest runs the example and compares the output with the expected text."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Where in a traceback do you find the line that raised the error?"
+options = ["In the last frame, just above the exception message", "In the first line", "In the middle frame", "Tracebacks do not show it"]
+answer = 1
+explain = "Frames are listed from the outermost call to the innermost, where the error was raised."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "What does `@pytest.mark.parametrize(\"n\", [1, 2, 3])` on one test function produce?"
+options = ["Three separate tests, one for each value", "One test that loops over the values", "One test with n set to the list", "Three fixtures"]
+answer = 1
+explain = "Each parameter set becomes its own test with its own id."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "In a pytest fixture that uses `yield`, when does the code after the yield run?"
+options = ["After the test finishes, even if it failed", "Before the test", "Only if the test passed", "Never, unless called explicitly"]
+answer = 1
+explain = "The code after yield is the fixture's teardown."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "Module app does `from time import sleep` and calls `sleep(5)`. Which patch makes tests of app fast?"
+options = ["mock.patch(\"app.sleep\")", "mock.patch(\"time.sleep\")", "mock.patch(\"sleep\")", "mock.patch(\"app.time.sleep\")"]
+answer = 1
+explain = "Patch the name where it is looked up: app has its own reference to sleep."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "When Hypothesis finds a failing input, what does it report?"
+options = ["A shrunk, minimal failing example", "Every input it tried", "Only the random seed", "The first failing input exactly as generated"]
+answer = 1
+explain = "Hypothesis shrinks failures to the simplest example that still fails."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "In mutation testing, what does a surviving mutant mean?"
+options = ["The code was changed and no test failed, so the tests miss that behavior", "The mutation tool crashed", "The tests are too slow", "The code is correct"]
+answer = 1
+explain = "Surviving mutants point at behavior the suite does not check."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What does `pytest -n 4` do with pytest-xdist installed?"
+options = ["Runs the tests in four worker processes in parallel", "Runs each test four times", "Stops after four failures", "Runs only four tests"]
+answer = 1
+explain = "xdist distributes tests across worker processes."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What makes a deterministic simulation test reproducible?"
+options = ["All randomness, time and scheduling come from one seeded source the simulator controls", "Running it many times", "Using real network calls", "Sleeping between steps"]
+answer = 1
+explain = "With every source of nondeterminism controlled, a seed replays the exact run."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "When is a history of concurrent operations linearizable?"
+options = ["When every operation appears to take effect at one instant between its call and its return, consistent with a sequential specification", "When operations never overlap", "When all clients see writes in the same order eventually", "When no operation fails"]
+answer = 1
+explain = "Linearizability is the strongest single object consistency model."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What does mypy say about this function?"
+code = '''
+def f(x: int) -> str:
+    return x
+'''
+options = ["Incompatible return value type (got int, expected str)", "Nothing, it is fine", "A syntax error", "Missing type for x"]
+answer = 1
+explain = "The return annotation says str but the function returns an int."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What happens at run time when you call `f(\"a\")` on `def f(x: int): return x`?"
+options = ["The call runs and returns \"a\", hints are only checked by tools", "TypeError is raised", "The string is converted to int", "A warning is printed"]
+answer = 1
+explain = "The interpreter does not enforce annotations."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "A class has a matching `close()` method but does not inherit from a protocol `SupportsClose`. Does mypy accept it where SupportsClose is expected?"
+options = ["Yes, protocols are checked structurally", "No, it must inherit from the protocol", "Only with @runtime_checkable", "Only at run time"]
+answer = 1
+explain = "Protocols match by shape, not by inheritance."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "Which value type checks as Movie?"
+code = '''
+from typing import TypedDict, NotRequired
+class Movie(TypedDict):
+    title: str
+    year: NotRequired[int]
+'''
+options = ["{\"title\": \"Up\"}", "{\"year\": 2009}", "{\"title\": \"Up\", \"rating\": 8}", "{\"title\": 1}"]
+answer = 1
+explain = "title is required, year is optional, and extra keys are errors."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "Why can `list[Dog]` not be passed where `list[Animal]` is expected, while `Sequence[Dog]` can be passed for `Sequence[Animal]`?"
+options = ["list is mutable and therefore invariant, Sequence is read only and covariant", "Sequence is not checked by mypy", "list is covariant", "Dog must inherit from list"]
+answer = 1
+explain = "A function taking list[Animal] could append a Cat to your list of dogs."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "What does `ParamSpec` let you express in a decorator's type?"
+options = ["That the wrapper takes exactly the same parameters as the wrapped function", "That the decorator takes no arguments", "The return type of the wrapper", "That the function is async"]
+answer = 1
+explain = "ParamSpec captures the whole parameter list of a callable."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "What is unification in Hindley Milner type inference?"
+options = ["Finding a substitution of type variables that makes two types equal", "Merging two modules into one", "Converting all types to Any", "Checking that a class implements a protocol"]
+answer = 1
+explain = "Inference collects type equations and solves them by unification."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "What does `typing.dataclass_transform` tell a type checker?"
+options = ["That a decorator, base class or metaclass synthesizes a dataclass like __init__ from annotated fields", "That the class is frozen", "That the class has no type hints", "That fields are checked at run time"]
+answer = 1
+explain = "It lets ORMs and model libraries get dataclass style checking."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "Why do threads speed up downloading ten pages but not computing primes in standard CPython?"
+options = ["The GIL lets one thread run Python bytecode at a time, but it is released while waiting on I/O", "Threads cannot do math", "Downloads use processes internally", "Primes need asyncio"]
+answer = 1
+explain = "CPU bound threads take turns, I/O bound threads overlap their waiting."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "What does this print to standard output?"
+code = '''
+async def main():
+    return 42
+print(type(main()).__name__)
+'''
+options = ["coroutine", "int", "Task", "Future"]
+answer = 1
+explain = "Calling an async function only creates a coroutine object, it does not run it."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "With `return_exceptions=False`, one awaitable passed to `asyncio.gather` raises. What happens?"
+options = ["The exception propagates to the awaiter while the other awaitables keep running", "All other awaitables are cancelled first", "The exception is placed in the result list", "It waits for all and then raises an ExceptionGroup"]
+answer = 1
+explain = "gather does not cancel the others, which is one reason to prefer TaskGroup."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "One coroutine calls `time.sleep(2)`. What happens to the other tasks on the same event loop?"
+options = ["They all stall for two seconds", "They keep running normally", "They are cancelled", "The loop starts a new thread for them"]
+answer = 1
+explain = "A blocking call holds the only thread the event loop runs on."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "Inside `async with asyncio.TaskGroup() as tg`, one task raises. What happens?"
+options = ["The remaining tasks are cancelled and the errors are raised as an ExceptionGroup", "The other tasks continue and the error is logged", "Only the first error is raised as itself", "The group restarts the failed task"]
+answer = 1
+explain = "TaskGroup implements structured concurrency: one failure cancels its siblings."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "What changes on a free threaded build of CPython?"
+options = ["The GIL is disabled, so threads can run Python code on several cores at once", "asyncio becomes multithreaded", "Threads become processes", "Reference counting is removed"]
+answer = 1
+explain = "Free threading removes the global lock, so thread safety of your own code matters more."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "In Raft, when is a log entry committed?"
+options = ["When the leader has replicated an entry from its current term on a majority of servers", "When the leader writes it to disk", "When every server has it", "When a client reads it"]
+answer = 1
+explain = "A majority guarantees the entry survives any later leader election."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "Why do lease based distributed locks need fencing tokens?"
+options = ["A paused client whose lease expired may still write, and storage rejects writes with an older token", "Tokens make locks faster", "Leases cannot expire without them", "They encrypt the lock"]
+answer = 1
+explain = "The storage side must enforce the ordering that the lock service grants."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which status code fits a successful POST that created a new resource?"
+options = ["201 Created", "200 OK", "204 No Content", "302 Found"]
+answer = 1
+explain = "201 says a resource was created, usually with a Location header."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Why call `requests.get(url, timeout=5)` instead of leaving out the timeout?"
+options = ["Without a timeout the call can wait forever on an unresponsive server", "Timeouts make requests faster", "It retries five times", "It caches the response for five seconds"]
+answer = 1
+explain = "requests has no default timeout."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Why store passwords with argon2 or bcrypt instead of SHA-256?"
+options = ["They are salted and deliberately slow, making offline guessing expensive", "SHA-256 is reversible", "They produce shorter hashes", "They encrypt the password so it can be recovered"]
+answer = 1
+explain = "Fast hashes let an attacker try billions of guesses per second."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "What attack does CSRF protection prevent?"
+options = ["Another site making the user's browser send authenticated requests to your site", "Reading the database directly", "Guessing passwords", "Injecting SQL through forms"]
+answer = 1
+explain = "Browsers attach cookies automatically, so a forged request looks authenticated."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Listing 50 posts with their authors runs 51 queries. What fixes it?"
+options = ["Eager loading the authors with a join or one batched query", "Adding an index on posts", "Caching each author query separately", "Using a faster database driver"]
+answer = 1
+explain = "This is the N plus one problem, solved by loading related rows together."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "What is a WSGI application?"
+options = ["A callable taking environ and start_response that returns an iterable of bytes", "A class with get and post methods", "An async function taking scope, receive and send", "A web server"]
+answer = 1
+explain = "The async function with scope, receive and send is ASGI."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "Why do payment style APIs accept an idempotency key?"
+options = ["So a retried request is executed only once", "To authenticate the client", "To sort requests", "To encrypt the body"]
+answer = 1
+explain = "Clients retry on timeouts, and the key lets the server return the first result."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What order of steps renames a column without downtime?"
+options = ["Add the new column, write both, backfill, switch reads, then drop the old one", "Rename the column, then deploy the new code", "Deploy the new code, then rename the column", "Stop writes, rename, restart"]
+answer = 1
+explain = "Expand and contract keeps old and new code working at every step."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import numpy as np
+a = np.array([1, 2, 3])
+print(a * 2, a[a > 1])
+'''
+options = ["[2 4 6] [2 3]", "[1 2 3 1 2 3] [2 3]", "[2 4 6] [False  True  True]", "[2, 4, 6] [2, 3]"]
+answer = 1
+explain = "Arithmetic is elementwise and a boolean mask selects matching elements."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "What does `df.groupby(\"city\")[\"sales\"].sum()` return?"
+options = ["A Series of total sales indexed by city", "A DataFrame with every column summed", "A single number", "A list of groups"]
+answer = 1
+explain = "Selecting one column after groupby and aggregating gives a Series keyed by group."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+import numpy as np
+print((np.ones((3, 1)) + np.arange(4)).shape)
+'''
+options = ["(3, 4)", "(3, 1)", "(4, 3)", "ValueError"]
+answer = 1
+explain = "Broadcasting stretches the size 1 axis and the missing leading axis."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "A left join of orders to customers returns more rows than there are orders. Why?"
+options = ["Some customer keys appear more than once in the customers table", "Left joins always add rows", "Missing customers create extra rows", "The orders table has null keys"]
+answer = 1
+explain = "Each duplicate key on the right multiplies the matching left rows."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+import numpy as np
+a = np.arange(6)
+b = a[::2]
+b[0] = 99
+print(a[0])
+'''
+options = ["99", "0", "2", "An error"]
+answer = 1
+explain = "Basic slicing returns a view that shares memory with the original array."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Why is Parquet usually faster than CSV for analytic queries?"
+options = ["It is columnar, typed and compressed, so a query reads only the columns and row groups it needs", "It is a text format", "It keeps the whole file in memory", "It is sorted by default"]
+answer = 1
+explain = "Column pruning and row group statistics skip most of the file."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What does the Barnes Hut algorithm change in an N body simulation?"
+options = ["It approximates distant groups of bodies by their center of mass, cutting the cost from O(n^2) to about O(n log n)", "It makes the simulation exact", "It removes gravity between close bodies", "It uses a fixed grid of forces"]
+answer = 1
+explain = "A tree of cells decides which groups are far enough to treat as one body."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What key assumption does a difference in differences design make?"
+options = ["Without the treatment, both groups would have changed by the same amount over time", "The groups are identical before treatment", "The treatment was randomized", "The outcome does not change over time"]
+answer = 1
+explain = "This is the parallel trends assumption."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "Why is a scaler in a pipeline fit only on the training split?"
+options = ["Fitting it on all data leaks information from the test set into training", "Scalers cannot handle large data", "It makes training faster", "Test data has no features"]
+answer = 1
+explain = "Every learned step must see only training data to keep the evaluation honest."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "On data with 99 percent negatives, a model that always predicts negative has what accuracy and recall for the positive class?"
+options = ["99 percent accuracy and 0 recall", "50 percent accuracy and 50 percent recall", "99 percent accuracy and 99 percent recall", "1 percent accuracy and 100 percent recall"]
+answer = 1
+explain = "Accuracy hides the failure on rare classes, recall exposes it."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "What does `loss.backward()` do in PyTorch?"
+options = ["Computes gradients of the loss for every tensor that requires grad and accumulates them in .grad", "Updates the weights", "Resets the gradients", "Runs the model backward on the data"]
+answer = 1
+explain = "The optimizer step updates weights, backward only computes gradients."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "What does dropout do after calling `model.eval()`?"
+options = ["Nothing, it is disabled", "It drops more units", "It scales the weights down by the dropout rate", "It raises an error"]
+answer = 1
+explain = "Dropout is only active in training mode."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "Why does scaled dot product attention divide by the square root of the key dimension?"
+options = ["To keep dot products from growing with the dimension and saturating the softmax", "To normalize the values", "To save memory", "To make attention causal"]
+answer = 1
+explain = "Large logits push the softmax into regions with tiny gradients."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "What does LoRA train when fine tuning a model?"
+options = ["Small low rank matrices added to frozen weight matrices", "All weights at a lower learning rate", "Only the output layer", "A separate smaller model"]
+answer = 1
+explain = "Low rank adapters cut the trainable parameters by orders of magnitude."
+
+[[question]]
+track = "internals"
+gate = "D"
+prompt = "What does `dis.dis(f)` show?"
+options = ["The bytecode instructions the compiler produced for f", "The source code of f", "The machine code of f", "The call graph of f"]
+answer = 1
+explain = "CPython compiles functions to bytecode, which dis disassembles."
+
+[[question]]
+track = "internals"
+gate = "D"
+prompt = "Why does `sys.getrefcount(x)` report one more than the references you can see?"
+options = ["The argument passed to getrefcount is itself a temporary reference", "It counts the module", "It counts the garbage collector", "It always adds one by convention"]
+answer = 1
+explain = "Passing x to the function creates a reference for the duration of the call."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+import ast
+tree = ast.parse("x = 1 + 2")
+print(type(tree.body[0]).__name__)
+'''
+options = ["Assign", "BinOp", "Expr", "Module"]
+answer = 1
+explain = "The statement is an Assign whose value is a BinOp."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Two modules import each other at the top, and one uses a name of the other at import time. What can happen?"
+options = ["ImportError or AttributeError, because the other module is only partly initialized", "Python merges the modules", "An infinite loop", "Nothing, imports are lazy"]
+answer = 1
+explain = "A module is placed in sys.modules before its body finishes running."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "What does this print in CPython?"
+code = '''
+a = 256
+b = int("256")
+c = 1000
+d = int("1000")
+print(a is b, c is d)
+'''
+options = ["True False", "True True", "False False", "False True"]
+answer = 1
+explain = "CPython caches small ints from -5 to 256, larger ints made at run time are new objects."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "Why can reference counting alone not free the list in `a = []; a.append(a); del a`?"
+options = ["The list refers to itself, so its count never reaches zero and the cyclic collector is needed", "Lists are never freed", "del does not work on lists", "The list is interned"]
+answer = 1
+explain = "Reference cycles are found by the generational garbage collector."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "What does the specializing adaptive interpreter do with a LOAD_ATTR that always sees the same type?"
+options = ["Replaces it in place with a specialized instruction guarded by a type check", "Compiles the whole function to machine code", "Caches the attribute value forever", "Removes the instruction"]
+answer = 1
+explain = "Specialization is in place and falls back when its guard fails."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "What does building against the limited API and stable ABI give an extension?"
+options = ["One binary that works across several Python 3 versions", "Faster code", "Access to private interpreter internals", "Automatic free threading support"]
+answer = 1
+explain = "abi3 wheels trade some API surface for version independence."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "A profile shows 80 percent of the time in a function that is quadratic in its input. What do you try first?"
+options = ["A better algorithm", "Rewriting it in C", "Adding more threads", "Micro optimizing its inner loop"]
+answer = 1
+explain = "Changing the complexity beats constant factor tweaks."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why does a good benchmark run the code many times and report a distribution or minimum?"
+options = ["Single runs are dominated by noise from the OS, caches and timers", "Python needs warm up runs to compile to machine code", "It makes the code faster", "The first run is always wrong"]
+answer = 1
+explain = "Repetition separates the signal from the noise."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What does Numba's `@njit` do?"
+options = ["Compiles the function to machine code on first call for the argument types it sees", "Runs the function on a GPU always", "Converts it to C source", "Caches the return values"]
+answer = 1
+explain = "Numba is a type specializing JIT for numeric code."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Ten percent of a program is serial. What is the maximum speedup with unlimited cores?"
+options = ["10 times", "90 times", "Unlimited", "2 times"]
+answer = 1
+explain = "Amdahl's law: the serial part bounds the speedup at 1 divided by 0.1."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What is p99 latency?"
+options = ["The latency below which 99 percent of requests complete", "The average latency of 99 requests", "The latency of the slowest request", "The latency 99 percent above the median"]
+answer = 1
+explain = "Tail percentiles show what the slowest users experience."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What does slicing a `memoryview` avoid compared with slicing bytes?"
+options = ["Copying the data", "Reading the data", "Locking the data", "Freeing the data"]
+answer = 1
+explain = "A memoryview slice shares the underlying buffer."
+
+[[question]]
+track = "games"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+import random
+random.seed(1)
+a = random.randint(1, 6)
+random.seed(1)
+b = random.randint(1, 6)
+print(a == b)
+'''
+options = ["True", "False", "It depends on the run", "An error"]
+answer = 1
+explain = "The same seed reproduces the same sequence."
+
+[[question]]
+track = "games"
+gate = "E"
+prompt = "What does `root.mainloop()` do in a Tkinter program?"
+options = ["Runs the event loop that waits for events and calls your callbacks", "Draws the window once and exits", "Starts a new thread for the window", "Reloads the program"]
+answer = 1
+explain = "GUI programs are driven by an event loop."
+
+[[question]]
+track = "games"
+gate = "D"
+prompt = "Why does a Pygame game loop call `clock.tick(60)`?"
+options = ["To cap the loop at 60 frames per second and measure the frame time", "To play a sound 60 times", "To wait 60 seconds", "To redraw 60 sprites"]
+answer = 1
+explain = "tick sleeps as needed and returns the milliseconds since the last call."
+
+[[question]]
+track = "games"
+gate = "D"
+prompt = "In Conway's Game of Life, what happens to a dead cell with exactly three live neighbors?"
+options = ["It becomes alive", "It stays dead", "It becomes alive only on even generations", "Its neighbors die"]
+answer = 1
+explain = "Exactly three neighbors is the birth rule."
+
+[[question]]
+track = "games"
+gate = "C"
+prompt = "Why multiply movement by the frame's delta time?"
+options = ["So speed stays the same at any frame rate", "To make the game faster", "To save CPU", "To smooth colors"]
+answer = 1
+explain = "Distance per frame then scales with how long the frame took."
+
+[[question]]
+track = "games"
+gate = "C"
+prompt = "What does a camera do in a scrolling tile map game?"
+options = ["Offsets drawing so the visible part of a larger world follows the player", "Records the game", "Loads tiles from disk", "Detects collisions"]
+answer = 1
+explain = "World coordinates minus the camera offset give screen coordinates."
+
+[[question]]
+track = "games"
+gate = "B"
+prompt = "What is an entity in an entity component system?"
+options = ["An id that components are attached to, with no behavior of its own", "A class with all the game logic", "A sprite", "A system that updates components"]
+answer = 1
+explain = "Data lives in components and behavior in systems."
+
+[[question]]
+track = "games"
+gate = "B"
+prompt = "Why does a ray casting renderer multiply each distance by the cosine of the ray's angle to the view direction?"
+options = ["To remove the fisheye distortion", "To add lighting", "To speed up the cast", "To texture the walls"]
+answer = 1
+explain = "Using the perpendicular distance keeps straight walls straight."
+
+[[question]]
+track = "games"
+gate = "A"
+prompt = "What does deterministic lockstep networking require?"
+options = ["Every client simulates the same inputs in the same order and gets bit identical results", "A server that sends full state every frame", "Clients that predict each other", "UDP only"]
+answer = 1
+explain = "Only inputs are sent, so any divergence in simulation desynchronizes the game."
+
+[[question]]
+track = "games"
+gate = "A"
+prompt = "What does a bounding volume hierarchy speed up in a path tracer?"
+options = ["Finding which primitives a ray hits", "Sampling light sources", "Denoising the image", "Loading textures"]
+answer = 1
+explain = "Rays skip whole subtrees whose bounding boxes they miss."
