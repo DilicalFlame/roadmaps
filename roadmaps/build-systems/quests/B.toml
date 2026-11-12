@@ -163,12 +163,12 @@ brief = "Use the gnome or qt, python and fs modules in one project and explain w
 skills = ["modules"]
 
 [[quest]]
-id = "tracing-file-access"
-title = "Tracing File Access"
-track = "shell"
+id = "universal-binaries"
+title = "Universal Binaries"
+track = "cross"
 kind = "quest"
-brief = "Record every file a compile opens with strace or an LD_PRELOAD shim, and print the real input set."
-skills = ["tracing"]
+brief = "Build a macOS universal binary with CMAKE_OSX_ARCHITECTURES and handle a dependency that must be built per architecture."
+skills = ["macOS universal"]
 
 [[quest]]
 id = "mutation-testing"
@@ -203,20 +203,20 @@ brief = "Find the critical path of a large build from traces and shorten it by s
 skills = ["critical path"]
 
 [[quest]]
-id = "universal-binaries"
-title = "Universal Binaries"
-track = "cross"
-kind = "quest"
-brief = "Build a macOS universal binary with CMAKE_OSX_ARCHITECTURES and handle a dependency that must be built per architecture."
-skills = ["macOS universal"]
-
-[[quest]]
 id = "slsa-provenance"
 title = "Build Provenance"
 track = "ci"
 kind = "quest"
 brief = "Produce SLSA provenance for release artifacts from CI and verify it with a verifier tool."
 skills = ["SLSA"]
+
+[[quest]]
+id = "tracing-file-access"
+title = "Tracing File Access"
+track = "shell"
+kind = "quest"
+brief = "Record every file a compile opens with strace or an LD_PRELOAD shim, and print the real input set."
+skills = ["tracing"]
 
 [[quest]]
 id = "aspects"
@@ -275,12 +275,20 @@ brief = "Build a host tool with native: true and target binaries in one Meson cr
 skills = ["cross builds"]
 
 [[quest]]
-id = "plugin-registration"
-title = "Plugins at Build Time"
-track = "cmake"
-kind = "quest"
-brief = "Build a plugin architecture where each plugin folder registers itself, registration code is generated at configure time, and any plugin can be switched off."
-skills = ["code generation"]
+id = "crosstool-ng"
+title = "Build a Cross Toolchain"
+track = "cross"
+kind = "dungeon"
+brief = "Build a GCC cross toolchain with crosstool-NG for a target of your choice and use it from a CMake toolchain file."
+skills = ["toolchain building"]
+
+[[quest]]
+id = "toolchain-resolution"
+title = "Toolchain Resolution"
+track = "bazel"
+kind = "dungeon"
+brief = "Register a hermetic C++ toolchain, from a module or your own, and have Bazel select it by platform constraints."
+skills = ["toolchains"]
 
 [[quest]]
 id = "continuous-fuzzing"
@@ -315,14 +323,6 @@ brief = "Measure header units or named modules against PCH on a header heavy pro
 skills = ["modules performance"]
 
 [[quest]]
-id = "crosstool-ng"
-title = "Build a Cross Toolchain"
-track = "cross"
-kind = "dungeon"
-brief = "Build a GCC cross toolchain with crosstool-NG for a target of your choice and use it from a CMake toolchain file."
-skills = ["toolchain building"]
-
-[[quest]]
 id = "pinned-images"
 title = "Pinned Toolchain Images"
 track = "ci"
@@ -331,12 +331,12 @@ brief = "Build CI images with compilers pinned by digest, rebuild them on a sche
 skills = ["toolchain pinning"]
 
 [[quest]]
-id = "toolchain-resolution"
-title = "Toolchain Resolution"
-track = "bazel"
-kind = "dungeon"
-brief = "Register a hermetic C++ toolchain, from a module or your own, and have Bazel select it by platform constraints."
-skills = ["toolchains"]
+id = "plugin-registration"
+title = "Plugins at Build Time"
+track = "cmake"
+kind = "quest"
+brief = "Build a plugin architecture where each plugin folder registers itself, registration code is generated at configure time, and any plugin can be switched off."
+skills = ["code generation"]
 
 [[quest]]
 id = "reproducible-docs"
@@ -403,6 +403,14 @@ brief = "Define platforms for Linux x86-64 and aarch64, use select for platform 
 skills = ["platforms"]
 
 [[quest]]
+id = "embedded-linux-image"
+title = "Embedded Linux Image"
+track = "cross"
+kind = "dungeon"
+brief = "Build a Linux image with Buildroot or Yocto that includes your program as a package, and boot it in QEMU."
+skills = ["embedded Linux"]
+
+[[quest]]
 id = "sanitized-dependencies"
 title = "Sanitizing Dependencies"
 track = "test"
@@ -435,14 +443,6 @@ brief = "Make object files byte identical across machines with prefix maps, no t
 skills = ["determinism"]
 
 [[quest]]
-id = "embedded-linux-image"
-title = "Embedded Linux Image"
-track = "cross"
-kind = "dungeon"
-brief = "Build a Linux image with Buildroot or Yocto that includes your program as a package, and boot it in QEMU."
-skills = ["embedded Linux"]
-
-[[quest]]
 id = "correct-cache-keys"
 title = "Correct CI Caches"
 track = "ci"
@@ -457,6 +457,38 @@ track = "cmake"
 kind = "quest"
 brief = "Write a `ctest -S` dashboard script that checks out, configures, builds, tests and submits results, for nightly runs."
 skills = ["ctest -S"]
+
+[[quest]]
+id = "asset-cooker"
+title = "Asset Cooking"
+track = "polyglot"
+kind = "dungeon"
+brief = "Write a game asset build tool that cooks textures, meshes and audio with content hashing and a cache, called from CMake."
+skills = ["asset pipelines"]
+
+[[quest]]
+id = "module-extensions"
+title = "Module Extensions"
+track = "bazel"
+kind = "quest"
+brief = "Write a Bzlmod module extension and repository rule that downloads and wraps a prebuilt tool with a checksum."
+skills = ["Bzlmod"]
+
+[[quest]]
+id = "ios-xcframework"
+title = "iOS Build"
+track = "cross"
+kind = "quest"
+brief = "Build a static library for iOS devices and simulator with the Xcode generator and package it as an XCFramework."
+skills = ["iOS"]
+
+[[quest]]
+id = "inside-meson"
+title = "Inside Meson"
+track = "meson"
+kind = "dungeon"
+brief = "Read how Meson's interpreter and Ninja backend turn meson.build into build.ninja, and write notes on its data model."
+skills = ["Meson internals"]
 
 [[quest]]
 id = "autotools-hello"
@@ -481,30 +513,6 @@ track = "graph"
 kind = "quest"
 brief = "Implement the redo design, with do scripts that record dependencies while they run, and build a project with it."
 skills = ["dynamic dependencies"]
-
-[[quest]]
-id = "asset-cooker"
-title = "Asset Cooking"
-track = "polyglot"
-kind = "dungeon"
-brief = "Write a game asset build tool that cooks textures, meshes and audio with content hashing and a cache, called from CMake."
-skills = ["asset pipelines"]
-
-[[quest]]
-id = "testing-cmake-code"
-title = "Testing CMake Code"
-track = "cmake"
-kind = "quest"
-brief = "Write tests for your CMake modules that run cmake on small cases and assert outputs and expected errors, in the style of CMake's own RunCMake tests."
-skills = ["testing CMake"]
-
-[[quest]]
-id = "module-extensions"
-title = "Module Extensions"
-track = "bazel"
-kind = "quest"
-brief = "Write a Bzlmod module extension and repository rule that downloads and wraps a prebuilt tool with a checksum."
-skills = ["Bzlmod"]
 
 [[quest]]
 id = "property-tests"
@@ -539,14 +547,6 @@ brief = "Get the no op build of a very large project under one second and explai
 skills = ["no-op performance"]
 
 [[quest]]
-id = "ios-xcframework"
-title = "iOS Build"
-track = "cross"
-kind = "quest"
-brief = "Build a static library for iOS devices and simulator with the Xcode generator and package it as an XCFramework."
-skills = ["iOS"]
-
-[[quest]]
 id = "release-pipeline"
 title = "Release Pipeline"
 track = "ci"
@@ -555,12 +555,12 @@ brief = "Automate a full release: version bump, changelog from commits, tag, pac
 skills = ["release engineering"]
 
 [[quest]]
-id = "inside-meson"
-title = "Inside Meson"
-track = "meson"
-kind = "dungeon"
-brief = "Read how Meson's interpreter and Ninja backend turn meson.build into build.ninja, and write notes on its data model."
-skills = ["Meson internals"]
+id = "testing-cmake-code"
+title = "Testing CMake Code"
+track = "cmake"
+kind = "quest"
+brief = "Write tests for your CMake modules that run cmake on small cases and assert outputs and expected errors, in the style of CMake's own RunCMake tests."
+skills = ["testing CMake"]
 
 [[quest]]
 id = "terminals-and-colors"
@@ -571,38 +571,6 @@ brief = "Keep compiler colors when output passes through your runner, with a pse
 skills = ["ptys"]
 
 [[quest]]
-id = "instrumentation"
-title = "Build Instrumentation"
-track = "cmake"
-kind = "quest"
-brief = "Collect timing data for configure, build and test with CMake's instrumentation support in your version, and summarize where time goes."
-skills = ["instrumentation"]
-
-[[quest]]
-id = "libtool-libraries"
-title = "Libtool Libraries"
-track = "make"
-kind = "quest"
-brief = "Add a versioned shared library to your Autotools project with libtool and -version-info, and install it."
-skills = ["libtool"]
-
-[[quest]]
-id = "build-a-compiler"
-title = "Build a Compiler"
-track = "toolchain"
-kind = "dungeon"
-brief = "Build GCC or LLVM with Clang from source with its own build system, install it into a prefix, and build your projects with it."
-skills = ["bootstrapping compilers"]
-
-[[quest]]
-id = "bottom-up-builds"
-title = "Bottom Up Builds"
-track = "graph"
-kind = "quest"
-brief = "Study tup's bottom up algorithm and implement change propagation from a list of changed files in your build tool."
-skills = ["bottom-up builds"]
-
-[[quest]]
 id = "private-registry"
 title = "A Bazel Registry"
 track = "bazel"
@@ -611,12 +579,36 @@ brief = "Host a private Bazel registry with your libraries and use it alongside 
 skills = ["registries"]
 
 [[quest]]
+id = "windows-arm64"
+title = "Windows on Arm"
+track = "cross"
+kind = "quest"
+brief = "Build your project for Windows arm64 and arm64ec from one machine and test where you can."
+skills = ["Windows arm64"]
+
+[[quest]]
 id = "workflow-runner"
 title = "A Data Pipeline Tool"
 track = "polyglot"
 kind = "dungeon"
 brief = "Build a small workflow runner for data work with Make like rules in YAML, content hashed data and parallel execution."
 skills = ["workflow engines"]
+
+[[quest]]
+id = "instrumentation"
+title = "Build Instrumentation"
+track = "cmake"
+kind = "quest"
+brief = "Collect timing data for configure, build and test with CMake's instrumentation support in your version, and summarize where time goes."
+skills = ["instrumentation"]
+
+[[quest]]
+id = "own-wrap"
+title = "Your Own Wrap"
+track = "meson"
+kind = "quest"
+brief = "Write a wrap file and packagefiles overlay for a library without a Meson build, and use it as a subproject."
+skills = ["wraps"]
 
 [[quest]]
 id = "benchmarks-in-build"
@@ -651,20 +643,44 @@ brief = "Cut edit to run time with incremental linking or shared libraries in de
 skills = ["iteration time"]
 
 [[quest]]
-id = "windows-arm64"
-title = "Windows on Arm"
-track = "cross"
-kind = "quest"
-brief = "Build your project for Windows arm64 and arm64ec from one machine and test where you can."
-skills = ["Windows arm64"]
-
-[[quest]]
 id = "nightly-builds"
 title = "Nightly Builds"
 track = "ci"
 kind = "quest"
 brief = "Run nightly builds against the newest dependency versions and compilers and report breaks to the team."
 skills = ["nightly"]
+
+[[quest]]
+id = "libtool-libraries"
+title = "Libtool Libraries"
+track = "make"
+kind = "quest"
+brief = "Add a versioned shared library to your Autotools project with libtool and -version-info, and install it."
+skills = ["libtool"]
+
+[[quest]]
+id = "build-a-compiler"
+title = "Build a Compiler"
+track = "toolchain"
+kind = "dungeon"
+brief = "Build GCC or LLVM with Clang from source with its own build system, install it into a prefix, and build your projects with it."
+skills = ["bootstrapping compilers"]
+
+[[quest]]
+id = "bottom-up-builds"
+title = "Bottom Up Builds"
+track = "graph"
+kind = "quest"
+brief = "Study tup's bottom up algorithm and implement change propagation from a list of changed files in your build tool."
+skills = ["bottom-up builds"]
+
+[[quest]]
+id = "remote-execution"
+title = "Remote Execution"
+track = "bazel"
+kind = "dungeon"
+brief = "Run a remote execution backend such as Buildbarn, BuildBuddy or NativeLink locally and run your build on it."
+skills = ["remote execution"]
 
 [[quest]]
 id = "presets-at-scale"
@@ -675,12 +691,68 @@ brief = "Design presets for 3 OSes, 3 compilers and 4 variants with includes, co
 skills = ["presets"]
 
 [[quest]]
-id = "own-wrap"
-title = "Your Own Wrap"
-track = "meson"
+id = "zig-cc-cross"
+title = "Zig as a Cross Compiler"
+track = "cross"
 kind = "quest"
-brief = "Write a wrap file and packagefiles overlay for a library without a Meson build, and use it as a subproject."
-skills = ["wraps"]
+brief = "Cross compile your C project to five targets with zig cc as the compiler in CMake toolchain files."
+skills = ["zig cc"]
+
+[[quest]]
+id = "meson-rewrite"
+title = "Editing Builds from Scripts"
+track = "meson"
+kind = "drill"
+brief = "Edit build files from scripts with `meson rewrite` and `meson format`, and explain why a declarative language makes this possible."
+skills = ["tooling"]
+
+[[quest]]
+id = "jvm-builds"
+title = "JVM Builds"
+track = "polyglot"
+kind = "quest"
+brief = "Build a small Java project with Gradle and with Maven and compare their models (tasks, lifecycle phases, caches) with Make and CMake."
+skills = ["JVM builds"]
+
+[[quest]]
+id = "hermetic-tests"
+title = "Hermetic Tests"
+track = "test"
+kind = "quest"
+brief = "Make tests independent of network, time zone, locale and home directory, and prove it by running them in a sandbox under `env -i`."
+skills = ["hermetic tests"]
+
+[[quest]]
+id = "vcpkg-port"
+title = "A vcpkg Port"
+track = "package"
+kind = "quest"
+brief = "Write a vcpkg port for your library with usage notes and features, test it as an overlay, and prepare it for the curated registry."
+skills = ["vcpkg ports"]
+
+[[quest]]
+id = "binary-compat-keys"
+title = "Binary Compatibility Keys"
+track = "deps"
+kind = "quest"
+brief = "Design the key that decides whether a prebuilt binary fits a consumer, and compare yours with Conan's package_id and vcpkg's ABI hash."
+skills = ["package ids"]
+
+[[quest]]
+id = "build-memory-limits"
+title = "Build Memory Use"
+track = "perf"
+kind = "quest"
+brief = "Measure memory per compile and link, then set Ninja pools and job counts so a 16 GB machine never swaps."
+skills = ["resource limits"]
+
+[[quest]]
+id = "generated-ci-matrix"
+title = "Generated CI Matrix"
+track = "ci"
+kind = "quest"
+brief = "Generate your CI matrix from presets or a manifest so adding a configuration takes one line."
+skills = ["config generation"]
 
 [[quest]]
 id = "autoconf-checks"
@@ -723,68 +795,20 @@ brief = "Support rules that discover inputs while running, like a compiler readi
 skills = ["monadic builds"]
 
 [[quest]]
-id = "remote-execution"
-title = "Remote Execution"
+id = "bazel-test-features"
+title = "Test Features"
 track = "bazel"
-kind = "dungeon"
-brief = "Run a remote execution backend such as Buildbarn, BuildBuddy or NativeLink locally and run your build on it."
-skills = ["remote execution"]
+kind = "drill"
+brief = "Use sharding, flaky attempts, size and timeout attributes and test filters in Bazel."
+skills = ["Bazel tests"]
 
 [[quest]]
-id = "hermetic-tests"
-title = "Hermetic Tests"
-track = "test"
-kind = "quest"
-brief = "Make tests independent of network, time zone, locale and home directory, and prove it by running them in a sandbox under `env -i`."
-skills = ["hermetic tests"]
-
-[[quest]]
-id = "vcpkg-port"
-title = "A vcpkg Port"
-track = "package"
-kind = "quest"
-brief = "Write a vcpkg port for your library with usage notes and features, test it as an overlay, and prepare it for the curated registry."
-skills = ["vcpkg ports"]
-
-[[quest]]
-id = "binary-compat-keys"
-title = "Binary Compatibility Keys"
-track = "deps"
-kind = "quest"
-brief = "Design the key that decides whether a prebuilt binary fits a consumer, and compare yours with Conan's package_id and vcpkg's ABI hash."
-skills = ["package ids"]
-
-[[quest]]
-id = "build-memory-limits"
-title = "Build Memory Use"
-track = "perf"
-kind = "quest"
-brief = "Measure memory per compile and link, then set Ninja pools and job counts so a 16 GB machine never swaps."
-skills = ["resource limits"]
-
-[[quest]]
-id = "zig-cc-cross"
-title = "Zig as a Cross Compiler"
+id = "wasi-tool"
+title = "WASI"
 track = "cross"
 kind = "quest"
-brief = "Cross compile your C project to five targets with zig cc as the compiler in CMake toolchain files."
-skills = ["zig cc"]
-
-[[quest]]
-id = "generated-ci-matrix"
-title = "Generated CI Matrix"
-track = "ci"
-kind = "quest"
-brief = "Generate your CI matrix from presets or a manifest so adding a configuration takes one line."
-skills = ["config generation"]
-
-[[quest]]
-id = "jvm-builds"
-title = "JVM Builds"
-track = "polyglot"
-kind = "quest"
-brief = "Build a small Java project with Gradle and with Maven and compare their models (tasks, lifecycle phases, caches) with Make and CMake."
-skills = ["JVM builds"]
+brief = "Build a command line tool for WASI with wasi-sdk and run it in wasmtime with file access."
+skills = ["WASI"]
 
 [[quest]]
 id = "link-features"
@@ -795,52 +819,12 @@ brief = "Use `$<LINK_LIBRARY:WHOLE_ARCHIVE,...>` and `$<LINK_GROUP:RESCAN,...>`,
 skills = ["link features"]
 
 [[quest]]
-id = "meson-rewrite"
-title = "Editing Builds from Scripts"
+id = "distro-ready-meson"
+title = "Distribution Ready Meson"
 track = "meson"
-kind = "drill"
-brief = "Edit build files from scripts with `meson rewrite` and `meson format`, and explain why a declarative language makes this possible."
-skills = ["tooling"]
-
-[[quest]]
-id = "bazel-test-features"
-title = "Test Features"
-track = "bazel"
-kind = "drill"
-brief = "Use sharding, flaky attempts, size and timeout attributes and test filters in Bazel."
-skills = ["Bazel tests"]
-
-[[quest]]
-id = "autotools-to-cmake"
-title = "Autotools to CMake"
-track = "make"
-kind = "dungeon"
-brief = "Port a small real Autotools project to CMake, keeping its options and checks, and diff the installed trees of both builds."
-skills = ["migration"]
-
-[[quest]]
-id = "cross-language-lto"
-title = "Cross Language LTO"
-track = "toolchain"
 kind = "quest"
-brief = "Use LTO across a C++ and Rust boundary with clang and rustc on the same LLVM, and confirm a function was inlined across languages."
-skills = ["cross-language LTO"]
-
-[[quest]]
-id = "gn-meta-build"
-title = "GN"
-track = "graph"
-kind = "quest"
-brief = "Build a small project with GN and Ninja, and compare GN templates and configs with CMake functions and usage requirements."
-skills = ["GN"]
-
-[[quest]]
-id = "layering-check"
-title = "Layering Check"
-track = "cmake"
-kind = "quest"
-brief = "Use the file API to detect layering violations, such as a low level library linking a high level one, and fail CI when one appears."
-skills = ["file API", "architecture"]
+brief = "Make your Meson project distribution ready: system dependency options, proper install dirs, pkg-config and a passing `meson dist`."
+skills = ["distro packaging"]
 
 [[quest]]
 id = "merged-coverage"
@@ -875,44 +859,12 @@ brief = "Find the largest template instantiations with bloaty and shrink both ob
 skills = ["code size"]
 
 [[quest]]
-id = "wasi-tool"
-title = "WASI"
-track = "cross"
-kind = "quest"
-brief = "Build a command line tool for WASI with wasi-sdk and run it in wasmtime with file access."
-skills = ["WASI"]
-
-[[quest]]
 id = "build-farm"
 title = "Build Farm"
 track = "ci"
 kind = "dungeon"
 brief = "Set up a small build farm with Buildbot or Jenkins agents on two OSes with artifacts and logs."
 skills = ["build farms"]
-
-[[quest]]
-id = "js-builds"
-title = "JavaScript Builds"
-track = "polyglot"
-kind = "quest"
-brief = "Build a small TypeScript app with a bundler such as Vite or esbuild and compare its dependency graph and incremental behavior with Make."
-skills = ["JS builds"]
-
-[[quest]]
-id = "fast-input-hashing"
-title = "Hashing Inputs Fast"
-track = "shell"
-kind = "quest"
-brief = "Hash a large source tree in parallel with BLAKE3 or xxHash, caching by inode and mtime, and report cold and warm times."
-skills = ["hashing"]
-
-[[quest]]
-id = "distro-ready-meson"
-title = "Distribution Ready Meson"
-track = "meson"
-kind = "quest"
-brief = "Make your Meson project distribution ready: system dependency options, proper install dirs, pkg-config and a passing `meson dist`."
-skills = ["distro packaging"]
 
 [[quest]]
 id = "bazel-coverage"
@@ -923,36 +875,76 @@ brief = "Produce combined LCOV coverage for C++ tests with `bazel coverage` and 
 skills = ["coverage"]
 
 [[quest]]
-id = "ide-generators"
-title = "IDE Generators"
-track = "cmake"
+id = "js-builds"
+title = "JavaScript Builds"
+track = "polyglot"
 kind = "quest"
-brief = "Generate Xcode and Visual Studio projects for one project, fix everything that only worked with Ninja, and build from each IDE."
-skills = ["IDE generators"]
+brief = "Build a small TypeScript app with a bundler such as Vite or esbuild and compare its dependency graph and incremental behavior with Make."
+skills = ["JS builds"]
 
 [[quest]]
-id = "undeclared-inputs-audit"
-title = "Auditing Undeclared Inputs"
+id = "autotools-to-cmake"
+title = "Autotools to CMake"
 track = "make"
 kind = "dungeon"
-brief = "Write a tool that runs a build under strace or a file access tracer and reports files each recipe read that are not its declared prerequisites. Run it on a real Makefile and fix what it finds."
-skills = ["dependency audits"]
+brief = "Port a small real Autotools project to CMake, keeping its options and checks, and diff the installed trees of both builds."
+skills = ["migration"]
 
 [[quest]]
-id = "linker-scripts"
-title = "Linker Scripts"
+id = "cross-language-lto"
+title = "Cross Language LTO"
 track = "toolchain"
 kind = "quest"
-brief = "Write a linker script with a custom section holding a table of registered plugins, and walk the table at run time through start and stop symbols."
-skills = ["linker scripts"]
+brief = "Use LTO across a C++ and Rust boundary with clang and rustc on the same LLVM, and confirm a function was inlined across languages."
+skills = ["cross-language LTO"]
 
 [[quest]]
-id = "make-at-scale-history"
-title = "Make at Scale"
+id = "gn-meta-build"
+title = "GN"
 track = "graph"
-kind = "drill"
-brief = "Read how Android moved from Make to kati and then to Soong and Blueprint, and summarize which problem each step solved."
-skills = ["case studies"]
+kind = "quest"
+brief = "Build a small project with GN and Ninja, and compare GN templates and configs with CMake functions and usage requirements."
+skills = ["GN"]
+
+[[quest]]
+id = "multi-board-firmware"
+title = "Multi Board Firmware"
+track = "cross"
+kind = "dungeon"
+brief = "Build firmware for two different microcontroller boards from one CMake project with a toolchain file and a hardware abstraction layer per board."
+skills = ["embedded"]
+
+[[quest]]
+id = "layering-check"
+title = "Layering Check"
+track = "cmake"
+kind = "quest"
+brief = "Use the file API to detect layering violations, such as a low level library linking a high level one, and fail CI when one appears."
+skills = ["file API", "architecture"]
+
+[[quest]]
+id = "fast-input-hashing"
+title = "Hashing Inputs Fast"
+track = "shell"
+kind = "quest"
+brief = "Hash a large source tree in parallel with BLAKE3 or xxHash, caching by inode and mtime, and report cold and warm times."
+skills = ["hashing"]
+
+[[quest]]
+id = "gtk-app"
+title = "A GTK App"
+track = "meson"
+kind = "dungeon"
+brief = "Build a GTK application with Meson including resources, GSettings schemas, translations and a desktop file."
+skills = ["desktop apps"]
+
+[[quest]]
+id = "hermeticity-audit"
+title = "Hermeticity Audit"
+track = "bazel"
+kind = "quest"
+brief = "Find every way your Bazel build depends on the host, such as the system compiler, headers and environment variables, and remove each one."
+skills = ["hermeticity"]
 
 [[quest]]
 id = "sarif-analysis"
@@ -987,14 +979,6 @@ brief = "Run clang-tidy over a large compile database in parallel and cache resu
 skills = ["tooling at scale"]
 
 [[quest]]
-id = "multi-board-firmware"
-title = "Multi Board Firmware"
-track = "cross"
-kind = "dungeon"
-brief = "Build firmware for two different microcontroller boards from one CMake project with a toolchain file and a hardware abstraction layer per board."
-skills = ["embedded"]
-
-[[quest]]
 id = "hardened-pipeline"
 title = "Hardened Pipeline"
 track = "ci"
@@ -1003,20 +987,12 @@ brief = "Harden your pipeline: actions pinned by hash, least privilege tokens, n
 skills = ["CI security"]
 
 [[quest]]
-id = "modules-at-scale"
-title = "Modules at Scale"
+id = "ide-generators"
+title = "IDE Generators"
 track = "cmake"
-kind = "dungeon"
-brief = "Convert a medium C++ library to named modules with CMake, keep a header fallback, measure build times, and document every toolchain problem you hit."
-skills = ["C++ modules"]
-
-[[quest]]
-id = "hermeticity-audit"
-title = "Hermeticity Audit"
-track = "bazel"
 kind = "quest"
-brief = "Find every way your Bazel build depends on the host, such as the system compiler, headers and environment variables, and remove each one."
-skills = ["hermeticity"]
+brief = "Generate Xcode and Visual Studio projects for one project, fix everything that only worked with Ninja, and build from each IDE."
+skills = ["IDE generators"]
 
 [[quest]]
 id = "r-julia-bindings"
@@ -1027,12 +1003,116 @@ brief = "Build native code for an R or Julia package through that ecosystem's ow
 skills = ["language bindings"]
 
 [[quest]]
-id = "gtk-app"
-title = "A GTK App"
-track = "meson"
+id = "cross-pkg-config"
+title = "Cross pkg-config"
+track = "cross"
+kind = "drill"
+brief = "Make pkg-config return target paths in a cross build with PKG_CONFIG_SYSROOT_DIR and PKG_CONFIG_LIBDIR, and show the host leak without them."
+skills = ["cross dependencies"]
+
+[[quest]]
+id = "undeclared-inputs-audit"
+title = "Auditing Undeclared Inputs"
+track = "make"
 kind = "dungeon"
-brief = "Build a GTK application with Meson including resources, GSettings schemas, translations and a desktop file."
-skills = ["desktop apps"]
+brief = "Write a tool that runs a build under strace or a file access tracer and reports files each recipe read that are not its declared prerequisites. Run it on a real Makefile and fix what it finds."
+skills = ["dependency audits"]
+
+[[quest]]
+id = "linker-scripts"
+title = "Linker Scripts"
+track = "toolchain"
+kind = "quest"
+brief = "Write a linker script with a custom section holding a table of registered plugins, and walk the table at run time through start and stop symbols."
+skills = ["linker scripts"]
+
+[[quest]]
+id = "make-at-scale-history"
+title = "Make at Scale"
+track = "graph"
+kind = "drill"
+brief = "Read how Android moved from Make to kati and then to Soong and Blueprint, and summarize which problem each step solved."
+skills = ["case studies"]
+
+[[quest]]
+id = "first-buck2"
+title = "Buck2"
+track = "bazel"
+kind = "quest"
+brief = "Build a small C++ project with Buck2 and its prelude, and compare its rules and single phase graph with Bazel's."
+skills = ["Buck2"]
+
+[[quest]]
+id = "modules-at-scale"
+title = "Modules at Scale"
+track = "cmake"
+kind = "dungeon"
+brief = "Convert a medium C++ library to named modules with CMake, keep a header fallback, measure build times, and document every toolchain problem you hit."
+skills = ["C++ modules"]
+
+[[quest]]
+id = "muon-build"
+title = "muon"
+track = "meson"
+kind = "drill"
+brief = "Build your project with muon, the C implementation of Meson, and list what differs."
+skills = ["alternative implementations"]
+
+[[quest]]
+id = "abi-gate"
+title = "ABI Checks in CI"
+track = "test"
+kind = "quest"
+brief = "Fail pull requests that break your library's ABI by comparing with the last release using libabigail."
+skills = ["ABI checks"]
+
+[[quest]]
+id = "signed-packages"
+title = "Signed Packages"
+track = "package"
+kind = "quest"
+brief = "Sign your DEB and RPM repositories and your installers, and verify signatures at install time."
+skills = ["code signing"]
+
+[[quest]]
+id = "patching-dependencies"
+title = "Patching Dependencies"
+track = "deps"
+kind = "quest"
+brief = "Apply local patches to a third party library through your package manager and keep them easy to rebase on upgrades."
+skills = ["patching"]
+
+[[quest]]
+id = "fast-ci"
+title = "Fast CI"
+track = "perf"
+kind = "dungeon"
+brief = "Cut a CI pipeline's time in half with caching, sharding, change detection and smaller images, with before and after numbers."
+skills = ["CI performance"]
+
+[[quest]]
+id = "trusting-trust"
+title = "Bootstrappable Builds"
+track = "ci"
+kind = "drill"
+brief = "Read about bootstrappable builds and the trusting trust problem, and trace the chain of compilers that built your distribution's GCC."
+skills = ["bootstrapping"]
+
+[[quest]]
+id = "cross-package-managers"
+title = "Cross Dependencies"
+track = "cross"
+kind = "quest"
+brief = "Cross build your dependencies for aarch64 with custom vcpkg triplets or Conan host and build profiles."
+skills = ["cross package managers"]
+
+[[quest]]
+id = "hpc-builds"
+title = "HPC Builds"
+track = "polyglot"
+kind = "quest"
+brief = "Build an MPI and OpenMP program with CMake that finds MPI both on a laptop and on a cluster with environment modules."
+skills = ["HPC"]
 
 [[quest]]
 id = "generated-headers-right"
@@ -1075,108 +1155,20 @@ brief = "Write a web tool that loads a build graph from ninja or the CMake file 
 skills = ["visualization"]
 
 [[quest]]
-id = "abi-gate"
-title = "ABI Checks in CI"
-track = "test"
-kind = "quest"
-brief = "Fail pull requests that break your library's ABI by comparing with the last release using libabigail."
-skills = ["ABI checks"]
-
-[[quest]]
-id = "signed-packages"
-title = "Signed Packages"
-track = "package"
-kind = "quest"
-brief = "Sign your DEB and RPM repositories and your installers, and verify signatures at install time."
-skills = ["code signing"]
-
-[[quest]]
-id = "patching-dependencies"
-title = "Patching Dependencies"
-track = "deps"
-kind = "quest"
-brief = "Apply local patches to a third party library through your package manager and keep them easy to rebase on upgrades."
-skills = ["patching"]
-
-[[quest]]
-id = "fast-ci"
-title = "Fast CI"
-track = "perf"
-kind = "dungeon"
-brief = "Cut a CI pipeline's time in half with caching, sharding, change detection and smaller images, with before and after numbers."
-skills = ["CI performance"]
-
-[[quest]]
-id = "cross-pkg-config"
-title = "Cross pkg-config"
-track = "cross"
-kind = "drill"
-brief = "Make pkg-config return target paths in a cross build with PKG_CONFIG_SYSROOT_DIR and PKG_CONFIG_LIBDIR, and show the host leak without them."
-skills = ["cross dependencies"]
-
-[[quest]]
-id = "trusting-trust"
-title = "Bootstrappable Builds"
-track = "ci"
-kind = "drill"
-brief = "Read about bootstrappable builds and the trusting trust problem, and trace the chain of compilers that built your distribution's GCC."
-skills = ["bootstrapping"]
-
-[[quest]]
-id = "first-buck2"
-title = "Buck2"
+id = "bazel-polyglot"
+title = "Many Languages in Bazel"
 track = "bazel"
-kind = "quest"
-brief = "Build a small C++ project with Buck2 and its prelude, and compare its rules and single phase graph with Bazel's."
-skills = ["Buck2"]
+kind = "raid"
+brief = "Build a repository with C++, Python and Go sharing one protobuf API, using rules from the registry, with tests in every language."
+skills = ["polyglot monorepo"]
 
 [[quest]]
-id = "actionable-errors"
-title = "Clear Errors for Users"
-track = "cmake"
-kind = "quest"
-brief = "Add checks that fail configure with actionable messages for wrong compilers, missing tools and bad option combinations, with a test for each message."
-skills = ["user experience"]
-
-[[quest]]
-id = "hpc-builds"
-title = "HPC Builds"
-track = "polyglot"
-kind = "quest"
-brief = "Build an MPI and OpenMP program with CMake that finds MPI both on a laptop and on a cluster with environment modules."
-skills = ["HPC"]
-
-[[quest]]
-id = "muon-build"
-title = "muon"
+id = "meson-ci"
+title = "Meson in CI"
 track = "meson"
-kind = "drill"
-brief = "Build your project with muon, the C implementation of Meson, and list what differs."
-skills = ["alternative implementations"]
-
-[[quest]]
-id = "mini-kbuild"
-title = "A Kbuild Style System"
-track = "make"
-kind = "dungeon"
-brief = "Build a mini Kbuild: a config file of options, obj-y and obj-$(CONFIG_X) lists per folder, a non recursive top level, short output by default and full commands with V=1."
-skills = ["build frameworks"]
-
-[[quest]]
-id = "cache-key-study"
-title = "How ccache Decides"
-track = "toolchain"
 kind = "quest"
-brief = "Read how ccache builds its key in direct and preprocessor modes and list which flags and environment entries are part of it. Prove three cases by experiment."
-skills = ["cache keys"]
-
-[[quest]]
-id = "incremental-fuzzer"
-title = "Proving Incrementality"
-track = "graph"
-kind = "dungeon"
-brief = "Write a fuzzer for your build tool that makes random edits on random graphs and compares incremental results with clean builds."
-skills = ["correctness testing"]
+brief = "Build your Meson project in CI on three OSes with MSVC, GCC and Clang and keep test logs as artifacts."
+skills = ["CI"]
 
 [[quest]]
 id = "install-tests"
@@ -1211,14 +1203,6 @@ brief = "Tune unity batch sizes on a large project for clean versus incremental 
 skills = ["unity builds"]
 
 [[quest]]
-id = "cross-package-managers"
-title = "Cross Dependencies"
-track = "cross"
-kind = "quest"
-brief = "Cross build your dependencies for aarch64 with custom vcpkg triplets or Conan host and build profiles."
-skills = ["cross package managers"]
-
-[[quest]]
 id = "reproducibility-gate"
 title = "Reproducibility Checks in CI"
 track = "ci"
@@ -1227,36 +1211,28 @@ brief = "Build every release twice in CI with different paths and clocks and fai
 skills = ["reproducibility"]
 
 [[quest]]
-id = "manifest-driven-cmake"
-title = "CMake from a Manifest"
+id = "canadian-cross"
+title = "Canadian Cross"
+track = "cross"
+kind = "quest"
+brief = "Explain build, host and target with a Canadian cross, and build a small compiler on one machine that runs on a second and targets a third."
+skills = ["build host target"]
+
+[[quest]]
+id = "actionable-errors"
+title = "Clear Errors for Users"
 track = "cmake"
 kind = "quest"
-brief = "Generate CMake fragments from a TOML or JSON project manifest with a script, reproducibly, and keep the generated files out of git."
-skills = ["meta builds"]
+brief = "Add checks that fail configure with actionable messages for wrong compilers, missing tools and bad option combinations, with a test for each message."
+skills = ["user experience"]
 
 [[quest]]
-id = "bazel-polyglot"
-title = "Many Languages in Bazel"
+id = "bazel-migration-plan"
+title = "Migration Plan"
 track = "bazel"
-kind = "raid"
-brief = "Build a repository with C++, Python and Go sharing one protobuf API, using rules from the registry, with tests in every language."
-skills = ["polyglot monorepo"]
-
-[[quest]]
-id = "runner-on-windows"
-title = "Builds on Windows"
-track = "shell"
-kind = "dungeon"
-brief = "Port your build runner to Windows with CreateProcess, job objects and proper path handling, and make it pass the same tests."
-skills = ["Windows"]
-
-[[quest]]
-id = "sdk-layout"
-title = "An SDK"
-track = "cmake"
-kind = "dungeon"
-brief = "Produce an SDK from your project: headers, Debug and Release libraries, one Config package for both, docs, and examples that build against it."
-skills = ["SDKs"]
+kind = "quest"
+brief = "Write a plan to migrate a CMake project to Bazel step by step, with both builds in CI during the transition, and carry out the first step."
+skills = ["migration"]
 
 [[quest]]
 id = "docs-build-graph"
@@ -1267,36 +1243,44 @@ brief = "Treat a large documentation site as a build with incremental pages, lin
 skills = ["documentation builds"]
 
 [[quest]]
-id = "meson-ci"
-title = "Meson in CI"
-track = "meson"
-kind = "quest"
-brief = "Build your Meson project in CI on three OSes with MSVC, GCC and Clang and keep test logs as artifacts."
-skills = ["CI"]
-
-[[quest]]
-id = "make-build-kit"
-title = "A Make Build Kit"
+id = "mini-kbuild"
+title = "A Kbuild Style System"
 track = "make"
 kind = "dungeon"
-brief = "Write a reusable include file framework that lets projects declare programs, libraries and tests in a few lines each, non recursively, with docs and tests."
-skills = ["reusable Make"]
+brief = "Build a mini Kbuild: a config file of options, obj-y and obj-$(CONFIG_X) lists per folder, a non recursive top level, short output by default and full commands with V=1."
+skills = ["build frameworks"]
 
 [[quest]]
-id = "stable-c-abi"
-title = "A Stable C ABI"
+id = "cache-key-study"
+title = "How ccache Decides"
 track = "toolchain"
-kind = "dungeon"
-brief = "Wrap a C++ library behind a stable C API with opaque handles, versioned symbols and an ABI check in CI."
-skills = ["ABI design"]
+kind = "quest"
+brief = "Read how ccache builds its key in direct and preprocessor modes and list which flags and environment entries are part of it. Prove three cases by experiment."
+skills = ["cache keys"]
 
 [[quest]]
-id = "build-language-design"
-title = "Design a Build Language"
+id = "incremental-fuzzer"
+title = "Proving Incrementality"
 track = "graph"
+kind = "dungeon"
+brief = "Write a fuzzer for your build tool that makes random edits on random graphs and compares incremental results with clean builds."
+skills = ["correctness testing"]
+
+[[quest]]
+id = "manifest-driven-cmake"
+title = "CMake from a Manifest"
+track = "cmake"
 kind = "quest"
-brief = "Design the syntax and semantics of a small build description language with targets, toolchains and options, and write its parser."
-skills = ["language design"]
+brief = "Generate CMake fragments from a TOML or JSON project manifest with a script, reproducibly, and keep the generated files out of git."
+skills = ["meta builds"]
+
+[[quest]]
+id = "meson-to-wasm"
+title = "Meson to WebAssembly"
+track = "meson"
+kind = "quest"
+brief = "Cross build a Meson project to WebAssembly with Emscripten through a cross file and run its tests in Node."
+skills = ["WebAssembly"]
 
 [[quest]]
 id = "own-test-runner"
@@ -1331,14 +1315,6 @@ brief = "Write a report on a real open source project's build: measurements, bot
 skills = ["performance analysis"]
 
 [[quest]]
-id = "canadian-cross"
-title = "Canadian Cross"
-track = "cross"
-kind = "quest"
-brief = "Explain build, host and target with a Canadian cross, and build a small compiler on one machine that runs on a second and targets a third."
-skills = ["build host target"]
-
-[[quest]]
 id = "artifact-retention"
 title = "Artifact Retention"
 track = "ci"
@@ -1347,12 +1323,132 @@ brief = "Store artifacts with commit, toolchain and flags metadata in a registry
 skills = ["artifact management"]
 
 [[quest]]
-id = "bazel-migration-plan"
-title = "Migration Plan"
+id = "msvc-from-linux"
+title = "MSVC from Linux"
+track = "cross"
+kind = "quest"
+brief = "Build Windows binaries on Linux with clang-cl and lld-link against a downloaded Windows SDK, and run the tests under Wine."
+skills = ["cross to Windows"]
+
+[[quest]]
+id = "runner-on-windows"
+title = "Builds on Windows"
+track = "shell"
+kind = "dungeon"
+brief = "Port your build runner to Windows with CreateProcess, job objects and proper path handling, and make it pass the same tests."
+skills = ["Windows"]
+
+[[quest]]
+id = "bazel-grpc"
+title = "Protobuf and gRPC in Bazel"
 track = "bazel"
 kind = "quest"
-brief = "Write a plan to migrate a CMake project to Bazel step by step, with both builds in CI during the transition, and carry out the first step."
-skills = ["migration"]
+brief = "Build a C++ gRPC service and client from proto files with rules from the registry, with tests for both."
+skills = ["protobuf", "gRPC"]
+
+[[quest]]
+id = "sdk-layout"
+title = "An SDK"
+track = "cmake"
+kind = "dungeon"
+brief = "Produce an SDK from your project: headers, Debug and Release libraries, one Config package for both, docs, and examples that build against it."
+skills = ["SDKs"]
+
+[[quest]]
+id = "zig-build-c"
+title = "Zig Build for C"
+track = "polyglot"
+kind = "quest"
+brief = "Build a C library with build.zig, cross compile it to three targets, and compare the experience with CMake toolchain files."
+skills = ["Zig build"]
+
+[[quest]]
+id = "make-build-kit"
+title = "A Make Build Kit"
+track = "make"
+kind = "dungeon"
+brief = "Write a reusable include file framework that lets projects declare programs, libraries and tests in a few lines each, non recursively, with docs and tests."
+skills = ["reusable Make"]
+
+[[quest]]
+id = "stable-c-abi"
+title = "A Stable C ABI"
+track = "toolchain"
+kind = "dungeon"
+brief = "Wrap a C++ library behind a stable C API with opaque handles, versioned symbols and an ABI check in CI."
+skills = ["ABI design"]
+
+[[quest]]
+id = "build-language-design"
+title = "Design a Build Language"
+track = "graph"
+kind = "quest"
+brief = "Design the syntax and semantics of a small build description language with targets, toolchains and options, and write its parser."
+skills = ["language design"]
+
+[[quest]]
+id = "read-large-meson"
+title = "Read a Large Meson Build"
+track = "meson"
+kind = "dungeon"
+brief = "Read the Meson build of a large project such as GStreamer, Mesa or systemd, and write a guide to its options, subprojects and code generation."
+skills = ["reading builds"]
+
+[[quest]]
+id = "test-launchers"
+title = "Test Launchers"
+track = "test"
+kind = "drill"
+brief = "Run tests through a launcher with TEST_LAUNCHER for valgrind, an emulator or a timeout wrapper, configured per directory."
+skills = ["test launchers"]
+
+[[quest]]
+id = "cpack-external"
+title = "Custom CPack Generator"
+track = "package"
+kind = "quest"
+brief = "Use CPack's External generator to produce a package format CPack does not support from the JSON metadata it writes."
+skills = ["CPack"]
+
+[[quest]]
+id = "conan-provider"
+title = "Conan as a Dependency Provider"
+track = "deps"
+kind = "quest"
+brief = "Use Conan's CMake dependency provider so a plain configure installs dependencies automatically, and compare it with the preset workflow."
+skills = ["Conan", "providers"]
+
+[[quest]]
+id = "full-build-timeline"
+title = "Build Profiles End to End"
+track = "perf"
+kind = "quest"
+brief = "Merge CMake's configure profile, ninja's log and clang's time traces into one timeline of a full build, and find the top three wins."
+skills = ["profiling"]
+
+[[quest]]
+id = "flaky-infrastructure"
+title = "Flaky Infrastructure"
+track = "ci"
+kind = "quest"
+brief = "Fix CI failures caused by infrastructure (network fetches, rate limits, disk space, clock skew) with retries, mirrors and checks in the right places."
+skills = ["CI reliability"]
+
+[[quest]]
+id = "mixed-firmware"
+title = "Mixed Firmware"
+track = "cross"
+kind = "quest"
+brief = "Build microcontroller firmware that mixes C and Rust from one CMake project with Corrosion and a shared linker script."
+skills = ["embedded", "Rust interop"]
+
+[[quest]]
+id = "cquery-aquery"
+title = "cquery and aquery"
+track = "bazel"
+kind = "drill"
+brief = "Inspect configured targets with cquery and the exact actions and command lines Bazel will run with aquery."
+skills = ["introspection"]
 
 [[quest]]
 id = "cmake-docs-fix"
