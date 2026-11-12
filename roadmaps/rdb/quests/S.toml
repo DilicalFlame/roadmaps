@@ -1,11 +1,723 @@
-# S-Rank: TODO theme
-# Level of this rank: Build what others build on. Multi part raid campaigns.
-# List quests in the recommended order. Keep the boss block last.
+# S-Rank: Sovereign Engines
+# Level of this rank: Builds what others build on. Raids and multi part campaigns: Forge (your engine), Cluster (distributed SQL), OLAP and DBaaS.
+# Recommended order. The boss block is last.
 
 [[quest]]
-id = "s-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "forge-1-design"
+title = "Forge 1: Design"
+track = "engine"
+kind = "dungeon"
+brief = "Start Forge, your production quality relational database. Write its design document: goals, non goals, the on disk format specification, the concurrency and recovery design, the SQL subset, and the test strategy. Reuse what your earlier engine taught you."
+skills = ["architecture"]
+
+[[quest]]
+id = "forge-2-storage"
+title = "Forge 2: Storage Kernel"
+track = "engine"
+kind = "raid"
+brief = "Build Forge's storage kernel to your specification: checksummed pages, a concurrent buffer pool, B-link trees, overflow values and free space management, with property based and crash tests from day one."
+skills = ["storage"]
+
+[[quest]]
+id = "forge-3-recovery"
+title = "Forge 3: Log and Recovery"
+track = "engine"
+kind = "raid"
+brief = "Give Forge ARIES style logging and recovery with group commit and fuzzy checkpoints, and prove durability with a crash harness that runs for days."
+skills = ["ARIES"]
+
+[[quest]]
+id = "forge-4-transactions"
+title = "Forge 4: Transactions"
+track = "engine"
+kind = "raid"
+brief = "Add MVCC with snapshot isolation and serializable snapshot isolation to Forge, with garbage collection, and pass your anomaly matrix and history checker at every level."
+skills = ["MVCC", "SSI"]
+
+[[quest]]
+id = "forge-5-frontend"
+title = "Forge 5: SQL Front End"
+track = "engine"
+kind = "raid"
+brief = "Build Forge's SQL front end for a large subset: DDL, DML, joins, subqueries, CTEs, window functions, a catalog, types, collations and error messages with positions."
+skills = ["parser", "binder"]
+
+[[quest]]
+id = "forge-6-optimizer"
+title = "Forge 6: Optimizer"
+track = "engine"
+kind = "raid"
+brief = "Give Forge a cost based optimizer with statistics, rewrites and join enumeration, with plan tests and a regression benchmark."
+skills = ["optimizer"]
+
+[[quest]]
+id = "forge-7-executor"
+title = "Forge 7: Executor"
+track = "engine"
+kind = "raid"
+brief = "Build a vectorized, parallel executor for Forge with spilling operators and memory limits."
+skills = ["vectorized execution"]
+
+[[quest]]
+id = "forge-8-protocol"
+title = "Forge 8: Wire Protocol"
+track = "engine"
+kind = "dungeon"
+brief = "Make Forge speak the PostgreSQL wire protocol well enough that `psql`, two drivers in different languages and a common ORM work unchanged."
+skills = ["compatibility"]
+
+[[quest]]
+id = "forge-9-replication"
+title = "Forge 9: Replication"
+track = "engine"
+kind = "raid"
+brief = "Add physical replication with read replicas, failover and point in time recovery from archived WAL to Forge."
+skills = ["replication"]
+
+[[quest]]
+id = "forge-10-conformance"
+title = "Forge 10: Conformance"
+track = "engine"
+kind = "raid"
+brief = "Run Forge against the SQLite sqllogictest suite and your own tests, and raise the pass rate past ninety percent of the statements in the subset you support."
+skills = ["sqllogictest"]
+
+[[quest]]
+id = "forge-11-performance"
+title = "Forge 11: Performance"
+track = "engine"
+kind = "raid"
+brief = "Benchmark Forge against SQLite and PostgreSQL on OLTP and analytical workloads, publish honest results with methodology, and close the largest gaps."
+skills = ["benchmarking"]
+
+[[quest]]
+id = "forge-12-release"
+title = "Forge 12: Release"
+track = "engine"
+kind = "dungeon"
+brief = "Document Forge for users and contributors (getting started, SQL reference, architecture, file format), set up releases and CI, and get a stranger to run it from your docs alone."
+skills = ["documentation"]
+
+[[quest]]
+id = "embedded-library"
+title = "An Embedded Database Library"
+track = "engine"
+kind = "raid"
+brief = "Package an engine as an embeddable library with a stable C ABI, bindings for two languages and a single file database, like SQLite's model."
+skills = ["embedding"]
+
+[[quest]]
+id = "sqlite-file-writer"
+title = "Writing SQLite Files"
+track = "engine"
+kind = "raid"
+brief = "Write real SQLite database files from your own code (creating tables, inserting and deleting rows, splitting and balancing pages) that `sqlite3` opens and `PRAGMA integrity_check` accepts."
+skills = ["file compatibility"]
+
+[[quest]]
+id = "time-travel-engine"
+title = "A Time Travel Engine"
+track = "engine"
+kind = "raid"
+brief = "Build an engine whose storage keeps every version, so any query can run `AS OF` any past transaction, with retention and compaction."
+skills = ["versioned storage"]
+
+[[quest]]
+id = "disaggregated-storage"
+title = "Separating Storage and Compute"
+track = "engine"
+kind = "raid"
+brief = "Split an engine into compute nodes and a page server that rebuilds pages from WAL stored in object storage, with branching of a database at any point in time."
+skills = ["cloud storage"]
+
+[[quest]]
+id = "kv-separation"
+title = "Key Value Separation"
+track = "engine"
+kind = "raid"
+brief = "Separate large values from keys in your LSM tree into a value log with garbage collection, and measure write amplification against the plain design."
+skills = ["WiscKey"]
+
+[[quest]]
+id = "tla-recovery"
+title = "Specifying Recovery in TLA+"
+track = "engine"
+kind = "raid"
+brief = "Write a TLA+ specification of Forge's logging and recovery protocol, model check its durability and atomicity properties, and fix any difference between the spec and the code."
+skills = ["formal methods"]
+
+[[quest]]
+id = "engine-simulation"
+title = "Deterministic Simulation of an Engine"
+track = "engine"
+kind = "raid"
+brief = "Run Forge entirely inside a deterministic simulator of disk, network, clock and scheduler, inject faults by seed, and reproduce any failure exactly."
+skills = ["simulation testing"]
+
+[[quest]]
+id = "learned-index"
+title = "Learned Indexes"
+track = "index"
+kind = "raid"
+brief = "Implement a learned index (a recursive model index or a piecewise linear one) over sorted keys, and compare it with your B+ tree on size, lookups and updates."
+skills = ["learned structures"]
+
+[[quest]]
+id = "gist-framework"
+title = "A Generalized Search Tree Framework"
+track = "index"
+kind = "raid"
+brief = "Add a GiST style framework to Forge so new index types are written as a handful of methods, and implement range and spatial indexes with it."
+skills = ["extensible indexing"]
+
+[[quest]]
+id = "engine-full-text"
+title = "Full Text Search in Forge"
+track = "index"
+kind = "raid"
+brief = "Integrate your segment based search index into Forge as an index type, with a text search operator the optimizer can choose."
+skills = ["integrated search"]
+
+[[quest]]
+id = "engine-vector-index"
+title = "Vector Search in Forge"
+track = "index"
+kind = "raid"
+brief = "Integrate your HNSW index into Forge with filtered search that the optimizer combines with ordinary predicates, and measure recall under filters."
+skills = ["filtered vector search"]
+
+[[quest]]
+id = "versioned-indexes"
+title = "Version Aware Indexes"
+track = "index"
+kind = "raid"
+brief = "Make indexes in an MVCC engine version aware so index only scans never visit the heap for visibility, and compare with PostgreSQL's visibility map approach."
+skills = ["MVCC indexes"]
+
+[[quest]]
+id = "reproduce-index-paper"
+title = "Reproduce an Index Paper"
+track = "index"
+kind = "dungeon"
+brief = "Reproduce the main experiment of a published index structure paper with your own implementation, and write up where your results agree and differ."
+skills = ["research reproduction"]
+
+[[quest]]
+id = "dphyp"
+title = "Hypergraph Join Enumeration"
+track = "plan"
+kind = "raid"
+brief = "Implement hypergraph based join enumeration supporting outer joins and complex predicates in Forge, and compare planning time and plan quality with dynamic programming over subsets."
+skills = ["DPhyp"]
+
+[[quest]]
+id = "general-unnesting"
+title = "General Subquery Unnesting"
+track = "plan"
+kind = "raid"
+brief = "Implement general unnesting of arbitrary correlated subqueries in Forge, and show plans for queries that other engines cannot decorrelate."
+skills = ["decorrelation"]
+
+[[quest]]
+id = "sketch-estimation"
+title = "Sketches for Estimation"
+track = "plan"
+kind = "raid"
+brief = "Estimate cardinalities with HyperLogLog, count min sketches and samples maintained during writes in Forge, and measure estimation error on the Join Order Benchmark."
+skills = ["sketches"]
+
+[[quest]]
+id = "view-matching"
+title = "Materialized View Rewriting"
+track = "plan"
+kind = "raid"
+brief = "Let Forge's optimizer answer queries from materialized views automatically when they contain the needed data, with proofs of correctness in tests."
+skills = ["view matching"]
+
+[[quest]]
+id = "robust-plans"
+title = "Robust Query Processing"
+track = "plan"
+kind = "raid"
+brief = "Make plans in Forge robust to bad estimates with techniques such as plan bouncing or robust join orders, and measure worst case slowdowns before and after."
+skills = ["robustness"]
+
+[[quest]]
+id = "cost-calibration"
+title = "Calibrating the Cost Model"
+track = "plan"
+kind = "dungeon"
+brief = "Calibrate Forge's cost model to the machine it runs on with micro benchmarks, and show plan choices improving on two different machines."
+skills = ["cost models"]
+
+[[quest]]
+id = "optimizer-testing"
+title = "Testing an Optimizer"
+track = "plan"
+kind = "dungeon"
+brief = "Test Forge's optimizer by running every query with rules switched off one at a time and comparing results, and by checking cost monotonicity."
+skills = ["correctness"]
+
+[[quest]]
+id = "performance-prediction"
+title = "Predicting Query Time"
+track = "plan"
+kind = "dungeon"
+brief = "Predict query latency in Forge from plan features, evaluate against measurements, and use the prediction for admission control."
+skills = ["performance models"]
+
+[[quest]]
+id = "optimizer-benchmark-suite"
+title = "An Optimizer Benchmark"
+track = "plan"
+kind = "dungeon"
+brief = "Assemble the Join Order Benchmark and a TPC-DS subset into a harness that scores Forge's optimizer on plan quality relative to the best plan found by exhaustive search."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "tla-isolation"
+title = "Specifying Isolation in TLA+"
+track = "txn"
+kind = "raid"
+brief = "Specify your MVCC and SSI protocol in TLA+ or a similar language, check serializability by model checking, and keep the spec in sync with Forge."
+skills = ["formal methods"]
+
+[[quest]]
+id = "lockfree-mvcc"
+title = "Many Core MVCC"
+track = "txn"
+kind = "raid"
+brief = "Build an in memory MVCC engine without locks on the critical path in the style of modern main memory databases, and scale it across all cores."
+skills = ["lock free MVCC"]
+
+[[quest]]
+id = "million-tps"
+title = "A Million Transactions per Second"
+track = "txn"
+kind = "raid"
+brief = "Push an in memory transactional engine of yours past a million simple transactions per second on one machine, and explain each optimization with measurements."
+skills = ["performance"]
+
+[[quest]]
+id = "distributed-si-hlc"
+title = "Distributed Snapshots with HLC"
+track = "txn"
+kind = "raid"
+brief = "Implement snapshot isolation across your Raft ranges with hybrid logical clock timestamps and uncertainty restarts, and verify it with your checker."
+skills = ["distributed MVCC"]
+
+[[quest]]
+id = "isolation-ci"
+title = "Isolation Testing in CI"
+track = "txn"
+kind = "raid"
+brief = "Run your history checker against PostgreSQL, SQLite and a distributed SQL database in CI across versions and isolation levels, and publish a living results table."
+skills = ["continuous verification"]
+
+[[quest]]
+id = "app-anomaly-audit"
+title = "Anomalies in Real Applications"
+track = "txn"
+kind = "raid"
+brief = "Analyze an open source web application for concurrency anomalies its transactions allow, reproduce them on a local copy, and report them responsibly with fixes."
+skills = ["application analysis"]
+
+[[quest]]
+id = "early-lock-release"
+title = "Early Lock Release"
+track = "txn"
+kind = "dungeon"
+brief = "Implement early lock release and log pipelining in a lock based engine, and measure throughput with slow log devices."
+skills = ["log contention"]
+
+[[quest]]
+id = "txn-simulation"
+title = "Simulation Tests for Transactions"
+track = "txn"
+kind = "dungeon"
+brief = "Drive Forge's transaction layer through millions of random interleavings in your simulator and check every history for anomalies."
+skills = ["simulation testing"]
+
+[[quest]]
+id = "isolation-textbook"
+title = "An Isolation Handbook"
+track = "txn"
+kind = "dungeon"
+brief = "Write a handbook on isolation levels with runnable experiments for PostgreSQL, SQLite and MySQL drawn from your harness, aimed at application developers."
+skills = ["teaching"]
+
+[[quest]]
+id = "pg-columnar"
+title = "A Columnar Table for PostgreSQL"
+track = "prog"
+kind = "raid"
+brief = "Build a columnar table access method for PostgreSQL with compression, chunk skipping and vectorized aggregation, and benchmark analytical queries against heap tables."
+skills = ["table AM"]
+
+[[quest]]
+id = "pg-ivm-extension"
+title = "Incremental Views Extension"
+track = "prog"
+kind = "raid"
+brief = "Build an extension that maintains materialized views incrementally for joins and aggregates, with correctness tests against full refresh."
+skills = ["IVM"]
+
+[[quest]]
+id = "analytics-inside-pg"
+title = "An Analytical Engine inside PostgreSQL"
+track = "prog"
+kind = "raid"
+brief = "Run analytical queries inside PostgreSQL through an extension that hands them to an embedded columnar engine such as DuckDB, with results streamed back to the client."
+skills = ["embedding engines"]
+
+[[quest]]
+id = "pgoutput-subscriber"
+title = "Forge as a Subscriber"
+track = "prog"
+kind = "raid"
+brief = "Make Forge subscribe to a PostgreSQL publication through the logical replication protocol and apply changes transactionally."
+skills = ["logical replication"]
+
+[[quest]]
+id = "fdw-to-forge"
+title = "A Foreign Data Wrapper for Forge"
+track = "prog"
+kind = "dungeon"
+brief = "Write a foreign data wrapper from PostgreSQL to Forge that pushes down filters, joins and aggregates."
+skills = ["FDW pushdown"]
+
+[[quest]]
+id = "sqlite-extension-suite"
+title = "A Published SQLite Extension Suite"
+track = "prog"
+kind = "dungeon"
+brief = "Publish a suite of SQLite extensions (functions, virtual tables, a VFS) with documentation, tests and builds for three platforms."
+skills = ["ecosystem"]
+
+[[quest]]
+id = "driver-from-scratch"
+title = "A Production Driver"
+track = "app"
+kind = "raid"
+brief = "Write a production quality PostgreSQL driver for your language from the protocol up, with async I/O, pooling, TLS, pipelining, COPY and prepared statement caching."
+skills = ["drivers"]
+
+[[quest]]
+id = "checked-sql-library"
+title = "Checked SQL Library"
+track = "app"
+kind = "raid"
+brief = "Build a library that checks SQL against a live or recorded schema at compile time and generates typed row structs, with good error messages."
+skills = ["type safety"]
+
+[[quest]]
+id = "backend-platform"
+title = "A Backend Platform on PostgreSQL"
+track = "app"
+kind = "raid"
+brief = "Build a backend platform on PostgreSQL with generated APIs, authentication, row level permissions, realtime change feeds and file storage metadata."
+skills = ["platform"]
+
+[[quest]]
+id = "sync-engine"
+title = "A Sync Engine"
+track = "app"
+kind = "raid"
+brief = "Turn your offline sync work into a reusable sync engine with partial replication by user, schema migrations on devices, and a conflict model documented for users."
+skills = ["replication"]
+
+[[quest]]
+id = "migration-platform"
+title = "A Schema Change Platform"
+track = "app"
+kind = "raid"
+brief = "Build a platform that runs schema changes on large tables online with throttling by replication lag, pausing, resuming and automatic rollback."
+skills = ["online migrations"]
+
+[[quest]]
+id = "dbaas-1-provisioning"
+title = "DBaaS 1: Provisioning"
+track = "ops"
+kind = "raid"
+brief = "Start your own database service: an API and command line that provision PostgreSQL clusters with replicas, pooling and TLS on demand."
+skills = ["platform engineering"]
+
+[[quest]]
+id = "dbaas-2-backups"
+title = "DBaaS 2: Backups and Restore"
+track = "ops"
+kind = "raid"
+brief = "Add continuous backups, self service point in time restore to a new cluster, and automatic restore verification to your service."
+skills = ["self service PITR"]
+
+[[quest]]
+id = "dbaas-3-lifecycle"
+title = "DBaaS 3: Failover and Upgrades"
+track = "ops"
+kind = "raid"
+brief = "Add automatic failover, minor upgrades with switchover and major upgrades with logical replication to your service, with no data loss in tests."
+skills = ["lifecycle automation"]
+
+[[quest]]
+id = "dbaas-4-insights"
+title = "DBaaS 4: Insights"
+track = "ops"
+kind = "raid"
+brief = "Add query insights, an index advisor, bloat and vacuum advice, and capacity warnings to your service, reusing your earlier tools."
+skills = ["advisors"]
+
+[[quest]]
+id = "database-branching"
+title = "Database Branching"
+track = "ops"
+kind = "raid"
+brief = "Give developers instant writable branches of a large database through copy on write storage, with branch, reset and delete commands."
+skills = ["copy on write"]
+
+[[quest]]
+id = "autotuner"
+title = "Configuration Autotuner"
+track = "ops"
+kind = "raid"
+brief = "Build a tuner that searches PostgreSQL configuration for a given workload with Bayesian optimization or a careful heuristic, and beats a human baseline."
+skills = ["tuning"]
+
+[[quest]]
+id = "sharded-fleet-ops"
+title = "Operating a Sharded Fleet"
+track = "ops"
+kind = "raid"
+brief = "Operate a sharded database of many nodes: online resharding, rebalancing, rolling upgrades and per shard backups, run end to end in a lab."
+skills = ["resharding"]
+
+[[quest]]
+id = "ops-handbook"
+title = "The Operations Handbook"
+track = "ops"
+kind = "dungeon"
+brief = "Write a database operations handbook from your runbooks and incidents, with checklists, decision trees and drills a new engineer can follow."
+skills = ["teaching"]
+
+[[quest]]
+id = "encrypted-engine"
+title = "Encryption in Forge"
+track = "sec"
+kind = "raid"
+brief = "Add page level encryption with key rotation to Forge, including WAL and backups, and measure the overhead."
+skills = ["encryption at rest"]
+
+[[quest]]
+id = "audit-extension"
+title = "Your Own Audit Extension"
+track = "sec"
+kind = "raid"
+brief = "Write a PostgreSQL audit extension with fine grained rules, structured output and a tamper evident sink, and compare it with pgaudit."
+skills = ["auditing"]
+
+[[quest]]
+id = "forge-security-review"
+title = "Security Review of Forge"
+track = "sec"
+kind = "dungeon"
+brief = "Threat model Forge, fuzz its parser, protocol and file format under sanitizers, and fix and document everything found."
+skills = ["secure development"]
+
+[[quest]]
+id = "olap-1-format"
+title = "OLAP 1: A Columnar Format"
+track = "olap"
+kind = "raid"
+brief = "Design your own columnar file format with encodings, statistics and nested types, write a specification, and implement a reader and writer."
+skills = ["file formats"]
+
+[[quest]]
+id = "olap-2-engine"
+title = "OLAP 2: The Engine"
+track = "olap"
+kind = "raid"
+brief = "Grow your analytical engine around your format with spilling joins and aggregations, late materialization and a cost based join order."
+skills = ["vectorized execution"]
+
+[[quest]]
+id = "olap-3-distributed"
+title = "OLAP 3: Distributed Analytics"
+track = "olap"
+kind = "raid"
+brief = "Run your analytical engine across machines with partitioned scans, shuffles and distributed aggregation."
+skills = ["distributed execution"]
+
+[[quest]]
+id = "olap-4-tpch"
+title = "OLAP 4: TPC-H Complete"
+track = "olap"
+kind = "raid"
+brief = "Run all 22 TPC-H queries correctly on your engine, then make the total time competitive with established engines at scale factor 10."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "approximate-queries"
+title = "Approximate Query Processing"
+track = "olap"
+kind = "raid"
+brief = "Answer analytical queries approximately from samples and sketches with error bounds, and let users trade accuracy for speed."
+skills = ["sampling"]
+
+[[quest]]
+id = "tpcds-subset"
+title = "TPC-DS"
+track = "olap"
+kind = "raid"
+brief = "Run a large subset of TPC-DS on your engine and DuckDB, and fix the features and plans your engine lacks."
+skills = ["complex analytics"]
+
+[[quest]]
+id = "wasm-analytics"
+title = "Analytics in the Browser"
+track = "olap"
+kind = "dungeon"
+brief = "Compile your analytical engine to WebAssembly and build a page that queries Parquet files from object storage entirely in the browser."
+skills = ["WebAssembly"]
+
+[[quest]]
+id = "cluster-1-storage"
+title = "Cluster 1: Replicated Storage"
+track = "dist"
+kind = "raid"
+brief = "Start Cluster, a distributed SQL database built on Forge: many Raft groups per node with batched heartbeats and a shared log."
+skills = ["multi Raft"]
+
+[[quest]]
+id = "cluster-2-placement"
+title = "Cluster 2: Ranges and Placement"
+track = "dist"
+kind = "raid"
+brief = "Add range splits, merges, rebalancing and placement rules by locality to Cluster."
+skills = ["placement"]
+
+[[quest]]
+id = "cluster-3-transactions"
+title = "Cluster 3: Distributed Transactions"
+track = "dist"
+kind = "raid"
+brief = "Give Cluster serializable distributed transactions across ranges with your HLC snapshots and a parallel commit protocol."
+skills = ["distributed MVCC"]
+
+[[quest]]
+id = "cluster-4-sql"
+title = "Cluster 4: Distributed SQL"
+track = "dist"
+kind = "raid"
+brief = "Put Forge's SQL layer on Cluster with distributed planning, pushdown of filters and aggregates to ranges, and distributed joins."
+skills = ["distributed planning"]
+
+[[quest]]
+id = "cluster-5-verification"
+title = "Cluster 5: Verification"
+track = "dist"
+kind = "raid"
+brief = "Verify Cluster under partitions, crashes and clock skew with your checkers and deterministic simulation, and publish an honest report."
+skills = ["chaos", "checking"]
+
+[[quest]]
+id = "online-schema-change-dist"
+title = "Schema Changes in a Cluster"
+track = "dist"
+kind = "raid"
+brief = "Implement online schema changes in Cluster with intermediate schema states, so nodes on different versions never corrupt data."
+skills = ["F1 style schema change"]
+
+[[quest]]
+id = "leaderless-replication"
+title = "Leaderless Replication"
+track = "dist"
+kind = "dungeon"
+brief = "Build a leaderless replicated store with quorums, read repair and hinted handoff, and compare its guarantees and latency with your Raft store."
+skills = ["quorums"]
+
+[[quest]]
+id = "multi-raft-scale"
+title = "Ten Thousand Raft Groups"
+track = "dist"
+kind = "dungeon"
+brief = "Make Cluster run ten thousand Raft groups per node by coalescing heartbeats and quiescing idle groups, and measure CPU and network per group."
+skills = ["efficiency"]
+
+[[quest]]
+id = "new-query-language"
+title = "A Query Language of Your Own"
+track = "adv"
+kind = "raid"
+brief = "Design a pipeline style query language that compiles to SQL for PostgreSQL, SQLite and DuckDB, with a specification, a compiler and a test suite of equivalent queries."
+skills = ["language design"]
+
+[[quest]]
+id = "datalog-to-sql"
+title = "Datalog Compiled to SQL"
+track = "adv"
+kind = "raid"
+brief = "Compile Datalog programs to recursive SQL with semi naive evaluation and stratified negation, and benchmark against a native Datalog engine."
+skills = ["semi naive evaluation"]
+
+[[quest]]
+id = "cypher-to-sql"
+title = "Graph Queries Compiled to SQL"
+track = "adv"
+kind = "raid"
+brief = "Compile a subset of a graph pattern query language to SQL over node and edge tables, with variable length paths, and test it on a social graph."
+skills = ["graph languages"]
+
+[[quest]]
+id = "temporal-sql-layer"
+title = "Temporal SQL"
+track = "adv"
+kind = "raid"
+brief = "Implement standard temporal features such as application time periods and system versioning as a layer or extension, with `FOR PORTION OF` updates."
+skills = ["SQL:2011"]
+
+[[quest]]
+id = "migration-synthesis"
+title = "Migration Synthesis"
+track = "model"
+kind = "raid"
+brief = "Given two schema versions and hints, generate the migration and the data transformation automatically, and prove on test data that nothing is lost."
+skills = ["schema evolution"]
+
+[[quest]]
+id = "national-registry"
+title = "A National Registry Model"
+track = "model"
+kind = "raid"
+brief = "Model a national scale registry such as land titles or vehicle records with full history, privacy rules, regional federation and public open data views, and load a realistic synthetic dataset."
+skills = ["domain modeling"]
+
+[[quest]]
+id = "schema-verification"
+title = "Verifying Schemas with a Solver"
+track = "model"
+kind = "raid"
+brief = "Translate schema constraints and triggers into an SMT solver to find contradictory constraints and states your rules cannot reach."
+skills = ["SMT"]
+
+[[quest]]
+id = "data-quality-platform"
+title = "Data Quality Platform"
+track = "model"
+kind = "dungeon"
+brief = "Build a platform that profiles tables, infers and monitors constraints and distributions, and alerts on drift."
+skills = ["data quality"]
+
+[[quest]]
+id = "open-standard-model"
+title = "Modeling an Open Standard"
+track = "model"
+kind = "dungeon"
+brief = "Design a relational model for an open data standard such as a public transit feed format, load real feeds from several agencies, and validate them against the standard's rules in SQL."
+skills = ["standards"]
+
+[[quest]]
+id = "s-boss-forge-release"
+title = "BOSS: Forge 1.0"
+track = "engine"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from S-Rank."
+brief = "Release Forge 1.0: a relational database you built that speaks the PostgreSQL protocol, runs a large SQL subset with a cost based optimizer and vectorized executor, is serializable and crash safe under days of simulation, replicates, passes most of the sqllogictest suite, and publishes honest benchmarks and complete documentation."
 skills = ["everything from S-Rank"]
