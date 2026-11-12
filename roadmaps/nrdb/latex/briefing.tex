@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Non-relational databases roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,111 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Caches, carts, feeds, search boxes, fraud checks, metrics and uploads all live in stores that are not
+tables. Each store bets on one shape of data and one set of trade offs, and the hunters who know which
+bet fits a problem, and why the store behaves as it does under failure, are rare. This roadmap takes you
+from your first document to building, breaking and improving these stores yourself.
 \end{pqWindow}
+
+\pqSection{One store per data model}
+\begin{itemize}
+  \item \textbf{MongoDB} for documents: queries, indexes, aggregation, replica sets and sharding.
+  \item \textbf{Redis} for keys and data structures. Valkey, its open source fork, works for every
+        quest; the quests say Redis for both.
+  \item \textbf{Cassandra} for wide column stores. \textbf{DynamoDB} joins at B-Rank and is mapped onto
+        the same ideas, using DynamoDB Local so no cloud account is needed.
+  \item \textbf{Elasticsearch} for search and vectors. OpenSearch shares most of its API and appears in
+        one A-Rank quest.
+  \item \textbf{Neo4j} for graphs, with Cypher and the GQL standard.
+  \item \textbf{Prometheus} for time series, with a long term store on object storage from C-Rank.
+  \item \textbf{An S3 compatible server} for object storage, run locally in a container.
+  \item \textbf{RocksDB} for storage engines, beside the engines you build yourself.
+  \item \textbf{etcd} for consensus, beside your own Raft.
+\end{itemize}
+Other stores are left out on purpose because they teach the same ideas: Memcached (Redis), HBase,
+Bigtable and ScyllaDB (Cassandra), CouchDB and Firestore (MongoDB), dedicated vector databases
+(Elasticsearch and your own index). Learn one per model deeply and the rest are new syntax.
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{All systems}: Docker or Podman with Compose, enough memory for several JVM stores at once
+        (16 GB is comfortable, 8 GB works one store at a time), {\ttfamily mongosh}, {\ttfamily redis-cli},
+        {\ttfamily cqlsh}, {\ttfamily cypher-shell}, the AWS CLI, {\ttfamily jq}, {\ttfamily curl} and
+        DuckDB.
+  \item \textbf{Linux}: everything runs natively. The operations, fault injection and engine quests use
+        {\ttfamily iptables} or {\ttfamily tc}, {\ttfamily perf}, {\ttfamily fio} and {\ttfamily strace}.
+  \item \textbf{macOS}: Docker Desktop, OrbStack or Colima for containers, Homebrew for the clients, and a
+        Linux VM for the fault injection and engine quests.
+  \item \textbf{Windows}: WSL2 with Ubuntu. Every quest from C-Rank on assumes Linux.
+  \item \textbf{A systems language} for the engine, distributed and build your own quests. Any will do;
+        the quests assume Rust, and Go suits the distributed quests well. Application quests take any
+        language with official drivers.
+  \item \textbf{Clients and tools}: MongoDB Compass, Kibana, Neo4j Browser, Grafana, Wireshark, YCSB,
+        Rally and {\ttfamily db\_bench}. A Kubernetes in Docker cluster from B-Rank on.
+  \item \textbf{Datasets}: OpenFlights, MovieLens, Wikipedia abstracts, public web server logs, a Stack
+        Exchange dump, Wikidata slices and public cache traces. Keep the list in your workspace.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{Designing Data-Intensive Applications} by Martin Kleppmann: the map of this whole field.
+        Read it once at D-Rank and again at B-Rank.
+  \item \emph{Database Internals} by Alex Petrov, for storage engines and distributed systems.
+  \item The official documentation of every store, especially the pages on data modeling, consistency,
+        replication, production notes and limits. Read them like books, not like search results.
+  \item \emph{The DynamoDB Book} by Alex DeBrie, for single table design. \emph{Cassandra: The Definitive
+        Guide} for the wide column track.
+  \item \emph{Introduction to Information Retrieval} by Manning, Raghavan and Sch\"utze, free online, and
+        \emph{Relevant Search} by Turnbull and Berryman.
+  \item \emph{Graph Databases} by Robinson, Webber and Eifrem. \emph{Prometheus: Up \& Running}.
+  \item Papers, in roughly the order you need them: Bigtable, Dynamo, the LSM tree, Raft, Gorilla,
+        WiscKey, Spanner, Percolator, Calvin, COPS, chain replication and CRAQ, SWIM, and the CRDT papers
+        of Shapiro and colleagues.
+  \item The Jepsen analyses at jepsen.io, the MIT distributed systems course labs and the CMU database
+        lectures, all free online.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one repository. The roadmap folder contains a ready template
+({\ttfamily roadmaps/nrdb/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily stack/} holds the compose file of every store, written in E-Rank and grown with
+        replica sets, rings and clusters later. One command brings your world up or down.
+  \item {\ttfamily queries/<store>/} keeps the shell work of each quest as a runnable file: MongoDB
+        scripts, Redis commands, CQL, search requests, Cypher and PromQL.
+  \item {\ttfamily code/} is a Cargo workspace for programs: the shared {\ttfamily hunter} library,
+        applications, and the engines, servers and clusters you build. Later quests grow the same
+        engine instead of starting over.
+  \item {\ttfamily reports/} keeps benchmark write ups, postmortems and design records, because later
+        quests compare against them.
+\end{itemize}
+
+\pqSection{Rules of this field}
+\begin{itemize}
+  \item Name the consistency. Every design states the read and write settings it relies on and what a
+        failure can lose.
+  \item Measure before and after. Every claim about speed comes with a benchmark, a plan or a profile,
+        with percentiles, not averages.
+  \item Never test destructive work on data you cannot lose. Fault injection, failover and corruption
+        quests run on disposable containers and VMs.
+  \item Never expose a store to a network you do not control. Bind to localhost, require authentication
+        and use TLS from D-Rank on.
+  \item The security quests are defensive: harden, audit and test systems you own. Bugs you find in
+        other people's stores are reported through their responsible disclosure process.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
