@@ -1,0 +1,82 @@
+% Shell roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Every machine you will ever touch has a shell. Bash and POSIX sh run the servers, containers and
+build pipelines of the world, PowerShell runs Windows and much of the cloud, and cmd.exe still
+starts more legacy jobs than anyone admits. Master all of them and no machine is a black box: you
+can inspect it, automate it and repair it from a single prompt.
+\end{pqWindow}
+
+\pqSection{Equipment}
+The roadmap targets current shells: Bash 5.3, PowerShell 7.5 or newer, and cmd.exe on Windows 11.
+Check with {\ttfamily bash -{}-version}, {\ttfamily \$PSVersionTable} and {\ttfamily ver}.
+\begin{itemize}
+  \item \textbf{Linux}: Bash, dash, zsh, ksh93, mksh and BusyBox from your package manager, plus
+        {\ttfamily shellcheck}, {\ttfamily shfmt}, {\ttfamily bats}, {\ttfamily jq},
+        {\ttfamily gawk}, {\ttfamily mawk}, {\ttfamily strace} and {\ttfamily tmux}. Install
+        PowerShell 7 from Microsoft's package repository.
+  \item \textbf{macOS}: the system Bash is 3.2 from 2007 and the default shell is zsh. Install a
+        current Bash, GNU coreutils and PowerShell with Homebrew, and keep the old Bash for the
+        portability quests.
+  \item \textbf{Windows}: PowerShell 7 next to the built in Windows PowerShell 5.1, Windows
+        Terminal, winget, and WSL2 with Ubuntu for every Unix quest. Install the Pester,
+        PSScriptAnalyzer and Microsoft.PowerShell.SecretManagement modules from the PowerShell
+        Gallery.
+  \item A virtual machine or container for each OS you do not run, so that quests which change
+        users, services or the registry never touch your daily machine.
+  \item Git from the first quest, and an editor with ShellCheck and PowerShell support.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item The \emph{Bash Reference Manual} and the {\ttfamily bash(1)} man page: long, precise and
+        worth reading twice.
+  \item The Shell Command Language and Utilities volumes of POSIX.1-2024, free to read online:
+        the final word on portable scripts.
+  \item The ShellCheck wiki, one page per warning, and Greg's Wiki (BashFAQ and BashPitfalls).
+  \item \emph{The AWK Programming Language}, second edition, by Aho, Kernighan and Weinberger,
+        and the GNU sed manual.
+  \item The official PowerShell documentation, especially the {\ttfamily about\_} topics, and
+        \emph{Learn PowerShell in a Month of Lunches} with its scripting sequel as a guided
+        path.
+  \item Rob van der Woude's and SS64's references for cmd.exe and batch files.
+  \item \emph{The Linux Programming Interface} by Michael Kerrisk for processes, signals, file
+        descriptors and terminals.
+\end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/shell/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item Each quest lives in {\ttfamily quests/<rank>/<id>/}, created by {\ttfamily ./q new} (or
+        {\ttfamily ./q.ps1 new} on Windows) with a Bash, PowerShell or batch skeleton, its tests
+        and the brief in {\ttfamily NOTES.md}.
+  \item {\ttfamily ./q check} runs ShellCheck, shfmt, Bats, PSScriptAnalyzer and Pester, and
+        {\ttfamily ./q shells} runs a script under every POSIX shell installed.
+  \item {\ttfamily lib/} collects the libraries you grow quest by quest, {\ttfamily bin/} your
+        finished tools, and {\ttfamily projects/} the dungeons, raids, campaigns and your own
+        shell.
+  \item Line endings are handled by {\ttfamily .gitattributes}: LF for scripts, CRLF for batch
+        files.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

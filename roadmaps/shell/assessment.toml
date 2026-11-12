@@ -1,0 +1,1095 @@
+# Assessment bank of the shell roadmap: two questions per track and gate.
+# answer is the 1 based index of the right option; the CLI shuffles them.
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "You are in `/home/ana/projects`. What does `pwd` print after the command below?"
+code = '''
+cd ../../tmp
+'''
+options = ["/home/tmp", "/tmp", "/home/ana/tmp", "An error, because the path is relative"]
+answer = 1
+explain = "Two levels up from /home/ana/projects is /home, so ../../tmp is /home/tmp."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "A directory shows `drwxr-x---` in `ls -l`. What can a member of its group do?"
+options = ["List it and enter it, but not create or delete files in it", "Read and write the files in it", "Nothing, because only the owner has rights", "Enter it but not list it"]
+answer = 1
+explain = "The group triplet is r-x: read lists the directory, execute enters it, and there is no write."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "With `umask 027`, what permissions does `mkdir new` give the new directory?"
+options = ["750", "755", "640", "027"]
+answer = 1
+explain = "Directories start from 777 and the umask removes 027, leaving 750."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "Why is `find . -name '*.log' | xargs rm` unsafe?"
+options = ["Names with spaces or newlines are split into several arguments", "xargs runs rm once per file, which is slow but safe", "find does not descend into subfolders without -r", "The quotes stop find from matching the glob"]
+answer = 1
+explain = "xargs splits its input on blanks and newlines; use -print0 with xargs -0 or find -exec ... +."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "What is the safe way to get a temporary file in a script?"
+options = ["tmp=$(mktemp)", "tmp=/tmp/myscript.$$", "tmp=/tmp/$RANDOM", "touch /tmp/myscript.tmp"]
+answer = 1
+explain = "mktemp creates a unique file atomically with safe permissions; predictable names can be raced or clobbered."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "With XDG_CONFIG_HOME unset, where should a tool keep its per user configuration?"
+options = ["~/.config/<tool>/", "/etc/<tool>/", "~/.local/share/<tool>/", "/var/lib/<tool>/"]
+answer = 1
+explain = "The XDG base directory spec defaults XDG_CONFIG_HOME to ~/.config."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "In a UTF-8 locale, what does this print?"
+code = '''
+printf 'é' | wc -c
+'''
+options = ["2", "1", "4", "It depends on LC_COLLATE"]
+answer = 1
+explain = "wc -c counts bytes, and é (U+00E9) takes two bytes in UTF-8. wc -m would count characters."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "Why can the range `[a-z]` match uppercase letters in some locales and tools?"
+options = ["Ranges may follow the locale's collation order, which can interleave upper and lower case", "Ranges are always case insensitive", "Shells lowercase every pattern before matching", "Only when the pattern is not quoted"]
+answer = 1
+explain = "Range meaning outside the C locale depends on collation; [[:lower:]] or LC_ALL=C avoid it."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "Which pair is the portable way, since POSIX.1-2024, to pass arbitrary file names from find to another command?"
+options = ["find ... -print0 | xargs -0 ...", "find ... | xargs -d '\\n' ...", "ls | while read f; do ...; done", "find ... -printf '%p\\n' | xargs ..."]
+answer = 1
+explain = "POSIX.1-2024 standardized find -print0 and xargs -0; NUL is the only byte a path cannot contain."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "`dst` is an existing directory. What does `cp -R src dst` do?"
+options = ["Copies src into dst, creating dst/src", "Merges the contents of src directly into dst", "Fails because dst already exists", "Replaces dst with a copy of src"]
+answer = 1
+explain = "When the target is an existing directory, cp copies the source into it under its own name."
+
+[[question]]
+track = "bash"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+name="Ada Lovelace"
+echo '$name'
+'''
+options = ["$name", "Ada Lovelace", "An empty line", "An error"]
+answer = 1
+explain = "Single quotes keep every character literal, so no expansion happens."
+
+[[question]]
+track = "bash"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+greet() { echo "Hello, $1"; }
+greet "Ada" "Grace"
+'''
+options = ["Hello, Ada", "Hello, Ada Grace", "Hello,", "An error, because greet takes one argument"]
+answer = 1
+explain = "$1 is the first argument only; extra arguments are simply unused."
+
+[[question]]
+track = "bash"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+set -e
+f() { false; echo after; }
+if f; then echo yes; fi
+'''
+options = ["after, then yes", "Nothing, the script exits at false", "after, and then the script exits", "yes"]
+answer = 1
+explain = "set -e is ignored inside a function called as an if condition, so false is skipped over."
+
+[[question]]
+track = "bash"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+var=""
+echo "[${var:-default}] [${var-other}]"
+'''
+options = ["[default] []", "[default] [other]", "[] [other]", "[default] [default]"]
+answer = 1
+explain = "The colon form treats empty as unset; without the colon only an unset variable takes the alternative."
+
+[[question]]
+track = "bash"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+arr=(a "b c" d)
+printf '<%s>' "${arr[@]}"; echo
+printf '<%s>' "${arr[*]}"; echo
+'''
+options = ["<a><b c><d> then <a b c d>", "<a b c d> then <a><b c><d>", "<a><b><c><d> twice", "<a><b c><d> twice"]
+answer = 1
+explain = "Quoted [@] keeps each element as one word; quoted [*] joins all of them into one word."
+
+[[question]]
+track = "bash"
+gate = "C"
+prompt = "Without `shopt -s lastpipe`, what does this print?"
+code = '''
+count=0
+printf '1\n2\n3\n' | while read -r n; do (( count += n )); done
+echo "$count"
+'''
+options = ["0", "6", "3", "An empty line"]
+answer = 1
+explain = "Each part of a pipeline runs in a subshell, so the loop's changes to count are lost."
+
+[[question]]
+track = "bash"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+set -e
+f() { local x=$(false); echo "x=[$x]"; }
+f
+'''
+options = ["x=[]", "Nothing, the script exits", "x=[false]", "An error from local"]
+answer = 1
+explain = "The status of local itself (0) replaces the failing command substitution's status, so errexit never fires."
+
+[[question]]
+track = "bash"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+IFS=:
+s="a::b"
+set -- $s
+echo $#
+'''
+options = ["3", "2", "4", "1"]
+answer = 1
+explain = "A non whitespace IFS character delimits every field, so the empty field between the two colons is kept."
+
+[[question]]
+track = "bash"
+gate = "A"
+prompt = "With `shopt -s extdebug`, what happens when the DEBUG trap returns 1?"
+options = ["The command about to run is skipped", "The script exits with status 1", "The trap runs after the command instead of before", "Tracing is switched on for external commands"]
+answer = 1
+explain = "Under extdebug a nonzero DEBUG trap status of 1 skips the next command, which debuggers use for stepping."
+
+[[question]]
+track = "bash"
+gate = "A"
+prompt = "In Bash 5.3, which form captures a function's output into a variable without forking?"
+options = ["v=${ fn; }", "v=$(fn)", "v=`fn`", "v=$(< <(fn))"]
+answer = 1
+explain = "The ${ cmd; } command substitution added in Bash 5.3 runs in the current shell."
+
+[[question]]
+track = "posix"
+gate = "D"
+prompt = "Which line behaves the same in every POSIX shell?"
+options = ["[ \"$a\" = \"$b\" ] && echo same", "[[ $a == $b ]] && echo same", "function f { echo same; }", "echo {1..3}"]
+answer = 1
+explain = "[[ ]] and the function keyword are extensions, and brace expansion is not POSIX."
+
+[[question]]
+track = "posix"
+gate = "D"
+prompt = "Which loop counts from 1 to 5 in POSIX sh without external commands?"
+options = ["i=1; while [ \"$i\" -le 5 ]; do echo \"$i\"; i=$((i + 1)); done", "for i in {1..5}; do echo \"$i\"; done", "for ((i = 1; i <= 5; i++)); do echo \"$i\"; done", "for i in $(seq 5); do echo \"$i\"; done"]
+answer = 1
+explain = "Brace expansion and C style for are Bash features, and seq is an external, non POSIX command."
+
+[[question]]
+track = "posix"
+gate = "C"
+prompt = "Which command prints `a`, a newline and `b` the same way in every POSIX shell?"
+options = ["printf 'a\\nb\\n'", "echo 'a\\nb'", "echo -e 'a\\nb'", "echo -n \"a\\nb\""]
+answer = 1
+explain = "POSIX leaves backslashes and options of echo implementation defined; printf is specified."
+
+[[question]]
+track = "posix"
+gate = "C"
+prompt = "Why does `sed -i 's/a/b/' file` fail on macOS?"
+options = ["BSD sed requires a backup suffix argument after -i, such as -i ''", "macOS sed has no s command", "sed -i is POSIX, so it is a bug", "The file must end with a newline"]
+answer = 1
+explain = "GNU and BSD sed disagree on -i; portable scripts write to a temporary file and move it."
+
+[[question]]
+track = "posix"
+gate = "B"
+prompt = "According to POSIX, what is `$x` in a script after `x=1 :` runs?"
+options = ["1, because assignments before a special builtin persist", "Empty, because the assignment only applies to that command", "An error, because : takes no assignments", "Unspecified"]
+answer = 1
+explain = "Variable assignments before special builtins such as : affect the current shell environment."
+
+[[question]]
+track = "posix"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+IFS=' ,'
+set -- $(printf 'a, b')
+echo $#
+'''
+options = ["2", "3", "1", "4"]
+answer = 1
+explain = "IFS whitespace next to a non whitespace IFS character forms a single delimiter, so the fields are a and b."
+
+[[question]]
+track = "posix"
+gate = "A"
+prompt = "Which pair of features did POSIX.1-2024 add to the shell language?"
+options = ["set -o pipefail and $'...' quoting", "[[ ]] and arrays", "local and the function keyword", "Brace expansion and ** globs"]
+answer = 1
+explain = "Issue 8 standardized pipefail and dollar single quotes, among other additions."
+
+[[question]]
+track = "posix"
+gate = "A"
+prompt = "In which shell does an unquoted `$var` that contains spaces not undergo field splitting by default?"
+options = ["zsh", "dash", "ksh93", "Bash"]
+answer = 1
+explain = "zsh does not split unquoted parameter expansions unless SH_WORD_SPLIT is set or it emulates sh."
+
+[[question]]
+track = "text"
+gate = "E"
+prompt = "What does this pipeline print?"
+code = '''
+sort words.txt | uniq -c | sort -rn | head -3
+'''
+options = ["The three most frequent lines with their counts", "The first three lines in alphabetical order", "Three random lines", "The number of distinct lines"]
+answer = 1
+explain = "uniq -c counts adjacent duplicates after sorting, and sort -rn puts the highest counts first."
+
+[[question]]
+track = "text"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+echo "a b c" | cut -d' ' -f2
+'''
+options = ["b", "a", "b c", "a b"]
+answer = 1
+explain = "-d sets the delimiter to a space and -f2 selects the second field."
+
+[[question]]
+track = "text"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+echo "2024-05-17" | sed -E 's/([0-9]+)-([0-9]+)-([0-9]+)/\3.\2.\1/'
+'''
+options = ["17.05.2024", "2024.05.17", "\\3.\\2.\\1", "17-05-2024"]
+answer = 1
+explain = "Each parenthesized group is captured and \\3, \\2 and \\1 put them back in reverse order."
+
+[[question]]
+track = "text"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+printf '3 a\n1 b\n3 c\n' | awk '{ s[$1] += 1 } END { print s[3] }'
+'''
+options = ["2", "3", "1", "An empty line"]
+answer = 1
+explain = "Two lines have 3 in the first field, so s[3] is incremented twice."
+
+[[question]]
+track = "text"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+printf 'a\nb\nc\n' | sed -n '1!G;h;$p'
+'''
+options = ["c, b and a on three lines", "a, b and c on three lines", "c only", "a only"]
+answer = 1
+explain = "Each line is prepended to the hold space, so at the last line the pattern space holds the file reversed."
+
+[[question]]
+track = "text"
+gate = "C"
+prompt = "In this program, what does `NR == FNR` select?"
+code = '''
+awk 'NR == FNR { price[$1] = $2; next } { print $1, $2 * price[$1] }' prices.txt orders.txt
+'''
+options = ["The lines of the first file only", "Lines present in both files", "The last line of each file", "Every line, since NR always equals FNR"]
+answer = 1
+explain = "NR counts lines across all input, FNR within the current file; they are equal only during the first file."
+
+[[question]]
+track = "text"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+echo | awk '{ print ("10" < "9"), (10 < 9) }'
+'''
+options = ["1 0", "0 0", "1 1", "0 1"]
+answer = 1
+explain = "String constants compare as strings, where \"10\" sorts before \"9\"; numbers compare numerically."
+
+[[question]]
+track = "text"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+printf 'aaa\n' | sed ':a; s/a/b/; ta'
+'''
+options = ["bbb", "baa", "aaa", "Nothing, it loops forever"]
+answer = 1
+explain = "t jumps back while a substitution succeeded, so every a is replaced before the line is printed."
+
+[[question]]
+track = "text"
+gate = "A"
+prompt = "Why can a backtracking regex engine take exponential time matching `(a+)+b` against a long run of a's with no b?"
+options = ["It tries every way to split the a's between the two loops before failing", "It must compile the pattern to a DFA first", "It reads the input once per character class", "Backreferences force it to copy the input"]
+answer = 1
+explain = "Nested quantifiers create exponentially many paths; automata based engines avoid this."
+
+[[question]]
+track = "text"
+gate = "A"
+prompt = "What does a lazily built DFA from a Thompson NFA guarantee for grep style matching?"
+options = ["Time linear in the input length for a fixed pattern", "Support for backreferences", "Constant memory for any pattern", "Faster compilation than backtracking"]
+answer = 1
+explain = "Each input byte causes one state transition, so matching cannot blow up, though backreferences are out of reach."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "Where does the error message of this command appear?"
+code = '''
+ls missing.txt > out.txt
+'''
+options = ["On the terminal, because only stdout was redirected", "In out.txt", "Nowhere", "Both on the terminal and in out.txt"]
+answer = 1
+explain = "Errors go to stderr (descriptor 2), which still points at the terminal."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+false && echo A || echo B
+'''
+options = ["B", "A", "A then B", "Nothing"]
+answer = 1
+explain = "false fails, so echo A is skipped, and || runs echo B after the failure."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "Where does stderr go in this command?"
+code = '''
+cmd 2>&1 > out.txt
+'''
+options = ["To the terminal", "To out.txt", "To /dev/null", "To both"]
+answer = 1
+explain = "Redirections apply left to right: stderr copies stdout while it is still the terminal, then stdout moves."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "What does `$!` hold here?"
+code = '''
+sleep 100 &
+echo "$!"
+'''
+options = ["The PID of the background sleep", "The exit status of sleep", "The PID of the shell", "The job number of sleep"]
+answer = 1
+explain = "$! is the process ID of the most recent background job; $$ is the shell's own PID."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "A command is killed by SIGTERM (signal 15). What does the shell report in `$?`?"
+options = ["143", "15", "1", "255"]
+answer = 1
+explain = "Death by signal N is reported as 128 plus N."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "Why does `yes | head -1` finish immediately?"
+options = ["head exits, and yes gets SIGPIPE on its next write", "yes prints only one line when piped", "The shell kills the whole pipeline when the first command exits", "head reads all of yes's output first"]
+answer = 1
+explain = "Writing to a pipe with no reader raises SIGPIPE, which terminates yes."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "A script runs `trap '' INT` and then `exec sleep 100`. What does Ctrl-C do to sleep?"
+options = ["Nothing: ignored signals stay ignored across exec", "Kills it, because exec resets every signal to default", "Runs the trap, then kills it", "exec fails because a trap is set"]
+answer = 1
+explain = "exec resets caught signals to default but keeps ignored signals ignored."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "In an interactive Bash with job control, why does Ctrl-C not reach a job started with `&`?"
+options = ["The job is in its own process group, and the terminal signals only the foreground group", "Background jobs ignore all signals", "Bash blocks SIGINT for all children", "The terminal sends SIGINT only to the shell"]
+answer = 1
+explain = "The terminal driver sends SIGINT to its foreground process group, which the shell sets per job."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "Which pair of functions may a C signal handler safely call?"
+options = ["write and _exit", "printf and malloc", "exit and fprintf", "syslog and free"]
+answer = 1
+explain = "Only async signal safe functions may run in a handler; stdio and malloc are not among them."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "What must PID 1 in a container do that an ordinary program usually does not?"
+options = ["Reap orphaned zombies and install handlers, since signals without one are ignored for PID 1", "Allocate a terminal for its children", "Run as the root user", "Start systemd"]
+answer = 1
+explain = "The kernel gives PID 1 no default signal actions, and orphans are reparented to it."
+
+[[question]]
+track = "pwsh"
+gate = "E"
+prompt = "What do these two lines print?"
+code = '''
+$name = 'Ada'
+Write-Output 'Hi $name'
+Write-Output "Hi $name"
+'''
+options = ["Hi $name, then Hi Ada", "Hi Ada twice", "Hi $name twice", "Hi Ada, then Hi $name"]
+answer = 1
+explain = "Single quoted strings are literal; double quoted strings expand variables."
+
+[[question]]
+track = "pwsh"
+gate = "E"
+prompt = "What does `Get-Process | Get-Member` show?"
+options = ["The type, properties and methods of the process objects", "The members of the Administrators group", "Only the names of the processes", "The help text of Get-Process"]
+answer = 1
+explain = "Get-Member describes the objects that reach it through the pipeline."
+
+[[question]]
+track = "pwsh"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+function Get-Two { 1; return 2 }
+(Get-Two).Count
+'''
+options = ["2", "1", "0", "An error"]
+answer = 1
+explain = "Every uncaptured value is output, so the function returns both 1 and 2 as an array."
+
+[[question]]
+track = "pwsh"
+gate = "D"
+prompt = "What does `[CmdletBinding(SupportsShouldProcess)]` add to a function?"
+options = ["The -WhatIf and -Confirm parameters", "Pipeline input by property name", "Mandatory parameters", "Tab completion of parameter values"]
+answer = 1
+explain = "SupportsShouldProcess adds -WhatIf and -Confirm, honored through $PSCmdlet.ShouldProcess."
+
+[[question]]
+track = "pwsh"
+gate = "C"
+prompt = "What does this return?"
+code = '''
+@(1, 2, 3) -eq 2
+'''
+options = ["2", "True", "False", "1 2 3"]
+answer = 1
+explain = "With an array on the left, comparison operators filter and return the matching elements."
+
+[[question]]
+track = "pwsh"
+gate = "C"
+prompt = "Why is `$items += $x` inside a loop slow for large arrays?"
+options = ["Arrays have a fixed size, so each += allocates a new array and copies every element", "+= converts every element to a string", "PowerShell sorts the array after each addition", "The array is written to disk when it grows"]
+answer = 1
+explain = "Use a List[T] with .Add() or collect the loop's output instead."
+
+[[question]]
+track = "pwsh"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+function Test-Wrap { return ,@(1) }
+(Test-Wrap).GetType().Name
+'''
+options = ["Object[]", "Int32", "PSObject", "ArrayList"]
+answer = 1
+explain = "The unary comma wraps the array so the pipeline unrolls only the wrapper and the array survives."
+
+[[question]]
+track = "pwsh"
+gate = "B"
+prompt = "Which command shows how PowerShell binds arguments and pipeline input to parameters?"
+options = ["Trace-Command -Name ParameterBinding -PSHost { ... }", "Set-PSDebug -Trace 2", "Get-Command -Syntax", "Measure-Command { ... }"]
+answer = 1
+explain = "The ParameterBinding trace source logs every binding attempt and its result."
+
+[[question]]
+track = "pwsh"
+gate = "A"
+prompt = "What is a PowerShell provider?"
+options = ["An adapter that exposes a data store as drives that the item cmdlets can navigate", "A package feed for modules", "A transport for remoting", "An application that hosts the engine"]
+answer = 1
+explain = "Providers such as FileSystem, Registry and Env let Get-ChildItem and friends work on any store."
+
+[[question]]
+track = "pwsh"
+gate = "A"
+prompt = "What does a JEA endpoint with role capabilities restrict?"
+options = ["Which commands, parameters and values a connecting user can run, under a virtual or managed account", "Which network addresses may connect", "How much memory each session may use", "Which modules are installed on the server"]
+answer = 1
+explain = "Just Enough Administration exposes a constrained set of commands without granting admin rights."
+
+[[question]]
+track = "cmd"
+gate = "E"
+prompt = "In a batch file, what does `%~dp0` expand to?"
+options = ["The drive and folder of the batch file itself, ending with a backslash", "The current directory", "The path of the first argument", "The user's profile folder"]
+answer = 1
+explain = "%0 is the batch file, and the d and p modifiers keep its drive and path."
+
+[[question]]
+track = "cmd"
+gate = "E"
+prompt = "What does `@echo off` on the first line of a batch file do?"
+options = ["Stops commands from being echoed, and the @ hides that line itself", "Turns off all output, including echo", "Disables error messages", "Closes the window when the script ends"]
+answer = 1
+explain = "echo off stops command echoing; @ suppresses echo for the single line it starts."
+
+[[question]]
+track = "cmd"
+gate = "D"
+prompt = "What does this batch fragment print?"
+code = '''
+set n=0
+for %%i in (a b c) do (
+  set /a n+=1
+  echo %n%
+)
+'''
+options = ["0 three times", "1, 2 and 3", "3 three times", "Nothing"]
+answer = 1
+explain = "%n% is expanded once when the whole parenthesized block is read; delayed expansion with !n! fixes it."
+
+[[question]]
+track = "cmd"
+gate = "D"
+prompt = "What does `exit /b 3` do inside a batch file run from cmd?"
+options = ["Leaves the batch file or subroutine and sets errorlevel to 3", "Closes the cmd window", "Jumps to the label 3", "Waits 3 seconds and exits with 0"]
+answer = 1
+explain = "/b exits only the batch context instead of the whole cmd process."
+
+[[question]]
+track = "cmd"
+gate = "C"
+prompt = "With delayed expansion enabled, why does `echo Hi!` print only `Hi`?"
+options = ["The lone ! is read as the start of a delayed variable reference and removed", "echo drops trailing punctuation", "! is the escape character in batch", "The line is treated as a label"]
+answer = 1
+explain = "In the delayed expansion phase an unpaired ! is removed, so it has to be escaped with carets."
+
+[[question]]
+track = "cmd"
+gate = "C"
+prompt = "What does this print for a line `x,,z` of data.csv?"
+code = '''
+for /f "tokens=2 delims=," %%a in (data.csv) do echo %%a
+'''
+options = ["z", "An empty line", "x", ",z"]
+answer = 1
+explain = "for /f treats consecutive delimiters as one, so empty fields disappear."
+
+[[question]]
+track = "cmd"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+set var=one
+set name=var
+call echo %%%name%%%
+'''
+options = ["one", "%var%", "var", "%%var%%"]
+answer = 1
+explain = "The first pass turns %% into % and %name% into var; call expands the resulting %var% again."
+
+[[question]]
+track = "cmd"
+gate = "B"
+prompt = "When are `%var%` and `!var!` expanded?"
+options = ["%var% when the line or block is parsed, !var! just before each command executes", "Both when the command executes", "Both when the line is parsed", "!var! first, then %var%"]
+answer = 1
+explain = "Percent expansion is an early parser phase; delayed expansion runs late, per command."
+
+[[question]]
+track = "cmd"
+gate = "A"
+prompt = "What does cmd do with a `^` at the very end of a line in a batch file?"
+options = ["It escapes the line break, joining the next line to this one", "It prints a literal caret", "It ignores the caret", "It ends the batch file"]
+answer = 1
+explain = "A trailing caret escapes the newline, which is how long commands are continued."
+
+[[question]]
+track = "cmd"
+gate = "A"
+prompt = "Why is `call :label` slow in tight loops?"
+options = ["Each call re-reads the batch file to search for the label", "It starts a new cmd process", "It clears the environment each time", "It waits for the screen to redraw"]
+answer = 1
+explain = "cmd scans the file for the label on every call and goto, so large files make it slower."
+
+[[question]]
+track = "windows"
+gate = "D"
+prompt = "Which command fetches the ten newest errors from the System log most efficiently?"
+options = ["Get-WinEvent -FilterHashtable @{ LogName = 'System'; Level = 2 } -MaxEvents 10", "Get-WinEvent -LogName System | Where-Object Level -eq 2 | Select-Object -First 10", "Get-Content C:\\Windows\\System32\\winevt\\Logs\\System.evtx -Tail 10", "Get-Service | Where-Object Status -eq 'Error'"]
+answer = 1
+explain = "The filter hashtable is evaluated by the event log service, so only matching events are read."
+
+[[question]]
+track = "windows"
+gate = "D"
+prompt = "After `setx MYVAR 1` in a cmd window, why does `echo %MYVAR%` in the same window not show it?"
+options = ["setx writes the registry for processes started later, not the current one", "setx needs administrator rights", "setx only works in PowerShell", "The variable needs quotes to be seen"]
+answer = 1
+explain = "The current process keeps the environment block it started with."
+
+[[question]]
+track = "windows"
+gate = "C"
+prompt = "Which cmdlet actually registers a scheduled task with Task Scheduler?"
+options = ["Register-ScheduledTask", "New-ScheduledTask", "Start-ScheduledTask", "Set-ScheduledJob"]
+answer = 1
+explain = "New-ScheduledTask only builds a task object; Register-ScheduledTask stores it."
+
+[[question]]
+track = "windows"
+gate = "C"
+prompt = "In `icacls C:\\data /grant Staff:(OI)(CI)R`, what do `(OI)(CI)` mean?"
+options = ["The permission is inherited by files (object inherit) and subfolders (container inherit)", "Owner only and current item only", "The permission is denied rather than granted", "The grant applies only to existing items"]
+answer = 1
+explain = "OI and CI are inheritance flags; without them the grant applies to the folder alone."
+
+[[question]]
+track = "windows"
+gate = "B"
+prompt = "In Desired State Configuration, what does the Test step do?"
+options = ["Reports whether the machine already matches the desired state, without changing it", "Applies the configuration in a sandbox", "Runs the Pester tests of the resource", "Compiles the configuration to a MOF file"]
+answer = 1
+explain = "Get, Test and Set: Test decides whether Set must run, which makes configurations idempotent."
+
+[[question]]
+track = "windows"
+gate = "B"
+prompt = "Which registry value kind stores a list of strings?"
+options = ["REG_MULTI_SZ", "REG_EXPAND_SZ", "REG_SZ", "REG_BINARY"]
+answer = 1
+explain = "REG_MULTI_SZ holds a sequence of strings; REG_EXPAND_SZ is one string with %variables%."
+
+[[question]]
+track = "windows"
+gate = "A"
+prompt = "What does an application control policy in audit mode do?"
+options = ["Logs what would be blocked without blocking it", "Blocks everything not signed by Microsoft", "Deletes untrusted executables", "Applies only to administrators"]
+answer = 1
+explain = "Audit mode lets you collect events and refine the policy before enforcing it."
+
+[[question]]
+track = "windows"
+gate = "A"
+prompt = "Why prefer `Get-WinEvent -FilterXml` over piping all events to `Where-Object`?"
+options = ["The query runs in the event log service, so only matching events are read and sent", "Where-Object cannot read event properties", "FilterXml also clears the log afterwards", "Pipelines cannot carry event objects"]
+answer = 1
+explain = "Server side filtering avoids deserializing thousands of irrelevant events."
+
+[[question]]
+track = "admin"
+gate = "D"
+prompt = "A script works when you run it by hand but fails from cron. What is the most common cause?"
+options = ["cron runs it with a minimal environment and a short PATH", "cron cannot run shell scripts", "cron always runs as root", "cron ignores the shebang line"]
+answer = 1
+explain = "Set PATH and other variables explicitly in the script or the crontab."
+
+[[question]]
+track = "admin"
+gate = "D"
+prompt = "Which command shows the logs of the nginx service since the last boot?"
+options = ["journalctl -u nginx -b", "systemctl logs nginx", "tail /var/log/systemd/nginx", "dmesg nginx"]
+answer = 1
+explain = "-u selects the unit and -b limits the output to the current boot."
+
+[[question]]
+track = "admin"
+gate = "C"
+prompt = "What does `Persistent=true` do in a systemd timer?"
+options = ["Runs a missed job at the next start if the machine was off at the scheduled time", "Keeps the service running forever", "Saves the job's output to disk", "Makes the timer survive being disabled"]
+answer = 1
+explain = "systemd records the last run and catches up on missed calendar events."
+
+[[question]]
+track = "admin"
+gate = "C"
+prompt = "Why run `visudo -c -f file` before installing a sudoers drop in?"
+options = ["A syntax error in sudoers can lock everyone out of sudo", "sudo reads only files checked by visudo", "It sets the file's permissions", "It reloads the sudo daemon"]
+answer = 1
+explain = "sudo refuses to run with a broken sudoers file, so check the file before it goes live."
+
+[[question]]
+track = "admin"
+gate = "B"
+prompt = "What does `rsync --link-dest=../prev` do for files unchanged since the previous snapshot?"
+options = ["Hard links them to the previous snapshot instead of copying them", "Skips them, leaving them out of the new snapshot", "Creates symbolic links to them", "Compresses them"]
+answer = 1
+explain = "Each snapshot looks complete while unchanged files share disk blocks through hard links."
+
+[[question]]
+track = "admin"
+gate = "B"
+prompt = "What does `systemd-analyze security myapp.service` report?"
+options = ["An exposure score based on the sandboxing options the unit uses", "The open ports of the service", "Known vulnerabilities in its packages", "Whether the unit file has syntax errors"]
+answer = 1
+explain = "It lists each hardening setting and how much the unit's exposure depends on it."
+
+[[question]]
+track = "admin"
+gate = "A"
+prompt = "In disaster recovery planning, what does RTO measure?"
+options = ["How long it may take to restore service", "How much data may be lost", "How often backups run", "How long backups are kept"]
+answer = 1
+explain = "Recovery time objective is about duration; recovery point objective is about data loss."
+
+[[question]]
+track = "admin"
+gate = "A"
+prompt = "Why do configuration management tools separate plan from apply?"
+options = ["Changes can be reviewed before they touch hosts, and an empty plan proves the hosts converged", "Applying is faster without a plan", "Plans are needed to install the agent", "It is required by ssh"]
+answer = 1
+explain = "A plan is a dry run that shows the diff between desired and actual state."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "What does `ssh -J bastion host` do?"
+options = ["Connects to host through bastion used as a jump host", "Copies files from bastion to host", "Runs the command host on bastion", "Opens a SOCKS proxy on bastion"]
+answer = 1
+explain = "-J (ProxyJump) tunnels the connection to the target through the jump host."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "Which curl option makes it exit with an error on an HTTP 404?"
+options = ["--fail", "-L", "-I", "-s"]
+answer = 1
+explain = "By default curl succeeds whenever it received a response, whatever the status code."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "After `ssh -L 5433:db.internal:5432 bastion`, what can you do?"
+options = ["Connect to localhost:5433 to reach db.internal:5432 through bastion", "Connect to bastion:5433 from anywhere", "Reach your local port 5432 from db.internal", "Nothing until you also pass -R"]
+answer = 1
+explain = "-L forwards a local port through the ssh connection to a host and port seen from the server."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "Why do `ControlMaster auto` and `ControlPersist` speed up many ssh commands to one host?"
+options = ["Later commands reuse one already authenticated connection", "They compress all traffic", "They cache command output", "They skip host key checking"]
+answer = 1
+explain = "Multiplexing avoids a new TCP handshake, key exchange and authentication per command."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What does an ssh host certificate let clients do?"
+options = ["Trust every host key signed by the CA instead of accepting each key on first use", "Log in without any user key", "Encrypt traffic with a stronger cipher", "Skip the server's password policy"]
+answer = 1
+explain = "A @cert-authority line in known_hosts trusts any host certificate signed by that CA."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "An API answers with HTTP 429. What should a well behaved client do?"
+options = ["Wait, honoring Retry-After if present, then retry with backoff", "Retry immediately in a tight loop", "Treat it as success", "Switch to HTTP/1.0"]
+answer = 1
+explain = "429 means too many requests; retrying at once makes the throttling worse."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "What do rolling batches in an orchestration tool protect against?"
+options = ["A bad change taking down every host at once", "Slow ssh handshakes", "Hosts with different operating systems", "Lost output from parallel jobs"]
+answer = 1
+explain = "Changing a few hosts at a time and checking health lets you stop before the whole fleet is broken."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "In HTTP/1.1 chunked transfer encoding, what comes before each chunk's data?"
+options = ["The chunk size in hexadecimal, followed by CRLF", "The chunk size in decimal, followed by a space", "A Content-Length header", "A checksum of the chunk"]
+answer = 1
+explain = "A chunk of size zero ends the body, optionally followed by trailers."
+
+[[question]]
+track = "env"
+gate = "E"
+prompt = "Which key searches backwards through your command history in Bash?"
+options = ["Ctrl-R", "Ctrl-L", "Ctrl-H", "Ctrl-D"]
+answer = 1
+explain = "Ctrl-R starts an incremental reverse search; Ctrl-L clears the screen."
+
+[[question]]
+track = "env"
+gate = "E"
+prompt = "Where do you put an alias so that every new interactive Bash has it?"
+options = ["~/.bashrc", "~/.bash_history", "/etc/hosts", "~/.inputrc"]
+answer = 1
+explain = "Interactive non login shells read ~/.bashrc; .inputrc configures readline, not aliases."
+
+[[question]]
+track = "env"
+gate = "D"
+prompt = "`~/.bash_profile`, `~/.bash_login` and `~/.profile` all exist. Which of them does a Bash login shell read?"
+options = ["~/.bash_profile only", "All three, in that order", "~/.profile only", "~/.bash_login only"]
+answer = 1
+explain = "A login shell reads the first of ~/.bash_profile, ~/.bash_login and ~/.profile that exists, so most profiles source ~/.bashrc."
+
+[[question]]
+track = "env"
+gate = "D"
+prompt = "What does `HISTCONTROL=ignoreboth` do?"
+options = ["Skips commands that start with a space and consecutive duplicates", "Ignores both stdout and stderr in history", "Disables history for both login and non login shells", "Saves history from both terminals"]
+answer = 1
+explain = "ignoreboth is ignorespace plus ignoredups."
+
+[[question]]
+track = "env"
+gate = "C"
+prompt = "In a Bash completion function, which array do you fill with the candidates?"
+options = ["COMPREPLY", "COMP_WORDS", "BASH_COMPLETION", "COMPGEN"]
+answer = 1
+explain = "COMP_WORDS and COMP_CWORD describe the line; COMPREPLY returns the matches."
+
+[[question]]
+track = "env"
+gate = "C"
+prompt = "When does Bash run the commands in `PROMPT_COMMAND`?"
+options = ["Just before it prints each primary prompt", "After every command in a script", "Only when the shell starts", "When you press Tab"]
+answer = 1
+explain = "It is the usual hook for updating titles, history files and prompt state."
+
+[[question]]
+track = "env"
+gate = "B"
+prompt = "What does `bind -x '\"\\C-g\": my_fn'` do?"
+options = ["Runs the shell function my_fn on Ctrl-G, with the line available in READLINE_LINE", "Prints my_fn on the line when Ctrl-G is pressed", "Disables Ctrl-G", "Binds Ctrl-G to an external program named my_fn"]
+answer = 1
+explain = "bind -x runs a shell command and lets it read and change READLINE_LINE and READLINE_POINT."
+
+[[question]]
+track = "env"
+gate = "B"
+prompt = "Which kind of escape sequence sets the window title and creates hyperlinks?"
+options = ["OSC (operating system command)", "SGR (select graphic rendition)", "CSI cursor movement", "C0 control characters"]
+answer = 1
+explain = "OSC 0 and 2 set titles and OSC 8 marks hyperlinks; SGR handles colors and styles."
+
+[[question]]
+track = "env"
+gate = "A"
+prompt = "Why does a line editor need the display width of characters, not just their count?"
+options = ["Wide characters such as CJK and many emoji take two columns, so cursor positions break otherwise", "Terminals reject multibyte input", "Display width decides the history order", "Readline stores lines as UTF-16"]
+answer = 1
+explain = "Cursor math must use columns; combining marks take zero and wide characters two."
+
+[[question]]
+track = "env"
+gate = "A"
+prompt = "What does a terminal multiplexer create for each pane?"
+options = ["A pseudo terminal pair, with the pane's program on the slave side", "A new terminal emulator window", "A pipe for stdout only", "A separate user session"]
+answer = 1
+explain = "The multiplexer reads the master side and draws each pane into the real terminal."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "ShellCheck reports SC2086 on `rm $file`. What does it ask for?"
+options = ["Double quote the expansion to prevent splitting and globbing", "Use rm -f", "Replace rm with unlink", "Declare file with local"]
+answer = 1
+explain = "An unquoted $file is split on IFS and expanded as a glob before rm sees it."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "What does setting `PS4='+ ${BASH_SOURCE}:${LINENO}: '` change?"
+options = ["The prefix printed before each command traced by set -x", "The secondary prompt", "The prompt shown by select", "The format of error messages"]
+answer = 1
+explain = "PS4 is expanded for every xtrace line, so it can show file and line."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "In a Bats test, after `run mycmd`, where are the exit status and output?"
+options = ["$status and $output", "$? and $stdout", "$result and $text", "$RETVAL and $OUT"]
+answer = 1
+explain = "run captures the status and combined output, and also fills the lines array."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "What does `Should -Invoke Get-Date -Times 1 -Exactly` check in Pester?"
+options = ["That the mocked Get-Date was called exactly once", "That Get-Date returns 1", "That Get-Date exists", "That the test runs in under a second"]
+answer = 1
+explain = "Should -Invoke asserts on calls to a mock, here with an exact count."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "What does a mutation tester report as a surviving mutant?"
+options = ["A changed version of the code that no test detected", "A test that failed twice", "Code that is never executed", "A test that changes the code"]
+answer = 1
+explain = "Survivors show behavior your tests do not pin down."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "Why is `curl -s https://example.com/install.sh | sh` risky even if you trust the host?"
+options = ["A cut off download can run a partial script, and nothing verifies the content", "curl cannot follow redirects", "sh cannot read from a pipe", "The script runs twice"]
+answer = 1
+explain = "Download to a file, verify a checksum or signature, then run it."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "In taint analysis of shell scripts, what is a sink?"
+options = ["A place where data gains effect, such as eval, an rm argument or a command name", "The place where input enters the script", "A function that cleans input", "The end of a pipeline"]
+answer = 1
+explain = "Analysis tracks tainted sources to sinks unless a sanitizer is on the path."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "A differential tester found two shells disagreeing on a 500 line script. What should a minimizer produce?"
+options = ["The smallest script that still shows the disagreement", "A list of every line both shells ran", "A patch for one of the shells", "The longest common prefix of the outputs"]
+answer = 1
+explain = "Delta debugging removes parts while the disagreement persists."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "Why use the exec form `ENTRYPOINT [\"/app/run\"]` instead of the shell form?"
+options = ["The program runs as PID 1 and receives signals such as SIGTERM directly", "Exec form runs faster because it caches layers", "Shell form cannot read environment variables", "Exec form runs as root"]
+answer = 1
+explain = "In shell form, /bin/sh -c is PID 1 and may not forward signals to the program."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "In a Makefile, why does `cd build` on one recipe line not affect the next line?"
+options = ["Each recipe line runs in its own shell unless .ONESHELL is set", "make resets the directory after every target", "cd is not allowed in recipes", "The next line runs before the cd"]
+answer = 1
+explain = "Join the lines with && or a backslash, or enable .ONESHELL."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "What makes a provisioning script idempotent?"
+options = ["Running it again changes nothing once the system is in the desired state", "It runs only once and then deletes itself", "It always reinstalls everything", "It needs no root rights"]
+answer = 1
+explain = "Every step checks the current state before acting."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "In a blue green deployment, how do you roll back?"
+options = ["Switch traffic back to the previous environment, which is still running", "Restore the database from the last backup", "Rebuild the previous version from source", "Wait for the health checks to recover"]
+answer = 1
+explain = "Both versions run side by side, so rollback is a traffic switch."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What does a pull based deployment agent change compared with a CI job that pushes to hosts?"
+options = ["Each host fetches its desired state from git, so CI needs no credentials to the hosts", "Deployments no longer need git", "Hosts are rebuilt on every commit", "Rollbacks are impossible"]
+answer = 1
+explain = "The agent reconciles toward the repository and reports status back."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "Why do migration tools record checksums of applied migrations?"
+options = ["To detect a migration that was edited after it had been applied", "To compress the migration files", "To order migrations by content", "To speed up applying them"]
+answer = 1
+explain = "An applied migration must never change; a checksum mismatch stops the run."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Why must `cd` be built into the shell?"
+options = ["A child process cannot change its parent's working directory", "External programs cannot read directories", "cd needs root rights", "It is faster as a builtin"]
+answer = 1
+explain = "The working directory is per process, so only the shell itself can change its own."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Which system call does a shell use to make a pipe's read end the standard input of a child?"
+options = ["dup2", "pipe", "execve", "waitpid"]
+answer = 1
+explain = "pipe creates the descriptors; dup2 copies the read end onto descriptor 0 before exec."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "In POSIX order, which expansion runs after field splitting?"
+options = ["Pathname expansion", "Parameter expansion", "Command substitution", "Tilde expansion"]
+answer = 1
+explain = "Tilde, parameter, command and arithmetic expansion come first, then field splitting, pathname expansion and quote removal."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "Why must a job control shell call `tcsetpgrp`?"
+options = ["To make the job's process group the terminal's foreground group, so it gets keyboard input and signals", "To give the job a new PID", "To start the job in the background", "To set the job's priority"]
+answer = 1
+explain = "Only the foreground process group may read the terminal and receives Ctrl-C and Ctrl-Z."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "How does a shell find the end of a here document's body?"
+options = ["A line that consists only of the delimiter word, after tab stripping for <<-", "The next blank line", "The end of the command line", "A line starting with EOF"]
+answer = 1
+explain = "The delimiter is whatever word follows << and must appear alone on its line."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "What is the main benefit of compiling a shell's AST to bytecode?"
+options = ["Hot loops no longer re-walk and re-dispatch the tree, so they run faster", "Scripts no longer need parsing", "Expansions become unnecessary", "External commands start faster"]
+answer = 1
+explain = "Parsing is unchanged; the gain is cheaper repeated execution of the same code."
