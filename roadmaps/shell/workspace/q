@@ -1,0 +1,97 @@
+#!/bin/sh
+# q: helper for the shell workspace. POSIX sh, so it runs under dash and BusyBox too.
+#   ./q new <rank> <id> [sh|ps1|cmd]...   start a quest folder (default: sh)
+#   ./q check <rank> <id>                 lint and test a quest with every tool installed
+#   ./q shells <rank> <id> [script]       run a quest's script under every POSIX shell found
+#   ./q ls                                list quest folders
+# Set ROADMAPS to your clone of the roadmaps repository to copy the brief into NOTES.md.
+set -eu
+
+root=$(cd "$(dirname "$0")" && pwd)
+
+die() { printf 'q: %s\n' "$*" >&2; exit 1; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+quest_dir() {
+    [ $# -ge 2 ] || die "need <rank> <id>"
+    rank=$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]')
+    case $rank in E|D|C|B|A|S|N) ;; *) die "rank must be one of E D C B A S N" ;; esac
+    case $2 in *[!a-z0-9-]*|'') die "id must be lowercase letters, digits and hyphens" ;; esac
+    printf '%s/quests/%s/%s' "$root" "$rank" "$2"
+}
+
+from_template() { # <file> <dir> <id>
+    sed "s/@ID@/$3/g" "$root/templates/quest/$1" > "$2/$1"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case $cmd in
+new)
+    dir=$(quest_dir "$@")
+    id=$2
+    shift 2
+    [ -e "$dir" ] && die "already exists: $dir"
+    mkdir -p "$dir"
+    [ $# -gt 0 ] || set -- sh
+    for kind in "$@"; do
+        case $kind in
+            sh)  from_template main.sh "$dir" "$id"; from_template main.bats "$dir" "$id"; chmod +x "$dir/main.sh" ;;
+            ps1) from_template main.ps1 "$dir" "$id"; from_template main.Tests.ps1 "$dir" "$id" ;;
+            cmd) from_template main.cmd "$dir" "$id" ;;
+            *) die "unknown kind: $kind (use sh, ps1 or cmd)" ;;
+        esac
+    done
+    from_template NOTES.md "$dir" "$id"
+    if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+        { echo; echo '```text'; python3 "$ROADMAPS/system.py" show shell "$id"; echo '```'; } >> "$dir/NOTES.md" \
+            || echo "q: could not fetch the brief for $id" >&2
+    fi
+    echo "created $dir"
+    ;;
+check)
+    dir=$(quest_dir "$@")
+    [ -d "$dir" ] || die "no such quest: $dir"
+    failed=0
+    run() { printf '== %s\n' "$*"; "$@" || failed=1; }
+    set -- "$dir"/*.sh
+    if [ -e "$1" ]; then
+        if have shellcheck; then run shellcheck -x "$@"; else echo "skip: shellcheck not installed"; fi
+        if have shfmt; then run shfmt -d "$@"; else echo "skip: shfmt not installed"; fi
+    fi
+    set -- "$dir"/*.bats
+    if [ -e "$1" ]; then
+        if have bats; then run bats "$@"; else echo "skip: bats not installed"; fi
+    fi
+    set -- "$dir"/*.ps1
+    if [ -e "$1" ]; then
+        if have pwsh; then
+            run pwsh -NoProfile -Command "\$r = Invoke-ScriptAnalyzer -Path '$dir' -Settings '$root/PSScriptAnalyzerSettings.psd1'; \$r; if (\$r) { exit 1 }"
+            run pwsh -NoProfile -Command "\$c = New-PesterConfiguration; \$c.Run.Path = '$dir'; \$c.Run.Exit = \$true; Invoke-Pester -Configuration \$c"
+        else
+            echo "skip: pwsh not installed"
+        fi
+    fi
+    [ "$failed" -eq 0 ] || die "check failed for $dir"
+    echo "all checks passed"
+    ;;
+shells)
+    dir=$(quest_dir "$@")
+    script=$dir/${3:-main.sh}
+    [ -f "$script" ] || die "no such script: $script"
+    for sh in dash bash ksh mksh zsh yash busybox; do
+        have "$sh" || continue
+        case $sh in busybox) set -- busybox ash ;; zsh) set -- zsh --emulate sh ;; *) set -- "$sh" ;; esac
+        if out=$("$@" "$script" 2>&1); then status=ok; else status="failed ($?)"; fi
+        printf '%-8s %s\n' "$sh" "$status"
+        [ "$status" = ok ] || printf '%s\n' "$out" | sed 's/^/    /'
+    done
+    ;;
+ls)
+    find "$root/quests" -mindepth 2 -maxdepth 2 -type d | sed "s|$root/||" | sort
+    ;;
+*)
+    sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac
