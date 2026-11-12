@@ -1,3 +1,1064 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint nrdb` to see which gates still need questions.
+# The CLI shuffles options and adds "I don't know".
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+echo '[{"name":"a","age":31},{"name":"b","age":20}]' | jq '.[] | select(.age > 30) | .name'
+'''
+options = ["\"a\"", "[\"a\"]", "{\"name\":\"a\"}", "\"a\" then \"b\""]
+answer = 1
+explain = "select keeps only elements with age over 30, then .name prints that string."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Replicas copy writes asynchronously. A client writes x = 2 to replica A, then at once reads x from replica B and gets 1. What is this?"
+options = ["Data corruption on replica B", "A deadlock between replicas", "A lost write", "A stale read that eventual consistency allows"]
+answer = 4
+explain = "B has not received the write yet; it will converge later."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "Keys are placed with hash mod N. About what share of keys move when N goes from 4 to 5?"
+options = ["About 20%", "About 50%", "About 80%", "None"]
+answer = 3
+explain = "A key stays only when h mod 4 equals h mod 5, which holds for 4 of every 20 hash values."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "A client retries a timed out 'create order' request. What reliably prevents a duplicate order?"
+options = ["A longer client timeout", "A client generated idempotency key that the store checks for uniqueness", "Server generated UUIDv4 order ids", "Retrying only twice"]
+answer = 2
+explain = "The same key on the retry lets the store recognize the request it already applied."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "Which model guarantees that once a write completes, every later read by any client sees it?"
+options = ["Causal consistency", "Linearizability", "Read your writes", "Eventual consistency"]
+answer = 2
+explain = "Linearizability orders operations by real time across all clients; read your writes covers only the writer."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "Under PACELC, a store that serves reads from the nearest replica during normal operation to keep latency low is choosing:"
+options = ["Latency over consistency when there is no partition", "Availability over consistency during a partition", "Consistency over latency", "Partition tolerance over availability"]
+answer = 1
+explain = "The else branch of PACELC is the trade between latency and consistency without a partition."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "A Jepsen test of a single leader store with asynchronous replication finds acknowledged writes missing after a partition heals. Most likely cause?"
+options = ["Followers had fsync disabled", "Client clock skew", "The client used a connection pool", "The old leader acknowledged writes it never replicated, and they were rolled back after a new leader won"]
+answer = 4
+explain = "Acknowledging before a majority has the write lets a failover discard it."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "While moving a live dataset between stores with dual writes, what shows the new store is correct before you switch reads?"
+options = ["A row count at the end of the backfill", "No errors in the new store's logs", "A verifier that continuously compares records on both sides", "Running the backfill twice"]
+answer = 3
+explain = "Only record level comparison catches missed, stale or mangled writes."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "In a proof of concept for a new store, what should you test first?"
+options = ["The vendor's published benchmark", "The simplest create and read path", "Your product's hardest access patterns and failure modes", "The admin interface"]
+answer = 3
+explain = "The risky parts decide whether the store fits; easy paths work everywhere."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "A three region deployment must survive losing any one region with no data loss. What must a write have before it is acknowledged?"
+options = ["A durable copy in the local region", "Durable copies in at least two regions", "An entry in a cross region cache", "A copy in the client"]
+answer = 2
+explain = "If one region is lost, another region must still hold every acknowledged write."
+
+[[question]]
+track = "doc"
+gate = "E"
+prompt = "Which documents does this query match?"
+code = '''
+db.books.find({ tags: "sci-fi" })
+'''
+options = ["Documents whose tags array contains \"sci-fi\", or whose tags field equals \"sci-fi\"", "Only documents whose tags is exactly [\"sci-fi\"]", "None: arrays need $elemMatch", "Only documents where tags is a string"]
+answer = 1
+explain = "Equality on an array field matches if any element is equal."
+
+[[question]]
+track = "doc"
+gate = "E"
+prompt = "No document has _id 1. What does this do?"
+code = '''
+db.c.updateOne({ _id: 1 }, { $inc: { views: 1 } }, { upsert: true })
+'''
+options = ["Nothing", "Throws an error", "Inserts { _id: 1, views: 0 }", "Inserts { _id: 1, views: 1 }"]
+answer = 4
+explain = "An upsert inserts a document built from the filter and then applies the update."
+
+[[question]]
+track = "doc"
+gate = "D"
+prompt = "The query filters status: \"A\" and qty > 10 and sorts by date. Which index follows the Equality, Sort, Range rule?"
+options = ["{ status: 1, qty: 1, date: 1 }", "{ qty: 1, status: 1, date: 1 }", "{ date: 1, qty: 1, status: 1 }", "{ status: 1, date: 1, qty: 1 }"]
+answer = 4
+explain = "Equality fields first, then the sort, then the range avoids an in memory sort."
+
+[[question]]
+track = "doc"
+gate = "D"
+prompt = "In explain('executionStats'), what shows that a query was covered by an index?"
+options = ["The stage is COLLSCAN", "nReturned is 0", "totalDocsExamined is 0", "indexBounds is empty"]
+answer = 3
+explain = "A covered query answers from index keys without fetching documents."
+
+[[question]]
+track = "doc"
+gate = "C"
+prompt = "With w: 1, a primary acknowledges a write, then loses an election before replicating it. What happens when it rejoins?"
+options = ["It is copied to the new primary", "The write is rolled back and saved to rollback files", "The set refuses to elect anyone", "It stays on that node only"]
+answer = 2
+explain = "The rejoining node rolls back operations the new primary never had."
+
+[[question]]
+track = "doc"
+gate = "C"
+prompt = "A change stream consumer must restart without missing events. What should it store?"
+options = ["The resume token of the last processed event", "The wall clock time of its last poll", "The _id of the last changed document", "The oplog size"]
+answer = 1
+explain = "Resuming after a token restarts the stream exactly after that event."
+
+[[question]]
+track = "doc"
+gate = "B"
+prompt = "Which shard key sends every new insert to the same shard?"
+options = ["A monotonically increasing key such as an ObjectId", "A hashed _id", "A compound key starting with a high cardinality customer id", "A hashed timestamp"]
+answer = 1
+explain = "Increasing values always land in the last chunk's range."
+
+[[question]]
+track = "doc"
+gate = "B"
+prompt = "In WiredTiger, what makes a write durable before the next checkpoint?"
+options = ["The cache", "Block compression", "The query plan cache", "The journal, a write ahead log"]
+answer = 4
+explain = "Checkpoints happen periodically; the journal covers writes in between."
+
+[[question]]
+track = "doc"
+gate = "A"
+prompt = "With read preference nearest, how does a driver choose among eligible members?"
+options = ["Always the single lowest latency member", "Always the primary", "At random among those within the latency window of the fastest one", "Round robin over all members"]
+answer = 3
+explain = "Server selection keeps members within localThresholdMS of the fastest, then picks randomly."
+
+[[question]]
+track = "doc"
+gate = "A"
+prompt = "You remove a shard with removeShard. What else is needed for databases whose primary shard it is?"
+options = ["Nothing, the balancer moves everything", "Move their unsharded data off it, for example with movePrimary", "Drop those databases", "Reshard every collection"]
+answer = 2
+explain = "The balancer drains sharded chunks only; unsharded collections stay on the primary shard."
+
+[[question]]
+track = "kv"
+gate = "E"
+prompt = "What does the last command return?"
+code = '''
+SET counter 10
+INCR counter
+GET counter
+'''
+options = ["\"10\"", "\"11\"", "(integer) 1", "(error) value is not an integer"]
+answer = 2
+explain = "INCR turned 10 into 11 and GET returns it as a string."
+
+[[question]]
+track = "kv"
+gate = "E"
+prompt = "A key has 100 seconds left to live. You run SET key newvalue without options. What does TTL key return now?"
+options = ["-1", "About 100", "-2", "0"]
+answer = 1
+explain = "A plain SET clears the expiry; -1 means the key exists without one."
+
+[[question]]
+track = "kv"
+gate = "D"
+prompt = "Inside MULTI, the INCR fails at EXEC time because the value is not a number. What happens to SET b 2?"
+code = '''
+MULTI
+SET a 1
+INCR textkey
+SET b 2
+EXEC
+'''
+options = ["It is rolled back", "Nothing runs at all", "EXEC returns before running anything", "It still runs; Redis transactions do not roll back"]
+answer = 4
+explain = "Run time errors in a transaction affect only the failing command."
+
+[[question]]
+track = "kv"
+gate = "D"
+prompt = "Memory is at maxmemory with policy noeviction. What does a new SET return?"
+options = ["OK, after evicting the oldest key", "OK, the limit is only a hint", "An OOM error", "It blocks until memory frees"]
+answer = 3
+explain = "noeviction refuses writes that need memory."
+
+[[question]]
+track = "kv"
+gate = "C"
+prompt = "Why release a lock with a Lua script that checks the token, instead of GET then DEL from the client?"
+options = ["DEL cannot delete keys that have a TTL", "Lua scripts bypass ACLs", "Between GET and DEL the lock can expire and be taken by another client, whose lock would then be deleted", "GET cannot read lock values"]
+answer = 3
+explain = "The check and delete must be one atomic step."
+
+[[question]]
+track = "kv"
+gate = "C"
+prompt = "In Redis Cluster, why does MSET {u1}:a 1 {u1}:b 2 work while MSET a 1 b 2 may fail?"
+options = ["MSET needs braces in cluster mode", "The hash tag puts both keys in one slot; plain keys may hash to different slots", "Braces start a transaction", "Keys without braces are read only"]
+answer = 2
+explain = "Multi key commands need all keys in one slot, or CROSSSLOT is returned."
+
+[[question]]
+track = "kv"
+gate = "B"
+prompt = "Memory rises during BGSAVE on a busy server. Why?"
+options = ["Copy on write duplicates pages the parent changes while the child writes the snapshot", "The RDB file is read back into memory", "Expiry pauses during saves", "Clients are buffered to disk"]
+answer = 1
+explain = "Fork shares pages until one side writes them."
+
+[[question]]
+track = "kv"
+gate = "B"
+prompt = "A cluster client receives -ASK 3999 10.0.0.2:6379. What should it do?"
+options = ["Update its slot map and retry", "Retry the same node later", "Return the error to the caller", "Send ASKING then the command to 10.0.0.2 for this request only, without updating its slot map"]
+answer = 4
+explain = "ASK is a one time redirect during slot migration; MOVED is permanent."
+
+[[question]]
+track = "kv"
+gate = "A"
+prompt = "You plan a billion small keys. Which change cuts per key memory the most?"
+options = ["Use longer descriptive key names", "Enable AOF", "Spread keys over numbered databases", "Group values into small hashes so they use the compact listpack encoding"]
+answer = 4
+explain = "Each top level key carries dictionary and object overhead that small hashes avoid."
+
+[[question]]
+track = "kv"
+gate = "A"
+prompt = "A GCRA rate limiter stores what per key?"
+options = ["A list of request timestamps", "A sorted set of tokens", "One theoretical arrival time", "A request log per window"]
+answer = 3
+explain = "GCRA needs a single timestamp, which is why it is cheap and atomic in Lua."
+
+[[question]]
+track = "wide"
+gate = "E"
+prompt = "After these two statements, what is in the table?"
+code = '''
+INSERT INTO users (id, name) VALUES (1, 'a');
+INSERT INTO users (id, name) VALUES (1, 'b');
+'''
+options = ["An error on the second insert", "One row with name 'b'", "Two rows", "One row with name 'a'"]
+answer = 2
+explain = "INSERT is an upsert in CQL: the second write overwrites the first."
+
+[[question]]
+track = "wide"
+gate = "E"
+prompt = "Why is WHERE on a non key column rejected unless you add ALLOW FILTERING?"
+options = ["It cannot be answered from a partition lookup and would scan every partition", "Non key columns cannot appear in SELECT", "Only clustering columns can be compared", "The column needs a counter type"]
+answer = 1
+explain = "Cassandra refuses unbounded scans by default."
+
+[[question]]
+track = "wide"
+gate = "D"
+prompt = "The table has PRIMARY KEY ((sensor, day), ts). Which WHERE clause needs no ALLOW FILTERING?"
+options = ["sensor = 's1' AND day = '2024-01-01' AND ts > '2024-01-01 12:00'", "sensor = 's1' AND ts > '2024-01-01 12:00'", "day = '2024-01-01'", "ts > '2024-01-01 12:00'"]
+answer = 1
+explain = "The full partition key is required; then the clustering column may take a range."
+
+[[question]]
+track = "wide"
+gate = "D"
+prompt = "What does a logged batch across several partitions guarantee?"
+options = ["Isolation and atomicity like a SQL transaction", "Faster bulk loading", "Nothing beyond single statements", "All statements eventually apply, without isolation"]
+answer = 4
+explain = "The batch log replays the batch, but readers can see it partly applied."
+
+[[question]]
+track = "wide"
+gate = "C"
+prompt = "Replication factor 3, one node down. Which consistency level for both reads and writes still gives read your writes?"
+options = ["ONE", "ALL", "QUORUM", "ANY"]
+answer = 3
+explain = "Two of three replicas are up, and 2 + 2 > 3 so reads overlap writes."
+
+[[question]]
+track = "wide"
+gate = "C"
+prompt = "Why do many deletes inside one partition slow its reads down?"
+options = ["Deletes lock the partition", "Reads must scan tombstones until gc_grace_seconds passes and compaction drops them", "Deleted rows move to a hidden table", "Each read triggers a repair"]
+answer = 2
+explain = "Tombstones are data the read path must merge and skip."
+
+[[question]]
+track = "wide"
+gate = "B"
+prompt = "Which compaction strategy gives the lowest read amplification for update heavy point reads?"
+options = ["SizeTieredCompactionStrategy", "LeveledCompactionStrategy", "TimeWindowCompactionStrategy", "No compaction"]
+answer = 2
+explain = "Leveled keeps each row in few SSTables at the cost of more rewriting."
+
+[[question]]
+track = "wide"
+gate = "B"
+prompt = "Which DynamoDB concept corresponds to a Cassandra clustering column?"
+options = ["The sort key", "The partition key", "A global secondary index", "A projection"]
+answer = 1
+explain = "Both order items within one partition."
+
+[[question]]
+track = "wide"
+gate = "A"
+prompt = "What makes a DynamoDB index sparse?"
+options = ["It has fewer partitions", "It uses on demand capacity", "It projects only keys", "Only items that carry the index key attributes appear in it"]
+answer = 4
+explain = "Items without the attribute are left out, so the index acts as a filter."
+
+[[question]]
+track = "wide"
+gate = "A"
+prompt = "After adding a new datacenter to a Cassandra cluster, how do its nodes get the existing data?"
+options = ["Hinted handoff", "Read repair alone", "nodetool rebuild, streaming from an existing datacenter", "nodetool cleanup"]
+answer = 3
+explain = "New datacenter nodes join empty and stream with rebuild."
+
+[[question]]
+track = "search"
+gate = "E"
+prompt = "title is text with a title.keyword sub field. A document has title \"Star Wars\". Which query matches it?"
+options = ["term on title with \"Star Wars\"", "term on title.keyword with \"star wars\"", "term on title.keyword with \"Star Wars\"", "term on title with \"Star\""]
+answer = 3
+explain = "term is not analyzed; keyword stores the exact string, text stores lowercase tokens."
+
+[[question]]
+track = "search"
+gate = "E"
+prompt = "What does an inverted index map?"
+options = ["Each document to its fields", "Each term to the documents that contain it", "Each document id to a disk offset", "Each field to its type"]
+answer = 2
+explain = "That map is what makes full text lookup fast."
+
+[[question]]
+track = "search"
+gate = "D"
+prompt = "Why put a clause in filter rather than must?"
+options = ["It does not affect scores and can be cached", "keyword fields require it", "It makes the clause optional", "It boosts matching documents"]
+answer = 1
+explain = "Filter context answers yes or no only."
+
+[[question]]
+track = "search"
+gate = "D"
+prompt = "Autocomplete uses an edge n-gram analyzer at index time. Why a plain analyzer at search time?"
+options = ["Edge n-grams are not allowed at search time", "Search and index analyzers must differ", "It speeds up indexing", "Otherwise the query is cut into n-grams too and matches far too much"]
+answer = 4
+explain = "Only the indexed side needs the prefixes."
+
+[[question]]
+track = "search"
+gate = "C"
+prompt = "Variants [{color: red, size: S}, {color: blue, size: M}] are mapped as object. A query for color red AND size M matches the product. Why?"
+options = ["bool must means OR", "keyword fields ignore case", "Dynamic mapping is on", "Object arrays are flattened, so values lose their pairing; nested keeps them together"]
+answer = 4
+explain = "Flattening gives color: [red, blue] and size: [S, M]."
+
+[[question]]
+track = "search"
+gate = "C"
+prompt = "A terms aggregation returns sum_other_doc_count: 5000. What is it?"
+options = ["Documents missing the field", "The error bound of the counts", "Documents in buckets left out by the size limit", "Documents rejected by filters"]
+answer = 3
+explain = "Only the top buckets are returned; the rest are summed here."
+
+[[question]]
+track = "search"
+gate = "B"
+prompt = "A document was just indexed. GET by id returns it, but a search does not. Why?"
+options = ["The index is read only", "Searches see only refreshed segments; GET is realtime", "The analyzer failed", "Replicas are out of sync"]
+answer = 2
+explain = "Refresh, by default each second, makes new segments searchable."
+
+[[question]]
+track = "search"
+gate = "B"
+prompt = "Raising num_candidates in a kNN search usually:"
+options = ["Raises recall and latency", "Lowers recall", "Changes how many hits are returned", "Has no effect on HNSW"]
+answer = 1
+explain = "More candidates per shard means a wider graph search."
+
+[[question]]
+track = "search"
+gate = "A"
+prompt = "Where should a lifecycle policy move month old logs that are rarely searched?"
+options = ["To warm or cold tier nodes on cheaper hardware", "To hot nodes", "To coordinating only nodes", "To master nodes"]
+answer = 1
+explain = "Data tiers match hardware cost to access frequency."
+
+[[question]]
+track = "search"
+gate = "A"
+prompt = "Reciprocal rank fusion combines lexical and vector results by:"
+options = ["Averaging raw scores", "Taking the maximum score", "Multiplying BM25 by cosine similarity", "Summing 1 / (k + rank) for each document across the lists"]
+answer = 4
+explain = "Ranks are comparable across retrievers; raw scores are not."
+
+[[question]]
+track = "graph"
+gate = "E"
+prompt = "How many Ann nodes exist after running this twice on an empty database?"
+code = '''
+MERGE (p:Person {name: 'Ann'})
+'''
+options = ["2", "0", "1", "An error is raised"]
+answer = 3
+explain = "MERGE matches the existing pattern on the second run."
+
+[[question]]
+track = "graph"
+gate = "E"
+prompt = "What does this return?"
+code = '''
+MATCH (a:Person)-[:KNOWS]->(b) RETURN b
+'''
+options = ["Persons who know nobody", "Nodes that some Person KNOWS, following the arrow", "Every KNOWS relationship", "Nodes connected in either direction"]
+answer = 2
+explain = "The pattern is directed from a to b."
+
+[[question]]
+track = "graph"
+gate = "D"
+prompt = "Why is a pattern like -[:ROUTE*]-> without an upper bound risky?"
+options = ["It is a syntax error", "The number of paths can explode on a large graph", "It only follows one hop", "It ignores the relationship type"]
+answer = 2
+explain = "Unbounded expansion enumerates paths, which grow exponentially."
+
+[[question]]
+track = "graph"
+gate = "D"
+prompt = "OPTIONAL MATCH behaves like:"
+options = ["A left outer join, with nulls where the pattern is missing", "An inner join", "A UNION", "A WHERE filter"]
+answer = 1
+explain = "Rows without a match are kept."
+
+[[question]]
+track = "graph"
+gate = "C"
+prompt = "Which algorithm finds groups of densely connected nodes?"
+options = ["PageRank", "Dijkstra", "Degree centrality", "Louvain"]
+answer = 4
+explain = "Louvain optimizes modularity to detect communities."
+
+[[question]]
+track = "graph"
+gate = "C"
+prompt = "A Cypher plan contains an Eager operator. What does it mean?"
+options = ["An index seek is used", "The query runs in parallel", "All rows are materialized before the next step to avoid read and write conflicts, costing memory", "The plan was cached"]
+answer = 3
+explain = "Eager breaks streaming and is a common cause of memory blowups in writes."
+
+[[question]]
+track = "graph"
+gate = "B"
+prompt = "Index free adjacency means:"
+options = ["No indexes may be created", "Relationships live in a join table", "Node records point straight to their relationships, so a hop needs no index lookup", "Adjacency is computed from properties at query time"]
+answer = 3
+explain = "Traversal cost depends on edges visited, not total graph size."
+
+[[question]]
+track = "graph"
+gate = "B"
+prompt = "How does latency grow with hop count for joins versus a native graph store?"
+options = ["Both stay constant", "Joins grow much faster since each hop is a join over large indexes; native traversal grows with edges visited", "The native store grows faster", "They grow identically"]
+answer = 2
+explain = "This gap is what graph stores are for."
+
+[[question]]
+track = "graph"
+gate = "A"
+prompt = "When splitting a graph across partitions, which measure matters most for traversal cost?"
+options = ["The number of edges cut between partitions", "The number of labels", "Average property size", "Node id ranges"]
+answer = 1
+explain = "Each cut edge followed is a network hop."
+
+[[question]]
+track = "graph"
+gate = "A"
+prompt = "Compressed sparse row stores adjacency as:"
+options = ["A hash map per node", "A dense adjacency matrix", "A linked list per relationship", "An offsets array per node into one array of neighbour ids"]
+answer = 4
+explain = "Neighbours of node i are ids[offsets[i]..offsets[i+1]]."
+
+[[question]]
+track = "ts"
+gate = "E"
+prompt = "A metric only goes up and resets to zero when the process restarts. What type is it?"
+options = ["Gauge", "Histogram", "Summary", "Counter"]
+answer = 4
+explain = "Counters are monotonic apart from resets."
+
+[[question]]
+track = "ts"
+gate = "E"
+prompt = "Which selector matches series of http_requests_total whose status label starts with 5?"
+options = ["http_requests_total{status=\"5*\"}", "http_requests_total{status!~\"5..\"}", "http_requests_total{status=~\"5..\"}", "http_requests_total{status==\"5xx\"}"]
+answer = 3
+explain = "=~ is a regex match; = is exact."
+
+[[question]]
+track = "ts"
+gate = "D"
+prompt = "Why rate each counter series before summing, not sum the raw counters first?"
+options = ["sum cannot take counters", "Summing raw counters hides resets, so the rate comes out wrong", "rate needs a gauge", "There is no difference"]
+answer = 2
+explain = "rate detects a reset per series; a sum mixes them."
+
+[[question]]
+track = "ts"
+gate = "D"
+prompt = "What does adding a user_id label to a request counter do?"
+options = ["Creates one series per user, multiplying series count and memory", "Nothing, labels are free", "Aggregates users automatically", "Drops samples"]
+answer = 1
+explain = "Every distinct label set is a new series."
+
+[[question]]
+track = "ts"
+gate = "C"
+prompt = "A multi window burn rate alert for a 99.9% SLO fires when:"
+options = ["The error budget is burning fast over both a long and a short window", "Any single request fails", "p99 latency rises", "The monthly SLO is already broken"]
+answer = 1
+explain = "The long window gives significance and the short one quick reset."
+
+[[question]]
+track = "ts"
+gate = "C"
+prompt = "In the Gorilla scheme, timestamps are encoded with:"
+options = ["XOR with the previous value", "Run length of labels", "Dictionary encoding", "Delta of delta encoding"]
+answer = 4
+explain = "Regular scrape intervals make the delta of deltas mostly zero; values use XOR."
+
+[[question]]
+track = "ts"
+gate = "B"
+prompt = "How does the TSDB find series matching {job=\"api\", status!=\"200\"}?"
+options = ["Scan all chunks", "Hash the full label set", "Take the postings for job=\"api\" and subtract the postings for status=\"200\"", "Walk a B tree of values"]
+answer = 3
+explain = "Label matching is set algebra on sorted postings lists."
+
+[[question]]
+track = "ts"
+gate = "B"
+prompt = "Why drop a noisy label with metric_relabel_configs rather than relabel_configs?"
+options = ["They are aliases", "relabel_configs act on targets before the scrape; metric_relabel_configs act on scraped samples", "relabel_configs cannot drop anything", "metric_relabel_configs run in Alertmanager"]
+answer = 2
+explain = "Labels on individual series exist only after scraping."
+
+[[question]]
+track = "ts"
+gate = "A"
+prompt = "When does this alert expression fire?"
+code = '''
+predict_linear(node_filesystem_avail_bytes[6h], 4 * 3600) < 0
+'''
+options = ["When free space fell by 4 percent", "When a linear fit over the last 6 hours predicts free space below zero within 4 hours", "When the disk was full 4 hours ago", "When free space falls faster than 6 bytes per second"]
+answer = 2
+explain = "predict_linear extrapolates the range by the given seconds."
+
+[[question]]
+track = "ts"
+gate = "A"
+prompt = "Enabling out of order ingestion lets the TSDB:"
+options = ["Accept samples older than a series' newest sample, within a configured window", "Reorder labels", "Merge two Prometheus servers", "Skip the WAL"]
+answer = 1
+explain = "Late samples go to a separate head and are merged at compaction."
+
+[[question]]
+track = "obj"
+gate = "E"
+prompt = "A bucket holds a/b.txt and a/c/d.txt. What does a list with prefix a/ and delimiter / return?"
+options = ["Both objects", "Only a/c/d.txt", "A folder object named a/", "Object a/b.txt and common prefix a/c/"]
+answer = 4
+explain = "The delimiter rolls deeper keys up into common prefixes."
+
+[[question]]
+track = "obj"
+gate = "E"
+prompt = "For a single part upload without special encryption, the ETag usually equals:"
+options = ["A hash of the key", "The version id", "The MD5 of the content", "The upload time"]
+answer = 3
+explain = "Multipart and some encrypted uploads use other ETags."
+
+[[question]]
+track = "obj"
+gate = "D"
+prompt = "A multipart upload was started but never completed. What remains?"
+options = ["Nothing", "A zero byte object", "Uploaded parts that cost storage until aborted or expired by a lifecycle rule", "A delete marker"]
+answer = 3
+explain = "Incomplete uploads are invisible in normal listings but still stored."
+
+[[question]]
+track = "obj"
+gate = "D"
+prompt = "In a versioned bucket, what does DELETE without a version id do?"
+options = ["Deletes every version", "Adds a delete marker; older versions remain", "Fails", "Deletes only the newest version"]
+answer = 2
+explain = "Removing the marker brings the object back."
+
+[[question]]
+track = "obj"
+gate = "C"
+prompt = "Two clients PUT the same new key with If-None-Match: * at once. What happens?"
+options = ["One succeeds and the other fails with a precondition or conflict error", "Both succeed and the last write wins", "Both fail", "The server merges them"]
+answer = 1
+explain = "Create only writes give a compare and swap on absence."
+
+[[question]]
+track = "obj"
+gate = "C"
+prompt = "Logs are stored as Parquet under date=YYYY-MM-DD/ prefixes. A query filters on one date. What can DuckDB do?"
+options = ["Read all files and then filter", "Use an index file in the bucket", "Read only the first file", "Skip files in every other partition"]
+answer = 4
+explain = "Hive style partition pruning works from the paths alone."
+
+[[question]]
+track = "obj"
+gate = "B"
+prompt = "Reed Solomon with 4 data and 2 parity shards survives how many lost shards, at what storage overhead?"
+options = ["1 lost shard, 50% extra", "2 lost shards, 200% extra", "4 lost shards, 33% extra", "2 lost shards, 50% extra"]
+answer = 4
+explain = "Any 4 of the 6 shards rebuild the data; 2 parity over 4 data is 50%."
+
+[[question]]
+track = "obj"
+gate = "B"
+prompt = "How do table formats such as Iceberg commit atomically on object storage?"
+options = ["By locking the bucket", "By renaming directories", "By swapping a pointer to new metadata through a catalog or a conditional write", "By writing all files in one PUT"]
+answer = 3
+explain = "Data files are immutable; only the metadata pointer changes."
+
+[[question]]
+track = "obj"
+gate = "A"
+prompt = "Why does content defined chunking deduplicate better than fixed size chunks?"
+options = ["Its chunks are always smaller", "Boundaries follow the content, so an insertion changes only nearby chunks", "It compresses each chunk", "It uses MD5"]
+answer = 2
+explain = "Fixed chunks shift every boundary after an insertion."
+
+[[question]]
+track = "obj"
+gate = "A"
+prompt = "Two writers race to update an LSM manifest on S3 with If-Match on its ETag. What prevents corruption?"
+options = ["Only the writer whose ETag still matches wins; the other must re-read and retry or stop", "S3 locks the object", "Last write wins is safe here", "Versioning merges them"]
+answer = 1
+explain = "The conditional write is the fencing mechanism."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "A store appends key,value lines and finds a key by scanning for its last line. How does lookup time grow?"
+options = ["Linearly with the number of writes", "It stays constant", "Logarithmically", "With the number of distinct keys only"]
+answer = 1
+explain = "Every lookup reads the whole log."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "Without fsync, what can a power cut lose after write() returned?"
+options = ["Nothing, write() is durable", "Only the file name", "Only metadata", "Data still in the operating system's page cache"]
+answer = 4
+explain = "write() copies to the page cache; fsync forces it to the device."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "What does a Bitcask style engine keep in memory?"
+options = ["Every value", "A sparse sample of sorted keys", "A hash map from every key to its file and offset", "Nothing"]
+answer = 3
+explain = "Lookups cost one seek, but all keys must fit in memory."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "Why write a tombstone instead of removing a key in place?"
+options = ["Deletes are faster that way", "The log is append only; the tombstone hides older values until compaction", "To allow undelete", "It saves space immediately"]
+answer = 2
+explain = "Old values in older segments must be masked."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "A Bloom filter answers 'not present'. How sure is that?"
+options = ["Probably: false negatives happen", "Certain: there are no false negatives", "50%", "It depends on bits per key"]
+answer = 2
+explain = "Only 'maybe present' can be wrong."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "In what order does an LSM point lookup search?"
+options = ["Memtable, immutable memtables, then SSTables from newest to oldest", "Oldest SSTable first", "SSTables only", "In random order"]
+answer = 1
+explain = "The newest version of a key wins, so search stops at the first hit."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "Compared with size tiered compaction, leveled compaction usually has:"
+options = ["Lower write and read amplification", "Higher space amplification", "The same amplification", "Higher write amplification, lower read and space amplification"]
+answer = 4
+explain = "Leveled rewrites data more often to keep levels non overlapping."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "Group commit improves write throughput by:"
+options = ["Skipping fsync", "Compressing the WAL", "Letting several writers share one fsync", "Writing to several disks"]
+answer = 3
+explain = "fsync latency is paid once per batch instead of once per write."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "Separating values from keys, as in WiscKey, mainly reduces:"
+options = ["Read latency for tiny values", "Bloom filter memory", "Write amplification with large values", "WAL size"]
+answer = 3
+explain = "Compaction moves small pointers instead of large values."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "An optimistic transaction on an LSM detects conflicts how?"
+options = ["It locks every key it reads", "At commit, it checks whether another transaction changed any key it wrote after its snapshot", "It runs two phase commit", "It compares block checksums"]
+answer = 2
+explain = "Sequence numbers newer than the snapshot reveal the conflict."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "N = 3, W = 2, R = 2 with strict quorums. Which is true?"
+options = ["Every read quorum overlaps every write quorum, so a read reaches a replica with the latest acknowledged write", "Writes survive two failures", "Reads need all replicas", "It is linearizable in every case"]
+answer = 1
+explain = "R + W > N forces overlap."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "Last write wins across two nodes whose clocks are skewed can:"
+options = ["Deadlock", "Duplicate writes", "Refuse writes", "Silently discard a write that happened later in real time"]
+answer = 4
+explain = "A fast clock stamps an earlier write with a later time."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "How are the vector clocks [2,1,0] and [1,2,0] related?"
+options = ["The first happened before the second", "The second happened before the first", "Equal", "Concurrent"]
+answer = 4
+explain = "Each is larger in one entry, so neither dominates."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "A node joins a consistent hash ring of N nodes with many virtual nodes each. About what share of keys moves?"
+options = ["About half", "All keys", "About 1 / (N + 1)", "None"]
+answer = 3
+explain = "The new node takes a fair share from the others."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "When may a Raft leader mark a log entry committed?"
+options = ["When it is on the leader's disk", "When it is stored on a majority and is from the leader's current term; earlier entries commit with it", "When every follower has it", "When the client acknowledges it"]
+answer = 2
+explain = "Counting replicas of old term entries alone is unsafe."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "Why are Raft election timeouts randomized?"
+options = ["To make split votes unlikely", "To balance load across nodes", "To detect clock skew", "To elect the fastest node"]
+answer = 1
+explain = "Candidates rarely time out together."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "How does Percolator commit a transaction?"
+options = ["Prewrite locks on every key with one primary lock, commit the primary, then the secondaries", "Take a global mutex", "Run one Raft group across all keys", "Last write wins on each key"]
+answer = 1
+explain = "The primary lock is the single commit point that recovery consults."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "A TLA+ model checker reports a counterexample. What is it?"
+options = ["A proof that the spec is correct", "A compiled binary", "A performance profile", "A sequence of states that violates a stated property"]
+answer = 4
+explain = "The trace shows exactly how the bug happens."
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "Before designing a schema for a non relational store, what comes first?"
+options = ["Normalizing to third normal form", "Choosing indexes", "The list of reads and writes the application makes", "Choosing a shard count"]
+answer = 3
+explain = "Access patterns drive the model."
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "Which relationship is usually best embedded in a document?"
+options = ["A host's millions of log lines", "A user's handful of addresses", "Every comment on a viral post", "Every order a customer ever made"]
+answer = 2
+explain = "Small, bounded, read together data belongs inside."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "You copy author names into their posts. What must you also write?"
+options = ["Nothing", "Code that updates every copy when an author renames", "A foreign key", "A database trigger the store runs for you"]
+answer = 2
+explain = "Denormalization moves consistency work into the application."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "For a video site in Cassandra, how many tables serve 'videos by user' and 'videos by tag'?"
+options = ["Two, one per query", "One with secondary indexes", "One per user", "One materialized view"]
+answer = 1
+explain = "Query first design gives each query its own table."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "The transactional outbox solves which problem?"
+options = ["Slow queries", "Schema drift", "Hot partitions", "Losing events when a database write and a publish to another system cannot be atomic"]
+answer = 4
+explain = "The event is written in the same transaction and relayed later."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "The bucket pattern for sensor data stores:"
+options = ["One reading per document", "All sensors in one document", "Many readings per document, grouped by sensor and time window", "Readings as GridFS files"]
+answer = 3
+explain = "Fewer, larger documents shrink indexes and speed range reads."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "Write sharding fixes a hot partition for writes. What does it cost?"
+options = ["Nothing", "Strong consistency", "Reads must scatter over all suffixes and merge", "Extra tombstones"]
+answer = 3
+explain = "Data for one logical key is now spread over many partitions."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "In a saga, step 3 fails after steps 1 and 2 succeeded. What happens?"
+options = ["Two phase commit rolls back", "Compensating actions undo steps 2 and 1", "Step 1 is retried", "The failure is ignored"]
+answer = 2
+explain = "Sagas replace rollback with explicit compensation."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "A cell based architecture mainly limits:"
+options = ["The blast radius of a failure to the tenants of one cell", "Total cost", "Latency of global queries", "The number of stores"]
+answer = 1
+explain = "Each cell is a full, isolated copy of the stack."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "Upcasting in event sourcing means:"
+options = ["Deleting old events", "Merging snapshots", "Publishing events upstream", "Converting old event versions to the current shape when reading them"]
+answer = 4
+explain = "Stored events stay immutable; readers adapt them."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "Why publish database ports on 127.0.0.1 in development?"
+options = ["It is faster", "Docker requires it", "It enables TLS", "So other machines cannot reach the database"]
+answer = 4
+explain = "Databases exposed to a network are found and wiped within hours."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "What does mongodump followed by mongorestore into an empty database give you?"
+options = ["A byte identical copy of data files", "A live replica", "A logical copy of the data you can check by counts", "Point in time recovery"]
+answer = 3
+explain = "Dumps are logical exports, not file copies."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "An application's Redis ACL user must not run FLUSHALL. Which rule fragment does that?"
+options = ["allcommands", "-flushall", "nopass", "+@dangerous"]
+answer = 2
+explain = "A minus rule removes one command from what the user may run."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "Elasticsearch blocks writes to indices on a node whose disk passes:"
+options = ["The flood stage watermark", "The low watermark", "The heap limit", "The shard count limit"]
+answer = 1
+explain = "Flood stage sets index.blocks.read_only_allow_delete."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "In a rolling restart of a three member replica set, which member goes last?"
+options = ["The primary, after stepping it down", "Any member, order does not matter", "The secondaries, after the primary", "The member with the most data"]
+answer = 1
+explain = "Stepping down the primary last causes one controlled election."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "The recovery point objective is:"
+options = ["How long recovery may take", "How often backups run", "The uptime target", "How much recent data you can afford to lose"]
+answer = 4
+explain = "Recovery time objective is the other number."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "Crypto shredding removes a user's data from old backups by:"
+options = ["Rewriting every backup", "Deleting the backup bucket", "Destroying the per user key that encrypted it", "Hashing user ids"]
+answer = 3
+explain = "Ciphertext without its key is unreadable."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "Why is featureCompatibilityVersion raised only at the end of a MongoDB major upgrade?"
+options = ["It speeds up the upgrade", "Until then you can still downgrade, because features that change data formats stay off", "It must be set before upgrading binaries", "It enables TLS"]
+answer = 2
+explain = "Raising it commits you to the new version."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "Why do short lived dynamic credentials reduce risk?"
+options = ["They are longer strings", "A leaked credential expires soon and each service has its own", "They skip TLS", "They live in source code"]
+answer = 2
+explain = "Blast radius and lifetime of a leak both shrink."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What is the error budget of a 99.9% availability SLO over 30 days?"
+options = ["About 43 minutes", "About 4 minutes", "About 7 hours", "About 1 minute"]
+answer = 1
+explain = "0.1% of 43200 minutes is 43.2 minutes."
+
+[[question]]
+track = "build"
+gate = "E"
+prompt = "Why write a new file and rename it over the old data file?"
+options = ["Renaming is faster than writing", "Temporary files are compressed", "It removes the need for fsync", "Rename is atomic, so a crash leaves the old or the new file, never half of one"]
+answer = 4
+explain = "Readers never see a partly written file."
+
+[[question]]
+track = "build"
+gate = "E"
+prompt = "A line based server receives \"GET a\\nGET\" in one read. What should it do?"
+options = ["Disconnect the client", "Run \"GET\" as a command", "Run the complete line and keep \"GET\" buffered until the rest arrives", "Discard partial data"]
+answer = 3
+explain = "TCP is a byte stream; messages can split anywhere."
+
+[[question]]
+track = "build"
+gate = "D"
+prompt = "In RESP2, what is this?"
+code = '''
+$3\r\nfoo\r\n
+'''
+options = ["The integer 3", "An array of three items", "A bulk string containing foo", "An error"]
+answer = 3
+explain = "$ starts a bulk string with its length."
+
+[[question]]
+track = "build"
+gate = "D"
+prompt = "How does redis-cli send SET k v to a server?"
+options = ["SET k v\\r\\n", "*3\\r\\n$3\\r\\nSET\\r\\n$1\\r\\nk\\r\\n$1\\r\\nv\\r\\n", "+SET k v\\r\\n", "$3 SET k v"]
+answer = 2
+explain = "Commands are arrays of bulk strings."
+
+[[question]]
+track = "build"
+gate = "C"
+prompt = "What is the weakness of lazy expiry alone?"
+options = ["Keys never read again stay in memory forever", "Reads return expired values", "It needs a timer per key", "It blocks the event loop"]
+answer = 1
+explain = "An active sampler cleans keys nobody touches."
+
+[[question]]
+track = "build"
+gate = "C"
+prompt = "Why does an append only file need rewriting from time to time?"
+options = ["To change the fsync policy", "Because snapshots cannot be loaded", "To encrypt it", "It grows with every write, including overwritten keys, so replay slows and disk fills"]
+answer = 4
+explain = "A rewrite keeps only what recreates the current state."
+
+[[question]]
+track = "build"
+gate = "B"
+prompt = "In an iterator (volcano) executor, each operator provides:"
+options = ["A callback that pushes rows", "The full result as an array", "SQL text", "A next() that returns one row, pulled by its parent"]
+answer = 4
+explain = "Rows flow up the tree on demand."
+
+[[question]]
+track = "build"
+gate = "B"
+prompt = "Why must applying oplog entries on a follower be idempotent?"
+options = ["To save space", "Because entries are compressed", "A follower may apply the same entries again after a crash or resync", "To support indexes"]
+answer = 3
+explain = "Replaying must leave the same state."
+
+[[question]]
+track = "build"
+gate = "A"
+prompt = "A cost based optimizer picks an index scan over a full scan when:"
+options = ["Any index exists", "The estimated matching rows are a small fraction of the collection", "Always", "The query has a sort"]
+answer = 2
+explain = "For large fractions, random index fetches cost more than a scan."
+
+[[question]]
+track = "build"
+gate = "A"
+prompt = "Rows of a SQL layer are stored as ordered keys. Why start each key with the table id and primary key?"
+options = ["So a table's rows are contiguous and a range scan reads them in key order", "To compress better", "To hash them evenly", "Because fsync requires it"]
+answer = 1
+explain = "Order preserving keys turn table scans into key range scans."
