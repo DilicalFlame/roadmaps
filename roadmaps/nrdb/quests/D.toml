@@ -1,11 +1,1167 @@
-# D-Rank: TODO theme
-# Level of this rank: Fundamentals used correctly. Mostly drills and quests.
-# List quests in the recommended order. Keep the boss block last.
+# D-Rank: Many Shapes
+# Fundamentals used correctly: indexes, data structures, partition keys, analyzers, Cypher, PromQL, the S3 API, drivers.
+# Recommended order: foundations, then store by store, then engines, distribution, modeling, operations. Boss last.
+
+# --- Foundations -------------------------------------------------------------
 
 [[quest]]
-id = "d-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "consistency-guarantees-sim"
+title = "Session Guarantees Broken on Purpose"
+track = "found"
+kind = "drill"
+brief = "Extend your two replica simulation so a client can see each of: a read that misses its own write, time going backwards across two reads, and a reply seen before the message it answers. Name each guarantee it breaks."
+skills = ["read your writes", "monotonic reads", "consistency"]
+
+[[quest]]
+id = "replication-shapes"
+title = "Three Shapes of Replication"
+track = "found"
+kind = "drill"
+brief = "Draw single leader, multi leader and leaderless replication, and place MongoDB, Redis, Cassandra, Elasticsearch and etcd in the right box with the one setting that matters for each."
+skills = ["replication", "vocabulary"]
+
+[[quest]]
+id = "range-vs-hash-partitioning"
+title = "Range Versus Hash Partitioning"
+track = "found"
+kind = "drill"
+brief = "Spread a day of timestamped events across 8 partitions by time range and by hash. Plot writes per partition per minute and point at the hot spot, then show which layout answers a time range query from fewer partitions."
+skills = ["partitioning", "hot spots"]
+
+[[quest]]
+id = "connection-pools"
+title = "Connection Pools"
+track = "found"
+kind = "drill"
+brief = "Make 1000 requests against MongoDB opening a new client each time and sharing one client with a pool. Compare total time and server connection counts."
+skills = ["connection pooling", "drivers"]
+
+[[quest]]
+id = "json-schema-validate"
+title = "Validating with JSON Schema"
+track = "found"
+kind = "drill"
+brief = "Write a JSON Schema for your recipe documents with required fields, types, enums and array limits, and use it to reject five bad records with readable errors."
+skills = ["JSON Schema", "validation"]
+
+[[quest]]
+id = "schema-evolution-protobuf"
+title = "Schemas That Evolve"
+track = "found"
+kind = "drill"
+brief = "Encode records with Protocol Buffers or Avro, add a field and remove another, and show old readers reading new data and new readers reading old data. List the changes that break it."
+skills = ["Protobuf", "Avro", "schema evolution"]
+
+[[quest]]
+id = "compression-tradeoffs"
+title = "Compression Trade Offs"
+track = "found"
+kind = "drill"
+brief = "Compress a JSON Lines file with gzip, zstd at three levels, LZ4 and Snappy. Table ratio, compress speed and decompress speed, and say which a database would pick for hot data."
+skills = ["compression", "zstd"]
+
+[[quest]]
+id = "idempotent-writes"
+title = "Retries Without Duplicates"
+track = "found"
+kind = "drill"
+brief = "Write a client that retries on timeout and show it creating duplicate orders. Fix it with a client generated idempotency key and a uniqueness check in the store."
+skills = ["idempotency", "retries"]
+
+[[quest]]
+id = "offset-vs-keyset"
+title = "Offset Versus Keyset Pages"
+track = "found"
+kind = "drill"
+brief = "Page through a million documents with skip and limit and with a key range cursor. Time page 1, page 1000 and page 50000 each way and explain the curve."
+skills = ["pagination", "cursors"]
+
+[[quest]]
+id = "store-limits-table"
+title = "Know the Limits"
+track = "found"
+kind = "drill"
+brief = "Find in the official docs the maximum document, value, key, partition and field counts of MongoDB, Redis, Cassandra, Elasticsearch and S3 objects. Keep the table in your workspace."
+skills = ["limits", "documentation"]
+
+[[quest]]
+id = "honest-benchmarks"
+title = "An Honest Benchmark Harness"
+track = "found"
+kind = "quest"
+brief = "Write a reusable load generator that warms up, runs a fixed number of concurrent workers for a fixed time, and reports throughput with p50, p99 and p99.9 latency from an HDR histogram. Later quests use it."
+skills = ["benchmarking", "percentiles"]
+
+[[quest]]
+id = "one-question-five-stores"
+title = "One Question, Five Stores"
+track = "found"
+kind = "quest"
+brief = "Load MovieLens into MongoDB, Redis, Cassandra, Elasticsearch and Neo4j and answer 'top ten rated movies of a genre with at least 100 ratings' in each. Compare how much modeling each needed up front."
+skills = ["MQL", "CQL", "Cypher", "Query DSL"]
+
+[[quest]]
+id = "testcontainers"
+title = "Tests Against Real Stores"
+track = "found"
+kind = "quest"
+brief = "Write integration tests that start a throwaway MongoDB and Redis per test run with Testcontainers or compose, seed data, run your queries and tear everything down. Run them in CI."
+skills = ["integration tests", "Testcontainers"]
+
+[[quest]]
+id = "secondary-index-kinds"
+title = "Local and Global Indexes"
+track = "found"
+kind = "drill"
+brief = "On a store partitioned by user, sketch how a 'by email' lookup works with an index local to each partition and with a global index partitioned by email. Count the partitions each lookup and each write touches."
+skills = ["secondary indexes", "partitioning"]
+
+# --- Documents: MongoDB ------------------------------------------------------
+
+[[quest]]
+id = "compound-index-esr"
+title = "Compound Indexes and ESR"
+track = "doc"
+kind = "drill"
+brief = "For a query with an equality, a sort and a range, build compound indexes in three field orders and compare `totalKeysExamined` and in memory sorts. Write down the Equality, Sort, Range rule from your numbers."
+skills = ["compound indexes", "ESR"]
+
+[[quest]]
+id = "covered-queries"
+title = "Covered Queries"
+track = "doc"
+kind = "drill"
+brief = "Make a query answered from the index alone, prove it with `totalDocsExamined: 0`, then break it by projecting one more field."
+skills = ["covered queries", "projection"]
+
+[[quest]]
+id = "multikey-indexes"
+title = "Multikey Indexes"
+track = "doc"
+kind = "drill"
+brief = "Index an array of tags, query by tag, and try a compound index on two array fields to hit the error. Explain why that limit exists."
+skills = ["multikey", "arrays"]
+
+[[quest]]
+id = "unique-partial-indexes"
+title = "Unique and Partial Indexes"
+track = "doc"
+kind = "drill"
+brief = "Enforce unique emails, then unique emails only among active users with a partial index. Show which queries can use the partial index and which cannot."
+skills = ["unique", "partial indexes"]
+
+[[quest]]
+id = "ttl-index-sessions"
+title = "TTL Indexes"
+track = "doc"
+kind = "drill"
+brief = "Expire session documents an hour after `lastSeen` with a TTL index, and measure how late the background deleter actually removes them."
+skills = ["TTL index"]
+
+[[quest]]
+id = "mongo-text-index"
+title = "Text Indexes"
+track = "doc"
+kind = "drill"
+brief = "Search recipe descriptions with a weighted text index and `$text`, sort by `textScore`, and list three things it cannot do that Elasticsearch can."
+skills = ["text search", "$text"]
+
+[[quest]]
+id = "geo-near-airports"
+title = "Nearest Airports"
+track = "doc"
+kind = "drill"
+brief = "Store airport locations as GeoJSON points with a `2dsphere` index and find the ten nearest to a coordinate with `$near` and those inside a polygon with `$geoWithin`."
+skills = ["geospatial", "2dsphere"]
+
+[[quest]]
+id = "pipeline-match-group"
+title = "Pipeline: Match, Group, Sort"
+track = "doc"
+kind = "drill"
+brief = "Count routes per airline with `$match`, `$group` and `$sort`, and show with `explain` that a leading `$match` uses an index while one after `$group` cannot."
+skills = ["aggregation", "$group"]
+
+[[quest]]
+id = "pipeline-unwind-project"
+title = "Pipeline: Unwind and Project"
+track = "doc"
+kind = "drill"
+brief = "Count recipes per tag with `$unwind`, reshape the output with `$project` and `$addFields`, and show what `$unwind` does to documents with an empty array unless you ask it not to."
+skills = ["$unwind", "$project"]
+
+[[quest]]
+id = "pipeline-lookup"
+title = "Pipeline: Lookup"
+track = "doc"
+kind = "drill"
+brief = "Join routes to source and destination airports with `$lookup`, then time it with and without an index on the foreign field."
+skills = ["$lookup", "joins"]
+
+[[quest]]
+id = "date-bucketing"
+title = "Bucketing by Date"
+track = "doc"
+kind = "drill"
+brief = "Group orders per week and per month with `$dateTrunc`, in UTC and in a named time zone, and show an order that lands in a different week."
+skills = ["dates", "$dateTrunc"]
+
+[[quest]]
+id = "schema-validation"
+title = "Schema Validation"
+track = "doc"
+kind = "drill"
+brief = "Add a `$jsonSchema` validator to a collection, insert a bad document with `validationAction` set to error and to warn, and find the old documents that break the rules."
+skills = ["$jsonSchema", "validation"]
+
+[[quest]]
+id = "find-one-and-update-queue"
+title = "A Job Queue with findOneAndUpdate"
+track = "doc"
+kind = "drill"
+brief = "Let three workers claim jobs with one atomic `findOneAndUpdate` that flips status and sets an owner, returning the new document. Show no job is claimed twice."
+skills = ["findOneAndUpdate", "atomic updates"]
+
+[[quest]]
+id = "array-filters"
+title = "Array Filters"
+track = "doc"
+kind = "drill"
+brief = "Raise the price of every variant in stock across all products with one update using `$[elem]` and `arrayFilters`."
+skills = ["arrayFilters", "positional"]
+
+[[quest]]
+id = "bulk-write"
+title = "Bulk Writes"
+track = "doc"
+kind = "drill"
+brief = "Apply 10000 mixed inserts, updates and deletes with one `bulkWrite`, ordered and unordered, with one failing operation, and read the result report."
+skills = ["bulkWrite"]
+
+[[quest]]
+id = "mongo-driver-api"
+title = "A Bookshelf API on MongoDB"
+track = "doc"
+kind = "quest"
+brief = "Build a small REST API for books and reviews with the official driver: typed models, input validation, proper status codes for missing and duplicate items, and indexes created at startup."
+skills = ["drivers", "REST", "indexes"]
+
+[[quest]]
+id = "mongo-keyset-pages"
+title = "Keyset Pages in Your API"
+track = "doc"
+kind = "quest"
+brief = "Replace skip based paging in your Bookshelf API with an opaque cursor on `(createdAt, _id)` and an index to match, and prove pages stay stable while books are being added."
+skills = ["keyset pagination", "cursors"]
+
+[[quest]]
+id = "flight-explorer-aggregations"
+title = "Flight Explorer"
+track = "doc"
+kind = "quest"
+brief = "Answer eight questions about OpenFlights with aggregation pipelines, such as the busiest airports by routes, countries with the most domestic routes, and airlines that serve every continent."
+skills = ["aggregation", "analysis"]
+
+# --- Keys and structures: Redis ----------------------------------------------
+
+[[quest]]
+id = "cache-aside"
+title = "Cache Aside"
+track = "kv"
+kind = "quest"
+brief = "Put Redis in front of your Bookshelf API with cache aside reads and a TTL. Measure hit rate and p99 latency with your benchmark harness before and after."
+skills = ["caching", "cache aside"]
+
+[[quest]]
+id = "cache-invalidation"
+title = "Stale on Purpose"
+track = "kv"
+kind = "drill"
+brief = "Show a stale read after an update with TTL only caching, then fix it by deleting the key on write. Find the race where a slow reader still writes a stale value back."
+skills = ["invalidation", "races"]
+
+[[quest]]
+id = "session-store"
+title = "Sessions in Redis"
+track = "kv"
+kind = "quest"
+brief = "Store web sessions as hashes with a sliding expiry refreshed on each request, log a user out everywhere at once, and survive a Redis restart without logging everyone out."
+skills = ["sessions", "hashes", "TTL"]
+
+[[quest]]
+id = "fixed-window-limiter"
+title = "Fixed Window Rate Limiter"
+track = "kv"
+kind = "drill"
+brief = "Limit each API key to 100 requests per minute with `INCR` and `EXPIRE`, and show the burst of 200 allowed at a window boundary."
+skills = ["rate limiting", "INCR"]
+
+[[quest]]
+id = "sliding-log-limiter"
+title = "Sliding Window Rate Limiter"
+track = "kv"
+kind = "quest"
+brief = "Replace the fixed window with a sliding log in a sorted set, made atomic with `MULTI`, and compare its memory per key with the fixed window."
+skills = ["sorted sets", "rate limiting"]
+
+[[quest]]
+id = "multi-exec"
+title = "MULTI and EXEC"
+track = "kv"
+kind = "drill"
+brief = "Queue commands in `MULTI`, `EXEC` them, and show that a command failing at run time does not roll back the others. Write how this differs from a SQL transaction."
+skills = ["transactions", "MULTI"]
+
+[[quest]]
+id = "watch-cas"
+title = "Optimistic Locking with WATCH"
+track = "kv"
+kind = "drill"
+brief = "Implement check and set on a balance with `WATCH`, `MULTI` and `EXEC`, run two clients against it, and retry the loser until it succeeds."
+skills = ["WATCH", "optimistic locking"]
+
+[[quest]]
+id = "client-pipelines"
+title = "Pipelines in Code"
+track = "kv"
+kind = "drill"
+brief = "Load 100000 keys from code one by one, in pipelines of 100 and of 10000, and chart throughput against batch size."
+skills = ["pipelining", "throughput"]
+
+[[quest]]
+id = "eviction-policies"
+title = "When Memory Runs Out"
+track = "kv"
+kind = "drill"
+brief = "Set `maxmemory` low, fill it under `noeviction`, `allkeys-lru` and `volatile-ttl`, and record which writes fail and which keys disappear under each."
+skills = ["eviction", "maxmemory"]
+
+[[quest]]
+id = "expiry-mechanics"
+title = "How Keys Really Expire"
+track = "kv"
+kind = "drill"
+brief = "Create a million keys with short TTLs, never read them, and watch `expired_keys` and memory in `INFO` to see lazy and active expiry at work."
+skills = ["expiry", "internals"]
+
+[[quest]]
+id = "reliable-queue"
+title = "A Reliable List Queue"
+track = "kv"
+kind = "quest"
+brief = "Build a work queue where workers block on `BLMOVE` into a per worker processing list, acknowledge by removing, and a reaper returns jobs from dead workers."
+skills = ["lists", "BLMOVE", "queues"]
+
+[[quest]]
+id = "pubsub-chat"
+title = "Chat Rooms on Pub/Sub"
+track = "kv"
+kind = "quest"
+brief = "Build a terminal chat with rooms on `PUBLISH` and `SUBSCRIBE`, a lobby that sees every room through `PSUBSCRIBE`, and the last 50 messages of each room kept in a list for late joiners."
+skills = ["pub/sub", "PSUBSCRIBE"]
+
+[[quest]]
+id = "geo-commands"
+title = "Geo Commands"
+track = "kv"
+kind = "drill"
+brief = "Load airports with `GEOADD`, find those within 100 km of a point with `GEOSEARCH`, and read the sorted set underneath to see the geohash scores."
+skills = ["geospatial", "GEOSEARCH"]
+
+[[quest]]
+id = "lex-autocomplete"
+title = "Autocomplete with Sorted Sets"
+track = "kv"
+kind = "drill"
+brief = "Load 50000 city names into a sorted set with equal scores and return the first ten matches for any prefix with `ZRANGE ... BYLEX`."
+skills = ["BYLEX", "autocomplete"]
+
+[[quest]]
+id = "redis-json"
+title = "JSON Documents in Redis"
+track = "kv"
+kind = "drill"
+brief = "Store a nested product with the JSON commands of your server (Redis 8 or a Valkey JSON module), update one nested field, and compare it with the same data in a hash."
+skills = ["JSON", "modules"]
+
+[[quest]]
+id = "redis-config"
+title = "Configuring Redis"
+track = "kv"
+kind = "drill"
+brief = "Read settings with `CONFIG GET`, change two at run time, persist them with `CONFIG REWRITE`, and diff the config file before and after."
+skills = ["configuration"]
+
+[[quest]]
+id = "aof-durability"
+title = "AOF and fsync"
+track = "kv"
+kind = "drill"
+brief = "Enable the append only file with each `appendfsync` mode, write in a tight loop, `kill -9` the server, and count the writes lost in each mode."
+skills = ["AOF", "durability"]
+
+[[quest]]
+id = "big-keys"
+title = "Finding Big Keys"
+track = "kv"
+kind = "drill"
+brief = "Plant a few huge keys among small ones, find them with `redis-cli --bigkeys` and `--memkeys`, and delete one without blocking the server using `UNLINK`."
+skills = ["memory", "UNLINK"]
+
+# --- Wide column: Cassandra --------------------------------------------------
+
+[[quest]]
+id = "bucketed-partitions"
+title = "Bucketed Partitions"
+track = "wide"
+kind = "drill"
+brief = "Store sensor readings with a partition key of sensor and day, and read one sensor's readings for an afternoon. Explain why the day is in the key."
+skills = ["partition keys", "bucketing"]
+
+[[quest]]
+id = "clustering-range-rules"
+title = "What Clustering Allows"
+track = "wide"
+kind = "drill"
+brief = "On a table with two clustering columns, write the range queries CQL accepts and three it rejects, and explain each rejection from how rows are sorted on disk."
+skills = ["clustering keys", "range queries"]
+
+[[quest]]
+id = "composite-partition-key"
+title = "Composite Partition Keys"
+track = "wide"
+kind = "drill"
+brief = "Create a table keyed by `((tenant, region), created_at)`, query it, and show that leaving out part of the partition key is rejected."
+skills = ["composite keys"]
+
+[[quest]]
+id = "static-columns"
+title = "Static Columns"
+track = "wide"
+kind = "drill"
+brief = "Store a chat channel's name once per partition as a static column beside its messages, and show what a select of one message returns."
+skills = ["static columns"]
+
+[[quest]]
+id = "cql-collections"
+title = "Collections and Frozen Types"
+track = "wide"
+kind = "drill"
+brief = "Use set, list and map columns, update single elements, and freeze a map. Note which list operations read before write and why that matters."
+skills = ["collections", "frozen"]
+
+[[quest]]
+id = "user-defined-types"
+title = "User Defined Types"
+track = "wide"
+kind = "drill"
+brief = "Model an address as a user defined type, use it frozen inside a list of addresses, and update one address in place."
+skills = ["UDT"]
+
+[[quest]]
+id = "counter-tables"
+title = "Counter Tables"
+track = "wide"
+kind = "drill"
+brief = "Count page views per page and day in a counter table, and list the restrictions counters bring, including what a retried increment does."
+skills = ["counters"]
+
+[[quest]]
+id = "logged-batches"
+title = "Batches Are Not for Speed"
+track = "wide"
+kind = "drill"
+brief = "Write one user into three query tables with a logged batch, then time a large multi partition batch against concurrent single inserts. Write when a batch is the right tool."
+skills = ["batches", "denormalization"]
+
+[[quest]]
+id = "lwt-usernames"
+title = "Claiming a Username"
+track = "wide"
+kind = "drill"
+brief = "Register unique usernames with `INSERT ... IF NOT EXISTS` from two clients at once, read the `[applied]` column, and time it against a plain insert."
+skills = ["lightweight transactions"]
+
+[[quest]]
+id = "cql-paging"
+title = "Paging Through a Partition"
+track = "wide"
+kind = "drill"
+brief = "Read a partition of 100000 rows through the driver with a fetch size of 500, save the paging state, and resume from it in a new process."
+skills = ["paging", "drivers"]
+
+[[quest]]
+id = "storage-attached-index"
+title = "Secondary Indexes in Cassandra"
+track = "wide"
+kind = "drill"
+brief = "Add a storage attached index on a non key column, query by it, and compare its trace with a partition key lookup. Note which queries it still cannot serve well."
+skills = ["SAI", "secondary indexes"]
+
+[[quest]]
+id = "nodetool-tour"
+title = "A nodetool Tour"
+track = "wide"
+kind = "drill"
+brief = "Run `nodetool status`, `info`, `tablestats` and `flush`, then find the SSTable files of your table on disk and match them to what `tablestats` says."
+skills = ["nodetool", "SSTables"]
+
+[[quest]]
+id = "video-site-tables"
+title = "One Table per Query"
+track = "wide"
+kind = "quest"
+brief = "Design tables for a video site from its queries: videos by user newest first, videos by tag, comments by video and by user, and latest videos per day. Write the application code that keeps them all in step."
+skills = ["query first design", "denormalization"]
+
+[[quest]]
+id = "cassandra-driver-app"
+title = "A Cassandra Service"
+track = "wide"
+kind = "quest"
+brief = "Wrap your video tables in a small service using prepared statements, a per query consistency level, and retries only for idempotent statements."
+skills = ["drivers", "prepared statements", "consistency levels"]
+
+# --- Search and vectors: Elasticsearch ---------------------------------------
+
+[[quest]]
+id = "explicit-mapping"
+title = "Explicit Mappings"
+track = "search"
+kind = "drill"
+brief = "Create an index with an explicit mapping of text, keyword, date, integer and boolean fields and `dynamic: strict`, and show a document with an unknown field being rejected."
+skills = ["mappings", "strict"]
+
+[[quest]]
+id = "custom-analyzer"
+title = "A Custom Analyzer"
+track = "search"
+kind = "drill"
+brief = "Build an analyzer that strips HTML, folds accents, lowercases and removes stop words, and prove each step with `_analyze`."
+skills = ["analyzers", "token filters"]
+
+[[quest]]
+id = "synonyms"
+title = "Synonyms"
+track = "search"
+kind = "drill"
+brief = "Add a synonym filter at search time so `tv` finds `television` and `laptop` finds `notebook`, and show why a multi word synonym needs care."
+skills = ["synonyms"]
+
+[[quest]]
+id = "multi-match"
+title = "Searching Several Fields"
+track = "search"
+kind = "drill"
+brief = "Search title, plot and cast with `multi_match`, boost the title, and compare `best_fields`, `most_fields` and `cross_fields` on a query with a first and a last name."
+skills = ["multi_match", "boosting"]
+
+[[quest]]
+id = "phrase-and-slop"
+title = "Phrases and Slop"
+track = "search"
+kind = "drill"
+brief = "Find exact phrases with `match_phrase`, then allow words in between with `slop`, and show how a phrase match can boost ordinary results."
+skills = ["phrase queries", "slop"]
+
+[[quest]]
+id = "fuzzy-search"
+title = "Typos Allowed"
+track = "search"
+kind = "drill"
+brief = "Make a search box forgive typos with `fuzziness: AUTO`, and find a short word where fuzziness returns nonsense. Set `prefix_length` to fix it."
+skills = ["fuzziness"]
+
+[[quest]]
+id = "search-as-you-type"
+title = "Search as You Type"
+track = "search"
+kind = "quest"
+brief = "Build movie title autocomplete with an edge n-gram analyzer at index time and a plain analyzer at search time, and compare it with the `search_as_you_type` field type."
+skills = ["edge n-grams", "autocomplete"]
+
+[[quest]]
+id = "highlighting"
+title = "Highlighting"
+track = "search"
+kind = "drill"
+brief = "Return highlighted fragments for title and plot with custom tags, a fragment size, and a fallback to the start of the field when nothing matched."
+skills = ["highlighting"]
+
+[[quest]]
+id = "terms-aggregation"
+title = "Terms Aggregations"
+track = "search"
+kind = "drill"
+brief = "Count movies per genre with a `terms` aggregation and an average rating sub aggregation, and read `doc_count_error_upper_bound` and `sum_other_doc_count`."
+skills = ["aggregations", "terms"]
+
+[[quest]]
+id = "date-histogram"
+title = "Date Histograms"
+track = "search"
+kind = "drill"
+brief = "Load your web server logs and chart requests per hour and errors per hour with a `date_histogram` and a filtered sub aggregation."
+skills = ["date_histogram", "logs"]
+
+[[quest]]
+id = "range-exists"
+title = "Range and Exists"
+track = "search"
+kind = "drill"
+brief = "Filter by numeric and date ranges with date math like `now-7d/d`, find documents missing a field, and explain why these belong in filter context."
+skills = ["range", "date math"]
+
+[[quest]]
+id = "explain-bm25"
+title = "Reading a Score"
+track = "search"
+kind = "drill"
+brief = "Run a query with `explain: true` and identify term frequency, inverse document frequency and field length in the BM25 breakdown of the top two hits."
+skills = ["BM25", "explain"]
+
+[[quest]]
+id = "reindex-alias-swap"
+title = "Reindex Behind an Alias"
+track = "search"
+kind = "quest"
+brief = "Point an alias at your movies index, change the mapping by reindexing into a new index, and swap the alias atomically while a script keeps searching without a single error."
+skills = ["_reindex", "aliases"]
+
+[[quest]]
+id = "movie-search-api"
+title = "Movie Search with Facets"
+track = "search"
+kind = "quest"
+brief = "Build a search API over movies with full text, genre and year filters, facet counts that respect the other filters, sorting options and highlighted snippets."
+skills = ["facets", "post_filter", "search API"]
+
+# --- Graphs: Neo4j -----------------------------------------------------------
+
+[[quest]]
+id = "node-or-property"
+title = "Node, Property or Relationship"
+track = "graph"
+kind = "drill"
+brief = "For a movie domain decide whether genre, release year, rating, country and language should be nodes, properties or relationships, and write the query each choice makes fast."
+skills = ["graph modeling"]
+
+[[quest]]
+id = "constraints-indexes"
+title = "Constraints and Indexes"
+track = "graph"
+kind = "drill"
+brief = "Add a uniqueness constraint and a range index, and compare `PROFILE` of a lookup before and after by db hits."
+skills = ["constraints", "indexes", "PROFILE"]
+
+[[quest]]
+id = "load-csv-flights"
+title = "Loading the Flight Graph"
+track = "graph"
+kind = "quest"
+brief = "Load OpenFlights airports, airlines and routes with `LOAD CSV` in batched transactions, with constraints created first, and check counts against the source files."
+skills = ["LOAD CSV", "import"]
+
+[[quest]]
+id = "shortest-flights"
+title = "Fewest Connections"
+track = "graph"
+kind = "drill"
+brief = "Find the route with the fewest flights between two airports with `shortestPath` and all shortest routes with `allShortestPaths`, and print the airports in order."
+skills = ["shortest path"]
+
+[[quest]]
+id = "bounded-paths"
+title = "Bounding Variable Length Paths"
+track = "graph"
+kind = "drill"
+brief = "Run a variable length match with `*1..2`, `*1..4` and no upper bound on the flight graph, and record db hits and time for each."
+skills = ["variable length", "performance"]
+
+[[quest]]
+id = "optional-match"
+title = "Optional Match"
+track = "graph"
+kind = "drill"
+brief = "List every airport with its count of outgoing routes, including airports with none, using `OPTIONAL MATCH`, and show what plain `MATCH` drops."
+skills = ["OPTIONAL MATCH"]
+
+[[quest]]
+id = "with-chaining"
+title = "Chaining with WITH"
+track = "graph"
+kind = "drill"
+brief = "Find airlines whose routes reach more than 50 countries by chaining an aggregation through `WITH` and filtering on it."
+skills = ["WITH", "aggregation"]
+
+[[quest]]
+id = "unwind-batches"
+title = "UNWIND for Batches"
+track = "graph"
+kind = "drill"
+brief = "Create 10000 nodes from a list parameter with one `UNWIND` query and compare the time against 10000 single queries from the driver."
+skills = ["UNWIND", "batching"]
+
+[[quest]]
+id = "path-functions"
+title = "Working with Paths"
+track = "graph"
+kind = "drill"
+brief = "Return a path's length, its airport codes with `nodes(p)` and a list comprehension, and the total distance from a relationship property with `reduce`."
+skills = ["paths", "list comprehensions"]
+
+[[quest]]
+id = "explain-profile-cypher"
+title = "EXPLAIN and PROFILE"
+track = "graph"
+kind = "drill"
+brief = "Read the plan of three queries, find a `NodeByLabelScan` that should be an index seek, and fix it."
+skills = ["EXPLAIN", "query plans"]
+
+[[quest]]
+id = "neo4j-driver-app"
+title = "A Graph Service"
+track = "graph"
+kind = "quest"
+brief = "Build a small service over the flight graph with the official driver: parameterized queries, managed read and write transactions, and an endpoint for routes with at most two stops."
+skills = ["drivers", "transactions", "parameters"]
+
+[[quest]]
+id = "graph-recommendations"
+title = "People Who Liked This"
+track = "graph"
+kind = "quest"
+brief = "Load a slice of MovieLens ratings as a graph and recommend movies by collaborative filtering in Cypher. Check by hand that the top results make sense for three users."
+skills = ["recommendations", "collaborative filtering"]
+
+# --- Time series: Prometheus -------------------------------------------------
+
+[[quest]]
+id = "rate-increase"
+title = "rate, irate and increase"
+track = "ts"
+kind = "drill"
+brief = "Graph a counter with `rate`, `irate` and `increase` over three windows, restart the target to reset the counter, and show how each function handles it."
+skills = ["rate", "counters"]
+
+[[quest]]
+id = "aggregate-by-label"
+title = "Aggregating Across Labels"
+track = "ts"
+kind = "drill"
+brief = "Sum request rates by status code and by path with `sum by` and `sum without`, and take the top five paths with `topk`."
+skills = ["aggregation operators"]
+
+[[quest]]
+id = "histogram-quantile"
+title = "Latency Percentiles"
+track = "ts"
+kind = "drill"
+brief = "Compute p50 and p99 latency from histogram buckets with `histogram_quantile`, then aggregate them correctly across instances by summing buckets first."
+skills = ["histograms", "quantiles"]
+
+[[quest]]
+id = "instrument-an-app"
+title = "Instrument Your Service"
+track = "ts"
+kind = "quest"
+brief = "Add a request counter, an error counter and a latency histogram with sensible buckets to your Bookshelf API, and scrape it from Prometheus."
+skills = ["instrumentation", "client libraries"]
+
+[[quest]]
+id = "recording-rules"
+title = "Recording Rules"
+track = "ts"
+kind = "drill"
+brief = "Precompute request rate and p99 per service with recording rules named by the `level:metric:operations` convention, and compare query time on a dashboard."
+skills = ["recording rules"]
+
+[[quest]]
+id = "alerting-rules"
+title = "Alerting Rules"
+track = "ts"
+kind = "drill"
+brief = "Write an alert for a high error ratio with a `for` duration, trigger it with a failing endpoint, and watch it move from pending to firing."
+skills = ["alerts"]
+
+[[quest]]
+id = "grafana-dashboard"
+title = "A Dashboard Worth Opening"
+track = "ts"
+kind = "quest"
+brief = "Build a Grafana dashboard for your service with rate, errors and duration, a template variable for the instance, and units on every axis. Export it as JSON into your repo."
+skills = ["Grafana", "dashboards"]
+
+[[quest]]
+id = "label-cardinality"
+title = "Labels and Cardinality"
+track = "ts"
+kind = "drill"
+brief = "Add a user id label to a counter, generate traffic from 10000 users, and watch the series count and memory of Prometheus grow. Write the rule for what may be a label."
+skills = ["cardinality", "label design"]
+
+# --- Object storage: S3 ------------------------------------------------------
+
+[[quest]]
+id = "sdk-streams"
+title = "Streaming Through the SDK"
+track = "obj"
+kind = "drill"
+brief = "Upload and download a 2 GB file from code with the AWS SDK as streams, keeping process memory under 100 MB the whole time."
+skills = ["SDK", "streaming"]
+
+[[quest]]
+id = "multipart-upload"
+title = "Multipart Upload by Hand"
+track = "obj"
+kind = "quest"
+brief = "Upload a large file with `create-multipart-upload`, parallel `upload-part` calls and `complete-multipart-upload`. Abort a second upload halfway and find its leftover parts."
+skills = ["multipart upload"]
+
+[[quest]]
+id = "presigned-urls"
+title = "Presigned URLs"
+track = "obj"
+kind = "quest"
+brief = "Generate presigned GET and PUT URLs from code, upload a file with plain `curl` through one, and show the request failing after expiry and with a changed content type."
+skills = ["presigned URLs", "signatures"]
+
+[[quest]]
+id = "bucket-versioning"
+title = "Versioning"
+track = "obj"
+kind = "drill"
+brief = "Enable versioning, overwrite and delete an object, list its versions and delete marker, and restore the oldest version."
+skills = ["versioning", "delete markers"]
+
+[[quest]]
+id = "lifecycle-rules"
+title = "Lifecycle Rules"
+track = "obj"
+kind = "drill"
+brief = "Write lifecycle rules that expire objects under `tmp/` after a day, remove old versions after a week, and abort incomplete multipart uploads."
+skills = ["lifecycle"]
+
+[[quest]]
+id = "bucket-policy"
+title = "A Bucket Policy"
+track = "obj"
+kind = "drill"
+brief = "Give one access key read only access to a single prefix with a policy, and prove every other read and every write is denied."
+skills = ["policies", "least privilege"]
+
+[[quest]]
+id = "range-reads"
+title = "Range Reads"
+track = "obj"
+kind = "drill"
+brief = "Read the last 4 KB of a large log object and a slice from its middle with `Range` headers, and check the bytes against the local file."
+skills = ["range GET"]
+
+[[quest]]
+id = "list-continuation"
+title = "Listing Ten Thousand Objects"
+track = "obj"
+kind = "drill"
+brief = "Upload 10000 small objects and list them all from code with continuation tokens, then count objects per prefix with a delimiter."
+skills = ["listing", "pagination"]
+
+# --- Storage engines ---------------------------------------------------------
+
+[[quest]]
+id = "bitcask-hash-index"
+title = "A Hash Index over the Log"
+track = "engine"
+kind = "quest"
+brief = "Grow your append only store into a Bitcask style engine: an in memory map from key to file offset, rebuilt by scanning the log at startup. Benchmark lookups against the scan version."
+skills = ["hash index", "Bitcask"]
+
+[[quest]]
+id = "segments-and-merge"
+title = "Segments and Merging"
+track = "engine"
+kind = "quest"
+brief = "Split the log into fixed size segments, add tombstones for deletes, and merge old segments in the background keeping only live values, while reads continue."
+skills = ["compaction", "tombstones"]
+
+[[quest]]
+id = "crc-records"
+title = "Checksummed Records"
+track = "engine"
+kind = "drill"
+brief = "Add a length and CRC32 to every record, truncate the file mid record and flip a byte in another, and make startup recover by skipping or stopping at the damage."
+skills = ["checksums", "recovery"]
+
+[[quest]]
+id = "sorted-file-search"
+title = "Searching a Sorted File"
+track = "engine"
+kind = "drill"
+brief = "Write a million sorted key value records to a file with a sparse index of every 100th key's offset, and find any key with one index lookup and one short scan."
+skills = ["sorted files", "sparse index"]
+
+[[quest]]
+id = "hint-files"
+title = "Hint Files for Fast Startup"
+track = "engine"
+kind = "drill"
+brief = "Write a hint file of keys and offsets beside each merged segment, and measure startup time with and without hints on a 5 GB store."
+skills = ["startup", "hint files"]
+
+[[quest]]
+id = "btree-vs-lsm-notes"
+title = "Two Families of Engines"
+track = "engine"
+kind = "drill"
+brief = "Read about B trees and log structured merge trees in a storage engine chapter of your choice, and write a one page comparison of read, write and space amplification with one store of each kind."
+skills = ["B trees", "LSM trees", "amplification"]
+
+# --- Distributed systems -----------------------------------------------------
+
+[[quest]]
+id = "leader-follower-sim"
+title = "Leader and Followers"
+track = "dist"
+kind = "quest"
+brief = "Build a three process leader follower log replicator over TCP with asynchronous shipping. Kill the leader mid stream, promote a follower by hand, and list the writes lost."
+skills = ["replication", "failover"]
+
+[[quest]]
+id = "quorum-math"
+title = "Quorum Arithmetic"
+track = "dist"
+kind = "drill"
+brief = "Simulate N replicas with W write and R read acknowledgements, and table for N of 3 and 5 which settings always see the latest write and how many failures each survives."
+skills = ["quorums", "N W R"]
+
+[[quest]]
+id = "heartbeat-detector"
+title = "Heartbeats and Timeouts"
+track = "dist"
+kind = "drill"
+brief = "Have nodes send heartbeats over UDP, declare a node dead after a timeout, then add random delay and count false deaths for three timeout values."
+skills = ["failure detection", "timeouts"]
+
+[[quest]]
+id = "clocks-disagree"
+title = "Clocks Disagree"
+track = "dist"
+kind = "drill"
+brief = "Skew the clock of one container by two seconds, write to the same key from both with last write wins, and show the later write silently losing."
+skills = ["clock skew", "last write wins"]
+
+# --- Data modeling -----------------------------------------------------------
+
+[[quest]]
+id = "access-pattern-table"
+title = "The Access Pattern Table"
+track = "model"
+kind = "quest"
+brief = "For a shop with customers, orders, products and reviews, list every access pattern with its parameters, frequency, latency target and how fresh the data must be. Every later model of this shop starts here."
+skills = ["access patterns", "requirements"]
+
+[[quest]]
+id = "one-to-few-embed"
+title = "One to Few: Embed"
+track = "model"
+kind = "drill"
+brief = "Embed a customer's addresses in the customer document, write the queries to add, change and set a default address, and say what would make you stop embedding."
+skills = ["embedding"]
+
+[[quest]]
+id = "one-to-squillions"
+title = "One to Squillions: Reference"
+track = "model"
+kind = "drill"
+brief = "Store log lines for hosts both as an array inside each host document and as separate documents referencing the host. Grow both until the first breaks and record how it broke."
+skills = ["unbounded arrays", "references"]
+
+[[quest]]
+id = "many-to-many-docs"
+title = "Many to Many in Documents"
+track = "model"
+kind = "drill"
+brief = "Model students and courses with ids on both sides, on one side, and as a separate enrollment collection. Write the two main queries and the enroll operation for each."
+skills = ["many to many"]
+
+[[quest]]
+id = "denormalize-fanout"
+title = "Paying for Denormalization"
+track = "model"
+kind = "drill"
+brief = "Copy author names into their posts, then write the code that updates every copy when an author renames, and measure it for an author with 100000 posts."
+skills = ["denormalization", "fan out"]
+
+[[quest]]
+id = "redis-key-schema"
+title = "A Key Schema for Redis"
+track = "model"
+kind = "drill"
+brief = "Design the keys and types for a small social app in Redis: profiles, followers, timelines and likes. Document each key pattern with its type, owner and expiry."
+skills = ["key design", "Redis modeling"]
+
+[[quest]]
+id = "tables-from-queries"
+title = "Tables from Queries"
+track = "model"
+kind = "drill"
+brief = "Turn the shop's access pattern table into Cassandra tables, one per query, and draw which writes must touch which tables."
+skills = ["query first design"]
+
+[[quest]]
+id = "graph-shaped-questions"
+title = "Graph Shaped Questions"
+track = "model"
+kind = "drill"
+brief = "From the shop's access patterns, mark which are graph shaped (bought together, reviewers in common) and which are not, and say why."
+skills = ["graph modeling", "fit"]
+
+[[quest]]
+id = "library-two-ways"
+title = "A Library Modeled Twice"
+track = "model"
+kind = "quest"
+brief = "Model a lending library for MongoDB and for Cassandra from one access pattern table, load the same data into both, run every query, and compare writes per loan and reads per page."
+skills = ["modeling", "comparison"]
+
+# --- Operations and security -------------------------------------------------
+
+[[quest]]
+id = "mongo-users-roles"
+title = "MongoDB Users and Roles"
+track = "ops"
+kind = "drill"
+brief = "Create an application user with read and write on one database only and a reporting user with read only, and prove each is refused outside its rights."
+skills = ["authentication", "roles"]
+
+[[quest]]
+id = "redis-acl"
+title = "Redis ACLs"
+track = "ops"
+kind = "drill"
+brief = "Disable the default user, create an app user limited to keys under `app:` and without `FLUSHALL`, `CONFIG` or `KEYS`, and test each restriction."
+skills = ["ACL", "least privilege"]
+
+[[quest]]
+id = "es-roles-api-keys"
+title = "Elasticsearch Roles and API Keys"
+track = "ops"
+kind = "drill"
+brief = "Create a role that can only search one index, an API key with that role for your search API, and revoke the key."
+skills = ["roles", "API keys"]
+
+[[quest]]
+id = "cassandra-auth"
+title = "Cassandra Authentication"
+track = "ops"
+kind = "drill"
+brief = "Turn on the password authenticator and role based authorization, change the default superuser, and grant an app role select and modify on one keyspace."
+skills = ["authentication", "authorization"]
+
+[[quest]]
+id = "tls-one-store"
+title = "TLS for a Store"
+track = "ops"
+kind = "quest"
+brief = "Make your own certificate authority, enable TLS on MongoDB or Redis with a server certificate, and connect from code with certificate verification on. Show a connection with the wrong CA being refused."
+skills = ["TLS", "certificates"]
+
+[[quest]]
+id = "store-exporters"
+title = "Watching the Stores"
+track = "ops"
+kind = "quest"
+brief = "Add Prometheus exporters for MongoDB and Redis to your compose stack and build a Grafana panel each for memory, connections, operations per second and replication state."
+skills = ["exporters", "monitoring"]
+
+[[quest]]
+id = "container-log-limits"
+title = "Logs That Do Not Fill the Disk"
+track = "ops"
+kind = "drill"
+brief = "Cap container log size and rotation for every store in compose, generate log noise, and show the logs stop growing at the cap."
+skills = ["log rotation"]
+
+[[quest]]
+id = "disk-full-drill"
+title = "Disk Full Drill"
+track = "ops"
+kind = "drill"
+brief = "Give Elasticsearch a small volume, fill it past the flood stage watermark, see indices turn read only, then free space and recover writes."
+skills = ["disk watermarks", "recovery"]
+
+[[quest]]
+id = "nightly-backup-script"
+title = "Nightly Backups to S3"
+track = "ops"
+kind = "quest"
+brief = "Write one script that backs up MongoDB, Redis and Neo4j to your S3 bucket under dated keys, keeps 14 days with lifecycle rules, and restores any date into fresh containers."
+skills = ["backups", "S3", "restore"]
+
+[[quest]]
+id = "minor-upgrade"
+title = "A Minor Version Upgrade"
+track = "ops"
+kind = "drill"
+brief = "Upgrade one store by a minor version in compose with its data volume in place, after a backup, and check data and logs afterwards. Write the rollback steps."
+skills = ["upgrades"]
+
+# --- Build your own ----------------------------------------------------------
+
+[[quest]]
+id = "line-protocol-server"
+title = "A Key Value Server"
+track = "build"
+kind = "quest"
+brief = "Serve your Bitcask engine over TCP with a line protocol of `GET`, `SET`, `DEL` and `STATS`, with clear error replies, and test it with `nc` and a script."
+skills = ["servers", "protocols"]
+
+[[quest]]
+id = "resp-parser"
+title = "A RESP Parser"
+track = "build"
+kind = "drill"
+brief = "Parse RESP2 simple strings, errors, integers, bulk strings and arrays from a byte buffer that may hold partial messages. Test it on bytes captured from `redis-cli`."
+skills = ["RESP", "parsing"]
+
+[[quest]]
+id = "resp-ping-server"
+title = "Answering redis-cli"
+track = "build"
+kind = "quest"
+brief = "Write a server that speaks RESP well enough for `redis-cli` to connect and run `PING`, `ECHO`, `SET` and `GET` against your own hash map."
+skills = ["RESP", "servers"]
+
+[[quest]]
+id = "event-loop-server"
+title = "Threads Versus an Event Loop"
+track = "build"
+kind = "quest"
+brief = "Serve 1000 concurrent clients with a thread per connection and with a single threaded event loop on epoll, kqueue or your runtime's async I/O. Compare memory and throughput."
+skills = ["event loop", "epoll", "concurrency"]
+
+[[quest]]
+id = "snapshot-on-interval"
+title = "Snapshots of a Server"
+track = "build"
+kind = "drill"
+brief = "Make your RESP server save its map to a snapshot file every N seconds without stopping clients, and load it at startup."
+skills = ["snapshots", "persistence"]
+
+[[quest]]
+id = "json-filter-engine"
+title = "A Tiny Query Language"
+track = "build"
+kind = "quest"
+brief = "Write a matcher for filters like `{\"year\": {\"$gte\": 2000}, \"tags\": \"sci-fi\"}` over a JSON Lines file, supporting equality, comparison, `$in`, `$and`, `$or`, dotted paths and arrays."
+skills = ["query languages", "interpreters"]
+
+# --- Boss --------------------------------------------------------------------
+
+[[quest]]
+id = "d-boss-flight-board"
+title = "BOSS: The Flight Board"
+track = "model"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from D-Rank."
+brief = "Build a flight route service on OpenFlights: airports and airlines in MongoDB with aggregation reports, airport autocomplete in Elasticsearch, fewest stop routes from a Neo4j graph, a Redis cache and rate limiter in front, Prometheus metrics on a Grafana dashboard, and nightly backups to S3 that you have restored once."
 skills = ["everything from D-Rank"]
