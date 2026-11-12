@@ -1,0 +1,1199 @@
+# A-Rank: Elite Clusters
+# Professional depth: clusters across regions, tuning at scale, single table design, vectors in production, consensus, CRDTs.
+# Recommended order: foundations, store by store, engines, distribution, modeling, operations, build. Boss last.
+
+# --- Foundations -------------------------------------------------------------
+
+[[quest]]
+id = "internals-talk"
+title = "Explain a Store to a Room"
+track = "found"
+kind = "quest"
+brief = "Give a talk or publish a long article on the internals of one store you have operated, with diagrams and measurements of your own, and answer questions from people who run it."
+skills = ["teaching", "internals"]
+
+[[quest]]
+id = "vendor-evaluation"
+title = "A Real Evaluation"
+track = "found"
+kind = "dungeon"
+brief = "Evaluate two candidate stores for one product: a proof of concept of its hardest access patterns, benchmarks, failure tests, operations cost and license review, ending in a written recommendation someone could act on."
+skills = ["evaluation", "proof of concept"]
+
+[[quest]]
+id = "architecture-katas"
+title = "Architecture Katas"
+track = "found"
+kind = "dungeon"
+brief = "Design the data layer for three systems at scale (messaging, payments, a game backend) in timed sessions, then have each design reviewed by someone else and revise it."
+skills = ["system design", "review"]
+
+# --- Documents: MongoDB ------------------------------------------------------
+
+[[quest]]
+id = "mongo-three-regions"
+title = "A Replica Set Across Regions"
+track = "doc"
+kind = "dungeon"
+brief = "Spread a replica set over three simulated regions with real network delay, tune priorities and concerns, measure write and read latency per region, and survive the loss of a whole region."
+skills = ["multi region", "write concern", "elections"]
+
+[[quest]]
+id = "mongo-capacity-model"
+title = "Capacity for a Sharded Cluster"
+track = "doc"
+kind = "dungeon"
+brief = "Model working set, cache, disk and shard count for two years of growth, test the model against a scaled down cluster, and decide when to add shards and how far ahead."
+skills = ["capacity planning", "working set"]
+
+[[quest]]
+id = "mongo-source"
+title = "Reading the MongoDB Server"
+track = "doc"
+kind = "raid"
+brief = "Build `mongod` from source, read the query planner or the replication subsystem end to end, and publish an annotated guide to it. Add a debug log line and see it in a test run."
+skills = ["source reading", "building from source"]
+
+[[quest]]
+id = "mongo-incidents"
+title = "Three Classic Incidents"
+track = "doc"
+kind = "dungeon"
+brief = "Reproduce and resolve cache pressure with eviction stalls, an unindexed query storm and a long transaction pinning history, writing for each the signals, the fix and the alert that would have caught it."
+skills = ["incidents", "diagnosis"]
+
+[[quest]]
+id = "hot-cold-tiering"
+title = "Hot and Cold Orders"
+track = "doc"
+kind = "dungeon"
+brief = "Move orders older than a year out of MongoDB into Parquet on S3, keep the order API transparent by querying both, and prove totals match before and after each move."
+skills = ["data tiering", "archiving"]
+
+[[quest]]
+id = "transactions-at-scale"
+title = "Transactions Under Pressure"
+track = "doc"
+kind = "quest"
+brief = "Load transactions until write conflicts, time limits and cache pressure appear, then redesign the hottest path so it needs no multi document transaction and compare."
+skills = ["transactions", "contention"]
+
+[[quest]]
+id = "sharded-cluster-ops"
+title = "Changing a Live Sharded Cluster"
+track = "doc"
+kind = "dungeon"
+brief = "Add a shard, drain and remove another, move a database's primary shard and set a balancing window, all under steady load with p99 latency recorded throughout."
+skills = ["sharding operations", "draining"]
+
+[[quest]]
+id = "x509-custom-roles"
+title = "Certificates and Custom Roles"
+track = "doc"
+kind = "quest"
+brief = "Authenticate cluster members and applications with x.509 certificates, define custom roles that allow only the actions each service needs, and test every denial."
+skills = ["x.509", "custom roles"]
+
+[[quest]]
+id = "driver-specs"
+title = "How Drivers Choose a Server"
+track = "doc"
+kind = "dungeon"
+brief = "Read the driver specifications for server selection, retryable writes and connection pools, implement server selection yourself, and pass the official specification test files."
+skills = ["driver specifications", "server selection"]
+
+[[quest]]
+id = "document-platform"
+title = "The Document Platform Raid"
+track = "doc"
+kind = "raid"
+brief = "Run a multi tenant MongoDB platform for a simulated month: sharding with zones, per tenant quotas, point in time recovery, a major upgrade, SLO dashboards, and an incident log with postmortems."
+skills = ["platform operations", "multi tenancy", "SLOs"]
+
+# --- Keys and structures: Redis ----------------------------------------------
+
+[[quest]]
+id = "redis-cluster-scale"
+title = "A Large Redis Cluster"
+track = "kv"
+kind = "dungeon"
+brief = "Run a cluster of at least 18 nodes, automate resharding and replica placement across hosts, and keep clients correct through topology changes with periodic refresh and a slot map."
+skills = ["Redis Cluster", "automation"]
+
+[[quest]]
+id = "redis-source-change"
+title = "Changing Redis Itself"
+track = "kv"
+kind = "raid"
+brief = "Build Redis or Valkey from source, add a small command or `INFO` field in a branch of your own, write tests for it in the project's test framework, and pass the full suite."
+skills = ["source code", "test suites"]
+
+[[quest]]
+id = "cross-region-cache"
+title = "Caches in Three Regions"
+track = "kv"
+kind = "dungeon"
+brief = "Keep regional Redis caches in step through an invalidation stream from the primary store, measure the staleness window under normal load and a lost region, and set alerts on it."
+skills = ["multi region", "invalidation"]
+
+[[quest]]
+id = "redis-as-primary"
+title = "Redis as the Database"
+track = "kv"
+kind = "dungeon"
+brief = "Run a service with Redis as its only store using AOF always, replicas, `WAIT` and tested backups. Measure what can still be lost and write when this design is acceptable."
+skills = ["durability", "trade offs"]
+
+[[quest]]
+id = "memory-forecast"
+title = "A Billion Keys"
+track = "kv"
+kind = "quest"
+brief = "Compute per key overhead for your key and value shapes from the encodings, forecast memory for a billion keys, check it on a sample, and redesign to halve it."
+skills = ["memory model", "forecasting"]
+
+[[quest]]
+id = "valkey-redis-compare"
+title = "Redis and Valkey Compared"
+track = "kv"
+kind = "quest"
+brief = "Compare current Redis and Valkey on features, license and performance for your workload, test your application against both, and write a migration plan in either direction."
+skills = ["forks", "compatibility"]
+
+[[quest]]
+id = "io-threads-scaling"
+title = "Scaling Across Cores"
+track = "kv"
+kind = "dungeon"
+brief = "Read how I/O threads offload work from the main thread, benchmark throughput from 1 to 16 threads with small and large values, and explain where it stops scaling."
+skills = ["I/O threads", "multi core"]
+
+[[quest]]
+id = "realtime-analytics"
+title = "Realtime Analytics"
+track = "kv"
+kind = "dungeon"
+brief = "Serve live dashboards of unique users, top pages and per minute counts from 100000 events per second with HyperLogLogs, Top-K and bucketed counters, and check their error against exact batch results."
+skills = ["streaming analytics", "sketches"]
+
+[[quest]]
+id = "semantic-cache"
+title = "A Semantic Cache"
+track = "kv"
+kind = "dungeon"
+brief = "Cache answers to similar questions with vector search in Redis or Valkey, tune the similarity threshold against a labelled set of question pairs, and measure hit rate and wrong answers served."
+skills = ["vector search", "caching"]
+
+[[quest]]
+id = "global-rate-limiter"
+title = "The Global Rate Limiter Raid"
+track = "kv"
+kind = "raid"
+brief = "Build a rate limiting service for three regions with GCRA in Lua, local token buckets that sync to Redis, bounded overshoot under a partition, and a load test proving its accuracy at 200000 checks per second."
+skills = ["GCRA", "multi region", "load testing"]
+
+# --- Wide column: Cassandra and DynamoDB -------------------------------------
+
+[[quest]]
+id = "single-table-shop"
+title = "Single Table Design"
+track = "wide"
+kind = "dungeon"
+brief = "Put every access pattern of your shop into one DynamoDB table with overloaded keys, sparse and overloaded GSIs and the adjacency list pattern, implemented and tested on DynamoDB Local."
+skills = ["single table design", "GSI overloading"]
+
+[[quest]]
+id = "dynamodb-transactions"
+title = "DynamoDB Transactions"
+track = "wide"
+kind = "quest"
+brief = "Implement checkout with `TransactWriteItems`, condition checks and a client token, run conflicting checkouts, and compare cost and latency with a design using single item conditions."
+skills = ["transactions", "conditions"]
+
+[[quest]]
+id = "dynamodb-capacity"
+title = "Capacity and Cost in DynamoDB"
+track = "wide"
+kind = "quest"
+brief = "Model the cost of your shop table under on demand and provisioned capacity from its access pattern rates, find the hot key risk, and write how partition limits shape the design."
+skills = ["capacity units", "cost modeling"]
+
+[[quest]]
+id = "dynamodb-global-tables"
+title = "Global Tables"
+track = "wide"
+kind = "quest"
+brief = "Read how global tables replicate and resolve conflicts in each consistency mode, then decide for each entity of your shop whether it can live in a multi region table and why."
+skills = ["global tables", "conflict resolution"]
+
+[[quest]]
+id = "cassandra-add-datacenter"
+title = "Adding and Removing a Datacenter"
+track = "wide"
+kind = "dungeon"
+brief = "Add a third datacenter to a live ring with `nodetool rebuild`, move traffic to it, then remove the oldest datacenter cleanly, with latency tracked throughout."
+skills = ["datacenters", "rebuild"]
+
+[[quest]]
+id = "cassandra-source"
+title = "Reading Cassandra's Source"
+track = "wide"
+kind = "raid"
+brief = "Build Cassandra from source, read the compaction or read path code, add a metric or fix a small issue in a branch of your own, and run the relevant unit and distributed tests."
+skills = ["source code", "dtests"]
+
+[[quest]]
+id = "cassandra-slo-tuning"
+title = "Meeting an SLO at Scale"
+track = "wide"
+kind = "dungeon"
+brief = "Make a six node ring hold a target throughput with p99 under 10 ms for a mixed workload, then find the node count needed for double the load and verify it."
+skills = ["performance", "capacity"]
+
+[[quest]]
+id = "sstable-parser"
+title = "Parsing SSTables Yourself"
+track = "wide"
+kind = "dungeon"
+brief = "Write a reader for the data and index files of one SSTable format version that lists partitions, rows, cells and tombstones, and match its output to `sstabledump`."
+skills = ["file formats", "SSTables"]
+
+[[quest]]
+id = "cassandra-cdc"
+title = "Change Data Capture from Cassandra"
+track = "wide"
+kind = "dungeon"
+brief = "Turn on CDC for a table, read the commit log segments it keeps, and stream the changes into Elasticsearch with deduplication across replicas."
+skills = ["CDC", "commit log"]
+
+[[quest]]
+id = "shard-per-core"
+title = "Shard per Core"
+track = "wide"
+kind = "quest"
+brief = "Read how shard per core designs avoid locks and context switches, run a Cassandra compatible engine built that way beside Cassandra on one workload, and explain the difference."
+skills = ["thread per core", "comparison"]
+
+[[quest]]
+id = "wide-live-migration"
+title = "Moving Between Wide Column Stores"
+track = "wide"
+kind = "dungeon"
+brief = "Migrate your video site from Cassandra to DynamoDB Local or back while serving traffic: dual writes, token range backfill, continuous verification and a cutover with a tested rollback."
+skills = ["live migration", "verification"]
+
+[[quest]]
+id = "unbounded-partition-rescue"
+title = "Rescuing a Bad Schema"
+track = "wide"
+kind = "dungeon"
+brief = "Take a schema with unbounded partitions and a queue shaped table that are failing under load, redesign both, and migrate live without a maintenance window."
+skills = ["schema redesign", "migration"]
+
+[[quest]]
+id = "event-store-platform"
+title = "The Event Store Raid"
+track = "wide"
+kind = "raid"
+brief = "Build a multi tenant event store on Cassandra with per tenant quotas, TTL tiers, hourly rollups, a query API and an operations playbook, then run a seven day soak test with node failures."
+skills = ["platform design", "soak testing"]
+
+# --- Search and vectors: Elasticsearch ---------------------------------------
+
+[[quest]]
+id = "data-tiers"
+title = "Hot, Warm and Cold Nodes"
+track = "search"
+kind = "dungeon"
+brief = "Give nodes data tier roles, move indices from hot to warm to cold with lifecycle policies, and compare hardware cost and query latency per tier on a month of logs."
+skills = ["data tiers", "ILM"]
+
+[[quest]]
+id = "lucene-source"
+title = "Reading Lucene"
+track = "search"
+kind = "raid"
+brief = "Build Lucene from source, read the code of BM25 scoring, postings or HNSW, write an annotated guide, and run its tests with one change of your own."
+skills = ["Lucene", "source code"]
+
+[[quest]]
+id = "analysis-plugin"
+title = "An Analysis Plugin"
+track = "search"
+kind = "dungeon"
+brief = "Write an Elasticsearch plugin with a custom token filter for a domain you know (part numbers, chemical names, a language), with tests, and install it on your cluster."
+skills = ["plugins", "analysis"]
+
+[[quest]]
+id = "semantic-search-production"
+title = "Semantic Search in Production"
+track = "search"
+kind = "dungeon"
+brief = "Chunk long documents, embed them at ingest, serve hybrid retrieval with filters, and evaluate retrieval for question answering with a labelled set. Reindex when the model changes without downtime."
+skills = ["embeddings", "chunking", "retrieval evaluation"]
+
+[[quest]]
+id = "ten-million-vectors"
+title = "Ten Million Vectors"
+track = "search"
+kind = "dungeon"
+brief = "Index ten million vectors within a fixed memory budget using quantization, measure recall and latency against exact search, and find the cheapest setup that meets 95% recall."
+skills = ["quantization", "memory budgets"]
+
+[[quest]]
+id = "query-understanding"
+title = "Understanding Queries"
+track = "search"
+kind = "dungeon"
+brief = "Turn free text like 'red running shoes under 50' into filters with entity extraction, add spelling correction from your own index, and measure the gain with your judgments."
+skills = ["query understanding", "spelling correction"]
+
+[[quest]]
+id = "multi-tenant-search"
+title = "Many Tenants, One Cluster"
+track = "search"
+kind = "quest"
+brief = "Compare an index per tenant with a shared index using routing and filtered aliases for 10, 1000 and 50000 tenants, including mapping limits and one noisy tenant."
+skills = ["multi tenancy", "routing"]
+
+[[quest]]
+id = "online-relevance"
+title = "Relevance from Clicks"
+track = "search"
+kind = "dungeon"
+brief = "Log searches and clicks, build click based metrics and a dashboard, and compare two rankers online with interleaving on simulated or real traffic."
+skills = ["click logs", "interleaving"]
+
+[[quest]]
+id = "es-major-upgrade"
+title = "A Major Elasticsearch Upgrade"
+track = "search"
+kind = "quest"
+brief = "Upgrade a cluster across a major version, reindexing indices created by too old a version with reindex from remote, while search keeps working."
+skills = ["major upgrade", "reindex from remote"]
+
+[[quest]]
+id = "search-disaster-recovery"
+title = "Disaster Recovery for Search"
+track = "search"
+kind = "dungeon"
+brief = "Keep a second cluster ready from scheduled snapshots and a replay of recent changes from your primary store, fail over to it, and measure the recovery point and time."
+skills = ["disaster recovery", "snapshots"]
+
+[[quest]]
+id = "opensearch-port"
+title = "Porting to OpenSearch"
+track = "search"
+kind = "quest"
+brief = "Run your movie search against OpenSearch, list every API and feature difference you hit, and keep one client codebase working with both."
+skills = ["OpenSearch", "portability"]
+
+[[quest]]
+id = "es-node-diagnosis"
+title = "Diagnosing a Struggling Node"
+track = "search"
+kind = "quest"
+brief = "Overload a node until you see circuit breakers, thread pool rejections and long GC pauses, and diagnose each with hot threads, node stats and logs."
+skills = ["hot threads", "circuit breakers"]
+
+[[quest]]
+id = "search-as-a-service"
+title = "The Search Service Raid"
+track = "search"
+kind = "raid"
+brief = "Build multi tenant site search as a service: tenant onboarding, an ingest API and crawler, per tenant synonyms and boosts, search analytics, quotas and SLOs, run for a month of simulated tenants."
+skills = ["platform design", "multi tenancy", "relevance"]
+
+# --- Graphs: Neo4j -----------------------------------------------------------
+
+[[quest]]
+id = "graph-at-scale"
+title = "A Hundred Million Edges"
+track = "graph"
+kind = "dungeon"
+brief = "Import a graph of at least 100 million relationships, size the page cache and heap from its store files, and tune your ten most important queries to interactive speed."
+skills = ["scale", "memory configuration"]
+
+[[quest]]
+id = "realtime-fraud"
+title = "Fraud Scores at Payment Time"
+track = "graph"
+kind = "dungeon"
+brief = "Score each simulated card payment with graph features (shared devices, ring membership, distance to known fraud) in under 50 ms at p99, and measure precision on planted fraud."
+skills = ["realtime scoring", "graph features"]
+
+[[quest]]
+id = "graph-rag"
+title = "Graphs for Retrieval"
+track = "graph"
+kind = "dungeon"
+brief = "Extract entities and relations from a document set into a graph, combine graph traversal with vector search to retrieve context for questions, and compare answer quality with vector retrieval alone."
+skills = ["knowledge graphs", "retrieval"]
+
+[[quest]]
+id = "gds-production"
+title = "Graph Features in Production"
+track = "graph"
+kind = "dungeon"
+brief = "Schedule Graph Data Science jobs that compute centrality, communities and embeddings nightly, write them back with versioning, and monitor their run time and drift."
+skills = ["GDS", "pipelines"]
+
+[[quest]]
+id = "graph-engine-source"
+title = "Reading a Graph Engine"
+track = "graph"
+kind = "raid"
+brief = "Read the storage and traversal code of Neo4j or another open source graph database, write an annotated guide, and land a documentation or code fix in a branch with its tests passing."
+skills = ["source code", "graph storage"]
+
+[[quest]]
+id = "graph-partitioning"
+title = "Partitioning a Graph"
+track = "graph"
+kind = "quest"
+brief = "Split your social graph across four partitions by hash and by label propagation, count cut edges, and estimate the cross partition hops of your common queries for each."
+skills = ["graph partitioning", "distribution"]
+
+[[quest]]
+id = "graph-compression"
+title = "Compressing Adjacency"
+track = "graph"
+kind = "quest"
+brief = "Store a large graph in compressed sparse row form and then with gap encoded neighbour lists, and report bytes per edge and traversal speed for each."
+skills = ["CSR", "compression"]
+
+[[quest]]
+id = "identity-resolution"
+title = "Identity Resolution"
+track = "graph"
+kind = "dungeon"
+brief = "Merge customer records from three messy sources into identities with match rules over a graph and connected components, with a review queue for uncertain matches and measured precision."
+skills = ["entity resolution", "connected components"]
+
+[[quest]]
+id = "graph-model-migration"
+title = "Changing a Live Graph Model"
+track = "graph"
+kind = "quest"
+brief = "Change a core relationship type and its properties in a graph serving traffic, with versioned queries, batched refactoring and verification, and no downtime."
+skills = ["migration", "refactoring"]
+
+[[quest]]
+id = "recommendation-engine"
+title = "The Recommender Raid"
+track = "graph"
+kind = "raid"
+brief = "Build a production recommender from graph signals and embeddings with realtime updates from user events, offline evaluation and an online comparison against a popularity baseline."
+skills = ["recommendations", "evaluation", "realtime"]
+
+# --- Time series: Prometheus -------------------------------------------------
+
+[[quest]]
+id = "promql-evaluator"
+title = "A PromQL Evaluator"
+track = "ts"
+kind = "raid"
+brief = "Read the PromQL engine source, then implement a subset (selectors, range functions, aggregation, binary operators with matching) on your mini TSDB and compare answers with Prometheus on the same data."
+skills = ["PromQL", "query engines", "source reading"]
+
+[[quest]]
+id = "metrics-cost-halved"
+title = "Halving the Metrics Bill"
+track = "ts"
+kind = "dungeon"
+brief = "In a large setup you simulate, cut series and storage in half with aggregation at the edge, dropped labels, native histograms and shorter raw retention, with every dashboard and alert still working."
+skills = ["cost reduction", "aggregation"]
+
+[[quest]]
+id = "multi-tenant-metrics"
+title = "Multi Tenant Metrics"
+track = "ts"
+kind = "dungeon"
+brief = "Run a metrics backend for many tenants with per tenant limits on series, samples and queries, and show one tenant's explosion not hurting the others."
+skills = ["multi tenancy", "limits"]
+
+[[quest]]
+id = "streaming-aggregation"
+title = "Aggregating Before Storage"
+track = "ts"
+kind = "dungeon"
+brief = "Aggregate high cardinality metrics in a streaming agent before they reach storage, and verify the aggregated results against the raw series for accuracy."
+skills = ["streaming aggregation", "collectors"]
+
+[[quest]]
+id = "metric-anomalies"
+title = "Spotting Anomalies"
+track = "ts"
+kind = "quest"
+brief = "Detect anomalies on seasonal traffic with PromQL using offsets and standard deviations, then with an offline model, and compare their false alarms on a month of data."
+skills = ["anomaly detection", "seasonality"]
+
+[[quest]]
+id = "forecast-disk-full"
+title = "Forecasting Disk Full"
+track = "ts"
+kind = "quest"
+brief = "Alert on disks filling with `predict_linear`, backtest it on a recorded month, and improve it until it fires early enough with fewer false alarms."
+skills = ["forecasting", "backtesting"]
+
+[[quest]]
+id = "out-of-order-ingest"
+title = "Out of Order Samples"
+track = "ts"
+kind = "quest"
+brief = "Read how the TSDB compacts blocks and accepts out of order samples, enable an out of order window, backfill late data, and measure the cost."
+skills = ["out of order ingestion", "compaction"]
+
+[[quest]]
+id = "metrics-to-traces"
+title = "From a Spike to a Trace"
+track = "ts"
+kind = "dungeon"
+brief = "Attach exemplars to latency histograms, link them to traces in a tracing backend and to logs in your search cluster, and walk from a dashboard spike to the slow request's logs."
+skills = ["exemplars", "tracing", "correlation"]
+
+[[quest]]
+id = "observability-platform"
+title = "The Observability Raid"
+track = "ts"
+kind = "raid"
+brief = "Run observability for 50 simulated services: metrics, logs and traces, SLOs and burn rate alerts per service, on call routing, and three incident drills with postmortems."
+skills = ["observability", "SLOs", "incident response"]
+
+# --- Object storage: S3 ------------------------------------------------------
+
+[[quest]]
+id = "lakehouse-cdc"
+title = "A Lakehouse from CDC"
+track = "obj"
+kind = "dungeon"
+brief = "Stream MongoDB changes into an Iceberg table on S3 with upserts, compact small files, expire old snapshots and query it from DuckDB, with row counts reconciled against the source."
+skills = ["CDC", "Iceberg", "compaction"]
+
+[[quest]]
+id = "object-store-source"
+title = "Reading an Object Store"
+track = "obj"
+kind = "raid"
+brief = "Read the source of an open source S3 server, write an annotated guide to its write path and placement, and add a small feature or fix in a branch with its tests passing."
+skills = ["source code", "object storage"]
+
+[[quest]]
+id = "s3-compat-suite"
+title = "Compatibility Testing"
+track = "obj"
+kind = "dungeon"
+brief = "Run an S3 compatibility test suite against two S3 servers, add tests of your own for conditional writes and multipart edge cases, and publish a compatibility matrix."
+skills = ["compatibility", "test suites"]
+
+[[quest]]
+id = "multi-site-objects"
+title = "Objects in Two Sites"
+track = "obj"
+kind = "dungeon"
+brief = "Replicate versioned buckets across two sites, fail clients over to the second site, and reconcile writes made on both sides during the outage."
+skills = ["geo replication", "failover"]
+
+[[quest]]
+id = "lsm-on-object-storage"
+title = "An LSM That Lives on S3"
+track = "obj"
+kind = "raid"
+brief = "Move your LSM engine's SSTables and WAL onto object storage with conditional writes for the manifest, a local disk cache, and batched WAL uploads. Chart latency and cost per write against durability."
+skills = ["object storage", "LSM trees", "caching"]
+
+[[quest]]
+id = "s3-cost-model"
+title = "What S3 Really Costs"
+track = "obj"
+kind = "quest"
+brief = "Model storage, request and transfer costs for one workload on a public cloud, find the dominant term, and redesign the key layout or batching to cut it."
+skills = ["cost modeling", "requests"]
+
+[[quest]]
+id = "dedup-backup-tool"
+title = "A Deduplicating Backup Tool"
+track = "obj"
+kind = "dungeon"
+brief = "Build a backup tool that splits files into content defined chunks, stores each chunk once encrypted in a bucket, keeps snapshots as manifests, and prunes unreferenced chunks safely."
+skills = ["deduplication", "encryption", "garbage collection"]
+
+[[quest]]
+id = "fastcdc"
+title = "Content Defined Chunking"
+track = "obj"
+kind = "quest"
+brief = "Implement FastCDC, chunk ten versions of a large file, and compare deduplication with fixed size chunks after insertions in the middle."
+skills = ["FastCDC", "chunking"]
+
+[[quest]]
+id = "bucket-security-audit"
+title = "Auditing Your Buckets"
+track = "obj"
+kind = "quest"
+brief = "Audit your own buckets for public access, broad policies, missing encryption, missing access logs and stale keys with a script, fix every finding and keep the script in CI."
+skills = ["security audit", "policies"]
+
+[[quest]]
+id = "data-lake-governance"
+title = "Running a Data Lake"
+track = "obj"
+kind = "dungeon"
+brief = "Run a lake of logs and events with a catalog, partitioning standards, compaction, retention, per team access control and a cost report, and onboard a new dataset with it."
+skills = ["data lakes", "governance"]
+
+# --- Storage engines ---------------------------------------------------------
+
+[[quest]]
+id = "rocksdb-source"
+title = "Reading RocksDB's Source"
+track = "engine"
+kind = "raid"
+brief = "Build RocksDB from source, read the write path and compaction code, add a statistic or option in a branch of your own, and pass its tests."
+skills = ["RocksDB", "source code"]
+
+[[quest]]
+id = "engine-transactions"
+title = "Transactions in Your Engine"
+track = "engine"
+kind = "dungeon"
+brief = "Add optimistic transactions with conflict detection at commit and pessimistic transactions with a lock manager and deadlock detection to your LSM, and test both with concurrent histories."
+skills = ["transactions", "conflict detection", "locks"]
+
+[[quest]]
+id = "column-families-impl"
+title = "Column Families"
+track = "engine"
+kind = "quest"
+brief = "Give your engine column families with their own memtables and SSTables sharing one WAL, and atomic batches across families that survive a crash."
+skills = ["column families", "atomicity"]
+
+[[quest]]
+id = "tiered-storage"
+title = "Tiered Storage"
+track = "engine"
+kind = "dungeon"
+brief = "Keep upper levels on local disk and the bottom level on object storage with a read cache, and measure latency per tier and cost per gigabyte."
+skills = ["tiered storage", "caching"]
+
+[[quest]]
+id = "io-uring-engine"
+title = "Asynchronous I/O"
+track = "engine"
+kind = "dungeon"
+brief = "Move reads and compaction I/O in your engine to io_uring or your platform's equivalent, and chart throughput and tail latency against the synchronous version."
+skills = ["io_uring", "async I/O"]
+
+[[quest]]
+id = "buffer-pool-policies"
+title = "A Buffer Pool of Your Own"
+track = "engine"
+kind = "dungeon"
+brief = "Give your B+ tree a buffer pool on `O_DIRECT` with LRU, CLOCK and 2Q replacement, and compare hit rates on scans mixed with point lookups."
+skills = ["buffer pools", "replacement policies"]
+
+[[quest]]
+id = "filter-alternatives"
+title = "Beyond Bloom Filters"
+track = "engine"
+kind = "quest"
+brief = "Implement a cuckoo, xor or ribbon filter, and compare it with your Bloom filter in bits per key, false positives, build time and lookup time."
+skills = ["filters", "space efficiency"]
+
+[[quest]]
+id = "learned-index-blocks"
+title = "A Learned Index"
+track = "engine"
+kind = "quest"
+brief = "Replace an SSTable's index block with a piecewise linear model of key to position, and compare size and lookup speed on uniform and skewed keys."
+skills = ["learned indexes"]
+
+[[quest]]
+id = "hybrid-compaction"
+title = "Hybrid Compaction"
+track = "engine"
+kind = "dungeon"
+brief = "Implement a hybrid of tiered and leveled compaction such as lazy leveling, and place it on a chart of write against read amplification beside your other two policies."
+skills = ["compaction design", "amplification"]
+
+[[quest]]
+id = "range-tombstones"
+title = "Range Deletes"
+track = "engine"
+kind = "quest"
+brief = "Support deleting a key range with one range tombstone that reads, iterators and compaction respect, and measure reads over a heavily range deleted area."
+skills = ["range tombstones"]
+
+[[quest]]
+id = "hybrid-log-hash"
+title = "An Update Heavy Engine"
+track = "engine"
+kind = "dungeon"
+brief = "Build a hash indexed key value store on a hybrid log with an in place mutable region and a read only region, in the style of FASTER, and compare it with your LSM on update heavy workloads."
+skills = ["hybrid log", "in place updates"]
+
+[[quest]]
+id = "engine-observability"
+title = "Seeing Inside Your Engine"
+track = "engine"
+kind = "quest"
+brief = "Add metrics, compaction event logs and dump tools for SSTables and the manifest to your engine, then use them to explain a slowdown you cause."
+skills = ["observability", "tooling"]
+
+[[quest]]
+id = "b-epsilon-tree"
+title = "A B Epsilon Tree"
+track = "engine"
+kind = "dungeon"
+brief = "Implement a B epsilon tree with message buffers in internal nodes, and compare write amplification and point read cost with your B+ tree and LSM."
+skills = ["B epsilon trees", "write optimization"]
+
+[[quest]]
+id = "end-to-end-checksums"
+title = "End to End Integrity"
+track = "engine"
+kind = "quest"
+brief = "Carry a checksum for every value from write through WAL, blocks and compaction to read, inject corruption at each stage, and show every case detected."
+skills = ["checksums", "corruption detection"]
+
+[[quest]]
+id = "embeddable-api"
+title = "An Embeddable Engine"
+track = "engine"
+kind = "dungeon"
+brief = "Give your engine a stable C API, bindings for a second language, a versioned file format with an upgrade path from the previous version, and reference documentation."
+skills = ["API design", "file format versioning"]
+
+[[quest]]
+id = "production-lsm"
+title = "The Production LSM Raid"
+track = "engine"
+kind = "raid"
+brief = "Bring your engine to version 3: transactions, tiered storage, online checkpoints for backups, options changed at run time, and performance within two times of RocksDB on your shootout workloads."
+skills = ["engine design", "performance", "durability"]
+
+[[quest]]
+id = "vector-index-engine"
+title = "The Vector Index Raid"
+track = "engine"
+kind = "raid"
+brief = "Build an on disk HNSW index with scalar quantization, filtered search and deletes, and compare recall, latency and memory with Elasticsearch on the same vectors."
+skills = ["HNSW", "quantization", "vector search"]
+
+# --- Distributed systems -----------------------------------------------------
+
+[[quest]]
+id = "multi-raft"
+title = "The Multi Raft Raid"
+track = "dist"
+kind = "raid"
+brief = "Shard your key space into ranges each replicated by its own Raft group, split ranges as they grow, move replicas to balance nodes, and route clients by a range directory."
+skills = ["multi Raft", "range splits", "rebalancing"]
+
+[[quest]]
+id = "percolator-transactions"
+title = "The Distributed Transactions Raid"
+track = "dist"
+kind = "raid"
+brief = "Add snapshot isolation transactions across ranges of your multi Raft store in the style of Percolator, with a timestamp oracle, primary locks and crash recovery, verified by a bank test."
+skills = ["distributed transactions", "snapshot isolation"]
+
+[[quest]]
+id = "calvin-paper"
+title = "Deterministic Databases"
+track = "dist"
+kind = "quest"
+brief = "Read the Calvin paper, implement a toy sequencer and deterministic scheduler, and write how it trades flexibility for avoiding two phase commit."
+skills = ["Calvin", "determinism"]
+
+[[quest]]
+id = "sequence-crdt"
+title = "Collaborative Text"
+track = "dist"
+kind = "dungeon"
+brief = "Implement a sequence CRDT for collaborative text editing with offline edits and sync through your store, and test convergence under random concurrent edits from five replicas."
+skills = ["sequence CRDTs", "collaboration"]
+
+[[quest]]
+id = "delta-crdts"
+title = "Delta CRDTs"
+track = "dist"
+kind = "quest"
+brief = "Turn your state based CRDTs into delta state CRDTs, sync deltas over a lossy network with anti entropy, and compare bytes sent with full state sync."
+skills = ["delta CRDTs", "anti entropy"]
+
+[[quest]]
+id = "causal-geo-store"
+title = "Causal Consistency Across Regions"
+track = "dist"
+kind = "dungeon"
+brief = "Build a geo replicated store that tracks dependencies so remote replicas never show a reply before its question, in the style of COPS, and test it with delayed links."
+skills = ["causal consistency", "geo replication"]
+
+[[quest]]
+id = "tla-first-spec"
+title = "Your First TLA+ Spec"
+track = "dist"
+kind = "quest"
+brief = "Specify your lock service with fencing tokens in TLA+, state its safety property, check it with TLC, then plant a bug and read the counterexample."
+skills = ["TLA+", "model checking"]
+
+[[quest]]
+id = "tla-replication"
+title = "Specifying Replication"
+track = "dist"
+kind = "dungeon"
+brief = "Write a TLA+ specification of your chain replication or Raft membership changes, check its invariants with TLC at a useful size, and fix any bug it finds in your code."
+skills = ["TLA+", "specification"]
+
+[[quest]]
+id = "jepsen-real-store"
+title = "Testing a Real Store"
+track = "dist"
+kind = "dungeon"
+brief = "Run Jepsen or your harness against MongoDB and Redis Sentinel in weak and strong configurations, reproduce known anomalies with weak settings, and show which settings remove them."
+skills = ["Jepsen", "anomalies", "configuration"]
+
+[[quest]]
+id = "swim-failure-detector"
+title = "SWIM"
+track = "dist"
+kind = "quest"
+brief = "Implement the SWIM failure detector with indirect probes and suspicion, and compare false positives and detection time with your heartbeat detector under packet loss."
+skills = ["SWIM", "failure detection"]
+
+[[quest]]
+id = "dynamo-production"
+title = "Dynamo, Grown Up"
+track = "dist"
+kind = "dungeon"
+brief = "Grow your Dynamo dungeon into a cluster with gossip membership, data rebalancing on join and leave, Merkle anti entropy and hinted handoff, and pass your fault harness for a day."
+skills = ["leaderless replication", "rebalancing"]
+
+[[quest]]
+id = "bounded-staleness"
+title = "How Stale Is Eventually"
+track = "dist"
+kind = "quest"
+brief = "Measure the probability of reading stale data in Cassandra at `ONE` as a function of time since the write, and compare with a probabilistic staleness model."
+skills = ["staleness", "measurement"]
+
+[[quest]]
+id = "spanner-commit-wait"
+title = "Commit Wait"
+track = "dist"
+kind = "quest"
+brief = "Read the Spanner paper and simulate commit wait with bounded clock uncertainty, showing external consistency holds and how latency grows with the uncertainty bound."
+skills = ["TrueTime", "external consistency"]
+
+[[quest]]
+id = "chandy-lamport"
+title = "Snapshots of a Running Cluster"
+track = "dist"
+kind = "quest"
+brief = "Take a consistent global snapshot of a running cluster of your nodes with the Chandy Lamport algorithm, and verify a conserved quantity such as total money in transit."
+skills = ["distributed snapshots"]
+
+[[quest]]
+id = "etcd-at-scale"
+title = "etcd Under Load"
+track = "dist"
+kind = "dungeon"
+brief = "Push etcd with many watchers, large key spaces and frequent writes, tune compaction, quotas and disk settings, and write the limits you found and the signals that warn of them."
+skills = ["etcd", "performance"]
+
+[[quest]]
+id = "raft-kv-service"
+title = "The Replicated Store Raid"
+track = "dist"
+kind = "raid"
+brief = "Ship your multi Raft store as a service: a client library with retries and routing, transactions, admin tools for adding nodes and moving ranges, and a fault test suite that passes for a week."
+skills = ["distributed databases", "operations", "testing"]
+
+# --- Data modeling -----------------------------------------------------------
+
+[[quest]]
+id = "delivery-platform-design"
+title = "A Delivery Platform's Data"
+track = "model"
+kind = "dungeon"
+brief = "Design the data architecture of a food delivery platform for ten million users: stores per access pattern, events between them, consistency boundaries and failure modes. Prototype its three riskiest parts."
+skills = ["data architecture", "prototyping"]
+
+[[quest]]
+id = "active-active-model"
+title = "Active Active by Entity"
+track = "model"
+kind = "dungeon"
+brief = "Choose a conflict strategy per entity (single home, LWW, CRDT, escalation) for an app written in three regions at once, implement them, and test with concurrent conflicting writes."
+skills = ["active active", "conflict resolution"]
+
+[[quest]]
+id = "cell-architecture"
+title = "Cells"
+track = "model"
+kind = "dungeon"
+brief = "Split a multi tenant system into cells that each own a full set of stores, with a routing layer and tenant moves between cells, and show a failure contained to one cell."
+skills = ["cell architecture", "isolation"]
+
+[[quest]]
+id = "event-schemas"
+title = "Event Schemas with a Registry"
+track = "model"
+kind = "quest"
+brief = "Put your event schemas in a schema registry with compatibility rules, evolve three of them, and show an incompatible change rejected before it ships."
+skills = ["schema registry", "compatibility"]
+
+[[quest]]
+id = "data-contracts"
+title = "Data Contracts"
+track = "model"
+kind = "quest"
+brief = "Write contracts for the data one service publishes to others, with tests on both sides that fail when the producer breaks a promise."
+skills = ["data contracts", "contract tests"]
+
+[[quest]]
+id = "migration-case-studies"
+title = "Why Companies Switched"
+track = "model"
+kind = "quest"
+brief = "Read three public write ups of companies moving between data stores in either direction, and write for each the access pattern that drove it and whether you agree."
+skills = ["case studies", "trade offs"]
+
+[[quest]]
+id = "transparent-tiering"
+title = "Hot, Warm and Cold Data"
+track = "model"
+kind = "dungeon"
+brief = "Serve one entity type from Redis, MongoDB and Parquet on S3 by age behind one API, with movement jobs between tiers and reads that never see a gap or a duplicate."
+skills = ["tiering", "data lifecycle"]
+
+[[quest]]
+id = "marketplace-search-model"
+title = "Search Documents at Scale"
+track = "model"
+kind = "dungeon"
+brief = "Keep 50 million marketplace search documents fresh when a seller with 100000 listings changes their name, prices update in storms, and stock changes every second."
+skills = ["denormalization", "update storms"]
+
+[[quest]]
+id = "ledger-on-nosql"
+title = "A Ledger Without SQL"
+track = "model"
+kind = "dungeon"
+brief = "Build a double entry ledger on non relational stores with idempotent postings, balance snapshots, immutable history and a reconciliation job that proves every account balances."
+skills = ["ledgers", "idempotency", "reconciliation"]
+
+[[quest]]
+id = "event-store-scale"
+title = "Event Sourcing at Scale"
+track = "model"
+kind = "dungeon"
+brief = "Grow your event sourcing quest to 100 million events with projections, snapshots, upcasting of old event versions, and a full replay into a new projection within an hour."
+skills = ["event sourcing", "projections", "upcasting"]
+
+[[quest]]
+id = "relational-app-rewrite"
+title = "The Rewrite Raid"
+track = "model"
+kind = "raid"
+brief = "Take an open source application built on a relational database, redesign its data layer for non relational stores from its real access patterns, implement the core of it, and publish a benchmark and trade off report."
+skills = ["redesign", "access patterns", "benchmarking"]
+
+# --- Operations and security -------------------------------------------------
+
+[[quest]]
+id = "database-sre"
+title = "SLOs for Every Store"
+track = "ops"
+kind = "dungeon"
+brief = "Define SLOs and error budgets for each store from what its users need, wire burn rate alerts, and run a simulated on call week with a log of every page and decision."
+skills = ["SRE", "error budgets"]
+
+[[quest]]
+id = "region-failover"
+title = "The Region Failover Raid"
+track = "ops"
+kind = "raid"
+brief = "Run your whole stack in two regions and fail it over completely from one to the other in a drill, measuring recovery time and data lost for every store, then fail back."
+skills = ["disaster recovery", "multi region"]
+
+[[quest]]
+id = "break-the-stack"
+title = "Finding the First Bottleneck"
+track = "ops"
+kind = "dungeon"
+brief = "Load test your whole stack to its breaking point, find the first bottleneck, fix it, and repeat three times, keeping a record of each limit and fix."
+skills = ["load testing", "bottlenecks"]
+
+[[quest]]
+id = "live-topology-changes"
+title = "Changing Topology Live"
+track = "ops"
+kind = "dungeon"
+brief = "Change partitioning in three stores while serving traffic: a shard key, a Cassandra replication layout and an Elasticsearch shard count, each with a tested rollback."
+skills = ["live changes", "rollback"]
+
+[[quest]]
+id = "threat-model"
+title = "A Threat Model of Your Data"
+track = "ops"
+kind = "quest"
+brief = "Threat model your data layer with STRIDE: assets, trust boundaries, data flows and threats per store. Implement the five most valuable mitigations and test each."
+skills = ["threat modeling", "STRIDE"]
+
+[[quest]]
+id = "compliance-controls"
+title = "Controls an Auditor Would Ask For"
+track = "ops"
+kind = "quest"
+brief = "Implement audit trails of data access, encryption key rotation through a key manager, quarterly access reviews and evidence collection for your stack, and run a mock audit."
+skills = ["compliance", "key rotation", "auditing"]
+
+[[quest]]
+id = "dynamic-credentials"
+title = "Short Lived Credentials"
+track = "ops"
+kind = "dungeon"
+brief = "Issue short lived database credentials to services from a secrets manager for MongoDB, Redis and Cassandra, with automatic rotation and revocation, and no static password left anywhere."
+skills = ["dynamic secrets", "Vault"]
+
+[[quest]]
+id = "backups-at-scale"
+title = "Backups of Terabytes"
+track = "ops"
+kind = "dungeon"
+brief = "Back up a terabyte scale store incrementally, restore it in parallel within a target time, and verify restored data automatically against checksums of the source."
+skills = ["incremental backup", "parallel restore"]
+
+[[quest]]
+id = "kubernetes-operator"
+title = "Writing an Operator"
+track = "ops"
+kind = "dungeon"
+brief = "Write a Kubernetes operator for your Raft store or Redis that provisions clusters, scales them, replaces failed members and takes scheduled backups."
+skills = ["Kubernetes operators", "automation"]
+
+[[quest]]
+id = "fleet-management"
+title = "Managing a Fleet"
+track = "ops"
+kind = "dungeon"
+brief = "Manage twenty small clusters of mixed stores with an inventory, configuration drift detection, automated minor upgrades in waves, and a report of versions and health."
+skills = ["fleet management", "drift detection"]
+
+[[quest]]
+id = "incident-commander"
+title = "Incident Commander"
+track = "ops"
+kind = "quest"
+brief = "Run a simulated database incident as commander for two or three other people: roles, timeline, communication, mitigation, and a blameless postmortem with follow ups."
+skills = ["incident command", "postmortems"]
+
+# --- Build your own ----------------------------------------------------------
+
+[[quest]]
+id = "mini-redis-cluster"
+title = "Cluster Mode for Mini Redis"
+track = "build"
+kind = "dungeon"
+brief = "Add cluster mode to your mini Redis: hash slots, `MOVED` and `ASK`, gossip of the slot map, replica promotion, and enough `CLUSTER` commands that `redis-cli -c` works."
+skills = ["cluster protocol", "hash slots"]
+
+[[quest]]
+id = "doc-db-sharding"
+title = "Sharding Your Document Database"
+track = "build"
+kind = "dungeon"
+brief = "Shard your document database with a router, chunk metadata kept on your Raft store, and online chunk migration that clients never notice."
+skills = ["sharding", "routing", "migration"]
+
+[[quest]]
+id = "doc-db-transactions"
+title = "Transactions in Your Document Database"
+track = "build"
+kind = "dungeon"
+brief = "Add multi document transactions with snapshot reads and write conflict detection on your engine's sequence numbers, and pass a concurrent bank test."
+skills = ["transactions", "MVCC"]
+
+[[quest]]
+id = "cost-based-optimizer"
+title = "A Cost Based Optimizer"
+track = "build"
+kind = "dungeon"
+brief = "Collect statistics with histograms on indexed fields and choose between index scans, index intersection and full scans by estimated cost. Show plans improving on skewed data."
+skills = ["query optimization", "statistics"]
+
+[[quest]]
+id = "search-engine-v1"
+title = "Distributing Your Search Engine"
+track = "build"
+kind = "dungeon"
+brief = "Split your search engine into shards with replicas, scatter queries and merge top results with correct global scoring, and refresh new documents within a second."
+skills = ["distributed search", "scatter gather"]
+
+[[quest]]
+id = "graph-query-language"
+title = "A Graph Query Language"
+track = "build"
+kind = "dungeon"
+brief = "Implement a subset of Cypher for your graph engine: a parser, a planner choosing start nodes and expand order, and an executor for patterns, filters, aggregation and variable length paths."
+skills = ["query languages", "planning"]
+
+[[quest]]
+id = "aggregation-framework"
+title = "An Aggregation Framework"
+track = "build"
+kind = "quest"
+brief = "Add a pipeline of match, group, sort, project, unwind and lookup stages to your document database, and push the first match into an index scan."
+skills = ["aggregation", "pipelines"]
+
+[[quest]]
+id = "vector-search-own-db"
+title = "Vectors in Your Database"
+track = "build"
+kind = "quest"
+brief = "Add a vector field type and nearest neighbour queries with filters to your document database, using your HNSW index or an exact SIMD scan, and measure both."
+skills = ["vector search", "SIMD"]
+
+[[quest]]
+id = "driver-test-suites"
+title = "Passing Official Driver Tests"
+track = "build"
+kind = "quest"
+brief = "Run a subset of an official driver's integration tests against your document database, publish a compatibility matrix, and fix the five most common failures."
+skills = ["compatibility", "test suites"]
+
+[[quest]]
+id = "client-sdk"
+title = "A Client SDK"
+track = "build"
+kind = "quest"
+brief = "Write an idiomatic client library for one of your databases in a second language with connection pooling, retries, typed results and documentation, and publish it in a package registry."
+skills = ["SDK design", "packaging"]
+
+[[quest]]
+id = "db-as-a-service"
+title = "The Database Service Raid"
+track = "build"
+kind = "raid"
+brief = "Offer your document database as a service: an API that provisions instances, scheduled backups with restore, metrics per instance, quotas, and an upgrade path for running instances."
+skills = ["control planes", "multi tenancy"]
+
+[[quest]]
+id = "sql-on-kv"
+title = "The SQL Layer Raid"
+track = "build"
+kind = "raid"
+brief = "Put a small SQL layer on your transactional key value store: rows and indexes encoded as ordered keys, a parser, a planner and an executor for selects, joins and updates."
+skills = ["SQL", "key encoding", "query planning"]
+
+# --- Boss --------------------------------------------------------------------
+
+[[quest]]
+id = "a-boss-planet-scale"
+title = "BOSS: The Planet Scale Gate"
+track = "dist"
+kind = "boss"
+brief = "Run a production shaped service across three regions for a month of simulated traffic: data spread over the right stores with documented conflict strategies, your own replicated store carrying one critical path, SLOs with burn rate alerts, a region failover drill, a live topology change, a TLA+ model of your riskiest protocol, and fault injection tests that pass. Publish the design, the incident log and the postmortems."
+skills = ["everything from A-Rank"]

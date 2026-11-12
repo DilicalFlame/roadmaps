@@ -291,11 +291,13 @@
       \fi}
   \end{tikzpicture}}
 
-% Dotted pixel separator between quests
+% Dotted pixel separator between quests. The loop end is a plain number:
+% \linewidth would leave its unit "pt" typeset in nullfont inside the picture.
 \newcommand\pqRule{%
   \par\vspace{1pt}\noindent
   \begin{tikzpicture}
-    \foreach \x in {0,6,...,\linewidth}{\fill[pqLine] (\x pt,0) rectangle ++(2pt,1.2pt);}
+    \edef\pq@rulew{\strip@pt\linewidth}%
+    \foreach \x in {0,6,...,\pq@rulew}{\fill[pqLine] (\x pt,0) rectangle ++(2pt,1.2pt);}
   \end{tikzpicture}\par\vspace{2pt}}
 
 % ---------------------------------------------------------------------------

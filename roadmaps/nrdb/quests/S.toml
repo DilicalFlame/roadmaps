@@ -1,0 +1,751 @@
+# S-Rank: Sovereign Stores
+# Multi part campaigns that build what others build on. Each campaign part is weeks of work and builds on the last.
+# Recommended order: one campaign at a time, in any order you like. Boss last.
+
+# --- Foundations -------------------------------------------------------------
+
+[[quest]]
+id = "open-benchmark-suite"
+title = "An Open Benchmark Suite"
+track = "found"
+kind = "raid"
+brief = "Build an open benchmark suite with workloads for each data model and adapters for every store in this roadmap, run it on fixed hardware, and publish code, results and methodology for others to extend."
+skills = ["benchmarking", "open source"]
+
+# --- Documents: the Document Database campaign -------------------------------
+
+[[quest]]
+id = "docdb-1-binary-format"
+title = "Document DB 1: A Binary Document Format"
+track = "doc"
+kind = "raid"
+brief = "Design a binary document format with a field offset table so one field can be read without parsing the rest, and in place updates where sizes allow. Store your document database's data in it and compare with BSON."
+skills = ["binary formats", "document encoding"]
+
+[[quest]]
+id = "docdb-2-online-indexes"
+title = "Document DB 2: Online Index Builds"
+track = "doc"
+kind = "raid"
+brief = "Build secondary indexes on a live collection without blocking writes, by scanning a snapshot and replaying writes made during the build, across your shards and replicas."
+skills = ["online index builds", "snapshots"]
+
+[[quest]]
+id = "docdb-3-cluster-change-streams"
+title = "Document DB 3: Cluster Change Streams"
+track = "doc"
+kind = "raid"
+brief = "Offer change streams across all shards of your document database with a global resume token and correct ordering of events from cross shard transactions."
+skills = ["change streams", "global ordering"]
+
+[[quest]]
+id = "docdb-4-real-app"
+title = "Document DB 4: A Real Application"
+track = "doc"
+kind = "raid"
+brief = "Run an open source application written for MongoDB on your document database without code changes, and fix whatever its test suite reveals about your compatibility."
+skills = ["compatibility", "real workloads"]
+
+[[quest]]
+id = "docdb-5-pitr"
+title = "Document DB 5: Point in Time Recovery"
+track = "doc"
+kind = "dungeon"
+brief = "Add consistent cluster backups and point in time recovery from the oplog of every shard to your document database, and restore to an exact second in a drill."
+skills = ["point in time recovery", "backups"]
+
+# --- Keys and structures: the Redis Compatible Server campaign ---------------
+
+[[quest]]
+id = "rserver-1-core"
+title = "Redis Server 1: Protocol and Every Type"
+track = "kv"
+kind = "raid"
+brief = "Take your mini Redis to every core type with their main commands, including streams with consumer groups, blocking commands, transactions with `WATCH`, and Lua scripting through an embedded interpreter."
+skills = ["Redis compatibility", "data types"]
+
+[[quest]]
+id = "rserver-2-rdb-compat"
+title = "Redis Server 2: Real Persistence Formats"
+track = "kv"
+kind = "raid"
+brief = "Read and write real RDB files and the AOF format so data moves between Redis and your server in both directions, checked by loading each other's files."
+skills = ["RDB", "AOF", "file formats"]
+
+[[quest]]
+id = "rserver-3-psync"
+title = "Redis Server 3: Speaking Replication"
+track = "kv"
+kind = "raid"
+brief = "Implement the replication protocol with `PSYNC`, a backlog and partial resync, so a real Redis can replicate from your server and your server from a real Redis."
+skills = ["PSYNC", "replication protocol"]
+
+[[quest]]
+id = "rserver-4-cluster-bus"
+title = "Redis Server 4: The Cluster Bus"
+track = "kv"
+kind = "raid"
+brief = "Implement the cluster bus well enough that your nodes and real Redis nodes form one cluster, gossip slot ownership and fail over together."
+skills = ["cluster bus", "gossip"]
+
+[[quest]]
+id = "rserver-5-multicore"
+title = "Redis Server 5: Many Cores"
+track = "kv"
+kind = "raid"
+brief = "Redesign your server to use every core, by shared nothing shards or by threaded I/O around a single executor, keeping per key ordering and atomic multi key operations within a slot."
+skills = ["multi core", "shared nothing"]
+
+[[quest]]
+id = "rserver-6-proving"
+title = "Redis Server 6: Proving It"
+track = "kv"
+kind = "dungeon"
+brief = "Run Redis's own test suite against your server where it applies, publish a compatibility report and benchmarks against Redis and Valkey on several machines, and fix your three worst gaps."
+skills = ["test suites", "benchmarking"]
+
+# --- Wide column: the Wide Column Store campaign -----------------------------
+
+[[quest]]
+id = "wide-1-cql-protocol"
+title = "Wide Column 1: The CQL Native Protocol"
+track = "wide"
+kind = "raid"
+brief = "Implement enough of the CQL native protocol (startup, options, query, prepare, execute, paging) that `cqlsh` and a Cassandra driver connect to your server and run simple statements."
+skills = ["CQL protocol", "frames"]
+
+[[quest]]
+id = "wide-2-partitions"
+title = "Wide Column 2: Partitions and Clustering"
+track = "wide"
+kind = "raid"
+brief = "Store partitions with clustering order, static columns, TTLs, cell timestamps and tombstones on your LSM engine, and answer partition and clustering range queries in CQL."
+skills = ["data model", "storage layout"]
+
+[[quest]]
+id = "wide-3-tunable-consistency"
+title = "Wide Column 3: Tunable Consistency"
+track = "wide"
+kind = "raid"
+brief = "Spread your wide column store over your Dynamo cluster with a per statement consistency level, coordinator read repair, hints and repair, and pass your fault harness."
+skills = ["consistency levels", "coordination"]
+
+[[quest]]
+id = "wide-4-dynamodb-api"
+title = "Wide Column 4: A DynamoDB Compatible API"
+track = "wide"
+kind = "raid"
+brief = "Serve a DynamoDB compatible HTTP API with signed requests, items, queries, conditions, GSIs and transactions on the same storage, so the AWS SDK and your single table shop run against it."
+skills = ["DynamoDB API", "compatibility"]
+
+[[quest]]
+id = "wide-5-lwt"
+title = "Wide Column 5: Conditional Writes"
+track = "wide"
+kind = "raid"
+brief = "Add linearizable conditional writes per partition with Paxos or per partition Raft, used by both your CQL `IF` and DynamoDB condition expressions, and check them with your linearizability checker."
+skills = ["Paxos", "conditional writes"]
+
+[[quest]]
+id = "wide-ring-simulator"
+title = "Simulating a Hundred Node Ring"
+track = "wide"
+kind = "dungeon"
+brief = "Write a simulator of a large ring that models streaming, repair and compaction times from measured rates, and use it to plan node replacement and expansion for a fleet ten times your test cluster."
+skills = ["simulation", "capacity planning"]
+
+[[quest]]
+id = "wide-repair-scheduler"
+title = "A Repair Scheduler"
+track = "wide"
+kind = "dungeon"
+brief = "Build a service that schedules subrange repairs for Cassandra and your own store within `gc_grace_seconds`, pauses under load, retries failures and reports coverage."
+skills = ["repair", "scheduling"]
+
+# --- Search and vectors: the Search Engine campaign --------------------------
+
+[[quest]]
+id = "search-1-codecs"
+title = "Search Engine 1: Codecs and Skip Data"
+track = "search"
+kind = "raid"
+brief = "Rewrite your segment format with block compressed postings, skip data for fast advancing, positions for phrases and doc values for sorting and facets, documented as a spec."
+skills = ["postings codecs", "skip lists"]
+
+[[quest]]
+id = "search-2-top-k"
+title = "Search Engine 2: Fast Top K"
+track = "search"
+kind = "raid"
+brief = "Make disjunctive queries skip work with WAND and block max WAND, and show the speedup against exhaustive scoring with identical top results."
+skills = ["WAND", "dynamic pruning"]
+
+[[quest]]
+id = "search-3-near-realtime"
+title = "Search Engine 3: Near Realtime"
+track = "search"
+kind = "raid"
+brief = "Index continuously with an in memory buffer, sub second refresh, deletes and updates as tombstones, a durable translog and a tiered merge policy, under concurrent searches."
+skills = ["near realtime", "merge policy"]
+
+[[quest]]
+id = "search-4-cluster"
+title = "Search Engine 4: A Cluster"
+track = "search"
+kind = "raid"
+brief = "Run your engine as a cluster with shard allocation, primary and replica copies, recovery of a lost node from peers, and a cluster state kept on your Raft store."
+skills = ["replication", "allocation", "recovery"]
+
+[[quest]]
+id = "search-5-hybrid"
+title = "Search Engine 5: Vectors and Hybrid"
+track = "search"
+kind = "raid"
+brief = "Add vector fields with an HNSW index per segment, merged on segment merge, filtered kNN, and hybrid retrieval with rank fusion."
+skills = ["HNSW", "hybrid search"]
+
+[[quest]]
+id = "search-6-compat-api"
+title = "Search Engine 6: A Familiar API"
+track = "search"
+kind = "raid"
+brief = "Serve a subset of the Elasticsearch REST API (`_bulk`, `_search` with bool, match and terms aggregations, mappings) so existing clients and your movie search app run unchanged."
+skills = ["API compatibility", "query DSL"]
+
+[[quest]]
+id = "search-beir-eval"
+title = "Search Engine: Measured Against the Field"
+track = "search"
+kind = "dungeon"
+brief = "Evaluate your engine and Elasticsearch on a public information retrieval benchmark such as BEIR with lexical, vector and hybrid retrieval, and publish the results and scripts."
+skills = ["IR evaluation", "benchmarks"]
+
+# --- Graphs: the Graph Engine campaign ---------------------------------------
+
+[[quest]]
+id = "graph-1-native-storage"
+title = "Graph Engine 1: Native Storage"
+track = "graph"
+kind = "raid"
+brief = "Store nodes, relationships and properties in fixed size records with linked relationship chains on disk, with a WAL and crash recovery, so traversals follow pointers instead of index lookups."
+skills = ["record stores", "index free adjacency"]
+
+[[quest]]
+id = "graph-2-planner"
+title = "Graph Engine 2: A Cost Based Planner"
+track = "graph"
+kind = "raid"
+brief = "Plan your Cypher subset by cost with label and relationship type statistics, choosing start points, expand directions and hash joins, and show plans changing with the data."
+skills = ["query planning", "statistics"]
+
+[[quest]]
+id = "graph-3-algorithms"
+title = "Graph Engine 3: Parallel Algorithms"
+track = "graph"
+kind = "raid"
+brief = "Project the graph into a compressed in memory snapshot and run parallel BFS, PageRank, connected components and Louvain on it, writing results back as properties."
+skills = ["parallel algorithms", "graph projection"]
+
+[[quest]]
+id = "graph-4-bolt"
+title = "Graph Engine 4: Speaking Bolt"
+track = "graph"
+kind = "raid"
+brief = "Implement the Bolt protocol and its value serialization so official Neo4j drivers and `cypher-shell` connect to your engine and run your query subset in transactions."
+skills = ["Bolt", "protocol compatibility"]
+
+[[quest]]
+id = "graph-ldbc"
+title = "Graph Engine: A Standard Benchmark"
+track = "graph"
+kind = "dungeon"
+brief = "Run interactive queries from the LDBC Social Network Benchmark at a small scale factor on your engine and on Neo4j, and publish the results with an explanation of every large gap."
+skills = ["LDBC", "benchmarking"]
+
+# --- Time series: the Time Series Database campaign --------------------------
+
+[[quest]]
+id = "tsdb-1-promql-compliance"
+title = "Time Series 1: PromQL Compliance"
+track = "ts"
+kind = "raid"
+brief = "Accept Prometheus remote write into your TSDB and grow your PromQL evaluator until it passes a large share of a PromQL compliance test suite against real Prometheus."
+skills = ["remote write", "PromQL compliance"]
+
+[[quest]]
+id = "tsdb-2-sharded-ingest"
+title = "Time Series 2: Sharded Ingestion"
+track = "ts"
+kind = "raid"
+brief = "Spread ingestion across nodes by series hash with replication, handle a node loss without gaps, and query across all nodes with partial results flagged."
+skills = ["sharding", "replication"]
+
+[[quest]]
+id = "tsdb-3-object-blocks"
+title = "Time Series 3: Blocks on Object Storage"
+track = "ts"
+kind = "raid"
+brief = "Cut immutable blocks to object storage, compact them across nodes and time, and serve queries from a store gateway with an index cache."
+skills = ["object storage", "compaction"]
+
+[[quest]]
+id = "tsdb-4-downsampling"
+title = "Time Series 4: Downsampling and Long Ranges"
+track = "ts"
+kind = "raid"
+brief = "Downsample old blocks to five minute and one hour resolutions with min, max, sum and count, choose resolution automatically per query, and keep year long queries fast."
+skills = ["downsampling", "query planning"]
+
+[[quest]]
+id = "tsdb-soak"
+title = "Time Series: A Month of Load"
+track = "ts"
+kind = "dungeon"
+brief = "Feed your TSDB a month of compressed time from a realistic fleet of exporters, with restarts and node losses, and compare disk, memory and query speed with Prometheus on the same data."
+skills = ["soak testing", "comparison"]
+
+# --- Object storage: the Bottomless Store campaign ---------------------------
+
+[[quest]]
+id = "s3-server-own"
+title = "An S3 Server of Your Own"
+track = "obj"
+kind = "raid"
+brief = "Build an S3 compatible server with SigV4 verification, multipart uploads, versioning, conditional writes and erasure coded placement across nodes, passing the compatibility suite you used in A-Rank."
+skills = ["S3 API", "erasure coding"]
+
+[[quest]]
+id = "bottomless-1-wal"
+title = "Bottomless 1: A WAL on Object Storage"
+track = "obj"
+kind = "raid"
+brief = "Make object storage the only durable home of your engine's WAL, with batched segment uploads, a single writer fenced by conditional writes, and a measured durability and latency trade."
+skills = ["fencing", "conditional writes"]
+
+[[quest]]
+id = "bottomless-2-compaction"
+title = "Bottomless 2: Compaction Off the Writer"
+track = "obj"
+kind = "raid"
+brief = "Run compaction as separate workers that read and write SSTables in the bucket and commit through the manifest, so writers never stall on it."
+skills = ["disaggregated compaction", "manifests"]
+
+[[quest]]
+id = "bottomless-3-read-replicas"
+title = "Bottomless 3: Readers from the Bucket"
+track = "obj"
+kind = "raid"
+brief = "Start any number of read replicas from the manifest alone, follow new WAL segments for freshness, and measure the staleness and cache hit rate of each."
+skills = ["read replicas", "caching"]
+
+[[quest]]
+id = "bottomless-4-branches"
+title = "Bottomless 4: Branches and Clones"
+track = "obj"
+kind = "raid"
+brief = "Create zero copy branches of a database at any point in time by sharing immutable files, with garbage collection that knows every branch's references."
+skills = ["copy on write", "garbage collection"]
+
+[[quest]]
+id = "object-benchmark-scale"
+title = "Object Storage at Scale"
+track = "obj"
+kind = "dungeon"
+brief = "Benchmark your S3 server and another one with a hundred million objects across several nodes, covering listing, small object throughput and disk failure recovery time."
+skills = ["scale testing", "recovery"]
+
+# --- Storage engines ---------------------------------------------------------
+
+[[quest]]
+id = "core-1-shards"
+title = "Thread per Core 1: Shards and Messages"
+track = "engine"
+kind = "raid"
+brief = "Build a runtime that pins one shard of your store to each core with its own memory and data, and routes requests between cores by message passing with no shared locks."
+skills = ["thread per core", "message passing"]
+
+[[quest]]
+id = "core-2-io"
+title = "Thread per Core 2: Owning the I/O"
+track = "engine"
+kind = "raid"
+brief = "Give each shard direct I/O through io_uring with its own page cache and an I/O scheduler that separates foreground reads from background compaction."
+skills = ["io_uring", "I/O scheduling"]
+
+[[quest]]
+id = "core-3-network"
+title = "Thread per Core 3: The Network Path"
+track = "engine"
+kind = "raid"
+brief = "Accept connections per core, parse requests without copies, and batch replies, then profile with `perf` until the network path is no longer your bottleneck."
+skills = ["zero copy", "profiling"]
+
+[[quest]]
+id = "core-4-shootout"
+title = "Thread per Core 4: The Shootout"
+track = "engine"
+kind = "raid"
+brief = "Benchmark your thread per core store against your earlier engine, RocksDB and Redis on several core counts, and write up where the design wins and where it hurts."
+skills = ["benchmarking", "scalability"]
+
+[[quest]]
+id = "verified-1-disk-faults"
+title = "Verified Engine 1: Simulated Disks"
+track = "engine"
+kind = "raid"
+brief = "Run your engine on a simulated disk that tears writes, reorders unsynced writes, returns errors and corrupts sectors, driven by seeds, and fix every bug it finds."
+skills = ["deterministic simulation", "disk faults"]
+
+[[quest]]
+id = "verified-2-recovery-model"
+title = "Verified Engine 2: A Model of Recovery"
+track = "engine"
+kind = "raid"
+brief = "Specify your engine's WAL, flush and manifest protocol in TLA+ or another model checker, prove that recovery never loses an acknowledged write, and check the code against the model."
+skills = ["formal methods", "crash recovery"]
+
+[[quest]]
+id = "verified-3-differential"
+title = "Verified Engine 3: Differential Fuzzing"
+track = "engine"
+kind = "raid"
+brief = "Fuzz your engine against RocksDB with a billion operations of random workloads, reopens and crashes, minimizing every divergence to a test case."
+skills = ["differential testing", "fuzzing"]
+
+[[quest]]
+id = "multimodel-1-keys"
+title = "Multi Model 1: One Key Space"
+track = "engine"
+kind = "raid"
+brief = "Design an order preserving key encoding that holds documents, secondary indexes, graph adjacency and vector metadata in one ordered key space of your engine."
+skills = ["key encoding", "multi model"]
+
+[[quest]]
+id = "multimodel-2-transactions"
+title = "Multi Model 2: One Transaction"
+track = "engine"
+kind = "raid"
+brief = "Update a document, its index entries, a graph edge and a vector in one transaction, and query across models in one snapshot."
+skills = ["transactions", "snapshots"]
+
+[[quest]]
+id = "multimodel-3-release"
+title = "Multi Model 3: A Release"
+track = "engine"
+kind = "raid"
+brief = "Release your multi model engine as an embeddable library with bindings, documentation, examples and a file format compatibility promise, and get one outside user."
+skills = ["releasing", "documentation"]
+
+[[quest]]
+id = "monkey-bloom-allocation"
+title = "Smarter Filter Memory"
+track = "engine"
+kind = "dungeon"
+brief = "Allocate Bloom filter bits per level as in the Monkey paper instead of evenly, and reproduce its lookup cost improvement on your engine with the same memory."
+skills = ["Bloom filters", "papers"]
+
+[[quest]]
+id = "tail-latency-compaction-paper"
+title = "Taming Compaction Stalls"
+track = "engine"
+kind = "dungeon"
+brief = "Reproduce the latency spikes that compaction causes under a bursty write load, then implement a scheduling idea from a paper on LSM tail latency such as SILK and reproduce its improvement."
+skills = ["tail latency", "compaction scheduling"]
+
+[[quest]]
+id = "zstd-dictionaries"
+title = "Compression Dictionaries"
+track = "engine"
+kind = "dungeon"
+brief = "Train zstd dictionaries per column family from sampled blocks, store them in your SSTables, and measure the size and speed gains on small JSON values."
+skills = ["zstd", "dictionaries"]
+
+# --- Distributed systems -----------------------------------------------------
+
+[[quest]]
+id = "consensus-1-joint"
+title = "Consensus 1: Joint Consensus and Learners"
+track = "dist"
+kind = "raid"
+brief = "Add joint consensus for arbitrary membership changes and non voting learners that catch up before promotion to your Raft, and test every change under faults."
+skills = ["joint consensus", "learners"]
+
+[[quest]]
+id = "consensus-2-flexible"
+title = "Consensus 2: Flexible Quorums and Witnesses"
+track = "dist"
+kind = "raid"
+brief = "Implement flexible quorums where election and replication quorums differ, and witness replicas that vote without data, and show the latency and durability trade of each."
+skills = ["flexible quorums", "witnesses"]
+
+[[quest]]
+id = "consensus-3-leaderless"
+title = "Consensus 3: Leaderless Consensus"
+track = "dist"
+kind = "raid"
+brief = "Implement EPaxos or another leaderless consensus protocol for commands with dependencies, and compare its wide area latency with your Raft across simulated regions."
+skills = ["EPaxos", "wide area"]
+
+[[quest]]
+id = "consensus-4-trace-checking"
+title = "Consensus 4: Checking Code Against the Spec"
+track = "dist"
+kind = "raid"
+brief = "Record traces from your Raft implementation and check them against your TLA+ specification, and find a divergence between code and spec."
+skills = ["trace validation", "TLA+"]
+
+[[quest]]
+id = "geo-1-placement"
+title = "Geo 1: Placement and Follower Reads"
+track = "dist"
+kind = "raid"
+brief = "Place each range's leader near its users, serve bounded staleness reads from nearby followers, and show latency per region for both."
+skills = ["placement", "follower reads"]
+
+[[quest]]
+id = "geo-2-hlc-mvcc"
+title = "Geo 2: MVCC on Hybrid Clocks"
+track = "dist"
+kind = "raid"
+brief = "Version all data with hybrid logical clock timestamps, handle clock uncertainty with read restarts, and give consistent snapshots across regions."
+skills = ["MVCC", "clock uncertainty"]
+
+[[quest]]
+id = "geo-3-global-transactions"
+title = "Geo 3: Fast Global Transactions"
+track = "dist"
+kind = "raid"
+brief = "Cut the commit latency of cross region transactions with a parallel commit protocol, and prove correctness with your bank test under region failures."
+skills = ["parallel commits", "distributed transactions"]
+
+[[quest]]
+id = "geo-4-survival"
+title = "Geo 4: Surviving a Region"
+track = "dist"
+kind = "raid"
+brief = "Configure replication so the store survives the loss of any one region with no data loss, run that failure under load, and publish the timeline from your logs."
+skills = ["region survival", "failure testing"]
+
+[[quest]]
+id = "localfirst-1-device-store"
+title = "Local First 1: A Store on the Device"
+track = "dist"
+kind = "raid"
+brief = "Build an embedded document store of CRDTs that an app uses offline, with every edit recorded so any two copies can merge."
+skills = ["local first", "CRDTs"]
+
+[[quest]]
+id = "localfirst-2-sync-server"
+title = "Local First 2: The Sync Server"
+track = "dist"
+kind = "raid"
+brief = "Sync devices through a server that stores and relays changes, with efficient catch up after weeks offline and compaction of old history."
+skills = ["sync protocols", "compaction"]
+
+[[quest]]
+id = "localfirst-3-partial-replication"
+title = "Local First 3: Partial Replication and Access"
+track = "dist"
+kind = "raid"
+brief = "Let each device sync only the documents it may see, enforce permissions on the server, and handle access being revoked while a device is offline."
+skills = ["partial replication", "authorization"]
+
+[[quest]]
+id = "simulation-framework"
+title = "A Simulation Framework"
+track = "dist"
+kind = "dungeon"
+brief = "Generalize your deterministic simulation into a framework any of your systems can run in, with simulated network, disk, clocks and randomness, and port two systems onto it."
+skills = ["deterministic simulation", "frameworks"]
+
+[[quest]]
+id = "jepsen-test-oss"
+title = "A Jepsen Test for an Open Source Store"
+track = "dist"
+kind = "dungeon"
+brief = "Write a Jepsen style test for an open source distributed store that lacks one, run it across its consistency settings, and report your findings to its maintainers responsibly."
+skills = ["Jepsen", "testing", "reporting"]
+
+# --- Data modeling -----------------------------------------------------------
+
+[[quest]]
+id = "platform-1-provisioning"
+title = "Data Platform 1: Stores on Request"
+track = "model"
+kind = "raid"
+brief = "Build an internal platform where a team describes its access patterns and gets a provisioned, secured, monitored and backed up store with a modeling template that fits them."
+skills = ["platforms", "self service"]
+
+[[quest]]
+id = "platform-2-backbone"
+title = "Data Platform 2: The Event Backbone"
+track = "model"
+kind = "raid"
+brief = "Give the platform a CDC backbone from every store into a log with a schema registry, so any team can build a read model from any other team's data with one configuration."
+skills = ["CDC", "schema registry"]
+
+[[quest]]
+id = "platform-3-governance"
+title = "Data Platform 3: Governance"
+track = "model"
+kind = "raid"
+brief = "Add lineage from sources to every derived store, retention and deletion policies enforced automatically, and data classification that drives access rules."
+skills = ["lineage", "retention", "classification"]
+
+[[quest]]
+id = "modeling-guide"
+title = "A Modeling Guide"
+track = "model"
+kind = "dungeon"
+brief = "Publish a modeling guide for one store with patterns, anti patterns and runnable examples drawn from your own quests, and have two practitioners review it."
+skills = ["writing", "patterns"]
+
+[[quest]]
+id = "model-reviews-for-others"
+title = "Reviewing Other People's Models"
+track = "model"
+kind = "dungeon"
+brief = "Review the data models of five real projects, open source or volunteered by others, and deliver written reviews with concrete changes. Track which were adopted."
+skills = ["design review", "consulting"]
+
+# --- Operations and security -------------------------------------------------
+
+[[quest]]
+id = "autopilot-1-remediation"
+title = "Autopilot 1: Detection and Remediation"
+track = "ops"
+kind = "raid"
+brief = "Build a controller that detects common store failures from metrics and logs and fixes the safe ones itself, such as replacing a dead member or freeing disk, with a human approval step for the rest."
+skills = ["automation", "remediation"]
+
+[[quest]]
+id = "autopilot-2-scaling"
+title = "Autopilot 2: Scaling"
+track = "ops"
+kind = "raid"
+brief = "Scale storage and compute of your clusters automatically from forecasts and current load, with limits, cool downs and a dry run mode, and test it on a traffic replay."
+skills = ["autoscaling", "forecasting"]
+
+[[quest]]
+id = "autopilot-3-index-advisor"
+title = "Autopilot 3: An Index Advisor"
+track = "ops"
+kind = "raid"
+brief = "Suggest MongoDB and Elasticsearch index changes from profiler and slow logs, estimate their benefit and write cost, and validate each suggestion on a copy before proposing it."
+skills = ["index advisor", "workload analysis"]
+
+[[quest]]
+id = "autopilot-4-upgrades"
+title = "Autopilot 4: Upgrade Orchestration"
+track = "ops"
+kind = "raid"
+brief = "Orchestrate version upgrades across your fleet in canary waves with health gates and automatic rollback, and run one across every store."
+skills = ["canary releases", "orchestration"]
+
+[[quest]]
+id = "policy-as-code"
+title = "Policy as Code"
+track = "ops"
+kind = "dungeon"
+brief = "Express your hardening rules as policy as code that checks every store's configuration in CI and in production, with exceptions recorded and reviewed."
+skills = ["policy as code", "compliance"]
+
+[[quest]]
+id = "cost-autopilot"
+title = "A Cost Autopilot"
+track = "ops"
+kind = "dungeon"
+brief = "Report cost per team and per store from usage, recommend savings such as tiering, retention and right sizing, and apply approved ones automatically."
+skills = ["cost management", "automation"]
+
+# --- Build your own ----------------------------------------------------------
+
+[[quest]]
+id = "vectordb-1-disk-graph"
+title = "Vector DB 1: A Graph on Disk"
+track = "build"
+kind = "raid"
+brief = "Build a vector index that keeps a navigable graph on SSD with compressed vectors in memory, in the style of DiskANN, and serve a hundred million vectors from one machine."
+skills = ["DiskANN", "product quantization"]
+
+[[quest]]
+id = "vectordb-2-filters"
+title = "Vector DB 2: Filtered Search"
+track = "build"
+kind = "raid"
+brief = "Support metadata filters that keep recall high at any selectivity, by choosing between pre filtering, post filtering and filter aware traversal per query."
+skills = ["filtered search", "query planning"]
+
+[[quest]]
+id = "vectordb-3-distributed"
+title = "Vector DB 3: Shards and Replicas"
+track = "build"
+kind = "raid"
+brief = "Distribute your vector database with sharding, replicas, inserts and deletes while serving, and background index rebuilds that do not drop recall."
+skills = ["distribution", "online rebuilds"]
+
+[[quest]]
+id = "vectordb-4-hybrid-api"
+title = "Vector DB 4: Hybrid Retrieval and an API"
+track = "build"
+kind = "raid"
+brief = "Add sparse lexical retrieval beside dense vectors with fusion, an API with client libraries, and an evaluation against Elasticsearch on a public retrieval benchmark."
+skills = ["hybrid retrieval", "API design"]
+
+[[quest]]
+id = "streams-1-log"
+title = "Stream Store 1: Partitioned Logs"
+track = "build"
+kind = "raid"
+brief = "Build a store of partitioned append only logs with segment files, an offset index, retention by time and size, and fetches that read straight from the page cache."
+skills = ["logs", "segments"]
+
+[[quest]]
+id = "streams-2-replication"
+title = "Stream Store 2: Replicated Logs"
+track = "build"
+kind = "raid"
+brief = "Replicate each partition with a leader and an in sync replica set or Raft, with acknowledgements tied to durability, and pass your fault harness without losing acknowledged messages."
+skills = ["log replication", "acknowledgements"]
+
+[[quest]]
+id = "streams-3-consumers"
+title = "Stream Store 3: Consumers and Compaction"
+track = "build"
+kind = "raid"
+brief = "Add consumer groups with committed offsets and rebalancing, and keyed log compaction that keeps the latest value per key for use as a changelog."
+skills = ["consumer groups", "log compaction"]
+
+[[quest]]
+id = "multi-protocol-proxy"
+title = "One Proxy, Many Protocols"
+track = "build"
+kind = "dungeon"
+brief = "Write a proxy that speaks RESP, the MongoDB wire protocol and HTTP, routes to your own stores or the real ones per configuration, and records traffic for replay."
+skills = ["proxies", "protocols", "traffic replay"]
+
+[[quest]]
+id = "compat-fuzzer"
+title = "A Compatibility Fuzzer"
+track = "build"
+kind = "dungeon"
+brief = "Generate random command sequences and send them to your stores and the real ones they imitate, report every difference in replies, and triage the first fifty."
+skills = ["differential fuzzing", "compatibility"]
+
+[[quest]]
+id = "release-engineering-db"
+title = "Shipping a Database"
+track = "build"
+kind = "dungeon"
+brief = "Set up release engineering for one of your databases: versioned releases, upgrade tests from every previous version, packages and container images, and a changelog people can trust."
+skills = ["release engineering", "upgrade testing"]
+
+# --- Boss --------------------------------------------------------------------
+
+[[quest]]
+id = "s-boss-sovereign-store"
+title = "BOSS: The Sovereign Store"
+track = "dist"
+kind = "boss"
+brief = "Build a distributed database others could adopt: a data model of your choice on your own engine and replication, a wire protocol an existing client ecosystem already speaks, operations tooling, documentation and published benchmarks, proven by simulation and fault injection tests. Someone who is not you deploys it from the docs alone and runs a failure drill."
+skills = ["everything from S-Rank"]
