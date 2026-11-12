@@ -1,3 +1,994 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint rdb` to see which gates still need questions.
+
+[[question]]
+track = "sql"
+gate = "E"
+prompt = "Table t has one column x with the rows 1, NULL and 3. What does this return?"
+code = '''
+SELECT count(x), count(*) FROM t;
+'''
+options = ["3 and 3", "2 and 2", "2 and 3", "NULL and 3"]
+answer = 3
+explain = "count(x) skips NULLs, count(*) counts rows."
+
+[[question]]
+track = "sql"
+gate = "E"
+prompt = "What does this return in PostgreSQL?"
+code = '''
+SELECT 7 / 2;
+'''
+options = ["3.5", "An error, the types do not match", "4", "3"]
+answer = 4
+explain = "Dividing two integers is integer division and truncates toward zero."
+
+[[question]]
+track = "sql"
+gate = "D"
+prompt = "How many rows does this return?"
+code = '''
+SELECT 1 WHERE 2 NOT IN (1, NULL);
+'''
+options = ["An error", "1 row", "1 row containing NULL", "0 rows"]
+answer = 4
+explain = "2 <> NULL is unknown, so NOT IN is unknown, never true."
+
+[[question]]
+track = "sql"
+gate = "D"
+prompt = "In `a LEFT JOIN b ON a.id = b.a_id WHERE b.status = 'open'`, what happens to rows of a that have no match in b?"
+options = ["They appear once per row of b", "They raise an error", "They are removed, so it behaves like an inner join", "They are kept with NULLs for b's columns"]
+answer = 3
+explain = "Unmatched rows have b.status NULL, and the WHERE filter removes them. Put the condition in ON to keep them."
+
+[[question]]
+track = "sql"
+gate = "C"
+prompt = "What does this return in PostgreSQL?"
+code = '''
+SELECT sum(x) FROM t WHERE false;
+'''
+options = ["An error", "No rows", "One row containing 0", "One row containing NULL"]
+answer = 4
+explain = "An aggregate without GROUP BY always returns one row, and sum over no rows is NULL."
+
+[[question]]
+track = "sql"
+gate = "C"
+prompt = "Which check proves that queries q1 and q2 return the same multiset of rows?"
+options = ["q1 EXCEPT q2 is empty", "count(*) of q1 equals count(*) of q2", "q1 EXCEPT ALL q2 and q2 EXCEPT ALL q1 are both empty", "q1 INTERSECT q2 returns at least one row"]
+answer = 3
+explain = "EXCEPT ALL respects duplicates, and both directions are needed."
+
+[[question]]
+track = "sql"
+gate = "B"
+prompt = "Under SQL's bag semantics, which rewrite is NOT always valid?"
+options = ["Moving a filter on a from WHERE into the ON clause of an inner join", "Replacing `SELECT DISTINCT a FROM (x UNION ALL y)` with `SELECT a FROM x UNION ALL SELECT a FROM y`", "Swapping the two inputs of an inner join", "Pushing a filter on a into both branches of a UNION ALL"]
+answer = 2
+explain = "The rewrite drops the DISTINCT, so duplicates from x, from y, or across both survive."
+
+[[question]]
+track = "sql"
+gate = "B"
+prompt = "Is `(A LEFT JOIN B ON A.x = B.x) JOIN C ON B.y = C.y` equivalent to `A LEFT JOIN (B JOIN C ON B.y = C.y) ON A.x = B.x`?"
+options = ["Only when C is empty", "Yes, always", "No, the second drops rows of A without a match in B", "No, the first drops rows of A without a match in B, the second keeps them"]
+answer = 4
+explain = "In the first form B.y is NULL for unmatched A rows, so the inner join with C removes them."
+
+[[question]]
+track = "sql"
+gate = "A"
+prompt = "Ternary logic partitioning tests an engine by comparing `SELECT * FROM t` with the UNION ALL of which three queries?"
+options = ["WHERE p IS TRUE, WHERE p IS FALSE, WHERE p IS NOT NULL", "WHERE p, WHERE p, WHERE NOT p", "WHERE p, WHERE NOT p, WHERE p IS NULL", "WHERE p, WHERE NOT p, WHERE true"]
+answer = 3
+explain = "Every row makes p true, false or NULL, so the three partitions must add up to the whole table."
+
+[[question]]
+track = "sql"
+gate = "A"
+prompt = "In a WHERE clause, what are `NULL = NULL` and `NULL IS NOT DISTINCT FROM NULL`?"
+options = ["True and true", "Unknown and unknown", "False and true", "Unknown, which filters the row, and true"]
+answer = 4
+explain = "Comparison with NULL is unknown. IS NOT DISTINCT FROM treats two NULLs as equal."
+
+[[question]]
+track = "adv"
+gate = "D"
+prompt = "Scores are 10, 10 and 8. What does `rank() OVER (ORDER BY score DESC)` give the row with 8?"
+options = ["1", "4", "2", "3"]
+answer = 4
+explain = "rank leaves a gap after ties; dense_rank would give 2."
+
+[[question]]
+track = "adv"
+gate = "D"
+prompt = "What completes this upsert so it adds to the existing stock?"
+code = '''
+INSERT INTO stock (id, n) VALUES (1, 5)
+ON CONFLICT (id) DO UPDATE SET n = ...
+'''
+options = ["stock.n + excluded.n", "old.n + 5", "n + new.n", "stock.n + values(n)"]
+answer = 1
+explain = "excluded is the row that was proposed for insertion."
+
+[[question]]
+track = "adv"
+gate = "C"
+prompt = "With no frame clause, which frame does `sum(x) OVER (ORDER BY d)` use?"
+options = ["ROWS from the start to the current row", "Only the current row", "RANGE from the start to the current row, so rows with equal d are summed together", "The whole partition"]
+answer = 3
+explain = "The default with ORDER BY is RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, which includes peers."
+
+[[question]]
+track = "adv"
+gate = "C"
+prompt = "What does LATERAL allow a subquery in FROM to do?"
+options = ["Run in parallel with the outer query", "Reference columns of tables listed before it in the same FROM", "Return more than one column", "Modify data"]
+answer = 2
+explain = "A LATERAL subquery is evaluated per row of the preceding items and can use their columns."
+
+[[question]]
+track = "adv"
+gate = "B"
+prompt = "For one user's distinct login days, which expression is constant within each streak of consecutive days?"
+options = ["lag(day) OVER (ORDER BY day)", "row_number() OVER (ORDER BY day)", "count(*) OVER ()", "day - row_number() OVER (ORDER BY day) * interval '1 day'"]
+answer = 4
+explain = "Within a streak, day and row number both grow by one, so their difference stays the same."
+
+[[question]]
+track = "adv"
+gate = "B"
+prompt = "A recursive CTE uses UNION, not UNION ALL. What happens to a row the recursive term produces that is already in the result?"
+options = ["It is discarded, which can stop cycles", "The recursion restarts", "The query fails", "It is added again"]
+answer = 1
+explain = "UNION deduplicates against rows already produced."
+
+[[question]]
+track = "adv"
+gate = "A"
+prompt = "With reciprocal rank fusion and k = 60, what is the score of a document ranked 1st in one list and 3rd in another?"
+options = ["1/1 + 1/3", "(1 + 3) / 2", "1/61 + 1/63", "1 / (61 * 63)"]
+answer = 3
+explain = "Each list contributes 1 / (k + rank)."
+
+[[question]]
+track = "adv"
+gate = "A"
+prompt = "Which PostGIS predicate can use a GiST index to find homes within 500 meters of a clinic, with geography columns?"
+options = ["h.geog = c.geog", "ST_Distance(h.geog, c.geog) < 500", "ST_Contains(c.geog, h.geog)", "ST_DWithin(h.geog, c.geog, 500)"]
+answer = 4
+explain = "ST_DWithin is index aware; a distance comparison must compute every pair."
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "In PostgreSQL, a column is declared `email text UNIQUE`. How many rows can have a NULL email?"
+options = ["Two", "None", "Any number", "Only one"]
+answer = 3
+explain = "NULLs are not equal to each other, so a plain unique constraint allows many of them."
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "books.author_id references authors with ON DELETE CASCADE. What happens when an author is deleted?"
+options = ["The delete is refused", "Every book is deleted", "That author's books are deleted too", "books.author_id is set to NULL"]
+answer = 3
+explain = "CASCADE propagates the delete to referencing rows."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "A table (order_id, product_id, product_name, qty) has the key (order_id, product_id). Which normal form does it violate first?"
+options = ["First normal form", "None, it is in BCNF", "Third normal form, because qty depends on product_name", "Second normal form, because product_name depends on only part of the key"]
+answer = 4
+explain = "A partial dependency on part of a composite key breaks 2NF."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "Why are random UUIDv4 primary keys slower to insert into a large B-tree than a bigint identity?"
+options = ["UUIDv4 values must be generated by the server", "Inserts land on random leaf pages, so many more pages must be cached and split", "UUIDs cannot be indexed by a B-tree", "Comparing UUIDs takes a table lock"]
+answer = 2
+explain = "Sequential keys always append to the rightmost leaf; random keys touch the whole index."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "Which constraint makes overlapping bookings of the same room impossible?"
+options = ["CHECK (during && during)", "EXCLUDE USING gist (room_id WITH =, during WITH &&)", "UNIQUE (room_id, during)", "FOREIGN KEY (room_id) REFERENCES rooms"]
+answer = 2
+explain = "An exclusion constraint rejects any two rows for which all listed operators return true."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "What does a closure table for a tree store?"
+options = ["One path string per node", "One row for every ancestor and descendant pair, usually with the depth", "Left and right numbers per node", "One row per node with its parent"]
+answer = 2
+explain = "It stores the transitive closure, so subtree and ancestor queries need no recursion."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "On a partitioned table in PostgreSQL, a primary key or unique constraint must"
+options = ["be declared on each partition separately", "be on exactly one column", "include all partition key columns", "be deferrable"]
+answer = 3
+explain = "Uniqueness is enforced per partition, so the partition key must be part of the constraint."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "A bitemporal table stores valid time and transaction time. How do you correct a wrong past fact?"
+options = ["Change only the valid time of the old row", "Update the row in place", "Delete the old row", "End the old row's transaction time and insert a corrected row, so the old belief stays queryable"]
+answer = 4
+explain = "Transaction time records what was believed when; it is never rewritten."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "How does crypto shredding remove a person's data from old backups too?"
+options = ["Their data is encrypted with a key per person, and destroying the key makes every copy unreadable", "Their rows are replaced by hashes", "The backups are rewritten without their rows", "The backups expire immediately"]
+answer = 1
+explain = "Without the key, ciphertext in any backup is useless."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "In an expand and contract change, what must be true before the old column is dropped?"
+options = ["Replication has been stopped", "Every reader and writer uses the new structure, and the backfill is verified", "The table has been locked exclusively", "Autovacuum has been disabled"]
+answer = 2
+explain = "Dropping is the last step, once nothing depends on the old shape."
+
+[[question]]
+track = "index"
+gate = "E"
+prompt = "With the C collation, which filter can use a B-tree index on name?"
+options = ["name LIKE '%abc'", "name LIKE 'abc%'", "lower(name) = 'abc'", "name || 'x' = 'abcx'"]
+answer = 2
+explain = "A fixed prefix becomes a range scan; the others need an expression index or a scan."
+
+[[question]]
+track = "index"
+gate = "E"
+prompt = "Does PostgreSQL automatically index the referencing column of a foreign key?"
+options = ["No, only the referenced key has an index, from its primary key or unique constraint", "Yes, always", "Only when ON DELETE CASCADE is set", "Only for integer columns"]
+answer = 1
+explain = "You must create the index on the referencing column yourself."
+
+[[question]]
+track = "index"
+gate = "D"
+prompt = "With an index on (a, b), which filter can use it most efficiently?"
+options = ["b > 5 OR a = 1", "a = 1 AND b > 5", "b = 5", "a > 1 AND b = 5"]
+answer = 2
+explain = "Equality on the leading column then a range on the next one is one contiguous index range."
+
+[[question]]
+track = "index"
+gate = "D"
+prompt = "What does `CREATE INDEX ON t (a) INCLUDE (c)` add over an index on (a)?"
+options = ["c is stored in the leaf entries, so queries needing only a and c can use an index only scan", "c is checked for uniqueness", "c is compressed", "c becomes part of the sort order"]
+answer = 1
+explain = "INCLUDE columns are payload, not keys."
+
+[[question]]
+track = "index"
+gate = "C"
+prompt = "Which index suits range filters on the timestamp of a huge append only table at the smallest size?"
+options = ["Hash", "SP-GiST", "GIN", "BRIN"]
+answer = 4
+explain = "BRIN stores a summary per block range and works when physical order follows the column."
+
+[[question]]
+track = "index"
+gate = "C"
+prompt = "Why can an index only scan still visit the heap?"
+options = ["Pages not marked all visible in the visibility map need a visibility check in the heap", "Index only scans always read the heap", "The index does not contain the key", "TOAST values are stored in the index"]
+answer = 1
+explain = "VACUUM sets the all visible bits that let the scan skip the heap."
+
+[[question]]
+track = "index"
+gate = "B"
+prompt = "Why does updating an indexed column prevent a HOT update?"
+options = ["HOT works only on tables without indexes", "HOT needs no indexed column to change and room for the new version on the same page", "HOT needs fillfactor 100", "Indexes are locked during updates"]
+answer = 2
+explain = "If an indexed value changes, the indexes need a new entry, so the version chain trick cannot be used."
+
+[[question]]
+track = "index"
+gate = "B"
+prompt = "A bloom filter says a key is present. What do you know?"
+options = ["It may be present: false positives are possible, false negatives are not", "Nothing at all", "It is certainly absent", "It is certainly present"]
+answer = 1
+explain = "Bloom filters never miss inserted keys but can match keys never inserted."
+
+[[question]]
+track = "index"
+gate = "A"
+prompt = "Which GiST support function chooses the subtree a new entry is inserted into?"
+options = ["penalty", "picksplit", "union", "consistent"]
+answer = 1
+explain = "penalty measures how much a subtree's key would grow; consistent is for searching."
+
+[[question]]
+track = "index"
+gate = "A"
+prompt = "In HNSW, what does raising ef_search do?"
+options = ["Shrinks the index", "Raises recall at the cost of query latency", "Speeds up index builds", "Lowers recall"]
+answer = 2
+explain = "A larger candidate list explores more of the graph."
+
+[[question]]
+track = "plan"
+gate = "E"
+prompt = "In PostgreSQL's EXPLAIN, what does `Seq Scan on users` mean?"
+options = ["users is sorted first", "Only the first row is read", "An index on users is used", "Every row of users is read"]
+answer = 4
+explain = "A sequential scan reads the whole table."
+
+[[question]]
+track = "plan"
+gate = "E"
+prompt = "In SQLite's EXPLAIN QUERY PLAN, how does `SEARCH users USING INDEX idx_email (email=?)` differ from `SCAN users`?"
+options = ["It sorts the table", "It creates a temporary index", "It reads the whole table twice", "It finds rows through an index instead of reading the whole table"]
+answer = 4
+explain = "SEARCH uses an index to visit only matching rows; SCAN reads everything."
+
+[[question]]
+track = "plan"
+gate = "D"
+prompt = "A plan node shows `rows=10` estimated and `actual rows=50000`. What do you try first?"
+options = ["Restart the server", "Fix the statistics: run ANALYZE, raise the statistics target or add extended statistics", "Rewrite the query in PL/pgSQL", "Add more RAM"]
+answer = 2
+explain = "Plans are built from estimates; bad estimates come from statistics."
+
+[[question]]
+track = "plan"
+gate = "D"
+prompt = "In `EXPLAIN (ANALYZE, BUFFERS)`, what does `shared read=500` mean?"
+options = ["500 blocks were not in shared buffers and were read from the operating system", "500 blocks were written", "500 rows were read", "500 bytes were read"]
+answer = 1
+explain = "hit counts cache hits, read counts blocks fetched from outside shared buffers."
+
+[[question]]
+track = "plan"
+gate = "C"
+prompt = "Which setting limits the memory a sort or hash uses before it spills to disk?"
+options = ["effective_cache_size", "shared_buffers", "maintenance_work_mem", "work_mem"]
+answer = 4
+explain = "work_mem applies per sort or hash operation."
+
+[[question]]
+track = "plan"
+gate = "C"
+prompt = "The planner badly underestimates `city = 'Paris' AND zip = '75001'`. Why, and what fixes it?"
+options = ["work_mem is too low; raise it", "The index is missing; add one on city", "The table is too large; partition it", "It assumes the columns are independent; CREATE STATISTICS with dependencies fixes it"]
+answer = 4
+explain = "Multiplying two selectivities is wrong for correlated columns."
+
+[[question]]
+track = "plan"
+gate = "B"
+prompt = "How does a grace hash join handle a build side larger than memory?"
+options = ["It falls back to a nested loop without partitioning", "It samples the inputs", "It partitions both inputs to disk by hash and joins matching partition pairs", "It sorts both inputs"]
+answer = 3
+explain = "Rows with equal keys always land in the same partition pair."
+
+[[question]]
+track = "plan"
+gate = "B"
+prompt = "What does Selinger style dynamic programming keep for each subset of tables?"
+options = ["The cheapest plan, plus the cheapest plan for each interesting order", "One random plan", "Only plans for pairs of tables", "Every possible plan"]
+answer = 1
+explain = "Interesting orders keep plans that are costlier now but avoid a sort later."
+
+[[question]]
+track = "plan"
+gate = "A"
+prompt = "In a Cascades optimizer, what is the memo?"
+options = ["The statistics catalog", "Groups of logically equivalent expressions that share subplans", "The list of rewrite rules", "A cache of query results"]
+answer = 2
+explain = "The memo deduplicates the search space so each subproblem is optimized once."
+
+[[question]]
+track = "plan"
+gate = "A"
+prompt = "What is morsel driven parallelism?"
+options = ["One thread per operator", "Each query runs on a single core", "Worker threads dynamically take small chunks of input from a pipeline, which balances load", "Input split statically into one part per worker"]
+answer = 3
+explain = "Small dynamic work units adapt to skew and to other running queries."
+
+[[question]]
+track = "txn"
+gate = "E"
+prompt = "With default psql settings you run an UPDATE without BEGIN. When is it committed?"
+options = ["Never, it must be committed by hand", "When you disconnect", "Immediately, because each statement is its own transaction", "At the next COMMIT"]
+answer = 3
+explain = "psql runs in autocommit mode by default."
+
+[[question]]
+track = "txn"
+gate = "E"
+prompt = "In PostgreSQL, an error happens inside a transaction. What happens to the next statements before ROLLBACK?"
+options = ["They fail with \"current transaction is aborted\"", "They are queued until COMMIT", "The error is ignored", "They run normally"]
+answer = 1
+explain = "After an error the transaction can only be rolled back, or rolled back to a savepoint."
+
+[[question]]
+track = "txn"
+gate = "D"
+prompt = "Two sessions run `UPDATE counters SET n = n + 1 WHERE id = 1` at the same time at READ COMMITTED. What is the result?"
+options = ["One increment is lost", "One always gets a serialization error", "Both increments apply, because the second waits for the row lock and rereads the row", "They deadlock"]
+answer = 3
+explain = "The UPDATE re-evaluates n on the newest committed version after waiting."
+
+[[question]]
+track = "txn"
+gate = "D"
+prompt = "Which anomaly can still happen at REPEATABLE READ in PostgreSQL?"
+options = ["Dirty reads", "Phantoms within one transaction's snapshot", "Non repeatable reads", "Write skew"]
+answer = 4
+explain = "Snapshot isolation stops the read anomalies but not write skew; SERIALIZABLE does."
+
+[[question]]
+track = "txn"
+gate = "C"
+prompt = "What does `SELECT ... FOR UPDATE SKIP LOCKED` do?"
+options = ["Reads without taking locks", "Locks the matching rows that are free and silently skips rows locked by others", "Fails if any row is locked", "Waits for every lock"]
+answer = 2
+explain = "It lets many workers take different rows of a queue without waiting."
+
+[[question]]
+track = "txn"
+gate = "C"
+prompt = "A session stays idle in transaction for hours. What does it harm?"
+options = ["Nothing, idle sessions cost nothing", "It blocks every read on the server", "It holds back the xmin horizon, so VACUUM cannot remove dead rows, and it may keep locks", "It uses a full CPU core"]
+answer = 3
+explain = "Its snapshot may still need old row versions."
+
+[[question]]
+track = "txn"
+gate = "B"
+prompt = "Under strict two phase locking, when are locks released?"
+options = ["After each statement", "Never", "As soon as the transaction no longer needs them", "At commit or abort"]
+answer = 4
+explain = "Holding locks to the end prevents others from seeing uncommitted changes."
+
+[[question]]
+track = "txn"
+gate = "B"
+prompt = "What does serializable snapshot isolation look for before aborting a transaction?"
+options = ["A transaction running longer than a timeout", "A deadlock in the lock graph", "A pivot with an incoming and an outgoing read write antidependency among concurrent transactions", "Any concurrent write to the same table"]
+answer = 3
+explain = "Every SI anomaly contains such a dangerous structure."
+
+[[question]]
+track = "txn"
+gate = "A"
+prompt = "In Adya's classification, which phenomenon is write skew?"
+options = ["G2, a cycle with antidependency edges", "G1a, an aborted read", "G0, a write cycle", "G1c, a circular information flow"]
+answer = 1
+explain = "Write skew needs read write antidependencies, which appear only in G2."
+
+[[question]]
+track = "txn"
+gate = "A"
+prompt = "Why does deterministic execution in the style of Calvin need no two phase commit?"
+options = ["Every replica executes the same agreed transaction order deterministically and reaches the same outcome", "It commits asynchronously and repairs later", "It has a single replica", "It uses no transactions"]
+answer = 1
+explain = "Agreement happens on the input order before execution, not on the outcome after."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "What are the first 16 bytes of every SQLite database file?"
+options = ["The text \"SQLite format 3\" followed by a NUL byte", "The page size and page count", "The text of the schema", "A checksum of the file"]
+answer = 1
+explain = "The magic header string identifies the format."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "What is PostgreSQL's default page size?"
+options = ["16 KB", "8 KB", "4 KB", "64 KB"]
+answer = 2
+explain = "The block size is set at compile time and is 8192 bytes by default."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "At most how many bytes does a SQLite varint use?"
+options = ["4", "10", "8", "9"]
+answer = 4
+explain = "The ninth byte uses all 8 bits, so 9 bytes hold 64 bits."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "Why does a slotted page reference records through a slot array instead of byte offsets?"
+options = ["Records can move inside the page during compaction without changing their external identifier", "It sorts records automatically", "It makes records smaller", "It is required for checksums"]
+answer = 1
+explain = "The slot number stays stable while the offset in the slot is updated."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "When a B+ tree leaf splits, what is inserted into the parent?"
+options = ["A copy of the old leaf", "All keys of the new leaf", "Nothing until the parent is full", "A separator key and a pointer to the new leaf"]
+answer = 4
+explain = "The parent only needs a key that routes searches between the two leaves."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "A log structured store keeps its key to offset index only in memory. What happens on startup?"
+options = ["The store starts empty and refills lazily", "All data is lost", "The log is replayed to rebuild the index", "The index is read from the end of the log only"]
+answer = 3
+explain = "The log is the source of truth; hint files can make this faster."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "In ARIES, what is a compensation log record?"
+options = ["A record written when a page is evicted", "A record that cancels a checkpoint", "A redo only record written while undoing an action, so the undo is never repeated after a crash", "A record used to compress the log"]
+answer = 3
+explain = "CLRs make undo idempotent across repeated crashes."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "Before a dirty page is written to disk, what must be durable under the WAL rule?"
+options = ["A completed checkpoint", "The whole buffer pool", "All log records up to that page's LSN", "Nothing, the page can be written at any time"]
+answer = 3
+explain = "Otherwise a crash could leave changes on disk that the log cannot undo."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "In a B-link tree, what lets a reader find its key after a concurrent split moved it?"
+options = ["The right link and high key of each node", "Restarting from the root after every split", "A copy of the tree per reader", "A global tree lock"]
+answer = 1
+explain = "If the key is above the high key, the reader follows the right link."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "Which messages form the extended query flow of the PostgreSQL wire protocol?"
+options = ["Startup, Query and Terminate", "Query only", "Prepare, Run and Commit", "Parse, Bind, Execute and Sync"]
+answer = 4
+explain = "Simple query uses one Query message; extended query separates parsing, binding and execution."
+
+[[question]]
+track = "prog"
+gate = "D"
+prompt = "Which volatility must a function have to be used in an index expression?"
+options = ["IMMUTABLE", "VOLATILE", "STABLE", "LEAKPROOF"]
+answer = 1
+explain = "Index entries must stay valid forever, so the result may depend only on the arguments."
+
+[[question]]
+track = "prog"
+gate = "D"
+prompt = "In a BEFORE UPDATE row trigger in PL/pgSQL, how do you change the row being stored?"
+options = ["Modify OLD and return OLD", "Run another UPDATE on the table", "Modify NEW and return NEW", "Return NULL"]
+answer = 3
+explain = "The returned row is what gets written; NULL skips the operation."
+
+[[question]]
+track = "prog"
+gate = "C"
+prompt = "How do you safely run `SELECT count(*)` on a table whose name is in the variable tbl, in PL/pgSQL?"
+options = ["EXECUTE format('SELECT count(*) FROM %L', tbl)", "EXECUTE 'SELECT count(*) FROM ' || tbl", "EXECUTE format('SELECT count(*) FROM %I', tbl)", "EXECUTE 'SELECT count(*) FROM $1' USING tbl"]
+answer = 3
+explain = "%I quotes identifiers; parameters cannot stand for table names and %L quotes a literal."
+
+[[question]]
+track = "prog"
+gate = "C"
+prompt = "What does `REFRESH MATERIALIZED VIEW CONCURRENTLY` require?"
+options = ["A unique index on the materialized view", "That no one reads the view during the refresh", "Superuser privileges", "A primary key on every base table"]
+answer = 1
+explain = "The unique index lets it compute and apply a diff while readers continue."
+
+[[question]]
+track = "prog"
+gate = "B"
+prompt = "Which file gives an extension's default version and module path?"
+options = ["The Makefile", "pg_hba.conf", "The .control file", "postgresql.conf"]
+answer = 3
+explain = "CREATE EXTENSION reads the control file, then runs the matching SQL script."
+
+[[question]]
+track = "prog"
+gate = "B"
+prompt = "What does a combine function in CREATE AGGREGATE enable?"
+options = ["Combining two different aggregates in one query", "Merging partial states from parallel workers", "Using the aggregate as a window function", "Running the aggregate in another database"]
+answer = 2
+explain = "Each worker builds a partial state; the leader combines them."
+
+[[question]]
+track = "prog"
+gate = "A"
+prompt = "Which PostgreSQL extension point adds a new kind of index?"
+options = ["A foreign data wrapper", "An index access method, registered through a handler function", "An event trigger", "A table access method"]
+answer = 2
+explain = "CREATE ACCESS METHOD ... TYPE INDEX HANDLER registers it."
+
+[[question]]
+track = "prog"
+gate = "A"
+prompt = "What does a logical decoding output plugin receive?"
+options = ["Only DDL commands", "The SQL text of every statement", "Raw WAL bytes", "Callbacks for the begin, changes and commit of each decoded transaction"]
+answer = 4
+explain = "The plugin turns decoded row changes into its own output format."
+
+[[question]]
+track = "app"
+gate = "E"
+prompt = "Why use placeholders such as $1 instead of formatting values into SQL text?"
+options = ["They cache query results", "They make queries shorter", "They encrypt the value", "The value is sent separately and can never be parsed as SQL"]
+answer = 4
+explain = "Bound parameters close the door to SQL injection."
+
+[[question]]
+track = "app"
+gate = "E"
+prompt = "What does SQLSTATE 23505 mean?"
+options = ["unique_violation", "syntax_error", "foreign_key_violation", "serialization_failure"]
+answer = 1
+explain = "Class 23 is integrity constraint violations; 505 is unique."
+
+[[question]]
+track = "app"
+gate = "D"
+prompt = "Which access pattern is the N+1 problem?"
+options = ["One query for a list, then one more query for each item in it", "One query that joins N tables", "A query with N+1 parameters", "N queries that run in parallel"]
+answer = 1
+explain = "Batch with a join or an IN list instead."
+
+[[question]]
+track = "app"
+gate = "D"
+prompt = "On which SQLSTATE codes should a retry loop for serializable transactions retry?"
+options = ["40001 serialization_failure and 40P01 deadlock_detected", "08006 connection_failure", "42P01 undefined_table", "23505 unique_violation"]
+answer = 1
+explain = "Class 40 means the transaction was rolled back and can be retried."
+
+[[question]]
+track = "app"
+gate = "C"
+prompt = "With PgBouncer in transaction pooling mode, what is unsafe?"
+options = ["Plain SELECT statements", "Parameterized queries inside one transaction", "Explicit BEGIN and COMMIT", "Relying on session state such as SET or session level advisory locks"]
+answer = 4
+explain = "Each transaction may run on a different server connection."
+
+[[question]]
+track = "app"
+gate = "C"
+prompt = "Which query fetches the next page with keyset pagination?"
+options = ["WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20", "ORDER BY created_at DESC OFFSET $1 LIMIT 20", "WHERE id IN (SELECT id FROM t LIMIT 20)", "ORDER BY random() LIMIT 20"]
+answer = 1
+explain = "The cursor is the last row seen, so every page costs one index range scan."
+
+[[question]]
+track = "app"
+gate = "B"
+prompt = "What does PostgreSQL use for password authentication by default in current versions?"
+options = ["SCRAM-SHA-256", "Kerberos", "MD5", "Plain text passwords"]
+answer = 1
+explain = "password_encryption defaults to scram-sha-256."
+
+[[question]]
+track = "app"
+gate = "B"
+prompt = "How can an application read its own writes from a replica?"
+options = ["Read from the replica twice", "Write to the replica as well", "Use a longer statement timeout", "Remember the WAL position of its last write and wait until the replica has replayed past it"]
+answer = 4
+explain = "pg_current_wal_lsn on the primary and pg_last_wal_replay_lsn on the replica make this possible."
+
+[[question]]
+track = "app"
+gate = "A"
+prompt = "How does a transaction pooling proxy know a server connection can return to the pool?"
+options = ["From the transaction status in ReadyForQuery: idle, in transaction or failed", "From the client's IP address", "By parsing every query for COMMIT", "From the number of rows returned"]
+answer = 1
+explain = "ReadyForQuery reports the status after each request."
+
+[[question]]
+track = "app"
+gate = "A"
+prompt = "In which order does an expand and contract migration go?"
+options = ["Rename in place during a maintenance window", "Switch reads first, then add the new structure", "Add the new structure, dual write and backfill, switch reads, stop old writes, remove the old structure", "Remove the old structure, then add the new one"]
+answer = 3
+explain = "Each step is deployable and reversible on its own."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "Which file decides which hosts and users may connect and how they authenticate?"
+options = ["postgresql.conf", ".pgpass", "pg_ident.conf", "pg_hba.conf"]
+answer = 4
+explain = "pg_ident.conf only maps external user names to roles."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "What is the difference between `COPY t FROM 'file'` and `\\copy t from 'file'`?"
+options = ["COPY reads the file on the client", "COPY reads the file on the server; \\copy reads it on the client and streams it", "\\copy is faster because it skips constraints", "There is none"]
+answer = 2
+explain = "Server side COPY needs file access on the server machine."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "What does pg_dump of one database not include?"
+options = ["Roles and tablespaces, which belong to the whole cluster", "Table data", "Functions", "Indexes"]
+answer = 1
+explain = "Use pg_dumpall --globals-only for cluster wide objects."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "What does autovacuum mainly do?"
+options = ["Rebuilds every index nightly", "Removes dead row versions, updates statistics and freezes old tuples", "Compresses tables", "Backs up the database"]
+answer = 2
+explain = "It runs VACUUM and ANALYZE when tables change enough."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "What do you need for point in time recovery?"
+options = ["A base backup plus the archived WAL up to the target time", "Only the WAL files", "A pg_dump only", "A running replica"]
+answer = 1
+explain = "Recovery replays WAL on top of the base backup and stops at the target."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "Why is an inactive replication slot dangerous?"
+options = ["It blocks all writes", "It keeps WAL forever for its absent consumer, which can fill the disk", "It deletes WAL too early", "It slows every query"]
+answer = 2
+explain = "Set max_slot_wal_keep_size and monitor slots."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "With `synchronous_commit = remote_apply`, when does a commit return?"
+options = ["Immediately", "When the WAL is flushed locally", "When the standby has received the WAL into memory", "When the synchronous standby has applied the WAL, so reads there see the change"]
+answer = 4
+explain = "remote_apply waits for replay, not only receipt or flush."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "What does the amcheck extension verify?"
+options = ["Backup checksums", "Role privileges", "Structural invariants of B-tree indexes and heap tables", "Configuration files"]
+answer = 3
+explain = "It finds corruption that would otherwise give wrong answers silently."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What protects PostgreSQL from transaction ID wraparound?"
+options = ["Storing 64 bit transaction IDs in every tuple", "Freezing old tuples so they count as visible to every transaction", "Restarting the server regularly", "Deleting old rows"]
+answer = 2
+explain = "VACUUM freezes tuples before their age approaches the limit."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What do RPO and RTO mean?"
+options = ["How long recovery may take, and how much data you may lose", "Replication and transaction overhead", "Read and write performance objectives", "How much data you may lose, and how long recovery may take"]
+answer = 4
+explain = "Recovery point objective and recovery time objective."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Why should an application not connect as a superuser?"
+options = ["A superuser bypasses every permission check, so any bug or injection can do anything", "Superusers cannot log in over TCP", "Superusers cannot use indexes", "Superusers are slower"]
+answer = 1
+explain = "Use a role with only the privileges the application needs."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "After `GRANT SELECT ON orders TO reporting`, can reporting run `DELETE FROM orders`?"
+options = ["Only inside a transaction", "Yes", "No", "Only on rows it can read"]
+answer = 3
+explain = "DELETE needs its own privilege."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "What does `ALTER DEFAULT PRIVILEGES FOR ROLE app GRANT SELECT ON TABLES TO readonly` affect?"
+options = ["Tables in every database of the cluster", "Tables created by any role", "Only tables that already exist", "Tables that app creates in the future"]
+answer = 4
+explain = "Existing tables need a normal GRANT."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "How should an application store user passwords?"
+options = ["With a slow, salted password hash such as Argon2id or bcrypt", "Encrypted with AES", "In plain text in a restricted column", "As unsalted SHA-256"]
+answer = 1
+explain = "Hashes cannot be reversed, and slowness resists guessing."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "Who bypasses row level security policies by default?"
+options = ["No one", "Every role with SELECT", "Only superusers", "Superusers, roles with BYPASSRLS, and the table owner unless FORCE ROW LEVEL SECURITY is set"]
+answer = 4
+explain = "FORCE makes the policies apply to the owner too."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "Why pin `search_path` on a SECURITY DEFINER function?"
+options = ["It makes the function faster", "It hides the function from other roles", "Otherwise a caller can place objects earlier in the path that the function then uses with its owner's privileges", "It is needed for the function to be found"]
+answer = 3
+explain = "Set search_path in the function definition to trusted schemas only."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "What does a hash chained audit log detect?"
+options = ["Modification or deletion of past entries, because later hashes no longer match", "Who read which rows", "SQL injection attempts", "Network eavesdropping"]
+answer = 1
+explain = "Each entry's hash covers the previous one."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "Which sslmode checks both the certificate chain and the server's host name?"
+options = ["require", "verify-ca", "verify-full", "prefer"]
+answer = 3
+explain = "verify-ca checks the chain but not that the name matches."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "Deterministic encryption of a column allows equality search. What does it leak?"
+options = ["The encryption key", "Nothing", "Which rows share a value, so value frequencies", "The plaintext of short values"]
+answer = 3
+explain = "Equal plaintexts give equal ciphertexts."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "In differential privacy, what does a smaller epsilon mean?"
+options = ["More noise and weaker privacy", "More noise and stronger privacy", "Less noise and stronger privacy", "No change in noise"]
+answer = 2
+explain = "Epsilon bounds how much one person can change the output."
+
+[[question]]
+track = "olap"
+gate = "E"
+prompt = "How does DuckDB query a CSV file without CREATE TABLE?"
+options = ["LOAD 'file.csv'", "SELECT * FROM 'file.csv'", ".import file.csv", "It cannot, a table is required"]
+answer = 2
+explain = "DuckDB detects the format and types from the file."
+
+[[question]]
+track = "olap"
+gate = "E"
+prompt = "Why is DuckDB usually much faster than SQLite on a large GROUP BY?"
+options = ["It caches the answers of earlier queries", "It keeps an index on every column", "It samples the rows", "It is a columnar, vectorized engine that uses all cores"]
+answer = 4
+explain = "SQLite is a row store that processes one row at a time on one core."
+
+[[question]]
+track = "olap"
+gate = "D"
+prompt = "Compared with CSV, what does a Parquet file store?"
+options = ["Indexes for every column", "Data by column, with types, compression and statistics", "Plain text rows with a header", "Rows only, without types"]
+answer = 2
+explain = "Column chunks with min and max statistics let readers skip data."
+
+[[question]]
+track = "olap"
+gate = "D"
+prompt = "Which groups does `GROUP BY ROLLUP (year, region)` produce?"
+options = ["Every combination of year and region including (region)", "Only (year, region)", "Only (region)", "(year, region), (year) and the grand total"]
+answer = 4
+explain = "ROLLUP removes columns from the right; CUBE produces every combination."
+
+[[question]]
+track = "olap"
+gate = "C"
+prompt = "What does the fact table of a star schema hold?"
+options = ["Copies of every dimension", "Only dates", "Measures and foreign keys to the dimension tables", "Descriptive attributes of customers"]
+answer = 3
+explain = "Dimensions hold the descriptions; facts hold the numbers."
+
+[[question]]
+track = "olap"
+gate = "C"
+prompt = "What does an ASOF JOIN of trades to quotes return for each trade?"
+options = ["The latest quote at or before the trade's time", "The average quote", "The first quote after the trade", "Every quote of the same day"]
+answer = 1
+explain = "It matches on the nearest preceding key instead of equality."
+
+[[question]]
+track = "olap"
+gate = "B"
+prompt = "What does dictionary encoding do?"
+options = ["Compresses with a general purpose codec", "Sorts the column", "Stores the difference between neighbors", "Replaces values with small integer codes into a list of the distinct values"]
+answer = 4
+explain = "Low cardinality columns shrink dramatically and compare as integers."
+
+[[question]]
+track = "olap"
+gate = "B"
+prompt = "When can a scan skip a chunk using a zone map?"
+options = ["When the chunk's min and max show that no row can match the filter", "When the chunk is compressed", "Never for range filters", "When the chunk is in cache"]
+answer = 1
+explain = "Zone maps store per chunk statistics checked before reading data."
+
+[[question]]
+track = "olap"
+gate = "A"
+prompt = "Why partition a hash join by radix bits first?"
+options = ["So each partition's hash table fits in cache, cutting cache misses", "To avoid hashing", "To sort the output", "To use fewer threads"]
+answer = 1
+explain = "Random access into a large hash table misses the cache on almost every probe."
+
+[[question]]
+track = "olap"
+gate = "A"
+prompt = "How does incremental maintenance of `SELECT g, count(*) FROM t GROUP BY g` handle a deleted row?"
+options = ["Insert a negative row", "Recompute the whole view", "Decrement its group's count and remove the group when it reaches zero", "Ignore deletes"]
+answer = 3
+explain = "Keeping the count makes the view self maintainable."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "When does postgres_fdw send a WHERE condition to the remote server?"
+options = ["Only when the query also has a join", "Always, whatever the expression", "Never, it always filters locally", "When it uses only built in immutable operators and functions it considers safe to ship"]
+answer = 4
+explain = "Unsafe expressions are evaluated locally after fetching rows."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "You shard users by a hash of user id across two servers. Which query becomes hard?"
+options = ["Looking up one user by id", "Updating one user's email", "Inserting one user", "A global ranking such as the top ten users by score across all users"]
+answer = 4
+explain = "Queries without the shard key must visit every shard and merge results."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "When does a Raft candidate become leader?"
+options = ["When it receives votes from a majority of servers for its term", "When it receives any vote", "When it has the highest id", "When it times out first"]
+answer = 1
+explain = "A majority guarantees at most one leader per term."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "When do vector clocks show that two events are concurrent?"
+options = ["When neither clock is less than or equal to the other in every component", "When their sums are equal", "When one clock is smaller in every component", "When both clocks are equal"]
+answer = 1
+explain = "Ordered events have one clock dominating the other."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "In Percolator, what happens to a transaction whose client crashed after committing the primary lock?"
+options = ["It is retried by the timestamp oracle", "It counts as committed, and others roll its secondary locks forward when they find them", "It is aborted", "It stays blocked forever"]
+answer = 2
+explain = "The primary lock is the single commit point."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "What does commit wait, as in Spanner, wait for before acknowledging a commit?"
+options = ["Until all replicas have applied the write", "Until the next leader election", "Until the commit timestamp is surely in the past on every clock, given the uncertainty bound", "A fixed one second"]
+answer = 3
+explain = "Waiting out the uncertainty gives external consistency."
