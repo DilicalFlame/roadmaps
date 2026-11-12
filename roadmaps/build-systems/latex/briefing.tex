@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Build systems roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,69 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Every program you have ever run was produced by a build: a graph of files and the commands that
+turn some of them into others. Make, CMake, Ninja, Meson and Bazel are engines that decide which
+commands must run, in what order, and which ones can be skipped. Master them and you can build,
+test, ship and speed up anything, in any language.
 \end{pqWindow}
 
 \pqSection{Equipment}
+The roadmap targets current tools: GNU Make 4.4, CMake 4.x, Ninja 1.13, Meson 1.x and Bazel 9.
+Check with {\ttfamily make -{}-version}, {\ttfamily cmake -{}-version} and {\ttfamily ninja -{}-version}.
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Linux}: {\ttfamily gcc}, {\ttfamily clang}, {\ttfamily lld}, {\ttfamily make},
+        {\ttfamily ninja}, {\ttfamily pkg-config}, {\ttfamily ccache}, {\ttfamily gdb} and
+        {\ttfamily qemu-user} from your package manager. If its CMake is older than 4.0, take the
+        release from cmake.org or {\ttfamily pipx install cmake}. Meson comes from
+        {\ttfamily pipx install meson}, Bazel through Bazelisk.
+  \item \textbf{macOS}: the Xcode command line tools plus Homebrew. Apple ships GNU Make 3.81 from
+        2006: install a current one with {\ttfamily brew install make} and call it as
+        {\ttfamily gmake}.
+  \item \textbf{Windows}: Visual Studio Build Tools (MSVC), CMake and Ninja natively, and WSL2 with
+        Ubuntu for the Make, shell and Linux quests. Several quests compare all three systems.
+  \item Docker or Podman for clean, pinned build environments; Git from the first quest.
+  \item An editor that reads {\ttfamily compile\_commands.json} (any editor with clangd).
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item The \emph{GNU Make} manual: read it twice, it answers almost every Make question.
+  \item The CMake reference documentation and \emph{Professional CMake: A Practical Guide} by
+        Craig Scott, kept up to date with each release.
+  \item The Ninja manual, the Meson reference and the Bazel documentation, each short and precise.
+  \item \emph{Recursive Make Considered Harmful} by Peter Miller and \emph{Build Systems \`a la
+        Carte} by Mokhov, Mitchell and Peyton Jones: the two papers that explain the field.
+  \item \emph{Linkers and Loaders} by John Levine, and Ian Lance Taylor's essay series on linkers.
+  \item reproducible-builds.org, slsa.dev and the Common Package Specification for the
+        release and supply chain tracks.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/build-systems/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item Each quest is a small project in its own folder, {\ttfamily quests/<rank>/<id>/}, created by
+        {\ttfamily ./q new} with a Makefile, a CMakeLists.txt and the brief in {\ttfamily NOTES.md}.
+  \item {\ttfamily specimen/} is a small C library and program that many quests build again and
+        again with new tools, so you compare build systems on the same code.
+  \item {\ttfamily kit/} is your growing build toolkit: Make fragments, CMake modules, toolchain
+        files and scripts. When a quest teaches you a trick worth keeping, it moves into the kit.
+  \item Your own build tool, from the B-Rank boss on, lives in {\ttfamily engine/}. Dungeons, raids
+        and campaigns get their own folder under {\ttfamily projects/}.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

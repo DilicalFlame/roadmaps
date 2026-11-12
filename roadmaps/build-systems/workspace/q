@@ -1,0 +1,65 @@
+#!/bin/sh
+# q: helper for the build-systems workspace.
+#   ./q new <rank> <id>     start a quest folder from templates/quest
+#   ./q check <rank> <id>   build with Make and CMake, then prove a second build does nothing
+#   ./q ls                  list quest folders
+#   ./q clean               remove every quest's build/ folder
+# Set ROADMAPS to your clone of the roadmaps repository to copy the brief into NOTES.md.
+set -eu
+
+root=$(cd "$(dirname "$0")" && pwd)
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_dir() {
+    [ $# -eq 2 ] || die "need <rank> <id>"
+    rank=$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]')
+    case $rank in E|D|C|B|A|S|N) ;; *) die "rank must be one of E D C B A S N" ;; esac
+    printf '%s/quests/%s/%s' "$root" "$rank" "$2"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case $cmd in
+new)
+    dir=$(quest_dir "$@")
+    [ -e "$dir" ] && die "already exists: $dir"
+    mkdir -p "$dir"
+    cp -R "$root/templates/quest/." "$dir/"
+    for f in "$dir/Makefile" "$dir/CMakeLists.txt" "$dir/NOTES.md" "$dir/src/main.c"; do
+        sed "s/@ID@/$2/g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    done
+    if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+        { echo; echo '```text'; python3 "$ROADMAPS/system.py" show build-systems "$2"; echo '```'; } >> "$dir/NOTES.md" \
+            || echo "q: could not fetch the brief for $2" >&2
+    fi
+    echo "created $dir"
+    ;;
+check)
+    dir=$(quest_dir "$@")
+    [ -d "$dir" ] || die "no such quest: $dir"
+    if [ -f "$dir/Makefile" ]; then
+        echo "== make"
+        make -C "$dir"
+        make -C "$dir" -q all || die "make: a second build would still do work"
+    fi
+    if [ -f "$dir/CMakeLists.txt" ]; then
+        echo "== cmake"
+        cmake -S "$dir" -B "$dir/build/cmake" -G Ninja
+        cmake --build "$dir/build/cmake"
+        out=$(cmake --build "$dir/build/cmake" -- -n -d explain 2>&1)
+        case $out in *"no work to do"*) ;; *) echo "$out"; die "cmake: a second build would still do work" ;; esac
+    fi
+    echo "clean incremental build: nothing left to do"
+    ;;
+ls)
+    find "$root/quests" -mindepth 2 -maxdepth 2 -type d | sed "s|$root/||" | sort
+    ;;
+clean)
+    find "$root/quests" "$root/projects" -type d -name build -prune -exec rm -rf {} +
+    ;;
+*)
+    sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac
