@@ -1,11 +1,1091 @@
-# D-Rank: TODO theme
-# Level of this rank: Fundamentals used correctly. Mostly drills and quests.
-# List quests in the recommended order. Keep the boss block last.
+# D-Rank: The Schema Trials
+# Level of this rank: Fundamentals used correctly. Joins, subqueries, normalization, isolation, first plans, code that talks to a database.
+# Recommended order. The boss block is last.
 
 [[quest]]
-id = "d-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "self-join"
+title = "Self Joins"
+track = "sql"
+kind = "drill"
+brief = "Add a `manager_id` to an `employees` table and list each employee with their manager's name, including the boss who has none."
+skills = ["self join"]
+
+[[quest]]
+id = "full-outer-join"
+title = "FULL OUTER JOIN"
+track = "sql"
+kind = "drill"
+brief = "Reconcile two lists of customer ids, one from billing and one from the CRM, with a `FULL OUTER JOIN` that labels each row as both, billing only or CRM only."
+skills = ["outer joins"]
+
+[[quest]]
+id = "cross-join"
+title = "CROSS JOIN"
+track = "sql"
+kind = "drill"
+brief = "Generate every combination of three sizes and five colors for a product catalog with `CROSS JOIN`, and predict the row count first."
+skills = ["cartesian product"]
+
+[[quest]]
+id = "on-vs-where"
+title = "ON versus WHERE"
+track = "sql"
+kind = "drill"
+brief = "Write a `LEFT JOIN` with a filter on the right table, once in `ON` and once in `WHERE`, and explain why the second silently becomes an inner join."
+skills = ["outer join filters"]
+
+[[quest]]
+id = "join-fan-out"
+title = "Double Counting"
+track = "sql"
+kind = "drill"
+brief = "Join orders to both payments and shipments, sum the amounts, and get numbers that are too large. Fix it by aggregating each side before the join."
+skills = ["aggregation", "joins"]
+
+[[quest]]
+id = "scalar-subquery"
+title = "Scalar Subqueries"
+track = "sql"
+kind = "drill"
+brief = "Show each book next to the average price of all books with a scalar subquery, and trigger the error a scalar subquery gives when it returns two rows."
+skills = ["subqueries"]
+
+[[quest]]
+id = "in-subquery"
+title = "IN with a Subquery"
+track = "sql"
+kind = "drill"
+brief = "List customers who placed an order in the last month with an `IN` subquery, and rewrite it as a join that returns the same rows without duplicates."
+skills = ["subqueries"]
+
+[[quest]]
+id = "exists-not-exists"
+title = "EXISTS and NOT EXISTS"
+track = "sql"
+kind = "drill"
+brief = "Find authors with and without books using `EXISTS` and `NOT EXISTS`, then show `NOT IN` returning nothing at all once one NULL appears in the subquery."
+skills = ["semi joins", "anti joins"]
+
+[[quest]]
+id = "correlated-subquery"
+title = "Correlated Subqueries"
+track = "sql"
+kind = "drill"
+brief = "List books priced above their own author's average with a correlated subquery, and explain in one sentence how many times it runs conceptually."
+skills = ["correlated subqueries"]
+
+[[quest]]
+id = "derived-tables"
+title = "Subqueries in FROM"
+track = "sql"
+kind = "drill"
+brief = "Compute per customer totals in a subquery in `FROM`, then average those totals in the outer query."
+skills = ["derived tables"]
+
+[[quest]]
+id = "set-operations"
+title = "UNION, INTERSECT, EXCEPT"
+track = "sql"
+kind = "drill"
+brief = "Answer three questions with `UNION`, `INTERSECT` and `EXCEPT`, and show how `UNION` and `UNION ALL` differ in result and in cost."
+skills = ["set operations"]
+
+[[quest]]
+id = "conditional-aggregation"
+title = "Conditional Aggregation"
+track = "sql"
+kind = "drill"
+brief = "Count orders per month split by status into columns, once with `count(*) FILTER (WHERE ...)` and once with `sum(CASE ...)` for SQLite."
+skills = ["FILTER", "pivots"]
+
+[[quest]]
+id = "string-aggregation"
+title = "Aggregating Strings"
+track = "sql"
+kind = "drill"
+brief = "List each author with their book titles as one ordered, comma separated string using `string_agg` in PostgreSQL and `group_concat` in SQLite."
+skills = ["string_agg"]
+
+[[quest]]
+id = "relational-algebra"
+title = "Relational Algebra"
+track = "sql"
+kind = "drill"
+brief = "Write five queries in relational algebra notation (selection, projection, join, union, difference), translate each to SQL, and check the results on your data."
+skills = ["relational algebra"]
+
+[[quest]]
+id = "relational-division"
+title = "Relational Division"
+track = "sql"
+kind = "drill"
+brief = "Find the students who passed every required course, once with double `NOT EXISTS` and once with grouping and counting."
+skills = ["division"]
+
+[[quest]]
+id = "bought-a-never-b"
+title = "Bought This, Never That"
+track = "sql"
+kind = "drill"
+brief = "Find customers who bought product A but never product B, in three different ways, and check all three return the same set."
+skills = ["anti joins"]
+
+[[quest]]
+id = "calendar-report"
+title = "Days with Zero Sales"
+track = "sql"
+kind = "drill"
+brief = "Report sales per day for a month including days with no sales, by joining against a generated calendar."
+skills = ["generate_series"]
+
+[[quest]]
+id = "top-per-group-classic"
+title = "Best per Group, Classic Style"
+track = "sql"
+kind = "drill"
+brief = "Find the most expensive book of every author without window functions, and decide what to do about ties."
+skills = ["greatest per group"]
+
+[[quest]]
+id = "sql-puzzles"
+title = "Sample Database Puzzles"
+track = "sql"
+kind = "quest"
+brief = "Solve fifteen hard questions about Pagila or Chinook, such as customers who rented every film in a category, each in one query with the expected output saved next to it."
+skills = ["querying"]
+
+[[quest]]
+id = "flight-explorer"
+title = "Flight Data Explorer"
+track = "sql"
+kind = "quest"
+brief = "Load the OpenFlights airports, airlines and routes data into PostgreSQL with proper types and keys, and answer ten questions such as the airports with the most direct destinations and countries reachable without a connection."
+skills = ["real data"]
+
+[[quest]]
+id = "cte-basics"
+title = "Common Table Expressions"
+track = "adv"
+kind = "drill"
+brief = "Rewrite a three level nested subquery as a chain of named CTEs and check that the plan and the result do not change."
+skills = ["WITH"]
+
+[[quest]]
+id = "row-number"
+title = "ROW_NUMBER"
+track = "adv"
+kind = "drill"
+brief = "Number each customer's orders by date with `row_number() over (partition by ... order by ...)`."
+skills = ["window functions"]
+
+[[quest]]
+id = "rank-dense-rank"
+title = "Ranking with Ties"
+track = "adv"
+kind = "drill"
+brief = "Rank players by score with `row_number`, `rank` and `dense_rank` side by side on data with ties, and explain each column."
+skills = ["rank", "dense_rank"]
+
+[[quest]]
+id = "running-total"
+title = "Running Totals"
+track = "adv"
+kind = "drill"
+brief = "Compute a running balance per account ordered by date, and a share of the total for each row."
+skills = ["window aggregates"]
+
+[[quest]]
+id = "lag-lead"
+title = "LAG and LEAD"
+track = "adv"
+kind = "drill"
+brief = "Show the change in daily temperature from the previous day and the days until the next rainy day with `lag` and `lead`."
+skills = ["lag", "lead"]
+
+[[quest]]
+id = "top-n-per-group"
+title = "Top N per Group"
+track = "adv"
+kind = "drill"
+brief = "Return the three best selling products of every category with a window function, and compare the query with your classic version from earlier."
+skills = ["window functions"]
+
+[[quest]]
+id = "recursive-counting"
+title = "Recursive Counting"
+track = "adv"
+kind = "drill"
+brief = "Generate the numbers 1 to 100 and the first 30 Fibonacci numbers with `WITH RECURSIVE` in both PostgreSQL and SQLite."
+skills = ["recursive CTE"]
+
+[[quest]]
+id = "recursive-tree"
+title = "Walking a Tree"
+track = "adv"
+kind = "drill"
+brief = "Print an org chart with indentation and depth from an adjacency list using `WITH RECURSIVE`, and stop a cycle from looping forever."
+skills = ["recursive CTE"]
+
+[[quest]]
+id = "upsert"
+title = "Upsert"
+track = "adv"
+kind = "drill"
+brief = "Insert or update product stock with `INSERT ... ON CONFLICT DO UPDATE` in both databases, using `excluded` to add to the existing amount."
+skills = ["ON CONFLICT"]
+
+[[quest]]
+id = "json-basics"
+title = "JSON Columns"
+track = "adv"
+kind = "drill"
+brief = "Store event payloads in a `jsonb` column, query fields with `->` and `->>`, filter with `@>`, and do the same with `json_extract` and `->>` in SQLite."
+skills = ["jsonb", "json_extract"]
+
+[[quest]]
+id = "arrays-pg"
+title = "Arrays in PostgreSQL"
+track = "adv"
+kind = "drill"
+brief = "Store tags as a `text[]` column, find rows by tag with `= ANY` and `@>`, and turn the array into rows with `unnest`."
+skills = ["arrays"]
+
+[[quest]]
+id = "update-from"
+title = "UPDATE FROM and DELETE USING"
+track = "adv"
+kind = "drill"
+brief = "Update prices from a staging table with `UPDATE ... FROM` and delete orphans with `DELETE ... USING`, previewing both as SELECTs first."
+skills = ["joins in DML"]
+
+[[quest]]
+id = "leaderboard"
+title = "Game Leaderboard"
+track = "adv"
+kind = "quest"
+brief = "Build a leaderboard for a game's score table: global rank, weekly rank, each player's personal best, and their position change since last week, all computed in SQL."
+skills = ["window functions"]
+
+[[quest]]
+id = "normal-form-1"
+title = "First Normal Form"
+track = "model"
+kind = "drill"
+brief = "Take a table with comma separated tags and repeated phone columns and bring it to first normal form, migrating the existing data."
+skills = ["1NF"]
+
+[[quest]]
+id = "normal-form-2"
+title = "Second Normal Form"
+track = "model"
+kind = "drill"
+brief = "Find the partial dependencies in an `order_items` table that also stores product names and prices, and decompose it without losing information."
+skills = ["2NF"]
+
+[[quest]]
+id = "normal-form-3"
+title = "Third Normal Form"
+track = "model"
+kind = "drill"
+brief = "Remove a transitive dependency such as postal code to city, and show the update anomaly that existed before."
+skills = ["3NF"]
+
+[[quest]]
+id = "functional-dependencies"
+title = "Functional Dependencies"
+track = "model"
+kind = "drill"
+brief = "List the functional dependencies of a ten column table from its business rules, compute attribute closures, and find every candidate key."
+skills = ["keys", "FDs"]
+
+[[quest]]
+id = "bcnf"
+title = "Boyce Codd Normal Form"
+track = "model"
+kind = "drill"
+brief = "Find a schema that is in 3NF but not BCNF, decompose it, and show which dependency can no longer be enforced by a key."
+skills = ["BCNF"]
+
+[[quest]]
+id = "surrogate-vs-natural"
+title = "Surrogate or Natural Keys"
+track = "model"
+kind = "drill"
+brief = "Model a country table and an invoice table, choose a natural or surrogate key for each, and write down the reason in one paragraph."
+skills = ["key design"]
+
+[[quest]]
+id = "uuid-keys"
+title = "UUID Keys"
+track = "model"
+kind = "quest"
+brief = "Compare `bigint` identity, random UUIDv4 and time ordered UUIDv7 keys on a ten million row insert: speed, table and index size."
+skills = ["uuid"]
+
+[[quest]]
+id = "soft-delete"
+title = "Soft Delete"
+track = "model"
+kind = "drill"
+brief = "Add a `deleted_at` column and show every query and unique constraint that now has to change. Decide whether you would rather move deleted rows to an archive table."
+skills = ["soft delete"]
+
+[[quest]]
+id = "polymorphic-associations"
+title = "Comments on Everything"
+track = "model"
+kind = "quest"
+brief = "Let users comment on posts, photos and videos. Build the `commentable_type` design, a design with one nullable foreign key per target, and a design with a parent table, and compare which keeps referential integrity."
+skills = ["polymorphism"]
+
+[[quest]]
+id = "adjacency-list"
+title = "Categories as a Tree"
+track = "model"
+kind = "drill"
+brief = "Store a category tree as an adjacency list, prevent a category from being its own parent, and list every ancestor of a leaf."
+skills = ["hierarchies"]
+
+[[quest]]
+id = "manual-migrations"
+title = "Hand Written Migrations"
+track = "model"
+kind = "quest"
+brief = "Evolve a schema through five numbered up and down SQL files, applying and reverting each, with a table that records which version is installed."
+skills = ["migrations"]
+
+[[quest]]
+id = "library-loans"
+title = "Library Loans"
+track = "model"
+kind = "quest"
+brief = "Design a library with titles, physical copies, members, loans, holds and fines. The schema itself must make it impossible to lend one copy twice at the same time."
+skills = ["schema design"]
+
+[[quest]]
+id = "denormalize-on-purpose"
+title = "Denormalize on Purpose"
+track = "model"
+kind = "drill"
+brief = "Add a cached `comment_count` to posts, list every way it can drift from the truth, and decide how your application or the database will keep it correct."
+skills = ["denormalization"]
+
+[[quest]]
+id = "clinic-appointments"
+title = "Clinic Appointments"
+track = "model"
+kind = "quest"
+brief = "Model doctors, rooms, patients, working hours and appointments with cancellations and reschedules, keep the full history of every appointment, and answer which doctors are free next Tuesday afternoon."
+skills = ["schema design"]
+
+[[quest]]
+id = "online-shop"
+title = "Online Shop Schema"
+track = "model"
+kind = "quest"
+brief = "Model products with variants, carts, orders and payments, keeping the price a customer paid even after the catalog price changes, and load realistic sample data."
+skills = ["schema design"]
+
+[[quest]]
+id = "expression-index"
+title = "Expression Indexes"
+track = "index"
+kind = "drill"
+brief = "Make `WHERE lower(email) = $1` use an index by indexing the expression, and show the plain index on `email` is ignored for that query."
+skills = ["expression indexes"]
+
+[[quest]]
+id = "partial-index"
+title = "Partial Indexes"
+track = "index"
+kind = "drill"
+brief = "Index only unprocessed jobs in a queue table, compare its size to a full index, and show which queries can use it."
+skills = ["partial indexes"]
+
+[[quest]]
+id = "unique-partial-index"
+title = "Unique Among the Living"
+track = "index"
+kind = "drill"
+brief = "Enforce unique emails among users that are not soft deleted with a partial unique index."
+skills = ["partial unique"]
+
+[[quest]]
+id = "covering-index"
+title = "Covering Indexes"
+track = "index"
+kind = "drill"
+brief = "Turn an index scan into an index only scan with `INCLUDE`, and find the equivalent covering index note in SQLite's EXPLAIN QUERY PLAN."
+skills = ["INCLUDE", "index only scan"]
+
+[[quest]]
+id = "composite-order"
+title = "Column Order in Composite Indexes"
+track = "index"
+kind = "drill"
+brief = "Test indexes `(a, b)` and `(b, a)` against equality and range queries on both columns, and write down the rule you derive."
+skills = ["composite indexes"]
+
+[[quest]]
+id = "low-selectivity"
+title = "When an Index Is Useless"
+track = "index"
+kind = "drill"
+brief = "Index a boolean column that is true for half the rows and show the planner ignores it, then show when it does help for a rare value."
+skills = ["selectivity"]
+
+[[quest]]
+id = "mixed-direction-sort"
+title = "Mixed Sort Directions"
+track = "index"
+kind = "drill"
+brief = "Make `ORDER BY a ASC, b DESC` use an index by declaring the directions in the index, and show the plain index cannot."
+skills = ["sort order"]
+
+[[quest]]
+id = "hash-index"
+title = "Hash Indexes"
+track = "index"
+kind = "drill"
+brief = "Compare a hash index and a B-tree on an equality lookup over long text keys: size, build time and lookup time."
+skills = ["hash index"]
+
+[[quest]]
+id = "json-field-index"
+title = "Indexing a JSON Field"
+track = "index"
+kind = "drill"
+brief = "Index one field inside a `jsonb` column with an expression index, and write a query that uses it and one that does not."
+skills = ["jsonb indexes"]
+
+[[quest]]
+id = "index-bloat-peek"
+title = "Index Bloat"
+track = "index"
+kind = "drill"
+brief = "Update every row of a table five times, measure how the indexes grew, and shrink them with `REINDEX CONCURRENTLY`."
+skills = ["bloat", "REINDEX"]
+
+[[quest]]
+id = "phone-book"
+title = "Phone Book Lookups"
+track = "index"
+kind = "quest"
+brief = "Build a phone book of five million generated people and serve lookup by number, prefix search on last name, and listing by city sorted by name, each in under ten milliseconds, with the fewest indexes you can."
+skills = ["index design"]
+
+[[quest]]
+id = "index-audit"
+title = "Index Audit"
+track = "index"
+kind = "quest"
+brief = "Collect the twenty most common queries of one of your applications, design the smallest set of indexes that serves them, and prove each with EXPLAIN before and after."
+skills = ["index design"]
+
+[[quest]]
+id = "explain-analyze"
+title = "EXPLAIN ANALYZE"
+track = "plan"
+kind = "drill"
+brief = "Run `EXPLAIN ANALYZE` on ten queries and mark every node where estimated and actual rows differ by more than ten times."
+skills = ["estimates"]
+
+[[quest]]
+id = "explain-buffers"
+title = "Buffers"
+track = "plan"
+kind = "drill"
+brief = "Use `EXPLAIN (ANALYZE, BUFFERS)` to see shared hits and reads, and show a query going from cold to warm cache."
+skills = ["buffers", "caching"]
+
+[[quest]]
+id = "seq-vs-index"
+title = "Why a Sequential Scan"
+track = "plan"
+kind = "drill"
+brief = "Find the selectivity at which the planner switches from an index scan to a sequential scan on one table, by changing the filter value step by step."
+skills = ["access paths"]
+
+[[quest]]
+id = "pg-stats"
+title = "Statistics"
+track = "plan"
+kind = "drill"
+brief = "Read `pg_stats` for a column: `n_distinct`, most common values and the histogram. Change the data heavily, run `ANALYZE`, and see the plan change."
+skills = ["ANALYZE", "pg_stats"]
+
+[[quest]]
+id = "sqlite-analyze"
+title = "SQLite Statistics"
+track = "plan"
+kind = "drill"
+brief = "Run `ANALYZE` in SQLite, read `sqlite_stat1`, and find a query whose plan changes because of it."
+skills = ["sqlite_stat1"]
+
+[[quest]]
+id = "join-algorithms-spotting"
+title = "Spotting Join Algorithms"
+track = "plan"
+kind = "drill"
+brief = "Write queries that produce a nested loop, a hash join and a merge join, and explain what about each query led the planner there."
+skills = ["join methods"]
+
+[[quest]]
+id = "plan-visualizer"
+title = "Reading Big Plans"
+track = "plan"
+kind = "drill"
+brief = "Paste a large plan into a visualizer such as explain.dalibo.com, find the most expensive node, and explain it in plain words."
+skills = ["plan reading"]
+
+[[quest]]
+id = "slow-query-log"
+title = "Finding Slow Queries"
+track = "plan"
+kind = "drill"
+brief = "Set `log_min_duration_statement`, run one of your applications for a while, and list its five slowest queries from the log."
+skills = ["logging"]
+
+[[quest]]
+id = "acid-demo"
+title = "ACID by Experiment"
+track = "txn"
+kind = "quest"
+brief = "Design one experiment per letter of ACID, including killing the server mid transaction for durability, and write up what each one proved."
+skills = ["ACID"]
+
+[[quest]]
+id = "non-repeatable-read"
+title = "Non Repeatable Reads"
+track = "txn"
+kind = "drill"
+brief = "Show a non repeatable read at `READ COMMITTED` with two sessions, then show the same steps at `REPEATABLE READ` reading a stable snapshot."
+skills = ["read committed"]
+
+[[quest]]
+id = "phantom-read"
+title = "Phantom Rows"
+track = "txn"
+kind = "drill"
+brief = "Count rows matching a filter twice in one `READ COMMITTED` transaction while another session inserts a match, and get two different counts."
+skills = ["phantoms"]
+
+[[quest]]
+id = "lost-update"
+title = "Lost Updates"
+track = "txn"
+kind = "drill"
+brief = "Lose an increment with two sessions doing read, add one, write. Fix it with an atomic `UPDATE ... SET n = n + 1` and explain why that works."
+skills = ["lost update"]
+
+[[quest]]
+id = "select-for-update"
+title = "SELECT FOR UPDATE"
+track = "txn"
+kind = "drill"
+brief = "Fix a read, check, write flow such as withdrawing money with `SELECT ... FOR UPDATE`, and show the second session waiting."
+skills = ["row locks"]
+
+[[quest]]
+id = "make-a-deadlock"
+title = "Make a Deadlock"
+track = "txn"
+kind = "drill"
+brief = "Create a deadlock between two sessions on purpose, read the error and the server log entry, and remove it by locking rows in a fixed order."
+skills = ["deadlocks"]
+
+[[quest]]
+id = "serialization-failure"
+title = "Serialization Failures"
+track = "txn"
+kind = "drill"
+brief = "Update the same row from two `REPEATABLE READ` transactions, get `could not serialize access`, and write the retry loop the application needs."
+skills = ["repeatable read"]
+
+[[quest]]
+id = "sqlite-wal-mode"
+title = "Journal Modes"
+track = "txn"
+kind = "drill"
+brief = "Compare SQLite's rollback journal and WAL modes: can readers read while a writer writes, and which files appear next to the database."
+skills = ["WAL", "rollback journal"]
+
+[[quest]]
+id = "blocking-sessions"
+title = "Who Is Blocking Whom"
+track = "txn"
+kind = "drill"
+brief = "Make three sessions block in a chain and identify the head of the chain with `pg_locks`, `pg_stat_activity` and `pg_blocking_pids`."
+skills = ["pg_locks"]
+
+[[quest]]
+id = "advisory-locks"
+title = "Advisory Locks"
+track = "txn"
+kind = "drill"
+brief = "Make sure only one copy of a nightly job runs at a time with `pg_try_advisory_lock`, and show that the lock is released when the session dies."
+skills = ["advisory locks"]
+
+[[quest]]
+id = "double-entry-ledger"
+title = "Double Entry Ledger"
+track = "txn"
+kind = "quest"
+brief = "Build a double entry ledger where every transfer writes balanced entries in one transaction, run thousands of concurrent transfers, and prove that all accounts still sum to zero."
+skills = ["invariants"]
+
+[[quest]]
+id = "seat-booking"
+title = "Seat Booking"
+track = "txn"
+kind = "quest"
+brief = "Build a seat booking service that never sells one seat twice, then hammer it with fifty concurrent clients and check the invariant afterwards."
+skills = ["concurrency"]
+
+[[quest]]
+id = "varint-codec"
+title = "SQLite Varints"
+track = "engine"
+kind = "drill"
+brief = "Implement SQLite's variable length integer encoding and decoding in Rust or another systems language, with round trip tests for every length from one to nine bytes."
+skills = ["varints"]
+
+[[quest]]
+id = "parse-sqlite-header"
+title = "Parse the Header"
+track = "engine"
+kind = "drill"
+brief = "Write a program that reads a SQLite file and prints every field of the 100 byte header with its meaning, matching `PRAGMA` output."
+skills = ["binary parsing"]
+
+[[quest]]
+id = "btree-page-header"
+title = "B-tree Page Headers"
+track = "engine"
+kind = "drill"
+brief = "Extend your parser to read the page header of any page, print its type (interior or leaf, table or index), its cell count and its cell pointer array."
+skills = ["page layout"]
+
+[[quest]]
+id = "record-format"
+title = "The Record Format"
+track = "engine"
+kind = "quest"
+brief = "Decode the cells of a leaf table page into rows by parsing the record header and serial types, and print them like `SELECT *` would."
+skills = ["serial types"]
+
+[[quest]]
+id = "read-sqlite-schema"
+title = "Read sqlite_schema Yourself"
+track = "engine"
+kind = "quest"
+brief = "Without any SQLite library, print the name, type and SQL of every table and index in a database whose schema fits on page 1, and compare with `.schema`."
+skills = ["file format"]
+
+[[quest]]
+id = "page-file"
+title = "A File of Pages"
+track = "engine"
+kind = "quest"
+brief = "Build a file of fixed 4 KB pages with a header page, an allocate and free list, and read and write by page number, with tests that reopen the file."
+skills = ["paging"]
+
+[[quest]]
+id = "slotted-page"
+title = "Slotted Pages"
+track = "engine"
+kind = "quest"
+brief = "Implement a slotted page that stores variable length records with insert, delete, update and compaction, and fuzz it against an in memory model."
+skills = ["slotted pages"]
+
+[[quest]]
+id = "pageinspect"
+title = "Inside a Heap Page"
+track = "engine"
+kind = "drill"
+brief = "Use the `pageinspect` extension to list the line pointers and tuple headers of a table page, then update a row and find its old and new versions with their `xmin` and `xmax`."
+skills = ["pageinspect"]
+
+[[quest]]
+id = "views"
+title = "Views"
+track = "prog"
+kind = "drill"
+brief = "Create views for common reports, query them like tables, and update a base table through a simple updatable view."
+skills = ["views"]
+
+[[quest]]
+id = "sql-functions"
+title = "SQL Functions"
+track = "prog"
+kind = "drill"
+brief = "Write SQL language functions for a tax calculation and a slug from a title, and mark them `IMMUTABLE` or `STABLE` correctly."
+skills = ["functions"]
+
+[[quest]]
+id = "plpgsql-first"
+title = "PL/pgSQL"
+track = "prog"
+kind = "drill"
+brief = "Write a PL/pgSQL function with variables, IF, a loop and `RAISE NOTICE` that computes a shipping cost from rules stored in a table."
+skills = ["PL/pgSQL"]
+
+[[quest]]
+id = "trigger-updated-at"
+title = "updated_at Trigger"
+track = "prog"
+kind = "drill"
+brief = "Keep an `updated_at` column correct with a `BEFORE UPDATE` trigger, and test that application code cannot forget it."
+skills = ["triggers"]
+
+[[quest]]
+id = "sqlite-triggers"
+title = "Triggers in SQLite"
+track = "prog"
+kind = "drill"
+brief = "Maintain a per category product count with SQLite triggers on insert, update and delete, and verify it against a COUNT query after random changes."
+skills = ["SQLite triggers"]
+
+[[quest]]
+id = "generated-columns"
+title = "Generated Columns"
+track = "prog"
+kind = "drill"
+brief = "Add stored generated columns for a full name and a total with tax in PostgreSQL and SQLite, and show you cannot write to them."
+skills = ["generated columns"]
+
+[[quest]]
+id = "domains"
+title = "Domain Types"
+track = "prog"
+kind = "drill"
+brief = "Create domains for email, positive money and percentages with their checks, and use them in three tables."
+skills = ["domains"]
+
+[[quest]]
+id = "audit-trigger"
+title = "Audit Log Trigger"
+track = "prog"
+kind = "quest"
+brief = "Write one generic trigger function that records who changed what in any table it is attached to, storing old and new rows as JSON, and attach it to three tables."
+skills = ["triggers", "JSON"]
+
+[[quest]]
+id = "transactions-in-code"
+title = "Transactions in Code"
+track = "app"
+kind = "drill"
+brief = "Implement a money transfer with your driver's transaction API so any error, including a panic or exception, rolls back."
+skills = ["transactions"]
+
+[[quest]]
+id = "n-plus-one"
+title = "N plus One"
+track = "app"
+kind = "drill"
+brief = "Write a page that loads twenty posts and then each post's author in a loop, count the queries, and fix it with one join or one `IN` query."
+skills = ["N+1 queries"]
+
+[[quest]]
+id = "connection-pool"
+title = "Connection Pools"
+track = "app"
+kind = "quest"
+brief = "Serve 200 concurrent requests with no pool, then with a pool of 5, 20 and 100 connections, and plot throughput and latency."
+skills = ["pooling"]
+
+[[quest]]
+id = "sql-in-files"
+title = "Queries in .sql Files"
+track = "app"
+kind = "drill"
+brief = "Move every query of an application into `.sql` files embedded at build time, such as with `include_str!`, and keep one place to review them."
+skills = ["code organization"]
+
+[[quest]]
+id = "checked-queries"
+title = "Checked Queries"
+track = "app"
+kind = "drill"
+brief = "Use compile time checked queries (`sqlx::query!` or a generator like sqlc) so a renamed column breaks the build instead of production."
+skills = ["type safety"]
+
+[[quest]]
+id = "migration-tool"
+title = "Migration Tools"
+track = "app"
+kind = "drill"
+brief = "Manage a schema with a migration tool such as `sqlx migrate`, refinery or dbmate, and show what happens when two developers add migrations at once."
+skills = ["migrations"]
+
+[[quest]]
+id = "upsert-import"
+title = "Idempotent Import"
+track = "app"
+kind = "drill"
+brief = "Write an importer that can run twice on the same file without duplicates, using a natural key and `ON CONFLICT`."
+skills = ["ON CONFLICT"]
+
+[[quest]]
+id = "retry-on-conflict"
+title = "Retry Loops"
+track = "app"
+kind = "drill"
+brief = "Wrap a serializable transaction in a retry loop with backoff that retries only on serialization failures and deadlocks, and test it under contention."
+skills = ["SQLSTATE 40001"]
+
+[[quest]]
+id = "db-integration-tests"
+title = "Tests Against a Real Database"
+track = "app"
+kind = "quest"
+brief = "Run your application's tests against a real throwaway PostgreSQL, isolating each test with a rolled back transaction or a template database, in under ten seconds total."
+skills = ["testing"]
+
+[[quest]]
+id = "mini-sql-client"
+title = "Your Own SQL Client"
+track = "app"
+kind = "quest"
+brief = "Build a small command line SQL client that connects to SQLite or PostgreSQL from a URL, runs statements from a prompt or a file, prints aligned result tables, and reports errors with their SQLSTATE."
+skills = ["drivers", "CLI"]
+
+[[quest]]
+id = "url-shortener"
+title = "URL Shortener"
+track = "app"
+kind = "quest"
+brief = "Build an HTTP URL shortener on PostgreSQL with unique codes, expiry, and click counts that stay correct under concurrent clicks."
+skills = ["web service"]
+
+[[quest]]
+id = "habit-tracker"
+title = "Habit Tracker"
+track = "app"
+kind = "quest"
+brief = "Build a habit tracker on SQLite where current and longest streaks are computed in SQL, not in application loops."
+skills = ["SQL in apps"]
+
+[[quest]]
+id = "dump-formats"
+title = "pg_dump Formats"
+track = "ops"
+kind = "drill"
+brief = "Dump in custom and directory formats, restore a single table with `pg_restore -t`, and restore in parallel with `-j`."
+skills = ["pg_restore"]
+
+[[quest]]
+id = "dump-globals"
+title = "Roles and Globals"
+track = "ops"
+kind = "drill"
+brief = "Show that `pg_dump` does not save roles, then back them up with `pg_dumpall --globals-only` and restore into a clean server."
+skills = ["pg_dumpall"]
+
+[[quest]]
+id = "vacuum-intro"
+title = "Dead Tuples and VACUUM"
+track = "ops"
+kind = "drill"
+brief = "Update a table heavily, watch `n_dead_tup` grow in `pg_stat_user_tables`, run `VACUUM`, and find when autovacuum last ran."
+skills = ["VACUUM", "autovacuum"]
+
+[[quest]]
+id = "table-sizes"
+title = "Where Did the Space Go"
+track = "ops"
+kind = "drill"
+brief = "Write a query that lists the twenty largest tables with their table, index and TOAST sizes, and keep it in your toolbox."
+skills = ["sizes"]
+
+[[quest]]
+id = "pg-stat-statements"
+title = "pg_stat_statements"
+track = "ops"
+kind = "drill"
+brief = "Enable `pg_stat_statements`, run a workload, and list the top queries by total time, by calls and by mean time."
+skills = ["query statistics"]
+
+[[quest]]
+id = "memory-settings"
+title = "Memory Settings"
+track = "ops"
+kind = "drill"
+brief = "Set `shared_buffers`, `work_mem`, `maintenance_work_mem` and `effective_cache_size` for your machine, and justify every value in a comment."
+skills = ["tuning"]
+
+[[quest]]
+id = "sqlite-pragmas"
+title = "A Standard Pragma Set"
+track = "ops"
+kind = "drill"
+brief = "Choose the pragmas every connection of your SQLite applications sets (`journal_mode`, `synchronous`, `foreign_keys`, `busy_timeout` and more) and explain each."
+skills = ["SQLite pragmas"]
+
+[[quest]]
+id = "minor-upgrade"
+title = "Minor Upgrades"
+track = "ops"
+kind = "drill"
+brief = "Upgrade PostgreSQL by one minor version, read the release notes first, and list what you checked before and after."
+skills = ["upgrades"]
+
+[[quest]]
+id = "log-analysis"
+title = "Log Analysis"
+track = "ops"
+kind = "drill"
+brief = "Turn on useful logging settings, run a workload for an hour, and read the pgBadger report for slow queries, locks and errors."
+skills = ["pgBadger"]
+
+[[quest]]
+id = "nightly-backups"
+title = "Nightly Backups"
+track = "ops"
+kind = "quest"
+brief = "Schedule nightly `pg_dump` backups with rotation (seven daily, four weekly), checksums, and an alert when a backup is missing or too small."
+skills = ["automation"]
+
+[[quest]]
+id = "restore-drill"
+title = "Restore Drill"
+track = "ops"
+kind = "quest"
+brief = "Write and run a restore runbook: restore last night's backup into a fresh server, run checks against production counts, and record how long it took."
+skills = ["disaster recovery"]
+
+[[quest]]
+id = "public-schema"
+title = "Lock Down public"
+track = "sec"
+kind = "drill"
+brief = "Revoke `CREATE` on the `public` schema from everyone, give each application its own schema, and set its `search_path`."
+skills = ["schemas"]
+
+[[quest]]
+id = "default-privileges"
+title = "Default Privileges"
+track = "sec"
+kind = "drill"
+brief = "Make a read only role automatically able to read tables created in the future with `ALTER DEFAULT PRIVILEGES`, and prove it with a new table."
+skills = ["ALTER DEFAULT PRIVILEGES"]
+
+[[quest]]
+id = "group-roles"
+title = "Group Roles"
+track = "sec"
+kind = "drill"
+brief = "Create `readonly`, `readwrite` and `migrator` group roles and login roles that inherit from them, and test what each login may do."
+skills = ["role hierarchy"]
+
+[[quest]]
+id = "column-privileges"
+title = "Column Privileges"
+track = "sec"
+kind = "drill"
+brief = "Let a support role read users' names and emails but not their phone numbers or birth dates, using column level grants."
+skills = ["column grants"]
+
+[[quest]]
+id = "object-ownership"
+title = "Ownership"
+track = "sec"
+kind = "drill"
+brief = "Show what an object's owner can do that a role with every grant cannot, and move ownership with `REASSIGN OWNED` before dropping a role."
+skills = ["owners"]
+
+[[quest]]
+id = "password-storage"
+title = "Storing Passwords"
+track = "sec"
+kind = "drill"
+brief = "Store user passwords in your application with Argon2id or bcrypt, never reversible, and show what a leaked table reveals with each approach."
+skills = ["password hashing"]
+
+[[quest]]
+id = "app-role-limits"
+title = "What the App Cannot Do"
+track = "sec"
+kind = "drill"
+brief = "Run your application as a role that cannot create, alter or drop tables, keep migrations on a separate role, and write a test that checks this."
+skills = ["least privilege"]
+
+[[quest]]
+id = "injection-tests"
+title = "Injection Test Suite"
+track = "sec"
+kind = "quest"
+brief = "Write tests that send hostile strings (quotes, comments, semicolons, Unicode tricks) through every input of one of your applications and assert they are stored and returned unchanged."
+skills = ["defensive testing"]
+
+[[quest]]
+id = "parquet-intro"
+title = "Parquet"
+track = "olap"
+kind = "drill"
+brief = "Convert a large CSV to Parquet with DuckDB `COPY`, compare file sizes, and time the same query against both."
+skills = ["Parquet"]
+
+[[quest]]
+id = "query-many-files"
+title = "Folders of Files"
+track = "olap"
+kind = "drill"
+brief = "Query a folder of monthly CSV or Parquet files with one glob pattern, and add the source file name as a column."
+skills = ["globbing"]
+
+[[quest]]
+id = "duckdb-attach"
+title = "Attach Other Databases"
+track = "olap"
+kind = "drill"
+brief = "Attach a PostgreSQL database and a SQLite file to DuckDB and join tables from both in one query."
+skills = ["attach"]
+
+[[quest]]
+id = "rollup-cube"
+title = "ROLLUP and CUBE"
+track = "olap"
+kind = "drill"
+brief = "Produce sales subtotals per year, per year and region, and a grand total in one query with `ROLLUP`, then all combinations with `CUBE`."
+skills = ["grouping sets"]
+
+[[quest]]
+id = "pivot-unpivot"
+title = "PIVOT and UNPIVOT"
+track = "olap"
+kind = "drill"
+brief = "Turn monthly rows into one column per month with DuckDB's `PIVOT`, and back again with `UNPIVOT`."
+skills = ["pivot"]
+
+[[quest]]
+id = "time-buckets"
+title = "Time Buckets"
+track = "olap"
+kind = "drill"
+brief = "Count trips per hour, per weekday and per hour of the week from a public taxi trips dataset."
+skills = ["time series"]
+
+[[quest]]
+id = "duckdb-from-code"
+title = "DuckDB from Code"
+track = "olap"
+kind = "drill"
+brief = "Embed DuckDB in a program, run an aggregation over a Parquet file and read the result into structs."
+skills = ["embedded analytics"]
+
+[[quest]]
+id = "city-report"
+title = "City Open Data Report"
+track = "olap"
+kind = "quest"
+brief = "Pick an open dataset from your city or a large public one, and produce a report of ten analytical queries with DuckDB, exported as Markdown tables."
+skills = ["analytics"]
+
+[[quest]]
+id = "d-boss-bookshop"
+title = "BOSS: The Bookshop"
+track = "model"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from D-Rank."
+brief = "Build the database behind an online bookshop: a normalized schema with every constraint the rules allow, versioned migrations, seed data, an index set proven with EXPLAIN, a checkout that cannot oversell under concurrent load, an audit trigger, sales reports with window functions, separate roles for the app and for reporting, and a tested backup and restore."
 skills = ["everything from D-Rank"]
