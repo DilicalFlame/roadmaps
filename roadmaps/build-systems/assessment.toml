@@ -1,0 +1,962 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+
+[[question]]
+track = "make"
+gate = "E"
+prompt = "By default, what must every recipe line in a Makefile start with?"
+options = ["Four spaces", "A tab character", "A colon", "An @ sign"]
+answer = 2
+explain = "Recipe lines start with a tab unless .RECIPEPREFIX changes it."
+
+[[question]]
+track = "make"
+gate = "E"
+prompt = "In the recipe of the rule `app: main.o util.o`, what does `$^` expand to?"
+options = ["app", "main.o", "main.o util.o", "Only the prerequisites newer than app"]
+answer = 3
+explain = "`$^` is every prerequisite; `$<` is the first one and `$?` the newer ones."
+
+[[question]]
+track = "make"
+gate = "D"
+prompt = "What does running `make` print?"
+code = '''
+A = one
+B := $(A)
+C = $(A)
+A = two
+all:
+	@echo $(B) $(C)
+'''
+options = ["one one", "one two", "two two", "two one"]
+answer = 2
+explain = "`:=` expands at once and keeps \"one\"; `=` expands when used, after A became \"two\"."
+
+[[question]]
+track = "make"
+gate = "D"
+prompt = "A recipe writes half of out.txt and then fails. Without .DELETE_ON_ERROR, what does the next `make` do?"
+options = ["Rebuilds out.txt because the last run failed", "Treats the truncated out.txt as up to date if it is newer than its prerequisites", "Deletes out.txt before doing anything", "Refuses to run until `make clean`"]
+answer = 2
+explain = "Make only compares timestamps, and the partial file is newer than its inputs."
+
+[[question]]
+track = "make"
+gate = "C"
+prompt = "Why should a recipe that runs a sub make call `$(MAKE)` instead of `make`?"
+options = ["The sub make then shares the jobserver and receives options such as -j and -n through MAKEFLAGS", "It forces the sub make to run serially", "It makes the sub make ignore errors", "It is only a shorter spelling of the same thing"]
+answer = 1
+explain = "`$(MAKE)` marks the line as recursive, so the jobserver and flags are passed on and it even runs under -n."
+
+[[question]]
+track = "make"
+gate = "C"
+prompt = "Which rule tells GNU Make 4.3 or later that one run of the recipe produces both parser.c and parser.h?"
+options = ["`parser.c parser.h: parser.y`", "`parser.c: parser.h parser.y`", "`parser.c parser.h &: parser.y`", "`.PHONY: parser.c parser.h`"]
+answer = 3
+explain = "`&:` declares a grouped target; the plain form is two independent targets whose recipe may run twice under -j."
+
+[[question]]
+track = "make"
+gate = "B"
+prompt = "When does make expand the right side of `X := $(shell date)` compared with a recipe line `echo $(Y)`?"
+options = ["Both when the target is built", "Both while reading the Makefile", "X when first used, the recipe while reading the Makefile", "X while reading the Makefile, the recipe just before the target is built"]
+answer = 4
+explain = "Immediate assignments expand in the read phase; recipes are expanded right before they run."
+
+[[question]]
+track = "make"
+gate = "B"
+prompt = "What does `autoreconf -i` produce from configure.ac and Makefile.am?"
+options = ["A finished Makefile", "The configure script and Makefile.in templates", "A compiled program", "A CMakeLists.txt"]
+answer = 2
+explain = "autoconf and automake write configure and Makefile.in; running configure then writes the Makefile."
+
+[[question]]
+track = "make"
+gate = "A"
+prompt = "Kbuild lists objects with `obj-$(CONFIG_FOO) += foo.o`. Why does this work?"
+options = ["CONFIG_FOO is 1 or 0 and make multiplies", "CONFIG_FOO is y, m or unset, so the object lands in obj-y, obj-m or an unused obj- list", "CONFIG_FOO holds the path of foo.c", "Kbuild preprocesses the Makefile with cpp"]
+answer = 2
+explain = "The variable value becomes part of the list name, and only obj-y and obj-m are used."
+
+[[question]]
+track = "make"
+gate = "A"
+prompt = "A large Makefile build passes with -j but fails under `--shuffle`. What is the most likely cause?"
+options = ["A bug in GNU Make's shuffle mode", "Too many parallel jobs for the machine", "A missing prerequisite that the usual order happened to hide", "A target that is wrongly marked .PHONY"]
+answer = 3
+explain = "Shuffle randomizes prerequisite order to expose dependencies that were never declared."
+
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+false && echo A || echo B
+'''
+options = ["A", "B", "A then B", "Nothing"]
+answer = 2
+explain = "false fails, so `echo A` is skipped and the `||` branch runs."
+
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "You type `X=1` without export, then run a script that prints $X. What does the script print?"
+options = ["1", "An empty line", "X", "An error about an unbound variable"]
+answer = 2
+explain = "Unexported shell variables are not passed to child processes."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "With `set -e` but without pipefail, what happens on the line `false | true`?"
+options = ["Status 1, the script stops", "Status 1, the script continues", "Status 0, the script stops", "Status 0, the script continues"]
+answer = 4
+explain = "A pipeline's status is its last command's unless pipefail is set."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "Why do build scripts often set LC_ALL=C?"
+options = ["To force UTF-8 handling everywhere", "To get byte order sorting and stable tool output regardless of the user's locale", "To make glob matching case insensitive", "To enable colored compiler output"]
+answer = 2
+explain = "Locales change sort order and messages; the C locale makes output deterministic."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "A process is killed by SIGKILL. What does bash report in `$?`?"
+options = ["9", "1", "137", "255"]
+answer = 3
+explain = "A process killed by a signal reports 128 plus the signal number."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "Which getconf variable gives the maximum combined size of arguments and environment for exec?"
+options = ["OPEN_MAX", "PATH_MAX", "LINE_MAX", "ARG_MAX"]
+answer = 4
+explain = "Exceeding ARG_MAX gives \"argument list too long\", fixed with response files."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "How does GNU Make 4.4 on Linux advertise its jobserver to child tools by default?"
+options = ["An environment variable JOBS=N", "`--jobserver-auth=fifo:PATH` inside MAKEFLAGS", "A socket named .jobserver in the working directory", "A shared memory segment named after its PID"]
+answer = 2
+explain = "Make 4.4 defaults to a named FIFO and passes its path through MAKEFLAGS."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "On POSIX, how should a build runner make sure every child and grandchild of a command dies on cancel?"
+options = ["Kill the direct child and wait", "Close the child's stdin", "Start the command in its own process group and signal the whole group", "Lower the child's priority with nice"]
+answer = 3
+explain = "Signalling the negative process group ID reaches every process in the group."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "What cost do Bazel persistent workers mainly remove?"
+options = ["Network latency to the remote cache", "Starting and warming up a tool process, such as a JVM, for every action", "Disk space used by outputs", "Time to compute input hashes"]
+answer = 2
+explain = "Workers keep a warm process alive and send it many requests."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "Which Linux feature lets an unprivileged runner give a build command its own view of the filesystem?"
+options = ["cgroups alone", "chroot as a normal user", "setuid helper binaries", "User and mount namespaces"]
+answer = 4
+explain = "User namespaces allow unprivileged mount namespaces; cgroups only limit resources."
+
+[[question]]
+track = "toolchain"
+gate = "E"
+prompt = "Which gcc flag compiles and assembles a source file into an object file without linking?"
+options = ["-E", "-S", "-c", "-o"]
+answer = 3
+explain = "-E stops after preprocessing, -S after compiling to assembly, -c after assembling."
+
+[[question]]
+track = "toolchain"
+gate = "E"
+prompt = "A build fails with \"undefined reference to `parse'\". What is missing?"
+options = ["A header that declares parse", "An include path", "The object file or library that defines parse", "The -Wall flag"]
+answer = 3
+explain = "Undefined references are link errors: no linked object provides the symbol."
+
+[[question]]
+track = "toolchain"
+gate = "D"
+prompt = "libb.a calls a function from liba.a. Which link line works with GNU ld?"
+options = ["`cc main.o -la -lb`", "`cc main.o -lb -la`", "`cc -la -lb main.o`", "Any order works for static libraries"]
+answer = 2
+explain = "Archives are scanned left to right and only members that resolve symbols needed so far are pulled in."
+
+[[question]]
+track = "toolchain"
+gate = "D"
+prompt = "A program links against libgreet.so whose SONAME is libgreet.so.1. What name does the program record as needed?"
+options = ["libgreet.so", "libgreet.so.1", "libgreet.so.1.2.0", "The library's absolute path"]
+answer = 2
+explain = "DT_NEEDED stores the SONAME, so compatible updates can replace the file underneath."
+
+[[question]]
+track = "toolchain"
+gate = "C"
+prompt = "What does a linker version script mainly control?"
+options = ["Which compiler versions may link the library", "Which symbols a shared library exports, and their version tags", "The C++ standard used", "The order of object files on the link line"]
+answer = 2
+explain = "Version scripts set global and local symbols and attach version nodes."
+
+[[question]]
+track = "toolchain"
+gate = "C"
+prompt = "Which option makes gcc or clang print the subcommands it would run, without running them?"
+options = ["-v", "-###", "-E", "--dry-run"]
+answer = 2
+explain = "`-###` only prints; -v prints and also runs them."
+
+[[question]]
+track = "toolchain"
+gate = "B"
+prompt = "How is a call from a PIC shared library to an external function usually routed on x86-64 Linux?"
+options = ["Directly to an address patched into the code at load time", "Through a PLT stub that jumps via an address in the GOT", "Through a vtable", "Through the dynamic loader on every call"]
+answer = 2
+explain = "The loader fills GOT entries lazily or at startup, so code pages stay shared."
+
+[[question]]
+track = "toolchain"
+gate = "B"
+prompt = "What does setting LD_BIND_NOW=1 change?"
+options = ["The program is linked statically", "The loader resolves all symbols at startup instead of lazily", "ASLR is disabled", "libc is preloaded before other libraries"]
+answer = 2
+explain = "It turns off lazy binding, like linking with -z now."
+
+[[question]]
+track = "toolchain"
+gate = "A"
+prompt = "debuginfod serves debug info for a stripped binary keyed by what?"
+options = ["The file name", "The SONAME", "The GNU build ID", "The file's modification time"]
+answer = 3
+explain = "The build ID note uniquely identifies a build, so symbols can be fetched for it."
+
+[[question]]
+track = "toolchain"
+gate = "A"
+prompt = "What does BOLT take as input?"
+options = ["Source files before compiling", "LLVM IR during LTO", "Object files before linking", "A linked binary and a profile, whose code layout it rewrites"]
+answer = 4
+explain = "BOLT is a post link optimizer that reorders functions and blocks using profiles."
+
+[[question]]
+track = "cmake"
+gate = "E"
+prompt = "Which commands configure and then build a CMake project into a folder named build?"
+options = ["`cmake build` then `make`", "`cmake -S . -B build` then `cmake --build build`", "`cmake --build .` then `cmake -B build`", "`cmake --install build` then `cmake --build build`"]
+answer = 2
+explain = "-S and -B name the source and build folders; `cmake --build` drives whichever generator was used."
+
+[[question]]
+track = "cmake"
+gate = "E"
+prompt = "util has `target_include_directories(util PUBLIC include)`. With `target_link_libraries(app PRIVATE util)`, does app compile with util's include folder?"
+options = ["No, PRIVATE blocks it", "Yes, util's PUBLIC usage requirements reach whatever links to it", "Only in Debug builds", "Only if app also calls include_directories"]
+answer = 2
+explain = "PRIVATE on app's side only controls what app passes on to its own consumers."
+
+[[question]]
+track = "cmake"
+gate = "D"
+prompt = "You configured once with `-DOPT=ON`, then added `set(OPT OFF CACHE BOOL \"\")` to CMakeLists.txt. What is OPT after reconfiguring?"
+options = ["OFF", "ON", "Empty", "Configure fails"]
+answer = 2
+explain = "set(... CACHE) without FORCE never overwrites an existing cache entry."
+
+[[question]]
+track = "cmake"
+gate = "D"
+prompt = "What does `$<$<CONFIG:Debug>:DEBUG_LOG>` evaluate to in a Release build?"
+options = ["DEBUG_LOG", "0", "An empty string", "A configure error"]
+answer = 3
+explain = "The outer expression yields its content only when the condition is 1."
+
+[[question]]
+track = "cmake"
+gate = "C"
+prompt = "Why wrap include paths of an exported library in `$<BUILD_INTERFACE:...>` and `$<INSTALL_INTERFACE:...>`?"
+options = ["To speed up the build", "So the build tree path is used while building and a relative install path is written into the exported package", "To support several compilers", "To enable C++ modules"]
+answer = 2
+explain = "Exported targets must not carry absolute source tree paths."
+
+[[question]]
+track = "cmake"
+gate = "C"
+prompt = "How can a library's CMakeLists.txt tell that it was pulled in with FetchContent rather than built on its own?"
+options = ["CMAKE_PROJECT_NAME is empty", "CMAKE_SOURCE_DIR equals its own folder", "PROJECT_IS_TOP_LEVEL is false", "It cannot tell"]
+answer = 3
+explain = "PROJECT_IS_TOP_LEVEL is true only for the top level project() call."
+
+[[question]]
+track = "cmake"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+set(x "a;b")
+message(${x})
+message("${x}")
+'''
+options = ["`ab`, then `a;b`", "`a;b` twice", "`a b`, then `a;b`", "`ab` twice"]
+answer = 1
+explain = "Unquoted, the list splits into two arguments that message joins with nothing; quoted, it stays one string."
+
+[[question]]
+track = "cmake"
+gate = "B"
+prompt = "With the Ninja generator, how does CMake find the dependencies between C++ module sources?"
+options = ["It parses import lines at configure time", "The user lists them in order", "A scan step writes P1689 files that are collated into dyndep files read by ninja", "It compiles every file twice"]
+answer = 3
+explain = "Module dependencies are discovered at build time through scanning and dyndep."
+
+[[question]]
+track = "cmake"
+gate = "A"
+prompt = "How does a tool use CMake's file API?"
+options = ["It links a C library from CMake", "It parses CMakeCache.txt", "It connects to a port opened by cmake", "It writes query files under .cmake/api/v1/query in the build tree and reads the JSON replies after configure"]
+answer = 4
+explain = "Queries are files; replies appear under .cmake/api/v1/reply after the next configure."
+
+[[question]]
+track = "cmake"
+gate = "A"
+prompt = "What does a dependency provider set with cmake_language(SET_DEPENDENCY_PROVIDER) intercept?"
+options = ["find_package and FetchContent_MakeAvailable calls", "add_subdirectory calls", "target_link_libraries calls", "install calls"]
+answer = 1
+explain = "Providers get the first chance to satisfy find_package and FetchContent_MakeAvailable."
+
+[[question]]
+track = "polyglot"
+gate = "E"
+prompt = "With the rule `%.html: %.md` and the recipe `pandoc $< -o $@`, what runs for `make docs/intro.html`?"
+options = ["`pandoc docs/intro.md -o docs/intro.html`", "`pandoc intro.md -o intro.html`", "`pandoc %.md -o %.html`", "`pandoc docs/intro.html -o docs/intro.md`"]
+answer = 1
+explain = "The stem docs/intro fills both sides; `$<` is the source and `$@` the target."
+
+[[question]]
+track = "polyglot"
+gate = "E"
+prompt = "How do you run a CMake script file tools.cmake without any project?"
+options = ["`cmake tools.cmake`", "`cmake --script tools.cmake`", "`cmake -P tools.cmake`", "`cmake -S tools.cmake`"]
+answer = 3
+explain = "-P runs CMake in script mode with no configure step."
+
+[[question]]
+track = "polyglot"
+gate = "D"
+prompt = "Why give a Make rule that creates a Python venv a stamp file target such as venv/.stamp instead of the venv folder?"
+options = ["Folders can never be targets", "pip requires a stamp file", "A folder's mtime changes when entries inside change, so the rule reruns or is skipped at the wrong times", "Stamp files are faster to write"]
+answer = 3
+explain = "Directory timestamps track their entries, not the completion of the setup step."
+
+[[question]]
+track = "polyglot"
+gate = "D"
+prompt = "How does CMake order the compilation of Fortran sources that use modules?"
+options = ["Alphabetically", "It scans sources for module definitions and uses, and builds providers first", "The user must list them in order", "It compiles each file twice"]
+answer = 2
+explain = "CMake has scanned Fortran module dependencies for a long time; C++ modules reuse the idea."
+
+[[question]]
+track = "polyglot"
+gate = "C"
+prompt = "What does Corrosion do in a CMake project?"
+options = ["Translates Rust into C", "Imports Cargo crates as CMake targets by driving cargo", "Runs only Rust tests", "Replaces CMake with Cargo"]
+answer = 2
+explain = "Corrosion turns crates into imported targets that C and C++ code can link."
+
+[[question]]
+track = "polyglot"
+gate = "C"
+prompt = "What does AUTOMOC do for a Qt target?"
+options = ["Downloads Qt", "Translates UI strings", "Runs moc on files that use Q_OBJECT and compiles its output into the target", "Packages the application"]
+answer = 3
+explain = "AUTOMOC scans sources and headers and runs moc where needed at build time."
+
+[[question]]
+track = "polyglot"
+gate = "B"
+prompt = "In Gradle, what plays the role of a Make target with prerequisites?"
+options = ["A plugin", "A repository", "A configuration", "A task with declared inputs, outputs and dependencies"]
+answer = 4
+explain = "Gradle tasks with declared inputs and outputs are skipped when up to date."
+
+[[question]]
+track = "polyglot"
+gate = "B"
+prompt = "Why are embedded timestamps and random IDs a problem in generated documents?"
+options = ["They make the files larger", "Every build differs, which breaks reproducibility and caching", "They break hyperlinks", "PDF viewers reject them"]
+answer = 2
+explain = "Identical inputs must give identical outputs for caches and verification to work."
+
+[[question]]
+track = "polyglot"
+gate = "A"
+prompt = "What does cibuildwheel automate?"
+options = ["Writing C extensions", "Publishing to conda-forge", "Building and testing Python wheels across platforms and Python versions in CI, including manylinux images", "Converting setup.py to CMake"]
+answer = 3
+explain = "It runs the wheel build in the right containers and environments for each target."
+
+[[question]]
+track = "polyglot"
+gate = "A"
+prompt = "In a data pipeline run like a build system, what makes a step's cache key correct?"
+options = ["The step's name", "Hashes of its code, parameters and input data", "The time it last ran", "The size of its outputs"]
+answer = 2
+explain = "A step must rerun exactly when anything that affects its result changes."
+
+[[question]]
+track = "test"
+gate = "D"
+prompt = "Which call must appear in CMake before `ctest` finds tests from add_test?"
+options = ["enable_testing() or include(CTest)", "find_package(CTest)", "add_subdirectory(tests)", "project(... TESTING)"]
+answer = 1
+explain = "enable_testing writes the CTestTestfile.cmake files; include(CTest) calls it."
+
+[[question]]
+track = "test"
+gate = "D"
+prompt = "Which ctest option prints the output of failing tests only?"
+options = ["--verbose-errors", "-L", "--print-failures", "--output-on-failure"]
+answer = 4
+explain = "-V shows all output; --output-on-failure shows it for failures only."
+
+[[question]]
+track = "test"
+gate = "C"
+prompt = "What do FIXTURES_SETUP and FIXTURES_REQUIRED do in CTest?"
+options = ["Install test data", "Run a setup test before the tests that require the fixture, with a matching cleanup after them", "Mark tests as flaky", "Run tests in a container"]
+answer = 2
+explain = "Requiring a fixture also pulls its setup and cleanup tests into a filtered run."
+
+[[question]]
+track = "test"
+gate = "C"
+prompt = "Which GCC flag enables gcov style coverage instrumentation?"
+options = ["-fsanitize=coverage", "-pg", "--coverage", "-fprofile-use"]
+answer = 3
+explain = "--coverage means -fprofile-arcs -ftest-coverage when compiling and -lgcov when linking."
+
+[[question]]
+track = "test"
+gate = "B"
+prompt = "What does mutation testing measure?"
+options = ["Line coverage", "Whether tests fail when small changes are injected into the code", "Test run time", "Memory leaks"]
+answer = 2
+explain = "A surviving mutant shows behavior that no test checks."
+
+[[question]]
+track = "test"
+gate = "B"
+prompt = "Why must dependencies also be instrumented when using MemorySanitizer?"
+options = ["For speed", "MSan reports false positives for memory initialized by uninstrumented code", "Linking fails otherwise", "To get coverage numbers"]
+answer = 2
+explain = "MSan tracks initialization only through instrumented code."
+
+[[question]]
+track = "test"
+gate = "A"
+prompt = "What is the main risk of selecting tests with coverage data from an older commit?"
+options = ["Too many tests run", "Tests become slower", "New code paths are missing from the map, so affected tests may be skipped", "Coverage files grow too large"]
+answer = 3
+explain = "Stale maps miss new relations between code and tests."
+
+[[question]]
+track = "test"
+gate = "A"
+prompt = "What does OSS-Fuzz need from a project?"
+options = ["A Dockerfile and build.sh that build fuzz targets with the compiler and flags it provides", "A CMake preset named fuzz", "A Bazel build", "A paid account"]
+answer = 1
+explain = "OSS-Fuzz builds projects in its own images using CC, CXX and the sanitizer flags it sets."
+
+[[question]]
+track = "package"
+gate = "D"
+prompt = "What does DESTDIR do during `make install` or `cmake --install`?"
+options = ["Changes the prefix compiled into the program", "Prepends a staging folder to every install path without changing the configured prefix", "Sets the build folder", "Selects an install component"]
+answer = 2
+explain = "Packagers stage into DESTDIR while files still expect the final prefix."
+
+[[question]]
+track = "package"
+gate = "D"
+prompt = "Which CMake module defines CMAKE_INSTALL_LIBDIR and similar variables?"
+options = ["CPack", "CMakePackageConfigHelpers", "GNUInstallDirs", "InstallRequiredSystemLibraries"]
+answer = 3
+explain = "GNUInstallDirs gives standard, platform aware install directories."
+
+[[question]]
+track = "package"
+gate = "C"
+prompt = "A consumer calls `find_package(Foo 2.3)`. Foo is 2.5 and its version file uses SameMajorVersion. Is it accepted?"
+options = ["No, versions must match exactly", "Yes, same major version and not older than requested", "No, because 2.5 is newer", "Only with EXACT"]
+answer = 2
+explain = "SameMajorVersion accepts any equal or newer version with the same major number."
+
+[[question]]
+track = "package"
+gate = "C"
+prompt = "Why use find_dependency instead of find_package inside a Config.cmake file?"
+options = ["It forwards QUIET and REQUIRED and makes the package report not found when the dependency is missing", "It downloads missing packages", "It is faster", "It only works on Windows"]
+answer = 1
+explain = "find_dependency is the find_package wrapper meant for package config files."
+
+[[question]]
+track = "package"
+gate = "B"
+prompt = "What is the Common Package Specification?"
+options = ["A CMake only file format", "A Linux package format like RPM", "A tool neutral JSON description of a package's components, flags and dependencies", "A compiler option set"]
+answer = 3
+explain = "CPS aims to let any build tool consume packages from any other."
+
+[[question]]
+track = "package"
+gate = "B"
+prompt = "What lets a notarized macOS app pass Gatekeeper even when the machine is offline?"
+options = ["codesign alone", "A notarization ticket stapled to the app with stapler", "lipo", "install_name_tool"]
+answer = 2
+explain = "Stapling attaches the ticket so Gatekeeper need not ask Apple's servers."
+
+[[question]]
+track = "package"
+gate = "A"
+prompt = "What does a PURL identify?"
+options = ["A license", "A git commit", "A build machine", "A package by type, namespace, name and version in a tool neutral URL form"]
+answer = 4
+explain = "Package URLs name packages across ecosystems in SBOMs and vulnerability data."
+
+[[question]]
+track = "package"
+gate = "A"
+prompt = "Why do distributions often require building against system copies of libraries instead of bundled ones?"
+options = ["Bundling is not allowed by licenses", "So a security fix to the library is applied once for every package that uses it", "It makes builds faster", "Bundled code cannot be compiled"]
+answer = 2
+explain = "Bundled copies have to be found and patched one by one."
+
+[[question]]
+track = "deps"
+gate = "D"
+prompt = "What does `pkg-config --cflags --libs zlib` print?"
+options = ["The zlib version", "The path of zlib.h only", "Compiler and linker flags for zlib from its .pc file", "The packages zlib depends on"]
+answer = 3
+explain = "It reads zlib.pc and prints flags such as -I and -lz."
+
+[[question]]
+track = "deps"
+gate = "D"
+prompt = "In vcpkg manifest mode, which file lists the project's dependencies?"
+options = ["conanfile.txt", "vcpkg.json", "CMakePresets.json", "packages.config"]
+answer = 2
+explain = "vcpkg.json holds dependencies, features and the baseline."
+
+[[question]]
+track = "deps"
+gate = "C"
+prompt = "What does a Conan lockfile guarantee?"
+options = ["Faster builds", "That binaries already exist", "The same resolved versions and revisions of every dependency, transitive ones included, until it is updated", "License compliance"]
+answer = 3
+explain = "Lockfiles freeze the resolved graph so new upstream releases do not leak in."
+
+[[question]]
+track = "deps"
+gate = "C"
+prompt = "With FetchContent_Declare(... FIND_PACKAGE_ARGS), what happens at FetchContent_MakeAvailable?"
+options = ["It always downloads", "It tries find_package first and downloads only if that fails", "It only calls find_package", "It fails if a copy is installed"]
+answer = 2
+explain = "FIND_PACKAGE_ARGS makes the installed package preferred over fetching."
+
+[[question]]
+track = "deps"
+gate = "B"
+prompt = "Which algorithm, used by Dart's pub and by uv, solves version constraints and explains conflicts clearly?"
+options = ["Dijkstra", "Tarjan", "PubGrub", "Union find"]
+answer = 3
+explain = "PubGrub learns incompatibilities and turns them into readable explanations."
+
+[[question]]
+track = "deps"
+gate = "B"
+prompt = "What goes into vcpkg's ABI hash for a package?"
+options = ["Only its version", "The port files, triplet, compiler information and the ABI hashes of its dependencies", "The machine name", "The build timestamp"]
+answer = 2
+explain = "Any change that could affect the binary changes the hash and so the cache key."
+
+[[question]]
+track = "deps"
+gate = "A"
+prompt = "What is the dependency confusion risk?"
+options = ["Two versions of one library in a binary", "A dependency cycle", "A public package with the same name as an internal one being fetched instead", "A missing license file"]
+answer = 3
+explain = "Resolvers that search public registries can pick an attacker's same named package."
+
+[[question]]
+track = "deps"
+gate = "A"
+prompt = "Why does a Nix store path contain a hash?"
+options = ["For readable names", "It covers every input of the derivation, so different inputs never share a path", "It is a checksum of the output only", "It encodes the build date"]
+answer = 2
+explain = "Input addressing keeps builds with different inputs apart."
+
+[[question]]
+track = "graph"
+gate = "D"
+prompt = "In build.ninja, what do `deps = gcc` and `depfile = $out.d` do together?"
+options = ["Choose gcc as the compiler", "Disable header tracking", "Read the depfile after the command, store the header list in .ninja_deps and delete the depfile", "Print each dependency"]
+answer = 3
+explain = "Ninja keeps discovered headers in its own compact database."
+
+[[question]]
+track = "graph"
+gate = "D"
+prompt = "What does `ninja -d explain` show?"
+options = ["Only the commands", "Why each target was considered dirty", "The graph as SVG", "The help text"]
+answer = 2
+explain = "It prints the reason, such as a newer input or a changed command."
+
+[[question]]
+track = "graph"
+gate = "C"
+prompt = "Why does Ninja rebuild a target when only its command line changed, while plain Make does not?"
+options = ["Ninja hashes file contents", "Ninja stores a hash of each command in .ninja_log and compares it", "Make ignores flags", "Ninja always rebuilds"]
+answer = 2
+explain = "Make only compares timestamps; CMake's Makefile generator adds flag files to compensate."
+
+[[question]]
+track = "graph"
+gate = "C"
+prompt = "What does `restat = 1` on a Ninja rule do?"
+options = ["Restarts failed commands", "Rereads build.ninja", "Rechecks outputs' mtimes after the command and skips dependents if an output did not change", "Calls stat on every file at startup"]
+answer = 3
+explain = "It lets a step that leaves its output untouched stop downstream work."
+
+[[question]]
+track = "graph"
+gate = "B"
+prompt = "What is early cutoff?"
+options = ["Stopping a build at its first error", "Skipping dependents when a rebuilt target's output is identical to before", "Building only the first target", "Limiting the number of jobs"]
+answer = 2
+explain = "Content comparison stops rebuilds from propagating through unchanged outputs."
+
+[[question]]
+track = "graph"
+gate = "B"
+prompt = "In \"Build Systems a la Carte\", which scheduler does Make use?"
+options = ["Restarting", "Suspending", "Topological", "Random"]
+answer = 3
+explain = "Make orders a static graph topologically and rebuilds by modification time."
+
+[[question]]
+track = "graph"
+gate = "A"
+prompt = "In the Remote Execution API, what identifies an action in the action cache?"
+options = ["The target label", "The digest of the Action message, which covers the command and the input root digest", "The worker name", "The output file names"]
+answer = 2
+explain = "Identical command and inputs give an identical digest, so results can be reused."
+
+[[question]]
+track = "graph"
+gate = "A"
+prompt = "Which build system uses a suspending scheduler with dynamic dependencies, according to \"Build Systems a la Carte\"?"
+options = ["Make", "Ninja", "CMake", "Shake"]
+answer = 4
+explain = "Shake suspends a task while building a newly discovered dependency."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "How do you make CMake run every C++ compile through ccache?"
+options = ["Set CMAKE_CXX_COMPILER to ccache only", "Set CMAKE_CXX_COMPILER_LAUNCHER to ccache", "add_compile_options(-ccache)", "Export CCACHE=1"]
+answer = 2
+explain = "The launcher is prefixed to each compile command."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does target_precompile_headers mainly reduce?"
+options = ["Link time", "Binary size", "Configure time", "Time spent parsing the same headers in every translation unit"]
+answer = 4
+explain = "The header set is parsed once and reused by each source."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why can two checkouts of one project in different folders miss each other's ccache entries?"
+options = ["ccache is per user", "Absolute paths in commands and debug info differ unless base_dir and relative paths are used", "Timestamps differ", "ccache caches one folder only"]
+answer = 2
+explain = "Paths are part of the hash unless ccache is told to rewrite them."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Which linkers are usually much faster than GNU ld.bfd on large programs?"
+options = ["ar and ranlib", "lld and mold", "ldd and nm", "objcopy and strip"]
+answer = 2
+explain = "lld and mold are designed for speed and parallelism."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What is the critical path of a build?"
+options = ["The slowest single command", "The path to the build folder", "The longest chain of dependent actions, which bounds build time even with unlimited parallelism", "The list of failed targets"]
+answer = 3
+explain = "Shortening that chain is the only way to speed up a fully parallel build."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Which flag maps absolute source paths in debug info and macros to a fixed prefix for deterministic output?"
+options = ["-fPIC", "-ffile-prefix-map=OLD=NEW", "-fvisibility=hidden", "-frandom-seed"]
+answer = 2
+explain = "It covers both debug info and `__FILE__` expansions."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Why do remote execution builds often bottleneck on uploads rather than compute?"
+options = ["Remote compilers are slower", "Each action needs its whole input tree present remotely, and new or changed inputs must be uploaded first", "Workers have too little memory", "The cache is disabled by default"]
+answer = 2
+explain = "Large or frequently changing inputs dominate when compute is plentiful."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "CI hits the shared cache often but developer builds rarely do. What is the most likely cause?"
+options = ["Slow networks on laptops", "Too many cores on laptops", "Wrong ccache statistics", "Local builds use different flags, paths or toolchains, so action keys differ"]
+answer = 4
+explain = "Keys only match when every input to the action, including the toolchain, is the same."
+
+[[question]]
+track = "cross"
+gate = "C"
+prompt = "In a CMake toolchain file, which variable makes CMake treat the build as a cross build for another system?"
+options = ["CMAKE_HOST_SYSTEM_NAME", "CMAKE_SYSTEM_NAME", "CMAKE_GENERATOR", "CMAKE_BUILD_TYPE"]
+answer = 2
+explain = "Setting CMAKE_SYSTEM_NAME also sets CMAKE_CROSSCOMPILING."
+
+[[question]]
+track = "cross"
+gate = "C"
+prompt = "What does CMAKE_CROSSCOMPILING_EMULATOR change?"
+options = ["The compiler used", "The sysroot", "It prefixes commands that run target binaries, such as tests, with an emulator like qemu", "The generator"]
+answer = 3
+explain = "CTest and custom commands then run target programs through the emulator."
+
+[[question]]
+track = "cross"
+gate = "B"
+prompt = "In a Canadian cross, what are build, host and target?"
+options = ["Three names for one machine", "Debug, release and test builds", "The machine that builds the compiler, the machine the compiler runs on, and the machine it generates code for", "Three different compilers for one machine"]
+answer = 3
+explain = "All three differ in a Canadian cross."
+
+[[question]]
+track = "cross"
+gate = "B"
+prompt = "In a cross build, what does PKG_CONFIG_SYSROOT_DIR do?"
+options = ["Selects the cross compiler", "Prefixes paths from .pc files with the sysroot so flags point into it", "Sets the install prefix", "Disables pkg-config"]
+answer = 2
+explain = "Without it, -I and -L flags point at the host's own folders."
+
+[[question]]
+track = "cross"
+gate = "A"
+prompt = "How do you make a Linux binary built on a new distribution run on systems with an older glibc?"
+options = ["Link libstdc++ statically only", "Strip the binary", "Build against an old glibc sysroot, since versioned symbols require the newest version used at link time", "Build with -O0"]
+answer = 3
+explain = "glibc symbol versions are forward compatible only."
+
+[[question]]
+track = "cross"
+gate = "A"
+prompt = "What does a freestanding C build assume?"
+options = ["No optimization", "No hosted library or startup files; only a few headers such as stddef.h", "A fully static hosted build", "No compiler warnings"]
+answer = 2
+explain = "Kernels and firmware build freestanding with -ffreestanding and -nostdlib."
+
+[[question]]
+track = "meson"
+gate = "D"
+prompt = "Which commands configure and then build a Meson project into a folder named build?"
+options = ["`meson build` then `make`", "`meson setup build` then `meson compile -C build`", "`meson init` then `meson build`", "`meson -B build` then `meson run`"]
+answer = 2
+explain = "setup creates the build folder; compile drives the backend."
+
+[[question]]
+track = "meson"
+gate = "D"
+prompt = "Where does a current Meson project declare its own build options?"
+options = ["meson.build", "meson.ini", "meson.options, or the older meson_options.txt", "CMakeLists.txt"]
+answer = 3
+explain = "Options live in their own file and are set with -D or meson configure."
+
+[[question]]
+track = "meson"
+gate = "C"
+prompt = "What does a .wrap file in subprojects describe?"
+options = ["A test", "How to download or locate a subproject's source and optional build files", "A cross file", "An install rule"]
+answer = 2
+explain = "Wraps let Meson fetch dependencies as fallbacks."
+
+[[question]]
+track = "meson"
+gate = "C"
+prompt = "Why is Meson's build language not Turing complete?"
+options = ["It is unfinished", "By design it has no user defined functions or unbounded loops, keeping builds declarative and quick to evaluate", "It runs in a sandbox", "It is compiled ahead of time"]
+answer = 2
+explain = "The restriction keeps build files simple and analyzable."
+
+[[question]]
+track = "meson"
+gate = "B"
+prompt = "In a Meson cross build, what does `native: true` on a target mean?"
+options = ["Optimize for the current CPU", "Build it for the build machine, for example a generator run during the build", "Link it with the system compiler only", "Mark it as installable"]
+answer = 2
+explain = "Native targets use the native toolchain while others use the cross one."
+
+[[question]]
+track = "meson"
+gate = "B"
+prompt = "What is muon?"
+options = ["A Meson plugin", "A Ninja replacement only", "A package manager", "An implementation of Meson written in C"]
+answer = 4
+explain = "muon aims to run Meson builds without Python."
+
+[[question]]
+track = "meson"
+gate = "A"
+prompt = "How does a Meson subproject's library usually reach the parent project?"
+options = ["Through global variables", "The subproject declares a dependency object, which the parent gets through a dependency fallback or get_variable", "By copying files into the parent", "Through CMake export files"]
+answer = 2
+explain = "declare_dependency bundles include paths, libraries and flags for consumers."
+
+[[question]]
+track = "meson"
+gate = "A"
+prompt = "What does `meson dist` do by default before it finishes the tarball?"
+options = ["Nothing more", "Signs the tarball", "Uploads it", "Builds and runs the tests from the unpacked tarball"]
+answer = 4
+explain = "This catches files that are missing from the distribution."
+
+[[question]]
+track = "bazel"
+gate = "C"
+prompt = "In Bazel 9, which file declares external dependencies with bazel_dep?"
+options = ["WORKSPACE", "MODULE.bazel", "BUILD", ".bazelrc"]
+answer = 2
+explain = "Bzlmod replaced WORKSPACE, which Bazel 9 no longer supports."
+
+[[question]]
+track = "bazel"
+gate = "C"
+prompt = "What does the label `//net/http:client` refer to?"
+options = ["A file path net/http/client", "The target client in package net/http of the main repository", "An external repository", "A URL"]
+answer = 2
+explain = "`//` starts at the repository root and the part after the colon is the target name."
+
+[[question]]
+track = "bazel"
+gate = "B"
+prompt = "How does a Starlark rule pass information such as include paths to the targets that depend on it?"
+options = ["Global variables", "Environment variables", "By returning providers such as CcInfo", "Files in /tmp"]
+answer = 3
+explain = "Providers are the typed values that flow along dependency edges."
+
+[[question]]
+track = "bazel"
+gate = "B"
+prompt = "What does an aspect do in Bazel?"
+options = ["Formats code", "Visits targets along dependency edges and adds actions or providers to them", "Configures the remote cache", "Defines a platform"]
+answer = 2
+explain = "Aspects power tools like IDE info and linters across the graph."
+
+[[question]]
+track = "bazel"
+gate = "A"
+prompt = "Which protocol do Bazel, Buck2 and other tools share for remote caching and execution?"
+options = ["The Remote Execution API over gRPC", "The S3 API only", "NFS", "BitTorrent"]
+answer = 1
+explain = "REAPI lets any compatible client use any compatible server."
+
+[[question]]
+track = "bazel"
+gate = "A"
+prompt = "How does Bazel choose the C++ toolchain for a target?"
+options = ["The first compiler on PATH", "The CC environment variable", "It always uses gcc", "Toolchain resolution, which matches registered toolchains' constraints against the target and execution platforms"]
+answer = 4
+explain = "Platforms and constraints make toolchain choice explicit and hermetic."
+
+[[question]]
+track = "ci"
+gate = "D"
+prompt = "A CI matrix has os: [ubuntu, macos, windows] and compiler: [gcc, clang]. How many jobs run by default?"
+options = ["2", "3", "5", "6"]
+answer = 4
+explain = "A matrix runs every combination unless entries are excluded."
+
+[[question]]
+track = "ci"
+gate = "D"
+prompt = "What does `git describe --tags` print three commits after tag v1.2.0?"
+options = ["v1.2.0", "v1.2.0-3-g followed by the short hash", "v1.2.3", "3"]
+answer = 2
+explain = "It names the nearest tag, the commit distance and the abbreviated hash."
+
+[[question]]
+track = "ci"
+gate = "C"
+prompt = "What does SOURCE_DATE_EPOCH do for reproducible builds?"
+options = ["Sets the CI timeout", "Gives tools a fixed timestamp to embed instead of the current time", "Pins the compiler version", "Sets file permissions"]
+answer = 2
+explain = "Tools that honor it stop embedding the wall clock time."
+
+[[question]]
+track = "ci"
+gate = "C"
+prompt = "Which tool shows in depth how two build outputs differ, recursing into archives and binaries?"
+options = ["diff -q", "cmp", "diffoscope", "md5sum"]
+answer = 3
+explain = "diffoscope unpacks formats and shows readable differences."
+
+[[question]]
+track = "ci"
+gate = "B"
+prompt = "What does SLSA provenance describe?"
+options = ["The license of an artifact", "How an artifact was built: the builder, the source and the build parameters, signed", "Its test results", "Its download count"]
+answer = 2
+explain = "Provenance lets consumers verify where and how an artifact was produced."
+
+[[question]]
+track = "ci"
+gate = "B"
+prompt = "Why pin third party CI actions by commit hash instead of a tag?"
+options = ["Tags are slower to resolve", "Hashes are shorter", "A tag can be moved to different code, a commit hash cannot", "YAML requires hashes"]
+answer = 3
+explain = "Pinning by hash prevents a compromised tag from changing your pipeline."
+
+[[question]]
+track = "ci"
+gate = "A"
+prompt = "What does diverse double compiling check?"
+options = ["Compiler warnings", "That a compiler binary corresponds to its source, by rebuilding it through an independent compiler and comparing", "That two compilers produce equally fast code", "ABI compatibility"]
+answer = 2
+explain = "It is a practical answer to the trusting trust attack."
+
+[[question]]
+track = "ci"
+gate = "A"
+prompt = "What does a transparency log add to keyless signing with Sigstore?"
+options = ["Encryption of artifacts", "Faster verification", "Storage for private keys", "A public, append only record of signatures that anyone can audit"]
+answer = 4
+explain = "Misissued or unexpected signatures become visible to everyone."
