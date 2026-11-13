@@ -1,0 +1,34 @@
+# Task runner for the lab. Install `just`, or translate these to a Makefile.
+set dotenv-load := true
+
+# Bring the whole lab up
+up:
+    docker compose up -d --build
+
+# Tear it down
+down:
+    docker compose down
+
+# Start the deliberately vulnerable targets (isolated network)
+targets:
+    docker compose --profile targets up -d
+
+# Run one service against the lab, e.g. `just run guild-api`
+run service:
+    docker compose up --build {{service}}
+
+# Run all tests (wire in your service's test command)
+test:
+    @echo "wire your service test command(s) here"
+
+# Seed the database to a known state
+seed:
+    @echo "wire your seed script here"
+
+# Run the attack kit against the running lab (all pass = all blocked)
+attack:
+    @for s in lab/attacks/*.sh; do echo "== $s"; sh "$s" || exit 1; done
+
+# Secret scan
+scan:
+    gitleaks detect --no-banner
