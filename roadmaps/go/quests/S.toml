@@ -1,11 +1,730 @@
-# S-Rank: TODO theme
-# Level of this rank: Build what others build on. Multi part raid campaigns.
-# List quests in the recommended order. Keep the boss block last.
+# S-Rank: Sovereign Systems
+# File order is the recommended path. The boss is last.
 
 [[quest]]
-id = "s-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "dist-db-1-layout"
+title = "Distributed DB 1: Ranges"
+track = "cloud"
+kind = "raid"
+brief = "Start a distributed SQL database: split a sorted key space into ranges, each replicated by its own Raft group from your A-Rank work, with a range descriptor catalog."
+skills = ["ranges", "multi-Raft"]
+
+[[quest]]
+id = "dist-db-2-placement"
+title = "Distributed DB 2: Rebalancing"
+track = "cloud"
+kind = "raid"
+brief = "Add range splits, merges and replica rebalancing across nodes by load and disk use, with zero downtime moves."
+skills = ["rebalancing"]
+
+[[quest]]
+id = "dist-db-3-transactions"
+title = "Distributed DB 3: Transactions"
+track = "cloud"
+kind = "raid"
+brief = "Implement distributed transactions across ranges with a hybrid logical clock, write intents and parallel commits, and test serializability."
+skills = ["distributed transactions", "HLC"]
+
+[[quest]]
+id = "dist-db-4-sql"
+title = "Distributed DB 4: SQL Layer"
+track = "cloud"
+kind = "raid"
+brief = "Put your SQL engine on top of the distributed KV layer with distributed query execution and a Postgres wire endpoint."
+skills = ["distributed SQL"]
+
+[[quest]]
+id = "dist-db-5-operations"
+title = "Distributed DB 5: Operations"
+track = "cloud"
+kind = "raid"
+brief = "Add backups, online schema changes, a node drain command, metrics, and a Jepsen style test run that it passes."
+skills = ["operations"]
+
+[[quest]]
+id = "k8s-lite-1-api"
+title = "Orchestrator 1: API Server"
+track = "cloud"
+kind = "raid"
+brief = "Start a small container orchestrator: a declarative API server with watch semantics, resource versions and storage on your KV store."
+skills = ["API servers", "watch"]
+
+[[quest]]
+id = "k8s-lite-2-scheduler"
+title = "Orchestrator 2: Scheduler and Agents"
+track = "cloud"
+kind = "raid"
+brief = "Add a scheduler with resource fitting and affinity, and node agents that run containers with your runtime and report status."
+skills = ["scheduling", "node agents"]
+
+[[quest]]
+id = "k8s-lite-3-network"
+title = "Orchestrator 3: Networking"
+track = "cloud"
+kind = "raid"
+brief = "Give workloads an overlay network, service virtual IPs and DNS based discovery across nodes."
+skills = ["overlay networks"]
+
+[[quest]]
+id = "k8s-lite-4-controllers"
+title = "Orchestrator 4: Controllers"
+track = "cloud"
+kind = "raid"
+brief = "Add deployments with rolling updates, replica sets and garbage collection, all as controllers on watches."
+skills = ["controllers"]
+
+[[quest]]
+id = "observability-stack"
+title = "Observability Platform"
+track = "cloud"
+kind = "raid"
+brief = "Build an integrated observability platform: metrics, logs and traces ingestion, storage, a query language and dashboards, run on your own cluster."
+skills = ["observability"]
+
+[[quest]]
+id = "runtime-1-scheduler"
+title = "Runtime 1: Green Threads"
+track = "runtime"
+kind = "raid"
+brief = "Write your own green thread runtime in Go assembly and Go: stack switching, a run queue and cooperative yields, outside the Go runtime's scheduler for a toy language."
+skills = ["context switching", "assembly"]
+
+[[quest]]
+id = "runtime-2-netpoller"
+title = "Runtime 2: Netpoller"
+track = "runtime"
+kind = "raid"
+brief = "Add an epoll or kqueue based poller to your runtime so blocked I/O parks a green thread instead of an OS thread."
+skills = ["epoll", "netpoller"]
+
+[[quest]]
+id = "runtime-3-gc"
+title = "Runtime 3: Concurrent GC"
+track = "runtime"
+kind = "raid"
+brief = "Implement a tri color concurrent mark and sweep collector with a write barrier for your VM, and measure pause times."
+skills = ["concurrent GC", "write barriers"]
+
+[[quest]]
+id = "runtime-4-profiler"
+title = "Runtime 4: Profiler"
+track = "runtime"
+kind = "raid"
+brief = "Add a sampling profiler and an execution tracer to your runtime that emit pprof and trace formats."
+skills = ["profiling"]
+
+[[quest]]
+id = "go-runtime-contrib"
+title = "Runtime Experiment"
+track = "runtime"
+kind = "raid"
+brief = "Implement an experimental change in your own Go runtime fork (a scheduling policy or GC heuristic), benchmark it with the official suites, and write it up."
+skills = ["Go runtime"]
+
+[[quest]]
+id = "hypervisor-go"
+title = "Virtual Machine Monitor"
+track = "runtime"
+kind = "raid"
+brief = "Build a minimal VMM in Go with KVM that boots a Linux kernel with a serial console and a virtio block device."
+skills = ["KVM", "virtualization"]
+
+[[quest]]
+id = "unikernel-study"
+title = "Go Without an OS"
+track = "runtime"
+kind = "raid"
+brief = "Run Go code on bare metal or in a unikernel style VM, implement the minimum syscalls it needs, and boot it under QEMU."
+skills = ["unikernels"]
+
+[[quest]]
+id = "gc-free-engine"
+title = "A GC Free Hot Path"
+track = "runtime"
+kind = "raid"
+brief = "Build a market data processing engine where the hot path never allocates, with off heap ring buffers and proven pause free operation."
+skills = ["low latency"]
+
+[[quest]]
+id = "debugger-complete"
+title = "A Full Debugger"
+track = "runtime"
+kind = "raid"
+brief = "Grow your debugger into a tool with goroutine aware stepping, conditional breakpoints, variable inspection and a DAP server for editors."
+skills = ["DAP", "debugging"]
+
+[[quest]]
+id = "compiler-1-frontend"
+title = "Compiler 1: Front End"
+track = "langs"
+kind = "raid"
+brief = "Design a statically typed language with generics and write its lexer, parser, name resolution and type checker with excellent errors."
+skills = ["language design"]
+
+[[quest]]
+id = "compiler-2-ir"
+title = "Compiler 2: IR and Optimizer"
+track = "langs"
+kind = "raid"
+brief = "Lower to an SSA IR and implement inlining, constant folding, escape analysis and dead code elimination."
+skills = ["SSA", "optimization"]
+
+[[quest]]
+id = "compiler-3-backend"
+title = "Compiler 3: Native Code"
+track = "langs"
+kind = "raid"
+brief = "Generate native code for two architectures with register allocation and a calling convention, and link executables."
+skills = ["code generation"]
+
+[[quest]]
+id = "compiler-4-runtime"
+title = "Compiler 4: Runtime"
+track = "langs"
+kind = "raid"
+brief = "Give the language a runtime with a GC, goroutine like tasks and a standard library, written partly in itself."
+skills = ["language runtimes"]
+
+[[quest]]
+id = "compiler-5-tooling"
+title = "Compiler 5: Tooling"
+track = "langs"
+kind = "raid"
+brief = "Ship a formatter, a language server, a package manager and a test runner for your language."
+skills = ["developer tools"]
+
+[[quest]]
+id = "go-interpreter"
+title = "A Go Interpreter"
+track = "langs"
+kind = "raid"
+brief = "Build an interpreter for a large subset of Go using go/types, running real packages, with a REPL."
+skills = ["interpreters"]
+
+[[quest]]
+id = "analysis-platform"
+title = "Analysis Platform"
+track = "langs"
+kind = "raid"
+brief = "Build a platform that indexes a large Go codebase with types and call graphs and answers queries like \"who can reach this function\"."
+skills = ["code intelligence"]
+
+[[quest]]
+id = "wasm-compiler"
+title = "Compile to Wasm"
+track = "langs"
+kind = "raid"
+brief = "Add a WebAssembly backend to your compiler and run programs in browsers and in your Wasm interpreter."
+skills = ["Wasm"]
+
+[[quest]]
+id = "mesh-1-dataplane"
+title = "Service Mesh 1: Data Plane"
+track = "net"
+kind = "raid"
+brief = "Build a high performance L7 proxy with HTTP/1, HTTP/2 and gRPC, retries, circuit breaking and outlier detection."
+skills = ["proxies"]
+
+[[quest]]
+id = "mesh-2-control"
+title = "Service Mesh 2: Control Plane"
+track = "net"
+kind = "raid"
+brief = "Build a control plane that discovers services from your orchestrator and pushes routes, certificates and policies to proxies with an xDS style protocol."
+skills = ["xDS", "control planes"]
+
+[[quest]]
+id = "mesh-3-security"
+title = "Service Mesh 3: Zero Trust"
+track = "net"
+kind = "raid"
+brief = "Add workload identity with automatically rotated certificates, mTLS everywhere and authorization policies."
+skills = ["zero trust", "SPIFFE"]
+
+[[quest]]
+id = "mesh-4-observability"
+title = "Service Mesh 4: Telemetry"
+track = "net"
+kind = "raid"
+brief = "Make the mesh emit golden signals and traces for every hop, and build a topology view from them."
+skills = ["telemetry"]
+
+[[quest]]
+id = "quic-implementation"
+title = "QUIC Implementation"
+track = "net"
+kind = "raid"
+brief = "Implement QUIC transport (handshake with TLS 1.3, streams, loss recovery, congestion control) enough to serve HTTP/3 to a real client."
+skills = ["QUIC"]
+
+[[quest]]
+id = "cdn-edge"
+title = "Edge Cache Network"
+track = "net"
+kind = "raid"
+brief = "Build a CDN in your lab with edge caches, a purge API, request coalescing, origin shielding and geo routing simulated across VMs."
+skills = ["CDNs"]
+
+[[quest]]
+id = "p2p-network"
+title = "Peer to Peer Network"
+track = "net"
+kind = "raid"
+brief = "Build a P2P network with a Kademlia DHT, NAT traversal, encrypted transports and content addressed data exchange."
+skills = ["DHT", "P2P"]
+
+[[quest]]
+id = "high-perf-server"
+title = "A Million Connections"
+track = "net"
+kind = "raid"
+brief = "Serve a million concurrent WebSocket connections from one machine with event driven I/O, measured memory per connection and kernel tuning."
+skills = ["C10M"]
+
+[[quest]]
+id = "tsdb-1-ingest"
+title = "Time Series DB 1: Ingest"
+track = "data"
+kind = "raid"
+brief = "Start a time series database: a write path with a WAL, an in memory head block and compressed chunks."
+skills = ["TSDB"]
+
+[[quest]]
+id = "tsdb-2-storage"
+title = "Time Series DB 2: Blocks"
+track = "data"
+kind = "raid"
+brief = "Persist immutable blocks with an inverted index of labels, compaction and retention."
+skills = ["inverted index", "compaction"]
+
+[[quest]]
+id = "tsdb-3-query"
+title = "Time Series DB 3: Query"
+track = "data"
+kind = "raid"
+brief = "Implement a PromQL style query language with range functions and aggregation, and a Prometheus compatible API."
+skills = ["query languages"]
+
+[[quest]]
+id = "tsdb-4-scale"
+title = "Time Series DB 4: Scale Out"
+track = "data"
+kind = "raid"
+brief = "Shard and replicate the TSDB across nodes with a distributor, queriers and long term object storage."
+skills = ["horizontal scaling"]
+
+[[quest]]
+id = "stream-processor"
+title = "Stream Processing Engine"
+track = "data"
+kind = "raid"
+brief = "Build a distributed stream processor on your commit log with stateful operators, checkpoints and exactly once sinks."
+skills = ["stream processing"]
+
+[[quest]]
+id = "search-engine-dist"
+title = "Distributed Search Engine"
+track = "data"
+kind = "raid"
+brief = "Build a distributed search engine with index sharding, replication, a query coordinator and relevance tuning."
+skills = ["distributed search"]
+
+[[quest]]
+id = "data-lakehouse"
+title = "Table Format"
+track = "data"
+kind = "raid"
+brief = "Build a table format over object storage with snapshots, schema evolution, time travel and a query engine that reads it."
+skills = ["lakehouse"]
+
+[[quest]]
+id = "embedded-db"
+title = "Embedded Database"
+track = "data"
+kind = "raid"
+brief = "Build a production quality embedded KV database in pure Go with transactions, crash safety proven by fault injection, and docs good enough to publish."
+skills = ["embedded databases"]
+
+[[quest]]
+id = "saas-1-core"
+title = "SaaS 1: Core"
+track = "web"
+kind = "raid"
+brief = "Build a multi tenant SaaS product backend with organizations, roles, billing integration with a fake provider and audit logs."
+skills = ["SaaS"]
+
+[[quest]]
+id = "saas-2-api"
+title = "SaaS 2: Public API"
+track = "web"
+kind = "raid"
+brief = "Add a public API with keys, OAuth apps, webhooks, SDKs, quotas and versioning."
+skills = ["public APIs"]
+
+[[quest]]
+id = "saas-3-scale"
+title = "SaaS 3: Scale"
+track = "web"
+kind = "raid"
+brief = "Load test the product to tens of thousands of requests per second, add caching, read replicas and queue based work, and document the capacity model."
+skills = ["scalability"]
+
+[[quest]]
+id = "saas-4-reliability"
+title = "SaaS 4: Reliability"
+track = "web"
+kind = "raid"
+brief = "Define SLOs, alerting, runbooks and incident drills, and run a game day against your own deployment."
+skills = ["SRE"]
+
+[[quest]]
+id = "browser-engine-lite"
+title = "A Small Browser"
+track = "web"
+kind = "raid"
+brief = "Build a small web browser in Go: HTML and CSS parsing, layout, painting to a window, and navigation."
+skills = ["browsers", "layout"]
+
+[[quest]]
+id = "realtime-platform"
+title = "Realtime Platform"
+track = "web"
+kind = "raid"
+brief = "Build a realtime messaging platform with channels, presence, history and horizontal scaling across nodes."
+skills = ["realtime"]
+
+[[quest]]
+id = "web-app-firewall"
+title = "Web Application Firewall"
+track = "web"
+kind = "raid"
+brief = "Build a WAF for your own services with rule sets, anomaly scoring, and tests that replay attack corpora against your lab."
+skills = ["WAF", "security"]
+
+[[quest]]
+id = "auth-platform"
+title = "Authorization Platform"
+track = "web"
+kind = "raid"
+brief = "Build a relationship based authorization service in the style of Zanzibar with consistency tokens and a policy language."
+skills = ["ReBAC", "Zanzibar"]
+
+[[quest]]
+id = "actor-runtime-prod"
+title = "Actor Runtime"
+track = "conc"
+kind = "raid"
+brief = "Grow your distributed actors into a runtime with virtual actors, placement, persistence and a load test across nodes."
+skills = ["virtual actors"]
+
+[[quest]]
+id = "scheduler-distributed"
+title = "Distributed Task Scheduler"
+track = "conc"
+kind = "raid"
+brief = "Build a distributed job scheduler with DAG workflows, retries, priorities, fair sharing and a web UI."
+skills = ["workflow scheduling"]
+
+[[quest]]
+id = "consensus-variants"
+title = "Beyond Raft"
+track = "conc"
+kind = "raid"
+brief = "Implement Multi-Paxos or EPaxos, compare it with your Raft under geo distributed latencies, and write up the results."
+skills = ["Paxos", "consensus"]
+
+[[quest]]
+id = "crdt-sync-engine"
+title = "Local First Sync"
+track = "conc"
+kind = "raid"
+brief = "Build a sync engine for local first apps with CRDTs, partial replication, end to end encryption and a relay server."
+skills = ["local-first", "CRDT"]
+
+[[quest]]
+id = "lock-free-library"
+title = "Concurrency Library"
+track = "conc"
+kind = "raid"
+brief = "Publish a library of concurrent data structures with formal arguments of correctness, linearizability tests and benchmarks."
+skills = ["lock-free", "verification"]
+
+[[quest]]
+id = "deterministic-runtime"
+title = "Deterministic Runtime"
+track = "conc"
+kind = "raid"
+brief = "Build a runtime where all concurrency, time and I/O go through a deterministic simulator, and port a service to it for testing."
+skills = ["deterministic simulation"]
+
+[[quest]]
+id = "bft-consensus"
+title = "Byzantine Fault Tolerance"
+track = "conc"
+kind = "raid"
+brief = "Implement PBFT or HotStuff for a small cluster and test it with malicious nodes you control."
+skills = ["BFT"]
+
+[[quest]]
+id = "global-rate-limiter"
+title = "Global Rate Limiting"
+track = "conc"
+kind = "raid"
+brief = "Build a rate limiting service for many regions with local decisions, gossip based convergence and measured accuracy."
+skills = ["distributed rate limiting"]
+
+[[quest]]
+id = "learned-index"
+title = "Learned Indexes"
+track = "dsa"
+kind = "raid"
+brief = "Implement a learned index for sorted keys and compare it with your B-tree on real datasets."
+skills = ["learned indexes"]
+
+[[quest]]
+id = "graph-database"
+title = "Graph Database"
+track = "dsa"
+kind = "raid"
+brief = "Build a graph database with a property graph model, a query language, indexes and transactions."
+skills = ["graph databases"]
+
+[[quest]]
+id = "genome-assembler"
+title = "Sequence Assembly"
+track = "dsa"
+kind = "raid"
+brief = "Build a de Bruijn graph genome assembler and run it on real public sequencing data."
+skills = ["bioinformatics"]
+
+[[quest]]
+id = "routing-engine"
+title = "Route Planner"
+track = "dsa"
+kind = "raid"
+brief = "Build a road route planner on OpenStreetMap data with contraction hierarchies and a map UI."
+skills = ["contraction hierarchies"]
+
+[[quest]]
+id = "compression-library"
+title = "Compression Library"
+track = "dsa"
+kind = "raid"
+brief = "Build a compression format with LZ matching, entropy coding (ANS or Huffman) and streaming, competitive with flate."
+skills = ["compression"]
+
+[[quest]]
+id = "crypto-library-study"
+title = "Cryptography Study"
+track = "dsa"
+kind = "raid"
+brief = "Implement Curve25519, ChaCha20-Poly1305 and Ed25519 from the specs for learning, test them against vectors and the standard library, and never ship them."
+skills = ["cryptography"]
+
+[[quest]]
+id = "container-engine"
+title = "Container Engine"
+track = "cli"
+kind = "raid"
+brief = "Grow your container runtime into an engine with an image builder from Dockerfiles, a layer cache, a registry client, volumes and port mapping."
+skills = ["containers", "OCI"]
+
+[[quest]]
+id = "build-tool-dist"
+title = "Distributed Build Tool"
+track = "cli"
+kind = "raid"
+brief = "Grow your build system into a distributed one with remote execution, a content addressed cache and sandboxing."
+skills = ["remote execution"]
+
+[[quest]]
+id = "version-control"
+title = "Version Control System"
+track = "cli"
+kind = "raid"
+brief = "Design your own version control system with a better merge model, sync over the network and a Git importer."
+skills = ["version control"]
+
+[[quest]]
+id = "editor-ide"
+title = "A Code Editor"
+track = "cli"
+kind = "raid"
+brief = "Grow your terminal editor into an editor with LSP support, multiple buffers, splits and plugins."
+skills = ["editors"]
+
+[[quest]]
+id = "shell-language"
+title = "A Shell Language"
+track = "cli"
+kind = "raid"
+brief = "Design a modern shell language with structured data pipelines, a type system for commands and job control."
+skills = ["shells"]
+
+[[quest]]
+id = "perf-database"
+title = "Performance Campaign"
+track = "perf"
+kind = "raid"
+brief = "Take one of your S-Rank systems and make it competitive with a known open source equivalent on a public benchmark, documenting every change."
+skills = ["performance engineering"]
+
+[[quest]]
+id = "profiler-tool"
+title = "A Profiler"
+track = "perf"
+kind = "raid"
+brief = "Build a continuous profiler with eBPF stack sampling for Go programs, symbolization, storage and a flame graph UI."
+skills = ["profilers", "eBPF"]
+
+[[quest]]
+id = "simd-library"
+title = "SIMD Library"
+track = "perf"
+kind = "raid"
+brief = "Build a library of vectorized kernels (search, checksum, parsing) in Go assembly for two architectures with fallbacks and fuzz parity tests."
+skills = ["SIMD"]
+
+[[quest]]
+id = "json-parser-fast"
+title = "The Fastest JSON"
+track = "perf"
+kind = "raid"
+brief = "Build a JSON parser in Go with SIMD style structural scanning that beats every existing Go parser on large documents."
+skills = ["parsing", "SIMD"]
+
+[[quest]]
+id = "latency-lab"
+title = "Microsecond Services"
+track = "perf"
+kind = "raid"
+brief = "Build a request path that serves in under 50 microseconds at p99 under load, with kernel bypass ideas, pinned threads and no GC in the loop."
+skills = ["low latency"]
+
+[[quest]]
+id = "benchmarks-suite-public"
+title = "A Public Benchmark Suite"
+track = "perf"
+kind = "raid"
+brief = "Design and publish a benchmark suite for a class of Go libraries, with methodology, reproducible runs and results."
+skills = ["benchmarking"]
+
+[[quest]]
+id = "generic-framework"
+title = "A Generic Framework"
+track = "types"
+kind = "raid"
+brief = "Design and publish a framework that makes heavy but justified use of generics and iterators, with a stable API and real users."
+skills = ["library design"]
+
+[[quest]]
+id = "stdlib-alternative"
+title = "A Standard Package"
+track = "types"
+kind = "raid"
+brief = "Write a complete, well documented replacement for a standard package (flag parsing, templating or HTTP routing) and compare designs."
+skills = ["API design"]
+
+[[quest]]
+id = "dsl-embedding"
+title = "Embedded DSL"
+track = "types"
+kind = "raid"
+brief = "Design an embedded DSL in Go for infrastructure definitions with types, validation, plans and diffs."
+skills = ["DSLs"]
+
+[[quest]]
+id = "rpc-framework"
+title = "RPC Framework"
+track = "types"
+kind = "raid"
+brief = "Build an RPC framework with an IDL, code generator, multiple transports, streaming, deadlines and interceptors."
+skills = ["RPC", "codegen"]
+
+[[quest]]
+id = "go-toolchain-fork"
+title = "Toolchain Work"
+track = "tooling"
+kind = "raid"
+brief = "Implement a small language change or vet check in your own Go toolchain fork, with tests in the toolchain's own test style."
+skills = ["Go toolchain"]
+
+[[quest]]
+id = "package-registry"
+title = "Package Registry"
+track = "tooling"
+kind = "raid"
+brief = "Build a package registry service for your language or for Go modules with search, docs rendering, vulnerability data and signing."
+skills = ["registries"]
+
+[[quest]]
+id = "ci-platform"
+title = "CI Platform at Scale"
+track = "tooling"
+kind = "raid"
+brief = "Grow your CI system into a platform with autoscaled runners, caching, test sharding and flaky test quarantine."
+skills = ["CI platforms"]
+
+[[quest]]
+id = "reproducible-distro"
+title = "Reproducible Toolchain"
+track = "tooling"
+kind = "raid"
+brief = "Produce bit for bit reproducible builds of a multi binary Go project across machines, and verify them independently."
+skills = ["reproducibility"]
+
+[[quest]]
+id = "test-platform"
+title = "Test Platform"
+track = "testing"
+kind = "raid"
+brief = "Build a platform that runs deterministic simulation tests of your distributed systems at scale, with seed bisection and bug reports."
+skills = ["simulation testing"]
+
+[[quest]]
+id = "verify-go-code"
+title = "Verifying Go Code"
+track = "testing"
+kind = "raid"
+brief = "Prove properties of a small Go library with a verification tool or by translation to a model checker, and document what was proven."
+skills = ["formal verification"]
+
+[[quest]]
+id = "fuzzing-campaign"
+title = "Fuzzing Campaign"
+track = "testing"
+kind = "raid"
+brief = "Fuzz popular open source Go libraries for a month, triage the crashes and report them responsibly upstream."
+skills = ["fuzzing", "open source"]
+
+[[quest]]
+id = "chaos-ci"
+title = "Continuous Chaos"
+track = "testing"
+kind = "raid"
+brief = "Run chaos experiments continuously against your platform with steady state checks, automatic rollback and reports."
+skills = ["chaos engineering"]
+
+[[quest]]
+id = "book-on-go"
+title = "Write a Book Chapter"
+track = "core"
+kind = "raid"
+brief = "Write a long form chapter or series on a deep Go topic with runnable examples, reviewed by experienced Go programmers."
+skills = ["technical writing"]
+
+[[quest]]
+id = "large-oss-maintainer"
+title = "Maintain a Project"
+track = "core"
+kind = "raid"
+brief = "Become an active maintainer of a Go open source project for three months: triage, reviews, releases."
+skills = ["open source"]
+
+[[quest]]
+id = "s-boss-cloud-in-a-box"
+title = "BOSS: Sovereign Cloud"
+track = "core"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from S-Rank."
+brief = "Build a cloud in a box from your own S-Rank parts: VMs on your VMM or containers on your orchestrator, a service mesh with zero trust identity, your distributed SQL database and time series database as managed services, an object store, a public API with SDKs and a CLI, observability for everything, and a deterministic simulation test suite. Run real applications on it for a month and publish the design."
 skills = ["everything from S-Rank"]
