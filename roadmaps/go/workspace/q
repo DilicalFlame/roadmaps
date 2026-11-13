@@ -1,0 +1,134 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>      start a quest in playground/ (the old playground is stashed first)
+#   ./q save [-f]            archive the playground to quests/<rank>/<id>/ and reset it
+#   ./q load <rank>/<id>     copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q play [args...]       run the playground (add --race before the args for the race detector)
+#   ./q test [flags...]      vet and test everything: playground, quests, hunter and every project
+#   ./q project <id>         create a module for a dungeon, raid or boss in projects/<id>
+#   ./q list                 list archived quests
+#   ./q stash                list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` copies the
+# quest brief into the playground header:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground
+TEMPLATE=templates
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-go}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() {   # prints rank/id from the "// Quest:" header line of main.go, or "none"
+    sed -n 's|^// Quest: *\([^ ]*\).*|\1|p' "$1/main.go" 2>/dev/null | head -n 1
+}
+
+pristine() {   # true when the playground holds only the untouched template
+    cmp -s "$PLAY/main.go" "$TEMPLATE/main.go" || return 1
+    [ "$(ls "$PLAY" | grep -v '^main\.go$' | grep -v '^main_test\.go$' || true)" = "" ] || return 1
+    ! [ -f "$PLAY/main_test.go" ] || cmp -s "$PLAY/main_test.go" "$TEMPLATE/main_test.go"
+}
+
+reset() {      # empty the playground and put the template back
+    find "$PLAY" -mindepth 1 -delete
+    cp "$TEMPLATE/main.go" "$TEMPLATE/main_test.go" "$PLAY/"
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY/main.go" ] || return 0
+    pristine && return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && diff -r "$PLAY" "$ARCHIVE/$q" >/dev/null 2>&1; then return 0; fi
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -)"
+    mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    echo "q: stashed the previous playground in $dest"
+}
+
+# go needs the playground package to exist, so a fresh clone gets the template.
+mkdir -p "$PLAY"
+[ -f "$PLAY/main.go" ] || cp "$TEMPLATE/main.go" "$PLAY/main.go"
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -eq 2 ] || die "usage: ./q new <rank> <quest-id>   (for example: ./q new e hello-go)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2
+    [ -d "$ARCHIVE/$rank/$id" ] && die "$ARCHIVE/$rank/$id already exists. Use ./q load $rank/$id"
+    stash
+    reset
+    {
+        echo "// Quest: $rank/$id"
+        echo "// Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo "//"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's|^|// |' || true
+        fi
+        echo
+        sed '1,/^$/d' "$TEMPLATE/main.go"
+    } > "$PLAY/main.go"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "the playground has no '// Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest="$ARCHIVE/$q"
+    if [ -d "$dest" ] && [ $force -eq 0 ] && ! diff -r "$PLAY" "$dest" >/dev/null 2>&1; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    rm -rf "$dest"; mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    reset
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="$ARCHIVE/$1"
+    [ -d "$src" ] || die "no such quest: $src"
+    stash
+    find "$PLAY" -mindepth 1 -delete
+    cp -R "$src/." "$PLAY/"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="$ARCHIVE/$1"; shift
+    [ -d "$src" ] || die "no such quest: $src"
+    exec go run "./$src" "$@"
+    ;;
+play)
+    if [ "${1:-}" = "--race" ]; then shift; exec go run -race "./$PLAY" "$@"; fi
+    exec go run "./$PLAY" "$@"
+    ;;
+test)
+    mods=$(go list -m -f '{{.Dir}}')
+    for m in $mods; do (cd "$m" && go vet ./... && go test "$@" ./...) || exit 1; done
+    ;;
+project)
+    [ $# -eq 1 ] || die "usage: ./q project <quest-id>"
+    dir="projects/$1"
+    [ -e "$dir" ] && die "$dir already exists"
+    mkdir -p "$dir"
+    (cd "$dir" && go mod init "hunter.local/$1" >/dev/null 2>&1)
+    go work use "./$dir"
+    echo "q: created module $dir and added it to go.work"
+    ;;
+list)
+    find "$ARCHIVE" -name main.go | sed "s|^$ARCHIVE/||; s|/main\.go$||" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Go roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,71 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Go is a small language built for large programs: fast builds, one formatting style, and concurrency in the language itself.
+It runs the cloud: container runtimes, orchestrators, proxies, databases and the command line tools of most platforms are written in it.
+Its simplicity is the trap. Every rank of this roadmap shows you how much depth sits under so few keywords.
 \end{pqWindow}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{All systems}: install the latest stable Go from go.dev/dl. It gives you {\ttfamily go},
+        {\ttfamily gofmt}, {\ttfamily go vet}, {\ttfamily go doc}, the test runner, the profiler and the race
+        detector in one download. Later releases install themselves through the {\ttfamily toolchain} line
+        in {\ttfamily go.mod}.
+  \item \textbf{Linux}: a C toolchain for cgo and the race detector ({\ttfamily sudo apt install build-essential}),
+        plus {\ttfamily git}, {\ttfamily curl}, {\ttfamily perf} and {\ttfamily strace}.
+  \item \textbf{macOS}: the Xcode command line tools ({\ttfamily xcode-select -{}-install}). Many systems
+        quests assume Linux: keep a Linux VM or container ready.
+  \item \textbf{Windows}: the official installer works for most quests. For the systems, container and
+        runtime tracks, use WSL2 with Ubuntu and follow the Linux steps.
+  \item An editor with gopls (the Go language server), formatting on save, and Git from the very first quest.
+  \item Later ranks: staticcheck, golangci-lint, govulncheck and Delve ({\ttfamily go install} each),
+        Docker or Podman, kind or k3d for a local Kubernetes cluster, Postgres and Redis in containers,
+        QEMU for the virtualization quests, and TinyGo with a cheap microcontroller board.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{A Tour of Go} and \emph{Effective Go} on go.dev: the first afternoon.
+  \item \emph{The Go Programming Language} by Donovan and Kernighan: the classic book, E-Rank to C-Rank.
+  \item \emph{Learning Go} by Jon Bodner: modern Go with generics and the current toolchain.
+  \item \emph{The Go Programming Language Specification} and \emph{The Go Memory Model}: short, precise, and the
+        final word. Read both by B-Rank.
+  \item The standard library documentation ({\ttfamily go doc} or pkg.go.dev) and its source. Read it often.
+  \item \emph{Concurrency in Go} by Katherine Cox-Buday for the concurrency track.
+  \item \emph{100 Go Mistakes and How to Avoid Them} by Teiva Harsanyi, from D-Rank on.
+  \item The Go blog, the release notes of every version, and the design documents in the proposal repository.
+  \item \emph{Designing Data-Intensive Applications} by Martin Kleppmann and the Raft paper for the data and cloud tracks.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one Go module. The roadmap folder contains a ready template
+({\ttfamily roadmaps/go/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/} is ignored by git and holds the quest you are working on right now.
+        {\ttfamily ./q play} runs it.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it as a main package in
+        {\ttfamily quests/<rank>/<id>/}. {\ttfamily ./q load} brings any old quest back, and
+        {\ttfamily ./q run} runs it without touching your playground.
+  \item Anything you write twice moves into the {\ttfamily hunter} library package, with tests. Later quests
+        build on it instead of starting from zero.
+  \item Dungeons, raids and bosses get their own module under {\ttfamily projects/}, created with
+        {\ttfamily ./q project <id>} and joined by {\ttfamily go.work}. {\ttfamily ./q test} vets and tests
+        everything you have ever written.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
