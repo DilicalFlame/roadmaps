@@ -1,3 +1,1218 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint go` to see which gates still need questions.
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+var s []int
+fmt.Println(len(s), s == nil)
+'''
+options = ["0 true", "0 false", "It panics with a nil dereference", "It does not compile: s is used before assignment"]
+answer = 1
+explain = "A declared slice without initializer is nil, and len of a nil slice is 0."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+x := 7 / 2
+fmt.Println(x)
+'''
+options = ["3.5", "3", "4", "It does not compile: integer division loses precision"]
+answer = 2
+explain = "Both operands are untyped integer constants, so the result is an int and division truncates toward zero."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+s := []int{1, 2, 3}
+t := s[:2]
+t = append(t, 99)
+fmt.Println(s)
+'''
+options = ["[1 2 3]", "[1 2 99]", "[1 2 3 99]", "It panics: index out of range"]
+answer = 2
+explain = "t has capacity 3, so append writes into the shared backing array and overwrites s[2]."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+var ErrX = errors.New("x")
+err := fmt.Errorf("context: %v", ErrX)
+fmt.Println(errors.Is(err, ErrX))
+'''
+options = ["true", "false", "It does not compile", "It panics"]
+answer = 2
+explain = "Only the %w verb wraps an error. With %v the message is copied but the chain is lost."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What is the type iter.Seq[int] defined as?"
+options = ["func(yield func(int) bool)", "func() (int, bool)", "chan int", "interface{ Next() (int, bool) }"]
+answer = 1
+explain = "An iterator is a push function that calls yield for each value and stops when yield returns false."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What happens with this code?"
+code = '''
+type T struct{}
+func (t *T) M() {}
+type I interface{ M() }
+
+var i I = T{}
+'''
+options = ["It compiles and i.M() works", "It does not compile: T does not implement I because M has a pointer receiver", "It compiles but panics at run time when i.M() is called", "It compiles, and go vet warns about the receiver"]
+answer = 2
+explain = "The method set of T does not include methods declared on *T, so only *T satisfies I."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+const big = 1 << 100
+fmt.Println(big >> 98)
+'''
+options = ["4", "0", "1", "It does not compile: constant overflows int"]
+answer = 1
+explain = "Untyped constants are exact at compile time; only the final value 4 must fit in an int."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does this program print when run?"
+code = '''
+func main() {
+    defer fmt.Println("a")
+    defer func() { recover() }()
+    panic("x")
+}
+'''
+options = ["a", "a, followed by panic: x and exit status 2", "Nothing, then panic: x", "panic: x, then a"]
+answer = 1
+explain = "Deferred calls run in reverse order: the recover stops the panic, then \"a\" prints and main returns normally."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "What does the Go 1 compatibility promise guarantee?"
+options = ["That the standard library never adds new packages", "That programs written to the Go 1 specification keep compiling and running correctly with later Go 1 releases, with narrow exceptions such as security fixes", "That binaries compiled with one Go 1 release run with the runtime of any other release", "That third party modules never break their APIs"]
+answer = 2
+explain = "The promise covers source compatibility of the language and standard library, not binaries or third party code."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Since Go 1.21, how does the toolchain keep old behavior for a module when a release changes a default, such as the per iteration loop variable?"
+options = ["It reads a compatibility flag passed to every go build", "It derives defaults (GODEBUG settings and language semantics) from the go line in go.mod", "It keeps old behavior only when GOFLAGS=-compat is set", "It never changes defaults; such changes need Go 2"]
+answer = 2
+explain = "The go version in go.mod selects the language version and the default GODEBUG settings, so upgrading the toolchain alone does not change behavior."
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "Which change makes type Circle satisfy interface Shape { Area() float64 }?"
+options = ["Declare type Circle struct implements Shape", "Add var _ Shape = Circle{} before the type declaration", "Define a method func (c Circle) Area() float64", "Embed Shape inside the Circle struct and do nothing else"]
+answer = 3
+explain = "Interfaces are satisfied implicitly by having the methods. Embedding Shape compiles but leaves a nil method that panics."
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+var x any = "hi"
+n, ok := x.(int)
+fmt.Println(n, ok)
+'''
+options = ["0 false", "0 true", "It panics: interface conversion", "It does not compile"]
+answer = 1
+explain = "The comma ok form never panics; on failure it returns the zero value and false."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+type MyErr struct{}
+func (*MyErr) Error() string { return "boom" }
+
+func f() error {
+    var p *MyErr = nil
+    return p
+}
+
+fmt.Println(f() == nil)
+'''
+options = ["true", "false", "It panics when Error is called", "It does not compile"]
+answer = 2
+explain = "The interface holds a type (*MyErr) and a nil pointer, so it is not a nil interface."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What does the constraint ~int mean in a type parameter list?"
+options = ["Exactly the type int and nothing else", "Any type whose underlying type is int, such as type Age int", "Any signed integer type", "Any type convertible to int"]
+answer = 2
+explain = "The tilde widens the type set from one type to all types with that underlying type."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "What happens with this code?"
+code = '''
+type Celsius float64
+func Max[T int | float64](a, b T) T { if a > b { return a }; return b }
+
+fmt.Println(Max(Celsius(1), Celsius(2)))
+'''
+options = ["It prints 2", "It does not compile: Celsius does not satisfy int | float64", "It panics at run time", "It prints 2 converted to float64"]
+answer = 2
+explain = "Without a tilde the union contains only int and float64 themselves, not types defined on them."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "What does io.TeeReader(r, w) return?"
+options = ["A reader that reads from r and w in turn", "A reader that reads from r and writes everything it reads to w", "A writer that copies everything to both r and w", "A pipe whose reader end is r and writer end is w"]
+answer = 2
+explain = "TeeReader is the streaming way to hash or log data while it is being consumed."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "How does the gc compiler implement generic functions?"
+options = ["It generates a separate copy for every type argument, like C++ templates", "It boxes every type argument into an interface and uses reflection", "It stencils one copy per GC shape and passes a dictionary with type information at run time", "It interprets generic code at run time"]
+answer = 3
+explain = "GC shape stenciling shares code between, for example, all pointer types, which is why generic code can be slower than hand specialized code."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "What happens with this code?"
+code = '''
+type Set[T comparable] struct{ m map[T]struct{} }
+
+func (s *Set[T]) Map[U comparable](f func(T) U) *Set[U] { ... }
+'''
+options = ["It compiles: methods may introduce extra type parameters", "It does not compile: methods cannot have their own type parameters", "It compiles only if U is constrained by any", "It compiles but cannot be called"]
+answer = 2
+explain = "Only the receiver's type parameters are available in methods; write a top level generic function instead."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "Why does HashiCorp's go-plugin run plugins as separate processes over RPC instead of using the standard plugin package?"
+options = ["Because the standard plugin package does not exist on Linux", "For crash isolation and because plugin requires the exact same toolchain and dependency versions and cannot unload code", "Because RPC is faster than in process calls", "Because separate processes share the host's heap without copying"]
+answer = 2
+explain = "The plugin package works only on some systems, needs identical builds, and a crash in a plugin takes down the host."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "Why was http.NewResponseController added in Go 1.20?"
+options = ["To replace http.ResponseWriter", "To reach optional features like Flush and SetWriteDeadline through middleware wrappers via an Unwrap method", "To allow handlers to return errors", "To add HTTP/3 support"]
+answer = 2
+explain = "Type asserting w.(http.Flusher) fails on a wrapping writer, while the controller unwraps until it finds the feature."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "About how many comparisons does binary search need at most on a sorted slice of 1,000,000 elements?"
+options = ["1,000", "20", "500,000", "1,000,000"]
+answer = 2
+explain = "Each comparison halves the range, and 2 to the 20 is about one million."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What does slices.BinarySearch([]int{1, 3, 5, 7}, 4) return?"
+options = ["-1, false", "2, false", "1, false", "0, false"]
+answer = 2
+explain = "It returns the position where 4 would be inserted to keep the slice sorted, and false since it is not present."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "What must a type implement to be used with container/heap?"
+options = ["Only Less(i, j int) bool", "sort.Interface plus Push(x any) and Pop() any", "Push, Pop and Peek", "The cmp.Ordered constraint"]
+answer = 2
+explain = "heap.Init, heap.Push and heap.Pop call Len, Less, Swap and your Push and Pop to maintain the heap."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Which input makes quicksort that always picks the first element as pivot take quadratic time?"
+options = ["An already sorted slice", "A slice of random values", "A slice with all distinct values in random order", "A very short slice"]
+answer = 1
+explain = "On sorted input the first element is the minimum, so every partition removes just one element."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "On which graphs can Dijkstra's algorithm give wrong shortest paths?"
+options = ["Graphs with cycles", "Graphs with negative edge weights", "Directed graphs", "Graphs with more than 10,000 nodes"]
+answer = 2
+explain = "Dijkstra assumes a finalized node can never be reached more cheaply later, which negative edges violate."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "What errors can a Bloom filter make?"
+options = ["False positives only: it may say a key is present when it is not", "False negatives only", "Both false positives and false negatives", "None, if sized correctly"]
+answer = 1
+explain = "Bits are only ever set, so a key that was added always tests positive."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "A HyperLogLog with 2^14 registers has a standard error of about?"
+options = ["0.8%", "8%", "0.01%", "25%"]
+answer = 1
+explain = "The error is about 1.04 divided by the square root of the register count, 1.04 / 128."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "What bound holds for the height of a red black tree with n keys?"
+options = ["At most log2(n)", "At most 2 log2(n + 1)", "At most n / 2", "Exactly log2(n), always perfectly balanced"]
+answer = 2
+explain = "The longest path can be at most twice the black height, which keeps operations logarithmic."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "With an FM index over a text of length n, how long does counting the occurrences of a pattern of length m take, given constant time rank queries?"
+options = ["O(n)", "O(m), independent of n", "O(m log n) for every occurrence", "O(n m)"]
+answer = 2
+explain = "Backward search processes one pattern character per step, narrowing a range of the BWT."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "What does a cuckoo filter support that a standard Bloom filter does not?"
+options = ["Zero false positives", "Deleting keys", "Storing values with keys", "Unlimited insertions without resizing"]
+answer = 2
+explain = "Cuckoo filters store fingerprints in buckets, so a fingerprint can be found and removed."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command creates a go.mod file for a new module?"
+options = ["go new example.com/hello", "go mod init example.com/hello", "go init", "go get -init example.com/hello"]
+answer = 2
+explain = "go mod init writes go.mod with the module path and the current Go version."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "What does GOOS=windows GOARCH=arm64 go build do on a Linux amd64 machine?"
+options = ["It fails: you must build on Windows", "It builds a Windows arm64 executable", "It builds a Linux binary that runs on Windows", "It downloads a Windows toolchain and runs the build there"]
+answer = 2
+explain = "Pure Go code cross compiles out of the box by setting the target system and architecture."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Which packages can import example.com/app/internal/store?"
+options = ["Any package in any module", "Only packages inside the tree rooted at example.com/app", "Only packages in the internal directory itself", "Only the main package of the module"]
+answer = 2
+explain = "Code under an internal directory is importable only from its parent directory tree."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Why does go build -ldflags \"-X main.version=1.2.3\" leave the version unchanged?"
+code = '''
+package main
+
+const version = "dev"
+'''
+options = ["-X needs the full module path, not main", "-X sets only string variables, and version is a constant", "-ldflags is ignored by go build", "The value must be quoted twice"]
+answer = 2
+explain = "The linker can patch the initial value of a package level string variable, but constants are compiled into the code."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What makes govulncheck reports less noisy than plain dependency scanners?"
+options = ["It only checks direct dependencies", "It reports vulnerabilities only in functions your code can actually reach", "It ignores vulnerabilities older than a year", "It only scans the standard library"]
+answer = 2
+explain = "It uses call graph analysis to see whether vulnerable symbols are reachable from your code."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What does GOPRIVATE=git.example.com/* do?"
+options = ["It encrypts those modules in the build cache", "It makes matching modules bypass the module proxy and the checksum database", "It hides those modules from go list", "It makes go get require a password for every module"]
+answer = 2
+explain = "Private code is fetched directly from its source and is never sent to public services."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Main requires A and C. A requires B v1.2.0, C requires B v1.4.0, and B v1.7.0 is the newest release. Which B does minimal version selection pick?"
+options = ["v1.2.0", "v1.4.0", "v1.7.0", "It reports a conflict"]
+answer = 2
+explain = "MVS picks the highest version that some module in the graph requires, never a newer one on its own."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Where do you write retract v1.0.1 to retract a bad release?"
+options = ["In the go.mod of every module that depends on you", "In the go.mod of a newer version of the same module", "In a RETRACT file at the repository root", "On sum.golang.org"]
+answer = 2
+explain = "The go command reads retractions from the latest version of the module itself."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What does go version -m prog print for a Go binary?"
+options = ["Only the Go version it was built with", "The Go version, the main module and dependency versions, and build settings such as the VCS revision and flags", "The source code of the main package", "The list of system libraries it links"]
+answer = 2
+explain = "Build information is embedded in every binary and can also be read at run time with debug.ReadBuildInfo."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "In a Bazel build with rules_go, what does Gazelle do?"
+options = ["It runs the tests in parallel", "It generates and updates BUILD files from the imports in your Go source", "It replaces go.mod", "It caches remote builds"]
+answer = 2
+explain = "Gazelle keeps Bazel targets in sync with Go packages so you do not write them by hand."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Which function does go test run as a test?"
+options = ["func TestAdd(t *testing.T) in add_test.go", "func testAdd(t *testing.T) in add_test.go", "func TestAdd() error in add_test.go", "func TestAdd(t *testing.T) in add.go, without the _test suffix"]
+answer = 1
+explain = "Tests live in _test.go files and have the form TestXxx(t *testing.T), with Xxx not starting with a lowercase letter."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "What is the difference between t.Errorf and t.Fatalf?"
+options = ["Errorf prints, Fatalf exits the whole test binary", "Errorf marks the test failed and continues, Fatalf marks it failed and stops the test function", "Errorf is for expected errors, Fatalf for panics", "There is none; Fatalf is a deprecated alias"]
+answer = 2
+explain = "Fatalf calls runtime.Goexit for the current test, so later checks in that test do not run."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "Which tests does go test -run 'TestGrade/negative' run?"
+options = ["Every test whose name contains negative", "Subtests of TestGrade whose name matches negative", "TestGrade and any test named negative", "Nothing: slashes are not allowed in -run"]
+answer = 2
+explain = "The pattern is split on slashes and each part matches one level of test and subtest names."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "In func TestMain(m *testing.M), what happens if you never call m.Run()?"
+options = ["The tests run anyway after TestMain returns", "No tests in the package run", "go test reports a compile error", "Only the benchmarks run"]
+answer = 2
+explain = "TestMain takes over control of the test binary; m.Run is what actually runs tests."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "Where does go test save an input that made a fuzz test fail?"
+options = ["In the system temp directory, deleted after the run", "In testdata/fuzz/FuzzName/ inside the package, so it runs as a regression test", "In GOCACHE only", "It only prints it to the terminal"]
+answer = 2
+explain = "Failing inputs become part of the seed corpus that plain go test runs every time."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "What does the race detector find?"
+options = ["Every possible data race in the program", "Data races that actually happen during the run being tested", "Deadlocks and goroutine leaks", "Races only in code that uses sync.Mutex"]
+answer = 2
+explain = "It instruments memory accesses and reports conflicts it observes, so coverage of concurrent paths matters."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "Why can this benchmark report 0.3 ns/op?"
+code = '''
+func BenchmarkSqrt(b *testing.B) {
+    for i := 0; i < b.N; i++ {
+        math.Sqrt(2)
+    }
+}
+'''
+options = ["Because math.Sqrt is a single CPU instruction", "Because the compiler can drop the call, since its constant result is never used", "Because b.N is too small", "Because benchmarks exclude function call time"]
+answer = 2
+explain = "Use the result (or b.Loop, which keeps calls in the loop body alive) to stop dead code elimination."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What does it mean for a history of operations to be linearizable?"
+options = ["Operations finish in the order they started", "Each operation appears to take effect instantly at some point between its invocation and its response", "All replicas eventually hold the same value", "No two operations ever overlap in time"]
+answer = 2
+explain = "Linearizability is checked by finding an order of linearization points consistent with real time."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "For deterministic simulation testing of a distributed system, what must be controlled?"
+options = ["Only the network", "Only random number generation", "Every source of nondeterminism: scheduling, time, randomness, network and disk, all derived from one seed", "Nothing, as long as tests are repeated many times"]
+answer = 3
+explain = "With every input fixed by a seed, any failure can be replayed exactly."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What does the TLC model checker do with a TLA+ specification?"
+options = ["It generates Go code from the spec", "It explores every reachable state of a finite model and checks invariants and temporal properties", "It runs random tests against your implementation", "It proves the spec correct for unbounded models"]
+answer = 2
+explain = "TLC is exhaustive within the bounds you give it, which is why small models find deep bugs."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "What is os.Args[0]?"
+options = ["The first argument after the program name", "The program name or path as it was invoked", "The number of arguments", "The current working directory"]
+answer = 2
+explain = "User arguments start at os.Args[1]."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "What does this program print, and with which exit status?"
+code = '''
+func main() {
+    defer fmt.Println("bye")
+    os.Exit(3)
+}
+'''
+options = ["bye, exit status 3", "Nothing, exit status 3", "bye, exit status 0", "Nothing, exit status 0"]
+answer = 2
+explain = "os.Exit ends the process immediately; deferred functions do not run."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "What does exec.Command(\"ls\", \"*.go\").Run() pass to ls?"
+options = ["The list of Go files in the directory", "The literal string *.go, because no shell expands it", "Nothing: the call fails with a syntax error", "All files in the directory"]
+answer = 2
+explain = "os/exec starts programs directly. Use filepath.Glob to expand patterns yourself."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "When saving a file atomically, why write the temporary file in the same directory as the target?"
+options = ["So the file permissions are copied", "Because rename is atomic only within one file system", "Because os.CreateTemp cannot write elsewhere", "To keep the directory sorted"]
+answer = 2
+explain = "A rename across file systems turns into a copy, which is not atomic."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "What does putting a terminal into raw mode with term.MakeRaw turn off?"
+options = ["Colors and cursor movement", "Line buffering, echo and the special handling of keys like Ctrl-C", "Unicode support", "Output to stdout"]
+answer = 2
+explain = "In raw mode every key reaches the program immediately, which is why the old state must be restored on exit."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "On Linux, what does os.UserConfigDir() return?"
+options = ["/etc", "$XDG_CONFIG_HOME if set, otherwise $HOME/.config", "$HOME", "The directory of the executable"]
+answer = 2
+explain = "It follows the XDG base directory convention on Unix systems other than macOS."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "When a user presses Ctrl-Z, which processes receive SIGTSTP?"
+options = ["Only the shell", "Only the most recently started process", "Every process in the terminal's foreground process group", "Every process owned by the user"]
+answer = 3
+explain = "Job control works on process groups, so a shell must put each pipeline in its own group."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "Why does a watch on a single file often stop firing after an editor saves it?"
+options = ["inotify limits each file to one event", "The editor writes a new file and renames it over the old one, so the watched inode is gone", "Editors disable inotify while they run", "Saving changes the file permissions"]
+answer = 2
+explain = "Watch the directory and filter by name to survive atomic saves."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "What must an init process running as PID 1 do that ordinary programs need not?"
+options = ["Run as root", "Reap orphaned child processes so they do not stay as zombies", "Handle SIGKILL", "Write to the kernel log"]
+answer = 2
+explain = "Orphans are reparented to PID 1, which must wait for them."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "In an OCI image layer, what does a file named .wh.config.yaml mean?"
+options = ["A hidden configuration file", "config.yaml from the lower layers is deleted in this layer", "config.yaml is read only", "A checksum of config.yaml"]
+answer = 2
+explain = "Whiteout files record deletions in layered file systems."
+
+[[question]]
+track = "conc"
+gate = "E"
+prompt = "When does a send on an unbuffered channel complete?"
+options = ["Immediately", "When a receiver takes the value", "When the channel is closed", "After the scheduler's next tick"]
+answer = 2
+explain = "Unbuffered channels synchronize sender and receiver."
+
+[[question]]
+track = "conc"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+ch := make(chan int, 2)
+ch <- 1
+ch <- 2
+close(ch)
+for v := range ch {
+    fmt.Print(v)
+}
+'''
+options = ["12", "Nothing: the channel is closed", "12 followed by a panic", "It deadlocks"]
+answer = 1
+explain = "Values buffered before close are still delivered; range stops when the channel is drained."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "What does a receive from a closed, empty channel do?"
+options = ["It blocks forever", "It panics", "It returns the zero value immediately, and ok is false in the two value form", "It returns the last value sent"]
+answer = 3
+explain = "Closing broadcasts to all receivers, which is why done channels work."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "Where should wg.Add(1) be called when starting a goroutine?"
+options = ["Before the go statement, in the goroutine that will call Wait", "As the first line inside the new goroutine", "After wg.Wait()", "Anywhere, the order does not matter"]
+answer = 1
+explain = "If Add runs inside the goroutine, Wait can return before the goroutine has registered."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "In a select statement, what happens to a case that receives from a nil channel?"
+options = ["It panics", "It receives the zero value", "It never proceeds, as if the case were not there", "It closes the channel"]
+answer = 3
+explain = "Setting a finished channel to nil is the idiom for disabling a case."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "With g, ctx := errgroup.WithContext(parent), what happens when one function returns an error?"
+options = ["All other goroutines are killed immediately", "ctx is cancelled, and g.Wait returns the first error after all functions return", "g.Wait returns immediately with the error", "The error is ignored unless SetLimit is used"]
+answer = 2
+explain = "Goroutines must watch ctx to stop early; errgroup cannot stop them for you."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "What is true of this program under the Go memory model?"
+code = '''
+var data int
+var ready bool
+
+go func() { data = 42; ready = true }()
+for !ready {
+}
+fmt.Println(data)
+'''
+options = ["It always prints 42", "It always prints 0", "It has a data race, so it may loop forever or print 0", "It does not compile"]
+answer = 3
+explain = "Without synchronization there is no happens before edge, and the compiler may hoist the read of ready."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "For which workload is sync.Map designed?"
+options = ["Any map shared between goroutines", "Keys written once and read many times, or goroutines working on disjoint sets of keys", "Maps that are mostly written", "Maps with fewer than 10 keys"]
+answer = 2
+explain = "For other patterns a plain map with a mutex is usually as fast and type safe."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "Why can a lock free stack in Go suffer from ABA if it reuses nodes through sync.Pool?"
+options = ["Because atomic.Pointer is not atomic on arm64", "Because a reused node can reappear at the same address with new contents, so a compare and swap succeeds wrongly", "Because sync.Pool copies nodes", "It cannot: the garbage collector prevents ABA in all cases"]
+answer = 2
+explain = "The GC prevents ABA only while nodes are never reused as long as someone may still hold them."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "A service handles 2000 requests per second with 50 ms average latency. By Little's law, how many requests are in flight on average?"
+options = ["40", "100", "2000", "40000"]
+answer = 2
+explain = "L = lambda times W = 2000 per second times 0.05 seconds."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "What does net.Listen(\"tcp\", \":8080\") listen on?"
+options = ["Only localhost", "Port 8080 on all local addresses", "A random port", "Port 8080 on the first network interface"]
+answer = 2
+explain = "An empty host means every local address, IPv4 and IPv6."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+p := netip.MustParsePrefix("10.0.0.0/24")
+a := netip.MustParseAddr("10.0.1.5")
+fmt.Println(p.Contains(a))
+'''
+options = ["true", "false", "It panics: invalid prefix", "10.0.0.0/24"]
+answer = 2
+explain = "A /24 covers 10.0.0.0 to 10.0.0.255."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "A client sends 100 bytes over TCP with one Write. How does the server receive them?"
+options = ["Always in exactly one Read of 100 bytes", "In one or more Reads, since TCP is a byte stream without message boundaries", "In 100 Reads of one byte", "In a single Read only if the buffer is exactly 100 bytes"]
+answer = 2
+explain = "Protocols over TCP need their own framing, such as delimiters or length prefixes."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "After conn.SetReadDeadline(time.Now().Add(30 * time.Second)), what happens to reads after 30 seconds?"
+options = ["The deadline resets automatically after every successful read", "Every read fails with a timeout error until a new deadline is set, even on an active connection", "Only idle reads fail", "The connection is closed automatically"]
+answer = 2
+explain = "Deadlines are absolute times, so an idle timeout means setting a new one before each read."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "When does io.ReadFull(conn, buf) return io.ErrUnexpectedEOF?"
+options = ["When no bytes were read before EOF", "When some but not all of len(buf) bytes were read before EOF", "When the connection times out", "When buf is empty"]
+answer = 2
+explain = "With zero bytes read it returns plain io.EOF."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "In a DNS message, what does a label length byte with its top two bits set (0xC0) mean?"
+options = ["The label is longer than 63 bytes", "It is a compression pointer to a name at an earlier offset in the message", "The label is in uppercase", "The end of the name"]
+answer = 2
+explain = "Name compression saves space by pointing back to names already written."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What is Go's default for TCP_NODELAY on new TCP connections?"
+options = ["Enabled, so Nagle's algorithm is off", "Disabled, so Nagle's algorithm is on", "It depends on GOMAXPROCS", "It is only set for TLS connections"]
+answer = 1
+explain = "Go sets no delay by default; use SetNoDelay(false) to batch small writes."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "In HTTP/2, which stream IDs are used by streams initiated by the client?"
+options = ["Odd numbers", "Even numbers", "Any number above 1000", "Only stream 0"]
+answer = 1
+explain = "Stream 0 is for the connection, servers use even IDs for pushed streams."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Which problem of HTTP/2 over TCP does QUIC solve by running streams over UDP?"
+options = ["Header size", "Head of line blocking: one lost packet stalls every stream on the connection", "The lack of encryption", "Missing support for multiplexing"]
+answer = 2
+explain = "QUIC handles loss per stream, so other streams keep flowing."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "In DNSSEC, which record carries the signature over a record set?"
+options = ["DNSKEY", "DS", "RRSIG", "NSEC"]
+answer = 3
+explain = "DNSKEY holds public keys, DS links a zone to its parent, NSEC proves nonexistence."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "After resp, err := http.Get(url) returns a nil error, what must you do?"
+options = ["Nothing, the body is closed automatically", "Close resp.Body when done, usually with defer", "Call resp.Done()", "Check that resp is not nil before every read"]
+answer = 2
+explain = "Not closing the body leaks the connection and its goroutines."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Which requests does http.HandleFunc(\"/\", h) receive?"
+options = ["Only requests for exactly /", "Every request whose path is not matched by a more specific registered pattern", "Only GET requests", "None until ListenAndServe is given a handler"]
+answer = 2
+explain = "A pattern ending in a slash matches the whole subtree, and / is the root of everything."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "With Go 1.22 ServeMux, which requests does the pattern \"GET /books/{id}\" match?"
+options = ["Only GET requests", "GET and HEAD requests", "Any method", "GET requests with a query parameter named id"]
+answer = 2
+explain = "A GET pattern also matches HEAD; read the wildcard with r.PathValue(\"id\")."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "What is the timeout of http.DefaultClient?"
+options = ["30 seconds", "60 seconds", "None: a request can wait forever", "It follows the server's Keep-Alive header"]
+answer = 3
+explain = "Always create a client with Timeout set or use a request context with a deadline."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Which HTTP method does a browser use for a CORS preflight request?"
+options = ["GET", "HEAD", "OPTIONS", "POST"]
+answer = 3
+explain = "The preflight asks the server which methods and headers are allowed before the real request."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Why is SHA-256 of a password with a salt still a poor way to store passwords?"
+options = ["SHA-256 is broken", "It is fast, so attackers can test billions of guesses per second", "Salts make hashes reversible", "It produces hashes that are too long"]
+answer = 2
+explain = "bcrypt, scrypt and argon2id are deliberately slow and memory hard."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Which http.Server field protects against clients that send headers very slowly?"
+options = ["WriteTimeout", "IdleTimeout", "ReadHeaderTimeout", "MaxHeaderBytes"]
+answer = 3
+explain = "Without it a slow client can hold a connection and goroutine forever."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "What does PKCE protect against in the OAuth authorization code flow?"
+options = ["Cross site scripting", "A stolen authorization code being exchanged for tokens, since only the client knows the code verifier", "Expired refresh tokens", "Phishing of the login page"]
+answer = 2
+explain = "The token request must include the verifier whose hash was sent with the authorization request."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "When validating an OpenID Connect ID token, what must the aud claim contain?"
+options = ["The issuer URL", "The user's email", "Your client ID", "The redirect URI"]
+answer = 3
+explain = "A token issued to another client must not be accepted by yours."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "A client retries POST /payments after a timeout. What prevents charging twice?"
+options = ["Using HTTP/2", "Returning 202 Accepted", "An idempotency key stored with the result, so the retry returns the original outcome", "A shorter timeout on the client"]
+answer = 3
+explain = "The server deduplicates by key and replays the stored response."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "How does json.Marshal encode a field tagged `json:\"name,omitempty\"` that holds an empty string?"
+options = ["As \"name\": \"\"", "As \"name\": null", "The field is left out", "It returns an error"]
+answer = 3
+explain = "omitempty skips false, 0, nil and empty values."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "How does json.Marshal handle an unexported struct field?"
+options = ["It encodes it with a lowercase name", "It ignores the field", "It returns an error", "It panics"]
+answer = 2
+explain = "encoding/json only sees exported fields through reflection."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "What is wrong with this query?"
+code = '''
+db.Query("SELECT * FROM users WHERE name = '" + name + "'")
+'''
+options = ["Nothing, if name is short", "It allows SQL injection; use a placeholder and pass name as an argument", "database/sql requires uppercase table names", "Query cannot return more than one row"]
+answer = 2
+explain = "Placeholders send values separately from the SQL text."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "After a for rows.Next() loop ends, what should you check?"
+options = ["rows.Close() is called automatically, nothing else", "rows.Err(), because the loop also stops on errors", "db.Ping()", "That rows.Next() returns false again"]
+answer = 2
+explain = "Next returns false both at the end and on error, so the error has to be read separately."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What happens if an error path returns without calling tx.Rollback()?"
+options = ["Nothing, the transaction commits", "The transaction stays open and holds a pooled connection and its locks", "The database rolls back immediately", "database/sql panics"]
+answer = 2
+explain = "Defer tx.Rollback() right after Begin; it is a no op after Commit."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What happens if you encrypt two messages with AES-GCM using the same key and nonce?"
+options = ["Nothing bad, the tag still protects them", "Confidentiality and authenticity are both broken", "The second encryption fails", "Only the tags are equal"]
+answer = 2
+explain = "Nonce reuse leaks the XOR of plaintexts and lets an attacker forge tags."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Two transactions each read both on call doctors and each takes a different one off call, leaving none. Which isolation level prevents this write skew?"
+options = ["READ COMMITTED", "REPEATABLE READ in Postgres (snapshot isolation)", "SERIALIZABLE", "READ UNCOMMITTED"]
+answer = 3
+explain = "Snapshot isolation allows write skew; serializable detects the conflict and aborts one transaction."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "After creating and fsyncing a new file, what else must be fsynced for the file to survive a crash?"
+options = ["Nothing", "Its parent directory, so the directory entry is durable", "The root file system", "The swap file"]
+answer = 2
+explain = "The file's data and its name in the directory are persisted separately."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Compared with tiered compaction, what does leveled compaction in an LSM tree trade?"
+options = ["Lower write amplification for higher read amplification", "Higher write amplification for lower read and space amplification", "Nothing; it is strictly better", "Lower space use for much slower writes and reads"]
+answer = 2
+explain = "Leveled compaction rewrites data more often to keep fewer overlapping files per level."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Which anomaly is still possible under snapshot isolation built on MVCC?"
+options = ["Dirty reads", "Non repeatable reads", "Write skew", "Lost updates of the same row"]
+answer = 3
+explain = "Snapshot isolation detects write write conflicts on the same row but not conflicts through reads."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "Why can a Go binary built with default settings fail to start in a scratch container image?"
+options = ["scratch images cannot run Go", "Using packages like net or os/user can enable cgo and link it dynamically against libc, which scratch lacks", "Go binaries need a shell to start", "scratch only supports arm64"]
+answer = 2
+explain = "Build with CGO_ENABLED=0 for a fully static binary."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "With default options, what is the minimum level a slog handler logs?"
+options = ["Debug", "Info", "Warn", "Error"]
+answer = 2
+explain = "Set HandlerOptions.Level to log debug messages."
+
+[[question]]
+track = "cloud"
+gate = "C"
+prompt = "What happens when a Kubernetes readiness probe fails?"
+options = ["The container is restarted", "The pod is removed from the Service endpoints until it passes again", "The node is drained", "The deployment is rolled back"]
+answer = 2
+explain = "Liveness failures restart containers; readiness failures only stop traffic."
+
+[[question]]
+track = "cloud"
+gate = "C"
+prompt = "What does a circuit breaker do in the half open state?"
+options = ["Rejects every request", "Accepts every request", "Lets a limited number of trial requests through, closing on success and reopening on failure", "Retries every failed request"]
+answer = 3
+explain = "Half open probes whether the backend has recovered."
+
+[[question]]
+track = "cloud"
+gate = "B"
+prompt = "When does a Raft candidate become leader?"
+options = ["When it has the longest log", "When it receives votes from a majority of the cluster in its term", "When its election timeout fires first", "When the previous leader hands over"]
+answer = 2
+explain = "Majority votes ensure at most one leader per term."
+
+[[question]]
+track = "cloud"
+gate = "B"
+prompt = "What does a shared informer in client-go give a controller?"
+options = ["Write access to etcd", "A local cache kept in sync by a list followed by a watch, plus event handlers", "A lock on the watched resources", "A metrics endpoint"]
+answer = 2
+explain = "Controllers read from the cache instead of polling the API server."
+
+[[question]]
+track = "cloud"
+gate = "A"
+prompt = "Why can a Raft leader not mark an entry from an earlier term committed just because a majority stores it?"
+options = ["Because entries from earlier terms are always discarded", "Because a future leader could still overwrite it; leaders commit only by counting replicas of entries from their current term", "Because followers ignore old entries", "It can; that is the commit rule"]
+answer = 2
+explain = "This is the scenario of figure 8 in the Raft paper."
+
+[[question]]
+track = "cloud"
+gate = "A"
+prompt = "A client holding a lease pauses for a long GC and writes after the lease expired. What prevents corruption?"
+options = ["A shorter lease", "Fencing tokens: storage rejects writes with a token lower than the highest it has seen", "Synchronized clocks", "Retrying the write"]
+answer = 2
+explain = "Leases alone cannot stop a paused process; the storage must check a monotonic token."
+
+[[question]]
+track = "runtime"
+gate = "E"
+prompt = "What does unsafe.Sizeof(\"hello\") return on a 64 bit system?"
+options = ["5", "6", "16", "8"]
+answer = 3
+explain = "A string value is a header of a pointer and a length, whatever the contents."
+
+[[question]]
+track = "runtime"
+gate = "E"
+prompt = "What does runtime.NumGoroutine() return at the start of main in a simple program?"
+options = ["0", "1", "The number of CPUs", "GOMAXPROCS"]
+answer = 2
+explain = "Only the main goroutine counts; runtime system goroutines are excluded."
+
+[[question]]
+track = "runtime"
+gate = "D"
+prompt = "What is the size of a slice value such as []byte on a 64 bit system?"
+options = ["8 bytes", "16 bytes", "24 bytes", "The length of the slice"]
+answer = 3
+explain = "A slice header holds a pointer, a length and a capacity."
+
+[[question]]
+track = "runtime"
+gate = "D"
+prompt = "What does \"moved to heap: x\" in go build -gcflags=-m output mean?"
+options = ["x is a global variable", "Escape analysis found that x outlives its stack frame, so it is allocated on the heap", "x will be freed by a finalizer", "x is too big for a register"]
+answer = 2
+explain = "Values whose address escapes the function cannot live on its stack."
+
+[[question]]
+track = "runtime"
+gate = "C"
+prompt = "What is GOMEMLIMIT?"
+options = ["A hard limit; allocation fails above it", "A soft memory limit; the GC runs more often to stay under it", "The maximum stack size of a goroutine", "The size of the heap arena"]
+answer = 2
+explain = "It helps services in containers stay under their memory limit without tuning GOGC alone."
+
+[[question]]
+track = "runtime"
+gate = "C"
+prompt = "Which rule must hold for s := unsafe.String(&b[0], len(b)) to be safe?"
+options = ["b must be a constant", "The bytes of b must not be modified while s is in use", "len(b) must be a power of two", "b must have been allocated with make"]
+answer = 2
+explain = "Strings are assumed immutable; changing the bytes breaks that assumption."
+
+[[question]]
+track = "runtime"
+gate = "B"
+prompt = "In the Go scheduler's G, M and P model, what is a P?"
+options = ["A process", "A processor context needed to run Go code, with its own run queue; GOMAXPROCS sets how many exist", "A pointer to a goroutine stack", "A page of heap memory"]
+answer = 2
+explain = "An M (OS thread) must hold a P to run goroutines."
+
+[[question]]
+track = "runtime"
+gate = "B"
+prompt = "What does a non empty interface value contain at run time?"
+options = ["Only a pointer to the data", "A pointer to an itab (type and method table) and a pointer to the data", "A copy of the dynamic value and its size", "A type name string and the value"]
+answer = 2
+explain = "Empty interfaces hold a type pointer instead of an itab."
+
+[[question]]
+track = "runtime"
+gate = "A"
+prompt = "Which description fits the Go garbage collector?"
+options = ["Generational, moving, stop the world", "Concurrent, tri color mark and sweep, non generational and non moving", "Reference counting with cycle detection", "Copying collector with two semispaces"]
+answer = 2
+explain = "Not moving objects lets pointers be passed to C and keeps the design simple."
+
+[[question]]
+track = "runtime"
+gate = "A"
+prompt = "Why does the Go GC enable a write barrier during marking?"
+options = ["To make writes faster", "To keep the tri color invariant while goroutines change pointers during concurrent marking", "To prevent data races", "To count allocations"]
+answer = 2
+explain = "Without it, the mutator could hide a white object behind a black one and it would be freed while in use."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "What does the -benchmem flag add to benchmark output?"
+options = ["Peak memory of the process", "Bytes allocated per operation and allocations per operation", "Memory bandwidth", "The GC pause times"]
+answer = 2
+explain = "B/op and allocs/op are often the first numbers to improve."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Why is make([]int, 0, n) faster than an empty slice when you append exactly n items?"
+options = ["make zeroes memory faster", "It allocates once instead of repeatedly growing and copying the backing array", "append is not used with make", "The compiler unrolls the loop"]
+answer = 2
+explain = "Capacity planning removes reallocations."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does benchstat add over comparing two benchmark runs by eye?"
+options = ["It runs the benchmarks for you", "It reports the change with its variability and a significance test across repeated runs", "It makes benchmarks faster", "It converts results to charts"]
+answer = 2
+explain = "Run each side about ten times; one run says little."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "In pprof's top output, what is the difference between flat and cum?"
+options = ["They are the same", "flat is time spent in the function itself, cum includes time in the functions it calls", "flat is wall time, cum is CPU time", "flat is for the current goroutine, cum for all"]
+answer = 2
+explain = "A function with low flat and high cum is a caller of the real hot spot."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Where does the go command look for a profile for profile guided optimization by default?"
+options = ["$GOPATH/pgo", "default.pgo in the main package's directory", "profile.out in the module root", "The latest file in GOCACHE"]
+answer = 2
+explain = "-pgo=auto is the default and picks up default.pgo automatically."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "What does go tool trace show that a CPU profile does not?"
+options = ["Which functions use the most CPU", "When goroutines run, block, wait on the scheduler and how GC events interleave over time", "Memory allocations by line", "Source code coverage"]
+answer = 2
+explain = "Traces explain latency, profiles explain where CPU goes."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What is false sharing?"
+options = ["Two goroutines reading the same variable", "Different cores writing different variables that share a cache line, forcing it to bounce between them", "A mutex shared by mistake", "Copying a struct that contains a mutex"]
+answer = 2
+explain = "Padding hot counters to separate cache lines fixes it."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why is the block profile empty by default?"
+options = ["It only works on Linux", "It is off until runtime.SetBlockProfileRate is called with a positive rate", "It requires the race detector", "It only records channel operations"]
+answer = 2
+explain = "The mutex profile similarly needs runtime.SetMutexProfileFraction."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "With GOGC=off and GOMEMLIMIT set, when does the garbage collector run?"
+options = ["Never", "Every two minutes", "Only when the heap approaches the memory limit", "After every allocation"]
+answer = 3
+explain = "This gives maximum throughput while the limit still caps memory."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What are GC mark assists?"
+options = ["Extra GC worker threads started by the runtime", "Work that allocating goroutines must do during marking, in proportion to their allocation, which can add latency", "Hints the programmer gives the GC", "The sweep phase"]
+answer = 2
+explain = "Reducing allocation rate during marking reduces assists and tail latency."
+
+[[question]]
+track = "langs"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+re := regexp.MustCompile(`a+b`)
+fmt.Println(re.FindString("caaab"))
+'''
+options = ["ab", "aaab", "caaab", "An empty line"]
+answer = 2
+explain = "It finds the leftmost match, which starts at the first a and is as long as possible."
+
+[[question]]
+track = "langs"
+gate = "E"
+prompt = "Inside {{range .Items}} ... {{end}} in text/template, what does the dot refer to?"
+options = ["The whole data value passed to Execute", "The current element of .Items", "The index of the current element", "Nothing; dot is not allowed in range"]
+answer = 2
+explain = "Use $ to reach the top level data inside a range."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "Which grammar gives * higher precedence than + in a recursive descent parser?"
+options = ["expr = term { \"+\" term }, term = factor { \"*\" factor }", "expr = factor { \"*\" factor }, factor = term { \"+\" term }", "expr = expr \"+\" expr or expr \"*\" expr", "expr = number { (\"+\" or \"*\") number }"]
+answer = 1
+explain = "Lower precedence operators sit higher in the grammar, so tighter ones are parsed deeper."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "What does parser.ParseFile from go/parser return on success?"
+options = ["A list of tokens", "An *ast.File, the syntax tree of the file", "A *types.Package", "Formatted source code"]
+answer = 2
+explain = "Type information comes later from go/types."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "In a Pratt parser, how is a right associative operator like ^ usually parsed?"
+options = ["By parsing the right operand with a higher binding power than the operator", "By parsing the right operand with a binding power slightly lower than the operator's own", "By reversing the token stream", "Pratt parsers cannot parse right associative operators"]
+answer = 2
+explain = "Then a following ^ can still bind into the right operand, giving 2^(3^2)."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "What is the running time of simulating a Thompson NFA for a pattern of size m on text of size n?"
+options = ["Exponential in n in the worst case", "O(n times m), with no catastrophic backtracking", "O(n) for any pattern including backreferences", "O(m squared)"]
+answer = 2
+explain = "Go's regexp package uses this approach, which is why it does not support backreferences."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "How does the Language Server Protocol frame messages between editor and server?"
+options = ["One JSON object per line", "JSON-RPC 2.0 messages preceded by a Content-Length header", "Protobuf over gRPC", "XML over HTTP"]
+answer = 2
+explain = "The header tells the reader how many bytes of JSON follow."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "What property defines static single assignment form?"
+options = ["Every function has one return", "Every variable is assigned exactly once, with phi nodes where control flow merges", "Every expression has a single type", "Every block has a single instruction"]
+answer = 2
+explain = "SSA makes data flow explicit and simplifies optimizations."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "When linear scan register allocation runs out of registers, what does the classic algorithm spill?"
+options = ["The interval that started first", "The interval whose end lies furthest in the future", "The shortest interval", "A random interval"]
+answer = 2
+explain = "Spilling the longest remaining interval frees a register for the longest time."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "What is the idea of semi naive evaluation in Datalog?"
+options = ["Evaluate rules in random order", "Each iteration joins only the facts derived in the previous iteration, instead of recomputing everything", "Evaluate only the first rule", "Skip negation"]
+answer = 2
+explain = "Using the delta of new facts avoids rederiving known facts every round."
