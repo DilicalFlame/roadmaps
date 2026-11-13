@@ -1,0 +1,1622 @@
+# Assessment: two questions per (track, gate) for gates E to A.
+# The CLI shuffles options and adds "I don't know".
+
+# ---------------- net ----------------
+[[question]]
+track = "net"
+gate = "E"
+prompt = "Which transport protocol provides ordered, reliable, connection oriented delivery?"
+options = ["TCP", "UDP", "ICMP", "ARP"]
+answer = 1
+explain = "TCP is connection oriented and reliable; UDP is connectionless and best effort."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "A server binds to 127.0.0.1 only. Who can reach it?"
+options = ["Only processes on the same machine", "Any host on the local network", "Any host on the internet", "Only the router"]
+answer = 1
+explain = "127.0.0.1 is loopback, reachable only from the same host. Bind to 0.0.0.0 to accept external connections."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "A TCP recv() returns fewer bytes than one full application message. What must the application do?"
+options = ["Keep reading and reassemble until it has a full message", "Discard the partial data", "Assume the message was truncated by the peer", "Switch to UDP"]
+answer = 1
+explain = "TCP is a byte stream with no message boundaries, so the application must frame and reassemble messages itself."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "Sockets pile up in CLOSE_WAIT on your server. What does that usually indicate?"
+options = ["The application is not calling close() on connections the peer closed", "The client is attacking you", "The kernel is out of memory", "DNS is misconfigured"]
+answer = 1
+explain = "CLOSE_WAIT means the peer sent FIN but the local application has not closed its side, a common resource leak bug."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "What problem does SO_REUSEPORT solve for a multi process server?"
+options = ["Several processes can listen on the same port with the kernel load balancing connections", "It reuses TIME_WAIT sockets immediately", "It disables Nagle's algorithm", "It enables TCP fast open"]
+answer = 1
+explain = "SO_REUSEPORT lets multiple sockets bind the same port; the kernel distributes incoming connections across them."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "In edge triggered epoll, why must you read until EAGAIN?"
+options = ["You are notified only on state changes, so unread data gives no further events", "Otherwise the socket closes", "To avoid a memory leak", "Edge triggered mode requires blocking reads"]
+answer = 1
+explain = "Edge triggered mode signals a readiness transition once; if you leave data unread you will not get another notification."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "In TCP, what is the bandwidth delay product used to size?"
+options = ["The socket buffers needed to keep a high latency link full", "The maximum segment size", "The congestion window on loss", "The number of connections"]
+answer = 1
+explain = "BDP equals bandwidth times round trip time, the amount of in flight data needed to fully utilize the link, so buffers must be at least that large."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What does an eBPF XDP program act on?"
+options = ["Packets at the driver level before the kernel network stack", "HTTP requests after TLS termination", "System calls from user space", "Only outgoing packets"]
+answer = 1
+explain = "XDP runs eBPF at the earliest receive point in the driver, enabling very fast drop, redirect or pass decisions before stack processing."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Maglev hashing is chosen for a load balancer primarily because it provides what?"
+options = ["Consistent backend selection with minimal disruption when the backend set changes", "Encryption of traffic", "Lower latency than any hashing", "Automatic TLS termination"]
+answer = 1
+explain = "Maglev gives consistent hashing with even distribution and little remapping when backends are added or removed."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Anycast routes a client to a service how?"
+options = ["To the topologically nearest node announcing the shared address", "To a random node", "To a fixed primary node", "Through a central load balancer"]
+answer = 1
+explain = "Anycast advertises one address from many locations; routing delivers the client to the nearest announcing node."
+
+# ---------------- http ----------------
+[[question]]
+track = "http"
+gate = "E"
+prompt = "Which HTTP status code means the resource was not found?"
+options = ["404", "200", "301", "500"]
+answer = 1
+explain = "404 Not Found; 200 is success, 301 is a permanent redirect, 500 is a server error."
+
+[[question]]
+track = "http"
+gate = "E"
+prompt = "Which HTTP header tells the client how many bytes the body contains?"
+options = ["Content-Length", "Content-Type", "Host", "Accept"]
+answer = 1
+explain = "Content-Length is the body size in bytes; Content-Type is the media type."
+
+[[question]]
+track = "http"
+gate = "D"
+prompt = "Which HTTP methods are expected to be idempotent?"
+options = ["PUT and DELETE", "POST and PATCH", "POST only", "None of them"]
+answer = 1
+explain = "PUT and DELETE are idempotent: repeating them yields the same result. POST is not."
+
+[[question]]
+track = "http"
+gate = "D"
+prompt = "A browser sends an OPTIONS request before a cross origin POST. What is this?"
+options = ["A CORS preflight", "A cache revalidation", "A redirect", "A WebSocket upgrade"]
+answer = 1
+explain = "For non simple cross origin requests the browser sends a CORS preflight OPTIONS to check if the request is allowed."
+
+[[question]]
+track = "http"
+gate = "C"
+prompt = "A request carries both Content-Length and Transfer-Encoding: chunked. What should a safe server do?"
+options = ["Reject it as ambiguous", "Trust Content-Length", "Trust the chunked encoding", "Pick the larger value"]
+answer = 1
+explain = "Accepting both invites request smuggling when a proxy and server disagree; a robust server rejects the ambiguity."
+
+[[question]]
+track = "http"
+gate = "C"
+prompt = "What does HPACK in HTTP/2 do?"
+options = ["Compresses headers with static and dynamic tables", "Encrypts the connection", "Multiplexes TCP connections", "Compresses response bodies"]
+answer = 1
+explain = "HPACK is HTTP/2 header compression using indexed static and dynamic tables plus Huffman coding."
+
+[[question]]
+track = "http"
+gate = "B"
+prompt = "In HTTP/2, what prevents a slow reader from exhausting server memory?"
+options = ["Flow control via WINDOW_UPDATE frames", "The Content-Length header", "TCP keepalive", "HPACK"]
+answer = 1
+explain = "HTTP/2 has connection and stream level flow control; the server only sends up to the window the receiver advertises."
+
+[[question]]
+track = "http"
+gate = "B"
+prompt = "A reverse proxy and backend disagree on message framing, letting one request be interpreted as two. This is called what?"
+options = ["Request smuggling", "Cache poisoning", "Slowloris", "Cross site scripting"]
+answer = 1
+explain = "Request smuggling exploits framing disagreements between a front end and back end to desync the request stream."
+
+[[question]]
+track = "http"
+gate = "A"
+prompt = "Why can HTTP/3 complete a connection in fewer round trips than HTTP/2 over TLS?"
+options = ["QUIC combines the transport and TLS handshake", "It skips encryption", "It uses UDP broadcast", "It does not verify certificates"]
+answer = 1
+explain = "QUIC merges the transport and cryptographic handshake, and supports 0-RTT resumption, cutting setup round trips."
+
+[[question]]
+track = "http"
+gate = "A"
+prompt = "For authenticated, user specific responses at a shared cache, which Cache-Control directive is appropriate?"
+options = ["private, no-store", "public, max-age=31536000", "immutable", "s-maxage=600"]
+answer = 1
+explain = "User specific content must not be stored in shared caches; private and no-store keep it out of them."
+
+# ---------------- api ----------------
+[[question]]
+track = "api"
+gate = "E"
+prompt = "In REST, which is the resource oriented way to delete hunter 7?"
+options = ["DELETE /hunters/7", "POST /deleteHunter?id=7", "GET /hunters/7/delete", "POST /hunters/delete/7"]
+answer = 1
+explain = "REST models resources with HTTP methods; DELETE on the resource URL is the idiomatic form."
+
+[[question]]
+track = "api"
+gate = "E"
+prompt = "What does a 201 Created status indicate after a POST?"
+options = ["A new resource was created", "The request was cached", "The resource already existed", "The server is created"]
+answer = 1
+explain = "201 Created signals a successful creation, usually with a Location header pointing to the new resource."
+
+[[question]]
+track = "api"
+gate = "D"
+prompt = "What is the purpose of an Idempotency-Key header on a POST?"
+options = ["Let a safe retry return the first result instead of creating a duplicate", "Encrypt the request", "Authenticate the client", "Compress the body"]
+answer = 1
+explain = "The server stores the key and its response so a retried request with the same key replays the original outcome."
+
+[[question]]
+track = "api"
+gate = "D"
+prompt = "In GraphQL, requesting a guild with its hunters and their quests in one request avoids what REST problem?"
+options = ["Multiple round trips and over or under fetching", "SQL injection", "TLS overhead", "Rate limiting"]
+answer = 1
+explain = "GraphQL lets the client select exactly the nested data it needs in one request, avoiding multiple calls and wrong sized payloads."
+
+[[question]]
+track = "api"
+gate = "C"
+prompt = "Offset pagination can skip or repeat rows when the underlying data changes. Cursor pagination avoids this how?"
+options = ["By paging relative to a stable key instead of a numeric offset", "By caching the whole result", "By locking the table", "By disabling inserts"]
+answer = 1
+explain = "A cursor encodes a position by a stable ordering key, so inserts and deletes do not shift the window."
+
+[[question]]
+track = "api"
+gate = "C"
+prompt = "What does a GraphQL query cost or depth limit protect against?"
+options = ["Expensive deeply nested queries used for denial of service", "SQL injection", "Cross site scripting", "Expired tokens"]
+answer = 1
+explain = "Without depth and cost limits a single crafted query can fan out enormously; limits bound the work before execution."
+
+[[question]]
+track = "api"
+gate = "B"
+prompt = "In protobuf, which change is safe for wire compatibility?"
+options = ["Adding a new field with a new tag number", "Reusing an old tag number for a different field", "Changing a field's type to an incompatible one", "Renumbering existing fields"]
+answer = 1
+explain = "Protobuf identifies fields by tag number; adding new tags is backward compatible, reusing or renumbering tags breaks it."
+
+[[question]]
+track = "api"
+gate = "B"
+prompt = "What does consumer driven contract testing (such as Pact) verify?"
+options = ["That a provider still satisfies the expectations its consumers depend on", "That the UI renders", "That TLS is configured", "That the database is fast"]
+answer = 1
+explain = "Consumers publish contracts of what they rely on, and the provider is verified against them, catching breaking changes before deploy."
+
+[[question]]
+track = "api"
+gate = "A"
+prompt = "An API gateway returns 429 with a Retry-After header. What does this tell the client?"
+options = ["It is rate limited and should retry after the given delay", "The resource moved", "Authentication failed", "The server crashed"]
+answer = 1
+explain = "429 Too Many Requests signals quota or rate limiting; Retry-After tells the client when to try again."
+
+[[question]]
+track = "api"
+gate = "A"
+prompt = "When sunsetting an API version, which header communicates the planned removal date?"
+options = ["Sunset", "Expires", "Age", "Retry-After"]
+answer = 1
+explain = "The Sunset header (with Deprecation) tells clients when a resource or version will stop being available."
+
+# ---------------- realtime ----------------
+[[question]]
+track = "realtime"
+gate = "E"
+prompt = "Which mechanism lets the server push a stream of events to a browser over one long lived HTTP response?"
+options = ["Server-Sent Events", "A normal GET", "A redirect", "A HEAD request"]
+answer = 1
+explain = "SSE streams text/event-stream over a persistent HTTP response; the browser consumes it with EventSource."
+
+[[question]]
+track = "realtime"
+gate = "E"
+prompt = "A WebSocket connection starts as what?"
+options = ["An HTTP request with an Upgrade header", "A UDP datagram", "A raw TCP connection with no handshake", "A TLS only handshake"]
+answer = 1
+explain = "WebSocket begins with an HTTP/1.1 Upgrade handshake, then switches the connection to the WebSocket framing protocol."
+
+[[question]]
+track = "realtime"
+gate = "D"
+prompt = "A fast producer floods a slow WebSocket client and server memory grows. The fix is to apply what?"
+options = ["Backpressure by bounding the per client send queue", "A larger buffer with no limit", "More TCP retransmits", "Disabling heartbeats"]
+answer = 1
+explain = "Bounding each client's outbound queue (and dropping or disconnecting slow consumers) prevents unbounded memory growth."
+
+[[question]]
+track = "realtime"
+gate = "D"
+prompt = "Why add application level heartbeats to a WebSocket?"
+options = ["To detect a peer that vanished without a clean close", "To encrypt the channel", "To compress frames", "To authenticate the user"]
+answer = 1
+explain = "Ping and pong heartbeats detect dead connections that TCP alone may not notice for a long time."
+
+[[question]]
+track = "realtime"
+gate = "C"
+prompt = "When scaling WebSocket servers across several instances, how do clients in the same room on different instances exchange messages?"
+options = ["Through a shared pub/sub bus such as Redis", "They cannot communicate", "By polling the database", "Through sticky sessions only"]
+answer = 1
+explain = "A shared pub/sub layer fans messages between instances so clients on any instance receive them."
+
+[[question]]
+track = "realtime"
+gate = "C"
+prompt = "In an authoritative game server, why must movement be validated on the server?"
+options = ["A modified client could otherwise cheat by sending illegal moves", "To reduce bandwidth", "To improve graphics", "To avoid TLS"]
+answer = 1
+explain = "The server holds the only true state and rejects illegal inputs, so a tampered client cannot cheat."
+
+[[question]]
+track = "realtime"
+gate = "B"
+prompt = "A CRDT lets concurrent edits from many clients do what without a central lock?"
+options = ["Converge to the same state after merging", "Always pick the newest edit only", "Require a coordinator", "Lose all but one edit"]
+answer = 1
+explain = "Conflict free replicated data types are designed so concurrent updates merge deterministically to a consistent state."
+
+[[question]]
+track = "realtime"
+gate = "B"
+prompt = "In netcode, what does client side prediction with server reconciliation achieve?"
+options = ["Instant feel locally while the server stays authoritative", "Lower server CPU", "No need for a server", "Encryption of inputs"]
+answer = 1
+explain = "The client predicts locally for responsiveness, then corrects to the authoritative server state when it arrives."
+
+[[question]]
+track = "realtime"
+gate = "A"
+prompt = "A selective forwarding unit (SFU) scales group video by doing what?"
+options = ["Forwarding each publisher's streams to subscribers without re-encoding", "Mixing all streams into one", "Encrypting with one shared key", "Converting video to text"]
+answer = 1
+explain = "An SFU forwards (and selects layers of) streams without the CPU cost of decoding and re-encoding a mix."
+
+[[question]]
+track = "realtime"
+gate = "A"
+prompt = "In a sharded realtime world, what makes moving a player between shards hard?"
+options = ["Handing off session state without losing or duplicating messages", "Rendering the player", "Choosing a username", "Compressing audio"]
+answer = 1
+explain = "Clean handoff must transfer state and in flight messages so the player experiences no loss or duplication."
+
+# ---------------- data ----------------
+[[question]]
+track = "data"
+gate = "E"
+prompt = "Why use a parameterized query instead of string concatenation?"
+options = ["It prevents SQL injection by separating code from data", "It runs faster always", "It avoids the need for indexes", "It encrypts the database"]
+answer = 1
+explain = "Bound parameters keep user input as data, so it cannot change the query's structure, preventing injection."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "Writing a file by writing to a temp file then renaming over the original gives what property?"
+options = ["Atomic replacement, avoiding a half written file", "Encryption", "Compression", "Faster writes"]
+answer = 1
+explain = "A rename is atomic on common filesystems, so readers see either the old or the new file, never a partial one."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Two requests read a counter, add to it, and write it back concurrently, and one update is lost. What fixes it safely?"
+options = ["A transaction with SELECT FOR UPDATE or an atomic increment", "Retrying more times", "A larger connection pool", "Caching the counter"]
+answer = 1
+explain = "Row locking or an atomic update serializes the read modify write so no update is lost."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "A connection pool with max size 2 makes a busy app hang. Why?"
+options = ["Requests wait for a free connection once both are in use", "The database crashed", "TLS is slow", "The pool encrypts connections"]
+answer = 1
+explain = "A pool caps concurrent connections; when all are checked out, further requests block until one is returned."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "A cached hot key expires and 200 requests hit the database at once. This is a cache what?"
+options = ["Stampede", "Hit", "Eviction", "Partition"]
+answer = 1
+explain = "A cache stampede (or dogpile) occurs when many requests miss simultaneously; single flight or early refresh prevents it."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "PostgreSQL row level security helps ensure what in a multi tenant app?"
+options = ["A missing application check cannot leak another tenant's rows", "Faster queries", "Smaller indexes", "Automatic backups"]
+answer = 1
+explain = "RLS enforces tenant isolation in the database as defense in depth, independent of application code."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "The transactional outbox pattern solves which problem?"
+options = ["Atomically updating the database and publishing an event", "Encrypting data at rest", "Sharding the database", "Caching reads"]
+answer = 1
+explain = "Writing the event to an outbox table in the same transaction, then relaying it, avoids losing events on a crash between write and publish."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "In event sourcing, the source of truth is what?"
+options = ["An append only log of events, with state rebuilt by replay", "The latest row values only", "A cache", "The search index"]
+answer = 1
+explain = "Event sourcing stores the sequence of events; current state and projections are derived by replaying them."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "A read replica serving a query returns data slightly behind the primary. This is called what?"
+options = ["Replication lag", "A deadlock", "A cache miss", "A partition"]
+answer = 1
+explain = "Asynchronous replicas trail the primary by the replication lag; reads there may be stale."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Verified user erasure must also address which often forgotten location?"
+options = ["Backups, caches and search indexes, per a documented policy", "Only the primary table", "The application logs alone", "Nothing beyond the main row"]
+answer = 1
+explain = "Erasure is incomplete if copies remain in replicas, caches, search or backups; a policy must cover all of them."
+
+# ---------------- perf ----------------
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Why is the p99 latency often more important than the mean?"
+options = ["It reveals the slow tail that the mean hides", "It is always lower", "It measures throughput", "It ignores outliers"]
+answer = 1
+explain = "The mean can look fine while the worst 1 percent of requests are very slow; p99 exposes that tail."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "A tool like wrk or hey measures a server's what?"
+options = ["Throughput and latency under load", "Disk encryption", "Source code quality", "Certificate validity"]
+answer = 1
+explain = "Load generators drive requests and report requests per second and latency percentiles."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Calling a slow synchronous Argon2 hash directly on an async event loop causes what?"
+options = ["It blocks the loop and stalls other requests", "It speeds up hashing", "It encrypts the loop", "Nothing, async handles it"]
+answer = 1
+explain = "CPU bound blocking work must be offloaded to a thread pool, or it stalls all other tasks on the loop."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "A token bucket rate limiter is configured with a rate and a burst. What does burst control?"
+options = ["How many requests can be served in a short spike", "The encryption strength", "The total daily quota", "The retry delay"]
+answer = 1
+explain = "The bucket holds up to burst tokens, allowing a short spike, while the refill rate bounds the sustained rate."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "A benchmark's closed loop client hides latency during a stall. The correction is to use what?"
+options = ["An open model with a constant arrival rate", "A bigger thread pool", "More warmup only", "A faster disk"]
+answer = 1
+explain = "Coordinated omission is avoided by issuing requests at a fixed rate regardless of responses, exposing true latency."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "A circuit breaker around a failing dependency does what?"
+options = ["Stops calling it after repeated failures and probes before restoring", "Retries forever", "Encrypts the calls", "Caches all responses"]
+answer = 1
+explain = "The breaker opens on repeated failures to stop hammering a sick dependency, then half opens to test recovery."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why can io_uring outperform epoll for a busy server?"
+options = ["It batches submissions and completions, cutting system calls", "It uses more threads", "It disables TCP", "It compresses data"]
+answer = 1
+explain = "io_uring submits and reaps many operations through shared rings, reducing per operation system call overhead."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Hedged requests reduce tail latency by doing what?"
+options = ["Sending a second request after a delay and taking the first response", "Disabling retries", "Caching everything", "Lowering the timeout to zero"]
+answer = 1
+explain = "A backup request issued after a short delay covers a slow replica; the first answer wins, trimming the tail at some extra load."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Adaptive concurrency limits set the in flight request count based on what?"
+options = ["Observed latency, like a congestion control loop", "A fixed constant", "The number of CPUs only", "The time of day"]
+answer = 1
+explain = "Adaptive limiters raise or lower concurrency from latency feedback to keep the system near its best operating point."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Under overload, load shedding helps by doing what?"
+options = ["Rejecting excess work so accepted requests keep meeting latency", "Queueing all requests", "Scaling the database", "Disabling logging"]
+answer = 1
+explain = "Shedding or prioritizing load keeps the system from collapsing, bounding latency for the requests it accepts."
+
+# ---------------- dist ----------------
+[[question]]
+track = "dist"
+gate = "E"
+prompt = "Running two app instances behind a load balancer primarily improves what?"
+options = ["Availability if one instance fails", "Encryption", "Query speed", "Disk space"]
+answer = 1
+explain = "Redundant instances let the system keep serving when one fails, improving availability."
+
+[[question]]
+track = "dist"
+gate = "E"
+prompt = "Retrying a failed request with exponential backoff and jitter avoids what?"
+options = ["Synchronized retry storms overwhelming a recovering server", "Encryption overhead", "DNS lookups", "TLS handshakes"]
+answer = 1
+explain = "Backoff spaces retries and jitter desynchronizes clients so they do not all retry at the same instant."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "A message queue consumer crashes after acting but before acknowledging. With at least once delivery, what happens?"
+options = ["The message is redelivered, so the consumer must be idempotent", "The message is lost", "The queue deletes it", "The producer is notified"]
+answer = 1
+explain = "At least once means redelivery is possible; idempotent handling prevents double effects."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "A nightly job runs three times because three instances each schedule it. The fix is what?"
+options = ["Coordinate with a lock or leader so only one runs it", "Run it more often", "Disable two instances", "Add retries"]
+answer = 1
+explain = "A distributed lock or elected leader ensures a single execution across instances."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "A Redis based lock can be held by two processes at once when what happens?"
+options = ["A process pauses past the lock TTL and another acquires it", "The key is too long", "Redis uses too much memory", "The clock is correct"]
+answer = 1
+explain = "A GC pause or stall past the TTL lets the lock expire and be taken while the first holder still thinks it owns it; a fencing token mitigates the risk."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "Consistent hashing is used for sharding because it does what when a node is added?"
+options = ["Moves only a small fraction of keys", "Rehashes every key", "Encrypts the keys", "Requires a central coordinator"]
+answer = 1
+explain = "Consistent hashing remaps only the keys near the changed node, minimizing data movement."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "In Raft, a write is committed when what is true?"
+options = ["It is replicated to a majority of nodes", "The leader writes it locally", "Any one follower has it", "All nodes including failed ones have it"]
+answer = 1
+explain = "Raft commits an entry once a majority (quorum) has stored it, which tolerates a minority of failures."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "A fencing token protects a resource from a stale lock holder how?"
+options = ["The resource rejects operations carrying an older token than it has seen", "It encrypts the lock", "It extends the TTL automatically", "It retries the operation"]
+answer = 1
+explain = "Monotonic fencing tokens let the resource reject writes from a holder whose lock has since been superseded."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "A saga coordinates a multi step operation across services using what on failure?"
+options = ["Compensating actions that undo completed steps", "A global lock", "A single database transaction", "A retry of the whole system"]
+answer = 1
+explain = "Sagas avoid distributed transactions by running compensations to logically undo earlier steps when a later one fails."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "Jepsen style testing checks a distributed system for what?"
+options = ["Consistency violations under network partitions and failures", "UI bugs", "Compile errors", "Slow queries only"]
+answer = 1
+explain = "Jepsen generates concurrent operations under faults and checks the history against the claimed consistency model."
+
+# ---------------- proto ----------------
+[[question]]
+track = "proto"
+gate = "E"
+prompt = "Which protocol is used to send email between mail servers?"
+options = ["SMTP", "IMAP", "HTTP", "SNMP"]
+answer = 1
+explain = "SMTP transfers mail between servers; IMAP and POP retrieve it for clients."
+
+[[question]]
+track = "proto"
+gate = "E"
+prompt = "MQTT is a messaging protocol based on which pattern?"
+options = ["Publish and subscribe over topics", "Request and response only", "Remote procedure call", "File transfer"]
+answer = 1
+explain = "MQTT clients publish to and subscribe to topics through a broker, common in IoT."
+
+[[question]]
+track = "proto"
+gate = "D"
+prompt = "A length prefixed binary framing puts what before each message?"
+options = ["A fixed size field giving the message length", "A checksum only", "The sender's address", "A timestamp"]
+answer = 1
+explain = "A length prefix lets the receiver read exactly one message from the stream, handling partial reads."
+
+[[question]]
+track = "proto"
+gate = "D"
+prompt = "Network byte order is which endianness?"
+options = ["Big endian", "Little endian", "Native endian", "Mixed endian"]
+answer = 1
+explain = "Protocols use big endian (network byte order) so hosts of different native orders interoperate."
+
+[[question]]
+track = "proto"
+gate = "C"
+prompt = "DKIM protects email how?"
+options = ["It signs messages so recipients can verify they were not altered and came from the domain", "It encrypts the whole mailbox", "It blocks all spam", "It compresses attachments"]
+answer = 1
+explain = "DKIM adds a domain signature over message content; recipients verify it against the domain's published key."
+
+[[question]]
+track = "proto"
+gate = "C"
+prompt = "Modbus TCP, as originally designed, provides what for authentication?"
+options = ["None, so it must be protected by the network or a tunnel", "Mutual TLS", "OAuth", "Kerberos"]
+answer = 1
+explain = "Legacy industrial protocols like Modbus have no built in authentication, so they need network isolation or a secure tunnel."
+
+[[question]]
+track = "proto"
+gate = "B"
+prompt = "The SSH transport layer verifies the server to the client using what?"
+options = ["The server's host key", "The user's password", "A TLS certificate", "A Kerberos ticket"]
+answer = 1
+explain = "SSH authenticates the server by its host key during key exchange, before user authentication."
+
+[[question]]
+track = "proto"
+gate = "B"
+prompt = "In the FIX protocol session layer, sequence numbers are used to do what?"
+options = ["Detect gaps and trigger resend of missed messages", "Encrypt orders", "Compress messages", "Authenticate users"]
+answer = 1
+explain = "FIX tracks message sequence numbers so a gap triggers a resend request, giving reliable ordered delivery."
+
+[[question]]
+track = "proto"
+gate = "A"
+prompt = "A secure gateway in front of a legacy industrial protocol provides what?"
+options = ["Authentication, encryption and filtering the legacy protocol lacks", "Faster physics", "More bandwidth to sensors", "A new CPU"]
+answer = 1
+explain = "The gateway terminates a secure channel and enforces access, exposing the unsecured protocol only on the protected side."
+
+[[question]]
+track = "proto"
+gate = "A"
+prompt = "Running an authoritative DNS server at scale, response rate limiting mainly mitigates what?"
+options = ["DNS amplification abuse", "Slow disks", "Expired certificates", "Memory leaks"]
+answer = 1
+explain = "Response rate limiting curbs the reflected amplification attacks that abuse open or authoritative resolvers."
+
+# ---------------- arch ----------------
+[[question]]
+track = "arch"
+gate = "E"
+prompt = "In a three tier web application, which tier holds the business logic?"
+options = ["The application tier", "The database tier", "The browser", "The load balancer"]
+answer = 1
+explain = "The application (middle) tier runs business logic between the presentation tier and the data tier."
+
+[[question]]
+track = "arch"
+gate = "E"
+prompt = "Splitting code into handlers, services and storage layers mainly improves what?"
+options = ["Separation of concerns and testability", "Network speed", "Disk usage", "Encryption"]
+answer = 1
+explain = "Layering keeps HTTP, logic and persistence separate so each can change and be tested independently."
+
+[[question]]
+track = "arch"
+gate = "D"
+prompt = "Dependency inversion means high level code depends on what?"
+options = ["Abstractions, with implementations injected from outside", "Concrete database drivers directly", "Global variables", "The HTTP framework"]
+answer = 1
+explain = "Depending on interfaces and injecting implementations lets you swap databases or mailers without changing the core."
+
+[[question]]
+track = "arch"
+gate = "D"
+prompt = "A modular monolith enforces boundaries by what rule?"
+options = ["Modules talk only through published interfaces, not internals", "All modules share one global state", "Each module has its own server", "Modules may import anything"]
+answer = 1
+explain = "A modular monolith keeps clear internal boundaries so it can later split into services with less pain."
+
+[[question]]
+track = "arch"
+gate = "C"
+prompt = "In hexagonal architecture, the domain core depends on what?"
+options = ["Nothing outside it; adapters depend on the core", "The database", "The HTTP framework", "The message broker"]
+answer = 1
+explain = "Ports and adapters invert dependencies so the core is isolated and infrastructure plugs into it."
+
+[[question]]
+track = "arch"
+gate = "C"
+prompt = "The strangler fig pattern migrates a system by doing what?"
+options = ["Incrementally replacing parts while both run, routing traffic over time", "Rewriting everything at once", "Freezing all changes", "Deleting the old system first"]
+answer = 1
+explain = "New functionality grows around the old system and gradually takes over, avoiding a risky big bang rewrite."
+
+[[question]]
+track = "arch"
+gate = "B"
+prompt = "A DDD aggregate enforces an invariant by requiring what?"
+options = ["All changes go through the aggregate root", "Direct database writes", "A global lock", "A cache"]
+answer = 1
+explain = "The aggregate root is the only entry point, so it can guarantee the invariant across the objects it owns."
+
+[[question]]
+track = "arch"
+gate = "B"
+prompt = "Cell based architecture limits the blast radius of a failure how?"
+options = ["Each cell serves a subset of tenants independently", "By sharing one database", "By disabling retries", "By using one global cache"]
+answer = 1
+explain = "Independent cells contain a failure to the tenants of one cell rather than the whole system."
+
+[[question]]
+track = "arch"
+gate = "A"
+prompt = "An internal developer platform's golden path provides what?"
+options = ["A paved, supported way to build and run services with guardrails", "A faster CPU", "A new programming language", "Unlimited permissions"]
+answer = 1
+explain = "Golden paths give teams a default, well supported route to production so they do not reinvent reliability and security."
+
+[[question]]
+track = "arch"
+gate = "A"
+prompt = "Architecture fitness functions are automated checks that do what?"
+options = ["Fail when the architecture erodes, such as a forbidden dependency", "Measure CPU temperature", "Format the code", "Deploy the app"]
+answer = 1
+explain = "Fitness functions encode architectural rules and run in CI so violations are caught automatically."
+
+# ---------------- ops ----------------
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "A Docker image runs as root by default. Why run the app as a non root user instead?"
+options = ["To limit damage if the container is compromised", "To run faster", "To use less disk", "To enable networking"]
+answer = 1
+explain = "Dropping root reduces the impact of a compromise and a possible breakout."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "A systemd service with Restart=on-failure does what when the process crashes?"
+options = ["Restarts it automatically", "Emails the admin", "Deletes the logs", "Reboots the machine"]
+answer = 1
+explain = "systemd supervises the service and restarts it per the restart policy."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "A readiness probe failing (but liveness passing) causes Kubernetes to do what?"
+options = ["Stop sending traffic to the pod while leaving it running", "Kill the pod", "Scale up", "Delete the deployment"]
+answer = 1
+explain = "Readiness controls traffic; a not ready pod is removed from the Service endpoints but not restarted."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "The four golden signals of monitoring are latency, traffic, errors and what?"
+options = ["Saturation", "Temperature", "Cost", "Uptime"]
+answer = 1
+explain = "The golden signals are latency, traffic, errors and saturation."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "A Kubernetes Secret, by default, stores data how?"
+options = ["Base64 encoded, not encrypted at rest unless configured", "Encrypted with a per secret key", "In plaintext files on every node", "In the container image"]
+answer = 1
+explain = "Secrets are only base64 by default; encryption at rest must be enabled separately, and stronger delivery uses a vault."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "A canary deployment reduces risk by doing what?"
+options = ["Sending a small share of traffic to the new version and watching metrics", "Deploying to everyone at once", "Skipping tests", "Rolling back always"]
+answer = 1
+explain = "A canary exposes the new version to a slice of traffic so problems are caught before full rollout."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "An SLO error budget is what?"
+options = ["The allowed amount of unreliability over a period before action is required", "The cloud bill", "The number of servers", "The test coverage"]
+answer = 1
+explain = "The error budget is the complement of the SLO target; burning it fast triggers a focus on reliability over features."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "GitOps deploys by doing what?"
+options = ["Reconciling the cluster to the desired state declared in git", "Running manual kubectl commands", "SSHing into nodes", "Editing the database"]
+answer = 1
+explain = "A GitOps controller continuously syncs the cluster to the git declared state and corrects drift."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "Progressive delivery with automated analysis does what on a bad release?"
+options = ["Rolls it back automatically based on metrics", "Pages everyone and waits", "Deletes the cluster", "Ignores the metrics"]
+answer = 1
+explain = "Automated canary analysis promotes or rolls back from live signals without a human in the loop."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "A disaster recovery plan's RPO defines what?"
+options = ["The maximum acceptable data loss, measured in time", "The time to detect an incident", "The number of replicas", "The cost of recovery"]
+answer = 1
+explain = "RPO is the recovery point objective, the amount of data (as elapsed time) you can afford to lose; RTO is the time to restore."
+
+# ---------------- crypto ----------------
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "Base64 encoding provides what security property?"
+options = ["None, it is only an encoding", "Confidentiality", "Integrity", "Authentication"]
+answer = 1
+explain = "Base64 is reversible encoding with no key, so it gives no secrecy."
+
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "To store user passwords, you should use which?"
+options = ["A slow password hash like Argon2id with a salt", "Plain SHA-256", "Base64", "AES encryption with a shared key"]
+answer = 1
+explain = "Password hashing needs a slow, salted algorithm (Argon2id, bcrypt, scrypt) to resist offline cracking."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "Reusing a nonce with the same key in AES-GCM leads to what?"
+options = ["Catastrophic loss of confidentiality and authentication", "Slower encryption", "Larger ciphertext", "Nothing important"]
+answer = 1
+explain = "GCM nonce reuse leaks the XOR of plaintexts and can allow forgery; nonces must be unique per key."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "Comparing a MAC with == that returns early on the first differing byte risks what?"
+options = ["A timing side channel", "A buffer overflow", "A memory leak", "A race condition"]
+answer = 1
+explain = "Early return makes comparison time depend on how many bytes matched; use a constant time comparison."
+
+[[question]]
+track = "crypto"
+gate = "C"
+prompt = "ECB mode leaks information because it does what?"
+options = ["Encrypts identical plaintext blocks to identical ciphertext blocks", "Uses a weak key", "Omits the IV by accident", "Compresses the data"]
+answer = 1
+explain = "ECB is deterministic per block, so patterns in the plaintext remain visible in the ciphertext."
+
+[[question]]
+track = "crypto"
+gate = "C"
+prompt = "A naive MAC of SHA256(secret || message) is vulnerable to what?"
+options = ["A length extension attack", "A padding oracle", "A replay attack", "A downgrade attack"]
+answer = 1
+explain = "Merkle-Damgard hashes allow length extension; use HMAC instead of the secret prefix construction."
+
+[[question]]
+track = "crypto"
+gate = "B"
+prompt = "The double ratchet provides forward secrecy, meaning what?"
+options = ["Compromising a current key does not reveal past messages", "Messages cannot be deleted", "Keys never change", "The server holds all keys"]
+answer = 1
+explain = "Ratcheting keys forward means old keys are gone, so a later compromise cannot decrypt earlier traffic."
+
+[[question]]
+track = "crypto"
+gate = "B"
+prompt = "Reusing the ECDSA nonce k across two signatures allows what?"
+options = ["Recovery of the private key", "Faster verification", "Smaller signatures", "Nothing"]
+answer = 1
+explain = "Two signatures with the same k leak the private key through simple algebra; deterministic nonces (RFC 6979) avoid this."
+
+[[question]]
+track = "crypto"
+gate = "A"
+prompt = "Hybrid post quantum key exchange combines ML-KEM with X25519 so that the result is secure if what?"
+options = ["Either algorithm remains unbroken", "Both are broken", "Only ML-KEM holds", "Only X25519 holds"]
+answer = 1
+explain = "Hybrid combines classical and post quantum so an attacker must break both to recover the key."
+
+[[question]]
+track = "crypto"
+gate = "A"
+prompt = "Crypto agility means the system can do what?"
+options = ["Swap algorithms later because each ciphertext and token is versioned", "Run without keys", "Encrypt faster", "Avoid all upgrades"]
+answer = 1
+explain = "Tagging data with an algorithm identifier lets you migrate primitives without breaking existing data."
+
+# ---------------- pki ----------------
+[[question]]
+track = "pki"
+gate = "E"
+prompt = "A browser trusts a site's certificate when what is true?"
+options = ["It chains to a trusted root and matches the hostname and dates", "It is self signed", "It is over HTTP", "It has any valid signature"]
+answer = 1
+explain = "Validation checks the chain to a trusted root, the hostname (SAN) and the validity period."
+
+[[question]]
+track = "pki"
+gate = "E"
+prompt = "In the chain of trust, what should a server send besides its leaf certificate?"
+options = ["The intermediate certificate(s), but not the root", "The root certificate only", "Its private key", "Nothing else"]
+answer = 1
+explain = "Servers send leaf plus intermediates so clients can build the chain; the root is already in the client's trust store."
+
+[[question]]
+track = "pki"
+gate = "D"
+prompt = "ACME HTTP-01 proves what to a CA?"
+options = ["Control of the domain by serving a token at a well known URL", "Ownership of the server hardware", "The admin's identity", "The TLS cipher suite"]
+answer = 1
+explain = "HTTP-01 has the requester serve a challenge token over HTTP for the domain, proving control of it."
+
+[[question]]
+track = "pki"
+gate = "D"
+prompt = "OCSP stapling improves certificate revocation checking how?"
+options = ["The server presents a recent signed OCSP response during the handshake", "It disables revocation", "It uses a longer certificate", "It pins the key"]
+answer = 1
+explain = "Stapling lets the server supply a fresh OCSP response, avoiding a separate client round trip to the responder."
+
+[[question]]
+track = "pki"
+gate = "C"
+prompt = "Certificate Transparency helps detect what?"
+options = ["Certificates mis-issued for your domain", "Weak cipher suites", "Expired certificates", "Slow handshakes"]
+answer = 1
+explain = "CT logs are public and append only, so monitoring them reveals unexpected issuance for your domains."
+
+[[question]]
+track = "pki"
+gate = "C"
+prompt = "A name constraint on an intermediate CA does what?"
+options = ["Limits the domains it may issue certificates for", "Makes it issue faster", "Encrypts its key", "Extends its validity"]
+answer = 1
+explain = "Name constraints restrict a delegated CA to specific name spaces, so it cannot issue for arbitrary domains."
+
+[[question]]
+track = "pki"
+gate = "B"
+prompt = "In TLS 1.3, application data is protected starting when?"
+options = ["Right after the handshake keys are derived, early in the handshake", "Only after a second round trip", "Never, it is plaintext", "Only with a client certificate"]
+answer = 1
+explain = "TLS 1.3 encrypts most of the handshake and application data much earlier than 1.2, reducing exposure and round trips."
+
+[[question]]
+track = "pki"
+gate = "B"
+prompt = "An ACME server issues a certificate only after the client does what?"
+options = ["Completes a challenge proving domain control and finalizes the order", "Pays a fee", "Uploads its private key", "Registers a trademark"]
+answer = 1
+explain = "The ACME flow is account, order, challenge validation, finalize with a CSR, then download."
+
+[[question]]
+track = "pki"
+gate = "A"
+prompt = "Short lived certificates reduce the need for what?"
+options = ["Fast revocation infrastructure", "Private keys", "Certificate chains", "Hostname validation"]
+answer = 1
+explain = "If certificates expire quickly, a compromised one is valid only briefly, lessening reliance on CRLs and OCSP."
+
+[[question]]
+track = "pki"
+gate = "A"
+prompt = "An HSM backing a CA key ensures what?"
+options = ["The signing key cannot be exported from the device", "Certificates never expire", "Faster TLS handshakes", "No need for intermediates"]
+answer = 1
+explain = "An HSM performs signing internally so the private key never leaves it in plaintext."
+
+# ---------------- authn ----------------
+[[question]]
+track = "authn"
+gate = "E"
+prompt = "A session cookie marked HttpOnly cannot be done what?"
+options = ["Read by JavaScript via document.cookie", "Sent over HTTPS", "Set by the server", "Expired"]
+answer = 1
+explain = "HttpOnly hides the cookie from scripts, reducing theft via cross site scripting."
+
+[[question]]
+track = "authn"
+gate = "E"
+prompt = "Why should a login return the same generic error for a wrong password and an unknown user?"
+options = ["To avoid revealing which accounts exist", "To run faster", "To comply with HTTP", "To cache the response"]
+answer = 1
+explain = "Distinct messages enable user enumeration; a generic response avoids leaking account existence."
+
+[[question]]
+track = "authn"
+gate = "D"
+prompt = "After a successful login, rotating the session id defends against what?"
+options = ["Session fixation", "SQL injection", "A timing attack", "Clickjacking"]
+answer = 1
+explain = "Issuing a fresh session id at login stops an attacker who planted a known id from riding the authenticated session."
+
+[[question]]
+track = "authn"
+gate = "D"
+prompt = "A TOTP code is derived from a shared secret and what?"
+options = ["The current time in fixed steps", "The user's password", "The server's IP", "A random nonce from the server"]
+answer = 1
+explain = "TOTP (RFC 6238) is HOTP over a time counter, so both sides compute the same code within a time window."
+
+[[question]]
+track = "authn"
+gate = "C"
+prompt = "A JWT with header alg set to none is dangerous because a naive verifier might do what?"
+options = ["Accept it as valid with no signature", "Reject all tokens", "Encrypt it twice", "Expire it early"]
+answer = 1
+explain = "If the verifier honors alg=none it accepts unsigned tokens; verifiers must pin the expected algorithm."
+
+[[question]]
+track = "authn"
+gate = "C"
+prompt = "DPoP binds an access token to a client so that what?"
+options = ["A stolen token cannot be replayed from another client", "The token never expires", "The token is encrypted", "The server stores no state"]
+answer = 1
+explain = "DPoP proof of possession ties the token to a client held key, so replay from a different client fails."
+
+[[question]]
+track = "authn"
+gate = "B"
+prompt = "In WebAuthn, what does the server store after registration to verify future logins?"
+options = ["The credential's public key and id", "The user's private key", "The user's password", "A shared secret"]
+answer = 1
+explain = "WebAuthn is public key based; the authenticator keeps the private key and the server stores the public key."
+
+[[question]]
+track = "authn"
+gate = "B"
+prompt = "The WebAuthn signature counter helps detect what?"
+options = ["A cloned authenticator when the counter goes backward", "An expired certificate", "A weak password", "A replay of the challenge"]
+answer = 1
+explain = "A counter that decreases or fails to advance can indicate a cloned authenticator."
+
+[[question]]
+track = "authn"
+gate = "A"
+prompt = "A breached password check using k-anonymity sends the server what?"
+options = ["Only a prefix of the password hash", "The full password", "The full hash", "The username"]
+answer = 1
+explain = "The client sends a short hash prefix and checks the returned range locally, so the full password or hash never leaves."
+
+[[question]]
+track = "authn"
+gate = "A"
+prompt = "Risk based authentication asks for a second factor when what?"
+options = ["Signals like a new device or impossible travel raise the risk", "Always, on every request", "Never", "Only at signup"]
+answer = 1
+explain = "Adaptive auth steps up only when risk signals warrant it, balancing security and friction."
+
+# ---------------- fed ----------------
+[[question]]
+track = "fed"
+gate = "E"
+prompt = "In OAuth 2, what does the authorization server issue to the client?"
+options = ["An access token", "The user's password", "A TLS certificate", "A session cookie for the resource server"]
+answer = 1
+explain = "The authorization server issues tokens; OAuth is about delegated access, not sharing credentials."
+
+[[question]]
+track = "fed"
+gate = "E"
+prompt = "OIDC adds what on top of OAuth 2?"
+options = ["An ID token asserting who the user is", "Faster tokens", "Encryption of all traffic", "A database"]
+answer = 1
+explain = "OpenID Connect layers authentication on OAuth with an ID token containing identity claims."
+
+[[question]]
+track = "fed"
+gate = "D"
+prompt = "The OAuth state parameter protects against what?"
+options = ["Cross site request forgery on the redirect", "Token expiry", "Weak encryption", "Slow responses"]
+answer = 1
+explain = "state ties the callback to the user's session, preventing CSRF and request mix ups."
+
+[[question]]
+track = "fed"
+gate = "D"
+prompt = "PKCE protects the authorization code flow by doing what?"
+options = ["Binding the code to a secret the client proves at token exchange", "Encrypting the ID token", "Skipping the redirect", "Using a longer token"]
+answer = 1
+explain = "PKCE sends a code challenge up front and requires the matching verifier to redeem the code, defeating interception."
+
+[[question]]
+track = "fed"
+gate = "C"
+prompt = "A resource server validating a JWT access token should check the signature, expiry and what else?"
+options = ["Issuer and audience", "The user's password", "The TLS cipher", "The cache headers"]
+answer = 1
+explain = "Validating iss and aud ensures the token came from the expected issuer and was meant for this resource."
+
+[[question]]
+track = "fed"
+gate = "C"
+prompt = "Allowing a wildcard redirect URI on an OAuth client enables what attack?"
+options = ["Sending the authorization code to an attacker controlled URL", "A padding oracle", "A buffer overflow", "A timing attack"]
+answer = 1
+explain = "Loose redirect matching lets an attacker receive the code; exact matching is required."
+
+[[question]]
+track = "fed"
+gate = "B"
+prompt = "A SAML signature wrapping attack succeeds when the verifier does what?"
+options = ["Validates a signature but reads a different, unsigned element", "Rejects all assertions", "Encrypts the assertion", "Uses a short key"]
+answer = 1
+explain = "If the code validates one element's signature but processes attacker added content, wrapping bypasses the signature."
+
+[[question]]
+track = "fed"
+gate = "B"
+prompt = "Refresh token rotation with reuse detection responds to a replayed refresh token how?"
+options = ["Revoking the whole token family and alerting", "Issuing a new token silently", "Ignoring it", "Extending its lifetime"]
+answer = 1
+explain = "A reused rotated refresh token signals theft, so the family is revoked and the user re-authenticates."
+
+[[question]]
+track = "fed"
+gate = "A"
+prompt = "SCIM is used for what?"
+options = ["Provisioning and deprovisioning users and groups across systems", "Encrypting tokens", "Load balancing", "Certificate issuance"]
+answer = 1
+explain = "SCIM is a standard API for creating, updating and removing identities, driving lifecycle from an IdP."
+
+[[question]]
+track = "fed"
+gate = "A"
+prompt = "The FAPI profile is used for what kind of client?"
+options = ["High security APIs needing sender constrained tokens and strong client auth", "Static websites", "Internal cron jobs", "Public blogs"]
+answer = 1
+explain = "FAPI hardens OAuth and OIDC for high value scenarios with stronger token binding and client authentication."
+
+# ---------------- ent ----------------
+[[question]]
+track = "ent"
+gate = "E"
+prompt = "On Linux, file permissions rwxr-x--- mean the group can do what?"
+options = ["Read and execute, but not write", "Read, write and execute", "Nothing", "Only write"]
+answer = 1
+explain = "The middle triad r-x grants the group read and execute without write."
+
+[[question]]
+track = "ent"
+gate = "E"
+prompt = "Hardening sshd, you should usually disable what?"
+options = ["Root login and password authentication", "Key based login", "The SSH service entirely", "Logging"]
+answer = 1
+explain = "Disabling root login and passwords (preferring keys) removes common attack paths."
+
+[[question]]
+track = "ent"
+gate = "D"
+prompt = "An LDAP bind with an empty password should be treated how?"
+options = ["Rejected explicitly; some servers treat it as an anonymous bind that succeeds", "Accepted as the user", "Cached", "Retried"]
+answer = 1
+explain = "Empty password binds can succeed as anonymous on some servers, so the application must reject them explicitly."
+
+[[question]]
+track = "ent"
+gate = "D"
+prompt = "An SSH user certificate differs from authorized_keys by providing what?"
+options = ["A signed, time limited credential with principals", "A longer key", "A password", "Encryption of the session"]
+answer = 1
+explain = "An SSH CA signs user keys into certificates with validity and principals, avoiding per host key management."
+
+[[question]]
+track = "ent"
+gate = "C"
+prompt = "In Kerberos, the ticket granting ticket is obtained from which exchange?"
+options = ["The AS exchange", "The TGS exchange", "The AP exchange", "The DNS exchange"]
+answer = 1
+explain = "The Authentication Service exchange yields the TGT, which the TGS exchange then uses to get service tickets."
+
+[[question]]
+track = "ent"
+gate = "C"
+prompt = "SPNEGO over HTTP lets a Kerberos authenticated client do what?"
+options = ["Access a web resource without a separate password prompt", "Encrypt the whole site", "Issue certificates", "Replicate the directory"]
+answer = 1
+explain = "SPNEGO (Negotiate) carries the Kerberos service ticket in HTTP, giving single sign on to web apps."
+
+[[question]]
+track = "ent"
+gate = "B"
+prompt = "Kerberoasting targets which weakness?"
+options = ["Service account tickets encrypted with a crackable password", "Expired certificates", "Open redirects", "Weak TLS ciphers"]
+answer = 1
+explain = "A requested service ticket's encrypted part can be cracked offline if the service account password is weak; managed passwords mitigate it."
+
+[[question]]
+track = "ent"
+gate = "B"
+prompt = "Unconstrained Kerberos delegation is dangerous because a compromised service can do what?"
+options = ["Impersonate users to any service using their forwarded tickets", "Only read its own data", "Nothing", "Rotate its own key"]
+answer = 1
+explain = "Unconstrained delegation stores users' forwardable TGTs, letting a compromised host impersonate them broadly; constrained delegation limits this."
+
+[[question]]
+track = "ent"
+gate = "A"
+prompt = "An AD tiering model primarily prevents what?"
+options = ["A compromised workstation reaching domain admin", "Slow logins", "Expired certificates", "DNS failures"]
+answer = 1
+explain = "Tier separation keeps high privilege credentials off lower tier systems, breaking the path to domain dominance."
+
+[[question]]
+track = "ent"
+gate = "A"
+prompt = "Just in time privileged access reduces what?"
+options = ["Standing privilege that is always available to attack", "Network latency", "Disk usage", "Certificate size"]
+answer = 1
+explain = "JIT grants elevated access only when needed and for a limited time, shrinking the window of exposure."
+
+# ---------------- authz ----------------
+[[question]]
+track = "authz"
+gate = "E"
+prompt = "A 401 versus 403 response differs how?"
+options = ["401 means not authenticated; 403 means authenticated but not allowed", "They are identical", "403 means not found", "401 means server error"]
+answer = 1
+explain = "401 is for missing or invalid authentication; 403 is for an authenticated principal lacking permission."
+
+[[question]]
+track = "authz"
+gate = "E"
+prompt = "Hiding a delete button for non admins but not checking on the server is unsafe because what?"
+options = ["A client can still send the request directly", "The button is slow", "CSS can leak", "It uses more memory"]
+answer = 1
+explain = "Authorization must be enforced server side; client side hiding is cosmetic and bypassable."
+
+[[question]]
+track = "authz"
+gate = "D"
+prompt = "An IDOR vulnerability occurs when what is missing?"
+options = ["A check that the caller may access the specific object id", "A TLS certificate", "A rate limit", "A cache header"]
+answer = 1
+explain = "Insecure direct object reference lets users reach others' objects by changing an id when object level authorization is absent."
+
+[[question]]
+track = "authz"
+gate = "D"
+prompt = "Binding request input to an explicit allowlist of fields prevents what?"
+options = ["Mass assignment of fields like role or is_admin", "SQL injection", "A timing attack", "A memory leak"]
+answer = 1
+explain = "Allowlisting the bindable fields stops a client from setting privileged attributes through extra input."
+
+[[question]]
+track = "authz"
+gate = "C"
+prompt = "ABAC with a policy engine like OPA lets you do what?"
+options = ["Change authorization rules without redeploying the application", "Encrypt the database", "Speed up queries", "Remove authentication"]
+answer = 1
+explain = "Externalizing policy (for example Rego) decouples authorization decisions from application code."
+
+[[question]]
+track = "authz"
+gate = "C"
+prompt = "ReBAC (as in Zanzibar or OpenFGA) models access based on what?"
+options = ["Relationships between subjects and objects", "Only static roles", "IP addresses", "Time of day only"]
+answer = 1
+explain = "Relationship based access control follows relations (owner, member, parent) to decide access, including transitively."
+
+[[question]]
+track = "authz"
+gate = "B"
+prompt = "In a Zanzibar style system, a consistency token (zookie) prevents what?"
+options = ["Seeing access that a just completed revocation removed", "Slow reads", "Large tuples", "Weak encryption"]
+answer = 1
+explain = "A zookie pins reads to a snapshot at or after a write, so a client does not observe stale allows after a revocation."
+
+[[question]]
+track = "authz"
+gate = "B"
+prompt = "A seccomp profile restricts a process to what?"
+options = ["An allowed set of system calls", "A set of files only", "A CPU quota", "A network port"]
+answer = 1
+explain = "seccomp filters syscalls, so a compromised process cannot invoke dangerous ones outside the profile."
+
+[[question]]
+track = "authz"
+gate = "A"
+prompt = "In AWS style IAM policy evaluation, what wins when an allow and a deny both match?"
+options = ["The explicit deny", "The allow", "The most recent statement", "The larger statement"]
+answer = 1
+explain = "An explicit deny always overrides any allow in IAM evaluation."
+
+[[question]]
+track = "authz"
+gate = "A"
+prompt = "A capability based model avoids the confused deputy problem how?"
+options = ["Authority travels with an unforgeable token for a specific action", "By using more roles", "By caching decisions", "By trusting the network"]
+answer = 1
+explain = "Capabilities bundle the right with the reference, so a component cannot be tricked into using ambient authority it should not."
+
+# ---------------- mesh ----------------
+[[question]]
+track = "mesh"
+gate = "E"
+prompt = "Zero trust replaces which assumption?"
+options = ["That being inside the network perimeter implies trust", "That TLS is needed", "That passwords exist", "That DNS works"]
+answer = 1
+explain = "Zero trust verifies every request by identity and context rather than trusting network location."
+
+[[question]]
+track = "mesh"
+gate = "E"
+prompt = "Two internal services authenticating each other should prefer what over a shared static password?"
+options = ["Per service credentials or mutual TLS", "One password for all services", "No authentication", "A public API key in code"]
+answer = 1
+explain = "Distinct, rotatable identities (ideally mTLS) limit blast radius and enable revocation."
+
+[[question]]
+track = "mesh"
+gate = "D"
+prompt = "Mutual TLS between services authenticates whom?"
+options = ["Both the client and the server to each other", "Only the server", "Only the client", "Neither"]
+answer = 1
+explain = "mTLS has both sides present certificates, so each verifies the other's identity."
+
+[[question]]
+track = "mesh"
+gate = "D"
+prompt = "Storing a database password in Vault with a short lease rather than an env var gives what?"
+options = ["Automatic expiry and central revocation", "Faster queries", "Smaller images", "Better compression"]
+answer = 1
+explain = "Dynamic, leased secrets expire and can be revoked centrally, unlike a static long lived environment variable."
+
+[[question]]
+track = "mesh"
+gate = "C"
+prompt = "SPIFFE provides what to a workload?"
+options = ["A verifiable identity (SVID) based on attestation", "A faster CPU", "A database", "A TLS cipher"]
+answer = 1
+explain = "SPIFFE issues short lived SVIDs so workloads authenticate by identity rather than shared secrets."
+
+[[question]]
+track = "mesh"
+gate = "C"
+prompt = "A service mesh commonly provides mTLS between services through what?"
+options = ["Sidecar proxies managed by a control plane", "The application code only", "A shared password file", "DNS"]
+answer = 1
+explain = "The mesh injects sidecars that handle mTLS, policy and telemetry, offloading these concerns from the app."
+
+[[question]]
+track = "mesh"
+gate = "B"
+prompt = "An identity aware proxy (BeyondCorp style) grants access based on what instead of a VPN?"
+options = ["Verified user and device identity per request", "Source IP only", "A shared secret", "Being on the office network"]
+answer = 1
+explain = "The proxy authenticates and authorizes each request by identity and device posture, removing implicit network trust."
+
+[[question]]
+track = "mesh"
+gate = "B"
+prompt = "Workload identity federation from CI to a cloud lets a job do what without static keys?"
+options = ["Exchange its OIDC token for short lived cloud credentials", "Store a long lived secret", "Disable logging", "Skip authentication"]
+answer = 1
+explain = "The CI presents a signed OIDC token that the cloud trusts and exchanges for temporary credentials, avoiding stored keys."
+
+[[question]]
+track = "mesh"
+gate = "A"
+prompt = "Microsegmentation with default deny limits what?"
+options = ["Lateral movement after a compromise", "Disk usage", "Certificate size", "DNS latency"]
+answer = 1
+explain = "Allowing only declared flows contains an attacker to the compromised workload rather than the whole network."
+
+[[question]]
+track = "mesh"
+gate = "A"
+prompt = "Short lived workload certificates reduce reliance on what?"
+options = ["Revocation when a credential is compromised", "Encryption", "Load balancing", "Caching"]
+answer = 1
+explain = "If identities expire in minutes or hours, a leaked one is useful only briefly, lessening the revocation burden."
+
+# ---------------- hw ----------------
+[[question]]
+track = "hw"
+gate = "E"
+prompt = "A FIDO2 security key protects the private key by doing what?"
+options = ["Keeping it on the device so it never leaves", "Uploading it to the server", "Emailing it to the user", "Storing it in a cookie"]
+answer = 1
+explain = "The key is generated and used on the authenticator and never exported, so phishing a password is not enough."
+
+[[question]]
+track = "hw"
+gate = "E"
+prompt = "A TPM, an HSM and a security key share which property?"
+options = ["They hold keys that are hard to extract", "They are free software", "They store passwords in plaintext", "They require the internet"]
+answer = 1
+explain = "All are hardware roots of trust that protect key material from extraction."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "An ed25519-sk SSH key requires what at authentication time?"
+options = ["Presence of the security key (a touch)", "A password only", "An internet connection", "A certificate authority"]
+answer = 1
+explain = "The -sk key is bound to the hardware authenticator, so login needs the physical key and usually a touch."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "PKCS#11 lets an application do what with a key in a token?"
+options = ["Sign or decrypt without the key leaving the token", "Export the key", "Email the key", "Store the key in a file"]
+answer = 1
+explain = "PKCS#11 is a standard API to use keys inside an HSM or smart card without exposing them."
+
+[[question]]
+track = "hw"
+gate = "C"
+prompt = "Sealing a secret to a TPM's PCR values means it unseals only when what?"
+options = ["The measured boot state matches the expected values", "The password is correct", "The network is up", "The certificate is valid"]
+answer = 1
+explain = "TPM sealing binds the secret to specific PCR measurements, so a changed boot state prevents unsealing."
+
+[[question]]
+track = "hw"
+gate = "C"
+prompt = "A PIV certificate stored on a security key or smart card is used for what?"
+options = ["Certificate based authentication where the key stays on the card", "Encrypting the whole disk", "Storing passwords", "Speeding up TLS"]
+answer = 1
+explain = "PIV holds a key and certificate on the card for login and signing, with the private key never exported."
+
+[[question]]
+track = "hw"
+gate = "B"
+prompt = "TPM remote attestation lets a server verify what about a client?"
+options = ["Its boot and platform state via a signed quote", "Its password", "Its IP address", "Its username"]
+answer = 1
+explain = "Remote attestation provides a signed report of PCR measurements the server checks before trusting the client."
+
+[[question]]
+track = "hw"
+gate = "B"
+prompt = "Provisioning an IoT fleet securely means each device should get what?"
+options = ["A unique identity and certificate, not a shared secret", "The same password", "No credentials", "A public key only"]
+answer = 1
+explain = "Unique per device identities allow individual revocation and prevent one leak compromising the fleet."
+
+[[question]]
+track = "hw"
+gate = "A"
+prompt = "Confidential computing protects a workload's data in use by doing what?"
+options = ["Running it in an attested hardware enclave isolated from the host", "Encrypting the disk only", "Using TLS", "Hashing the data"]
+answer = 1
+explain = "Enclaves keep code and data encrypted in memory and release secrets only to attested, genuine enclaves."
+
+[[question]]
+track = "hw"
+gate = "A"
+prompt = "Requiring key attestation at enrollment lets the server ensure what?"
+options = ["The credential is bound to a genuine hardware authenticator of an allowed type", "The user has a long password", "The network is fast", "The certificate is short"]
+answer = 1
+explain = "Attestation proves the authenticator's make and that the key is hardware bound, so policy can require hardware."
+
+# ---------------- attack ----------------
+[[question]]
+track = "attack"
+gate = "E"
+prompt = "Security testing against systems you do not own requires what?"
+options = ["Authorization and defined scope", "A fast internet connection", "A new laptop", "Nothing"]
+answer = 1
+explain = "Testing only your own lab or explicitly authorized targets within an agreed scope is the ethical and legal baseline."
+
+[[question]]
+track = "attack"
+gate = "E"
+prompt = "Path traversal in a file server lets an attacker do what?"
+options = ["Read files outside the intended directory", "Encrypt the server", "Add a user", "Speed up responses"]
+answer = 1
+explain = "Unsanitized paths with ../ can escape the web root; resolving and checking the real path fixes it."
+
+[[question]]
+track = "attack"
+gate = "D"
+prompt = "A CSRF attack succeeds against a cookie authenticated action when what is missing?"
+options = ["A CSRF token or SameSite cookie protection", "A password", "TLS", "A database index"]
+answer = 1
+explain = "Without an anti CSRF token or SameSite cookies, a cross site request rides the victim's session."
+
+[[question]]
+track = "attack"
+gate = "D"
+prompt = "Stored XSS differs from reflected XSS how?"
+options = ["The payload is saved and served to other users later", "It only affects the attacker", "It requires no browser", "It is server side only"]
+answer = 1
+explain = "Stored XSS persists the payload (for example in a profile) so it executes for everyone who views it."
+
+[[question]]
+track = "attack"
+gate = "C"
+prompt = "An SSRF vulnerability is dangerous in cloud environments because it can reach what?"
+options = ["Internal services and the instance metadata endpoint", "The user's browser", "The DNS root", "The TLS certificate"]
+answer = 1
+explain = "SSRF can make the server fetch internal URLs, including cloud metadata that may expose credentials."
+
+[[question]]
+track = "attack"
+gate = "C"
+prompt = "A time of check to time of use race in a payout can let an attacker do what?"
+options = ["Claim a reward twice with concurrent requests", "Read the database schema", "Bypass TLS", "Crash the DNS"]
+answer = 1
+explain = "A TOCTOU gap between checking and acting allows double spend; an atomic update or constraint fixes it."
+
+[[question]]
+track = "attack"
+gate = "B"
+prompt = "Fuzzing a parser with sanitizers enabled is effective at finding what?"
+options = ["Crashes, memory errors and hangs on malformed input", "Slow SQL queries", "Expired certificates", "Weak passwords"]
+answer = 1
+explain = "Coverage guided fuzzing plus sanitizers surfaces memory safety bugs and unhandled inputs."
+
+[[question]]
+track = "attack"
+gate = "B"
+prompt = "A JWT algorithm confusion attack (RS256 to HS256) abuses a verifier that does what?"
+options = ["Uses the public key as an HMAC secret", "Rejects all tokens", "Encrypts the token", "Checks the audience"]
+answer = 1
+explain = "If the verifier treats the RSA public key as an HMAC key, an attacker can sign forged HS256 tokens; pin the algorithm."
+
+[[question]]
+track = "attack"
+gate = "A"
+prompt = "Mapping lab attack techniques to MITRE ATT&CK helps do what?"
+options = ["Measure and improve detection coverage systematically", "Encrypt traffic", "Speed up the network", "Write faster code"]
+answer = 1
+explain = "ATT&CK gives a shared taxonomy to track which techniques are emulated and detected."
+
+[[question]]
+track = "attack"
+gate = "A"
+prompt = "Responsible disclosure of a vulnerability means doing what?"
+options = ["Reporting it privately and coordinating a fix before public details", "Publishing an exploit immediately", "Selling it", "Ignoring it"]
+answer = 1
+explain = "Coordinated disclosure gives the owner time to fix before details are public, reducing harm."
+
+# ---------------- defense ----------------
+[[question]]
+track = "defense"
+gate = "E"
+prompt = "Keeping secrets out of git is important because what?"
+options = ["Committed secrets remain in history even after deletion", "Git is slow", "Secrets take disk space", "It improves formatting"]
+answer = 1
+explain = "A secret pushed once stays in history and must be rotated; scanning and hooks prevent commits."
+
+[[question]]
+track = "defense"
+gate = "E"
+prompt = "Escaping user content when rendering HTML prevents what?"
+options = ["Cross site scripting", "SQL injection", "A timing attack", "A memory leak"]
+answer = 1
+explain = "Contextual output encoding makes injected markup render as text rather than execute."
+
+[[question]]
+track = "defense"
+gate = "D"
+prompt = "STRIDE is a framework for what?"
+options = ["Threat modeling", "Load testing", "Encryption", "Logging"]
+answer = 1
+explain = "STRIDE categorizes threats: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."
+
+[[question]]
+track = "defense"
+gate = "D"
+prompt = "A tamper evident audit log often chains entries by including what?"
+options = ["A hash of the previous entry", "The user's password", "A random color", "The server's uptime"]
+answer = 1
+explain = "Hash chaining makes altering an old entry detectable because later hashes no longer match."
+
+[[question]]
+track = "defense"
+gate = "C"
+prompt = "SAST and DAST differ how?"
+options = ["SAST analyzes source; DAST tests the running application", "They are the same", "SAST needs a browser", "DAST reads source only"]
+answer = 1
+explain = "Static analysis inspects code; dynamic analysis probes the deployed app for exploitable behavior."
+
+[[question]]
+track = "defense"
+gate = "C"
+prompt = "A strict Content-Security-Policy with nonces for inline scripts mitigates what?"
+options = ["Cross site scripting by blocking unapproved scripts", "SQL injection", "Slow queries", "Expired certificates"]
+answer = 1
+explain = "CSP restricts script sources; nonces allow only approved inline scripts, blunting XSS."
+
+[[question]]
+track = "defense"
+gate = "B"
+prompt = "Sigma rules are used to express what?"
+options = ["Portable detection logic over log data", "Encryption keys", "Firewall routes", "Build steps"]
+answer = 1
+explain = "Sigma is a vendor neutral format for detection rules that compile to various SIEM queries."
+
+[[question]]
+track = "defense"
+gate = "B"
+prompt = "SLSA and artifact signing defend against what?"
+options = ["Supply chain tampering with build artifacts", "Slow builds", "Weak passwords", "DNS spoofing"]
+answer = 1
+explain = "Provenance (SLSA) and signatures let you verify an artifact was built from trusted source and not tampered with."
+
+[[question]]
+track = "defense"
+gate = "A"
+prompt = "A purple team exercise improves defenses by doing what?"
+options = ["Running attacks while checking whether detections fire, then closing gaps", "Only attacking", "Only writing docs", "Disabling monitoring"]
+answer = 1
+explain = "Purple teaming pairs offense and defense to measure and raise detection and response coverage."
+
+[[question]]
+track = "defense"
+gate = "A"
+prompt = "A security chaos experiment might inject what to test resilience?"
+options = ["An expired certificate or revoked identity, checking defenses hold", "A faster CPU", "More memory", "A new feature"]
+answer = 1
+explain = "Injecting security failures verifies that controls, alerts and recovery behave as expected."

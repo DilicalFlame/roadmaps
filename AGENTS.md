@@ -110,6 +110,7 @@ The reference roadmap (C) has 858 quests: E 118, D 133, C 183, B 172, A 136, S 8
 | N | 25 to 35 | raids and dungeons, 1 boss | upstream work, research, standards, teaching, mentoring |
 
 - **The 500 rule:** `stats` must show at least 500 open quests when placed at D in every track, and about 450 or more when placed at C. Learners are often generalists who skip E and D.
+- The counts above are the default. A roadmap whose field is genuinely larger may exceed the track and quest ranges when its owner asks for it (`server` does, with about 20 tracks and well over 2000 quests); keep the kind mix and level of work per rank.
 - Every track should have quests in most ranks it can sensibly reach. Not every track starts at E (networking may start at C).
 - XP is automatic: rank base (10, 20, 40, 80, 160, 320, 640) times kind multiplier (1, 2, 4, 8, 10). Never set XP or levels by hand.
 - **Assessment:** two questions for every (track, gate) pair where that track has quests at that rank, gates E to A only. `lint` lists the missing ones.
@@ -122,7 +123,7 @@ The reference roadmap (C) has 858 quests: E 118, D 133, C 183, B 172, A 136, S 8
 - No near duplicates. Vary the domain: tools, games, data formats, servers, science.
 - `skills` are 1 to 4 short tags. `stretch` is optional and rare.
 - Boss: one project combining the whole rank, title starts with `BOSS: `, id ends the file, skills `["everything from X-Rank"]`.
-- Keep security content defensive: hardening, testing, fuzzing your own code, safe parsing. No exploit development quests.
+- Security content stays inside the learner's own environment. Attacking, breaking and exploiting anything the learner built or runs locally (their own code, containers, VMs, lab networks, devices, deliberately vulnerable services) is fair game and encouraged, always followed by the fix and a regression test. Never target systems, networks, accounts or services the learner does not own, and no malware for distribution or evasion of other people's defenses.
 - Avoid recreating specific copyrighted games: say "falling block puzzle game", not the trademark.
 
 ## Writing assessment questions

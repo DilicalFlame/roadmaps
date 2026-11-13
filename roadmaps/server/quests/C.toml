@@ -1,0 +1,3361 @@
+# C rank: The Hunter's Stack. Boss last.
+
+[[quest]]
+id = "epoll-server"
+title = "An epoll Server"
+track = "net"
+kind = "quest"
+brief = "Rebuild your event loop server directly on `epoll` (Linux) or `kqueue` (BSD or macOS) in edge triggered mode, with per connection read and write buffers. Serve 10000 idle connections and report memory."
+skills = ["epoll", "edge triggered"]
+
+[[quest]]
+id = "io-uring-first-look"
+title = "io_uring, First Look"
+track = "net"
+kind = "drill"
+brief = "Use an io_uring library to accept and echo on a few connections, submitting and reaping completions. Compare the system call count with your epoll server under `strace -c`."
+skills = ["io_uring", "completion io"]
+
+[[quest]]
+id = "tcp-state-machine"
+title = "The TCP State Machine"
+track = "net"
+kind = "drill"
+brief = "Drive a connection through each TCP state and capture it in `ss -tan` and a packet trace: SYN_SENT, ESTABLISHED, FIN_WAIT, TIME_WAIT, CLOSE_WAIT. Explain why CLOSE_WAIT piling up means a server bug."
+skills = ["tcp states", "close_wait"]
+
+[[quest]]
+id = "time-wait-and-reuse"
+title = "TIME_WAIT at Scale"
+track = "net"
+kind = "drill"
+brief = "Generate thousands of short connections and watch TIME_WAIT sockets accumulate. Explain the port exhaustion risk for a busy client and the safe mitigations on each side."
+skills = ["time_wait", "ephemeral ports"]
+
+[[quest]]
+id = "backlog-and-syn-queue"
+title = "The Accept Backlog"
+track = "net"
+kind = "drill"
+brief = "Set a small `listen` backlog, stop accepting, and flood the server with connections. Observe drops and the SYN and accept queues in `ss -lnt` and `nstat`. Tune both queues."
+skills = ["backlog", "syn queue"]
+
+[[quest]]
+id = "so-reuseport-balancing"
+title = "SO_REUSEPORT Balancing"
+track = "net"
+kind = "drill"
+brief = "Run four worker processes that all listen on one port with `SO_REUSEPORT` and watch the kernel spread connections across them. Compare load balance with a single accepting process and a shared socket."
+skills = ["so_reuseport", "load distribution"]
+
+[[quest]]
+id = "congestion-control-observed"
+title = "Congestion Control Observed"
+track = "net"
+kind = "drill"
+brief = "Transfer a large file across a `netem` link with added delay and loss under `cubic` and `bbr`, and plot throughput over time with `ss -ti`. Explain the difference you see."
+skills = ["congestion control", "bbr"]
+
+[[quest]]
+id = "flow-control-windows"
+title = "Flow Control Windows"
+track = "net"
+kind = "drill"
+brief = "Make a receiver read slowly and watch the TCP window shrink to zero in a capture, pausing the sender. Explain receive and send buffers and when to tune them."
+skills = ["flow control", "tcp windows"]
+
+[[quest]]
+id = "proxy-protocol"
+title = "The PROXY Protocol"
+track = "net"
+kind = "drill"
+brief = "Put HAProxy in front of your TCP server and have it prepend a PROXY protocol v2 header. Parse the header in your server to recover the real client address."
+skills = ["proxy protocol", "haproxy"]
+
+[[quest]]
+id = "unix-domain-sockets"
+title = "Unix Domain Sockets"
+track = "net"
+kind = "drill"
+brief = "Serve the Guild app over a Unix domain socket behind nginx instead of TCP, and read the peer's uid with `SO_PEERCRED`. Compare latency with loopback TCP."
+skills = ["unix sockets", "so_peercred"]
+
+[[quest]]
+id = "raw-socket-ping"
+title = "A ping with Raw Sockets"
+track = "net"
+kind = "quest"
+brief = "Build ICMP echo request packets with your own checksum and send them over a raw socket (with the needed capability), matching replies to requests. Only ping your lab hosts."
+skills = ["raw sockets", "icmp"]
+
+[[quest]]
+id = "scapy-packet-crafting"
+title = "Packet Crafting in the Lab"
+track = "net"
+kind = "drill"
+brief = "With Scapy, craft and send a TCP SYN to your lab VM and read the SYN-ACK, then do a full handshake by hand. Observe a connection your OS never knew about."
+skills = ["scapy", "packet crafting"]
+
+[[quest]]
+id = "arp-in-the-lab"
+title = "ARP in the Lab"
+track = "net"
+kind = "drill"
+brief = "Watch ARP requests and replies between two lab VMs, read the ARP cache, and explain how a host finds a MAC for an IP. Write why ARP has no authentication."
+skills = ["arp", "layer 2"]
+
+[[quest]]
+id = "dhcp-exchange"
+title = "The DHCP Exchange"
+track = "net"
+kind = "drill"
+brief = "Capture a lab VM getting an address and label the DISCOVER, OFFER, REQUEST and ACK. Run a DHCP server for an isolated lab network and hand out a reservation."
+skills = ["dhcp"]
+
+[[quest]]
+id = "dns-resolver-recursive"
+title = "A Recursive DNS Resolver"
+track = "net"
+kind = "quest"
+brief = "Extend your DNS client into a recursive resolver that starts at the root servers and follows referrals to an answer, caching by TTL. Resolve ten names and show the referral chain for one."
+skills = ["recursive resolution", "dns"]
+
+[[quest]]
+id = "doh-and-dot"
+title = "DNS over HTTPS and TLS"
+track = "net"
+kind = "drill"
+brief = "Query a DoH endpoint from code and run a DoT client, capturing both to confirm the queries are encrypted. Write what DoH changes for a network operator and for privacy."
+skills = ["doh", "dot"]
+
+[[quest]]
+id = "http2-framing-read"
+title = "Reading HTTP/2 Frames"
+track = "net"
+kind = "drill"
+brief = "Capture an HTTP/2 session to your Caddy with keys logged, and in Wireshark identify HEADERS, DATA, SETTINGS and WINDOW_UPDATE frames and the stream ids. Note how requests interleave."
+skills = ["http/2 frames", "multiplexing"]
+
+[[quest]]
+id = "quic-overview"
+title = "QUIC on the Wire"
+track = "net"
+kind = "drill"
+brief = "Enable HTTP/3 in Caddy, load a page over it, and capture the UDP QUIC traffic. Identify the initial packets and write what QUIC moved out of TCP and TLS into one handshake."
+skills = ["quic", "http/3"]
+
+[[quest]]
+id = "mss-and-pmtud"
+title = "MSS and Path MTU Discovery"
+track = "net"
+kind = "drill"
+brief = "Lower the MTU on a `netem` path and watch Path MTU Discovery adjust, then black hole ICMP and see connections stall. Explain MSS clamping as the fix."
+skills = ["pmtud", "mss clamping"]
+
+[[quest]]
+id = "bandwidth-delay-product"
+title = "The Bandwidth Delay Product"
+track = "net"
+kind = "drill"
+brief = "Compute the bandwidth delay product for a 100 ms, 1 Gbps link and show a transfer limited by a too small socket buffer. Raise the buffers and measure the gain."
+skills = ["bdp", "buffer tuning"]
+
+[[quest]]
+id = "tls-handshake-trace"
+title = "Trace a TLS 1.3 Handshake"
+track = "net"
+kind = "drill"
+brief = "Capture a TLS 1.3 handshake to your lab server with the key log set, and label ClientHello, ServerHello, EncryptedExtensions, Certificate, CertificateVerify and Finished. Mark where encryption begins."
+skills = ["tls 1.3", "handshake"]
+
+[[quest]]
+id = "connection-migration"
+title = "What a Dropped Link Does"
+track = "net"
+kind = "drill"
+brief = "Move a lab client between two networks mid transfer over TCP and over QUIC. Show TCP breaking and QUIC surviving via connection migration, and explain the connection id."
+skills = ["quic migration", "connection id"]
+
+[[quest]]
+id = "anycast-concept-lab"
+title = "Anycast in the Lab"
+track = "net"
+kind = "drill"
+brief = "Announce the same address from two lab routers with a routing daemon so clients reach the nearer one, and kill one to watch traffic move. Explain how CDNs use anycast."
+skills = ["anycast", "routing"]
+
+[[quest]]
+id = "network-troubleshooting-playbook"
+title = "A Troubleshooting Playbook"
+track = "net"
+kind = "drill"
+brief = "Write and test a playbook for \"the service is unreachable\": check DNS, ping, port, TLS, proxy and app in order, with the one command for each. Break the stack at three layers and use it."
+skills = ["troubleshooting", "methodology"]
+
+[[quest]]
+id = "own-framework-router"
+title = "Your Framework: The Router"
+track = "http"
+kind = "dungeon"
+brief = "Start your own web framework with a radix tree router that supports static segments, parameters and wildcards, method matching and a reverse URL builder. Benchmark lookups against a flat list at 1000 routes."
+skills = ["radix tree", "routing"]
+
+[[quest]]
+id = "own-framework-middleware"
+title = "Your Framework: Middleware"
+track = "http"
+kind = "quest"
+brief = "Add a middleware pipeline to your framework with ordering, early return, and per route groups. Ship logging, recovery, request id, timeout and body limit middleware."
+skills = ["middleware", "pipeline"]
+
+[[quest]]
+id = "own-framework-binding"
+title = "Your Framework: Binding and Validation"
+track = "http"
+kind = "drill"
+brief = "Add request binding to your framework that parses JSON, form and query into typed structures and validates them, returning a structured 400. Bind one handler three ways."
+skills = ["binding", "validation"]
+
+[[quest]]
+id = "own-framework-di"
+title = "Your Framework: Dependencies"
+track = "http"
+kind = "drill"
+brief = "Give your framework a way to provide the database, cache and config to handlers without globals, scoped per request where needed. Swap a real store for a fake in a test."
+skills = ["dependency injection", "scoping"]
+
+[[quest]]
+id = "own-framework-streaming"
+title = "Your Framework: Streaming Responses"
+track = "http"
+kind = "drill"
+brief = "Support streaming responses and SSE in your framework with flushing and client disconnect detection. Stream a 1 GB file with flat memory."
+skills = ["streaming", "flush"]
+
+[[quest]]
+id = "robust-http-parser"
+title = "A Robust HTTP/1.1 Parser"
+track = "http"
+kind = "quest"
+brief = "Write an HTTP/1.1 request parser that handles header folding, limits, chunked bodies and partial reads, and rejects smuggling vectors (CL and TE together, bad chunk sizes). Run it against your conformance tests and a fuzzer."
+skills = ["http parsing", "robustness"]
+
+[[quest]]
+id = "request-smuggling-awareness"
+title = "Request Smuggling Awareness"
+track = "http"
+kind = "drill"
+brief = "In your lab, chain a proxy that prefers Content-Length in front of a server that prefers Transfer-Encoding and show a smuggled request. Make both agree and reject the ambiguity, then retest."
+skills = ["request smuggling", "desync"]
+
+[[quest]]
+id = "reverse-proxy-of-your-own"
+title = "A Reverse Proxy of Your Own"
+track = "http"
+kind = "dungeon"
+brief = "Build a reverse proxy with your framework: upstream pools, path and host routing, header rewriting, timeouts, retries on idempotent methods and a health check. Put it in front of two Guild app instances. This is your gateway."
+skills = ["reverse proxy", "upstreams"]
+
+[[quest]]
+id = "proxy-load-balancing"
+title = "Load Balancing Strategies"
+track = "http"
+kind = "drill"
+brief = "Add round robin, least connections and consistent hashing to your proxy, and compare how each spreads a skewed load across three upstreams."
+skills = ["load balancing", "consistent hashing"]
+
+[[quest]]
+id = "proxy-circuit-breaker"
+title = "A Circuit Breaker in the Proxy"
+track = "http"
+kind = "drill"
+brief = "Add a circuit breaker to your proxy that stops sending to an upstream after repeated failures and probes it before restoring. Kill an upstream and watch it open and close."
+skills = ["circuit breaker", "resilience"]
+
+[[quest]]
+id = "tls-termination-in-proxy"
+title = "TLS Termination"
+track = "http"
+kind = "drill"
+brief = "Terminate TLS in your proxy with a lab CA certificate, support SNI for two hostnames, and forward the client certificate details to the upstream in headers."
+skills = ["tls termination", "sni"]
+
+[[quest]]
+id = "http2-server-via-lib"
+title = "HTTP/2 in Your Server"
+track = "http"
+kind = "drill"
+brief = "Add HTTP/2 support to your framework through a library, confirm multiplexing with `nghttp`, and set stream and connection limits. Measure many small requests over one connection versus HTTP/1.1."
+skills = ["http/2", "multiplexing"]
+
+[[quest]]
+id = "conditional-and-cache-semantics"
+title = "Caching Semantics, End to End"
+track = "http"
+kind = "drill"
+brief = "Make your proxy a caching proxy for GET responses honoring Cache-Control, Vary, ETag and Age. Serve a cached hit, a revalidation and a bypass, and prove each from the logs."
+skills = ["http caching", "revalidation"]
+
+[[quest]]
+id = "early-hints"
+title = "103 Early Hints"
+track = "http"
+kind = "drill"
+brief = "Send 103 Early Hints with preload links before the final response from your framework, and confirm a browser starts fetching assets early. Note proxy support limits."
+skills = ["103 early hints", "preload"]
+
+[[quest]]
+id = "content-negotiation-full"
+title = "Full Content Negotiation"
+track = "http"
+kind = "drill"
+brief = "Implement quality value parsing for Accept, Accept-Language, Accept-Encoding and Accept-Charset in your framework, picking the best match or 406. Test the tricky q value cases."
+skills = ["content negotiation", "q values"]
+
+[[quest]]
+id = "large-file-uploads"
+title = "Large File Uploads"
+track = "http"
+kind = "drill"
+brief = "Support resumable uploads to your framework with the tus protocol or range based chunks, surviving a dropped connection. Upload a 1 GB file, interrupt it, and resume."
+skills = ["resumable uploads", "tus"]
+
+[[quest]]
+id = "server-sent-events-framework"
+title = "SSE in the Framework"
+track = "http"
+kind = "drill"
+brief = "Offer an SSE helper in your framework with event ids, retry hints and heartbeats, and a registry of connected clients. Broadcast to all of them and handle disconnects."
+skills = ["sse", "broadcast"]
+
+[[quest]]
+id = "graceful-shutdown-and-drain"
+title = "Graceful Shutdown and Drain"
+track = "http"
+kind = "drill"
+brief = "On shutdown, make your framework stop accepting, drain in flight requests, close idle keep-alive connections, and respect a deadline. Prove zero dropped requests under load during a restart."
+skills = ["graceful shutdown", "draining"]
+
+[[quest]]
+id = "framework-test-suite"
+title = "A Test Suite for the Framework"
+track = "http"
+kind = "drill"
+brief = "Write a test harness that spins up your framework in process and exercises routing, middleware order, binding, errors and streaming. Reach high coverage and run it in CI."
+skills = ["testing", "coverage"]
+
+[[quest]]
+id = "serve-guild-on-own-framework"
+title = "Run the Guild on Your Framework"
+track = "http"
+kind = "quest"
+brief = "Port the Guild app to run on your own framework and proxy instead of the third party ones, keeping every feature and test. Compare latency and memory with the previous stack."
+skills = ["integration", "migration"]
+
+[[quest]]
+id = "framework-docs"
+title = "Framework Docs"
+track = "http"
+kind = "drill"
+brief = "Write a getting started guide for your framework with a runnable example, the middleware list and the extension points. A labmate (or you in a fresh clone) builds a two route app from it alone."
+skills = ["documentation"]
+
+[[quest]]
+id = "graphql-dataloader"
+title = "GraphQL DataLoader"
+track = "api"
+kind = "quest"
+brief = "Add batching and per request caching to the Guild app's GraphQL resolvers with a DataLoader so a query over 50 guilds runs a bounded number of database queries. Prove it by counting statements."
+skills = ["dataloader", "n+1"]
+
+[[quest]]
+id = "graphql-depth-and-cost"
+title = "GraphQL Depth and Cost Limits"
+track = "api"
+kind = "drill"
+brief = "Add query depth and cost analysis to your GraphQL API that rejects an expensive nested query before it runs. Craft the query that trips the limit and one just under it."
+skills = ["query cost", "dos defense"]
+
+[[quest]]
+id = "graphql-persisted-queries"
+title = "Persisted Queries"
+track = "api"
+kind = "drill"
+brief = "Register approved GraphQL queries by hash so clients send only the hash and the server refuses unknown queries. Show arbitrary queries blocked and a known one allowed."
+skills = ["persisted queries", "allowlisting"]
+
+[[quest]]
+id = "graphql-subscriptions"
+title = "GraphQL Subscriptions"
+track = "api"
+kind = "drill"
+brief = "Add a subscription for new quests over WebSocket with the graphql-ws protocol, authenticated at connection and filtered per guild. Two clients see only their guild's events."
+skills = ["subscriptions", "graphql-ws"]
+
+[[quest]]
+id = "graphql-pagination-connections"
+title = "Relay Connections"
+track = "api"
+kind = "drill"
+brief = "Implement cursor based Relay style connections (edges, nodes, pageInfo) for the hunter list in GraphQL, with forward and backward paging. Test boundaries and empty pages."
+skills = ["relay", "pagination"]
+
+[[quest]]
+id = "graphql-federation"
+title = "Federated GraphQL"
+track = "api"
+kind = "quest"
+brief = "Split the Guild graph into an accounts subgraph and a quests subgraph and compose them behind one gateway so a query spans both. Show an entity resolved across subgraphs."
+skills = ["federation", "subgraphs"]
+
+[[quest]]
+id = "grpc-streaming"
+title = "gRPC Streaming"
+track = "api"
+kind = "drill"
+brief = "Add server streaming (live quest feed), client streaming (bulk import) and bidirectional streaming (chat) methods to your gRPC service, with proper flow control and cancellation."
+skills = ["grpc streaming", "flow control"]
+
+[[quest]]
+id = "grpc-interceptors"
+title = "gRPC Interceptors"
+track = "api"
+kind = "drill"
+brief = "Add unary and stream interceptors for auth, logging, metrics and panic recovery to your gRPC server and client, mirroring your HTTP middleware."
+skills = ["interceptors", "cross cutting"]
+
+[[quest]]
+id = "grpc-error-model"
+title = "The gRPC Error Model"
+track = "api"
+kind = "drill"
+brief = "Return rich errors with status codes and error details (field violations, retry info) from your gRPC service, and handle them on the client. Map them to your HTTP error taxonomy."
+skills = ["grpc errors", "status details"]
+
+[[quest]]
+id = "grpc-web-gateway"
+title = "gRPC-Web and a REST Gateway"
+track = "api"
+kind = "drill"
+brief = "Expose your gRPC service to browsers with gRPC-Web and generate a REST and OpenAPI gateway from the same protos. Call one method three ways."
+skills = ["grpc-web", "transcoding"]
+
+[[quest]]
+id = "connect-protocol"
+title = "The Connect Protocol"
+track = "api"
+kind = "drill"
+brief = "Serve your service over the Connect protocol so the same endpoint answers gRPC, gRPC-Web and plain HTTP POST JSON. Call it with `curl` and with a generated client."
+skills = ["connect", "protocols"]
+
+[[quest]]
+id = "contract-testing-pact"
+title = "Contract Testing"
+track = "api"
+kind = "quest"
+brief = "Write consumer driven contract tests between a Guild app client and the API with Pact, and verify the provider against them in CI so a breaking change fails before deploy."
+skills = ["contract testing", "pact"]
+
+[[quest]]
+id = "api-backward-compat-ci"
+title = "Backward Compatibility in CI"
+track = "api"
+kind = "drill"
+brief = "Add a CI check that diffs the OpenAPI and proto definitions against the main branch and fails on a breaking change (removed field, narrowed type, new required input)."
+skills = ["compatibility", "linting"]
+
+[[quest]]
+id = "api-linting"
+title = "API Linting"
+track = "api"
+kind = "drill"
+brief = "Run Spectral on your OpenAPI with a ruleset for naming, error shapes and security, and fix every finding. Add a custom rule for your own conventions."
+skills = ["spectral", "style"]
+
+[[quest]]
+id = "asyncapi-for-events"
+title = "AsyncAPI for Events"
+track = "api"
+kind = "drill"
+brief = "Document the Guild app's message and webhook events with AsyncAPI, including channels, payloads and examples, and generate human readable docs from it."
+skills = ["asyncapi", "event docs"]
+
+[[quest]]
+id = "odata-or-jsonapi"
+title = "A Standard Query Format"
+track = "api"
+kind = "drill"
+brief = "Implement JSON:API or OData style filtering, sparse fieldsets and includes for the hunter resource, with a safe allowlist of fields. Compare its ergonomics with your ad hoc query params."
+skills = ["json:api", "query standards"]
+
+[[quest]]
+id = "etag-concurrency-api"
+title = "Concurrency Across the API"
+track = "api"
+kind = "drill"
+brief = "Make every mutable resource support ETags and If-Match consistently, and document the 412 behavior in OpenAPI. Write a client that retries on 412 by refetching."
+skills = ["optimistic concurrency", "etags"]
+
+[[quest]]
+id = "sdk-generation-pipeline"
+title = "An SDK Pipeline"
+track = "api"
+kind = "drill"
+brief = "Generate TypeScript and Python SDKs for the Guild app API from OpenAPI in CI, publish them to a local registry, and smoke test each against a running instance."
+skills = ["sdk generation", "ci"]
+
+[[quest]]
+id = "api-gateway-rate-and-keys"
+title = "A Gateway with Keys and Quotas"
+track = "api"
+kind = "quest"
+brief = "Put your reverse proxy in front of the API as a gateway that authenticates API keys, enforces per key quotas and rate limits, and emits usage metrics. A key over quota gets 429 with Retry-After."
+skills = ["api gateway", "quotas"]
+
+[[quest]]
+id = "webhooks-at-scale"
+title = "Webhooks at Scale"
+track = "api"
+kind = "drill"
+brief = "Make webhook delivery durable with a queue, per endpoint concurrency, signatures, retries with backoff and a replay endpoint. Deliver to a receiver that is down half the time and show eventual success."
+skills = ["webhook delivery", "durability"]
+
+[[quest]]
+id = "api-versioning-strategy"
+title = "A Versioning Strategy"
+track = "api"
+kind = "drill"
+brief = "Write and apply a versioning policy for the Guild API (what changes are breaking, how long versions live, how clients are told). Run v1 and v2 side by side from one codebase."
+skills = ["versioning", "policy"]
+
+[[quest]]
+id = "websocket-from-scratch"
+title = "WebSockets from Scratch"
+track = "realtime"
+kind = "quest"
+brief = "Implement the WebSocket handshake and framing yourself on top of your HTTP server: the Sec-WebSocket-Accept hash, masked client frames, fragmentation, ping and pong, and close codes. Interop with a browser and `websocat`."
+skills = ["websocket protocol", "framing"]
+
+[[quest]]
+id = "websocket-autobahn"
+title = "Pass the Autobahn Suite"
+track = "realtime"
+kind = "drill"
+brief = "Run the Autobahn Testsuite against your WebSocket server and fix failures around fragmentation, UTF-8 validation and close handling until the report is green."
+skills = ["conformance", "autobahn"]
+
+[[quest]]
+id = "presence-at-scale"
+title = "Presence Across Instances"
+track = "realtime"
+kind = "quest"
+brief = "Track presence for the Guild app across three server instances using Redis, handling multiple devices per user and clean up on disconnect. Everyone sees an accurate online list within seconds."
+skills = ["presence", "distributed state"]
+
+[[quest]]
+id = "pubsub-fanout-redis"
+title = "Fan Out Over Redis"
+track = "realtime"
+kind = "drill"
+brief = "Bridge WebSocket messages between instances with Redis pub/sub and measure added latency. Then compare with Redis streams for the case where a reconnecting client must not miss messages."
+skills = ["pub sub", "streams"]
+
+[[quest]]
+id = "message-ordering-guarantees"
+title = "Ordering Guarantees"
+track = "realtime"
+kind = "drill"
+brief = "Give each room a sequence number so clients can detect gaps and request a resync. Show that your fanout preserves per room order even across instances."
+skills = ["ordering", "sequence numbers"]
+
+[[quest]]
+id = "at-least-once-delivery-ws"
+title = "Reliable Delivery over WebSocket"
+track = "realtime"
+kind = "drill"
+brief = "Add client acknowledgements and server side buffering so a message is redelivered after a brief disconnect, with a sequence to drop duplicates. Test by toggling the network."
+skills = ["acknowledgements", "reliability"]
+
+[[quest]]
+id = "webrtc-signalling-server"
+title = "A WebRTC Signalling Server"
+track = "realtime"
+kind = "quest"
+brief = "Build a signalling server that exchanges SDP offers and answers and ICE candidates between two browsers over WebSocket, so they open a peer connection and a data channel. Watch the handshake in chrome://webrtc-internals."
+skills = ["webrtc", "signalling"]
+
+[[quest]]
+id = "stun-and-turn"
+title = "STUN and TURN"
+track = "realtime"
+kind = "drill"
+brief = "Run coturn in your lab and configure your WebRTC peers to use STUN for address discovery and TURN as a relay. Block the direct path and confirm the call falls back to the relay."
+skills = ["stun", "turn", "nat traversal"]
+
+[[quest]]
+id = "data-channel-app"
+title = "A Data Channel App"
+track = "realtime"
+kind = "drill"
+brief = "Send chat and file transfers directly between two browsers over a WebRTC data channel, with your server only signalling. Measure latency against going through the server."
+skills = ["data channels", "peer to peer"]
+
+[[quest]]
+id = "game-loop-server"
+title = "An Authoritative Game Loop"
+track = "realtime"
+kind = "dungeon"
+brief = "Build a server for a top down arena game with a fixed tick rate that takes player inputs, advances the one true world state, and broadcasts snapshots. A hacked client cannot move faster than the rules allow."
+skills = ["game loop", "authoritative state"]
+
+[[quest]]
+id = "client-prediction"
+title = "Client Prediction"
+track = "realtime"
+kind = "drill"
+brief = "Add client side prediction and server reconciliation to your game so movement feels instant but the server stays authoritative. Add 150 ms of latency and confirm it still feels smooth."
+skills = ["prediction", "reconciliation"]
+
+[[quest]]
+id = "snapshot-interpolation"
+title = "Snapshot Interpolation"
+track = "realtime"
+kind = "drill"
+brief = "Interpolate other players between the last two server snapshots so they move smoothly on screen despite 20 updates a second. Show the jitter without it under `netem`."
+skills = ["interpolation", "smoothing"]
+
+[[quest]]
+id = "delta-compression-snapshots"
+title = "Delta Compressed Snapshots"
+track = "realtime"
+kind = "drill"
+brief = "Send only what changed since each client's last acknowledged snapshot to cut bandwidth. Measure bytes per second per player before and after with 20 players."
+skills = ["delta compression", "bandwidth"]
+
+[[quest]]
+id = "lag-compensation-first"
+title = "Lag Compensation"
+track = "realtime"
+kind = "drill"
+brief = "Add hit detection that rewinds the world to when the shooter fired, so high latency players can still aim. Show a shot that hits with 120 ms latency that would otherwise miss."
+skills = ["lag compensation", "rewind"]
+
+[[quest]]
+id = "realtime-cheat-defense"
+title = "Cheat Defense on the Server"
+track = "realtime"
+kind = "drill"
+brief = "List the cheats a modified client could try against your game (speed, teleport, wall hack, rapid fire) and enforce each limit on the server. Write a cheating client and show each is caught."
+skills = ["anti cheat", "server authority"]
+
+[[quest]]
+id = "mqtt-over-websocket"
+title = "MQTT over WebSocket"
+track = "realtime"
+kind = "drill"
+brief = "Connect a browser dashboard to Mosquitto over MQTT on WebSockets, subscribing to live device topics. Show retained messages giving a new tab the latest state at once."
+skills = ["mqtt", "websocket"]
+
+[[quest]]
+id = "collaborative-cursors"
+title = "Collaborative Cursors"
+track = "realtime"
+kind = "drill"
+brief = "Show every editor's live cursor and selection in a shared document for the Guild app, throttled and cleaned up on leave. Keep it smooth with ten editors."
+skills = ["collaboration", "awareness"]
+
+[[quest]]
+id = "sse-vs-ws-decision"
+title = "SSE or WebSocket, Decided"
+track = "realtime"
+kind = "drill"
+brief = "For each Guild app realtime feature (notifications, chat, presence, live dashboard), choose SSE or WebSocket with a written reason, and implement one of each on the chosen transport."
+skills = ["transport choice"]
+
+[[quest]]
+id = "realtime-auth-expiry"
+title = "Expiring Auth on Long Connections"
+track = "realtime"
+kind = "drill"
+brief = "Handle an access token expiring during a long WebSocket session: require a refresh over the socket and close connections that do not reauthenticate. Test with a 1 minute token."
+skills = ["token expiry", "long lived connections"]
+
+[[quest]]
+id = "realtime-observability"
+title = "Observing the Realtime Layer"
+track = "realtime"
+kind = "drill"
+brief = "Expose metrics for connected clients, rooms, messages per second, send queue depth and dropped slow consumers. Alert when queues grow and load test to trip the alert."
+skills = ["metrics", "backpressure"]
+
+[[quest]]
+id = "read-replicas"
+title = "Read Replicas"
+track = "data"
+kind = "quest"
+brief = "Add a PostgreSQL read replica in your lab and route read only Guild app queries to it while writes go to the primary. Show replication lag and handle reading your own write."
+skills = ["read replicas", "replication lag"]
+
+[[quest]]
+id = "write-through-cache"
+title = "Write Through and Write Back"
+track = "data"
+kind = "drill"
+brief = "Implement write through and write back caching for hunter profiles and compare consistency and write latency. Show the data a write back cache can lose on a crash."
+skills = ["caching strategies", "durability"]
+
+[[quest]]
+id = "cache-invalidation-events"
+title = "Invalidation by Events"
+track = "data"
+kind = "drill"
+brief = "Invalidate caches across instances by publishing change events rather than relying on TTL. Update a hunter on one instance and show the cache clearing on the others."
+skills = ["cache invalidation", "events"]
+
+[[quest]]
+id = "outbox-and-cdc"
+title = "The Outbox and CDC"
+track = "data"
+kind = "quest"
+brief = "Run Debezium in your lab to capture PostgreSQL changes into Kafka, and compare it with your transactional outbox for publishing Guild app events. Write when each fits."
+skills = ["change data capture", "debezium"]
+
+[[quest]]
+id = "search-with-opensearch"
+title = "Search with OpenSearch"
+track = "data"
+kind = "quest"
+brief = "Index hunters and quests into OpenSearch (or Meilisearch), keep it in sync through events, and add typo tolerant search with filters and highlighting to the Guild app. Handle a reindex with no downtime."
+skills = ["search engine", "indexing"]
+
+[[quest]]
+id = "denormalization-and-materialized-views"
+title = "Denormalization"
+track = "data"
+kind = "drill"
+brief = "Speed up the guild leaderboard with a materialized view or a maintained summary table, refreshed on change. Compare query time and the cost of keeping it correct."
+skills = ["denormalization", "materialized views"]
+
+[[quest]]
+id = "multi-tenant-schemas"
+title = "Multi Tenancy Models"
+track = "data"
+kind = "quest"
+brief = "Implement tenant isolation for the Guild app three ways (shared table with tenant id, schema per tenant, database per tenant) and write the tradeoffs in cost, isolation and operations."
+skills = ["multi tenancy", "isolation"]
+
+[[quest]]
+id = "row-level-security"
+title = "Row Level Security"
+track = "data"
+kind = "drill"
+brief = "Enforce tenant isolation in PostgreSQL with row level security policies tied to a session variable, so a missing application check cannot leak another tenant's rows. Try to leak and fail."
+skills = ["row level security", "defense in depth"]
+
+[[quest]]
+id = "encryption-at-rest-layers"
+title = "Encryption at Rest, Layered"
+track = "data"
+kind = "drill"
+brief = "Compare disk encryption, database encryption and your application field encryption for the Guild app, and write what each protects against (stolen disk, database dump, compromised app)."
+skills = ["encryption at rest", "threat models"]
+
+[[quest]]
+id = "data-retention-and-erasure"
+title = "Retention and Erasure"
+track = "data"
+kind = "drill"
+brief = "Implement data retention jobs and a verified \"erase this user\" that removes or anonymizes their data across tables, caches, search and backups policy. Prove nothing readable remains."
+skills = ["retention", "right to erasure"]
+
+[[quest]]
+id = "idempotent-consumers-store"
+title = "Idempotent Consumers"
+track = "data"
+kind = "drill"
+brief = "Give every event consumer a processed ids table checked in the same transaction as its effect, so redelivery is safe. Replay a day of events and show no double effects."
+skills = ["idempotency", "exactly once effect"]
+
+[[quest]]
+id = "database-failover-drill"
+title = "A Database Failover Drill"
+track = "data"
+kind = "drill"
+brief = "Set up primary and replica with automatic failover (Patroni or a managed style script) in your lab, kill the primary during load, and measure how long writes were unavailable."
+skills = ["failover", "high availability"]
+
+[[quest]]
+id = "connection-pooler"
+title = "A Connection Pooler"
+track = "data"
+kind = "drill"
+brief = "Put PgBouncer in front of PostgreSQL in transaction pooling mode and show the Guild app surviving far more clients with fewer database connections. Find what breaks with prepared statements."
+skills = ["pgbouncer", "pooling modes"]
+
+[[quest]]
+id = "query-timeouts-and-cancellation"
+title = "Query Timeouts and Cancellation"
+track = "data"
+kind = "drill"
+brief = "Set statement timeouts and cancel in flight queries when the client disconnects. Fire a slow query, drop the client, and confirm the database stops working on it."
+skills = ["statement timeout", "cancellation"]
+
+[[quest]]
+id = "time-series-for-metrics"
+title = "A Time Series Store"
+track = "data"
+kind = "drill"
+brief = "Store the Guild app's own usage counters in a time series store (TimescaleDB or Prometheus) and query rates and rollups. Compare with keeping them in PostgreSQL rows."
+skills = ["time series", "rollups"]
+
+[[quest]]
+id = "backups-pitr"
+title = "Point in Time Recovery"
+track = "data"
+kind = "quest"
+brief = "Configure continuous archiving for PostgreSQL in your lab and restore to a chosen second before a bad `DELETE`. Record the recovery point and time objectives you achieved."
+skills = ["pitr", "wal archiving"]
+
+[[quest]]
+id = "c10k-server"
+title = "The C10K Problem"
+track = "perf"
+kind = "quest"
+brief = "Serve 10000 concurrent active connections to the Guild app on one machine, tuning file descriptors, the event loop, buffers and the accept path. Report CPU, memory and p99 at that level."
+skills = ["c10k", "scaling"]
+
+[[quest]]
+id = "backpressure-end-to-end"
+title = "Backpressure End to End"
+track = "perf"
+kind = "drill"
+brief = "Trace backpressure from a slow client through your server, the database pool and the queue, and make each stage push back instead of buffering without bound. Overload it and watch memory stay flat."
+skills = ["backpressure", "flow control"]
+
+[[quest]]
+id = "bulkheads"
+title = "Bulkheads"
+track = "perf"
+kind = "drill"
+brief = "Isolate the Guild app's resources so a slow search cannot starve logins, using separate pools and concurrency limits per dependency. Make search hang and show logins unaffected."
+skills = ["bulkheads", "isolation"]
+
+[[quest]]
+id = "adaptive-rate-limiting"
+title = "Concurrency Limits"
+track = "perf"
+kind = "drill"
+brief = "Replace a fixed rate limit with an adaptive concurrency limit that finds the safe in flight count from latency, like TCP Vegas. Show it holding p99 as load rises."
+skills = ["adaptive limits", "congestion"]
+
+[[quest]]
+id = "flame-graph-optimization"
+title = "A Flame Graph Hunt"
+track = "perf"
+kind = "quest"
+brief = "Profile the Guild app under realistic load, read the flame graph, and cut its CPU per request by a quarter through three changes. Record each change's effect separately."
+skills = ["profiling", "optimization"]
+
+[[quest]]
+id = "allocation-reduction"
+title = "Cut Allocations"
+track = "perf"
+kind = "drill"
+brief = "Find the hottest allocation in a Guild app request path and remove it with reuse or a buffer pool. Measure allocations per request and latency before and after."
+skills = ["allocations", "memory"]
+
+[[quest]]
+id = "tail-latency-hunt"
+title = "The Tail Latency Hunt"
+track = "perf"
+kind = "drill"
+brief = "Find what makes the Guild app's p99.9 far worse than its p50 (garbage collection, a lock, a cold cache, a retry) and fix the biggest cause. Show the tail before and after."
+skills = ["tail latency", "diagnosis"]
+
+[[quest]]
+id = "coordinated-omission"
+title = "Coordinated Omission"
+track = "perf"
+kind = "drill"
+brief = "Show how a closed loop load test hides latency during a stall, then rerun with an open model (constant arrival rate) and compare the latency picture. Use a tool that corrects for it."
+skills = ["coordinated omission", "benchmarking"]
+
+[[quest]]
+id = "connection-vs-request-pooling"
+title = "Pooling at Every Layer"
+track = "perf"
+kind = "drill"
+brief = "Tune HTTP keep-alive, database and Redis pools together under one load test and find the setting where the whole Guild app is fastest. Record the interactions you found."
+skills = ["pooling", "tuning"]
+
+[[quest]]
+id = "cpu-affinity-and-numa"
+title = "CPU Affinity"
+track = "perf"
+kind = "drill"
+brief = "Pin your server's worker threads to cores and measure the effect on tail latency. Read about NUMA effects and check whether your lab machine has more than one node."
+skills = ["cpu affinity", "numa"]
+
+[[quest]]
+id = "sendfile-zero-copy"
+title = "Zero Copy with sendfile"
+track = "perf"
+kind = "drill"
+brief = "Serve a large static file with `sendfile` so the bytes never enter user space, and compare CPU and throughput with a read and write loop. Confirm with `strace`."
+skills = ["sendfile", "zero copy"]
+
+[[quest]]
+id = "load-shedding-adaptive"
+title = "Adaptive Load Shedding"
+track = "perf"
+kind = "drill"
+brief = "Shed load based on live latency or queue depth, dropping the least important requests first, so the Guild app degrades instead of collapsing. Push it past capacity and watch it hold."
+skills = ["load shedding", "graceful degradation"]
+
+[[quest]]
+id = "capacity-model"
+title = "A Capacity Model"
+track = "perf"
+kind = "drill"
+brief = "From load tests, build a model that predicts how many Guild app instances you need for a target requests per second at a p99 budget. Validate the prediction at a new load."
+skills = ["capacity planning", "modeling"]
+
+[[quest]]
+id = "perf-regression-ci"
+title = "Performance Regression in CI"
+track = "perf"
+kind = "drill"
+brief = "Run a short benchmark in CI that fails if a key endpoint's throughput drops more than 10 percent from a stored baseline. Trigger it with a deliberately slow change."
+skills = ["benchmark ci", "regression"]
+
+[[quest]]
+id = "profiling-in-production-shape"
+title = "Continuous Profiling"
+track = "perf"
+kind = "drill"
+brief = "Add low overhead continuous profiling (Pyroscope or pprof endpoints) to the Guild app and capture a profile during a load spike. Find the hot path from the captured data."
+skills = ["continuous profiling"]
+
+[[quest]]
+id = "kafka-event-log"
+title = "Kafka as an Event Log"
+track = "dist"
+kind = "dungeon"
+brief = "Run Kafka in your lab and publish Guild app domain events to partitioned topics keyed by guild, with consumers in a group. Show ordering within a partition and parallelism across partitions."
+skills = ["kafka", "partitioning"]
+
+[[quest]]
+id = "consumer-groups-rebalance"
+title = "Consumer Rebalancing"
+track = "dist"
+kind = "drill"
+brief = "Scale a Kafka consumer group up and down and watch partitions rebalance, and handle the duplicate processing a rebalance can cause around offsets. Commit offsets safely."
+skills = ["consumer groups", "offsets"]
+
+[[quest]]
+id = "exactly-once-myths"
+title = "Exactly Once, Honestly"
+track = "dist"
+kind = "drill"
+brief = "Write what exactly once really means in Kafka (idempotent producer, transactions) and where it does not reach (external side effects). Demonstrate an at least once effect becoming effectively once with idempotent consumers."
+skills = ["delivery semantics", "transactions"]
+
+[[quest]]
+id = "saga-pattern"
+title = "A Saga"
+track = "dist"
+kind = "quest"
+brief = "Coordinate a multi step quest payout across the ledger, inventory and notification services as a saga with compensating actions. Fail a middle step and show the compensations run."
+skills = ["saga", "compensation"]
+
+[[quest]]
+id = "idempotency-across-services"
+title = "Idempotency Across Services"
+track = "dist"
+kind = "drill"
+brief = "Carry an idempotency key through a chain of service calls so a retry anywhere does not double the effect. Inject retries at each hop and verify one outcome."
+skills = ["idempotency keys", "distributed"]
+
+[[quest]]
+id = "distributed-locks-pitfalls"
+title = "Distributed Locks and Their Pitfalls"
+track = "dist"
+kind = "drill"
+brief = "Build a Redis lock, then show how a process pause past the TTL lets two holders run at once. Add a fencing token the resource checks, and write when you should avoid locks entirely."
+skills = ["distributed locks", "fencing"]
+
+[[quest]]
+id = "leader-election-etcd"
+title = "Leader Election"
+track = "dist"
+kind = "drill"
+brief = "Elect a leader among three worker instances with etcd leases so only the leader runs the scheduler, and fail the leader over within its lease time. Prove only one leader exists at a time."
+skills = ["leader election", "etcd"]
+
+[[quest]]
+id = "service-discovery"
+title = "Service Discovery"
+track = "dist"
+kind = "drill"
+brief = "Register Guild app services in Consul (or etcd) with health checks and discover upstreams dynamically in your proxy. Add and remove an instance and watch traffic follow."
+skills = ["service discovery", "consul"]
+
+[[quest]]
+id = "consistent-hashing-ring"
+title = "A Consistent Hash Ring"
+track = "dist"
+kind = "quest"
+brief = "Implement a consistent hash ring with virtual nodes for sharding sessions across cache instances, and measure how few keys move when a node is added or removed."
+skills = ["consistent hashing", "sharding"]
+
+[[quest]]
+id = "timeout-budgets"
+title = "Timeout Budgets"
+track = "dist"
+kind = "drill"
+brief = "Propagate a deadline through a chain of Guild app service calls so each hop gets the remaining time and none waits past the client's deadline. Show a slow leaf failing fast everywhere."
+skills = ["deadlines", "budgets"]
+
+[[quest]]
+id = "retry-storms"
+title = "Avoiding Retry Storms"
+track = "dist"
+kind = "drill"
+brief = "Cause a retry storm by having every client retry a failing service at once, then tame it with jitter, a retry budget and circuit breaking. Compare the load on the recovering service."
+skills = ["retry storms", "jitter"]
+
+[[quest]]
+id = "distributed-tracing"
+title = "Distributed Tracing"
+track = "dist"
+kind = "quest"
+brief = "Instrument the Guild app services with OpenTelemetry so one request's spans across proxy, app, database and worker appear as a single trace in Jaeger. Find the slow hop from a trace."
+skills = ["opentelemetry", "tracing"]
+
+[[quest]]
+id = "distributed-rate-limit-token"
+title = "Distributed Rate Limiting"
+track = "dist"
+kind = "drill"
+brief = "Enforce a global rate limit across all Guild app instances with a Redis token bucket using an atomic script, and handle Redis being briefly unavailable without letting the limit vanish."
+skills = ["distributed rate limiting", "atomicity"]
+
+[[quest]]
+id = "outbox-relay-at-scale"
+title = "An Outbox Relay at Scale"
+track = "dist"
+kind = "drill"
+brief = "Make your outbox relay run as several instances without publishing an event twice, using a lock or partitioning. Measure publish lag under load."
+skills = ["outbox", "scaling"]
+
+[[quest]]
+id = "chaos-first-experiment"
+title = "A First Chaos Experiment"
+track = "dist"
+kind = "drill"
+brief = "State a hypothesis (the Guild app survives a Redis outage with degraded features), then kill Redis in the lab and observe. Fix what broke the hypothesis and rerun."
+skills = ["chaos engineering", "hypothesis"]
+
+[[quest]]
+id = "smtp-spf"
+title = "SPF"
+track = "proto"
+kind = "drill"
+brief = "Publish an SPF record for your lab mail domain and make your SMTP server check the sender's SPF, recording pass, fail and softfail. Send from an unlisted host and see it fail."
+skills = ["spf", "email authentication"]
+
+[[quest]]
+id = "smtp-dkim"
+title = "DKIM"
+track = "proto"
+kind = "quest"
+brief = "Sign outgoing mail from your SMTP server with DKIM and verify incoming signatures against the sender's published key. Tamper with a signed message and show verification fail."
+skills = ["dkim", "signing"]
+
+[[quest]]
+id = "smtp-dmarc"
+title = "DMARC"
+track = "proto"
+kind = "drill"
+brief = "Add a DMARC policy for your lab domain tying SPF and DKIM to the From header with alignment, and generate an aggregate report. Explain how DMARC fights spoofing that SPF and DKIM alone miss."
+skills = ["dmarc", "alignment"]
+
+[[quest]]
+id = "imap-server-subset"
+title = "An IMAP Server Subset"
+track = "proto"
+kind = "quest"
+brief = "Implement enough IMAP to log in, list folders, select the inbox, fetch headers and bodies, and set the seen flag, backed by your maildir. A real mail client connects and reads mail."
+skills = ["imap server", "maildir"]
+
+[[quest]]
+id = "dnssec-validation"
+title = "DNSSEC Validation"
+track = "proto"
+kind = "quest"
+brief = "Sign your lab zone with DNSSEC and make your recursive resolver validate the chain from the root's trust anchor. Break a signature and show the resolver returning SERVFAIL."
+skills = ["dnssec", "chain of trust"]
+
+[[quest]]
+id = "dns-caching-and-negative"
+title = "Negative Caching"
+track = "proto"
+kind = "drill"
+brief = "Make your resolver cache NXDOMAIN answers using the SOA minimum, and show repeated lookups of a missing name not hitting the authoritative server. Respect the TTLs."
+skills = ["negative caching", "soa"]
+
+[[quest]]
+id = "mqtt-broker-subset"
+title = "An MQTT Broker Subset"
+track = "proto"
+kind = "quest"
+brief = "Build an MQTT broker that handles CONNECT, SUBSCRIBE with wildcards, PUBLISH at QoS 0 and 1, retained messages and keepalive. Mosquitto clients publish and subscribe through it."
+skills = ["mqtt broker", "qos"]
+
+[[quest]]
+id = "coap-server"
+title = "A CoAP Server"
+track = "proto"
+kind = "drill"
+brief = "Implement a CoAP server for a sensor resource supporting GET, PUT and observe with confirmable messages and retransmission. A CoAP client reads and watches it."
+skills = ["coap", "iot"]
+
+[[quest]]
+id = "modbus-tcp-lab"
+title = "Modbus TCP in the Lab"
+track = "proto"
+kind = "quest"
+brief = "Implement a Modbus TCP server exposing simulated coils and registers and a client that reads and writes them. Capture the traffic and note that Modbus has no authentication, then put it behind your mTLS tunnel."
+skills = ["modbus", "industrial protocols"]
+
+[[quest]]
+id = "sip-registrar"
+title = "A SIP Registrar"
+track = "proto"
+kind = "drill"
+brief = "Implement SIP REGISTER handling with authentication so a softphone in your lab can register, and log the resulting location binding. Capture the dialog."
+skills = ["sip", "voip"]
+
+[[quest]]
+id = "fix-session-layer"
+title = "The FIX Session Layer"
+track = "proto"
+kind = "quest"
+brief = "Implement the FIX session layer: logon, heartbeat, test request, sequence numbers and resend on gap, between a client and server in your lab. Drop a message and watch recovery."
+skills = ["fix protocol", "sequence recovery"]
+
+[[quest]]
+id = "irc-server"
+title = "An IRC Server"
+track = "proto"
+kind = "drill"
+brief = "Build an IRC server handling NICK, USER, JOIN, PRIVMSG and channel membership so two real IRC clients can chat. Add a simple operator command."
+skills = ["irc", "text protocol"]
+
+[[quest]]
+id = "gemini-server"
+title = "A Gemini Server"
+track = "proto"
+kind = "drill"
+brief = "Serve the Gemini protocol (TLS required, one request line, a status and a body) with a few gemtext pages. Browse it with a Gemini client and note how small the protocol is."
+skills = ["gemini", "minimal protocols"]
+
+[[quest]]
+id = "binary-protocol-design-full"
+title = "Design and Build a Binary Protocol"
+track = "proto"
+kind = "quest"
+brief = "Design a length prefixed binary protocol for your chat app with a versioned header, typed messages, and a handshake, write the spec, and implement client and server. Evolve it by one version without breaking old clients."
+skills = ["protocol design", "versioning"]
+
+[[quest]]
+id = "protocol-state-machine"
+title = "A Protocol State Machine"
+track = "proto"
+kind = "drill"
+brief = "Model your binary protocol as an explicit state machine (handshake, authenticated, closing) that rejects any message not valid in the current state. Draw it and enforce it in code."
+skills = ["state machines", "protocol correctness"]
+
+[[quest]]
+id = "protocol-fuzzing-own"
+title = "Fuzz Your Own Protocol"
+track = "proto"
+kind = "drill"
+brief = "Point a fuzzer at your binary protocol parser and your MQTT and SMTP servers in the lab, feeding malformed frames. Fix every crash and hang and keep the cases as tests."
+skills = ["fuzzing", "robustness"]
+
+[[quest]]
+id = "websocket-subprotocols"
+title = "WebSocket Subprotocols"
+track = "proto"
+kind = "drill"
+brief = "Negotiate a subprotocol in your WebSocket handshake and run your chat protocol and a JSON protocol over the same endpoint, chosen by the client. Reject unknown subprotocols."
+skills = ["subprotocols", "negotiation"]
+
+[[quest]]
+id = "tcp-versus-udp-choice"
+title = "TCP or UDP, Decided"
+track = "proto"
+kind = "drill"
+brief = "For five services (chat, game, metrics, file transfer, DNS) choose TCP or UDP with reasons about ordering, loss and latency. Where you pick UDP, list the reliability you must rebuild."
+skills = ["transport choice"]
+
+[[quest]]
+id = "reliable-udp"
+title = "Reliability over UDP"
+track = "proto"
+kind = "quest"
+brief = "Add sequence numbers, acknowledgements, retransmission and ordering on top of UDP for your game's important messages while leaving position updates unreliable. Test under loss and reordering."
+skills = ["reliable udp", "ordering"]
+
+[[quest]]
+id = "protocol-interop-matrix"
+title = "An Interop Matrix"
+track = "proto"
+kind = "drill"
+brief = "Test your SMTP, IMAP, MQTT and WebSocket servers against two real client implementations each, and record what interoperated and what you had to fix."
+skills = ["interoperability", "testing"]
+
+[[quest]]
+id = "bittorrent-tracker"
+title = "A BitTorrent Tracker"
+track = "proto"
+kind = "drill"
+brief = "Implement an HTTP BitTorrent tracker that handles announce and returns peer lists, with bencoded responses. Two lab clients find each other through it."
+skills = ["bittorrent", "bencode"]
+
+[[quest]]
+id = "protocol-security-review"
+title = "Secure Your Protocols"
+track = "proto"
+kind = "drill"
+brief = "Review your SMTP, MQTT and binary protocols for missing authentication, no encryption, replayable messages and resource exhaustion. Add TLS and auth where missing and note what stays plaintext and why."
+skills = ["protocol security", "hardening"]
+
+[[quest]]
+id = "syslog-over-tls"
+title = "Syslog over TLS"
+track = "proto"
+kind = "drill"
+brief = "Secure your syslog receiver with TLS and client certificates so only trusted lab hosts can send, and frame messages with octet counting. Reject an untrusted sender."
+skills = ["syslog", "tls"]
+
+[[quest]]
+id = "protocol-docs-and-rfc-style"
+title = "Write It Like an RFC"
+track = "proto"
+kind = "drill"
+brief = "Write your binary protocol's specification in the style of an RFC with message diagrams, must and should requirements, and a security considerations section. A labmate implements a client from it alone."
+skills = ["specification", "rfc style"]
+
+[[quest]]
+id = "hexagonal-architecture"
+title = "Hexagonal Architecture"
+track = "arch"
+kind = "quest"
+brief = "Restructure the Guild app as ports and adapters so the core domain depends on nothing outside it and HTTP, database, cache and mail are adapters. Add a CLI adapter driving the same core."
+skills = ["hexagonal", "ports and adapters"]
+
+[[quest]]
+id = "ddd-aggregates"
+title = "Aggregates and Boundaries"
+track = "arch"
+kind = "drill"
+brief = "Model the Guild and its hunters as an aggregate with an invariant (a guild's hunter count never exceeds its cap) enforced only through the aggregate root. Show the invariant held under concurrent joins."
+skills = ["ddd", "aggregates"]
+
+[[quest]]
+id = "bounded-contexts"
+title = "Bounded Contexts"
+track = "arch"
+kind = "drill"
+brief = "Split the Guild domain into bounded contexts (membership, quests, billing) with their own models and a translation layer between them. Write the context map."
+skills = ["bounded contexts", "context map"]
+
+[[quest]]
+id = "extract-a-microservice"
+title = "Extract a Microservice"
+track = "arch"
+kind = "quest"
+brief = "Carve the billing context out of the Guild monolith into its own service with its own database, talking over an API and events. Keep the system working throughout with the strangler pattern."
+skills = ["microservices", "strangler fig"]
+
+[[quest]]
+id = "bff-pattern"
+title = "A Backend for Frontend"
+track = "arch"
+kind = "drill"
+brief = "Add a BFF that tailors the API for the Guild web UI, aggregating calls and holding the session so tokens never reach the browser. Compare payloads with the UI calling services directly."
+skills = ["bff", "aggregation"]
+
+[[quest]]
+id = "api-gateway-pattern"
+title = "The API Gateway Pattern"
+track = "arch"
+kind = "drill"
+brief = "Use your gateway as the single entry for all Guild services, centralizing auth, rate limits, routing and observability. Write what belongs in the gateway and what must not."
+skills = ["api gateway", "edge"]
+
+[[quest]]
+id = "event-driven-first"
+title = "Event Driven Design"
+track = "arch"
+kind = "quest"
+brief = "Redesign quest completion so services react to a published event rather than being called directly, decoupling the producer from consumers. Add a new consumer without touching the producer."
+skills = ["event driven", "decoupling"]
+
+[[quest]]
+id = "choreography-vs-orchestration"
+title = "Choreography or Orchestration"
+track = "arch"
+kind = "drill"
+brief = "Implement the quest payout flow once as choreography (services react to events) and once as orchestration (a coordinator drives steps). Write when each is easier to reason about and to change."
+skills = ["choreography", "orchestration"]
+
+[[quest]]
+id = "idempotency-as-architecture"
+title = "Idempotency as a Principle"
+track = "arch"
+kind = "drill"
+brief = "Audit every write path in the Guild system and make each safely retryable by design. Document the key or natural idempotency for each and remove any that is not safe."
+skills = ["idempotency", "reliability"]
+
+[[quest]]
+id = "architecture-decision-records"
+title = "Architecture Decision Records"
+track = "arch"
+kind = "drill"
+brief = "Write ADRs for five decisions you have already made in the Guild system (database choice, auth model, monolith split, event bus, gateway), each with context, options and consequences."
+skills = ["adr", "documentation"]
+
+[[quest]]
+id = "c4-diagrams"
+title = "C4 Diagrams"
+track = "arch"
+kind = "drill"
+brief = "Document the Guild system with C4 context, container and component diagrams, generated from text so they stay in version control. Keep them current with the code."
+skills = ["c4 model", "diagrams"]
+
+[[quest]]
+id = "failure-mode-analysis"
+title = "Failure Mode Analysis"
+track = "arch"
+kind = "drill"
+brief = "For each component of the Guild system, write how it can fail, how the system detects it, and how it degrades. Find the single points of failure and the cascading failures."
+skills = ["fmea", "resilience"]
+
+[[quest]]
+id = "tenant-isolation-architecture"
+title = "Tenant Isolation by Design"
+track = "arch"
+kind = "drill"
+brief = "Decide the Guild system's tenancy model end to end (data, cache, search, queues, rate limits) so no tenant can see or starve another. Write the isolation guarantees you offer."
+skills = ["multi tenancy", "isolation"]
+
+[[quest]]
+id = "read-write-split-architecture"
+title = "CQRS, Lightly"
+track = "arch"
+kind = "drill"
+brief = "Separate the Guild leaderboard's read model from its write model, updating the read model from events. Show reads getting faster and the staleness you accepted."
+skills = ["cqrs", "read models"]
+
+[[quest]]
+id = "service-template"
+title = "A Service Template"
+track = "arch"
+kind = "drill"
+brief = "Build a template for new Guild services with logging, metrics, tracing, health checks, config, auth and a Dockerfile already wired. Generate a new service from it in minutes."
+skills = ["service template", "golden path"]
+
+[[quest]]
+id = "kubernetes-basics"
+title = "Kubernetes Basics"
+track = "ops"
+kind = "quest"
+brief = "Run the Guild app on a local Kubernetes cluster (kind or k3s) with a Deployment, Service and ConfigMap, reachable through an Ingress. Scale it to three replicas and watch a killed pod come back."
+skills = ["kubernetes", "deployments"]
+
+[[quest]]
+id = "k8s-probes"
+title = "Liveness and Readiness Probes"
+track = "ops"
+kind = "drill"
+brief = "Add liveness, readiness and startup probes to the Guild app in Kubernetes mapped to your health endpoints. Break readiness and show the pod taken out of the Service while it stays running."
+skills = ["probes", "health"]
+
+[[quest]]
+id = "k8s-config-and-secrets"
+title = "ConfigMaps and Secrets"
+track = "ops"
+kind = "drill"
+brief = "Move the Guild app's config to a ConfigMap and its secrets to Kubernetes Secrets mounted as files, and roll a config change without rebuilding the image. Note that Secrets are only base64, not encrypted at rest by default."
+skills = ["configmaps", "secrets"]
+
+[[quest]]
+id = "k8s-ingress-tls"
+title = "Ingress with TLS"
+track = "ops"
+kind = "drill"
+brief = "Expose the Guild app through an Ingress controller with TLS from a cert-manager issuer backed by your lab CA. Route two hostnames to two services."
+skills = ["ingress", "cert-manager"]
+
+[[quest]]
+id = "k8s-resource-limits"
+title = "Requests and Limits"
+track = "ops"
+kind = "drill"
+brief = "Set CPU and memory requests and limits for the Guild app and watch a pod get OOM killed when it exceeds memory, and throttled when it exceeds CPU. Size them from real usage."
+skills = ["resource limits", "oom"]
+
+[[quest]]
+id = "k8s-rolling-update"
+title = "Rolling Updates and Rollbacks"
+track = "ops"
+kind = "drill"
+brief = "Roll out a new Guild app version in Kubernetes with a surge and no downtime, then roll back after a bad deploy with one command. Watch the old and new pods during the switch."
+skills = ["rolling update", "rollback"]
+
+[[quest]]
+id = "k8s-hpa"
+title = "Horizontal Autoscaling"
+track = "ops"
+kind = "drill"
+brief = "Add a HorizontalPodAutoscaler driven by CPU (and a custom metric) to the Guild app, load test it, and watch replicas scale up and back down. Tune the thresholds to avoid flapping."
+skills = ["autoscaling", "hpa"]
+
+[[quest]]
+id = "grafana-dashboards"
+title = "Grafana Dashboards"
+track = "ops"
+kind = "drill"
+brief = "Build a Grafana dashboard for the Guild app from Prometheus with the golden signals, saved as code. Use it to spot a regression you introduce on purpose."
+skills = ["grafana", "dashboards"]
+
+[[quest]]
+id = "opentelemetry-pipeline"
+title = "An OpenTelemetry Pipeline"
+track = "ops"
+kind = "quest"
+brief = "Send traces, metrics and logs from the Guild app through an OpenTelemetry Collector to Jaeger, Prometheus and Loki, correlated by trace id. Jump from a slow trace to its logs."
+skills = ["opentelemetry", "correlation"]
+
+[[quest]]
+id = "slo-and-error-budget"
+title = "An SLO and Error Budget"
+track = "ops"
+kind = "drill"
+brief = "Define an availability and a latency SLO for the Guild app, compute the error budget, and build a burn rate alert. Spend budget with an incident and watch the alert fire."
+skills = ["slo", "error budget"]
+
+[[quest]]
+id = "canary-deploys"
+title = "Canary Deploys"
+track = "ops"
+kind = "drill"
+brief = "Release a Guild app version to 10 percent of traffic, watch its error rate and latency against the rest, and promote or roll back on the signal. Ship a subtly broken canary and catch it."
+skills = ["canary", "progressive delivery"]
+
+[[quest]]
+id = "iac-with-terraform"
+title = "Infrastructure as Code"
+track = "ops"
+kind = "quest"
+brief = "Describe your lab's cluster, registry and DNS with Terraform against a local provider (LocalStack or kind), apply it from scratch, and tear it down. Make a change by editing code, not by hand."
+skills = ["terraform", "iac"]
+
+[[quest]]
+id = "ansible-config"
+title = "Configuration Management"
+track = "ops"
+kind = "drill"
+brief = "Write an Ansible playbook that provisions a lab VM into a working Guild app host (packages, users, firewall, service) and is safe to run twice. Reprovision a blank VM with it."
+skills = ["ansible", "idempotency"]
+
+[[quest]]
+id = "gitops-first"
+title = "GitOps, First Look"
+track = "ops"
+kind = "drill"
+brief = "Point Argo CD or Flux at a git repo of your Kubernetes manifests so a merge deploys the Guild app, and show it correcting drift when you change the cluster by hand."
+skills = ["gitops", "argocd"]
+
+[[quest]]
+id = "secrets-in-k8s-proper"
+title = "Real Secrets in Kubernetes"
+track = "ops"
+kind = "drill"
+brief = "Deliver the Guild app's secrets from Vault to pods with the Vault agent or External Secrets, so secrets are never committed and rotate without a redeploy. Rotate one and watch it update."
+skills = ["vault", "external secrets"]
+
+[[quest]]
+id = "log-retention-and-pii"
+title = "Logs, Retention and PII"
+track = "ops"
+kind = "drill"
+brief = "Set log retention in Loki, and scrub or hash PII (emails, tokens, IPs where required) in the Guild app's logs before they ship. Prove a token never reaches the log store."
+skills = ["log retention", "pii"]
+
+[[quest]]
+id = "on-call-and-alert-routing"
+title = "On Call and Alert Routing"
+track = "ops"
+kind = "drill"
+brief = "Route Guild app alerts by severity to the right channel with Alertmanager, with silences and inhibition so one outage does not page ten times. Test the routes with synthetic alerts."
+skills = ["on call", "alert routing"]
+
+[[quest]]
+id = "cost-awareness"
+title = "Cost Awareness"
+track = "ops"
+kind = "drill"
+brief = "Estimate the monthly cost of running the Guild system at a target load (compute, storage, egress) and find the two biggest line items. Propose one change that halves one of them."
+skills = ["cost", "efficiency"]
+
+[[quest]]
+id = "break-repeating-xor"
+title = "Break Repeating Key XOR"
+track = "crypto"
+kind = "quest"
+brief = "Encrypt a long text with a repeating key XOR, then break your own ciphertext: find the key length with Hamming distance, split into columns, and solve each as single byte XOR. Recover the key and plaintext."
+skills = ["xor", "cryptanalysis"]
+
+[[quest]]
+id = "detect-ecb"
+title = "Detect ECB"
+track = "crypto"
+kind = "drill"
+brief = "Given a set of ciphertexts, pick the ECB encrypted ones by finding repeated 16 byte blocks. Feed a chosen plaintext of repeated bytes to your own oracle and watch the blocks repeat."
+skills = ["ecb detection", "chosen plaintext"]
+
+[[quest]]
+id = "ecb-byte-at-a-time"
+title = "ECB Byte at a Time"
+track = "crypto"
+kind = "quest"
+brief = "Against your own encryption oracle that appends a secret and uses ECB, recover the secret one byte at a time by aligning it on block boundaries. This is why ECB is forbidden."
+skills = ["ecb attack", "oracle"]
+
+[[quest]]
+id = "cbc-bitflip"
+title = "CBC Bit Flipping"
+track = "crypto"
+kind = "quest"
+brief = "Against your own CBC encrypted, unauthenticated token, flip bits in the previous ciphertext block to change a decrypted field (set `admin=true`). Then add a MAC and show the attack dies."
+skills = ["cbc", "malleability"]
+
+[[quest]]
+id = "padding-oracle"
+title = "The Padding Oracle"
+track = "crypto"
+kind = "quest"
+brief = "Build a server that leaks whether CBC padding is valid, and decrypt a ciphertext with no key by exploiting it byte by byte. Switch to encrypt then MAC (or AEAD) and show the oracle gone."
+skills = ["padding oracle", "cbc"]
+
+[[quest]]
+id = "ctr-nonce-reuse-attack"
+title = "CTR Nonce Reuse"
+track = "crypto"
+kind = "drill"
+brief = "Given two ciphertexts from your CTR code encrypted under the same key and nonce, recover both plaintexts using crib dragging. Write the rule this proves about nonces."
+skills = ["keystream reuse", "crib dragging"]
+
+[[quest]]
+id = "implement-sha256"
+title = "Implement SHA-256"
+track = "crypto"
+kind = "quest"
+brief = "Implement SHA-256 from the specification (message schedule, compression, padding) and match the NIST test vectors and `sha256sum`. Use only your implementation for the next quest."
+skills = ["sha-256", "from spec"]
+
+[[quest]]
+id = "length-extension-attack"
+title = "Hash Length Extension"
+track = "crypto"
+kind = "quest"
+brief = "Build a naive `MAC = SHA256(secret || message)` with your SHA-256, then forge a valid MAC for an extended message without the secret by continuing the hash state. Switch to HMAC and show the forgery fail."
+skills = ["length extension", "hmac"]
+
+[[quest]]
+id = "implement-hmac"
+title = "Implement HMAC"
+track = "crypto"
+kind = "drill"
+brief = "Implement HMAC from RFC 2104 on top of your SHA-256 and match the test vectors. Replace the vulnerable MAC in the previous quest with it."
+skills = ["hmac", "rfc 2104"]
+
+[[quest]]
+id = "implement-chacha20"
+title = "Implement ChaCha20"
+track = "crypto"
+kind = "quest"
+brief = "Implement the ChaCha20 stream cipher from RFC 8439 (the quarter round, the block function, the counter) and match the test vectors. Encrypt and decrypt a file with it."
+skills = ["chacha20", "stream cipher"]
+
+[[quest]]
+id = "implement-poly1305"
+title = "Implement Poly1305"
+track = "crypto"
+kind = "quest"
+brief = "Implement the Poly1305 one time authenticator and combine it with your ChaCha20 into a working ChaCha20-Poly1305 AEAD, matching the RFC 8439 test vectors."
+skills = ["poly1305", "aead"]
+
+[[quest]]
+id = "implement-aes"
+title = "Implement AES"
+track = "crypto"
+kind = "quest"
+brief = "Implement AES-128 block encryption from the specification (SubBytes, ShiftRows, MixColumns, the key schedule) and match FIPS 197 test vectors. Note that this software version is not constant time."
+skills = ["aes", "block cipher"]
+
+[[quest]]
+id = "gcm-from-parts"
+title = "GCM from Parts"
+track = "crypto"
+kind = "drill"
+brief = "Build GCM mode over your AES using CTR for encryption and GHASH for authentication, and match a test vector. Show that a forged tag is rejected."
+skills = ["gcm", "ghash"]
+
+[[quest]]
+id = "mt19937-clone"
+title = "Clone a Mersenne Twister"
+track = "crypto"
+kind = "quest"
+brief = "Clone the MT19937 generator's state from 624 consecutive outputs and predict the next numbers, then show session tokens built on it are predictable. This is why tokens need a CSPRNG."
+skills = ["prng", "state recovery"]
+
+[[quest]]
+id = "ecdsa-nonce-reuse"
+title = "ECDSA Nonce Reuse"
+track = "crypto"
+kind = "quest"
+brief = "Sign two messages with your ECDSA using the same nonce k and recover the private key from the two signatures. Switch to deterministic nonces (RFC 6979) and show the attack impossible."
+skills = ["ecdsa", "nonce reuse"]
+
+[[quest]]
+id = "rsa-common-modulus"
+title = "RSA Pitfalls"
+track = "crypto"
+kind = "drill"
+brief = "Demonstrate two textbook RSA failures in your toy implementation: the same message under a small exponent to several recipients (broadcast), and malleability. Write why OAEP and PSS exist."
+skills = ["rsa attacks", "padding"]
+
+[[quest]]
+id = "timing-attack-hmac-compare"
+title = "A Timing Attack on MAC Compare"
+track = "crypto"
+kind = "quest"
+brief = "Build a server that compares a submitted MAC byte by byte with an early return, then recover a valid MAC over the network by measuring response times. Fix it with constant time compare and show the signal vanish."
+skills = ["timing attack", "constant time"]
+
+[[quest]]
+id = "key-derivation-hierarchy"
+title = "A Key Hierarchy"
+track = "crypto"
+kind = "drill"
+brief = "Design a key hierarchy for the Guild app: a master key, purpose keys via HKDF, and per tenant keys, with documented rotation for each level. Rotate a purpose key without re-encrypting everything."
+skills = ["key management", "hierarchy"]
+
+[[quest]]
+id = "secret-sharing"
+title = "Shamir Secret Sharing"
+track = "crypto"
+kind = "quest"
+brief = "Implement Shamir secret sharing to split a master key into five shares needing any three to reconstruct, and verify reconstruction. Use it to design a break glass recovery for the Guild app's root key."
+skills = ["secret sharing", "threshold"]
+
+[[quest]]
+id = "merkle-tree"
+title = "A Merkle Tree"
+track = "crypto"
+kind = "quest"
+brief = "Build a Merkle tree over the Guild app's audit log, produce an inclusion proof for one entry, and verify it against the root. Show a tampered entry breaking the proof."
+skills = ["merkle tree", "inclusion proof"]
+
+[[quest]]
+id = "noise-handshake-first"
+title = "A Noise Handshake"
+track = "crypto"
+kind = "quest"
+brief = "Implement the Noise NN or NK handshake pattern over your TCP transport using X25519, ChaCha20-Poly1305 and your hash, deriving transport keys. Send encrypted messages both ways."
+skills = ["noise protocol", "handshake"]
+
+[[quest]]
+id = "encrypted-backups"
+title = "Encrypted, Deduplicated Backups"
+track = "crypto"
+kind = "drill"
+brief = "Back up the Guild data with content defined chunking and convergent or keyed encryption so backups are deduplicated yet encrypted. Restore and verify, and note the privacy tradeoff of convergent encryption."
+skills = ["backup encryption", "deduplication"]
+
+[[quest]]
+id = "password-hashing-benchmark"
+title = "A Password Hashing Benchmark"
+track = "crypto"
+kind = "drill"
+brief = "Benchmark Argon2id, scrypt and bcrypt on your lab hardware and estimate an attacker's guess rate with a GPU for each. Pick and document the Guild app's parameters."
+skills = ["password hashing", "parameters"]
+
+[[quest]]
+id = "jwt-vs-paseto"
+title = "JWT Versus PASETO"
+track = "crypto"
+kind = "drill"
+brief = "Issue the same token as a JWT and as a PASETO v4, and write the class of JWT attacks (alg confusion, none) that PASETO's versioned design removes by construction."
+skills = ["paseto", "token formats"]
+
+[[quest]]
+id = "deterministic-encryption-tradeoffs"
+title = "Deterministic Encryption"
+track = "crypto"
+kind = "drill"
+brief = "Encrypt a column deterministically so equal values match for joins, and show exactly what that leaks (frequency, equality). Decide where in the Guild app it is acceptable."
+skills = ["deterministic encryption", "leakage"]
+
+[[quest]]
+id = "format-preserving-first"
+title = "Format Preserving Encryption"
+track = "crypto"
+kind = "drill"
+brief = "Use a library FPE (FF1) to encrypt a card like number into another number of the same shape for a lab dataset, and write where tokenization is safer than FPE."
+skills = ["fpe", "tokenization"]
+
+[[quest]]
+id = "crypto-agility"
+title = "Crypto Agility"
+track = "crypto"
+kind = "drill"
+brief = "Tag every ciphertext, token and signature in the Guild app with an algorithm identifier, and migrate one primitive to a new algorithm while old data still verifies. Write the migration plan."
+skills = ["crypto agility", "versioning"]
+
+[[quest]]
+id = "fuzz-your-crypto-parsers"
+title = "Fuzz Your Crypto Parsers"
+track = "crypto"
+kind = "drill"
+brief = "Fuzz your token, Noise frame and ASN.1 parsers from the crypto you wrote, and fix every panic and infinite loop. Add the corpus to CI."
+skills = ["fuzzing", "parsers"]
+
+[[quest]]
+id = "crypto-misuse-review"
+title = "A Crypto Misuse Review"
+track = "crypto"
+kind = "drill"
+brief = "Review the Guild system against a checklist of common crypto mistakes (static IVs, ECB, MD5, home grown schemes, missing authentication, bad randomness, non constant time compares) and fix any you find."
+skills = ["code review", "crypto hygiene"]
+
+[[quest]]
+id = "encrypt-in-transit-everywhere"
+title = "Encrypt Everything in Transit"
+track = "crypto"
+kind = "drill"
+brief = "Confirm every hop in the Guild system (client to proxy, proxy to app, app to database, cache, queue, search, mail) uses TLS or an encrypted tunnel, and fix any plaintext hop. Capture to prove it."
+skills = ["transport encryption", "defense in depth"]
+
+[[quest]]
+id = "tls-13-cipher-suites"
+title = "TLS 1.3 Cipher Suites"
+track = "pki"
+kind = "drill"
+brief = "List the TLS 1.3 cipher suites and key exchange groups, configure your server to offer a chosen set, and confirm the negotiated suite with `s_client`. Explain why 1.3 dropped so many options."
+skills = ["cipher suites", "tls 1.3"]
+
+[[quest]]
+id = "mtls-service-mesh-manual"
+title = "mTLS Across Services"
+track = "pki"
+kind = "quest"
+brief = "Issue a certificate per Guild service from your lab CA and require mTLS on every internal call, authorizing by the certificate's SAN. A service with no certificate cannot connect."
+skills = ["mtls", "service identity"]
+
+[[quest]]
+id = "ocsp-stapling-and-must-staple"
+title = "OCSP Stapling and Must-Staple"
+track = "pki"
+kind = "drill"
+brief = "Enable OCSP stapling on your server, add the must-staple extension to a certificate, and show a client refusing the certificate when no staple is present. Measure the handshake saving."
+skills = ["ocsp stapling", "must-staple"]
+
+[[quest]]
+id = "certificate-transparency-query"
+title = "Certificate Transparency"
+track = "pki"
+kind = "drill"
+brief = "Query public CT logs (crt.sh) for certificates issued for a domain you control, and explain how CT would reveal a certificate wrongly issued for your domain. Submit a lab certificate to a test log."
+skills = ["certificate transparency", "sct"]
+
+[[quest]]
+id = "cert-pinning-tradeoffs"
+title = "Certificate and Key Pinning"
+track = "pki"
+kind = "drill"
+brief = "Pin your lab server's public key in a client, then rotate the server key and watch the client break. Write why HPKP died and when pinning still makes sense (mobile, internal)."
+skills = ["pinning", "key rotation"]
+
+[[quest]]
+id = "acme-client-implementation"
+title = "An ACME Client"
+track = "pki"
+kind = "dungeon"
+brief = "Implement an ACME client against your lab's step-ca or Pebble: account, order, HTTP-01 challenge, finalize and download. Issue and install a certificate for `guild.lab` with your own code."
+skills = ["acme", "automation"]
+
+[[quest]]
+id = "step-ca-online"
+title = "An Online CA with step-ca"
+track = "pki"
+kind = "quest"
+brief = "Run step-ca in your lab as an online CA with ACME and provisioners, issue short lived certificates to services, and automate renewal. Compare it with your openssl CA for day to day issuance."
+skills = ["step-ca", "online ca"]
+
+[[quest]]
+id = "vault-pki-engine"
+title = "The Vault PKI Engine"
+track = "pki"
+kind = "quest"
+brief = "Configure Vault's PKI secrets engine as an intermediate under your root, with roles that restrict names and short TTLs, and issue a certificate through the API. Revoke one and check the CRL."
+skills = ["vault pki", "roles"]
+
+[[quest]]
+id = "asn1-der-parser"
+title = "An ASN.1 DER Parser"
+track = "pki"
+kind = "quest"
+brief = "Write a DER parser that walks the TLV structure of a certificate and prints the subject, issuer, validity, public key and SANs. Match it against `openssl x509 -text`."
+skills = ["asn.1", "der"]
+
+[[quest]]
+id = "name-constraints"
+title = "Name Constraints"
+track = "pki"
+kind = "drill"
+brief = "Issue an intermediate from your root with a name constraint limiting it to `*.guild.lab`, and show it is refused when it signs a certificate for another domain. Explain the security this gives a delegated CA."
+skills = ["name constraints", "delegation"]
+
+[[quest]]
+id = "key-usage-and-eku-enforcement"
+title = "Key Usage Enforcement"
+track = "pki"
+kind = "drill"
+brief = "Issue certificates with wrong key usage (a server cert without serverAuth EKU, a cert with CA true) and find which clients and libraries reject each. Set the correct usages for every role in your lab."
+skills = ["key usage", "eku"]
+
+[[quest]]
+id = "intermediate-ca-design"
+title = "Intermediate CA Design"
+track = "pki"
+kind = "drill"
+brief = "Design your lab PKI with an offline root and separate intermediates for servers, clients and services, and write the issuance policy and validity for each. Draw the hierarchy."
+skills = ["ca hierarchy", "policy"]
+
+[[quest]]
+id = "revocation-at-scale-thinking"
+title = "Revocation That Works"
+track = "pki"
+kind = "drill"
+brief = "Compare CRLs, OCSP, OCSP stapling and short lived certificates for revoking a compromised service certificate quickly. Pick an approach for your lab and justify it."
+skills = ["revocation", "short lived certs"]
+
+[[quest]]
+id = "client-cert-auth-full"
+title = "Client Certificate Authentication"
+track = "pki"
+kind = "quest"
+brief = "Let Guild app admins authenticate with a client certificate from your lab CA, mapping the certificate subject to a user and checking revocation. Show a revoked certificate denied."
+skills = ["client certificates", "authentication"]
+
+[[quest]]
+id = "spiffe-svid-format"
+title = "SPIFFE IDs and SVIDs"
+track = "pki"
+kind = "drill"
+brief = "Encode a SPIFFE ID as a URI SAN in a service certificate and parse it to authorize a caller. Write how this differs from authorizing by DNS name."
+skills = ["spiffe", "workload identity"]
+
+[[quest]]
+id = "tls-interop-testing"
+title = "TLS Interop Testing"
+track = "pki"
+kind = "drill"
+brief = "Test your lab server against `openssl`, `curl`, a browser and your language's client across TLS versions, and record which rejected what. Fix any config that excludes a client you need."
+skills = ["interoperability", "tls"]
+
+[[quest]]
+id = "certificate-automation-pipeline"
+title = "Certificate Automation"
+track = "pki"
+kind = "quest"
+brief = "Automate the whole certificate lifecycle for Guild services (issue on deploy, renew before expiry, reload without downtime, alert on failure) with step-ca or Vault. Let a certificate near expiry and watch it renew itself."
+skills = ["certificate lifecycle", "automation"]
+
+[[quest]]
+id = "hsts-and-tls-policy"
+title = "A TLS Policy"
+track = "pki"
+kind = "drill"
+brief = "Write the Guild system's TLS policy: minimum version, cipher suites, certificate lifetimes, key types, and HSTS. Enforce it with a scan in CI that fails on drift."
+skills = ["tls policy", "compliance"]
+
+[[quest]]
+id = "dane-and-tlsa"
+title = "DANE and TLSA"
+track = "pki"
+kind = "drill"
+brief = "Publish a TLSA record in your DNSSEC signed lab zone pinning your server certificate, and validate it from a DANE aware client. Write where DANE is used (mail) and why browsers do not."
+skills = ["dane", "tlsa"]
+
+[[quest]]
+id = "post-quantum-tls-preview"
+title = "Post Quantum TLS Preview"
+track = "pki"
+kind = "drill"
+brief = "Enable a hybrid X25519 plus ML-KEM key exchange in a lab build of your server and client, and capture the larger handshake. Write why hybrid is the migration path."
+skills = ["post quantum", "hybrid key exchange"]
+
+[[quest]]
+id = "tls-fingerprinting"
+title = "TLS Fingerprinting"
+track = "pki"
+kind = "drill"
+brief = "Compute JA3 or JA4 fingerprints of clients connecting to your lab server and show how they identify the client software. Write the privacy and security uses and limits."
+skills = ["ja3", "fingerprinting"]
+
+[[quest]]
+id = "chain-building-edge-cases"
+title = "Chain Building Edge Cases"
+track = "pki"
+kind = "drill"
+brief = "Reproduce a broken chain from a cross signed intermediate and an expired root in your lab, and fix it by serving the right chain. Explain path building versus a simple chain."
+skills = ["path building", "cross signing"]
+
+[[quest]]
+id = "pki-inventory-and-monitoring"
+title = "PKI Monitoring"
+track = "pki"
+kind = "drill"
+brief = "Monitor your lab PKI for certificates nearing expiry, unexpected issuers in CT, and weak keys, with alerts. Trigger each alert by introducing the condition."
+skills = ["pki monitoring", "alerting"]
+
+[[quest]]
+id = "webauthn-registration"
+title = "WebAuthn Registration"
+track = "authn"
+kind = "dungeon"
+brief = "Implement passkey registration in the Guild app: generate a challenge, receive the attestation response, parse the authenticator data and store the credential id and public key. Register with your FIDO2 key and the virtual authenticator."
+skills = ["webauthn", "registration"]
+
+[[quest]]
+id = "webauthn-authentication"
+title = "WebAuthn Authentication"
+track = "authn"
+kind = "quest"
+brief = "Implement passkey login: issue a challenge, verify the assertion signature against the stored public key, and check the signature counter. Log in with your security key, no password."
+skills = ["webauthn", "assertion"]
+
+[[quest]]
+id = "passkey-as-second-factor"
+title = "Passkey as a Second Factor"
+track = "authn"
+kind = "drill"
+brief = "Offer a security key as a second factor after password, and as passwordless login, from the same stored credential. Let users name and manage several keys."
+skills = ["mfa", "passkeys"]
+
+[[quest]]
+id = "webauthn-counter-clone-detection"
+title = "Clone Detection"
+track = "authn"
+kind = "drill"
+brief = "Use the WebAuthn signature counter to detect a cloned authenticator when the counter goes backward, and decide the response. Simulate a replay with a stale counter."
+skills = ["signature counter", "clone detection"]
+
+[[quest]]
+id = "token-revocation-list"
+title = "Revoking Stateless Tokens"
+track = "authn"
+kind = "quest"
+brief = "Give the Guild app's JWTs a jti and keep a revocation list (in Redis, keyed to expiry) checked on each request, plus a per user token version bumped on password change. Revoke one token and the whole user, and prove both."
+skills = ["jwt revocation", "jti"]
+
+[[quest]]
+id = "paseto-tokens"
+title = "PASETO Tokens"
+track = "authn"
+kind = "drill"
+brief = "Issue and verify PASETO v4 local and public tokens in the Guild app, and migrate one token type from JWT to PASETO behind a flag. Write what got simpler."
+skills = ["paseto", "tokens"]
+
+[[quest]]
+id = "token-binding-dpop"
+title = "DPoP Proof of Possession"
+track = "authn"
+kind = "quest"
+brief = "Bind access tokens to a client key with DPoP so a stolen token cannot be replayed from another client, verifying the proof and its nonce on each request. Steal a token in the lab and show replay failing."
+skills = ["dpop", "proof of possession"]
+
+[[quest]]
+id = "hmac-request-signing"
+title = "HMAC Request Signing"
+track = "authn"
+kind = "quest"
+brief = "Sign API requests like AWS SigV4: canonicalize method, path, query, headers and a body hash, sign with a derived key, and verify server side with a time window against replay. Reject a tampered request."
+skills = ["request signing", "sigv4"]
+
+[[quest]]
+id = "step-up-auth"
+title = "Step Up Authentication"
+track = "authn"
+kind = "drill"
+brief = "Require a stronger factor for high value Guild actions (large payouts, deleting a guild) and record the authentication level in the session or token. Show a normal session blocked until it steps up."
+skills = ["step up", "acr"]
+
+[[quest]]
+id = "risk-based-auth"
+title = "Risk Based Authentication"
+track = "authn"
+kind = "drill"
+brief = "Score logins by new device, new country, impossible travel and a breached password hit, and ask for a second factor only when the risk is high. Tune it to not annoy normal users."
+skills = ["risk scoring", "adaptive auth"]
+
+[[quest]]
+id = "impossible-travel"
+title = "Impossible Travel"
+track = "authn"
+kind = "drill"
+brief = "Flag logins that would need faster than plausible travel from the last login's geolocated IP, and act on it. Test with two lab IPs mapped to distant cities."
+skills = ["anomaly detection", "geovelocity"]
+
+[[quest]]
+id = "credential-stuffing-defense"
+title = "Credential Stuffing Defense"
+track = "authn"
+kind = "quest"
+brief = "Defend the Guild login against a credential stuffing run in your lab with per account and per IP limits, breached password checks, device fingerprinting and a CAPTCHA on risk. Run your stuffing script and show it blunted."
+skills = ["credential stuffing", "bot defense"]
+
+[[quest]]
+id = "captcha-and-bot-defense"
+title = "Proof of Humanity"
+track = "authn"
+kind = "drill"
+brief = "Add a privacy friendly challenge (a proof of work or a CAPTCHA) to signup and login that triggers only under suspected abuse. Measure friction for normal users."
+skills = ["captcha", "proof of work"]
+
+[[quest]]
+id = "account-recovery-secure"
+title = "Secure Account Recovery"
+track = "authn"
+kind = "quest"
+brief = "Design account recovery for the Guild app that does not become the weakest link: verified channels, delays and notifications for risky changes, and no security questions. Write the threat model for each path."
+skills = ["account recovery", "threat modeling"]
+
+[[quest]]
+id = "device-management"
+title = "Device and Session Management"
+track = "authn"
+kind = "drill"
+brief = "Give users a device list with trust, last seen and the ability to revoke, and tie refresh tokens to devices. Revoke a device and show its tokens dying."
+skills = ["device management", "sessions"]
+
+[[quest]]
+id = "sms-otp-risks"
+title = "SMS OTP and Its Risks"
+track = "authn"
+kind = "drill"
+brief = "Add SMS OTP as a factor in the lab (with a stub sender), then write up SIM swap and SS7 interception risks and why app or security key factors are stronger. Rank your factors."
+skills = ["sms otp", "sim swap"]
+
+[[quest]]
+id = "email-otp-and-links"
+title = "Email OTP and Magic Links, Hardened"
+track = "authn"
+kind = "drill"
+brief = "Harden email OTP and magic links against interception and forwarding: short expiry, single use, device binding, and no login from the email client's prefetch. Test a prefetch scenario."
+skills = ["magic links", "otp"]
+
+[[quest]]
+id = "oauth-for-cli"
+title = "Auth for a CLI"
+track = "authn"
+kind = "drill"
+brief = "Add login to a Guild CLI with the OAuth device authorization flow or a loopback redirect, storing the token in the OS keychain. Show the browser based consent and the CLI receiving the token."
+skills = ["device flow", "cli auth"]
+
+[[quest]]
+id = "service-account-tokens"
+title = "Service Account Tokens"
+track = "authn"
+kind = "drill"
+brief = "Issue non interactive tokens for Guild automation with scopes, expiry and rotation, separate from user tokens, and audit their use. Rotate one with no downtime."
+skills = ["service accounts", "machine identity"]
+
+[[quest]]
+id = "password-manager-friendly"
+title = "Password Manager Friendly"
+track = "authn"
+kind = "drill"
+brief = "Make the Guild login work well with password managers and passkey autofill: correct autocomplete attributes, well known change password URL, and no paste blocking. Test with a real manager."
+skills = ["usability", "autofill"]
+
+[[quest]]
+id = "enumeration-hardening-full"
+title = "Enumeration Hardening, End to End"
+track = "authn"
+kind = "drill"
+brief = "Audit signup, login, reset, verify, MFA and OAuth linking across the Guild app for any way to learn whether an account exists, through content, status or timing, and close every one."
+skills = ["enumeration", "timing"]
+
+[[quest]]
+id = "brute-force-defense-matrix"
+title = "A Brute Force Defense Matrix"
+track = "authn"
+kind = "drill"
+brief = "Map every Guild credential check (password, OTP, reset token, API key) to its rate limit, lockout and monitoring, and fill the gaps. Attack each in the lab to confirm."
+skills = ["brute force", "defense in depth"]
+
+[[quest]]
+id = "auth-service-extraction"
+title = "Extract an Auth Service"
+track = "authn"
+kind = "quest"
+brief = "Pull all authentication out of the Guild app into a dedicated auth service issuing tokens the app trusts, keeping every flow working. Draw the new trust boundary."
+skills = ["auth service", "separation"]
+
+[[quest]]
+id = "secure-session-cookies-final"
+title = "Session Cookies, Final Form"
+track = "authn"
+kind = "drill"
+brief = "Settle the Guild app's cookies: `__Host-` prefix, Secure, HttpOnly, SameSite, rotation on privilege change, and server side invalidation. Document the choice and add tests for each property."
+skills = ["cookies", "hardening"]
+
+[[quest]]
+id = "jwt-best-practices-audit"
+title = "A JWT Best Practices Audit"
+track = "authn"
+kind = "drill"
+brief = "Audit every JWT in the Guild system against the RFC 8725 best practices (explicit alg, key by kid, aud and iss checks, short lifetimes, no sensitive data) and fix the gaps."
+skills = ["rfc 8725", "jwt"]
+
+[[quest]]
+id = "mfa-recovery-and-reset"
+title = "MFA Recovery"
+track = "authn"
+kind = "drill"
+brief = "Let a user who lost their only factor recover safely with delays, notifications and identity checks, without opening a hole. Attack your own recovery and close what you find."
+skills = ["mfa recovery", "account security"]
+
+[[quest]]
+id = "continuous-session-validation"
+title = "Continuous Session Validation"
+track = "authn"
+kind = "drill"
+brief = "Revalidate long sessions against server state (is the user still active, has their role changed, is the device still trusted) on a schedule, not only at login. Disable a user mid session and watch access drop."
+skills = ["continuous auth", "revocation"]
+
+[[quest]]
+id = "auth-event-logging"
+title = "Auth Event Logging and Alerts"
+track = "authn"
+kind = "drill"
+brief = "Emit structured events for every auth action and alert on patterns (spray, stuffing, impossible travel, MFA fatigue). Feed them to your lab detection and trip an alert."
+skills = ["security logging", "detection"]
+
+[[quest]]
+id = "oauth-client-from-scratch"
+title = "An OAuth Client from Scratch"
+track = "fed"
+kind = "quest"
+brief = "Implement the OAuth 2.1 authorization code flow with PKCE against Keycloak without a framework: build the authorize URL, run a loopback redirect, exchange the code, and refresh. Handle every error response."
+skills = ["oauth 2.1", "authorization code"]
+
+[[quest]]
+id = "oidc-relying-party-full"
+title = "A Full OIDC Relying Party"
+track = "fed"
+kind = "quest"
+brief = "Make the Guild app a complete OIDC relying party: discovery, PKCE, nonce, ID token validation against JWKS, UserInfo, refresh and RP initiated logout, provisioning local users from claims."
+skills = ["oidc", "relying party"]
+
+[[quest]]
+id = "token-introspection"
+title = "Token Introspection"
+track = "fed"
+kind = "drill"
+brief = "Validate opaque access tokens by calling the provider's introspection endpoint with caching, and compare the cost and freshness with local JWT validation. Revoke a token and watch introspection catch it first."
+skills = ["introspection", "opaque tokens"]
+
+[[quest]]
+id = "jwks-rotation-handling"
+title = "JWKS Rotation"
+track = "fed"
+kind = "drill"
+brief = "Handle the provider rotating its signing keys: cache JWKS, refetch on an unknown kid with a rate limit, and accept tokens signed by the previous key during overlap. Rotate Keycloak's keys and show no downtime."
+skills = ["jwks", "key rotation"]
+
+[[quest]]
+id = "oidc-conformance-tests"
+title = "OIDC RP Conformance"
+track = "fed"
+kind = "drill"
+brief = "Run the OpenID RP certification test suite against your relying party in the lab and fix the failures it finds around validation and error handling."
+skills = ["conformance", "oidc"]
+
+[[quest]]
+id = "saml-sp"
+title = "A SAML Service Provider"
+track = "fed"
+kind = "quest"
+brief = "Make the Guild app a SAML SP with a library against a Keycloak IdP: metadata exchange, an AuthnRequest, and a signed assertion whose signature, conditions and audience you verify. Log in through SAML."
+skills = ["saml", "assertions"]
+
+[[quest]]
+id = "saml-assertion-anatomy"
+title = "SAML Assertion Anatomy"
+track = "fed"
+kind = "drill"
+brief = "Decode a signed SAML assertion and label the issuer, subject, conditions, audience, authn statement and signature. Explain what each protects and what canonicalization is for."
+skills = ["saml", "xml signatures"]
+
+[[quest]]
+id = "scim-provisioning-server"
+title = "A SCIM Provisioning Server"
+track = "fed"
+kind = "quest"
+brief = "Implement a SCIM 2.0 endpoint on the Guild app so an IdP can create, update, deactivate and delete users and groups, with filtering and PATCH. Drive it from Keycloak or a SCIM test client."
+skills = ["scim", "provisioning"]
+
+[[quest]]
+id = "just-in-time-provisioning"
+title = "Just in Time Provisioning"
+track = "fed"
+kind = "drill"
+brief = "Create or update a Guild user from OIDC or SAML claims at first login, mapping groups to roles, and reconcile with SCIM for deprovisioning. Show a user losing access when removed upstream."
+skills = ["jit provisioning", "lifecycle"]
+
+[[quest]]
+id = "social-login-multiple"
+title = "Several Social Providers"
+track = "fed"
+kind = "drill"
+brief = "Support login through two or more external providers with safe account linking by verified email and a way to unlink. Prevent an attacker linking their provider to a victim's account."
+skills = ["social login", "account linking"]
+
+[[quest]]
+id = "token-exchange"
+title = "Token Exchange"
+track = "fed"
+kind = "drill"
+brief = "Use RFC 8693 token exchange so the Guild app can swap a user token for a narrower downstream token when calling another service. Show the downstream token's reduced scope."
+skills = ["token exchange", "delegation"]
+
+[[quest]]
+id = "device-code-flow"
+title = "The Device Code Flow"
+track = "fed"
+kind = "drill"
+brief = "Implement the device authorization grant for a Guild app on a TV like device: show a code, poll for the token, and handle slow down and expiry. Authorize it from a phone browser."
+skills = ["device flow", "input constrained"]
+
+[[quest]]
+id = "front-and-back-channel-logout"
+title = "Front and Back Channel Logout"
+track = "fed"
+kind = "drill"
+brief = "Implement both front channel and back channel logout so ending the IdP session logs the Guild app out, and compare their reliability. Test with the app offline during logout."
+skills = ["single logout", "oidc"]
+
+[[quest]]
+id = "par-and-jar"
+title = "PAR and JAR"
+track = "fed"
+kind = "drill"
+brief = "Use pushed authorization requests and signed request objects with Keycloak so authorization parameters cannot be tampered with in the browser. Show a tampered classic request versus a protected one."
+skills = ["par", "jar"]
+
+[[quest]]
+id = "rich-authorization-requests"
+title = "Rich Authorization Requests"
+track = "fed"
+kind = "drill"
+brief = "Use RAR to request fine grained, typed permissions (pay up to a limit from one guild) instead of coarse scopes, and enforce them server side. Write where RAR beats scopes."
+skills = ["rar", "fine grained"]
+
+[[quest]]
+id = "oauth-for-apis-bff"
+title = "The BFF Token Pattern"
+track = "fed"
+kind = "drill"
+brief = "Keep OAuth tokens in a server side BFF with only a session cookie in the browser for the Guild SPA, and proxy API calls. Compare the attack surface with tokens in the browser."
+skills = ["bff", "spa security"]
+
+[[quest]]
+id = "consent-and-scopes-ui"
+title = "Consent and Scopes"
+track = "fed"
+kind = "drill"
+brief = "Design the scopes the Guild app would expose as an OAuth provider and the consent screen a user sees, with least privilege defaults. Write each scope's exact permission."
+skills = ["scopes", "consent"]
+
+[[quest]]
+id = "refresh-token-rotation-fed"
+title = "Refresh Rotation with the IdP"
+track = "fed"
+kind = "drill"
+brief = "Handle refresh token rotation and reuse detection from the IdP, logging the user out and alerting on a replayed refresh token. Replay one in the lab to trigger it."
+skills = ["refresh rotation", "reuse detection"]
+
+[[quest]]
+id = "multiple-idps-routing"
+title = "Routing Between IdPs"
+track = "fed"
+kind = "drill"
+brief = "Route users to the right IdP by email domain (home realm discovery) so each organization signs in at its own provider. Add a new org by configuration only."
+skills = ["home realm discovery", "multi tenant sso"]
+
+[[quest]]
+id = "fapi-profile-intro"
+title = "The FAPI Profile"
+track = "fed"
+kind = "drill"
+brief = "Read the FAPI 2.0 security profile and apply its key requirements (sender constrained tokens, PAR, strong client auth) to a lab client. Write which Guild use cases would need FAPI."
+skills = ["fapi", "high security"]
+
+[[quest]]
+id = "oauth-threat-model"
+title = "An OAuth Threat Model"
+track = "fed"
+kind = "drill"
+brief = "Work through the OAuth 2.0 security best current practice and list which attacks (mix-up, CSRF, redirect, token leakage) your lab client is protected against and how. Fix any gap."
+skills = ["oauth security", "best practice"]
+
+[[quest]]
+id = "idp-metadata-and-trust"
+title = "IdP Metadata and Trust"
+track = "fed"
+kind = "drill"
+brief = "Automate trust setup with an IdP by consuming its OIDC discovery or SAML metadata and refreshing it, instead of hardcoding endpoints and keys. Rotate the IdP's metadata and watch the app follow."
+skills = ["metadata", "trust management"]
+
+[[quest]]
+id = "federation-test-harness"
+title = "A Federation Test Harness"
+track = "fed"
+kind = "drill"
+brief = "Build automated tests for the Guild app's OIDC and SAML login against Keycloak with the WebAuthn virtual authenticator, covering success, expiry, tampering and logout. Run them in CI."
+skills = ["testing", "federation"]
+
+[[quest]]
+id = "claims-mapping-and-roles"
+title = "Claims to Roles Mapping"
+track = "fed"
+kind = "drill"
+brief = "Map IdP claims and groups to Guild roles in one documented, testable place, with safe defaults when a claim is missing. Change a mapping and show access change on next login."
+skills = ["claims mapping", "authorization"]
+
+[[quest]]
+id = "kerberos-kdc-lab"
+title = "A Kerberos Realm"
+track = "ent"
+kind = "dungeon"
+brief = "Stand up an MIT Kerberos KDC in your lab for a `GUILD.LAB` realm, create principals, and get a ticket granting ticket with `kinit`. Read the ticket with `klist` and explain the AS exchange."
+skills = ["kerberos", "kdc"]
+
+[[quest]]
+id = "kerberos-service-tickets"
+title = "Kerberos Service Tickets"
+track = "ent"
+kind = "drill"
+brief = "Create a service principal and keytab, and get a service ticket for it, watching the TGS exchange in a capture. Explain what the client, KDC and service each know and never learn."
+skills = ["tgs", "keytabs"]
+
+[[quest]]
+id = "spnego-http-auth"
+title = "SPNEGO HTTP Auth"
+track = "ent"
+kind = "quest"
+brief = "Protect a Guild app route with Kerberos over HTTP (SPNEGO Negotiate) so a `kinit` authenticated client gets in with no password prompt. Fall back cleanly for clients without a ticket."
+skills = ["spnego", "negotiate"]
+
+[[quest]]
+id = "samba-ad-dc"
+title = "A Samba Active Directory"
+track = "ent"
+kind = "dungeon"
+brief = "Provision a Samba Active Directory domain controller in your lab, create users and groups, and join a Linux client. Query it with `ldapsearch` and get a Kerberos ticket from it. (This is the free fallback for the Windows AD quests.)"
+skills = ["samba", "active directory"]
+
+[[quest]]
+id = "windows-ad-domain"
+title = "A Windows AD Domain"
+track = "ent"
+kind = "quest"
+brief = "Promote your Windows Server VM to a domain controller, create an OU with users and groups, and join a Windows client VM. Snapshot the clean domain. (Fallback: use the Samba AD from the previous quest.)"
+skills = ["active directory", "domain controller"]
+
+[[quest]]
+id = "group-policy"
+title = "Group Policy"
+track = "ent"
+kind = "drill"
+brief = "Create a GPO that enforces a password policy and a login banner, link it to your OU, and confirm it applies on the client with `gpresult`. Explain GPO processing order."
+skills = ["group policy", "gpo"]
+
+[[quest]]
+id = "ad-ldap-and-ldaps"
+title = "AD over LDAP and LDAPS"
+track = "ent"
+kind = "drill"
+brief = "Query your AD over LDAP and LDAPS, and authenticate the Guild app against it, mapping AD groups to roles. Require LDAPS and show plaintext LDAP bind refused or captured."
+skills = ["ldaps", "ad integration"]
+
+[[quest]]
+id = "kerberos-delegation-types"
+title = "Kerberos Delegation"
+track = "ent"
+kind = "drill"
+brief = "Configure unconstrained, constrained and resource based constrained delegation in the lab AD and write the risk of each, especially unconstrained. Show a service forwarding a user's identity to a backend."
+skills = ["delegation", "active directory"]
+
+[[quest]]
+id = "sssd-ad-join"
+title = "Linux in the Domain"
+track = "ent"
+kind = "drill"
+brief = "Join a Linux VM to your AD with SSSD and realmd so domain users log in over SSH and sudo is granted by an AD group. Remove the group membership and show access lost."
+skills = ["sssd", "realmd"]
+
+[[quest]]
+id = "freeipa-lab"
+title = "FreeIPA"
+track = "ent"
+kind = "drill"
+brief = "Run FreeIPA in your lab as an integrated identity system (LDAP, Kerberos, CA, DNS) and enroll a host. Compare its all in one model with wiring the pieces yourself."
+skills = ["freeipa", "identity management"]
+
+[[quest]]
+id = "service-principal-names"
+title = "Service Principal Names"
+track = "ent"
+kind = "drill"
+brief = "Register SPNs for a lab service and show how a wrong or duplicate SPN breaks Kerberos auth. Explain how clients map a service to a principal."
+skills = ["spn", "kerberos"]
+
+[[quest]]
+id = "pam-custom-module"
+title = "A PAM Module"
+track = "ent"
+kind = "drill"
+brief = "Write a small PAM module (or a `pam_exec` script) that enforces a custom rule at login, like time of day or a required second factor, and add it to the stack. Test allow and deny."
+skills = ["pam", "modules"]
+
+[[quest]]
+id = "nss-and-name-resolution"
+title = "NSS and Identity Resolution"
+track = "ent"
+kind = "drill"
+brief = "Trace how a username becomes a uid through NSS across files, SSSD and LDAP with `getent`, and explain the order. Break one source and watch the fallback."
+skills = ["nss", "getent"]
+
+[[quest]]
+id = "ssh-ca-at-scale"
+title = "An SSH CA at Scale"
+track = "ent"
+kind = "quest"
+brief = "Run an SSH CA that issues short lived user certificates after an OIDC login (like a lab Smallstep or Vault SSH), so no `authorized_keys` is managed on hosts. Show access expiring automatically."
+skills = ["ssh ca", "short lived access"]
+
+[[quest]]
+id = "host-based-and-principals"
+title = "Principals and Host Access"
+track = "ent"
+kind = "drill"
+brief = "Encode team access in SSH certificate principals and `AuthorizedPrincipalsFile` so adding someone to a team grants host access with no per host change. Move a user between teams and watch access shift."
+skills = ["principals", "access management"]
+
+[[quest]]
+id = "bastion-session-recording"
+title = "Session Recording on the Bastion"
+track = "ent"
+kind = "drill"
+brief = "Record SSH sessions on your lab bastion and make the recordings tamper evident. Play one back and write the privacy and security tradeoffs of recording."
+skills = ["session recording", "audit"]
+
+[[quest]]
+id = "windows-authentication-protocols"
+title = "NTLM and Why Kerberos"
+track = "ent"
+kind = "drill"
+brief = "Capture an NTLM authentication in the lab and explain the challenge response, then contrast it with Kerberos and write why NTLM should be retired. Note where it still lurks."
+skills = ["ntlm", "kerberos"]
+
+[[quest]]
+id = "directory-schema-design"
+title = "Directory Schema Design"
+track = "ent"
+kind = "drill"
+brief = "Design an OU and group structure for a fictional org in your directory that maps cleanly to roles and is easy to audit. Write the rule for where a new team or role goes."
+skills = ["directory design", "ous"]
+
+[[quest]]
+id = "account-lifecycle-enterprise"
+title = "Enterprise Account Lifecycle"
+track = "ent"
+kind = "drill"
+brief = "Script the joiner, mover, leaver lifecycle against your directory so a leaver loses all access promptly across systems. Run a leaver and verify nothing is left behind."
+skills = ["lifecycle", "deprovisioning"]
+
+[[quest]]
+id = "kerberos-in-services"
+title = "Kerberos for Databases"
+track = "ent"
+kind = "drill"
+brief = "Authenticate to PostgreSQL with GSSAPI Kerberos in the lab so the Guild app uses its service ticket instead of a password. Capture to confirm no password crosses the wire."
+skills = ["gssapi", "database auth"]
+
+[[quest]]
+id = "directory-high-availability"
+title = "Directory High Availability"
+track = "ent"
+kind = "drill"
+brief = "Run two directory replicas and point clients at both, then take one down and show logins continuing. Explain replication and the risk of split brain."
+skills = ["replication", "availability"]
+
+[[quest]]
+id = "enterprise-identity-map"
+title = "An Enterprise Identity Map"
+track = "ent"
+kind = "drill"
+brief = "Diagram how an identity flows from the directory through Kerberos, LDAP, SSH certificates and SSO to a user reaching the Guild app, marking every trust and token. Keep it as reference."
+skills = ["identity architecture"]
+
+[[quest]]
+id = "rbac-engine"
+title = "An RBAC Engine"
+track = "authz"
+kind = "quest"
+brief = "Build a reusable RBAC engine for the Guild app with roles, permissions, resources and scopes, a clean API (`can(user, action, resource)`), and no business logic. Swap it in for the ad hoc checks."
+skills = ["rbac", "authorization engine"]
+
+[[quest]]
+id = "permission-hierarchy-engine"
+title = "Permission Hierarchies"
+track = "authz"
+kind = "drill"
+brief = "Support permission and resource hierarchies (guild contains quests, admin implies read) in your engine with efficient checks. Test that an inherited permission grants access and its removal revokes it."
+skills = ["hierarchies", "inheritance"]
+
+[[quest]]
+id = "abac-with-opa"
+title = "ABAC with OPA"
+track = "authz"
+kind = "dungeon"
+brief = "Externalize Guild authorization to Open Policy Agent with Rego policies over user, resource and context attributes, queried by the app. Change a policy without redeploying the app."
+skills = ["abac", "opa", "rego"]
+
+[[quest]]
+id = "rego-policy-testing"
+title = "Testing Rego Policies"
+track = "authz"
+kind = "drill"
+brief = "Write unit tests for your Rego policies covering allow, deny and edge cases, and run them in CI with coverage. Break a policy and watch a test catch it."
+skills = ["policy testing", "rego"]
+
+[[quest]]
+id = "cedar-policies"
+title = "Policies with Cedar"
+track = "authz"
+kind = "drill"
+brief = "Express the same Guild policies in Cedar and compare its typed, analyzable model with Rego. Use Cedar's validator to catch a policy mistake at author time."
+skills = ["cedar", "policy languages"]
+
+[[quest]]
+id = "casbin-models"
+title = "Casbin Models"
+track = "authz"
+kind = "drill"
+brief = "Model RBAC, ABAC and a RESTful path model in Casbin and enforce one in the Guild app, comparing the matcher approach with your own engine and OPA."
+skills = ["casbin", "models"]
+
+[[quest]]
+id = "rebac-openfga"
+title = "ReBAC with OpenFGA"
+track = "authz"
+kind = "dungeon"
+brief = "Model Guild sharing (a document shared with a user, a group, or a guild, with viewer and editor relations) in OpenFGA's Zanzibar style and check access through its API. Share a document transitively through a group and verify."
+skills = ["rebac", "openfga", "zanzibar"]
+
+[[quest]]
+id = "relationship-tuples"
+title = "Relationship Tuples"
+track = "authz"
+kind = "drill"
+brief = "Design the relationship tuples and type definitions for the Guild app's objects and write check and list queries over them. Add a new relation without changing application code."
+skills = ["tuples", "relationship graphs"]
+
+[[quest]]
+id = "field-and-row-authz-engine"
+title = "Field and Row Authorization"
+track = "authz"
+kind = "drill"
+brief = "Extend your authorization to filter which rows a query returns and which fields a response includes, from one policy source. Prove no endpoint leaks a hidden field."
+skills = ["data authorization", "filtering"]
+
+[[quest]]
+id = "graphql-authz"
+title = "Authorization in GraphQL"
+track = "authz"
+kind = "drill"
+brief = "Enforce authorization at the field and object level in the Guild GraphQL API so a single query cannot read what the user may not see. Test with a nested query reaching a forbidden field."
+skills = ["graphql authorization", "field level"]
+
+[[quest]]
+id = "policy-decision-and-enforcement"
+title = "PDP and PEP"
+track = "authz"
+kind = "drill"
+brief = "Separate the policy decision point from the enforcement points in the Guild system and cache decisions safely. Measure the latency a central PDP adds and how caching helps."
+skills = ["pdp", "pep", "architecture"]
+
+[[quest]]
+id = "authz-consistency-zookies"
+title = "Authorization Consistency"
+track = "authz"
+kind = "drill"
+brief = "Show the stale read problem where a just revoked share still grants access through a cached decision, and fix it with a consistency token (a zookie) or bounded staleness. Demonstrate both the bug and the fix."
+skills = ["consistency", "zookies"]
+
+[[quest]]
+id = "linux-capabilities-deep"
+title = "Dropping Capabilities"
+track = "authz"
+kind = "drill"
+brief = "Run the Guild app container with all Linux capabilities dropped except what it needs, and a read only root filesystem. Find the minimum set by removing until it breaks."
+skills = ["capabilities", "hardening"]
+
+[[quest]]
+id = "seccomp-profile"
+title = "A seccomp Profile"
+track = "authz"
+kind = "quest"
+brief = "Record the system calls the Guild app makes and build a seccomp profile that allows only those, blocking the rest. Try a blocked call and show it killed."
+skills = ["seccomp", "syscall filtering"]
+
+[[quest]]
+id = "selinux-or-apparmor"
+title = "SELinux or AppArmor"
+track = "authz"
+kind = "quest"
+brief = "Write an AppArmor profile (or an SELinux policy) that confines the Guild app to its files, ports and capabilities on a lab VM, running in enforcing mode. Show a path outside the profile denied."
+skills = ["mandatory access control", "apparmor"]
+
+[[quest]]
+id = "dac-vs-mac"
+title = "DAC Versus MAC"
+track = "authz"
+kind = "drill"
+brief = "Demonstrate a case where discretionary permissions allow something mandatory access control still blocks, on your confined service. Write when MAC earns its complexity."
+skills = ["dac", "mac"]
+
+[[quest]]
+id = "cloud-iam-policy-eval"
+title = "Cloud IAM Policy Evaluation"
+track = "authz"
+kind = "quest"
+brief = "Implement an evaluator for AWS style IAM policies (allow and deny statements, actions, resources, conditions, explicit deny wins) and test it on tricky cases. Explain the evaluation order."
+skills = ["iam", "policy evaluation"]
+
+[[quest]]
+id = "capability-based-security"
+title = "Capability Based Security"
+track = "authz"
+kind = "drill"
+brief = "Replace an ambient Guild permission check with an unforgeable capability token that grants exactly one action on one object, passed to whoever needs it. Write the confused deputy problem it solves."
+skills = ["capabilities", "confused deputy"]
+
+[[quest]]
+id = "delegation-and-impersonation"
+title = "Delegation and Impersonation"
+track = "authz"
+kind = "drill"
+brief = "Let a Guild admin act on behalf of a user for support, with consent, scope limits and a clear audit trail that records both identities. Show the audit log naming the real actor."
+skills = ["delegation", "impersonation"]
+
+[[quest]]
+id = "break-glass-access"
+title = "Break Glass Access"
+track = "authz"
+kind = "drill"
+brief = "Design an emergency access path that grants elevated permissions with heavy logging, alerts and automatic expiry, used only when normal paths fail. Exercise it and review the trail."
+skills = ["break glass", "emergency access"]
+
+[[quest]]
+id = "authz-audit-and-review"
+title = "Access Reviews"
+track = "authz"
+kind = "drill"
+brief = "Generate a report of who can do what in the Guild system and build an access review where owners confirm or revoke. Find and remove one over broad grant."
+skills = ["access review", "least privilege"]
+
+[[quest]]
+id = "authz-performance"
+title = "Authorization Performance"
+track = "authz"
+kind = "drill"
+brief = "Measure the latency your authorization adds per request and cut it with caching, batching checks, and precomputing where safe. Keep correctness with a cache invalidation test."
+skills = ["performance", "caching"]
+
+[[quest]]
+id = "authz-engine-decision"
+title = "Choosing an Authorization Model"
+track = "authz"
+kind = "drill"
+brief = "Write a decision guide for RBAC, ABAC and ReBAC with the Guild app's needs as the example, and pick the model (or mix) for each part of the system with reasons."
+skills = ["authorization models", "design"]
+
+[[quest]]
+id = "spiffe-spire-workload"
+title = "SPIFFE and SPIRE"
+track = "mesh"
+kind = "dungeon"
+brief = "Run SPIRE in your lab to issue SPIFFE SVIDs to Guild workloads based on attestation, and have two services authenticate to each other with their SVIDs over mTLS. No static secrets."
+skills = ["spiffe", "spire", "workload identity"]
+
+[[quest]]
+id = "svid-rotation"
+title = "SVID Rotation"
+track = "mesh"
+kind = "drill"
+brief = "Watch SPIRE rotate short lived SVIDs automatically and make your services reload them without dropping connections. Shorten the TTL and confirm seamless rotation."
+skills = ["rotation", "short lived identity"]
+
+[[quest]]
+id = "vault-dynamic-secrets"
+title = "Dynamic Database Secrets"
+track = "mesh"
+kind = "quest"
+brief = "Configure Vault to generate short lived PostgreSQL credentials on demand for the Guild app, with automatic revocation on lease expiry. Watch a credential stop working after its lease."
+skills = ["vault", "dynamic secrets"]
+
+[[quest]]
+id = "vault-transit"
+title = "Encryption as a Service"
+track = "mesh"
+kind = "drill"
+brief = "Use Vault's transit engine so the Guild app encrypts and decrypts data without holding keys, and rotate the key centrally. Show old ciphertexts still decrypt after rotation."
+skills = ["transit", "key management"]
+
+[[quest]]
+id = "workload-identity-federation"
+title = "Workload Identity Federation"
+track = "mesh"
+kind = "quest"
+brief = "Let a CI job get short lived cloud credentials by presenting its OIDC token to a lab STS (LocalStack or a mock), with no stored cloud keys. Show the exchange and the scoped credential."
+skills = ["workload identity", "oidc federation"]
+
+[[quest]]
+id = "cloud-iam-roles-lab"
+title = "Cloud IAM Roles in the Lab"
+track = "mesh"
+kind = "drill"
+brief = "Model roles, policies and assume role in LocalStack, and give the Guild app a role with least privilege to one bucket. Try an action outside the policy and get denied."
+skills = ["iam roles", "least privilege"]
+
+[[quest]]
+id = "service-mesh-mtls"
+title = "A Service Mesh"
+track = "mesh"
+kind = "dungeon"
+brief = "Deploy the Guild services into Linkerd or Istio in your lab cluster so the mesh gives automatic mTLS and identity between them. Confirm traffic is encrypted and a policy blocks an unauthorized call."
+skills = ["service mesh", "mtls"]
+
+[[quest]]
+id = "mesh-authorization-policy"
+title = "Mesh Authorization Policies"
+track = "mesh"
+kind = "drill"
+brief = "Write mesh authorization policies so only the billing service may call the ledger, enforced by the sidecars on workload identity. Show an unauthorized pod denied even inside the cluster."
+skills = ["mesh policy", "zero trust"]
+
+[[quest]]
+id = "wireguard-mesh"
+title = "A WireGuard Mesh"
+track = "mesh"
+kind = "drill"
+brief = "Build a full mesh of lab VMs with WireGuard and route service traffic only over it, with keys per node. Add a node and show only it can join."
+skills = ["wireguard", "overlay network"]
+
+[[quest]]
+id = "network-policy-k8s"
+title = "Kubernetes Network Policies"
+track = "mesh"
+kind = "drill"
+brief = "Apply default deny NetworkPolicies in your cluster and open only the flows the Guild services need. Try a forbidden pod to pod call and show it blocked."
+skills = ["network policy", "segmentation"]
+
+[[quest]]
+id = "identity-aware-proxy-first"
+title = "An Identity Aware Proxy"
+track = "mesh"
+kind = "quest"
+brief = "Put an identity aware proxy in front of a lab admin tool so every request is authenticated and authorized at the edge with no VPN, based on user and device. Reach it from outside only after login."
+skills = ["identity aware proxy", "beyondcorp"]
+
+[[quest]]
+id = "secrets-rotation-automation"
+title = "Automated Secret Rotation"
+track = "mesh"
+kind = "drill"
+brief = "Automate rotation of a Guild service's credentials end to end (generate, distribute, reload, retire) with Vault and show zero downtime. Rotate on a schedule and on demand."
+skills = ["rotation", "automation"]
+
+[[quest]]
+id = "zero-trust-architecture-doc"
+title = "A Zero Trust Design"
+track = "mesh"
+kind = "drill"
+brief = "Write the Guild system's zero trust design: every request authenticated, least privilege, short lived credentials, device trust and full logging, with the gaps from today listed. Prioritize closing them."
+skills = ["zero trust", "architecture"]
+
+[[quest]]
+id = "fido2-passkey-server-hardware"
+title = "Passkeys with Your Own Key"
+track = "hw"
+kind = "quest"
+brief = "Register and authenticate to your own WebAuthn server from the previous rank with your real FIDO2 security key, testing user presence and verification (PIN). Compare the attestation with the virtual authenticator."
+skills = ["fido2", "passkeys"]
+
+[[quest]]
+id = "attestation-verification"
+title = "Attestation Verification"
+track = "hw"
+kind = "drill"
+brief = "Verify the attestation statement from your security key against the FIDO metadata so your server can require genuine authenticators. Decide whether the Guild app should check attestation and why."
+skills = ["attestation", "fido metadata"]
+
+[[quest]]
+id = "pkcs11-signing-service"
+title = "A PKCS#11 Signing Service"
+track = "hw"
+kind = "quest"
+brief = "Make a Guild signing service that uses a key inside SoftHSM (or your security key's PIV) through PKCS#11, so the private key never leaves the token. Sign a document and verify it."
+skills = ["pkcs#11", "hsm"]
+
+[[quest]]
+id = "piv-certificate-on-key"
+title = "A PIV Certificate on Your Key"
+track = "hw"
+kind = "drill"
+brief = "Generate a key in your security key's PIV slot, issue a certificate for it from your lab CA, and use it for client certificate login to a Guild route. (Fallback: use SoftHSM as the token.)"
+skills = ["piv", "smart card"]
+
+[[quest]]
+id = "smart-card-login"
+title = "Smart Card Login"
+track = "hw"
+kind = "drill"
+brief = "Use a PIV certificate from your key or SoftHSM to log into a lab VM or the Guild admin panel, with the card required and removed to lock. Capture to confirm the private key never crosses the wire."
+skills = ["smart card", "certificate login"]
+
+[[quest]]
+id = "tpm-sealed-secrets"
+title = "TPM Sealed Secrets"
+track = "hw"
+kind = "quest"
+brief = "Seal a Guild service's key to your TPM (or swtpm) bound to PCR values so it only unseals in a known boot state. Change a PCR and show unsealing refused."
+skills = ["tpm", "sealing"]
+
+[[quest]]
+id = "measured-boot-concepts"
+title = "Measured Boot"
+track = "hw"
+kind = "drill"
+brief = "Read the PCRs on your lab VM after boot and explain what measured each value. Change the boot config and watch a PCR change, and connect this to sealing and attestation."
+skills = ["measured boot", "pcrs"]
+
+[[quest]]
+id = "esp32-device-identity"
+title = "A Device with an Identity"
+track = "hw"
+kind = "quest"
+brief = "Flash an ESP32 with a unique key and certificate and make it connect to your lab MQTT broker over mTLS, rejecting a device without a valid certificate. (Fallback: a container acting as the device.)"
+skills = ["iot", "device certificates"]
+
+[[quest]]
+id = "device-provisioning"
+title = "Device Provisioning"
+track = "hw"
+kind = "drill"
+brief = "Design a provisioning flow that gives each new device a unique identity and certificate at first boot without shipping a shared secret. Provision two devices and show they have distinct identities."
+skills = ["provisioning", "device identity"]
+
+[[quest]]
+id = "hardware-backed-ca-key"
+title = "A Hardware Backed CA Key"
+track = "hw"
+kind = "drill"
+brief = "Move your lab CA's signing key into SoftHSM or your security key so issuance uses the token and the key cannot be exported. Issue a certificate and confirm the key never left."
+skills = ["hsm", "ca security"]
+
+[[quest]]
+id = "oath-and-hardware-otp"
+title = "Hardware OTP"
+track = "hw"
+kind = "drill"
+brief = "Store Guild TOTP seeds on your security key's OATH applet and authenticate from it, and try a HOTP mode. Compare theft resistance with a phone authenticator."
+skills = ["oath", "hardware otp"]
+
+[[quest]]
+id = "key-attestation-for-enrollment"
+title = "Key Attestation at Enrollment"
+track = "hw"
+kind = "drill"
+brief = "At enrollment, verify a hardware key's attestation so the Guild app knows a credential is bound to a real device of an allowed type. Reject a software authenticator when policy requires hardware."
+skills = ["attestation", "enrollment policy"]
+
+[[quest]]
+id = "hardware-security-tradeoffs"
+title = "Hardware Security Tradeoffs"
+track = "hw"
+kind = "drill"
+brief = "Write a decision guide for when the Guild system needs a TPM, an HSM, a security key or a smart card, with cost, assurance and operational burden for each. Recommend one per use case."
+skills = ["hardware security", "decision"]
+
+[[quest]]
+id = "recovery-for-hardware-auth"
+title = "Recovery for Hardware Auth"
+track = "hw"
+kind = "drill"
+brief = "Design recovery for users and services that lose a hardware authenticator (second key, backup codes, re-provisioning) without weakening the system. Test losing a key and recovering."
+skills = ["recovery", "resilience"]
+
+[[quest]]
+id = "ssrf-to-metadata"
+title = "SSRF to Cloud Metadata"
+track = "attack"
+kind = "quest"
+brief = "Add a URL fetching feature to your vulnerable Guild copy and use it to reach a LocalStack metadata endpoint and an internal service in your lab. Fix it with an allowlist, DNS rebinding protection and blocking link local addresses, then retest."
+skills = ["ssrf", "metadata"]
+
+[[quest]]
+id = "dns-rebinding"
+title = "DNS Rebinding"
+track = "attack"
+kind = "drill"
+brief = "Show that an allowlist checked before the request can be beaten by a hostname that re-resolves to an internal IP, against your own lab fetcher. Fix it by resolving once and connecting to that address, and test the rebinding case."
+skills = ["dns rebinding", "ssrf"]
+
+[[quest]]
+id = "xxe"
+title = "XML External Entities"
+track = "attack"
+kind = "quest"
+brief = "Enable XXE in an XML endpoint of your vulnerable copy and read a lab file and make it reach an internal URL. Disable external entities and DTDs in the parser and keep the payload as a test."
+skills = ["xxe", "xml parsing"]
+
+[[quest]]
+id = "insecure-deserialization"
+title = "Insecure Deserialization"
+track = "attack"
+kind = "quest"
+brief = "Deserialize attacker controlled data into an object in your own lab service and reach code execution through a gadget. Switch to a safe data format with a schema and show the gadget inert."
+skills = ["deserialization", "gadgets"]
+
+[[quest]]
+id = "server-side-template-injection"
+title = "Template Injection"
+track = "attack"
+kind = "drill"
+brief = "Render user input through a server side template in your vulnerable copy and escalate from expression evaluation to running a lab command. Separate data from templates and confirm the payload is now inert."
+skills = ["ssti", "sandbox escape"]
+
+[[quest]]
+id = "request-smuggling-exploit"
+title = "Request Smuggling, Exploited"
+track = "attack"
+kind = "quest"
+brief = "In a lab chain of your proxy and server that disagree on framing, smuggle a request that poisons another user's response. Make both agree on framing and reject ambiguity, then rerun the attack."
+skills = ["request smuggling", "desync"]
+
+[[quest]]
+id = "cache-poisoning"
+title = "Web Cache Poisoning"
+track = "attack"
+kind = "drill"
+brief = "Poison your lab caching proxy by getting an unkeyed header reflected into a cached response served to others. Add the header to the cache key or stop reflecting it, and test."
+skills = ["cache poisoning", "unkeyed input"]
+
+[[quest]]
+id = "cache-deception"
+title = "Web Cache Deception"
+track = "attack"
+kind = "drill"
+brief = "Trick your lab cache into storing a victim's private page under a static looking URL, then read it. Fix the cache rules and path handling and confirm private pages are never cached."
+skills = ["cache deception", "caching rules"]
+
+[[quest]]
+id = "oauth-code-interception"
+title = "OAuth Code Interception"
+track = "attack"
+kind = "drill"
+brief = "Against your own lab OAuth client without PKCE, intercept and replay an authorization code. Add PKCE and exact redirect matching and show the stolen code useless."
+skills = ["oauth attacks", "pkce"]
+
+[[quest]]
+id = "oauth-csrf-state"
+title = "OAuth CSRF via Missing State"
+track = "attack"
+kind = "drill"
+brief = "Exploit a missing state parameter in your lab client to log a victim into the attacker's account (or the reverse). Restore state validation and confirm the attack blocked."
+skills = ["oauth csrf", "state"]
+
+[[quest]]
+id = "jwt-alg-confusion"
+title = "JWT Algorithm Confusion"
+track = "attack"
+kind = "quest"
+brief = "Against your own naive verifier, forge tokens with `alg=none` and with RS256 to HS256 confusion using the public key as the HMAC secret. Harden the verifier to a fixed algorithm and key, and keep both forgeries as tests."
+skills = ["jwt attacks", "algorithm confusion"]
+
+[[quest]]
+id = "jwt-kid-injection"
+title = "JWT kid and jku Abuse"
+track = "attack"
+kind = "drill"
+brief = "Abuse a verifier that trusts the token's own kid or jku to point at an attacker key or a path in your lab. Pin keys to a trusted set and reject external key references, then retest."
+skills = ["jwt", "key injection"]
+
+[[quest]]
+id = "graphql-introspection-abuse"
+title = "GraphQL Abuse"
+track = "attack"
+kind = "drill"
+brief = "Use introspection, aliasing and batching against your own GraphQL endpoint to map the schema and amplify a query into a denial of service. Add depth, cost and alias limits and lock down introspection in production."
+skills = ["graphql security", "dos"]
+
+[[quest]]
+id = "race-condition-double-spend"
+title = "A Race Condition Double Spend"
+track = "attack"
+kind = "quest"
+brief = "Exploit a time of check to time of use race in your lab's quest reward payout to claim a reward twice with concurrent requests. Fix it with a database constraint or atomic update and prove the race is closed."
+skills = ["race conditions", "toctou"]
+
+[[quest]]
+id = "idor-at-scale"
+title = "Mass IDOR"
+track = "attack"
+kind = "drill"
+brief = "Enumerate and extract many records through a broken object level check in your lab, including through a GraphQL node query and a bulk endpoint. Fix object level authorization everywhere and rerun the enumerator."
+skills = ["idor", "bola"]
+
+[[quest]]
+id = "mass-assignment-escalation"
+title = "Mass Assignment Escalation"
+track = "attack"
+kind = "drill"
+brief = "Escalate to admin in your lab by sending extra fields a careless handler binds, including nested objects. Bind to explicit allowlists per role and keep the payloads as tests."
+skills = ["mass assignment", "privilege escalation"]
+
+[[quest]]
+id = "nosql-injection"
+title = "NoSQL Injection"
+track = "attack"
+kind = "drill"
+brief = "Bypass a login in a lab service backed by a document store using operator injection in the query. Use typed queries and input validation and show the bypass fail."
+skills = ["nosql injection", "query operators"]
+
+[[quest]]
+id = "prototype-pollution-server"
+title = "Server Side Prototype Pollution"
+track = "attack"
+kind = "drill"
+brief = "Pollute an object prototype in a lab JavaScript service through a merge of attacker input and change the app's behavior. Fix the unsafe merge and freeze prototypes, then retest."
+skills = ["prototype pollution", "injection"]
+
+[[quest]]
+id = "ldap-injection-exploit"
+title = "LDAP Injection, Exploited"
+track = "attack"
+kind = "drill"
+brief = "Bypass authentication in your lab LDAP login with filter injection and extract directory data. Escape filters per RFC 4515 and use typed queries, keeping the payloads as tests."
+skills = ["ldap injection"]
+
+[[quest]]
+id = "timing-user-enum"
+title = "Timing Side Channels in Auth"
+track = "attack"
+kind = "drill"
+brief = "Enumerate valid usernames and guess a secret in your lab by measuring response time differences. Make the paths constant time and add random nothing comparisons, then measure again."
+skills = ["timing attacks", "side channels"]
+
+[[quest]]
+id = "http-parameter-pollution"
+title = "Parameter Pollution"
+track = "attack"
+kind = "drill"
+brief = "Send duplicate parameters to your lab app and a proxy that disagree on which wins, bypassing a check. Normalize parameter handling across the stack and test the duplicates."
+skills = ["parameter pollution", "parsing differentials"]
+
+[[quest]]
+id = "subdomain-takeover-lab"
+title = "Subdomain Takeover"
+track = "attack"
+kind = "drill"
+brief = "Reproduce a subdomain takeover in your lab by pointing a DNS record at an unclaimed backend and claiming it. Add a check that flags dangling DNS records and remove the record."
+skills = ["subdomain takeover", "dangling dns"]
+
+[[quest]]
+id = "password-spraying-defense-test"
+title = "Password Spraying"
+track = "attack"
+kind = "drill"
+brief = "Run a slow password spray across many lab accounts that evades naive per account limits, then detect and block it with per IP and global anomaly rules. Rerun and show it caught."
+skills = ["password spraying", "detection"]
+
+[[quest]]
+id = "session-puzzling"
+title = "Session and Token Mix Ups"
+track = "attack"
+kind = "drill"
+brief = "Find a flaw in your lab where a token or session from one context is accepted in another (an email verify token used to log in). Bind tokens to purpose and audience and test the misuse."
+skills = ["token confusion", "audience binding"]
+
+[[quest]]
+id = "burp-full-assessment"
+title = "A Full Assessment of Your Lab"
+track = "attack"
+kind = "dungeon"
+brief = "Run a structured web assessment of your own Guild app in the lab with Burp or ZAP: map, scan, and manually test auth, access control, injection and logic. Write a findings report with severity and fixes."
+skills = ["web assessment", "reporting"]
+
+[[quest]]
+id = "api-security-testing"
+title = "API Security Testing"
+track = "attack"
+kind = "drill"
+brief = "Test your Guild API against the OWASP API Security Top 10 in the lab (object and property level authorization, resource consumption, business logic) and fix each gap you find."
+skills = ["api security", "owasp api top 10"]
+
+[[quest]]
+id = "business-logic-flaws"
+title = "Business Logic Flaws"
+track = "attack"
+kind = "drill"
+brief = "Find logic flaws in the Guild app (negative quantities, skipped steps, replayed coupons, workflow bypasses) that no scanner catches, and fix each with an invariant and a test."
+skills = ["business logic", "invariants"]
+
+[[quest]]
+id = "secrets-and-info-leaks-hunt"
+title = "Hunting Info Leaks"
+track = "attack"
+kind = "drill"
+brief = "Hunt your lab deployment for leaks: verbose errors, debug endpoints, source maps, git folders, backup files, and secrets in responses or JS. Close each and add checks that fail the build on their return."
+skills = ["information disclosure", "exposure"]
+
+[[quest]]
+id = "c-attack-kit-automation"
+title = "The Attack Kit as a Suite"
+track = "attack"
+kind = "quest"
+brief = "Turn your attack kit into a suite that spins up the Guild app, runs every C rank attack, and asserts each is blocked, with a readable report. Run it in CI and on every release."
+skills = ["security regression", "automation"]
+
+[[quest]]
+id = "write-a-finding-report"
+title = "Write It Up Like a Pentester"
+track = "attack"
+kind = "drill"
+brief = "For three findings from your lab, write professional reports: summary, impact, reproduction steps, evidence, severity with CVSS, and remediation. These are the template for responsible disclosure later."
+skills = ["reporting", "cvss"]
+
+[[quest]]
+id = "sast-in-ci"
+title = "SAST in CI"
+track = "defense"
+kind = "quest"
+brief = "Add static analysis (Semgrep or CodeQL) to the Guild app's CI with rules for injection, auth and secrets, and triage every finding. Write a custom rule for one of your own anti patterns."
+skills = ["sast", "semgrep"]
+
+[[quest]]
+id = "dast-in-ci"
+title = "DAST in CI"
+track = "defense"
+kind = "drill"
+brief = "Run a ZAP baseline scan against a freshly deployed Guild app in CI and fail the pipeline on new high severity alerts. Tune out false positives with a config."
+skills = ["dast", "zap"]
+
+[[quest]]
+id = "fuzz-your-parsers-ci"
+title = "Continuous Fuzzing"
+track = "defense"
+kind = "quest"
+brief = "Set up coverage guided fuzzing for the Guild app's HTTP, JSON, protocol and crypto parsers, with a seed corpus, run in CI with a time budget. Fix every crash and keep the corpus."
+skills = ["fuzzing", "coverage guided"]
+
+[[quest]]
+id = "waf-rules"
+title = "A WAF You Understand"
+track = "defense"
+kind = "drill"
+brief = "Put ModSecurity with the OWASP Core Rule Set in front of the Guild app in your lab, tune out false positives, and show it blocking one real attack from your kit. Write why a WAF is defense in depth, not a fix."
+skills = ["waf", "modsecurity"]
+
+[[quest]]
+id = "secrets-management-program"
+title = "A Secrets Management Program"
+track = "defense"
+kind = "drill"
+brief = "Inventory every secret in the Guild system, move them all into Vault with rotation and access policies, and add detection for secrets in code, logs and images. Prove no secret is committed or logged."
+skills = ["secrets management", "vault"]
+
+[[quest]]
+id = "security-headers-and-csp-report"
+title = "CSP with Reporting"
+track = "defense"
+kind = "drill"
+brief = "Deploy a strict CSP for the Guild app in report only, collect violations to find gaps, then enforce it. Catch an injected inline script attempt in the reports."
+skills = ["csp", "reporting"]
+
+[[quest]]
+id = "rate-limiting-strategy"
+title = "A Rate Limiting Strategy"
+track = "defense"
+kind = "drill"
+brief = "Design layered rate limits for the Guild system (edge, per IP, per account, per endpoint, global) with the right response codes and headers, and test each layer. Document the limits."
+skills = ["rate limiting", "abuse prevention"]
+
+[[quest]]
+id = "audit-log-tamper-evident"
+title = "A Tamper Evident Audit Trail"
+track = "defense"
+kind = "quest"
+brief = "Harden the Guild audit log with hash chaining, append only storage, and periodic anchoring of the head hash, so tampering is detectable. Try to alter an old entry and show the chain break."
+skills = ["audit", "tamper evidence"]
+
+[[quest]]
+id = "detection-rules-first"
+title = "Detection Rules"
+track = "defense"
+kind = "quest"
+brief = "Write detection rules over the Guild app's logs for brute force, token theft, privilege escalation and data exfiltration patterns, and alert on them. Trigger each with your attack kit and confirm it fires."
+skills = ["detection", "alerting"]
+
+[[quest]]
+id = "honeytokens"
+title = "Honeytokens"
+track = "defense"
+kind = "drill"
+brief = "Plant honeytokens (a fake admin account, a decoy API key, a canary record) in your lab and alert the moment one is used. Trip one from the attack box and catch it."
+skills = ["honeytokens", "deception"]
+
+[[quest]]
+id = "dependency-and-image-scanning-program"
+title = "Supply Chain Scanning"
+track = "defense"
+kind = "drill"
+brief = "Scan the Guild app's dependencies and container images in CI, generate a Software Bill of Materials, and fail on new high severity issues. Pin and verify base images by digest."
+skills = ["sca", "sbom"]
+
+[[quest]]
+id = "secure-defaults-review"
+title = "Secure Defaults Review"
+track = "defense"
+kind = "drill"
+brief = "Review every configurable option in the Guild system and make the default the safe one (TLS required, auth on, debug off, least privilege). List what you changed and the risk each default now closes."
+skills = ["secure defaults", "hardening"]
+
+[[quest]]
+id = "container-runtime-hardening"
+title = "Container Runtime Hardening"
+track = "defense"
+kind = "drill"
+brief = "Harden the Guild app's containers: non root, read only root filesystem, dropped capabilities, seccomp, no new privileges, and resource limits. Verify with a scanner and a break attempt."
+skills = ["container hardening", "runtime"]
+
+[[quest]]
+id = "kubernetes-security-baseline"
+title = "A Kubernetes Security Baseline"
+track = "defense"
+kind = "drill"
+brief = "Apply Pod Security Standards, RBAC least privilege, NetworkPolicies and image policy to the Guild app's namespace, and scan with kube-bench and kubescape. Fix the top findings."
+skills = ["kubernetes security", "pod security"]
+
+[[quest]]
+id = "incident-response-plan"
+title = "An Incident Response Plan"
+track = "defense"
+kind = "quest"
+brief = "Write the Guild system's incident response plan (roles, severity levels, communication, evidence, containment, recovery) and run a tabletop for a credential leak. Capture the lessons."
+skills = ["incident response", "tabletop"]
+
+[[quest]]
+id = "forensics-readiness"
+title = "Forensics Readiness"
+track = "defense"
+kind = "drill"
+brief = "Make sure the Guild system keeps the logs and evidence you would need to investigate a breach (immutable logs, retention, time sync, request ids), and reconstruct a simulated incident from them."
+skills = ["forensics", "evidence"]
+
+[[quest]]
+id = "security-test-coverage"
+title = "Security Test Coverage"
+track = "defense"
+kind = "drill"
+brief = "Map the Guild system's security controls (auth, authz, crypto, input, output, rate limits) to automated tests and fill every gap so each control has a test that fails when it regresses."
+skills = ["test coverage", "controls"]
+
+[[quest]]
+id = "threat-model-update"
+title = "Keep the Threat Model Alive"
+track = "defense"
+kind = "drill"
+brief = "Update the Guild system's STRIDE threat model for everything added this rank (mesh, federation, realtime, hardware), and confirm each new threat has a mitigation or an accepted risk."
+skills = ["threat modeling", "maintenance"]
+
+[[quest]]
+id = "security-runbooks"
+title = "Security Runbooks"
+track = "defense"
+kind = "drill"
+brief = "Write runbooks for the Guild system's most likely security events (leaked key, compromised account, vulnerable dependency, active attack) and test two by injecting the condition."
+skills = ["runbooks", "response"]
+
+[[quest]]
+id = "purple-team-exercise"
+title = "A Purple Team Exercise"
+track = "defense"
+kind = "dungeon"
+brief = "Run a purple team exercise in your lab: execute attacks from your kit while watching whether your detections fire, and close every gap where an attack went unseen. Score detection coverage before and after."
+skills = ["purple team", "detection coverage"]
+
+[[quest]]
+id = "secure-sdlc"
+title = "A Secure Development Lifecycle"
+track = "defense"
+kind = "drill"
+brief = "Define the Guild project's secure development lifecycle: threat modeling, secure coding standards, review gates, the CI security suite, and release checks. Put it in the repo and follow it."
+skills = ["secure sdlc", "process"]
+
+[[quest]]
+id = "security-metrics"
+title = "Security Metrics"
+track = "defense"
+kind = "drill"
+brief = "Define metrics for the Guild system's security posture (time to patch, coverage of controls, detection coverage, secret exposure) and build a dashboard. Use it to pick the next thing to fix."
+skills = ["metrics", "posture"]
+
+[[quest]]
+id = "hardening-checklist"
+title = "A Hardening Checklist"
+track = "defense"
+kind = "drill"
+brief = "Write a one page hardening checklist for shipping a new Guild service and apply it to one, fixing everything it flags. It becomes the gate for future services."
+skills = ["hardening", "checklist"]
+
+[[quest]]
+id = "c-boss-hunters-stack"
+title = "BOSS: The Hunter's Stack"
+track = "defense"
+kind = "boss"
+brief = "Rebuild the Guild system on machinery you wrote: your own framework, reverse proxy and gateway; REST, GraphQL and gRPC APIs; realtime rooms and an authoritative mini game; PostgreSQL with replicas and caching; your own CA and mTLS between services; OIDC and SAML login with passkeys and hardware keys; an RBAC, ABAC and ReBAC authorization engine; Kerberos and a directory for enterprise identity; full observability on Kubernetes. A STRIDE model, detection rules and the complete attack kit all run in CI, and a purple team pass finds no undetected attack."
+skills = ["everything from C-Rank"]

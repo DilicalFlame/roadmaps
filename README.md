@@ -40,6 +40,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | The Python Programming Language | [roadmaps/python](roadmaps/python) | 890 quests, 14 tracks, 122 assessment questions |
 | Relational Databases: SQL, Engines and Beyond | [roadmaps/rdb](roadmaps/rdb) | 884 quests, 13 tracks, 122 assessment questions |
 | Non-Relational Databases: Documents, Keys, Graphs and Beyond | [roadmaps/nrdb](roadmaps/nrdb) | 889 quests, 13 tracks, 128 assessment questions |
+| Servers, Identity and Security: From Sockets to Zero Trust | [roadmaps/server](roadmaps/server) | 1737 quests, 20 tracks, 200 assessment questions |
 
 ## Quick start
 

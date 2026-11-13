@@ -1,0 +1,51 @@
+# The lab. Your services sit on the default network; attack targets go on the
+# internal network, which has no route out. Bring it up with `just up`.
+name: server-hunter
+
+networks:
+  default:
+  internal:
+    internal: true   # no route to the internet or your host network
+
+services:
+  guild-api:
+    build: ./services/guild-api
+    env_file: .env
+    ports:
+      - "${GUILD_API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    restart: on-failure
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  cache:
+    image: redis:7
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  # Deliberately vulnerable target for the attack track. On the isolated
+  # network only: it cannot reach the internet or your host. Reach it from an
+  # attack box you also place on the internal network. Started only with
+  # `just targets`.
+  juice-shop:
+    image: bkimminich/juice-shop
+    networks: [internal]
+    profiles: ["targets"]
+
+volumes:
+  db-data:
