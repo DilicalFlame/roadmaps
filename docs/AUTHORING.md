@@ -68,6 +68,7 @@ stretch = "Optional bonus objective."
 - **Order matters.** Quests appear in file order, and file order is the recommended path. Put the boss last in its rank.
 - **IDs are forever.** Hunter logs track progress by id. Renaming an id silently unchecks that quest for everyone.
 - **A brief is a spec, not a tutorial.** Say what to build and how to know it works. Do not explain how.
+- **Break only what you own.** Security quests may attack and exploit anything in the learner's own lab (their code, containers, VMs, local networks, devices), always ending in a fix and a regression test. Never anything the learner does not own.
 - **Size honestly.** A drill is under an hour for someone at that rank, a raid is weeks.
 - **Cover every track at every rank where it makes sense**, and make sure a learner placed at D in every track still has at least `quest_count` open quests ahead (about 450 or more when placed at C). `python3 system.py stats <id>` prints how many open quests remain for each uniform placement.
 
