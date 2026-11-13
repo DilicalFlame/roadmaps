@@ -1,0 +1,118 @@
+% Server roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+A server is a long running program that accepts requests from clients it does not trust, over a
+network, and must stay correct, fast and secure while doing it. This roadmap covers the whole of
+that craft: the wire and the protocols, the servers you build on them, the cryptography that
+protects them, and the identity and access systems that decide who may do what. You build it all
+in your own lab, and you attack everything you build.
+\end{pqWindow}
+
+\pqSection{The one rule}
+Everything in this roadmap is built and broken in \textbf{your own environment}. Attacking,
+exploiting and breaking anything you built or run locally (your code, your containers, your
+virtual machines, your lab networks and devices) is the point, and every attack quest ends in a
+fix and a regression test. Never touch a system, network, account or service you do not own.
+No exploit is for use against anyone else.
+
+\pqSection{Pick one language}
+This roadmap is language agnostic. Choose one main server language you are already comfortable in
+(Go, Rust, Python, JavaScript or TypeScript, C\#, Java, or another) and build everything in it.
+The briefs say what to build and how to know it works, never which syntax to use. A few quests
+touch C or C++ for memory safety work; use whatever you have. The language roadmaps in this series
+teach the languages themselves.
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{Containers}: Docker and Docker Compose. The lab runs as a Compose project on an
+        isolated, internal network so that attack targets cannot reach the internet or your home
+        network.
+  \item \textbf{Virtual machines}: a hypervisor such as VMware for the quests that need a full OS
+        (Linux servers, a Windows Server evaluation for Active Directory, OpenWrt for 802.1X).
+        Keep clean snapshots so you can reset a target.
+  \item \textbf{The wire}: {\ttfamily curl}, {\ttfamily dig}, {\ttfamily nc} (netcat),
+        {\ttfamily ss}, {\ttfamily tcpdump} and Wireshark, {\ttfamily nmap} (used only against your
+        own lab).
+  \item \textbf{Crypto and PKI}: {\ttfamily openssl}, {\ttfamily gpg}, {\ttfamily age}, and later
+        {\ttfamily step} (step-ca), Vault or OpenBao, and {\ttfamily mkcert} for convenience.
+  \item \textbf{Platforms}: a local Kubernetes (kind, k3s or minikube), {\ttfamily helm},
+        Prometheus, Grafana, Loki and an OpenTelemetry collector, Keycloak for an identity
+        provider, MinIO for object storage, and the data stores quests name (PostgreSQL, Redis,
+        Kafka, RabbitMQ).
+  \item \textbf{Security lab}: OWASP Juice Shop or DVWA as a first target, Burp Suite Community or
+        OWASP ZAP as an intercepting proxy, {\ttfamily sqlmap}, {\ttfamily hashcat}, a fuzzer for
+        your language, and {\ttfamily gitleaks} and a dependency scanner in CI.
+  \item \textbf{Hardware} (optional, each quest has a software fallback): a FIDO2 security key
+        (ideally one that also does PIV and OpenPGP), a smart card reader with a blank JavaCard,
+        an ESP32 board or two, and a router that runs OpenWrt. For a TPM, your PC's firmware TPM
+        or {\ttfamily swtpm} works; for an HSM, SoftHSM; for Active Directory, a Windows Server
+        evaluation or Samba AD.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item The relevant RFCs, read from the source: HTTP (9110 to 9114), TLS 1.3 (8446), QUIC (9000),
+        OAuth 2 (6749 and the Security BCP), OIDC Core, JWT (7519) and the JWT BCP (8725),
+        WebAuthn, and the cryptography RFCs (8439 for ChaCha20-Poly1305, 7748 and 8032 for the
+        curves).
+  \item \emph{High Performance Browser Networking} by Ilya Grigorik, free online, for the network
+        and protocol tracks.
+  \item \emph{Designing Data-Intensive Applications} by Martin Kleppmann, for the data and
+        distributed systems tracks.
+  \item \emph{Serious Cryptography} by Jean-Philippe Aumasson and \emph{Real-World Cryptography}
+        by David Wong, for the crypto track; the Cryptopals challenges for the break-your-own
+        quests.
+  \item \emph{The Web Application Hacker's Handbook} and the OWASP Testing Guide, Cheat Sheets and
+        Top Ten, for the attack and defense tracks.
+  \item \emph{Site Reliability Engineering} (the Google SRE books, free online), for the operations
+        track; the Zanzibar paper for authorization; the Raft paper for consensus.
+  \item Vendor and project documentation for everything you run: read it, it is usually better than
+        any book for the current version.
+\end{itemize}
+
+\pqSection{Your lab}
+Every quest lives in one lab repository. The roadmap folder contains a guide
+({\ttfamily roadmaps/server/WORKSPACE.md}) and a starter template
+({\ttfamily roadmaps/server/workspace}). In short:
+
+\begin{itemize}
+  \item A Docker Compose project on an {\ttfamily internal} network holds your servers and the
+        targets you attack, so nothing in the lab can reach out.
+  \item \textbf{The Guild app} is the thread through the whole roadmap: a hunter guild registry
+        that starts as a single JSON API and grows, rank by rank, into a multi service system with
+        its own framework, certificate authority, identity provider, policy engine and attack kit.
+        Each quest extends what the last one built.
+  \item \textbf{The attack kit} ({\ttfamily lab/attacks/}) collects every attack you write as a
+        script that runs against your own servers and asserts the flaw is blocked. It runs in CI,
+        so a regression fails the build.
+  \item A task runner (a Makefile or justfile) gives you {\ttfamily up}, {\ttfamily down},
+        {\ttfamily run}, {\ttfamily test}, {\ttfamily seed} and {\ttfamily attack}. Every step you
+        repeat goes through it.
+\end{itemize}
+
+\pqSection{The path}
+Each rank repeats one loop across its tracks: \textbf{build} a server feature, \textbf{protect}
+it with authentication, authorization and cryptography, \textbf{attack} it in your lab,
+\textbf{fix and harden} what you broke, and \textbf{run} it with real operations. By the end you
+will have built your own HTTP stack, certificate authority, identity provider and authorization
+system, broken each of them, and made them stand up again.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
