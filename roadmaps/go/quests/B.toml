@@ -1,11 +1,1474 @@
-# B-Rank: TODO theme
-# Level of this rank: Internals, systems, projects of days. Quests and dungeons, a few raids.
-# List quests in the recommended order. Keep the boss block last.
+# B-Rank: Under the Runtime
+# File order is the recommended path. The boss is last.
 
 [[quest]]
-id = "b-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "read-the-scheduler"
+title = "The Scheduler Model"
+track = "runtime"
+kind = "drill"
+brief = "Write a program that shows G, M and P at work: run it with `GODEBUG=schedtrace=1000,scheddetail=1` while goroutines block on syscalls, channels and CPU, and explain each line you see."
+skills = ["GMP", "schedtrace"]
+
+[[quest]]
+id = "preemption-demo"
+title = "Preemption"
+track = "runtime"
+kind = "drill"
+brief = "Show that a tight loop without function calls no longer starves other goroutines since asynchronous preemption, and find the Go version where that changed."
+skills = ["preemption"]
+
+[[quest]]
+id = "escape-analysis-deep"
+title = "Escape Analysis in Depth"
+track = "runtime"
+kind = "drill"
+brief = "Make ten small functions where values escape for different reasons (interfaces, closures, slices of unknown size, returned pointers) and fix the ones that can be fixed."
+skills = ["escape analysis"]
+
+[[quest]]
+id = "interface-internals"
+title = "Interface Internals"
+track = "runtime"
+kind = "drill"
+brief = "Inspect the two words of an interface value with `unsafe`, show the itab pointer for two types, and measure the cost of a dynamic call against a direct one."
+skills = ["iface", "itab"]
+
+[[quest]]
+id = "map-internals"
+title = "Map Internals"
+track = "runtime"
+kind = "drill"
+brief = "Read the runtime map implementation for your Go version (Swiss tables since 1.24) and write a summary with a diagram of groups, control bytes and growth."
+skills = ["maps", "runtime source"]
+
+[[quest]]
+id = "channel-internals"
+title = "Channel Internals"
+track = "runtime"
+kind = "drill"
+brief = "Read `runtime/chan.go` and draw what `hchan` looks like during a blocked send, a buffered send and a close. Verify one claim with a program."
+skills = ["channels", "runtime source"]
+
+[[quest]]
+id = "gc-pacer-study"
+title = "The GC Pacer"
+track = "runtime"
+kind = "quest"
+brief = "Write a program with a steady live heap and a configurable allocation rate, record `gctrace` and `runtime/metrics`, and explain the pacer's decisions under three GOGC settings."
+skills = ["GC", "runtime/metrics"]
+
+[[quest]]
+id = "runtime-metrics-dashboard"
+title = "Runtime Metrics"
+track = "runtime"
+kind = "quest"
+brief = "Export every `runtime/metrics` sample of a server to Prometheus and build a dashboard of GC pauses, scheduler latency and heap."
+skills = ["runtime/metrics"]
+
+[[quest]]
+id = "cgo-wrap-library"
+title = "Wrap a C Library"
+track = "runtime"
+kind = "quest"
+brief = "Wrap a real C library (zlib, sqlite or libyaml) with cgo, manage C memory correctly, and pass the race detector and `GODEBUG=cgocheck=1`."
+skills = ["cgo"]
+
+[[quest]]
+id = "go-assembly-intro"
+title = "Go Assembly"
+track = "runtime"
+kind = "quest"
+brief = "Write a function in Go assembly for amd64 or arm64 (a sum or dot product), call it from Go with a pure Go fallback, and test both."
+skills = ["Plan 9 assembly"]
+
+[[quest]]
+id = "linkname-and-internals"
+title = "Reading the Linker"
+track = "runtime"
+kind = "quest"
+brief = "Inspect a binary with `go tool nm`, `go tool objdump` and `go version -m`, find where your functions live, and explain the size of a hello world."
+skills = ["linker", "objdump"]
+
+[[quest]]
+id = "unsafe-arena"
+title = "An Arena Allocator"
+track = "runtime"
+kind = "quest"
+brief = "Build a typed arena allocator for a parse tree with `unsafe`, and measure GC time saved. Document every unsafe rule you rely on."
+skills = ["unsafe", "arenas"]
+
+[[quest]]
+id = "reflection-dependency-injector"
+title = "Dependency Injector"
+track = "runtime"
+kind = "dungeon"
+brief = "Build a reflection based dependency injection container with constructors, scopes, cycle detection and clear errors, then decide honestly if you would use it."
+skills = ["reflect"]
+
+[[quest]]
+id = "plugin-system-wasm"
+title = "Plugin System"
+track = "runtime"
+kind = "dungeon"
+brief = "Load user plugins compiled to WebAssembly into a Go host with a Wasm runtime, with a host API, memory limits and timeouts."
+skills = ["Wasm", "plugins"]
+
+[[quest]]
+id = "memory-model"
+title = "The Memory Model"
+track = "conc"
+kind = "drill"
+brief = "Write three programs whose behavior is undefined under the Go memory model (unsynchronized flags, double checked init, publication without a barrier) and fix each with the right primitive."
+skills = ["memory model"]
+
+[[quest]]
+id = "atomic-value-config"
+title = "Hot Config Reload"
+track = "conc"
+kind = "drill"
+brief = "Swap a config struct atomically with `atomic.Pointer[Config]` while thousands of goroutines read it, and reload it on SIGHUP."
+skills = ["atomic.Pointer"]
+
+[[quest]]
+id = "lock-contention"
+title = "Lock Contention"
+track = "conc"
+kind = "drill"
+brief = "Find lock contention in a server with the mutex profile and block profile, then reduce it by sharding the lock."
+skills = ["mutex profile", "sharding"]
+
+[[quest]]
+id = "false-sharing"
+title = "False Sharing"
+track = "conc"
+kind = "drill"
+brief = "Show false sharing between counters updated by different goroutines, and fix it with padding to the cache line size. Benchmark both."
+skills = ["cache lines"]
+
+[[quest]]
+id = "context-afterfunc"
+title = "context.AfterFunc"
+track = "conc"
+kind = "drill"
+brief = "Use `context.AfterFunc` and `context.WithCancelCause` to stop a blocking read and report why it was cancelled."
+skills = ["context"]
+
+[[quest]]
+id = "lock-free-stack"
+title = "Lock Free Stack"
+track = "conc"
+kind = "quest"
+brief = "Implement a Treiber stack with `atomic.Pointer` and compare it with a mutex stack under contention. Explain why Go's GC removes the ABA problem here."
+skills = ["lock-free"]
+
+[[quest]]
+id = "sharded-map"
+title = "Sharded Map"
+track = "conc"
+kind = "quest"
+brief = "Build a generic concurrent map with N shards, compare it with `sync.Map` and a single mutex map under read heavy and write heavy loads."
+skills = ["sharding", "sync.Map"]
+
+[[quest]]
+id = "actor-system"
+title = "Actors"
+track = "conc"
+kind = "quest"
+brief = "Build a small actor library with mailboxes, supervision and restart strategies, and use it for a bank simulation."
+skills = ["actors", "supervision"]
+
+[[quest]]
+id = "bounded-work-queue"
+title = "Durable Work Queue"
+track = "conc"
+kind = "quest"
+brief = "Build a work queue with priorities, retries, visibility timeouts and persistence to disk, processed by a pool of workers."
+skills = ["queues", "durability"]
+
+[[quest]]
+id = "structured-concurrency"
+title = "Structured Concurrency"
+track = "conc"
+kind = "quest"
+brief = "Design a package where every goroutine belongs to a scope that waits for it and propagates its errors and panics, and port your crawler to it."
+skills = ["structured concurrency"]
+
+[[quest]]
+id = "leaky-bucket-limiter"
+title = "Distributed Rate Limiter"
+track = "conc"
+kind = "quest"
+brief = "Build a rate limiter that works across several processes with a shared Redis store using a sliding window, and test its accuracy."
+skills = ["rate limiting", "Redis"]
+
+[[quest]]
+id = "stm-library"
+title = "Software Transactional Memory"
+track = "conc"
+kind = "dungeon"
+brief = "Implement a small STM with versioned variables, retries and `atomically` blocks, and use it to solve the dining philosophers."
+skills = ["STM"]
+
+[[quest]]
+id = "concurrent-btree"
+title = "Concurrent B-Tree"
+track = "conc"
+kind = "dungeon"
+brief = "Build an in memory B-tree that supports concurrent readers and writers with latch crabbing, tested with the race detector and a model checker."
+skills = ["B-tree", "latching"]
+
+[[quest]]
+id = "goroutine-runtime-sim"
+title = "A Scheduler Simulator"
+track = "conc"
+kind = "raid"
+brief = "Write a simulator of a work stealing scheduler with Ps, local run queues, a global queue and network polling, and compare policies on synthetic workloads."
+skills = ["scheduling", "simulation"]
+
+[[quest]]
+id = "deterministic-tests"
+title = "Deterministic Concurrency Tests"
+track = "conc"
+kind = "dungeon"
+brief = "Build a test harness that runs concurrent code under a controlled scheduler with recorded seeds, so a failing interleaving can be replayed."
+skills = ["testing", "determinism"]
+
+[[quest]]
+id = "tcp-keepalive-nodelay"
+title = "Socket Options"
+track = "net"
+kind = "drill"
+brief = "Tune `TCP_NODELAY`, keepalives and buffer sizes through `net.Dialer`, `net.ListenConfig` and `syscall.RawConn`, and measure the effect on small messages."
+skills = ["socket options"]
+
+[[quest]]
+id = "happy-eyeballs"
+title = "Dual Stack"
+track = "net"
+kind = "drill"
+brief = "Show `net.Dialer` falling back between IPv6 and IPv4, and configure `FallbackDelay`. Test with an IPv6 only local listener."
+skills = ["IPv6", "Happy Eyeballs"]
+
+[[quest]]
+id = "mtls"
+title = "Mutual TLS"
+track = "net"
+kind = "drill"
+brief = "Require client certificates on a server, issue them from your local CA, and authorize clients by certificate subject."
+skills = ["mTLS"]
+
+[[quest]]
+id = "packet-capture-read"
+title = "Reading pcap Files"
+track = "net"
+kind = "drill"
+brief = "Parse a pcap file of your own traffic by hand and print Ethernet, IP and TCP headers for each packet."
+skills = ["pcap", "packet parsing"]
+
+[[quest]]
+id = "http1-server-scratch"
+title = "HTTP/1.1 Server from Scratch"
+track = "net"
+kind = "dungeon"
+brief = "Implement an HTTP/1.1 server on raw TCP with keep alive, chunked encoding, pipelining limits and timeouts, and test it with curl and a load tester."
+skills = ["HTTP/1.1"]
+
+[[quest]]
+id = "dns-server"
+title = "Authoritative DNS Server"
+track = "net"
+kind = "dungeon"
+brief = "Serve a zone file over UDP and TCP with A, AAAA, CNAME, MX and NS records, and query it with dig."
+skills = ["DNS"]
+
+[[quest]]
+id = "reverse-proxy"
+title = "Reverse Proxy"
+track = "net"
+kind = "quest"
+brief = "Build a reverse proxy on `httputil.ReverseProxy` with path routing, header rewriting, health checks and retries, and compare with your own from scratch version."
+skills = ["reverse proxy"]
+
+[[quest]]
+id = "udp-reliable"
+title = "Reliable UDP"
+track = "net"
+kind = "dungeon"
+brief = "Build reliable, ordered delivery over UDP with sequence numbers, acknowledgements, retransmission and a sliding window. Test it with induced packet loss."
+skills = ["reliability", "UDP"]
+
+[[quest]]
+id = "tun-device"
+title = "User Space Networking"
+track = "net"
+kind = "quest"
+brief = "Create a TUN device on Linux, read IP packets from it, answer ICMP echo yourself, and log every packet."
+skills = ["TUN", "ICMP"]
+
+[[quest]]
+id = "ssh-server-local"
+title = "SSH Server"
+track = "net"
+kind = "quest"
+brief = "Build an SSH server with `x/crypto/ssh` that accepts your keys and offers a custom shell, for your own machine only."
+skills = ["SSH"]
+
+[[quest]]
+id = "http2-frames"
+title = "HTTP/2 Frames"
+track = "net"
+kind = "quest"
+brief = "Parse HTTP/2 frames from a cleartext h2c connection and print streams, headers (with HPACK) and data."
+skills = ["HTTP/2", "HPACK"]
+
+[[quest]]
+id = "nat-traversal-lab"
+title = "Peer to Peer Lab"
+track = "net"
+kind = "quest"
+brief = "Connect two peers behind NATs you control in containers with UDP hole punching through a rendezvous server."
+skills = ["NAT traversal"]
+
+[[quest]]
+id = "vpn-tunnel"
+title = "VPN Tunnel"
+track = "net"
+kind = "dungeon"
+brief = "Build a point to point VPN between two Linux machines or VMs you own: TUN devices, an encrypted UDP transport with authenticated keys, and routes."
+skills = ["VPN", "cryptography"]
+
+[[quest]]
+id = "bittorrent-client"
+title = "BitTorrent Client"
+track = "net"
+kind = "dungeon"
+brief = "Download a legal torrent: parse metainfo, talk to the tracker, run the peer wire protocol with piece verification and parallel peers."
+skills = ["P2P protocols"]
+
+[[quest]]
+id = "tcp-stack-userspace"
+title = "User Space TCP"
+track = "net"
+kind = "raid"
+brief = "Implement a minimal TCP stack over a TUN device: handshake, sequence numbers, retransmission, flow control and close, enough to serve HTTP to curl."
+skills = ["TCP internals"]
+
+[[quest]]
+id = "http-server-timeouts"
+title = "Server Timeouts"
+track = "web"
+kind = "drill"
+brief = "Set `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout` and `IdleTimeout`, then attack your own server with slow clients and show each timeout working."
+skills = ["timeouts", "slowloris"]
+
+[[quest]]
+id = "http-transport-tuning"
+title = "Transport Tuning"
+track = "web"
+kind = "drill"
+brief = "Tune `http.Transport` for many requests to one host (idle connections, HTTP/2) and show the effect on latency and sockets."
+skills = ["http.Transport"]
+
+[[quest]]
+id = "csrf-protection"
+title = "CSRF"
+track = "web"
+kind = "drill"
+brief = "Exploit a CSRF bug in your own todo app from a page on another origin, then fix it with tokens and `SameSite` cookies, and add a regression test."
+skills = ["CSRF"]
+
+[[quest]]
+id = "xss-lab"
+title = "XSS"
+track = "web"
+kind = "drill"
+brief = "Break your own app with an XSS payload by bypassing `html/template` with `template.HTML`, then fix it and add a Content Security Policy."
+skills = ["XSS", "CSP"]
+
+[[quest]]
+id = "request-smuggling-awareness"
+title = "Body Limits"
+track = "web"
+kind = "drill"
+brief = "Protect handlers with `http.MaxBytesReader`, limit header sizes, and test what happens on oversized requests."
+skills = ["limits"]
+
+[[quest]]
+id = "grpc-service"
+title = "gRPC Service"
+track = "web"
+kind = "quest"
+brief = "Define a protobuf service with unary and streaming RPCs, implement server and client, and add deadlines, metadata and status codes."
+skills = ["gRPC", "protobuf"]
+
+[[quest]]
+id = "grpc-interceptors"
+title = "gRPC Middleware"
+track = "web"
+kind = "quest"
+brief = "Add auth, logging, metrics and panic recovery interceptors to your gRPC service, plus health checks and reflection."
+skills = ["interceptors"]
+
+[[quest]]
+id = "grpc-gateway"
+title = "gRPC and JSON"
+track = "web"
+kind = "quest"
+brief = "Serve the same service as gRPC and JSON over HTTP with gateway annotations or Connect, from one binary."
+skills = ["gRPC gateway"]
+
+[[quest]]
+id = "oauth-login"
+title = "OAuth Login"
+track = "web"
+kind = "quest"
+brief = "Add \"log in with\" using OAuth 2.0 authorization code with PKCE against a local identity provider in a container."
+skills = ["OAuth 2.0", "PKCE"]
+
+[[quest]]
+id = "graphql-server"
+title = "GraphQL API"
+track = "web"
+kind = "quest"
+brief = "Build a GraphQL API with schema first code generation, dataloaders to avoid N+1 queries, and query depth limits."
+skills = ["GraphQL"]
+
+[[quest]]
+id = "api-versioning"
+title = "API Evolution"
+track = "web"
+kind = "quest"
+brief = "Evolve an API through three versions without breaking old clients, with deprecation headers and contract tests per version."
+skills = ["API versioning"]
+
+[[quest]]
+id = "webhooks"
+title = "Webhooks"
+track = "web"
+kind = "quest"
+brief = "Deliver signed webhooks with retries, backoff and a delivery log, and verify signatures on a receiver."
+skills = ["webhooks", "HMAC"]
+
+[[quest]]
+id = "multi-tenant-api"
+title = "Multi Tenant API"
+track = "web"
+kind = "quest"
+brief = "Add tenants to an API with row level isolation, per tenant rate limits and tests proving one tenant cannot see another's data."
+skills = ["multi-tenancy"]
+
+[[quest]]
+id = "htmx-app"
+title = "Hypermedia App"
+track = "web"
+kind = "quest"
+brief = "Build an interactive app with server rendered fragments and htmx, with no JavaScript framework, and test the fragments."
+skills = ["hypermedia"]
+
+[[quest]]
+id = "realtime-collab"
+title = "Realtime Collaboration"
+track = "web"
+kind = "dungeon"
+brief = "Build a collaborative checklist editor with WebSockets, presence, and conflict resolution with a simple CRDT."
+skills = ["CRDT", "WebSockets"]
+
+[[quest]]
+id = "api-gateway"
+title = "API Gateway"
+track = "web"
+kind = "dungeon"
+brief = "Build an API gateway with routing from config, auth, rate limiting, request transformation, caching and metrics, with hot reload."
+skills = ["gateways"]
+
+[[quest]]
+id = "static-site-generator"
+title = "Static Site Generator"
+track = "web"
+kind = "dungeon"
+brief = "Build a static site generator with Markdown, front matter, templates, taxonomies, a dev server with live reload and incremental builds."
+skills = ["static sites"]
+
+[[quest]]
+id = "web-shop"
+title = "Web Shop"
+track = "web"
+kind = "raid"
+brief = "Build a complete web shop: catalog, cart, checkout with a fake payment provider, orders, admin UI, emails through a local mail catcher, and full test coverage."
+skills = ["full stack"]
+
+[[quest]]
+id = "sql-isolation-levels"
+title = "Isolation Levels"
+track = "data"
+kind = "drill"
+brief = "Reproduce a lost update and a write skew in Postgres under READ COMMITTED from Go, then fix them with SERIALIZABLE and retries or row locks."
+skills = ["isolation levels"]
+
+[[quest]]
+id = "sql-batch-insert"
+title = "Bulk Loading"
+track = "data"
+kind = "drill"
+brief = "Load a million rows into Postgres with single inserts, batched inserts and COPY, and compare the times."
+skills = ["bulk insert", "COPY"]
+
+[[quest]]
+id = "listen-notify"
+title = "LISTEN and NOTIFY"
+track = "data"
+kind = "drill"
+brief = "Push database changes to Go with Postgres LISTEN and NOTIFY and fan them out to WebSocket clients."
+skills = ["Postgres", "notifications"]
+
+[[quest]]
+id = "mmap-files"
+title = "Memory Mapped Files"
+track = "data"
+kind = "drill"
+brief = "Read a large file with `mmap` through `syscall` or `x/exp/mmap` and compare with buffered reads."
+skills = ["mmap"]
+
+[[quest]]
+id = "fsync-durability"
+title = "Durability"
+track = "data"
+kind = "drill"
+brief = "Show what can be lost without `fsync`, then write a file and its directory entry durably, and measure the cost."
+skills = ["fsync"]
+
+[[quest]]
+id = "protobuf-wire"
+title = "Protobuf Wire Format"
+track = "data"
+kind = "quest"
+brief = "Encode and decode the protobuf wire format by hand for a small schema, and check against the official library."
+skills = ["protobuf", "varints"]
+
+[[quest]]
+id = "lsm-memtable-sstable"
+title = "SSTables"
+track = "data"
+kind = "dungeon"
+brief = "Build sorted string tables with a block index and Bloom filter, and a memtable that flushes to them."
+skills = ["SSTable", "LSM"]
+
+[[quest]]
+id = "bitcask-store"
+title = "Bitcask"
+track = "data"
+kind = "quest"
+brief = "Rebuild your append only KV store as Bitcask: hint files, merging and a CRC per record, with crash tests."
+skills = ["Bitcask"]
+
+[[quest]]
+id = "b-plus-tree-disk"
+title = "Disk B+ Tree"
+track = "data"
+kind = "dungeon"
+brief = "Build a B+ tree index on fixed size pages in a file with a page cache, supporting inserts, deletes and range scans."
+skills = ["B+ tree", "paging"]
+
+[[quest]]
+id = "write-ahead-log"
+title = "Write Ahead Log"
+track = "data"
+kind = "dungeon"
+brief = "Build a WAL with segments, checksums, group commit and recovery, and test it by killing the process at random points."
+skills = ["WAL", "recovery"]
+
+[[quest]]
+id = "columnar-file"
+title = "Columnar Files"
+track = "data"
+kind = "quest"
+brief = "Write and read a simple columnar format with per column compression and min max statistics, and query it faster than CSV."
+skills = ["columnar storage"]
+
+[[quest]]
+id = "change-data-capture"
+title = "Change Data Capture"
+track = "data"
+kind = "quest"
+brief = "Stream changes from Postgres logical replication into Go and apply them to a search index."
+skills = ["CDC", "replication"]
+
+[[quest]]
+id = "time-series-store"
+title = "Time Series Store"
+track = "data"
+kind = "quest"
+brief = "Store metrics with delta of delta timestamps and XOR compressed floats, and query ranges with downsampling."
+skills = ["time series", "compression"]
+
+[[quest]]
+id = "sql-query-engine"
+title = "SQL Query Engine"
+track = "data"
+kind = "dungeon"
+brief = "Build a query engine over CSV files with a SQL parser, a logical plan, filters, projections, joins and GROUP BY."
+skills = ["query engines"]
+
+[[quest]]
+id = "redis-compatible-server"
+title = "Redis Compatible Server"
+track = "data"
+kind = "dungeon"
+brief = "Implement a server that speaks RESP with strings, lists, hashes, expiry and persistence, and passes tests with a real Redis client."
+skills = ["RESP", "servers"]
+
+[[quest]]
+id = "full-text-search"
+title = "Full Text Search"
+track = "data"
+kind = "dungeon"
+brief = "Build a search engine with tokenization, stemming, an inverted index on disk, BM25 ranking and phrase queries."
+skills = ["search", "BM25"]
+
+[[quest]]
+id = "k8s-client-go"
+title = "client-go"
+track = "cloud"
+kind = "drill"
+brief = "List pods, watch events and patch a deployment from Go with client-go against a local cluster."
+skills = ["client-go"]
+
+[[quest]]
+id = "k8s-informers"
+title = "Informers"
+track = "cloud"
+kind = "drill"
+brief = "Cache cluster objects with a shared informer and react to changes, and explain the difference from polling."
+skills = ["informers"]
+
+[[quest]]
+id = "leader-election"
+title = "Leader Election"
+track = "cloud"
+kind = "drill"
+brief = "Run three replicas that elect a leader with Kubernetes leases, and show failover when the leader pod dies."
+skills = ["leader election"]
+
+[[quest]]
+id = "container-image-size"
+title = "Image Hygiene"
+track = "cloud"
+kind = "drill"
+brief = "Build minimal images with distroless or scratch, non root users, read only file systems and SBOMs, and scan them."
+skills = ["containers", "security"]
+
+[[quest]]
+id = "k8s-controller"
+title = "Kubernetes Controller"
+track = "cloud"
+kind = "dungeon"
+brief = "Write a controller with controller-runtime that manages a ConfigMap from a custom resource, with reconcile loops, status and tests with envtest."
+skills = ["controllers", "CRDs"]
+
+[[quest]]
+id = "admission-webhook"
+title = "Admission Webhook"
+track = "cloud"
+kind = "quest"
+brief = "Write a validating and mutating admission webhook that enforces labels and resource limits, served with TLS in your cluster."
+skills = ["admission webhooks"]
+
+[[quest]]
+id = "kubectl-plugin"
+title = "kubectl Plugin"
+track = "cloud"
+kind = "quest"
+brief = "Write a kubectl plugin that summarizes the health of a namespace, using client-go and your terminal dashboard skills."
+skills = ["kubectl", "CLI"]
+
+[[quest]]
+id = "raft-paper-part1"
+title = "Raft 1: Leader Election"
+track = "cloud"
+kind = "quest"
+brief = "Implement Raft leader election over in memory RPC with randomized timeouts and a test harness that partitions nodes."
+skills = ["Raft", "consensus"]
+
+[[quest]]
+id = "raft-paper-part2"
+title = "Raft 2: Log Replication"
+track = "cloud"
+kind = "dungeon"
+brief = "Add log replication and commitment to your Raft, with tests for leader changes and lagging followers."
+skills = ["Raft"]
+
+[[quest]]
+id = "distributed-lock"
+title = "Distributed Locks"
+track = "cloud"
+kind = "quest"
+brief = "Implement a lease based lock on etcd, show what goes wrong with clock pauses, and add fencing tokens."
+skills = ["distributed locks"]
+
+[[quest]]
+id = "event-bus-nats"
+title = "Event Driven Service"
+track = "cloud"
+kind = "quest"
+brief = "Build services that communicate through events on NATS JetStream with at least once delivery and idempotent consumers."
+skills = ["event-driven", "idempotency"]
+
+[[quest]]
+id = "saga-orchestration"
+title = "Sagas"
+track = "cloud"
+kind = "quest"
+brief = "Coordinate an order across three services with a saga and compensating actions, and inject failures at every step."
+skills = ["sagas"]
+
+[[quest]]
+id = "otel-collector-pipeline"
+title = "Observability Pipeline"
+track = "cloud"
+kind = "quest"
+brief = "Send logs, metrics and traces from your services through an OpenTelemetry collector and correlate them by trace ID."
+skills = ["OpenTelemetry"]
+
+[[quest]]
+id = "service-discovery"
+title = "Service Discovery"
+track = "cloud"
+kind = "dungeon"
+brief = "Build a service registry with health checks, TTL leases and client side load balancing, used by your C-Rank services."
+skills = ["discovery", "load balancing"]
+
+[[quest]]
+id = "container-basics"
+title = "A Container from Scratch"
+track = "cloud"
+kind = "raid"
+brief = "Run a process in new Linux namespaces with a pivoted root file system, cgroup limits and a veth network, in Go."
+skills = ["namespaces", "cgroups"]
+
+[[quest]]
+id = "suffix-array"
+title = "Suffix Array"
+track = "dsa"
+kind = "drill"
+brief = "Build a suffix array with prefix doubling and use it to find the longest repeated substring of a book."
+skills = ["suffix arrays"]
+
+[[quest]]
+id = "segment-tree"
+title = "Segment Tree"
+track = "dsa"
+kind = "drill"
+brief = "Implement a segment tree with range sum queries and point updates, and test it against brute force."
+skills = ["segment tree"]
+
+[[quest]]
+id = "fenwick-tree"
+title = "Fenwick Tree"
+track = "dsa"
+kind = "drill"
+brief = "Implement a binary indexed tree for prefix sums and use it to count inversions."
+skills = ["Fenwick tree"]
+
+[[quest]]
+id = "hyperloglog"
+title = "HyperLogLog"
+track = "dsa"
+kind = "drill"
+brief = "Estimate distinct counts of a large stream with HyperLogLog and compare with the exact count at several sizes."
+skills = ["HyperLogLog"]
+
+[[quest]]
+id = "count-min-sketch"
+title = "Count Min Sketch"
+track = "dsa"
+kind = "drill"
+brief = "Find heavy hitters in a stream of log lines with a count min sketch and a heap."
+skills = ["sketches"]
+
+[[quest]]
+id = "red-black-tree"
+title = "Red Black Tree"
+track = "dsa"
+kind = "quest"
+brief = "Implement a generic left leaning red black tree with deletion, and verify invariants after every operation in a fuzz test."
+skills = ["red-black tree"]
+
+[[quest]]
+id = "radix-tree-router"
+title = "Radix Tree Router"
+track = "dsa"
+kind = "quest"
+brief = "Build an HTTP router on a compressed radix tree with parameters and wildcards, and benchmark it against ServeMux."
+skills = ["radix tree"]
+
+[[quest]]
+id = "persistent-vector"
+title = "Persistent Vector"
+track = "dsa"
+kind = "quest"
+brief = "Implement an immutable vector with structural sharing (a 32 way trie) and benchmark updates against copying."
+skills = ["persistent data structures"]
+
+[[quest]]
+id = "interval-tree"
+title = "Interval Tree"
+track = "dsa"
+kind = "quest"
+brief = "Implement an augmented interval tree and use it to find all meetings overlapping a time range in a calendar."
+skills = ["interval tree"]
+
+[[quest]]
+id = "lru-variants"
+title = "Cache Policies"
+track = "dsa"
+kind = "quest"
+brief = "Implement LFU, ARC or S3-FIFO next to your LRU, and compare hit rates on a real access trace."
+skills = ["cache eviction"]
+
+[[quest]]
+id = "rate-of-change-graph"
+title = "Max Flow"
+track = "dsa"
+kind = "quest"
+brief = "Implement Edmonds Karp or Dinic max flow and solve a bipartite matching problem with it."
+skills = ["max flow"]
+
+[[quest]]
+id = "compression-lz77"
+title = "LZ77 Compression"
+track = "dsa"
+kind = "quest"
+brief = "Implement LZ77 with a sliding window and hash chains, combine it with your Huffman coder, and compare with `compress/flate`."
+skills = ["LZ77"]
+
+[[quest]]
+id = "merkle-tree"
+title = "Merkle Tree"
+track = "dsa"
+kind = "quest"
+brief = "Build a Merkle tree with inclusion proofs and use it to sync two directories by exchanging only differing subtrees."
+skills = ["Merkle trees"]
+
+[[quest]]
+id = "crdt-library"
+title = "CRDT Library"
+track = "dsa"
+kind = "dungeon"
+brief = "Implement G-Counter, PN-Counter, OR-Set and an LWW map with merge, and property test convergence under random message orders."
+skills = ["CRDT"]
+
+[[quest]]
+id = "geospatial-index"
+title = "Geospatial Index"
+track = "dsa"
+kind = "dungeon"
+brief = "Build an R-tree or geohash index for points of interest with radius and bounding box queries."
+skills = ["R-tree", "geohash"]
+
+[[quest]]
+id = "syscalls-direct"
+title = "Direct Syscalls"
+track = "cli"
+kind = "drill"
+brief = "Call `stat`, `getpid` and `uname` through `golang.org/x/sys/unix` and compare with the `os` package."
+skills = ["x/sys/unix"]
+
+[[quest]]
+id = "inotify-watcher"
+title = "inotify"
+track = "cli"
+kind = "drill"
+brief = "Replace your polling watcher with inotify on Linux (or fsnotify across systems) and handle editors that save by rename."
+skills = ["inotify", "fsnotify"]
+
+[[quest]]
+id = "pty-handling"
+title = "Pseudo Terminals"
+track = "cli"
+kind = "drill"
+brief = "Run an interactive program inside a pty from Go and record the session, like `script`."
+skills = ["pty"]
+
+[[quest]]
+id = "daemon-systemd"
+title = "A systemd Service"
+track = "cli"
+kind = "drill"
+brief = "Run a Go daemon under systemd with socket activation, journald logging and `sd_notify` readiness."
+skills = ["systemd"]
+
+[[quest]]
+id = "shell-job-control"
+title = "Job Control"
+track = "cli"
+kind = "quest"
+brief = "Add background jobs, `fg`, `bg`, `jobs` and Ctrl-Z handling to your shell with process groups and signals."
+skills = ["job control"]
+
+[[quest]]
+id = "git-internals-reader"
+title = "Git Object Reader"
+track = "cli"
+kind = "quest"
+brief = "Read a Git repository with no libraries: loose objects, packfiles and refs, and print the log of a branch."
+skills = ["Git internals", "zlib"]
+
+[[quest]]
+id = "tui-framework"
+title = "TUI Framework"
+track = "cli"
+kind = "dungeon"
+brief = "Build a small Elm style terminal UI framework with a model, update and view loop, and write a file manager on top."
+skills = ["TUI"]
+
+[[quest]]
+id = "process-supervisor"
+title = "Process Supervisor"
+track = "cli"
+kind = "quest"
+brief = "Build a supervisor that runs several programs from config, restarts them with backoff, rotates their logs and exposes status over a Unix socket."
+skills = ["supervision", "Unix sockets"]
+
+[[quest]]
+id = "fuse-filesystem"
+title = "FUSE File System"
+track = "cli"
+kind = "dungeon"
+brief = "Mount a FUSE file system that exposes a JSON document or your KV store as directories and files."
+skills = ["FUSE"]
+
+[[quest]]
+id = "sync-tool"
+title = "Directory Sync"
+track = "cli"
+kind = "dungeon"
+brief = "Build an rsync style tool with rolling checksums that transfers only changed blocks over SSH or TCP."
+skills = ["rsync algorithm"]
+
+[[quest]]
+id = "terminal-multiplexer"
+title = "Terminal Multiplexer"
+track = "cli"
+kind = "dungeon"
+brief = "Build a terminal multiplexer with panes, a status bar, detach and reattach over a Unix socket."
+skills = ["ptys", "TUI"]
+
+[[quest]]
+id = "package-manager"
+title = "Package Manager"
+track = "cli"
+kind = "dungeon"
+brief = "Build a package manager for your own tools with a manifest, version constraints, a lock file, a local registry and checksum verification."
+skills = ["dependency resolution"]
+
+[[quest]]
+id = "git-clone-tool"
+title = "Write a Git"
+track = "cli"
+kind = "dungeon"
+brief = "Implement `init`, `add`, `commit`, `log` and `checkout` that produce objects compatible with real Git."
+skills = ["Git internals"]
+
+[[quest]]
+id = "go-ssa"
+title = "SSA"
+track = "langs"
+kind = "drill"
+brief = "Build the SSA form of a function with `x/tools/go/ssa` and print it, then look at the compiler's own SSA with `GOSSAFUNC`."
+skills = ["SSA"]
+
+[[quest]]
+id = "analyzer-facts"
+title = "Analyzer Facts"
+track = "langs"
+kind = "drill"
+brief = "Write an analyzer that uses facts to track functions that return a closable resource across packages."
+skills = ["go/analysis", "facts"]
+
+[[quest]]
+id = "gopls-features"
+title = "gopls in Depth"
+track = "langs"
+kind = "drill"
+brief = "Use gopls rename, find references, call hierarchy and inlay hints on a large project, and read its logs to see what it does."
+skills = ["gopls"]
+
+[[quest]]
+id = "bytecode-vm"
+title = "Bytecode VM"
+track = "langs"
+kind = "dungeon"
+brief = "Compile your C-Rank language to bytecode and run it on a stack VM, with a disassembler and a benchmark against the tree walker."
+skills = ["bytecode", "VMs"]
+
+[[quest]]
+id = "type-checker"
+title = "Type Checker"
+track = "langs"
+kind = "dungeon"
+brief = "Add static types with inference for let bindings and functions to your language, with clear error messages."
+skills = ["type checking"]
+
+[[quest]]
+id = "refactoring-tool"
+title = "Refactoring Tool"
+track = "langs"
+kind = "quest"
+brief = "Write a tool that moves a function to another package and updates every caller, using go/types and preserving comments."
+skills = ["refactoring", "go/types"]
+
+[[quest]]
+id = "protobuf-compiler-plugin"
+title = "protoc Plugin"
+track = "langs"
+kind = "quest"
+brief = "Write a protoc plugin in Go that generates typed clients or validators from your service definitions."
+skills = ["protoc", "codegen"]
+
+[[quest]]
+id = "sql-parser"
+title = "SQL Parser"
+track = "langs"
+kind = "quest"
+brief = "Write a SQL parser for SELECT with joins, subqueries and expressions, producing an AST with positions."
+skills = ["SQL", "parsing"]
+
+[[quest]]
+id = "language-server"
+title = "Language Server"
+track = "langs"
+kind = "dungeon"
+brief = "Implement an LSP server for your language with diagnostics, hover and go to definition, used from your editor."
+skills = ["LSP"]
+
+[[quest]]
+id = "wasm-target"
+title = "Go to WebAssembly"
+track = "langs"
+kind = "quest"
+brief = "Compile a Go library to WebAssembly with `GOOS=js` and `GOOS=wasip1`, call it from a browser page and from a Wasm runtime."
+skills = ["Wasm"]
+
+[[quest]]
+id = "doc-generator"
+title = "Documentation Generator"
+track = "langs"
+kind = "quest"
+brief = "Generate a static documentation site for a module from go/doc, with cross links and examples."
+skills = ["go/doc"]
+
+[[quest]]
+id = "formatter"
+title = "Code Formatter"
+track = "langs"
+kind = "quest"
+brief = "Write a formatter for your own language that is idempotent, keeps comments and is fuzz tested for stability."
+skills = ["formatting"]
+
+[[quest]]
+id = "monkey-style-compiler"
+title = "A Compiler to Assembly"
+track = "langs"
+kind = "dungeon"
+brief = "Compile a small typed language to x86-64 or arm64 assembly, assemble it, and run programs with recursion and arrays."
+skills = ["compilers", "codegen"]
+
+[[quest]]
+id = "build-system"
+title = "Build System"
+track = "langs"
+kind = "dungeon"
+brief = "Build a build tool with content hashed actions, a cache, parallel execution and a dependency graph from config files."
+skills = ["build systems"]
+
+[[quest]]
+id = "module-proxy-protocol"
+title = "The Proxy Protocol"
+track = "tooling"
+kind = "drill"
+brief = "Fetch a module through the GOPROXY protocol by hand with curl (`/@v/list`, `.info`, `.mod`, `.zip`) and verify it against sum.golang.org."
+skills = ["GOPROXY protocol"]
+
+[[quest]]
+id = "minimal-version-selection"
+title = "Minimal Version Selection"
+track = "tooling"
+kind = "drill"
+brief = "Build a dependency graph of four modules by hand and predict the selected versions, then confirm with `go list -m all`."
+skills = ["MVS"]
+
+[[quest]]
+id = "retract-versions"
+title = "Retracting Versions"
+track = "tooling"
+kind = "drill"
+brief = "Publish a bad version of your module, retract it in go.mod, and show `go get` skipping it."
+skills = ["retract"]
+
+[[quest]]
+id = "deprecation"
+title = "Deprecation"
+track = "tooling"
+kind = "drill"
+brief = "Deprecate a function and a whole module with `// Deprecated:` comments and see editors and staticcheck flag them."
+skills = ["deprecation"]
+
+[[quest]]
+id = "module-proxy"
+title = "A Module Proxy"
+track = "tooling"
+kind = "quest"
+brief = "Build a caching GOPROXY server that serves modules from upstream and from a local directory, and point your builds at it."
+skills = ["GOPROXY"]
+
+[[quest]]
+id = "sbom-and-signing"
+title = "Supply Chain"
+track = "tooling"
+kind = "quest"
+brief = "Generate an SBOM for a binary, sign releases with Sigstore or minisign, and verify them in an install script."
+skills = ["SBOM", "signing"]
+
+[[quest]]
+id = "api-compat-check"
+title = "API Compatibility"
+track = "tooling"
+kind = "quest"
+brief = "Use `gorelease` or `apidiff` to detect breaking changes between two versions of your library, and run it in CI."
+skills = ["API compatibility"]
+
+[[quest]]
+id = "build-matrix"
+title = "Build Matrix"
+track = "tooling"
+kind = "quest"
+brief = "Build and test a project across three Go versions, cgo on and off, and race on and off in CI with caching."
+skills = ["CI matrix"]
+
+[[quest]]
+id = "dev-container"
+title = "Reproducible Dev Environment"
+track = "tooling"
+kind = "quest"
+brief = "Make your workspace reproducible with a dev container or Nix shell that pins Go and tools."
+skills = ["dev environments"]
+
+[[quest]]
+id = "monorepo-tooling"
+title = "Monorepo Tooling"
+track = "tooling"
+kind = "dungeon"
+brief = "Write a tool that finds the packages affected by a git diff in a multi module repo and runs only their tests."
+skills = ["monorepos", "go list"]
+
+[[quest]]
+id = "fuzz-structured"
+title = "Structured Fuzzing"
+track = "testing"
+kind = "drill"
+brief = "Fuzz a function that takes a struct by decoding the fuzzer's bytes into it, and fuzz a round trip property."
+skills = ["fuzzing"]
+
+[[quest]]
+id = "differential-testing"
+title = "Differential Testing"
+track = "testing"
+kind = "drill"
+brief = "Compare your JSON parser with `encoding/json` on millions of generated inputs and investigate every difference."
+skills = ["differential testing"]
+
+[[quest]]
+id = "test-coverage-gaps"
+title = "Coverage Gaps"
+track = "testing"
+kind = "drill"
+brief = "Find code with coverage but no assertions by deleting lines and checking whether tests fail, on one of your projects."
+skills = ["test quality"]
+
+[[quest]]
+id = "benchmark-pitfalls"
+title = "Benchmark Pitfalls"
+track = "testing"
+kind = "drill"
+brief = "Write benchmarks that the compiler optimizes away, that measure setup, and that suffer from timer noise, then fix each one."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "model-based-testing"
+title = "Model Based Testing"
+track = "testing"
+kind = "quest"
+brief = "Test your B+ tree or KV store against a simple map model with random operation sequences and shrinking of failures."
+skills = ["model-based testing"]
+
+[[quest]]
+id = "chaos-tests"
+title = "Fault Injection"
+track = "testing"
+kind = "quest"
+brief = "Inject disk errors, slow networks and process kills into your KV store tests with wrappers and toxiproxy, and fix what breaks."
+skills = ["fault injection"]
+
+[[quest]]
+id = "load-test-ci"
+title = "Performance Regression Tests"
+track = "testing"
+kind = "quest"
+brief = "Run a short load test in CI against a service and fail the build when p99 latency regresses."
+skills = ["performance testing"]
+
+[[quest]]
+id = "test-data-builders"
+title = "Test Data Builders"
+track = "testing"
+kind = "quest"
+brief = "Introduce builders and factories for test data in a big test suite and remove duplicated setup."
+skills = ["test design"]
+
+[[quest]]
+id = "linearizability-check"
+title = "Linearizability"
+track = "testing"
+kind = "quest"
+brief = "Record histories of concurrent operations against your KV store and check them for linearizability with Porcupine or your own checker."
+skills = ["linearizability"]
+
+[[quest]]
+id = "test-framework"
+title = "Your Own Test Runner"
+track = "testing"
+kind = "dungeon"
+brief = "Build a test runner on top of `go test -json` that shows a live summary, retries flaky tests, and reports the slowest ones."
+skills = ["go test -json"]
+
+[[quest]]
+id = "generics-limits"
+title = "Limits of Generics"
+track = "types"
+kind = "drill"
+brief = "Find five things Go generics cannot express (methods with type parameters, specialization, and more) and write the idiomatic workaround for each."
+skills = ["generics"]
+
+[[quest]]
+id = "generic-performance"
+title = "Generic Performance"
+track = "types"
+kind = "drill"
+brief = "Benchmark a generic function against hand specialized versions and an interface version, and read about GC shape stenciling."
+skills = ["GC shapes", "dictionaries"]
+
+[[quest]]
+id = "interface-design-review"
+title = "API Review"
+track = "types"
+kind = "drill"
+brief = "Review the public API of one of your libraries with the Go API guidelines and code review comments, and fix ten issues."
+skills = ["API design"]
+
+[[quest]]
+id = "generic-functional-lib"
+title = "Generic Streams"
+track = "types"
+kind = "quest"
+brief = "Build a lazy stream library over iterators with map, filter, group by, windowing and parallel stages, and measure its overhead."
+skills = ["iterators", "generics"]
+
+[[quest]]
+id = "type-safe-sql-builder"
+title = "Type Safe Query Builder"
+track = "types"
+kind = "quest"
+brief = "Build a query builder where columns carry their Go type, so comparing a string column with an int fails to compile."
+skills = ["generics", "API design"]
+
+[[quest]]
+id = "options-validation-gen"
+title = "Generated Options"
+track = "types"
+kind = "quest"
+brief = "Generate functional options and validation code from struct definitions with go/types, removing boilerplate from three packages."
+skills = ["codegen"]
+
+[[quest]]
+id = "pluggable-storage"
+title = "Pluggable Storage"
+track = "types"
+kind = "quest"
+brief = "Design a storage interface used by a real application with memory, file and S3 compatible backends, with the contract tests from C-Rank."
+skills = ["interfaces", "backends"]
+
+[[quest]]
+id = "error-taxonomy"
+title = "Error Taxonomy"
+track = "types"
+kind = "quest"
+brief = "Design error types for a service that carry codes, retryability and user messages across HTTP and gRPC boundaries."
+skills = ["error design"]
+
+[[quest]]
+id = "generic-dataframe"
+title = "Generic DataFrame"
+track = "types"
+kind = "dungeon"
+brief = "Build a typed columnar dataframe library with filter, group by, joins and aggregation, using generics where they help and not where they hurt."
+skills = ["generics", "data"]
+
+[[quest]]
+id = "event-sourcing-framework"
+title = "Event Sourcing Library"
+track = "types"
+kind = "quest"
+brief = "Turn your C-Rank ledger into a reusable library for aggregates, commands, events and projections."
+skills = ["event sourcing"]
+
+[[quest]]
+id = "middleware-typed"
+title = "Typed Middleware"
+track = "types"
+kind = "quest"
+brief = "Design an HTTP handler signature that returns errors and typed responses, with adapters to `http.Handler`, and port an app to it."
+skills = ["API design"]
+
+[[quest]]
+id = "gc-pressure"
+title = "GC Pressure"
+track = "perf"
+kind = "drill"
+brief = "Reduce GC work in a service by turning pointer heavy structures into pointer free ones, measured with `gctrace`."
+skills = ["GC", "pointers"]
+
+[[quest]]
+id = "cpu-cache-layout"
+title = "Data Layout"
+track = "perf"
+kind = "drill"
+brief = "Compare array of structs and struct of arrays for a particle simulation and explain the result with cache behavior."
+skills = ["data-oriented design"]
+
+[[quest]]
+id = "simd-via-assembly"
+title = "Vectorized Loops"
+track = "perf"
+kind = "drill"
+brief = "Find where the compiler did not vectorize a hot loop and write the assembly version, or try the new `simd` package if your Go version has it."
+skills = ["SIMD"]
+
+[[quest]]
+id = "profiling-blocking"
+title = "Off CPU Time"
+track = "perf"
+kind = "drill"
+brief = "Find where a service spends time waiting with the block profile and goroutine profile, not just CPU."
+skills = ["block profile"]
+
+[[quest]]
+id = "fast-json"
+title = "Fast JSON"
+track = "perf"
+kind = "quest"
+brief = "Write a specialized JSON encoder for one struct type and beat `encoding/json` by 5x, then compare with `encoding/json/v2` if available."
+skills = ["serialization"]
+
+[[quest]]
+id = "zero-alloc-parser"
+title = "Zero Allocation Parser"
+track = "perf"
+kind = "quest"
+brief = "Rewrite your log parser to make zero allocations per line, verified with `testing.AllocsPerRun`."
+skills = ["allocations"]
+
+[[quest]]
+id = "1brc"
+title = "One Billion Rows"
+track = "perf"
+kind = "quest"
+brief = "Aggregate min, mean and max per station from a billion line temperature file as fast as possible, documenting each optimization."
+skills = ["optimization"]
+
+[[quest]]
+id = "flamegraph-tool"
+title = "Flame Graphs"
+track = "perf"
+kind = "quest"
+brief = "Generate flame graphs from pprof data yourself and use differential flame graphs to explain a regression."
+skills = ["flame graphs"]
+
+[[quest]]
+id = "continuous-profiling"
+title = "Continuous Profiling"
+track = "perf"
+kind = "quest"
+brief = "Collect profiles from a running service on a schedule, store them, and compare profiles across deployments."
+skills = ["continuous profiling"]
+
+[[quest]]
+id = "server-tuning"
+title = "Tune a Server"
+track = "perf"
+kind = "quest"
+brief = "Take your C-Rank boss under load and improve throughput by 2x using profiles, traces and benchmarks only."
+skills = ["performance engineering"]
+
+[[quest]]
+id = "perf-lab"
+title = "Performance Lab"
+track = "perf"
+kind = "dungeon"
+brief = "Build a benchmark harness that runs workloads on isolated CPUs with stable settings, collects hardware counters with perf, and reports noise."
+skills = ["benchmarking methodology"]
+
+[[quest]]
+id = "large-codebase-reading"
+title = "Read a Large Codebase"
+track = "core"
+kind = "quest"
+brief = "Read the source of a well known Go project (Caddy, Hugo or Prometheus), map its packages and main flows, and write a guide."
+skills = ["code reading"]
+
+[[quest]]
+id = "refactor-legacy"
+title = "Refactor Legacy Go"
+track = "core"
+kind = "quest"
+brief = "Take an old project with globals, init side effects and no tests, add characterization tests, and refactor it into testable packages."
+skills = ["refactoring"]
+
+[[quest]]
+id = "code-review-practice"
+title = "Code Review"
+track = "core"
+kind = "quest"
+brief = "Review five real open source pull requests in Go projects and write the comments you would leave, checked against what maintainers said."
+skills = ["code review"]
+
+[[quest]]
+id = "go-spec-reading"
+title = "Read the Spec"
+track = "core"
+kind = "drill"
+brief = "Read the Go specification sections on assignability, method sets and conversions, and write ten test programs that confirm surprising rules."
+skills = ["Go spec"]
+
+[[quest]]
+id = "select-semantics-spec"
+title = "Spec Corners"
+track = "core"
+kind = "drill"
+brief = "Write programs for spec corners: evaluation order of select cases, defer with method values, and shift counts on untyped constants."
+skills = ["Go spec"]
+
+[[quest]]
+id = "go-by-design"
+title = "A Library by Design"
+track = "core"
+kind = "dungeon"
+brief = "Design and publish a library with a small API, docs, examples, benchmarks, fuzz tests and a v1 compatibility promise, and get feedback from another Go programmer."
+skills = ["library design"]
+
+[[quest]]
+id = "b-boss-object-store"
+title = "BOSS: The Vault Gate"
+track = "core"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from B-Rank."
+brief = "Build `vault`, an S3 compatible object store: a storage engine with a write ahead log and content addressed chunks, an HTTP API that real S3 clients accept, multipart uploads, signed requests, replication between three nodes with Raft for metadata, a gRPC admin API, Prometheus metrics, pprof driven performance work, fault injection tests and a container deployment on a local Kubernetes cluster managed by your own controller."
 skills = ["everything from B-Rank"]
