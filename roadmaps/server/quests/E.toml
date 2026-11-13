@@ -1,0 +1,1721 @@
+# E rank: First Contact. File order is the recommended path, boss last.
+
+[[quest]]
+id = "pick-your-server-language"
+title = "Pick Your Server Language"
+track = "http"
+kind = "drill"
+brief = "Choose one main language for this roadmap, install its toolchain and a package manager, and run a program that prints the current time. Write one paragraph in your notes on why you chose it."
+skills = ["toolchain", "setup"]
+
+[[quest]]
+id = "build-the-lab-folder"
+title = "Build the Lab Folder"
+track = "ops"
+kind = "drill"
+brief = "Create a `lab/` git repository with folders for servers, attacks, notes and certificates, a README, and a `.gitignore` that keeps keys and secrets out. Every later quest lives here."
+skills = ["git", "project layout"]
+
+[[quest]]
+id = "ip-addresses-and-ports"
+title = "IP Addresses and Ports"
+track = "net"
+kind = "drill"
+brief = "List every IP address of your machine with `ip addr` or `ipconfig`, and every listening port with `ss -tlnp` or `netstat -ano`. For three listening ports, write which program owns each and why."
+skills = ["ip", "ports"]
+
+[[quest]]
+id = "loopback-versus-all-interfaces"
+title = "Loopback Versus All Interfaces"
+track = "net"
+kind = "drill"
+brief = "Start `python3 -m http.server` bound to 127.0.0.1, then to 0.0.0.0. From a second device or VM, show which one you can reach and which you cannot, and write down why binding matters for security."
+skills = ["bind address", "loopback"]
+
+[[quest]]
+id = "netcat-conversation"
+title = "A Conversation with netcat"
+track = "net"
+kind = "drill"
+brief = "Open a listener with `nc -l` in one terminal and connect to it from another. Send lines both ways, then close one side and observe what the other side sees."
+skills = ["netcat", "tcp"]
+
+[[quest]]
+id = "watch-the-handshake"
+title = "Watch the Handshake"
+track = "net"
+kind = "drill"
+brief = "Capture a single `curl http://example.com` with Wireshark or `tcpdump`. Identify the SYN, SYN-ACK and ACK, the HTTP request, the response and the FIN packets, and annotate a screenshot."
+skills = ["tcpdump", "tcp handshake"]
+
+[[quest]]
+id = "dns-with-dig"
+title = "DNS with dig"
+track = "net"
+kind = "drill"
+brief = "Use `dig` or `nslookup` to look up A, AAAA, MX, TXT, NS and CNAME records for three domains. Run `dig +trace` once and write down each server the query passed through."
+skills = ["dns", "dig"]
+
+[[quest]]
+id = "hosts-file-override"
+title = "The hosts File Override"
+track = "net"
+kind = "drill"
+brief = "Add an entry to your hosts file that points `guild.lab` at 127.0.0.1 and serve a page there. Remove it and explain what changed in name resolution order."
+skills = ["hosts file", "resolution"]
+
+[[quest]]
+id = "http-by-hand"
+title = "HTTP by Hand"
+track = "http"
+kind = "drill"
+brief = "Connect to a web server with `nc` or `telnet` on port 80 and type a valid HTTP/1.1 GET request by hand, including the Host header. Get a 200, then a 404, then a 400 by sending a malformed request."
+skills = ["http/1.1", "request line"]
+
+[[quest]]
+id = "curl-verbose-anatomy"
+title = "curl Verbose Anatomy"
+track = "http"
+kind = "drill"
+brief = "Run `curl -v` against three sites and label every line of output: DNS, connect, TLS, request headers, response status, response headers, body. Repeat with `-I` and `-L` and note the differences."
+skills = ["curl", "headers"]
+
+[[quest]]
+id = "url-anatomy"
+title = "URL Anatomy"
+track = "http"
+kind = "drill"
+brief = "Write a function that splits a URL into scheme, userinfo, host, port, path, query and fragment, and test it on 15 tricky URLs including IPv6 hosts and percent encoding. Compare with your language's standard URL parser."
+skills = ["urls", "parsing"]
+
+[[quest]]
+id = "status-code-zoo"
+title = "The Status Code Zoo"
+track = "http"
+kind = "drill"
+brief = "Make a table of 20 HTTP status codes with when a server should send each. Use `curl` against httpbin (run it in your lab with Docker) to trigger every one of them."
+skills = ["status codes"]
+
+[[quest]]
+id = "methods-and-idempotency"
+title = "Methods and Idempotency"
+track = "http"
+kind = "drill"
+brief = "For GET, HEAD, POST, PUT, PATCH, DELETE and OPTIONS, state whether each is safe and whether it is idempotent, with one sentence of why. Send each to httpbin and record the echo."
+skills = ["http methods", "idempotency"]
+
+[[quest]]
+id = "tcp-echo-server"
+title = "TCP Echo Server"
+track = "net"
+kind = "drill"
+brief = "Write a TCP server in your language that echoes every line a client sends. Test it with `nc` and confirm it survives a client disconnecting mid line."
+skills = ["sockets", "tcp server"]
+
+[[quest]]
+id = "tcp-echo-client"
+title = "TCP Echo Client"
+track = "net"
+kind = "drill"
+brief = "Write a client that connects to your echo server, sends 100 lines, and checks every echo matches. Print the round trip time of each line and the average."
+skills = ["sockets", "tcp client"]
+
+[[quest]]
+id = "udp-echo"
+title = "UDP Echo"
+track = "net"
+kind = "drill"
+brief = "Write a UDP echo server and client. Send 1000 datagrams through `tc netem` loss on loopback (or a lossy VM link) and count how many come back. Note what TCP would have done instead."
+skills = ["udp", "datagrams"]
+
+[[quest]]
+id = "port-already-in-use"
+title = "Port Already in Use"
+track = "net"
+kind = "drill"
+brief = "Start your echo server twice on the same port and read the error. Kill the first, restart immediately, and find out why `SO_REUSEADDR` matters for restarts."
+skills = ["bind errors", "so_reuseaddr"]
+
+[[quest]]
+id = "first-http-server-from-sockets"
+title = "First HTTP Server from Sockets"
+track = "http"
+kind = "quest"
+brief = "Grow your TCP echo server into an HTTP/1.1 server that reads the request line and headers, and returns a fixed HTML page with a correct Content-Length. Browsers and `curl` must both load it. This is your HTTP server; later quests extend it."
+skills = ["http server", "sockets"]
+
+[[quest]]
+id = "serve-static-files"
+title = "Serve Static Files"
+track = "http"
+kind = "drill"
+brief = "Make your HTTP server serve files from a `public/` folder, returning 404 for missing files. Load a page with CSS and an image in a browser."
+skills = ["static files"]
+
+[[quest]]
+id = "mime-types"
+title = "MIME Types"
+track = "http"
+kind = "drill"
+brief = "Add a Content-Type for HTML, CSS, JS, PNG, JPEG, SVG, JSON and plain text to your HTTP server, falling back to `application/octet-stream`. Check each in the browser network tab."
+skills = ["content-type"]
+
+[[quest]]
+id = "query-string-parsing"
+title = "Query String Parsing"
+track = "http"
+kind = "drill"
+brief = "Parse query strings in your HTTP server, including repeated keys, empty values and percent encoding, and add a `/echo` route that returns them as JSON. Test with 10 crafted URLs."
+skills = ["query strings", "percent encoding"]
+
+[[quest]]
+id = "html-form-post"
+title = "HTML Form POST"
+track = "http"
+kind = "drill"
+brief = "Serve an HTML form and handle its POST in your HTTP server by reading exactly Content-Length bytes and decoding `application/x-www-form-urlencoded`. Reply with what was submitted."
+skills = ["forms", "request body"]
+
+[[quest]]
+id = "redirects"
+title = "Redirects"
+track = "http"
+kind = "drill"
+brief = "Add 301, 302, 303, 307 and 308 redirect routes to your HTTP server. Show with `curl -L` and a browser how each treats a POST that follows it."
+skills = ["redirects"]
+
+[[quest]]
+id = "request-logging"
+title = "Request Logging"
+track = "http"
+kind = "drill"
+brief = "Log one line per request in your HTTP server: time, client address, method, path, status, bytes and duration in milliseconds. Match the format of an nginx access log."
+skills = ["access logs"]
+
+[[quest]]
+id = "one-thread-per-connection"
+title = "One Thread per Connection"
+track = "perf"
+kind = "drill"
+brief = "Show that your HTTP server blocks while one slow client keeps a connection open. Then handle each connection in its own thread (or task) and prove a second client is served immediately."
+skills = ["threads", "blocking io"]
+
+[[quest]]
+id = "measure-with-a-load-tool"
+title = "Measure with a Load Tool"
+track = "perf"
+kind = "drill"
+brief = "Point `hey`, `wrk` or `ab` at your HTTP server for 30 seconds. Record requests per second, p50 and p99 latency, and errors, before and after your threading change."
+skills = ["load testing", "latency"]
+
+[[quest]]
+id = "latency-percentiles"
+title = "Latency Percentiles"
+track = "perf"
+kind = "drill"
+brief = "Write a function that takes a list of request durations and returns mean, p50, p90, p99 and max. Show with a skewed sample why the mean hides the slow requests."
+skills = ["percentiles", "tail latency"]
+
+[[quest]]
+id = "framework-hello"
+title = "Framework Hello"
+track = "http"
+kind = "drill"
+brief = "Build the same three routes your HTTP server has in the most common web framework for your language (Express, FastAPI, Go net/http, axum, ASP.NET, Spring). List what the framework did for you that you wrote by hand."
+skills = ["web framework"]
+
+[[quest]]
+id = "path-parameters"
+title = "Path Parameters"
+track = "http"
+kind = "drill"
+brief = "In your framework app, add `/hunters/{id}` and `/hunters/{id}/quests/{qid}` routes that return the parameters as JSON, and return 404 for anything that does not match."
+skills = ["routing", "path params"]
+
+[[quest]]
+id = "json-request-response"
+title = "JSON In, JSON Out"
+track = "api"
+kind = "drill"
+brief = "Add a POST route that accepts a JSON body, validates two required fields, and returns 201 with the created object or 400 with a JSON error. Test both with `curl`."
+skills = ["json", "validation"]
+
+[[quest]]
+id = "rest-resources"
+title = "Resources, Not Actions"
+track = "api"
+kind = "drill"
+brief = "Rewrite ten action style endpoints (like `/getHunter`, `/deleteQuest`) as REST resources with methods. Write the before and after table with the status code each returns."
+skills = ["rest", "resources"]
+
+[[quest]]
+id = "in-memory-crud"
+title = "In Memory CRUD"
+track = "api"
+kind = "quest"
+brief = "Build a CRUD API for hunters (name, rank, guild) stored in memory: list, get, create, update, delete. Use correct methods and status codes, and prove each with a `curl` script."
+skills = ["crud", "rest"]
+
+[[quest]]
+id = "httpie-or-postman-collection"
+title = "A Request Collection"
+track = "api"
+kind = "drill"
+brief = "Save every request to your CRUD API as a collection in Postman, Bruno, or an `.http` file, with variables for the base URL. Run the whole collection in one go."
+skills = ["api tooling"]
+
+[[quest]]
+id = "read-an-openapi-spec"
+title = "Read an OpenAPI Spec"
+track = "api"
+kind = "drill"
+brief = "Open the OpenAPI document of a public API (the Petstore sample is fine) in Swagger UI. List its paths, one schema, its security schemes, and send one request from the UI."
+skills = ["openapi"]
+
+[[quest]]
+id = "content-negotiation-first-look"
+title = "Content Negotiation, First Look"
+track = "api"
+kind = "drill"
+brief = "Make one route return JSON or plain text depending on the Accept header, and 406 when it can serve neither. Test with three `curl -H Accept:` values."
+skills = ["accept header"]
+
+[[quest]]
+id = "pagination-first-look"
+title = "Pagination, First Look"
+track = "api"
+kind = "drill"
+brief = "Seed your CRUD API with 1000 hunters and add `?limit=` and `?offset=` to the list route, with a sensible maximum. Return the total count in the response."
+skills = ["pagination"]
+
+[[quest]]
+id = "error-shape"
+title = "One Error Shape"
+track = "api"
+kind = "drill"
+brief = "Make every error from your CRUD API use the same JSON shape with a code, a message and the request id. Trigger 400, 404, 405 and 500 and confirm all four match."
+skills = ["errors", "consistency"]
+
+[[quest]]
+id = "graphql-first-query"
+title = "GraphQL, First Query"
+track = "api"
+kind = "drill"
+brief = "Run a public GraphQL playground (or a local GraphQL server from a template). Write a query that selects nested fields, one with arguments, and one mutation. Note what you got back that REST would need two requests for."
+skills = ["graphql"]
+
+[[quest]]
+id = "grpc-hello"
+title = "gRPC Hello"
+track = "api"
+kind = "drill"
+brief = "Write a `.proto` with one unary method, generate server and client code in your language, and call it. Inspect the call with `grpcurl`."
+skills = ["grpc", "protobuf"]
+
+[[quest]]
+id = "json-rpc-by-hand"
+title = "JSON-RPC by Hand"
+track = "api"
+kind = "drill"
+brief = "Implement a JSON-RPC 2.0 endpoint with two methods, including error objects and notifications without an id. Send a batch request and check every response id."
+skills = ["json-rpc", "rpc"]
+
+[[quest]]
+id = "rest-graphql-rpc-compare"
+title = "REST, GraphQL and RPC Side by Side"
+track = "api"
+kind = "drill"
+brief = "Expose the same \"get hunter with their last three quests\" operation as REST, GraphQL and gRPC. Write a short table of request count, payload size and how clients discover each."
+skills = ["api styles"]
+
+[[quest]]
+id = "webhook-receiver"
+title = "Webhook Receiver"
+track = "api"
+kind = "drill"
+brief = "Write an endpoint that receives JSON webhooks, stores each to a file with a timestamp, and answers 204 quickly. Send it 20 test events with `curl`."
+skills = ["webhooks"]
+
+[[quest]]
+id = "idempotency-key-first-look"
+title = "Retried POSTs"
+track = "api"
+kind = "drill"
+brief = "Show that retrying a POST to your CRUD API creates a duplicate hunter. Add an `Idempotency-Key` header that makes a retry return the first result instead."
+skills = ["idempotency"]
+
+[[quest]]
+id = "api-versioning-first-look"
+title = "Versioning, First Look"
+track = "api"
+kind = "drill"
+brief = "Add a v2 of one route that renames a field, keeping v1 working. Do it once with a URL prefix and once with a header, and write which you prefer and why."
+skills = ["versioning"]
+
+[[quest]]
+id = "persist-to-json-file"
+title = "Persist to a JSON File"
+track = "data"
+kind = "drill"
+brief = "Make your CRUD API save hunters to a JSON file and reload them on start. Kill the server mid write and find out how the file can end up corrupt."
+skills = ["persistence", "files"]
+
+[[quest]]
+id = "atomic-file-writes"
+title = "Atomic File Writes"
+track = "data"
+kind = "drill"
+brief = "Fix the corruption from your JSON file store by writing to a temp file, syncing, and renaming over the original. Prove it with 50 kills during writes."
+skills = ["atomic rename", "fsync"]
+
+[[quest]]
+id = "sqlite-from-a-server"
+title = "SQLite from a Server"
+track = "data"
+kind = "quest"
+brief = "Move your CRUD API from the JSON file to SQLite with a hunters table. All routes keep working, and data survives restarts."
+skills = ["sqlite", "sql"]
+
+[[quest]]
+id = "parameterized-queries"
+title = "Parameterized Queries"
+track = "data"
+kind = "drill"
+brief = "Make every SQL statement in your CRUD API use placeholders and bound parameters, with no string concatenation anywhere. Write a grep check that fails if concatenated SQL appears."
+skills = ["bound parameters", "sql safety"]
+
+[[quest]]
+id = "schema-file"
+title = "A Schema File"
+track = "data"
+kind = "drill"
+brief = "Move your table definitions into a `schema.sql` that the server applies on start if the tables are missing. Add NOT NULL, a UNIQUE constraint and a CHECK on rank."
+skills = ["schema", "constraints"]
+
+[[quest]]
+id = "config-from-environment"
+title = "Config from the Environment"
+track = "data"
+kind = "drill"
+brief = "Read the port, database path and log level of your CRUD API from environment variables with defaults. The server refuses to start with a clear message if a value is invalid."
+skills = ["config", "env vars"]
+
+[[quest]]
+id = "one-to-many"
+title = "One to Many"
+track = "data"
+kind = "drill"
+brief = "Add a guilds table and give every hunter a guild with a foreign key. Add `/guilds/{id}/hunters` and confirm deleting a guild with members is refused."
+skills = ["foreign keys", "relations"]
+
+[[quest]]
+id = "transactions-in-a-handler"
+title = "Transactions in a Handler"
+track = "data"
+kind = "drill"
+brief = "Add a route that moves a hunter between guilds and updates both guild member counts. Wrap it in a transaction and show that a forced error halfway leaves nothing changed."
+skills = ["transactions"]
+
+[[quest]]
+id = "seed-and-reset"
+title = "Seed and Reset"
+track = "data"
+kind = "drill"
+brief = "Write a seed script that resets the database to a known state with 3 guilds and 50 hunters. Use it before every manual test from now on."
+skills = ["fixtures", "seed data"]
+
+[[quest]]
+id = "timestamps-and-timezones"
+title = "Timestamps and Time Zones"
+track = "data"
+kind = "drill"
+brief = "Add created and updated timestamps to hunters, stored in UTC and returned in RFC 3339. Show what goes wrong if you store local time and the server moves to another zone."
+skills = ["time", "utc"]
+
+[[quest]]
+id = "uuid-versus-integer-ids"
+title = "UUID Versus Integer IDs"
+track = "data"
+kind = "drill"
+brief = "Show how sequential integer ids reveal how many hunters exist and let anyone guess the next one. Switch public ids to UUIDv7 or random ids while keeping an integer primary key inside."
+skills = ["ids", "enumeration"]
+
+[[quest]]
+id = "uploads-to-disk"
+title = "Uploads to Disk"
+track = "data"
+kind = "drill"
+brief = "Accept an avatar image upload for a hunter, store it under a random name outside the web root, and serve it through a route. Reject files over 2 MB."
+skills = ["uploads", "storage"]
+
+[[quest]]
+id = "key-value-cache"
+title = "A Key Value Cache"
+track = "data"
+kind = "drill"
+brief = "Run Redis in your lab with Docker. Cache the hunter list in it for 30 seconds and show the response time with a cold and a warm cache."
+skills = ["redis", "caching"]
+
+[[quest]]
+id = "osi-in-your-own-words"
+title = "The Layers in Your Own Words"
+track = "net"
+kind = "drill"
+brief = "Map one HTTPS request from your lab onto the link, IP, TCP, TLS and HTTP layers, naming the header each layer adds and one tool that shows it."
+skills = ["layers", "encapsulation"]
+
+[[quest]]
+id = "subnets-and-cidr"
+title = "Subnets and CIDR"
+track = "net"
+kind = "drill"
+brief = "Write a function that takes an address in CIDR form and prints the network, broadcast, first and last host, and host count. Check it on your lab Docker network and your home LAN."
+skills = ["cidr", "subnets"]
+
+[[quest]]
+id = "nat-and-private-ranges"
+title = "NAT and Private Ranges"
+track = "net"
+kind = "drill"
+brief = "Find your machine's private address and your public address, then explain the path a reply takes back through your router's NAT. List the three private IPv4 ranges."
+skills = ["nat", "rfc 1918"]
+
+[[quest]]
+id = "traceroute-and-ttl"
+title = "traceroute and TTL"
+track = "net"
+kind = "drill"
+brief = "Run `traceroute` (or `tracert`) to three distant hosts and explain how increasing TTL reveals each hop. Note which hops stay silent and why."
+skills = ["ttl", "traceroute"]
+
+[[quest]]
+id = "ping-and-icmp"
+title = "ping and ICMP"
+track = "net"
+kind = "drill"
+brief = "Ping a lab host, capture it, and label the ICMP type and code of request, reply and an unreachable. Block ICMP in the lab VM's firewall and observe what `ping` reports."
+skills = ["icmp"]
+
+[[quest]]
+id = "ipv6-first-steps"
+title = "IPv6 First Steps"
+track = "net"
+kind = "drill"
+brief = "Find your link local IPv6 address, bind your echo server on `::`, and connect to it over IPv6. Write the IPv6 loopback and how an IPv6 address goes inside a URL."
+skills = ["ipv6"]
+
+[[quest]]
+id = "firewall-a-port"
+title = "Firewall a Port"
+track = "net"
+kind = "drill"
+brief = "In your lab VM, allow only SSH and your API's port with `ufw` or `nftables`, then show from your host that other ports are closed and that the rules survive a reboot."
+skills = ["firewall", "nftables"]
+
+[[quest]]
+id = "scan-your-own-vm"
+title = "Scan Your Own VM"
+track = "net"
+kind = "drill"
+brief = "Run `nmap` against your own lab VM before and after your firewall rules and compare open, closed and filtered ports. Scan only addresses in your rules of engagement."
+skills = ["nmap", "port states"]
+
+[[quest]]
+id = "mtu-and-fragmentation"
+title = "MTU and Fragmentation"
+track = "net"
+kind = "drill"
+brief = "Find your interface MTU, then send pings with the don't fragment flag at growing sizes until they fail. Explain the number you found and why VPNs lower it."
+skills = ["mtu"]
+
+[[quest]]
+id = "wireshark-filters"
+title = "Wireshark Filters"
+track = "net"
+kind = "drill"
+brief = "Write capture and display filters for: only your API's port, only DNS, only TCP resets, only one host, and only HTTP POSTs. Save them as Wireshark profiles."
+skills = ["wireshark", "bpf"]
+
+[[quest]]
+id = "headers-reference"
+title = "A Headers Reference"
+track = "http"
+kind = "drill"
+brief = "For Host, User-Agent, Accept, Content-Type, Content-Length, Cache-Control, Authorization, Cookie, Set-Cookie, Location and Origin, write who sends it, what it means and one example from your lab."
+skills = ["headers"]
+
+[[quest]]
+id = "keep-alive-observed"
+title = "Keep-Alive, Observed"
+track = "http"
+kind = "drill"
+brief = "Send three requests over one connection with `curl` and count the TCP handshakes in a capture. Make your HTTP server support persistent connections and repeat."
+skills = ["keep-alive", "persistent connections"]
+
+[[quest]]
+id = "request-size-limits"
+title = "Request Size Limits"
+track = "http"
+kind = "drill"
+brief = "Send your HTTP server a 1 GB body and a header line of 1 MB and watch its memory. Add limits that answer 413 and 431, and test both."
+skills = ["limits", "413"]
+
+[[quest]]
+id = "slow-client"
+title = "The Slow Client"
+track = "http"
+kind = "drill"
+brief = "Write a client that sends one header byte every 10 seconds to your HTTP server and see how long it holds a connection. Add a read timeout for headers and test it."
+skills = ["timeouts", "slow clients"]
+
+[[quest]]
+id = "nginx-in-front"
+title = "nginx in Front"
+track = "http"
+kind = "drill"
+brief = "Put nginx in front of your framework app as a reverse proxy, forwarding the client address in X-Forwarded-For. Make your app log the real client address only when it comes from nginx."
+skills = ["nginx", "reverse proxy"]
+
+[[quest]]
+id = "health-endpoint"
+title = "A Health Endpoint"
+track = "http"
+kind = "drill"
+brief = "Add `/healthz` that answers 200 when the process is up and `/readyz` that checks the database too. Stop the database and show only `/readyz` fails."
+skills = ["health checks"]
+
+[[quest]]
+id = "graceful-shutdown-first-look"
+title = "Graceful Shutdown"
+track = "http"
+kind = "drill"
+brief = "On SIGTERM, make your framework app stop accepting connections, finish in flight requests for up to 10 seconds, then exit. Prove it with a slow request started just before the signal."
+skills = ["signals", "graceful shutdown"]
+
+[[quest]]
+id = "base64-is-not-encryption"
+title = "Base64 Is Not Encryption"
+track = "crypto"
+kind = "drill"
+brief = "Encode and decode a string with base64, base64url and hex by hand for 6 bytes, then with your language's library. Write one sentence on why encoding gives no secrecy."
+skills = ["encoding", "base64"]
+
+[[quest]]
+id = "hash-a-file"
+title = "Hash a File"
+track = "crypto"
+kind = "drill"
+brief = "Compute the SHA-256 of a file with `sha256sum` and with your language's library and check they match. Change one byte and compare how much of the digest changes."
+skills = ["sha-256", "hashing"]
+
+[[quest]]
+id = "verify-a-download"
+title = "Verify a Download"
+track = "crypto"
+kind = "drill"
+brief = "Download a Linux ISO or a release binary, verify its SHA-256 against the published checksum, then verify the signature on the checksum file with `gpg`. Write what each step protects against."
+skills = ["checksums", "signatures"]
+
+[[quest]]
+id = "random-versus-secure-random"
+title = "Random Versus Secure Random"
+track = "crypto"
+kind = "drill"
+brief = "Generate 32 byte tokens with your language's normal random function and with its CSPRNG (`secrets`, `crypto/rand`, `getrandom`). Show that the normal one replays exactly when seeded the same."
+skills = ["csprng", "randomness"]
+
+[[quest]]
+id = "caesar-cipher-and-break"
+title = "Caesar Cipher and Its Break"
+track = "crypto"
+kind = "drill"
+brief = "Implement a Caesar cipher, encrypt a paragraph, then write a breaker that tries all 26 shifts and picks the one with English letter frequencies. It must recover the key without being told."
+skills = ["classical ciphers", "frequency analysis"]
+
+[[quest]]
+id = "single-byte-xor-break"
+title = "Single Byte XOR Break"
+track = "crypto"
+kind = "drill"
+brief = "XOR a sentence with one secret byte, hex encode it, and write a scorer that recovers the byte and the sentence from the ciphertext alone."
+skills = ["xor", "scoring"]
+
+[[quest]]
+id = "vigenere-break"
+title = "Vigenere Break"
+track = "crypto"
+kind = "quest"
+brief = "Implement Vigenere, then break a 2 KB ciphertext of yours by finding the key length with the index of coincidence and solving each column as a Caesar shift."
+skills = ["vigenere", "cryptanalysis"]
+
+[[quest]]
+id = "symmetric-encrypt-with-openssl"
+title = "Symmetric Encryption with openssl"
+track = "crypto"
+kind = "drill"
+brief = "Encrypt and decrypt a file with `openssl enc -aes-256-cbc -pbkdf2` and with `age`. Note which one authenticates the ciphertext by flipping a byte and decrypting both."
+skills = ["aes", "openssl"]
+
+[[quest]]
+id = "public-key-with-gpg"
+title = "Public Key Encryption with gpg"
+track = "crypto"
+kind = "drill"
+brief = "Make two gpg keypairs (Alice and Bob), encrypt a file to Bob and sign it as Alice, then decrypt and verify as Bob. Write who needs which key for each step."
+skills = ["gpg", "public key"]
+
+[[quest]]
+id = "hmac-first-look"
+title = "HMAC, First Look"
+track = "crypto"
+kind = "drill"
+brief = "Compute HMAC-SHA256 of a message with a secret key using `openssl dgst -hmac` and your library. Show that changing one character of the message or the key changes the tag."
+skills = ["hmac", "mac"]
+
+[[quest]]
+id = "hash-versus-mac-versus-signature"
+title = "Hash, MAC or Signature"
+track = "crypto"
+kind = "drill"
+brief = "For 8 scenarios (file download, API request, cookie, software release, password, ...) write whether a hash, a MAC or a signature fits, and who holds which key."
+skills = ["primitives", "threat models"]
+
+[[quest]]
+id = "encrypt-a-message-with-a-library"
+title = "Encrypt with a Library"
+track = "crypto"
+kind = "drill"
+brief = "Use libsodium's `secretbox` (or your language's AES-GCM API) to encrypt and decrypt a message with a random key and nonce. Show that a tampered ciphertext fails to decrypt."
+skills = ["aead", "libsodium"]
+
+[[quest]]
+id = "key-sizes-and-security-levels"
+title = "Key Sizes and Security Levels"
+track = "crypto"
+kind = "drill"
+brief = "Make a table of AES-128, AES-256, RSA-2048, RSA-3072, P-256 and X25519 with their approximate security level in bits. Estimate how long a brute force of a 40 bit and a 128 bit key takes at 10^12 guesses per second."
+skills = ["key sizes", "brute force"]
+
+[[quest]]
+id = "brute-force-a-short-pin"
+title = "Brute Force a Short PIN"
+track = "crypto"
+kind = "drill"
+brief = "Hash a 4 digit PIN with plain SHA-256 and recover it by trying all 10000 options. Time it, then repeat with a 6 character lowercase password and note the growth."
+skills = ["brute force", "keyspace"]
+
+[[quest]]
+id = "rainbow-table-why-salts"
+title = "Why Salts Exist"
+track = "crypto"
+kind = "drill"
+brief = "Hash 1000 common passwords without salt and show that two users with the same password get the same hash. Add a random per user salt and show the precomputed table no longer helps."
+skills = ["salts", "precomputation"]
+
+[[quest]]
+id = "diffie-hellman-by-hand"
+title = "Diffie-Hellman by Hand"
+track = "crypto"
+kind = "drill"
+brief = "Do a Diffie-Hellman exchange with small numbers (p = 23, g = 5) on paper, then in code with a 2048 bit group. Both sides must derive the same secret without sending it."
+skills = ["key exchange", "diffie-hellman"]
+
+[[quest]]
+id = "rsa-toy"
+title = "Toy RSA"
+track = "crypto"
+kind = "drill"
+brief = "Build RSA with two small primes: compute n, phi, e and d, encrypt and decrypt a number, then sign and verify one. Factor your own n by trial division to see why real primes are huge."
+skills = ["rsa", "modular arithmetic"]
+
+[[quest]]
+id = "ssh-key-pair"
+title = "Your SSH Key Pair"
+track = "crypto"
+kind = "drill"
+brief = "Generate an Ed25519 SSH key with a passphrase, log into a lab VM with it, and disable password login there. Explain what the server stores and what never leaves your machine."
+skills = ["ssh keys", "ed25519"]
+
+[[quest]]
+id = "entropy-of-a-password"
+title = "Entropy of a Password"
+track = "crypto"
+kind = "drill"
+brief = "Write a function that estimates the entropy of randomly generated passwords and passphrases from their alphabet and length. Compare four random words against eight random characters."
+skills = ["entropy", "passwords"]
+
+[[quest]]
+id = "crypto-vocabulary-card"
+title = "Crypto Vocabulary Card"
+track = "crypto"
+kind = "drill"
+brief = "Write a one page card defining plaintext, ciphertext, key, nonce, IV, salt, digest, MAC, signature, KDF and AEAD in your own words, with one example of each from your lab."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "look-at-a-certificate"
+title = "Look at a Certificate"
+track = "pki"
+kind = "drill"
+brief = "Open the certificate of three sites in your browser and with `openssl s_client -showcerts`. Record subject, issuer, SANs, validity dates, key type and the chain up to the root."
+skills = ["x.509", "certificates"]
+
+[[quest]]
+id = "chain-of-trust"
+title = "The Chain of Trust"
+track = "pki"
+kind = "drill"
+brief = "Draw the chain for one site from leaf to intermediate to root, and find the root in your operating system trust store. Write what would break if the intermediate were missing."
+skills = ["chains", "trust stores"]
+
+[[quest]]
+id = "self-signed-certificate"
+title = "A Self Signed Certificate"
+track = "pki"
+kind = "drill"
+brief = "Make a self signed certificate for `guild.lab` with one `openssl req` command. Serve it with your framework or Caddy and record every warning browsers and `curl` give."
+skills = ["self signed", "openssl"]
+
+[[quest]]
+id = "tls-on-the-wire"
+title = "TLS on the Wire"
+track = "pki"
+kind = "drill"
+brief = "Capture an HTTPS request in Wireshark and find the ClientHello, ServerHello, the SNI, and the point after which everything is encrypted. Note what an observer can still see."
+skills = ["tls", "wireshark"]
+
+[[quest]]
+id = "https-with-caddy"
+title = "HTTPS with Caddy"
+track = "pki"
+kind = "drill"
+brief = "Put Caddy in front of your CRUD API with its internal CA for `guild.lab`. Trust Caddy's root on your machine and load the API over HTTPS with no warnings."
+skills = ["caddy", "reverse proxy"]
+
+[[quest]]
+id = "expired-and-wrong-host"
+title = "Expired and Wrong Host"
+track = "pki"
+kind = "drill"
+brief = "Make certificates that are expired, not yet valid, and issued for the wrong name. Serve each and record the exact error `curl`, your language's HTTP client and a browser produce."
+skills = ["validation errors"]
+
+[[quest]]
+id = "lets-encrypt-explained"
+title = "How Let's Encrypt Proves You Own a Name"
+track = "pki"
+kind = "drill"
+brief = "Read the ACME HTTP-01 and DNS-01 challenge descriptions and draw both as sequence diagrams. Write which one works for a wildcard and why."
+skills = ["acme", "domain validation"]
+
+[[quest]]
+id = "verify-tls-in-code"
+title = "Verify TLS in Code"
+track = "pki"
+kind = "drill"
+brief = "Write a client that connects to your HTTPS API and fails without your lab root, then succeeds when you add it explicitly. Never turn verification off; find where your HTTP client takes a custom CA."
+skills = ["tls clients", "custom ca"]
+
+[[quest]]
+id = "certificate-expiry-checker"
+title = "Certificate Expiry Checker"
+track = "pki"
+kind = "drill"
+brief = "Write a script that connects to a list of hosts and prints days until each certificate expires, exiting non zero if any is under 14 days."
+skills = ["monitoring", "expiry"]
+
+[[quest]]
+id = "hsts-first-look"
+title = "HSTS, First Look"
+track = "pki"
+kind = "drill"
+brief = "Redirect HTTP to HTTPS on your lab API and add a Strict-Transport-Security header. Show in the browser that the second visit to the http URL never leaves your machine unencrypted."
+skills = ["hsts", "https redirect"]
+
+[[quest]]
+id = "basic-auth"
+title = "HTTP Basic Auth"
+track = "authn"
+kind = "drill"
+brief = "Protect one route of your HTTP server with Basic auth by parsing the Authorization header yourself. Capture it on plain HTTP and decode the password from the capture to see why TLS matters."
+skills = ["basic auth", "authorization header"]
+
+[[quest]]
+id = "why-plaintext-passwords-fail"
+title = "Why Plaintext Passwords Fail"
+track = "authn"
+kind = "drill"
+brief = "Store three user passwords in plaintext, then in SHA-256. For each, write what a stolen database copy reveals and how fast. Keep both versions as the bad examples for later quests."
+skills = ["password storage"]
+
+[[quest]]
+id = "hash-passwords-with-argon2"
+title = "Hash Passwords with Argon2id"
+track = "authn"
+kind = "drill"
+brief = "Hash and verify passwords with Argon2id (or bcrypt) from a maintained library. Print the encoded hash and label the algorithm, parameters, salt and digest parts."
+skills = ["argon2", "password hashing"]
+
+[[quest]]
+id = "signup-and-login"
+title = "Signup and Login"
+track = "authn"
+kind = "quest"
+brief = "Add signup and login to your CRUD API with a users table and Argon2id hashes. Login returns 200 for the right password and a generic 401 for a wrong password or unknown user."
+skills = ["signup", "login"]
+
+[[quest]]
+id = "cookies-up-close"
+title = "Cookies Up Close"
+track = "authn"
+kind = "drill"
+brief = "Set a cookie from your server and watch it in the browser storage panel. Set it again with Expires, Max-Age, Path and Domain, and record when the browser sends it back and when it does not."
+skills = ["cookies"]
+
+[[quest]]
+id = "server-side-session"
+title = "A Server Side Session"
+track = "authn"
+kind = "quest"
+brief = "After login, create a random 256 bit session id, store it server side with the user id, and send it as a cookie. Add `/me` that returns the logged in user, and `/logout` that deletes the session."
+skills = ["sessions", "session id"]
+
+[[quest]]
+id = "cookie-security-flags"
+title = "Cookie Security Flags"
+track = "authn"
+kind = "drill"
+brief = "Give your session cookie HttpOnly, Secure and SameSite=Lax. For each flag, write which attack it blunts, and show in the browser console that `document.cookie` no longer sees it."
+skills = ["httponly", "samesite"]
+
+[[quest]]
+id = "session-expiry"
+title = "Session Expiry"
+track = "authn"
+kind = "drill"
+brief = "Give sessions an idle timeout of 30 minutes and an absolute lifetime of 12 hours, enforced on the server. Prove both with a fake clock in a test."
+skills = ["timeouts", "session lifetime"]
+
+[[quest]]
+id = "password-rules-from-nist"
+title = "Password Rules from NIST"
+track = "authn"
+kind = "drill"
+brief = "Read the password section of NIST SP 800-63B and apply it to your signup: a minimum length, a blocklist of 10000 common passwords, no composition rules, no forced rotation."
+skills = ["nist 800-63b", "password policy"]
+
+[[quest]]
+id = "login-timing-first-look"
+title = "Same Answer, Same Time"
+track = "authn"
+kind = "drill"
+brief = "Time 100 logins for an existing user and for an unknown user. If they differ, fix your login so unknown users still pay for a hash comparison."
+skills = ["timing", "user enumeration"]
+
+[[quest]]
+id = "api-key-first-look"
+title = "API Keys, First Look"
+track = "authn"
+kind = "drill"
+brief = "Issue random API keys with a short prefix (like `gk_`) to users and accept them in an `Authorization: Bearer` header. Store only a hash of each key, never the key."
+skills = ["api keys", "bearer tokens"]
+
+[[quest]]
+id = "totp-from-the-rfc"
+title = "TOTP from the RFC"
+track = "authn"
+kind = "quest"
+brief = "Implement TOTP from RFC 6238 on top of HMAC-SHA1 in your language and check it against the RFC test vectors. Enroll it in a phone authenticator app via a QR code and confirm the codes match."
+skills = ["totp", "rfc 6238"]
+
+[[quest]]
+id = "second-factor-on-login"
+title = "A Second Factor on Login"
+track = "authn"
+kind = "drill"
+brief = "Require a TOTP code after the password for users who enrolled. Accept one step of clock drift and reject a code that was already used."
+skills = ["mfa", "replay"]
+
+[[quest]]
+id = "jwt-decode-by-hand"
+title = "Decode a JWT by Hand"
+track = "authn"
+kind = "drill"
+brief = "Take a JWT, split it on dots, base64url decode the header and payload by hand, and verify the HS256 signature with your own HMAC code. Explain why the payload is readable by anyone."
+skills = ["jwt", "base64url"]
+
+[[quest]]
+id = "jwt-issue-and-verify"
+title = "Issue and Verify a JWT"
+track = "authn"
+kind = "drill"
+brief = "With a JWT library, issue a token with sub, iat, exp and aud on login, and verify it on `/me`. Reject expired tokens and tokens for another audience in tests."
+skills = ["jwt", "claims"]
+
+[[quest]]
+id = "session-or-token"
+title = "Session or Token"
+track = "authn"
+kind = "drill"
+brief = "Write a one page comparison of your cookie session and your JWT: where state lives, how logout works, what a stolen one allows and for how long."
+skills = ["sessions", "tokens"]
+
+[[quest]]
+id = "logout-everywhere"
+title = "Log Out Everywhere"
+track = "authn"
+kind = "drill"
+brief = "Add a \"log out of all devices\" button that deletes every session of the user. Show it works for cookies, and write why it does not work for your JWTs yet."
+skills = ["revocation", "sessions"]
+
+[[quest]]
+id = "password-change-flow"
+title = "Password Change"
+track = "authn"
+kind = "drill"
+brief = "Add a password change route that needs the current password, rehashes the new one, and ends every other session of the user. Test that old sessions get 401."
+skills = ["password change", "session invalidation"]
+
+[[quest]]
+id = "authn-vocabulary-card"
+title = "Identity Vocabulary Card"
+track = "authn"
+kind = "drill"
+brief = "Write a one page card that separates identification, authentication, authorization and accounting, and defines principal, credential, factor, session, token and claim with examples from your lab."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "unix-users-and-groups"
+title = "Unix Users and Groups"
+track = "ent"
+kind = "drill"
+brief = "In a Linux lab VM, create two users and a group, add one user to it, and read `/etc/passwd`, `/etc/group` and `/etc/shadow`. Label every field of one line from each file."
+skills = ["users", "groups"]
+
+[[quest]]
+id = "file-permissions"
+title = "File Permissions"
+track = "authz"
+kind = "drill"
+brief = "Make a file each user in your VM can read, one only the owner can write, and one only the group can read. Prove each with `sudo -u` and explain the octal and symbolic forms."
+skills = ["chmod", "permissions"]
+
+[[quest]]
+id = "setuid-and-sticky"
+title = "setuid and the Sticky Bit"
+track = "authz"
+kind = "drill"
+brief = "Find every setuid binary on your VM with `find`, explain why `passwd` needs it, and show what the sticky bit on `/tmp` prevents with two users."
+skills = ["setuid", "sticky bit"]
+
+[[quest]]
+id = "sudo-rules"
+title = "sudo Rules"
+track = "ent"
+kind = "drill"
+brief = "Write a sudoers rule that lets one user restart a single service and nothing else, using `visudo`. Show that any other command is refused and logged."
+skills = ["sudo", "least privilege"]
+
+[[quest]]
+id = "ssh-server-basics"
+title = "SSH Server Basics"
+track = "ent"
+kind = "drill"
+brief = "Configure `sshd` on your lab VM to allow only key login, deny root login, and allow only one group. Test every rule from your host and read the auth log for each attempt."
+skills = ["sshd", "hardening"]
+
+[[quest]]
+id = "authorized-keys-options"
+title = "authorized_keys Options"
+track = "ent"
+kind = "drill"
+brief = "Add a key to `authorized_keys` that may only run one command from one source address, with no port forwarding. Prove each restriction from a client."
+skills = ["ssh", "forced commands"]
+
+[[quest]]
+id = "windows-local-accounts"
+title = "Windows Local Accounts"
+track = "ent"
+kind = "drill"
+brief = "In a Windows VM, create a standard user and an administrator, set NTFS permissions on a folder so only the standard user can write, and test with `runas`. Compare the result with Unix permissions."
+skills = ["windows accounts", "ntfs acl"]
+
+[[quest]]
+id = "uac-and-elevation"
+title = "UAC and Elevation"
+track = "ent"
+kind = "drill"
+brief = "As the Windows administrator, run `whoami /priv` and `whoami /groups` in a normal and an elevated prompt. Write what UAC split and why."
+skills = ["uac", "tokens"]
+
+[[quest]]
+id = "linux-auth-log"
+title = "Read the Auth Log"
+track = "ent"
+kind = "drill"
+brief = "Generate a successful SSH login, a failed one, and a sudo use in your VM, then find each in `journalctl` or `/var/log/auth.log`. Write a one line grep for each."
+skills = ["auth logs", "journalctl"]
+
+[[quest]]
+id = "admin-flag-check"
+title = "The Admin Flag"
+track = "authz"
+kind = "drill"
+brief = "Add an `is_admin` column to users and protect a delete route in your CRUD API with it. Return 401 when not logged in and 403 when logged in but not admin, and test both."
+skills = ["401 vs 403", "access checks"]
+
+[[quest]]
+id = "ownership-check"
+title = "The Ownership Check"
+track = "authz"
+kind = "drill"
+brief = "Give hunters an owner user and let only the owner edit their hunter. Write a test where user A tries to edit user B's hunter by changing the id in the URL and gets 404 or 403."
+skills = ["ownership", "object access"]
+
+[[quest]]
+id = "deny-by-default"
+title = "Deny by Default"
+track = "authz"
+kind = "drill"
+brief = "Make every route in your CRUD API require login unless it is on an explicit public list. Add a test that walks the router and fails if a new route is reachable without a decision."
+skills = ["deny by default", "route audit"]
+
+[[quest]]
+id = "authz-vocabulary-card"
+title = "Access Control Vocabulary Card"
+track = "authz"
+kind = "drill"
+brief = "Write a card defining subject, object, action, permission, role, ACL, policy, least privilege and separation of duties, each with one example from your lab VM or CRUD API."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "client-side-checks-are-not-checks"
+title = "Client Side Checks Are Not Checks"
+track = "authz"
+kind = "drill"
+brief = "Hide the delete button for non admins in a page of your CRUD API, then send the delete with `curl` as a non admin. Confirm your server check still holds and write why hiding is not enforcement."
+skills = ["server enforcement"]
+
+[[quest]]
+id = "sso-observed"
+title = "Single Sign-On, Observed"
+track = "fed"
+kind = "drill"
+brief = "Log into a site with \"Sign in with\" a provider you use, with the browser network panel recording. Find each redirect, the `code`, `state` and `redirect_uri` parameters, and draw the flow."
+skills = ["sso", "oauth flow"]
+
+[[quest]]
+id = "oauth-roles-card"
+title = "OAuth Roles Card"
+track = "fed"
+kind = "drill"
+brief = "Write a card defining resource owner, client, authorization server, resource server, scope, access token, refresh token and redirect URI, mapped onto the flow you recorded."
+skills = ["oauth 2", "vocabulary"]
+
+[[quest]]
+id = "authn-is-not-oauth"
+title = "OAuth Is Not Login"
+track = "fed"
+kind = "drill"
+brief = "Write a one page explanation of why OAuth 2 alone grants access but does not say who the user is, and what OIDC adds with the ID token. Use the flow you recorded as the example."
+skills = ["oauth vs oidc"]
+
+[[quest]]
+id = "keycloak-in-the-lab"
+title = "Keycloak in the Lab"
+track = "fed"
+kind = "drill"
+brief = "Run Keycloak in Docker, create a realm, a user and a client, and log in to its account console. Open `.well-known/openid-configuration` and list the endpoints it advertises."
+skills = ["keycloak", "oidc discovery"]
+
+[[quest]]
+id = "service-to-service-secrets"
+title = "Secrets Between Services"
+track = "mesh"
+kind = "drill"
+brief = "Make a second small service call your CRUD API with an API key from an environment variable. Write what happens when the key leaks and how you would rotate it with no downtime."
+skills = ["service credentials", "rotation"]
+
+[[quest]]
+id = "zero-trust-in-one-page"
+title = "Zero Trust in One Page"
+track = "mesh"
+kind = "drill"
+brief = "Draw your lab network as a castle and moat (trusted inside, untrusted outside), then redraw it where every request proves identity. List three changes the second drawing needs."
+skills = ["zero trust", "perimeter"]
+
+[[quest]]
+id = "hardware-keys-explained"
+title = "Hardware Keys Explained"
+track = "hw"
+kind = "drill"
+brief = "Write a one page card on what a TPM, an HSM, a smart card and a FIDO2 security key each store, whether the private key can ever leave, and one real use of each."
+skills = ["tpm", "hsm", "fido2"]
+
+[[quest]]
+id = "passkey-in-a-virtual-authenticator"
+title = "A Passkey in a Virtual Authenticator"
+track = "hw"
+kind = "drill"
+brief = "Enable the WebAuthn virtual authenticator in Chrome DevTools, register a passkey on webauthn.io, and log in with it. Record what the server stored and that no password ever existed. With a FIDO2 key, repeat with the real key."
+skills = ["passkeys", "webauthn"]
+
+[[quest]]
+id = "isolated-attack-network"
+title = "An Isolated Attack Network"
+track = "attack"
+kind = "quest"
+brief = "Create a Docker network marked `internal` (no route out) for attack targets, and prove a container on it cannot reach the internet or your home network. Every target in this track runs here or in a host only VM."
+skills = ["lab isolation", "docker networks"]
+
+[[quest]]
+id = "rules-of-engagement"
+title = "Your Rules of Engagement"
+track = "attack"
+kind = "drill"
+brief = "Write a one page rules of engagement for your lab: what you own, which addresses are in scope, what is never in scope, and how you reset targets. Keep it in `lab/notes/` and follow it in every quest."
+skills = ["scope", "ethics"]
+
+[[quest]]
+id = "run-a-deliberately-vulnerable-app"
+title = "Run a Deliberately Vulnerable App"
+track = "attack"
+kind = "drill"
+brief = "Run OWASP Juice Shop (or DVWA) on your isolated network and reach it from your attack box only. Read its scoreboard and pick three challenges for later."
+skills = ["juice shop", "lab targets"]
+
+[[quest]]
+id = "intercepting-proxy"
+title = "An Intercepting Proxy"
+track = "attack"
+kind = "drill"
+brief = "Route your browser through Burp Suite Community or OWASP ZAP, trust its CA in a separate browser profile, and capture traffic to your own CRUD API. Replay one request with a changed parameter."
+skills = ["burp", "zap"]
+
+[[quest]]
+id = "tamper-a-parameter"
+title = "Tamper a Parameter"
+track = "attack"
+kind = "drill"
+brief = "In your lab, find a request in the vulnerable app where changing a hidden field, price or id changes what the server does. Write what the server trusted that it should not have."
+skills = ["parameter tampering", "trust boundaries"]
+
+[[quest]]
+id = "path-traversal-in-your-server"
+title = "Path Traversal in Your Own Server"
+track = "attack"
+kind = "quest"
+brief = "Show that your static file server from earlier can be made to return a file outside `public/` with a crafted path. Fix it by resolving and checking the real path, and keep the crafted requests as a regression test."
+skills = ["path traversal", "canonicalization"]
+
+[[quest]]
+id = "sql-injection-in-your-server"
+title = "SQL Injection in Your Own Server"
+track = "attack"
+kind = "quest"
+brief = "Add a deliberately vulnerable search route that builds SQL by concatenation to a copy of your CRUD API. Show that input can change the query's meaning, then fix it with bound parameters and keep the input as a regression test."
+skills = ["sql injection", "bound parameters"]
+
+[[quest]]
+id = "brute-force-your-login"
+title = "Brute Force Your Own Login"
+track = "attack"
+kind = "drill"
+brief = "Write a script that tries 1000 passwords from a list against one account on your own lab login and reports how long it took. Keep it; it becomes the check for your rate limiter."
+skills = ["brute force", "rate limits"]
+
+[[quest]]
+id = "user-enumeration"
+title = "User Enumeration"
+track = "attack"
+kind = "drill"
+brief = "Check whether your signup, login and password reset routes reveal whether an email is registered, through messages, status codes or timing. Fix every leak you find and add tests."
+skills = ["enumeration", "information leaks"]
+
+[[quest]]
+id = "verbose-errors-leak"
+title = "Verbose Errors Leak"
+track = "attack"
+kind = "drill"
+brief = "Force a database error in your CRUD API and capture what the response reveals (stack traces, SQL, file paths). Return a generic error with a request id instead and log the details server side."
+skills = ["error handling", "information disclosure"]
+
+[[quest]]
+id = "directory-listing"
+title = "Directory Listing"
+track = "attack"
+kind = "drill"
+brief = "Turn on directory listing in nginx in your lab and find a backup file and a `.git` folder you planted in the web root. Turn it off and block dotfiles."
+skills = ["misconfiguration", "nginx"]
+
+[[quest]]
+id = "default-credentials"
+title = "Default Credentials"
+track = "attack"
+kind = "drill"
+brief = "Run three services in your lab (a database, an admin panel, a router image) with their default credentials and log into each. Change them, and add a startup check to your own app that refuses known default passwords."
+skills = ["default passwords", "hardening"]
+
+[[quest]]
+id = "cookie-tampering"
+title = "Cookie Tampering"
+track = "attack"
+kind = "drill"
+brief = "Build a deliberately bad login that stores `role=user` in a plain cookie, and become admin by editing it in the browser. Fix it with a server side session and keep the edit as a test."
+skills = ["cookie tampering", "server state"]
+
+[[quest]]
+id = "attack-kit-folder"
+title = "Start Your Attack Kit"
+track = "attack"
+kind = "drill"
+brief = "Collect every attack script from this rank into `lab/attacks/` with one command that runs them all against your CRUD API and prints pass (attack blocked) or fail. Run it in CI from now on."
+skills = ["regression tests", "attack kit"]
+
+[[quest]]
+id = "least-privilege-service-user"
+title = "A Least Privilege Service User"
+track = "defense"
+kind = "drill"
+brief = "Run your CRUD API in the VM as a dedicated user with no shell and write access only to its data folder. Show that it cannot read other users' home directories."
+skills = ["least privilege", "service accounts"]
+
+[[quest]]
+id = "keep-secrets-out-of-git"
+title = "Keep Secrets Out of Git"
+track = "defense"
+kind = "drill"
+brief = "Commit a fake secret to a throwaway repo, find it in history with `git log -p` and with gitleaks, then add gitleaks as a pre-commit hook in your lab repo."
+skills = ["secret scanning", "git history"]
+
+[[quest]]
+id = "security-headers"
+title = "Security Headers"
+track = "defense"
+kind = "drill"
+brief = "Add X-Content-Type-Options, Referrer-Policy, a frame-ancestors CSP and a strict Content-Security-Policy to your CRUD API's pages. Check them with a header scanner run in your lab."
+skills = ["security headers", "csp"]
+
+[[quest]]
+id = "input-validation"
+title = "Validate at the Edge"
+track = "defense"
+kind = "drill"
+brief = "Give every input of your CRUD API a type, length and allowed character range, checked before any logic runs. Write 20 bad inputs that must each get a 400."
+skills = ["input validation"]
+
+[[quest]]
+id = "output-encoding"
+title = "Encode on Output"
+track = "defense"
+kind = "drill"
+brief = "Render hunter names into an HTML page, store a name with markup in it, and show the page breaks. Fix it with your template engine's escaping and test that the markup shows as text."
+skills = ["output encoding", "xss prevention"]
+
+[[quest]]
+id = "update-everything"
+title = "Update Everything"
+track = "defense"
+kind = "drill"
+brief = "List the OS packages, runtime version and libraries your lab VM and CRUD API use, check each against its latest release, and run your language's dependency audit tool."
+skills = ["patching", "dependency audit"]
+
+[[quest]]
+id = "log-security-events"
+title = "Log Security Events"
+track = "defense"
+kind = "drill"
+brief = "Log login success, login failure, logout, password change and access denied in your CRUD API as structured JSON with user, IP and request id. Never log passwords or tokens; add a test for that."
+skills = ["security logging"]
+
+[[quest]]
+id = "rate-limit-login"
+title = "Rate Limit Login"
+track = "defense"
+kind = "drill"
+brief = "Limit login attempts per account and per IP in your CRUD API. Rerun your brute force script and record that it is now slowed to a crawl, without locking the real user out for good."
+skills = ["rate limiting", "brute force defense"]
+
+[[quest]]
+id = "backups-you-have-restored"
+title = "A Backup You Have Restored"
+track = "defense"
+kind = "drill"
+brief = "Back up your CRUD API's database, delete the original, and restore it. Time the restore and write it down as your recovery time."
+skills = ["backups", "restore"]
+
+[[quest]]
+id = "threat-list-first-look"
+title = "What Could Go Wrong"
+track = "defense"
+kind = "drill"
+brief = "List ten things that could go wrong with your CRUD API (stolen password, lost disk, leaked key, ...), and for each one what you already do about it and what you do not."
+skills = ["threat thinking", "risk"]
+
+[[quest]]
+id = "run-as-a-systemd-service"
+title = "Run as a systemd Service"
+track = "ops"
+kind = "drill"
+brief = "Write a systemd unit for your CRUD API in the lab VM that runs as its service user, restarts on failure and starts at boot. Kill it with `kill -9` and watch systemd bring it back."
+skills = ["systemd", "services"]
+
+[[quest]]
+id = "journalctl-for-your-service"
+title = "journalctl for Your Service"
+track = "ops"
+kind = "drill"
+brief = "Read your service's logs with `journalctl -u`, follow them live, filter by time and priority, and export the last hour as JSON."
+skills = ["journalctl", "logs"]
+
+[[quest]]
+id = "docker-run-your-api"
+title = "Run Your API in Docker"
+track = "ops"
+kind = "drill"
+brief = "Write a Dockerfile for your CRUD API, build it, and run it with the port published and the database on a volume. Delete the container, start a new one, and confirm the data survived."
+skills = ["docker", "volumes"]
+
+[[quest]]
+id = "docker-image-layers"
+title = "Image Layers"
+track = "ops"
+kind = "drill"
+brief = "Inspect your image with `docker history` and `dive`. Reorder the Dockerfile so changing your code does not reinstall dependencies, and record the rebuild time before and after."
+skills = ["layers", "build cache"]
+
+[[quest]]
+id = "non-root-container"
+title = "A Non Root Container"
+track = "ops"
+kind = "drill"
+brief = "Make your container run as a non root user and show `whoami` inside it. Try to write outside its data folder and confirm it fails."
+skills = ["container users", "least privilege"]
+
+[[quest]]
+id = "compose-the-stack"
+title = "Compose the Stack"
+track = "ops"
+kind = "quest"
+brief = "Write a Compose file that runs your CRUD API, Redis and Caddy together with health checks and named volumes. `docker compose up` from a fresh clone must give a working HTTPS API."
+skills = ["docker compose"]
+
+[[quest]]
+id = "env-files-and-secrets"
+title = "Env Files and Secrets"
+track = "ops"
+kind = "drill"
+brief = "Move every setting of your Compose stack into a `.env` file that git ignores, with a committed `.env.example`. Use Compose secrets for the database password instead of an env var."
+skills = ["env files", "compose secrets"]
+
+[[quest]]
+id = "port-mapping-and-exposure"
+title = "Port Mapping and Exposure"
+track = "ops"
+kind = "drill"
+brief = "Publish Redis on `0.0.0.0` and find it from another machine, then publish nothing but Caddy and keep everything else on the internal Compose network. Record the before and after `nmap`."
+skills = ["port publishing", "exposure"]
+
+[[quest]]
+id = "makefile-for-the-lab"
+title = "A Task Runner for the Lab"
+track = "ops"
+kind = "drill"
+brief = "Add a Makefile or justfile with targets for run, test, seed, attack, up and down. Every task you repeat goes through it from now on."
+skills = ["task runner"]
+
+[[quest]]
+id = "first-ci-pipeline"
+title = "A First CI Pipeline"
+track = "ops"
+kind = "drill"
+brief = "Add a CI workflow to your lab repo that runs the tests, the linters and gitleaks on every push and fails the build on any error."
+skills = ["ci", "github actions"]
+
+[[quest]]
+id = "structured-logs"
+title = "Structured Logs"
+track = "ops"
+kind = "drill"
+brief = "Switch your CRUD API logs to one JSON object per line with level, time, message and request id. Query them with `jq` for every 5xx in the last hour."
+skills = ["structured logging", "jq"]
+
+[[quest]]
+id = "request-ids"
+title = "Request IDs"
+track = "ops"
+kind = "drill"
+brief = "Generate a request id at the edge (Caddy or your app), pass it in a header, include it in every log line and every error response. Find one failed request end to end by its id."
+skills = ["request ids", "tracing basics"]
+
+[[quest]]
+id = "uptime-check"
+title = "An Uptime Check"
+track = "ops"
+kind = "drill"
+brief = "Write a script that polls your `/healthz` every 10 seconds and prints a line each time the status changes. Stop and start the API to see both transitions."
+skills = ["monitoring", "uptime"]
+
+[[quest]]
+id = "resource-usage"
+title = "Resource Usage"
+track = "ops"
+kind = "drill"
+brief = "Watch CPU, memory, open files and connections of your API with `top`, `docker stats` and `ls /proc/<pid>/fd` during a load test. Write the numbers down as your baseline."
+skills = ["resources", "observation"]
+
+[[quest]]
+id = "deploy-to-a-vm"
+title = "Deploy to a VM"
+track = "ops"
+kind = "drill"
+brief = "Copy your Compose stack to a fresh lab VM with a script that installs Docker, pulls the code and starts it. Time it from a blank VM to a working HTTPS endpoint."
+skills = ["deploy", "automation"]
+
+[[quest]]
+id = "rollback"
+title = "Roll Back"
+track = "ops"
+kind = "drill"
+brief = "Tag your images by git commit, deploy a deliberately broken version, then roll back to the previous tag with one command. Record how long users would have seen errors."
+skills = ["rollback", "image tags"]
+
+[[quest]]
+id = "polling-versus-push"
+title = "Polling Versus Push"
+track = "realtime"
+kind = "drill"
+brief = "Write a one page comparison of short polling, long polling, Server-Sent Events and WebSockets: who opens the connection, which way data flows, and what proxies do to each."
+skills = ["polling", "push"]
+
+[[quest]]
+id = "long-polling-endpoint"
+title = "A Long Polling Endpoint"
+track = "realtime"
+kind = "drill"
+brief = "Add `/events/wait` that holds a request open until a new hunter is created or 30 seconds pass. Show a client that receives creations within a second of them happening."
+skills = ["long polling"]
+
+[[quest]]
+id = "sse-clock"
+title = "An SSE Clock"
+track = "realtime"
+kind = "drill"
+brief = "Serve a `text/event-stream` that sends the time every second, and show it in a browser page with `EventSource`. Kill the server and watch the browser reconnect on its own."
+skills = ["sse", "eventsource"]
+
+[[quest]]
+id = "websocket-echo"
+title = "WebSocket Echo"
+track = "realtime"
+kind = "drill"
+brief = "Build a WebSocket echo server with a library, and connect with a browser page and `websocat`. Capture the upgrade request and response and label the headers."
+skills = ["websocket", "upgrade"]
+
+[[quest]]
+id = "websocket-broadcast"
+title = "WebSocket Broadcast"
+track = "realtime"
+kind = "drill"
+brief = "Turn your echo server into a broadcast: every message one client sends goes to all connected clients. Open five browser tabs and confirm each sees every message."
+skills = ["broadcast", "connections"]
+
+[[quest]]
+id = "live-hunter-feed"
+title = "A Live Hunter Feed"
+track = "realtime"
+kind = "quest"
+brief = "Push every create, update and delete in your CRUD API to connected browsers over SSE or WebSocket, and show them in a live list that never needs a refresh."
+skills = ["live updates", "events"]
+
+[[quest]]
+id = "heartbeats"
+title = "Heartbeats"
+track = "realtime"
+kind = "drill"
+brief = "Add a ping every 20 seconds to your WebSocket server and drop clients that miss two. Pull a client's network cable (or pause its VM) and confirm the server notices."
+skills = ["heartbeats", "dead connections"]
+
+[[quest]]
+id = "websocket-through-the-proxy"
+title = "WebSockets Through the Proxy"
+track = "realtime"
+kind = "drill"
+brief = "Put your WebSocket server behind nginx and see it fail, then add the upgrade headers and timeouts so it works. Write which proxy settings mattered."
+skills = ["proxying websockets"]
+
+[[quest]]
+id = "what-happens-when-it-dies"
+title = "What Happens When It Dies"
+track = "dist"
+kind = "drill"
+brief = "Kill your API in the middle of a load test and record what clients see: refused connections, resets, timeouts. Write which of those a client could safely retry."
+skills = ["failure", "retries"]
+
+[[quest]]
+id = "two-instances-behind-nginx"
+title = "Two Instances Behind nginx"
+track = "dist"
+kind = "drill"
+brief = "Run two copies of your CRUD API behind nginx's round robin upstream and stop one during a load test. Record the error count with and without `proxy_next_upstream`."
+skills = ["load balancing", "redundancy"]
+
+[[quest]]
+id = "where-does-state-live"
+title = "Where Does State Live"
+track = "dist"
+kind = "drill"
+brief = "With two instances, show that in memory sessions break when a user hits the other instance. Move sessions to Redis and show they work on both."
+skills = ["stateless servers", "shared state"]
+
+[[quest]]
+id = "retry-with-backoff"
+title = "Retry with Backoff"
+track = "dist"
+kind = "drill"
+brief = "Write a client that retries failed requests with exponential backoff and jitter, up to a limit. Plot the retry times of 100 clients with and without jitter."
+skills = ["backoff", "jitter"]
+
+[[quest]]
+id = "smtp-by-hand"
+title = "SMTP by Hand"
+track = "proto"
+kind = "drill"
+brief = "Run MailHog or Mailpit in your lab and send a mail to it by typing HELO, MAIL FROM, RCPT TO and DATA over `nc`. View the result in its web UI."
+skills = ["smtp"]
+
+[[quest]]
+id = "send-mail-from-your-api"
+title = "Send Mail from Your API"
+track = "proto"
+kind = "drill"
+brief = "Make your CRUD API send a welcome mail on signup through your lab mail catcher, with a plain text and an HTML part. Inspect the raw message and its headers."
+skills = ["email", "mime"]
+
+[[quest]]
+id = "imap-read"
+title = "Read Mail over IMAP"
+track = "proto"
+kind = "drill"
+brief = "Run a lab IMAP server (Dovecot or GreenMail) and use `openssl s_client` to log in, select the inbox, and fetch one message by typing IMAP commands."
+skills = ["imap"]
+
+[[quest]]
+id = "mqtt-pub-sub"
+title = "MQTT Publish and Subscribe"
+track = "proto"
+kind = "drill"
+brief = "Run Mosquitto in your lab, subscribe to `guild/#`, and publish to three topics with `mosquitto_pub`. Show retained messages and the difference between QoS 0 and 1."
+skills = ["mqtt", "pub sub"]
+
+[[quest]]
+id = "dns-server-in-the-lab"
+title = "A DNS Server in the Lab"
+track = "proto"
+kind = "drill"
+brief = "Run CoreDNS or dnsmasq for a `lab` zone with A, CNAME and TXT records, point a lab container at it, and resolve names with `dig @`."
+skills = ["dns server", "zones"]
+
+[[quest]]
+id = "ftp-and-why-not"
+title = "FTP and Why Not"
+track = "proto"
+kind = "drill"
+brief = "Run an FTP server in your lab, log in, and capture the password in Wireshark. Replace it with SFTP using your SSH keys and write what changed."
+skills = ["ftp", "sftp"]
+
+[[quest]]
+id = "redis-protocol-by-hand"
+title = "The Redis Protocol by Hand"
+track = "proto"
+kind = "drill"
+brief = "Talk to your lab Redis over `nc` using RESP: send SET and GET as arrays of bulk strings and read the replies. Label each reply type."
+skills = ["resp", "redis protocol"]
+
+[[quest]]
+id = "protocol-zoo-card"
+title = "The Protocol Zoo"
+track = "proto"
+kind = "drill"
+brief = "Make a table of 15 protocols (HTTP, SMTP, IMAP, DNS, SSH, MQTT, NTP, LDAP, SIP, FTP, ...) with port, transport, text or binary, and whether it has a secure variant."
+skills = ["protocols", "ports"]
+
+[[quest]]
+id = "client-server-picture"
+title = "The Client Server Picture"
+track = "arch"
+kind = "drill"
+brief = "Draw your current lab stack (browser, Caddy, API, SQLite, Redis) with every connection, its protocol and port, and which side starts it. Keep it up to date as you add pieces."
+skills = ["diagrams", "architecture"]
+
+[[quest]]
+id = "three-layers"
+title = "Three Layers"
+track = "arch"
+kind = "drill"
+brief = "Split your CRUD API code into handlers, services and storage, so handlers never touch SQL and storage never sees HTTP. Swap SQLite for an in memory store in tests without changing handlers."
+skills = ["layering", "separation"]
+
+[[quest]]
+id = "monolith-is-fine"
+title = "The Monolith Is Fine"
+track = "arch"
+kind = "drill"
+brief = "Write a one page argument for keeping your CRUD API as one process, listing the things you would lose and gain by splitting it into services today."
+skills = ["monolith", "trade offs"]
+
+[[quest]]
+id = "twelve-factor-check"
+title = "Twelve Factor Check"
+track = "arch"
+kind = "drill"
+brief = "Score your CRUD API against the twelve factor app list and fix the two worst factors."
+skills = ["twelve factor"]
+
+[[quest]]
+id = "measure-the-cache"
+title = "Measure the Cache"
+track = "perf"
+kind = "drill"
+brief = "Load test the hunter list route with and without your Redis cache and with an in process cache. Report throughput and p99 for each in one table."
+skills = ["caching", "benchmarks"]
+
+[[quest]]
+id = "find-the-slow-query"
+title = "Find the Slow Query"
+track = "perf"
+kind = "drill"
+brief = "Log every SQL statement in your CRUD API with its duration, run the seed and load test, and find the slowest one. Add an index and show the difference."
+skills = ["query timing", "indexes"]
+
+[[quest]]
+id = "processes-versus-threads"
+title = "Processes Versus Threads"
+track = "perf"
+kind = "drill"
+brief = "Run your API as 4 worker processes and as 1 process with 4 threads. Compare throughput, memory and what happens to in memory state in each."
+skills = ["workers", "processes"]
+
+[[quest]]
+id = "connection-limits"
+title = "Connection Limits"
+track = "perf"
+kind = "drill"
+brief = "Open connections to your HTTP server in a loop until something fails, then find which limit you hit (`ulimit -n`, thread count, backlog). Raise it and find the next one."
+skills = ["file descriptors", "limits"]
+
+[[quest]]
+id = "compression-on-the-wire"
+title = "Compression on the Wire"
+track = "perf"
+kind = "drill"
+brief = "Enable gzip or brotli for JSON responses and compare bytes on the wire and latency for the hunter list. Note when compression is not worth it."
+skills = ["compression"]
+
+[[quest]]
+id = "e-boss-guild-registry"
+title = "BOSS: The Guild Registry"
+track = "defense"
+kind = "boss"
+brief = "Ship the Guild app v1 to a lab VM with one command: a JSON API for guilds and hunters on SQLite, signup and login with Argon2id and server side sessions, optional TOTP, owner and admin checks, a live feed over SSE, HTTPS through Caddy, structured logs and a health check. Your attack kit runs every attack from this rank against it in CI and all are blocked."
+skills = ["everything from E-Rank"]
