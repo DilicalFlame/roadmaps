@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Reactive programming roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,72 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Every modern interface is a machine for keeping the screen in sync with changing data. React,
+Svelte, Vue, Solid and Angular are different answers to one question: when a value changes,
+what must run again? This roadmap teaches you the frameworks, then makes you rebuild each one,
+until you can design your own. It assumes you already write JavaScript; the JavaScript roadmap
+covers the language itself.
 \end{pqWindow}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Node.js}: the current LTS release, through a version manager such as
+        {\ttfamily fnm} or {\ttfamily nvm}. It brings {\ttfamily npm} and {\ttfamily npx}, which
+        run every framework's project generator.
+  \item \textbf{TypeScript everywhere}: every quest is written in TypeScript in strict mode.
+        An editor with the TypeScript language service, plus the official extensions for Vue,
+        Svelte and Angular templates.
+  \item \textbf{Two browsers}: one Chromium based and Firefox, each with the React, Vue, Svelte,
+        Solid and Angular devtools extensions. Their profilers are your main measuring tools.
+  \item \textbf{Testing}: Vitest, Testing Library and Playwright with its browsers, installed per
+        project as the quests ask.
+  \item \textbf{Later ranks}: Docker for databases and local services, SQLite and Postgres for the
+        sync quests, and a Rust toolchain for the SWC plugin and compiler ports.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item The official docs of each framework: react.dev, nextjs.org, svelte.dev, vuejs.org,
+        nuxt.com, solidjs.com, angular.dev and rxjs.dev. Read them in full: they are short
+        compared to the books on other roadmaps.
+  \item The framework source code on GitHub, from B-Rank on. Clone React, Vue core, Svelte,
+        Solid with dom-expressions, Angular and RxJS, and read them with a debugger attached.
+  \item The TC39 Signals proposal and the WHATWG Observable explainer: the two places where
+        reactivity is turning into a web standard.
+  \item \emph{Deprecating the Observer Pattern} by Maier, Rompf and Odersky, Conal Elliott's papers
+        on functional reactive programming, and the Adapton papers on incremental computation:
+        the theory under the foundations track.
+  \item web.dev for rendering patterns and Core Web Vitals, and the Local-first Software essay
+        by Ink \& Switch for the sync quests.
 \end{itemize}
+
+\pqSection{Your workspace}
+The quests stack: your value box becomes a signal library, then the core of your own framework.
+Keep it all in one repository. The roadmap folder holds a template
+({\ttfamily roadmaps/reactive/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily packages/} holds the libraries you grow across ranks: {\ttfamily signals},
+        then a mini RxJS, mini React, mini Vue, a store, a query cache and a compiler.
+  \item {\ttfamily drills/<rank>/<id>/} holds framework free drills, each a tiny page that
+        {\ttfamily npm run drills} serves with Vite.
+  \item {\ttfamily sandboxes/<framework>/} is one long lived app per framework, created by the
+        official generator in its first E-Rank drill. Each later drill for that framework is
+        one more file inside it.
+  \item {\ttfamily apps/<id>/} gets every quest, dungeon, raid and boss that is a real app.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
