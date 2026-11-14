@@ -1,11 +1,903 @@
-# E-Rank: TODO theme
-# Level of this rank: Absolute beginner. Tools, first programs, core vocabulary. Mostly drills.
-# List quests in the recommended order. Keep the boss block last.
+[[quest]]
+id = "imperative-counter"
+title = "The Imperative Baseline"
+track = "found"
+kind = "drill"
+brief = "Build a counter page in plain TypeScript where every click handler updates the number, a doubled value and a \"is even\" label by hand. Add a reset button and count how many places you had to touch."
+skills = ["DOM", "events"]
 
 [[quest]]
-id = "e-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "observer-subject"
+title = "Observer by Hand"
+track = "found"
+kind = "drill"
+brief = "Write a `Subject<T>` class with `subscribe`, `unsubscribe` and `notify`. Prove with a small script that two observers both receive each value and an unsubscribed one does not."
+skills = ["observer pattern"]
+
+[[quest]]
+id = "event-target-bus"
+title = "EventTarget Bus"
+track = "found"
+kind = "drill"
+brief = "Build a typed event bus on top of `EventTarget` and `CustomEvent` with `on`, `off` and `emit`. Wire two widgets on one page that talk only through it."
+skills = ["EventTarget", "CustomEvent"]
+
+[[quest]]
+id = "value-box"
+title = "A Value Box"
+track = "found"
+kind = "drill"
+brief = "Write `box(initial)` returning `get`, `set` and `subscribe`, where subscribers run immediately with the current value and again on every change. Rewrite your imperative counter on top of it."
+skills = ["stores"]
+
+[[quest]]
+id = "getter-setter-trap"
+title = "Intercepting Writes"
+track = "found"
+kind = "drill"
+brief = "Use `Object.defineProperty` to make a plain object log every read and write of its fields. Show which operations it cannot see, such as adding a new key."
+skills = ["defineProperty"]
+
+[[quest]]
+id = "proxy-trap"
+title = "Proxy Traps"
+track = "found"
+kind = "drill"
+brief = "Wrap an object in a `Proxy` that logs `get`, `set`, `has` and `deleteProperty`. Compare with your `defineProperty` version: list what each one catches."
+skills = ["Proxy"]
+
+[[quest]]
+id = "manual-derive"
+title = "Deriving by Hand"
+track = "found"
+kind = "drill"
+brief = "Using two value boxes for width and height, keep an area box in sync by subscribing to both. Count how often area recomputes when you set both in a row."
+skills = ["derived state"]
+
+[[quest]]
+id = "dirty-check"
+title = "Dirty Checking Loop"
+track = "found"
+kind = "drill"
+brief = "Write a `digest()` loop that compares watched expressions on a plain object to their last values and calls listeners until nothing changes, with a cap of 10 rounds. Trigger the cap on purpose with two watchers that feed each other."
+skills = ["dirty checking"]
+
+[[quest]]
+id = "raf-batching"
+title = "Batch to the Next Frame"
+track = "found"
+kind = "drill"
+brief = "Make your value box schedule DOM writes with `requestAnimationFrame` so 1000 synchronous `set` calls produce one paint. Log the number of renders to prove it."
+skills = ["requestAnimationFrame", "batching"]
+
+[[quest]]
+id = "push-vs-pull"
+title = "Push or Pull"
+track = "found"
+kind = "drill"
+brief = "Write two versions of a temperature converter: one where the Celsius box pushes to Fahrenheit, one where Fahrenheit is a function that pulls on read. Log when each computes and write three lines on the difference."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "leak-demo"
+title = "The Forgotten Subscription"
+track = "found"
+kind = "drill"
+brief = "Create and remove 1000 widgets that each subscribe to a shared box without unsubscribing, and show the growth in the memory panel. Fix it and show the flat line."
+skills = ["memory", "cleanup"]
+
+[[quest]]
+id = "reactive-vocabulary"
+title = "Reactive Vocabulary"
+track = "found"
+kind = "drill"
+brief = "Write a one page glossary in your notes for signal, observable, effect, derived value, subscription, dependency graph, glitch and batching, each with a code line from your own drills."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "box-todo"
+title = "Box Powered Todo List"
+track = "found"
+kind = "quest"
+brief = "Build a todo list where all state lives in value boxes and the DOM updates only through subscriptions: add, toggle, delete, filter and a remaining count."
+skills = ["stores", "DOM"]
+
+[[quest]]
+id = "first-observable"
+title = "Your First Observable"
+track = "rx"
+kind = "drill"
+brief = "Install RxJS and create an Observable with `new Observable` that emits 1, 2, 3 and completes. Subscribe with `next`, `error` and `complete` handlers and log each."
+skills = ["Observable"]
+
+[[quest]]
+id = "creation-operators"
+title = "Creation Operators"
+track = "rx"
+kind = "drill"
+brief = "Produce the same three values with `of`, `from` an array, `from` a promise and `interval` plus `take`. Log the timing of each."
+skills = ["of", "from", "interval"]
+
+[[quest]]
+id = "unsubscribe"
+title = "Unsubscribing"
+track = "rx"
+kind = "drill"
+brief = "Start an `interval` that logs every 100 ms and stop it after one second with `unsubscribe`. Add a teardown function to a hand made Observable and prove it runs."
+skills = ["Subscription"]
+
+[[quest]]
+id = "from-event"
+title = "Clicks as a Stream"
+track = "rx"
+kind = "drill"
+brief = "Turn button clicks into a stream with `fromEvent` and log the x and y of each click. Stop listening after five clicks with `take`."
+skills = ["fromEvent"]
+
+[[quest]]
+id = "map-filter"
+title = "Map and Filter"
+track = "rx"
+kind = "drill"
+brief = "Use `pipe` with `map` and `filter` on keyup events to emit only the uppercase text of inputs longer than three characters."
+skills = ["pipe", "map", "filter"]
+
+[[quest]]
+id = "marble-reading"
+title = "Reading Marble Diagrams"
+track = "rx"
+kind = "drill"
+brief = "Draw ASCII marble diagrams for `map`, `filter`, `take`, `delay` and `merge` from the docs, then predict the output of five small pipelines before running them."
+skills = ["marble diagrams"]
+
+[[quest]]
+id = "tap-debug"
+title = "Debugging with tap"
+track = "rx"
+kind = "drill"
+brief = "Insert `tap` between every stage of a three operator pipeline to log values as they flow. Write a reusable `debug(label)` operator with it."
+skills = ["tap"]
+
+[[quest]]
+id = "first-subject"
+title = "Subjects"
+track = "rx"
+kind = "drill"
+brief = "Use a `Subject` to send values from a button to three subscribers. Show that a late subscriber misses earlier values."
+skills = ["Subject", "multicast"]
+
+[[quest]]
+id = "scan-counter"
+title = "Counting with scan"
+track = "rx"
+kind = "drill"
+brief = "Build a counter with plus, minus and reset buttons where the state is the result of `scan` over merged click streams. No variables outside the pipeline."
+skills = ["scan"]
+
+[[quest]]
+id = "stopwatch"
+title = "Stream Stopwatch"
+track = "rx"
+kind = "quest"
+brief = "Build a stopwatch with start, pause and reset using only streams. Display minutes, seconds and tenths."
+skills = ["interval", "merge", "switchMap"]
+
+[[quest]]
+id = "vite-setup"
+title = "A Vite Workbench"
+track = "quality"
+kind = "drill"
+brief = "Scaffold a Vite TypeScript project with strict mode, a dev server and a production build. Note the size of the output and what each file in `dist` is."
+skills = ["Vite", "TypeScript"]
+
+[[quest]]
+id = "devtools-tour"
+title = "Browser Devtools Tour"
+track = "quality"
+kind = "drill"
+brief = "In the browser devtools, set a DOM breakpoint on attribute change, an event listener breakpoint on click and a conditional breakpoint in your counter. Record a short performance trace of 20 clicks."
+skills = ["devtools"]
+
+[[quest]]
+id = "first-vitest"
+title = "First Unit Test"
+track = "quality"
+kind = "drill"
+brief = "Add Vitest and test your value box: initial value, `set`, subscriber calls and unsubscribe. Run in watch mode."
+skills = ["Vitest"]
+
+[[quest]]
+id = "testing-library"
+title = "Testing Library First Contact"
+track = "quality"
+kind = "drill"
+brief = "Render your box powered todo list into jsdom and test adding an item using `getByRole` and `getByText` only."
+skills = ["Testing Library", "jsdom"]
+
+[[quest]]
+id = "lighthouse"
+title = "First Lighthouse Run"
+track = "quality"
+kind = "drill"
+brief = "Run Lighthouse on your todo list built for production. Record LCP, CLS and total blocking time and fix one issue it flags."
+skills = ["Lighthouse", "web vitals"]
+
+[[quest]]
+id = "lint-format"
+title = "Lint and Format"
+track = "quality"
+kind = "drill"
+brief = "Set up ESLint with the TypeScript plugin and Prettier for your workbench, with a script that fails on warnings. Fix everything it finds."
+skills = ["ESLint", "Prettier"]
+
+[[quest]]
+id = "component-a11y-basics"
+title = "Accessible by Default"
+track = "quality"
+kind = "drill"
+brief = "Navigate your todo list with only the keyboard and a screen reader. Fix focus order, add labels and make the remaining count a live region."
+skills = ["accessibility"]
+
+[[quest]]
+id = "git-workflow"
+title = "Workbench Hygiene"
+track = "quality"
+kind = "drill"
+brief = "Give your workbench `dev`, `build`, `test` and `lint` scripts and a git hook that runs lint and tests before commit."
+skills = ["git", "scripts"]
+
+[[quest]]
+id = "react-create-app"
+title = "A React App"
+track = "react"
+kind = "drill"
+brief = "Scaffold a React TypeScript app with Vite and replace the starter with a component that shows your name and the current date."
+skills = ["Vite", "React"]
+
+[[quest]]
+id = "jsx-expressions"
+title = "JSX Expressions"
+track = "react"
+kind = "drill"
+brief = "Render a profile card from a typed object using expressions, a computed class name and an inline style. Show what happens when you render `null`, `false`, `0` and an array."
+skills = ["JSX"]
+
+[[quest]]
+id = "props"
+title = "Props"
+track = "react"
+kind = "drill"
+brief = "Split the profile card into `Avatar`, `Name` and `Stats` components with typed props. Reuse them for a list of three people."
+skills = ["components", "props"]
+
+[[quest]]
+id = "lists-keys"
+title = "Lists and Keys"
+track = "react"
+kind = "drill"
+brief = "Render a list of 20 items with an input in each row, then shuffle it. Compare index keys with stable ids and explain the bug you see."
+skills = ["keys"]
+
+[[quest]]
+id = "conditional"
+title = "Conditional Rendering"
+track = "react"
+kind = "drill"
+brief = "Build a login status panel that shows three different views with `&&`, the ternary operator and an early return."
+skills = ["conditionals"]
+
+[[quest]]
+id = "use-state"
+title = "useState"
+track = "react"
+kind = "drill"
+brief = "Build a counter with step size input. Show the stale closure bug when calling `setCount(count + 1)` three times in one handler and fix it with the updater form."
+skills = ["useState"]
+
+[[quest]]
+id = "react-events"
+title = "Event Handlers"
+track = "react"
+kind = "drill"
+brief = "Build a color picker from three range inputs whose handlers update one RGB state object. Display the color and its hex code."
+skills = ["events"]
+
+[[quest]]
+id = "controlled-input"
+title = "Controlled Inputs"
+track = "react"
+kind = "drill"
+brief = "Build a signup form with controlled inputs, a select and a checkbox. Show the live values in a preview panel."
+skills = ["forms"]
+
+[[quest]]
+id = "lifting-state"
+title = "Lifting State Up"
+track = "react"
+kind = "drill"
+brief = "Build a Celsius and Fahrenheit converter with two inputs that stay in sync by lifting the state to their parent."
+skills = ["state ownership"]
+
+[[quest]]
+id = "children"
+title = "Children and Composition"
+track = "react"
+kind = "drill"
+brief = "Write a `Card` with header and footer slots using `children` and named props. Use it to compose three different cards."
+skills = ["children"]
+
+[[quest]]
+id = "react-devtools"
+title = "React DevTools"
+track = "react"
+kind = "drill"
+brief = "Install React DevTools, inspect props and state of your converter, enable \"highlight updates\" and note which components re-render on each keystroke."
+skills = ["DevTools"]
+
+[[quest]]
+id = "render-trigger"
+title = "What Makes React Render"
+track = "react"
+kind = "drill"
+brief = "Add a `console.log` to every component of your profile list and record which ones run when a parent state changes. Write down the rule you observe."
+skills = ["rendering"]
+
+[[quest]]
+id = "first-effect"
+title = "First Effect"
+track = "react"
+kind = "drill"
+brief = "Show the window width and update it on resize with `useEffect` and a cleanup that removes the listener. Prove the cleanup runs on unmount."
+skills = ["useEffect"]
+
+[[quest]]
+id = "fetch-effect"
+title = "Fetching in an Effect"
+track = "react"
+kind = "drill"
+brief = "Load a list of users from a local JSON file in an effect, with loading and error states. Handle the race when the selected id changes fast."
+skills = ["useEffect", "fetch"]
+
+[[quest]]
+id = "tip-splitter"
+title = "Tip Splitter"
+track = "react"
+kind = "quest"
+brief = "Build a bill splitter with amount, tip presets, custom tip and people count, showing per person totals and validating every input."
+skills = ["components", "state"]
+
+[[quest]]
+id = "next-create-app"
+title = "A Next App"
+track = "next"
+kind = "drill"
+brief = "Create a Next.js App Router project in TypeScript and replace the home page. Run it in dev mode and as a production build."
+skills = ["Next.js", "App Router"]
+
+[[quest]]
+id = "file-routes"
+title = "File Based Routes"
+track = "next"
+kind = "drill"
+brief = "Add `/about`, `/blog` and `/blog/archive` pages using folders and `page.tsx`. List the URL each file maps to."
+skills = ["routing"]
+
+[[quest]]
+id = "layouts"
+title = "Layouts"
+track = "next"
+kind = "drill"
+brief = "Add a root layout with a header and footer and a nested layout for `/blog` with a sidebar. Show that the sidebar state survives navigation."
+skills = ["layout.tsx"]
+
+[[quest]]
+id = "link-nav"
+title = "Navigation"
+track = "next"
+kind = "drill"
+brief = "Link the pages with `Link` and add a button that navigates with `useRouter`. Watch the network panel to see what is fetched on each navigation."
+skills = ["Link", "useRouter"]
+
+[[quest]]
+id = "server-vs-client"
+title = "Server or Client"
+track = "next"
+kind = "drill"
+brief = "Make one component log on the server and one marked `\"use client\"` log in the browser. Try to use `useState` in a server component and read the error."
+skills = ["use client"]
+
+[[quest]]
+id = "metadata"
+title = "Metadata"
+track = "next"
+kind = "drill"
+brief = "Give every page a title and description with the `metadata` export and a dynamic title from `generateMetadata` on one page. Check the HTML head."
+skills = ["metadata"]
+
+[[quest]]
+id = "image-assets"
+title = "Static Assets and Images"
+track = "next"
+kind = "drill"
+brief = "Serve an image from `public` with a plain `img` and with `next/image`. Compare the requests and the generated markup."
+skills = ["next/image"]
+
+[[quest]]
+id = "build-output"
+title = "Reading the Build"
+track = "next"
+kind = "drill"
+brief = "Run `next build` and read the route table: which routes are static and which are dynamic, and why."
+skills = ["next build"]
+
+[[quest]]
+id = "server-fetch"
+title = "Fetching on the Server"
+track = "next"
+kind = "drill"
+brief = "Make a page an `async` server component that reads a local JSON file and renders it. Confirm no JavaScript for it reaches the browser."
+skills = ["async components"]
+
+[[quest]]
+id = "svelte-create-app"
+title = "A Svelte App"
+track = "svelte"
+kind = "drill"
+brief = "Scaffold a Svelte 5 project with `sv create` and replace the starter with a greeting component that has scoped styles."
+skills = ["Svelte", "Vite"]
+
+[[quest]]
+id = "state-rune"
+title = "The $state Rune"
+track = "svelte"
+kind = "drill"
+brief = "Build a counter with `$state` and a list where you `push` to a `$state` array. Note that mutation updates the view."
+skills = ["$state"]
+
+[[quest]]
+id = "derived-rune"
+title = "The $derived Rune"
+track = "svelte"
+kind = "drill"
+brief = "Add a doubled value and a parity label with `$derived`, and a `$derived.by` block that sums a list. Log when each recomputes."
+skills = ["$derived"]
+
+[[quest]]
+id = "svelte-events"
+title = "Event Attributes"
+track = "svelte"
+kind = "drill"
+brief = "Handle clicks, input and keydown with event attributes, including a handler that calls `preventDefault`. Build a small key logger."
+skills = ["events"]
+
+[[quest]]
+id = "control-blocks"
+title = "Control Flow Blocks"
+track = "svelte"
+kind = "drill"
+brief = "Render a list with `{#each}` using a key, an empty state with `{:else}` and a fake slow promise with `{#await}`."
+skills = ["if", "each", "await"]
+
+[[quest]]
+id = "svelte-bindings"
+title = "Bindings"
+track = "svelte"
+kind = "drill"
+brief = "Build a form with `bind:value`, `bind:checked` and `bind:group` for radio buttons, previewing the values live."
+skills = ["bind:value"]
+
+[[quest]]
+id = "props-rune"
+title = "The $props Rune"
+track = "svelte"
+kind = "drill"
+brief = "Split a product card into child components that receive data with `$props`, including a default value and a rest prop."
+skills = ["$props"]
+
+[[quest]]
+id = "snippets"
+title = "Snippets"
+track = "svelte"
+kind = "drill"
+brief = "Write a `Table` component that takes `header` and `row` snippets and renders them with `{@render}`. Use it for two different datasets."
+skills = ["snippets", "render"]
+
+[[quest]]
+id = "playground-output"
+title = "Read the Output"
+track = "svelte"
+kind = "drill"
+brief = "Paste your counter into the Svelte playground and read the JS output tab. Find where `$state` became a function call."
+skills = ["compiler output"]
+
+[[quest]]
+id = "effect-first"
+title = "First $effect"
+track = "svelte"
+kind = "drill"
+brief = "Sync a `$state` value to `localStorage` with `$effect` and restore it on load. Note when the effect runs."
+skills = ["$effect"]
+
+[[quest]]
+id = "quiz-app"
+title = "Quiz App"
+track = "svelte"
+kind = "quest"
+brief = "Build a ten question quiz with a progress bar, score, review screen and restart, using runes for all state."
+skills = ["components", "state"]
+
+[[quest]]
+id = "vue-create-app"
+title = "A Vue App"
+track = "vue"
+kind = "drill"
+brief = "Scaffold a Vue 3 TypeScript project with `create-vue` and write a single file component with script setup, template and scoped style."
+skills = ["Vue", "Vite"]
+
+[[quest]]
+id = "ref-counter"
+title = "ref"
+track = "vue"
+kind = "drill"
+brief = "Build a counter with `ref` and show when you need `.value` in script and why you do not in the template."
+skills = ["ref"]
+
+[[quest]]
+id = "reactive-object"
+title = "reactive"
+track = "vue"
+kind = "drill"
+brief = "Hold a form in a `reactive` object, then try destructuring it and show reactivity being lost. Fix it with `toRefs`."
+skills = ["reactive"]
+
+[[quest]]
+id = "vue-computed-first"
+title = "computed"
+track = "vue"
+kind = "drill"
+brief = "Add a filtered and sorted list as a `computed` over a `ref` array with a search box. Log when it recomputes."
+skills = ["computed"]
+
+[[quest]]
+id = "directives"
+title = "Template Directives"
+track = "vue"
+kind = "drill"
+brief = "Render a list with `v-for` and a key, toggle panels with `v-if` and `v-show`, and explain the difference in the DOM."
+skills = ["v-if", "v-for"]
+
+[[quest]]
+id = "v-model"
+title = "v-model"
+track = "vue"
+kind = "drill"
+brief = "Build a settings form with `v-model` on text, number, checkbox and select, using the `.trim` and `.number` modifiers."
+skills = ["v-model"]
+
+[[quest]]
+id = "vue-events"
+title = "Event Handling"
+track = "vue"
+kind = "drill"
+brief = "Handle clicks and keys with `@click` and `@keyup.enter` modifiers. Build a tag input that adds a tag on Enter and removes on Backspace."
+skills = ["v-on"]
+
+[[quest]]
+id = "props-emits"
+title = "Props and Emits"
+track = "vue"
+kind = "drill"
+brief = "Build a rating component that takes a value prop and emits `update` with typed `defineProps` and `defineEmits`. Use it three times."
+skills = ["defineProps", "defineEmits"]
+
+[[quest]]
+id = "vue-devtools"
+title = "Vue DevTools"
+track = "vue"
+kind = "drill"
+brief = "Install Vue DevTools, inspect component state, edit a ref live and use the timeline to see events and renders."
+skills = ["DevTools"]
+
+[[quest]]
+id = "template-refs"
+title = "Template Refs"
+track = "vue"
+kind = "drill"
+brief = "Focus an input on mount with `useTemplateRef` and measure an element's size after render."
+skills = ["useTemplateRef"]
+
+[[quest]]
+id = "weather-cards"
+title = "Weather Cards"
+track = "vue"
+kind = "quest"
+brief = "Build a weather dashboard from a local JSON fixture with city cards, unit toggle, sorting and a detail panel."
+skills = ["components", "fetch"]
+
+[[quest]]
+id = "playground"
+title = "Solid Playground"
+track = "solid"
+kind = "drill"
+brief = "Write a counter in the Solid playground and read its compiled output. Find the template string and the effect that updates the text."
+skills = ["SolidJS"]
+
+[[quest]]
+id = "create-signal"
+title = "createSignal"
+track = "solid"
+kind = "drill"
+brief = "Build a counter with `createSignal`. Show that the getter must be called and what happens if you pass the value instead."
+skills = ["createSignal"]
+
+[[quest]]
+id = "runs-once"
+title = "Components Run Once"
+track = "solid"
+kind = "drill"
+brief = "Put a `console.log` in a Solid component and in an equal React component. Click 10 times and compare how often each body runs."
+skills = ["rendering model"]
+
+[[quest]]
+id = "create-effect"
+title = "createEffect"
+track = "solid"
+kind = "drill"
+brief = "Log the counter on every change with `createEffect` and update the document title. Show that the effect tracks only what it reads."
+skills = ["createEffect"]
+
+[[quest]]
+id = "create-memo"
+title = "createMemo"
+track = "solid"
+kind = "drill"
+brief = "Derive an expensive Fibonacci value with `createMemo` and with a plain function. Count calls of each when two places read it."
+skills = ["createMemo"]
+
+[[quest]]
+id = "show-for"
+title = "Show and For"
+track = "solid"
+kind = "drill"
+brief = "Render a list with `<For>` and a fallback, and a detail panel with `<Show>` that only appears when an item is selected."
+skills = ["Show", "For"]
+
+[[quest]]
+id = "props-reactivity"
+title = "Props Stay Reactive"
+track = "solid"
+kind = "drill"
+brief = "Destructure props in a child component and show that updates stop. Fix it with `props.name` access and with `splitProps`."
+skills = ["props"]
+
+[[quest]]
+id = "solid-events"
+title = "Events in Solid"
+track = "solid"
+kind = "drill"
+brief = "Build a drawing pad that records pointer positions into a signal array and renders them as SVG circles."
+skills = ["events"]
+
+[[quest]]
+id = "devtools-first"
+title = "Debugging Solid"
+track = "solid"
+kind = "drill"
+brief = "Use the Solid devtools or `console.log` in effects to find which DOM nodes update on a change. Draw the graph of your counter app."
+skills = ["debugging"]
+
+[[quest]]
+id = "angular-create-app"
+title = "An Angular App"
+track = "angular"
+kind = "drill"
+brief = "Create a standalone Angular project with the CLI and replace the starter with a component that greets a name."
+skills = ["Angular CLI"]
+
+[[quest]]
+id = "signal-first"
+title = "signal in Angular"
+track = "angular"
+kind = "drill"
+brief = "Build a counter component with `signal`, `set` and `update`, reading it in the template by calling it."
+skills = ["signal"]
+
+[[quest]]
+id = "angular-computed-first"
+title = "computed in Angular"
+track = "angular"
+kind = "drill"
+brief = "Add a total price `computed` over a signal list of cart items with quantity controls."
+skills = ["computed"]
+
+[[quest]]
+id = "control-flow"
+title = "Control Flow"
+track = "angular"
+kind = "drill"
+brief = "Render a list with `@for` and `track`, an empty state with `@empty`, and a status badge with `@switch`."
+skills = ["if", "for", "switch"]
+
+[[quest]]
+id = "angular-bindings"
+title = "Bindings"
+track = "angular"
+kind = "drill"
+brief = "Build a slider that controls the width of a box with property binding, class binding and an `(input)` event binding."
+skills = ["property binding", "events"]
+
+[[quest]]
+id = "input-output"
+title = "input and output"
+track = "angular"
+kind = "drill"
+brief = "Write a `star-rating` component with an `input()` value and an `output()` change event and use it in a list."
+skills = ["input", "output"]
+
+[[quest]]
+id = "services"
+title = "Services and inject"
+track = "angular"
+kind = "drill"
+brief = "Move the cart into an injectable service that holds signals, and `inject` it into two components that stay in sync."
+skills = ["dependency injection"]
+
+[[quest]]
+id = "angular-devtools"
+title = "Angular DevTools"
+track = "angular"
+kind = "drill"
+brief = "Use Angular DevTools to inspect the component tree, read signal values and profile one change detection cycle."
+skills = ["DevTools"]
+
+[[quest]]
+id = "pipes-first"
+title = "Built In Pipes"
+track = "angular"
+kind = "drill"
+brief = "Format dates, currency and percentages with built in pipes in a small invoice view, and switch locale."
+skills = ["pipes"]
+
+[[quest]]
+id = "habit-tracker"
+title = "Habit Tracker"
+track = "angular"
+kind = "quest"
+brief = "Build a habit tracker with a weekly grid, streak counter and a service storing state in signals persisted to `localStorage`."
+skills = ["signals", "components"]
+
+[[quest]]
+id = "where-state-lives"
+title = "Where State Lives"
+track = "state"
+kind = "drill"
+brief = "Take your tip splitter and classify each piece of state as local, shared, URL, server or derived. Remove one piece that should have been derived."
+skills = ["state ownership"]
+
+[[quest]]
+id = "pure-reducer"
+title = "A Pure Reducer"
+track = "state"
+kind = "drill"
+brief = "Write a `reducer(state, action)` for a shopping cart with add, remove and change quantity, and test that it never mutates its input."
+skills = ["reducers"]
+
+[[quest]]
+id = "immutable-updates"
+title = "Immutable Updates"
+track = "state"
+kind = "drill"
+brief = "Update a deeply nested settings object immutably with spread, then with `structuredClone`, and measure both on 10,000 updates."
+skills = ["immutability"]
+
+[[quest]]
+id = "immer-first"
+title = "Immer"
+track = "state"
+kind = "drill"
+brief = "Rewrite your cart reducer with Immer's `produce` and show it still returns new references only for changed branches."
+skills = ["Immer"]
+
+[[quest]]
+id = "url-state"
+title = "State in the URL"
+track = "state"
+kind = "drill"
+brief = "Store the filters of your weather dashboard in the query string so reload and back keep them."
+skills = ["URLSearchParams"]
+
+[[quest]]
+id = "normalize"
+title = "Normalized Shape"
+track = "state"
+kind = "drill"
+brief = "Convert a nested list of posts with embedded authors into `byId` and `allIds` tables and write selectors that rebuild the view."
+skills = ["normalization"]
+
+[[quest]]
+id = "derived-not-stored"
+title = "Derived, Not Stored"
+track = "state"
+kind = "drill"
+brief = "Find a bug in a form where `fullName` is stored next to first and last name. Remove the stored copy and derive it."
+skills = ["derived state"]
+
+[[quest]]
+id = "loading-states"
+title = "Loading, Error, Empty"
+track = "data"
+kind = "drill"
+brief = "Model a request as a discriminated union of idle, loading, success and error, and render each case in a component."
+skills = ["async UI"]
+
+[[quest]]
+id = "race-condition"
+title = "Race Conditions"
+track = "data"
+kind = "drill"
+brief = "Build a search that fires a request per keystroke against a fake API with random delays. Show stale results winning, then fix it."
+skills = ["race conditions"]
+
+[[quest]]
+id = "abort-controller"
+title = "AbortController"
+track = "data"
+kind = "drill"
+brief = "Cancel in flight fetches with `AbortController` when the query changes or the component unmounts. Prove it in the network panel."
+skills = ["AbortController"]
+
+[[quest]]
+id = "mock-server"
+title = "A Local Mock API"
+track = "data"
+kind = "drill"
+brief = "Write a tiny Node server or use MSW to serve a JSON API with latency and random failures for all later drills."
+skills = ["mock server"]
+
+[[quest]]
+id = "cache-headers"
+title = "Cache Headers"
+track = "data"
+kind = "drill"
+brief = "Serve the same JSON with `Cache-Control: max-age` and with `ETag`. Observe what the browser does on reload in the network panel."
+skills = ["HTTP caching"]
+
+[[quest]]
+id = "polling"
+title = "Polling"
+track = "data"
+kind = "drill"
+brief = "Poll your mock API every 5 seconds, pause when the tab is hidden with the Page Visibility API and resume on focus."
+skills = ["polling"]
+
+[[quest]]
+id = "view-source"
+title = "View Source vs DOM"
+track = "render"
+kind = "drill"
+brief = "Compare the view-source HTML of your React app and your Next server page. Write down what a crawler and a slow phone see first."
+skills = ["CSR", "SSR"]
+
+[[quest]]
+id = "static-page"
+title = "A Static Page"
+track = "render"
+kind = "drill"
+brief = "Write a Node script that renders your weather fixture into plain HTML files with no client JavaScript, and serve them."
+skills = ["SSG"]
+
+[[quest]]
+id = "measure-first-paint"
+title = "Measuring First Paint"
+track = "render"
+kind = "drill"
+brief = "Throttle to slow 4G and measure FCP and LCP of your React app and your static page. Explain the gap."
+skills = ["web vitals"]
+
+[[quest]]
+id = "e-boss-five-ways"
+title = "BOSS: One App, Five Ways"
+track = "found"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from E-Rank."
+brief = "Build the same habit tracker in vanilla TypeScript with your value boxes, React, Svelte, Vue and Solid, with identical features and tests. Write a page comparing lines of code, bundle size and how each one decides what to update."
 skills = ["everything from E-Rank"]
