@@ -1,3 +1,1079 @@
-# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
-# where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint reactive` to see which gates still need questions.
+[[question]]
+track = "found"
+gate = "E"
+prompt = "A subject has three observers. One calls unsubscribe, then notify(5) runs. How many observers receive 5?"
+options = ["3", "2", "1", "0"]
+answer = 2
+explain = "Unsubscribed observers are removed from the list, so two remain."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which change can a Proxy set or defineProperty trap see, but a defineProperty accessor installed on existing keys cannot?"
+options = ["Adding a brand new property", "Reading an existing property", "Writing an existing property", "Calling an existing method"]
+answer = 1
+explain = "defineProperty only intercepts keys that were defined ahead of time; a Proxy sees every key."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "With a typical signal library that skips equal writes, what is runs at the end?"
+code = '''
+const a = signal(1);
+const b = computed(() => a.get() * 2);
+let runs = 0;
+effect(() => { runs++; b.get(); });
+a.set(1);
+a.set(2);
+'''
+options = ["1", "3", "4", "2"]
+answer = 4
+explain = "The effect runs once initially, set(1) is equal and skipped, set(2) runs it again."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "In the diamond a -> b, a -> c, (b, c) -> d with naive synchronous push, what can d observe right after a.set?"
+options = ["Only the old values of b and c", "Only the new values of b and c", "A mix of the new b and the old c", "An exception from the graph"]
+answer = 3
+explain = "Naive push runs d as soon as b changes, before c updated: a glitch."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "In push-pull propagation, what does a write to a source do immediately?"
+options = ["Recomputes every downstream computed", "Marks downstream nodes dirty or possibly dirty without recomputing them", "Nothing until an effect polls it", "Disposes every downstream node"]
+answer = 2
+explain = "Push marks, pull recomputes lazily on read."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "An effect creates an inner effect each time it runs. Without an ownership tree, what is true after 100 re-runs of the outer effect?"
+options = ["100 inner effects are alive and all still react", "Only the newest inner effect remains", "The old inner effects are collected immediately", "The outer effect throws"]
+answer = 1
+explain = "Without owners nothing disposes the old inner effects, so they leak and keep running."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "In the TC39 Signals proposal, which object lets a framework learn that a computed may have become dirty so it can schedule effects?"
+options = ["Signal.Effect", "Signal.Computed.subscribe", "Signal.State.observe", "Signal.subtle.Watcher"]
+answer = 4
+explain = "The proposal has no effect primitive; frameworks build effects on Signal.subtle.Watcher."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "Why do libraries such as Preact Signals keep a version number on each source?"
+options = ["To support undo and redo", "To order effects for devtools", "So a computed can check whether any dependency changed without recomputing", "To serialize state for SSR"]
+answer = 3
+explain = "Comparing stored and current versions verifies freshness cheaply."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "What does incremental view maintenance guarantee about a maintained query result?"
+options = ["It lags one update behind", "It equals re-running the query from scratch on the current data", "It supports inserts but never deletes", "It needs a full scan per change"]
+answer = 2
+explain = "IVM applies deltas so the result always matches full recomputation."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "In demand driven incremental computation in the style of Adapton, when is a dirty thunk recomputed?"
+options = ["Only when something reads it", "Eagerly on every input change", "On a fixed timer", "Only when the program restarts"]
+answer = 1
+explain = "Demanded computation recomputes lazily on read, so unread results cost nothing."
+
+[[question]]
+track = "rx"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+of(1, 2, 3).pipe(
+  map(x => x * 10),
+  filter(x => x > 10),
+).subscribe(console.log);
+'''
+options = ["10, 20, 30", "30 only", "Nothing until connect is called", "20, then 30"]
+answer = 4
+explain = "map gives 10, 20, 30 and filter keeps values above 10."
+
+[[question]]
+track = "rx"
+gate = "E"
+prompt = "Two subscribers subscribe to the same interval(1000) Observable one second apart. What does each receive?"
+options = ["They share a single counter", "The second one receives nothing", "Each gets its own counter starting at 0", "The second one starts at 1"]
+answer = 3
+explain = "interval is cold: each subscription starts its own timer."
+
+[[question]]
+track = "rx"
+gate = "D"
+prompt = "In a typeahead, which operator guarantees an older request's result never appears after a newer one's?"
+options = ["mergeMap", "switchMap", "concatMap", "exhaustMap"]
+answer = 2
+explain = "switchMap unsubscribes from the previous inner request when a new value arrives."
+
+[[question]]
+track = "rx"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+const s = new BehaviorSubject(1);
+s.next(2);
+s.subscribe(v => console.log(v));
+s.next(3);
+'''
+options = ["2, then 3", "1, 2, 3", "3 only", "1, then 3"]
+answer = 1
+explain = "A BehaviorSubject replays its current value, 2, to new subscribers, then 3 arrives."
+
+[[question]]
+track = "rx"
+gate = "C"
+prompt = "In TestScheduler marble syntax, what does --a--b| describe?"
+options = ["a and b at once, then an error", "a at frame 1, b at frame 2, no completion", "A subscription point followed by two values", "a at frame 2, b at frame 5, complete at frame 6"]
+answer = 4
+explain = "Each character is one frame; | is completion."
+
+[[question]]
+track = "rx"
+gate = "C"
+prompt = "With default settings, how do throttleTime(1000) and auditTime(1000) differ?"
+options = ["They behave identically", "auditTime emits the first value, throttleTime the last", "throttleTime emits the first value of a window, auditTime the last", "throttleTime buffers all values of the window"]
+answer = 3
+explain = "throttleTime is leading by default; auditTime emits the most recent value when the window ends."
+
+[[question]]
+track = "rx"
+gate = "B"
+prompt = "In a minimal Observable, what must happen after a subscriber's error handler is called?"
+options = ["Values keep being delivered", "The subscription closes, teardown runs and no further values are delivered", "The source restarts automatically", "Nothing, only complete can end a stream"]
+answer = 2
+explain = "error and complete are terminal and trigger teardown."
+
+[[question]]
+track = "rx"
+gate = "B"
+prompt = "In Reactive Streams style backpressure, what does subscription.request(5) mean?"
+options = ["The consumer can accept up to 5 more items", "The producer must send exactly 5 items and complete", "Buffer 5 items and drop the rest", "Retry the source 5 times"]
+answer = 1
+explain = "request(n) signals demand; the producer may send at most n more."
+
+[[question]]
+track = "rx"
+gate = "A"
+prompt = "What is operator fusion?"
+options = ["Merging two source streams", "Running operators on worker threads", "Sharing one subscription between operators", "Combining adjacent operators into one step to cut per operator overhead without changing semantics"]
+answer = 4
+explain = "Fusion removes intermediate subscribers while keeping behavior."
+
+[[question]]
+track = "rx"
+gate = "A"
+prompt = "When a client reconnects to a resumable streaming protocol, what must it send to continue without loss or duplicates?"
+options = ["Its user agent string", "Nothing, the server resends everything", "The offset or sequence number of the last item it processed", "Only a fresh subscription id"]
+answer = 3
+explain = "Resumption needs a durable position to restart from."
+
+[[question]]
+track = "react"
+gate = "E"
+prompt = "What does the button show after one click?"
+code = '''
+function Counter() {
+  const [n, setN] = useState(0);
+  return (
+    <button onClick={() => { setN(n + 1); setN(n + 1); setN(n + 1); }}>
+      {n}
+    </button>
+  );
+}
+'''
+options = ["3", "1", "0", "2"]
+answer = 2
+explain = "All three calls use the same n from the render, so each sets 1."
+
+[[question]]
+track = "react"
+gate = "E"
+prompt = "What does {count && <p>Items</p>} render when count is 0?"
+options = ["0", "Nothing", "false", "An empty paragraph"]
+answer = 1
+explain = "0 is falsy but is a renderable number, so React prints 0."
+
+[[question]]
+track = "react"
+gate = "D"
+prompt = "An effect lists an object literal created during render in its dependency array. What happens?"
+options = ["It runs once on mount", "It never runs", "React throws an error", "The effect runs after every render"]
+answer = 4
+explain = "A new object each render is never equal to the previous one."
+
+[[question]]
+track = "react"
+gate = "D"
+prompt = "What happens when you change the key of a component?"
+options = ["It only re-renders with the same state", "Nothing at all", "React unmounts it and mounts a fresh instance with new state", "React moves it to the end of its parent"]
+answer = 3
+explain = "A new key means a new identity."
+
+[[question]]
+track = "react"
+gate = "C"
+prompt = "What does useTransition mark as non urgent?"
+options = ["All effects of the component", "The state updates made inside startTransition", "Network requests made by the component", "The DOM commit of the next render"]
+answer = 2
+explain = "Updates inside startTransition can be interrupted by urgent ones."
+
+[[question]]
+track = "react"
+gate = "C"
+prompt = "Why does useSyncExternalStore exist?"
+options = ["To read external mutable stores without tearing during concurrent rendering", "To persist state to storage", "To sync state with a server", "To replace context"]
+answer = 1
+explain = "It forces consistent snapshots of external stores."
+
+[[question]]
+track = "react"
+gate = "B"
+prompt = "In the Fiber architecture, which phase can be interrupted and restarted?"
+options = ["The commit phase", "Both phases", "Neither phase", "The render phase"]
+answer = 4
+explain = "Commit is synchronous so the DOM is never half updated."
+
+[[question]]
+track = "react"
+gate = "B"
+prompt = "How does React tell useState calls apart between renders?"
+options = ["By the variable names", "By the key prop", "By the order of hook calls on the component's fiber", "By compiler generated ids"]
+answer = 3
+explain = "Hooks are a list indexed by call order, hence the rules of hooks."
+
+[[question]]
+track = "react"
+gate = "A"
+prompt = "A transition render is in progress when an urgent update arrives. What does concurrent React do?"
+options = ["Waits for the transition to finish", "Interrupts it, renders the urgent update first, then restarts the transition on top", "Drops both updates", "Commits the transition partially"]
+answer = 2
+explain = "Lanes let urgent work preempt, then lower lanes are rebased and rerendered."
+
+[[question]]
+track = "react"
+gate = "A"
+prompt = "What does the React Compiler store in its memo cache slots?"
+options = ["Previous inputs and outputs of reactive scopes, to skip work when inputs are equal", "Component state", "Network responses", "DOM refs"]
+answer = 1
+explain = "Each scope checks its dependencies against cached slots."
+
+[[question]]
+track = "next"
+gate = "E"
+prompt = "Which file renders the UI for /blog in the App Router?"
+options = ["app/blog/layout.tsx", "pages/blog/index.ts", "app/blog/route.ts", "app/blog/page.tsx"]
+answer = 4
+explain = "page.tsx makes a segment publicly routable as a page."
+
+[[question]]
+track = "next"
+gate = "E"
+prompt = "What does \"use client\" at the top of a file do?"
+options = ["Makes the component render only in the browser with no SSR", "Disables server components app wide", "Marks a boundary whose components also run in the browser; they are still server rendered", "Turns on static export"]
+answer = 3
+explain = "Client components are prerendered on the server and hydrated."
+
+[[question]]
+track = "next"
+gate = "D"
+prompt = "What does generateStaticParams do?"
+options = ["Validates search params", "Returns the params of dynamic routes to prerender at build time", "Generates API route handlers", "Sets cookies for a route"]
+answer = 2
+explain = "It lists the dynamic segments to render statically."
+
+[[question]]
+track = "next"
+gate = "D"
+prompt = "A form posts to a server action. With JavaScript disabled, what happens on submit?"
+options = ["The form still submits and the action runs", "Nothing happens", "An error page appears", "The page reloads without running the action"]
+answer = 1
+explain = "Server actions in forms are progressively enhanced."
+
+[[question]]
+track = "next"
+gate = "C"
+prompt = "What invalidates data cached with cacheTag('posts')?"
+options = ["Reloading the browser tab", "Clearing localStorage", "Navigating with a Link", "Calling revalidateTag('posts')"]
+answer = 4
+explain = "Tags are invalidated on the server with revalidateTag."
+
+[[question]]
+track = "next"
+gate = "C"
+prompt = "With Partial Prerendering, what does the user receive first?"
+options = ["Nothing until all data is loaded", "Only client JavaScript", "A prerendered static shell with Suspense fallbacks for the dynamic holes", "A redirect to a dynamic route"]
+answer = 3
+explain = "The static shell is served instantly and dynamic parts stream in."
+
+[[question]]
+track = "next"
+gate = "B"
+prompt = "What does the RSC payload contain for a client component?"
+options = ["Its full source code", "A reference to its module and export, plus its serialized props", "Only its rendered HTML", "Nothing, it is skipped"]
+answer = 2
+explain = "The client resolves the reference through the manifest."
+
+[[question]]
+track = "next"
+gate = "B"
+prompt = "Which prop cannot be passed from a server component to a client component?"
+options = ["A regular function", "A Date", "A promise", "A plain object"]
+answer = 1
+explain = "Functions are not serializable unless they are server actions."
+
+[[question]]
+track = "next"
+gate = "A"
+prompt = "Why must a server action check authorization itself, even on a protected page?"
+options = ["Pages are never protected", "Cookies are not sent to actions", "Actions run in the browser", "It is a public POST endpoint that anyone can call directly"]
+answer = 4
+explain = "The page guard does not protect the action endpoint."
+
+[[question]]
+track = "next"
+gate = "A"
+prompt = "Self-hosting Next on several instances, what keeps cached data and revalidation consistent?"
+options = ["Sticky sessions alone", "Nothing, each instance is independent", "A shared cache handler such as Redis used by every instance", "A CDN in front of the instances alone"]
+answer = 3
+explain = "Each instance otherwise holds its own cache."
+
+[[question]]
+track = "svelte"
+gate = "E"
+prompt = "What does the button show after two clicks?"
+code = '''
+<script>
+  let count = $state(0);
+  let doubled = $derived(count * 2);
+</script>
+
+<button onclick={() => count++}>{doubled}</button>
+'''
+options = ["2", "4", "0", "NaN"]
+answer = 2
+explain = "count becomes 2 and doubled derives 4."
+
+[[question]]
+track = "svelte"
+gate = "E"
+prompt = "Which rune declares a component's props in Svelte 5?"
+options = ["$props", "$state", "$bindable", "$derived"]
+answer = 1
+explain = "let { a, b } = $props() declares props."
+
+[[question]]
+track = "svelte"
+gate = "D"
+prompt = "Where does a load function in +page.server.ts run?"
+options = ["Only in the browser", "On both server and browser", "Only at build time", "Only on the server"]
+answer = 4
+explain = "Server load functions never run in the browser; +page.ts loads can."
+
+[[question]]
+track = "svelte"
+gate = "D"
+prompt = "What happens to a function returned from an $effect?"
+options = ["It becomes the derived value", "It is ignored", "It runs as cleanup before the effect re-runs and when it is destroyed", "It runs once on mount"]
+answer = 3
+explain = "Effects may return a teardown function."
+
+[[question]]
+track = "svelte"
+gate = "C"
+prompt = "What does use:enhance add to a SvelteKit form?"
+options = ["Client side validation only", "Submission with fetch and a page update without a full reload, while still working without JS", "The ability to work without a server", "Encryption of the form data"]
+answer = 2
+explain = "Forms work without JS and enhance progressively."
+
+[[question]]
+track = "svelte"
+gate = "C"
+prompt = "When should you use $state.raw?"
+options = ["For values that are replaced rather than mutated, such as large immutable data", "For values that need deep reactivity", "For data loaded on the server", "For component props"]
+answer = 1
+explain = "Raw state skips deep proxies; only reassignment updates."
+
+[[question]]
+track = "svelte"
+gate = "B"
+prompt = "In compiled Svelte 5 output, what does a read of a $state variable count become?"
+options = ["A plain variable read", "A store subscription", "A Proxy property lookup", "A runtime call such as $.get(count)"]
+answer = 4
+explain = "Runes compile to signal reads and writes."
+
+[[question]]
+track = "svelte"
+gate = "B"
+prompt = "How does SvelteKit serialize load data so that dates, maps and repeated references survive?"
+options = ["With JSON.stringify", "With structuredClone over a channel", "With devalue", "With MessagePack"]
+answer = 3
+explain = "devalue handles types and references JSON cannot."
+
+[[question]]
+track = "svelte"
+gate = "A"
+prompt = "What does a SvelteKit adapter produce?"
+options = ["A compiler plugin for Svelte", "Build output for a target platform from the generic server and assets", "A test harness", "A markup preprocessor"]
+answer = 2
+explain = "Adapters package the app for a deployment target."
+
+[[question]]
+track = "svelte"
+gate = "A"
+prompt = "How should $: total = a + b from Svelte 4 be written with runes?"
+options = ["let total = $derived(a + b)", "$effect(() => { total = a + b })", "let total = $state(a + b)", "let total = a + b"]
+answer = 1
+explain = "Reactive declarations become $derived."
+
+[[question]]
+track = "vue"
+gate = "E"
+prompt = "What is state.count after this code?"
+code = '''
+const state = reactive({ count: 0 })
+let { count } = state
+count++
+'''
+options = ["1", "undefined", "It throws", "0"]
+answer = 4
+explain = "Destructuring copies the number; the local variable is not reactive."
+
+[[question]]
+track = "vue"
+gate = "E"
+prompt = "In script setup, how do you read the value of a ref named n?"
+options = ["n", "n()", "n.value", "n.get()"]
+answer = 3
+explain = "Refs are unwrapped in templates but not in script."
+
+[[question]]
+track = "vue"
+gate = "D"
+prompt = "What is the difference between watch and watchEffect?"
+options = ["They are identical", "watchEffect tracks whatever it reads; watch tracks an explicit source and gets old and new values", "watch always runs immediately, watchEffect never does", "watchEffect only works with async functions"]
+answer = 2
+explain = "watch is explicit and lazy by default; watchEffect tracks automatically and runs immediately."
+
+[[question]]
+track = "vue"
+gate = "D"
+prompt = "What does a scoped slot let a child component do?"
+options = ["Pass data back to the slot content provided by the parent", "Style the parent component", "Emit events to the parent", "Inject services into the parent"]
+answer = 1
+explain = "Slot props expose child data to the parent's template."
+
+[[question]]
+track = "vue"
+gate = "C"
+prompt = "Why use shallowRef for a large dataset?"
+options = ["It makes deep field reads reactive and faster", "It persists the data", "It makes the data readonly", "Only replacing .value triggers updates, avoiding deep proxies"]
+answer = 4
+explain = "shallowRef skips deep conversion."
+
+[[question]]
+track = "vue"
+gate = "C"
+prompt = "In Nuxt, what does useAsyncData do during SSR?"
+options = ["Fetches only on the client", "Fetches on both server and client every time", "Fetches on the server and sends the result in the payload so the client does not refetch", "Caches the response on a CDN"]
+answer = 3
+explain = "The payload hydrates the client state."
+
+[[question]]
+track = "vue"
+gate = "B"
+prompt = "In Vue 3 reactivity, where is the map from target to key to dependencies kept?"
+options = ["As a hidden field on the object", "In a WeakMap keyed by the raw target object", "In a global array of effects", "On the component instance"]
+answer = 2
+explain = "targetMap is a WeakMap so targets can be collected."
+
+[[question]]
+track = "vue"
+gate = "B"
+prompt = "What are patch flags in compiled Vue templates?"
+options = ["Hints about which parts of a vnode are dynamic, so diffing skips the rest", "Error codes from the compiler", "Version numbers of components", "Switches for devtools"]
+answer = 1
+explain = "Patch flags make diffing targeted."
+
+[[question]]
+track = "vue"
+gate = "A"
+prompt = "What does Vapor mode change?"
+options = ["It adds a second virtual DOM", "It is a server runtime", "It replaces Pinia", "Templates compile to direct DOM operations bound to fine-grained effects, without a virtual DOM"]
+answer = 4
+explain = "Vapor removes the virtual DOM for compiled components."
+
+[[question]]
+track = "vue"
+gate = "A"
+prompt = "Migrating a Vue 2 app that used new Vue() as an event bus with $on, what is the Vue 3 situation?"
+options = ["$on works the same", "Pinia actions replace it automatically", "$on, $off and $once were removed; use a small emitter or shared state", "provide and inject emit events"]
+answer = 3
+explain = "Vue 3 removed the instance event API."
+
+[[question]]
+track = "solid"
+gate = "E"
+prompt = "After 5 clicks, how many times was \"render\" logged?"
+code = '''
+function Counter() {
+  const [n, setN] = createSignal(0);
+  console.log("render");
+  return <button onClick={() => setN(n() + 1)}>{n()}</button>;
+}
+'''
+options = ["6", "1", "5", "0"]
+answer = 2
+explain = "Solid components run once; only the text binding updates."
+
+[[question]]
+track = "solid"
+gate = "E"
+prompt = "Why should you not destructure props in Solid?"
+options = ["Props are reactive getters; destructuring reads them once and loses updates", "It throws an error", "It is slower", "TypeScript forbids it"]
+answer = 1
+explain = "Use props.x or splitProps to keep reactivity."
+
+[[question]]
+track = "solid"
+gate = "D"
+prompt = "How do For and Index differ?"
+options = ["They are identical", "Index only works with objects", "For only works with async data", "For keys rows by item reference; Index keys by position and gives the item as a signal"]
+answer = 4
+explain = "Index suits primitive lists that change in place."
+
+[[question]]
+track = "solid"
+gate = "D"
+prompt = "What does createResource return?"
+options = ["A promise", "A store", "A resource accessor with loading and error state, plus refetch and mutate", "An effect handle"]
+answer = 3
+explain = "Resources integrate async data with Suspense."
+
+[[question]]
+track = "solid"
+gate = "C"
+prompt = "What does reconcile do when you set store data from the server?"
+options = ["Replaces the whole store", "Diffs the new data against the store so unchanged parts keep identity and DOM", "Merges only the top level", "Sends the data back to the server"]
+answer = 2
+explain = "reconcile keeps fine-grained updates minimal."
+
+[[question]]
+track = "solid"
+gate = "C"
+prompt = "What happens to computations created outside any owner and outside createRoot?"
+options = ["They are never disposed, and Solid warns about it", "They throw immediately", "They are disposed immediately", "They attach to the nearest component"]
+answer = 1
+explain = "Without an owner nothing cleans them up."
+
+[[question]]
+track = "solid"
+gate = "B"
+prompt = "How does Solid's compiled JSX create DOM?"
+options = ["It creates vnodes and diffs them", "It sets innerHTML on each update", "It uses document.write", "It clones a template element and inserts dynamic parts with fine-grained effects"]
+answer = 4
+explain = "dom-expressions compiles to template cloning plus insert calls."
+
+[[question]]
+track = "solid"
+gate = "B"
+prompt = "In Solid's classic core, what is the difference between a STALE and a PENDING computation?"
+options = ["They mean the same", "PENDING means an async fetch is running", "STALE must recompute because a source changed; PENDING waits to see if an upstream memo changes", "STALE means it was disposed"]
+answer = 3
+explain = "The two states let memos avoid glitches and needless work."
+
+[[question]]
+track = "solid"
+gate = "A"
+prompt = "A React component syncs a derived value into state with useEffect. What is the idiomatic Solid port?"
+options = ["A createEffect that sets another signal", "A createMemo that derives the value", "A createResource", "An onMount handler"]
+answer = 2
+explain = "Derive, do not sync."
+
+[[question]]
+track = "solid"
+gate = "A"
+prompt = "What does Solid's universal renderer let you do?"
+options = ["Target a non DOM tree such as a canvas scene graph with the same reactivity", "Render only on the server", "Switch to a virtual DOM", "Run React components"]
+answer = 1
+explain = "createRenderer from solid-js/universal takes custom node operations."
+
+[[question]]
+track = "angular"
+gate = "E"
+prompt = "How do you read a signal named count in an Angular template?"
+options = ["{{ count }}", "{{ count.value }}", "{{ $count }}", "{{ count() }}"]
+answer = 4
+explain = "Signals are read by calling them."
+
+[[question]]
+track = "angular"
+gate = "E"
+prompt = "What is track used for in an @for block?"
+options = ["Sorting the list", "Filtering the list", "Identifying items so DOM nodes are reused when the list changes", "Paginating the list"]
+answer = 3
+explain = "track gives each item an identity."
+
+[[question]]
+track = "angular"
+gate = "D"
+prompt = "What does toSignal(obs$) do?"
+options = ["Converts a signal into an observable", "Subscribes and exposes the latest value as a signal, unsubscribing on destroy", "Creates a Subject", "Runs change detection once"]
+answer = 2
+explain = "toSignal bridges RxJS into signals."
+
+[[question]]
+track = "angular"
+gate = "D"
+prompt = "What is linkedSignal for?"
+options = ["A writable signal whose value resets when a source signal changes", "Linking two components", "Router links", "Binding forms to the server"]
+answer = 1
+explain = "It derives a default but still accepts writes."
+
+[[question]]
+track = "angular"
+gate = "C"
+prompt = "In a zoneless app, which of these does not trigger a view update by itself?"
+options = ["Setting a signal read in the template", "A template event handler", "Calling markForCheck", "Changing a plain class field inside a setTimeout callback"]
+answer = 4
+explain = "Without zone.js nothing notices plain field changes."
+
+[[question]]
+track = "angular"
+gate = "C"
+prompt = "An OnPush child gets an array input that the parent mutates with push. What happens?"
+options = ["It updates normally", "Angular throws an error", "The child does not update because the reference did not change", "It renders twice"]
+answer = 3
+explain = "OnPush compares input references."
+
+[[question]]
+track = "angular"
+gate = "B"
+prompt = "How does zone.js know that async work happened?"
+options = ["Browsers report it through hooks", "It monkey patches async APIs such as setTimeout, promises and addEventListener", "It polls every frame", "The compiler instruments the code"]
+answer = 2
+explain = "Patching lets it run code around every callback."
+
+[[question]]
+track = "angular"
+gate = "B"
+prompt = "Ivy compiled templates have which two blocks?"
+options = ["Creation mode and update mode", "Server and client", "Static and dynamic CSS", "Init and destroy"]
+answer = 1
+explain = "Creation builds nodes once; update refreshes bindings."
+
+[[question]]
+track = "angular"
+gate = "A"
+prompt = "What is the main risk when moving a large app to zoneless?"
+options = ["The router stops working", "Dependency injection breaks", "Forms are removed", "Code that changes plain state outside signals and templates, relying on zone.js to refresh"]
+answer = 4
+explain = "Those updates silently stop appearing."
+
+[[question]]
+track = "angular"
+gate = "A"
+prompt = "What does @defer (hydrate on viewport) do?"
+options = ["Renders the block only on the client", "Skips server rendering of the block", "Leaves the server rendered block dehydrated until it enters the viewport, then loads and hydrates it", "Prefetches every chunk at startup"]
+answer = 3
+explain = "Incremental hydration delays code and work."
+
+[[question]]
+track = "state"
+gate = "E"
+prompt = "What is wrong with this reducer for a Redux style store?"
+code = '''
+function reducer(state, action) {
+  state.items.push(action.item);
+  return state;
+}
+'''
+options = ["Nothing", "It mutates and returns the same reference, so subscribers may miss the change", "It should be async", "It should return undefined"]
+answer = 2
+explain = "Reducers must return new references for changed data."
+
+[[question]]
+track = "state"
+gate = "E"
+prompt = "Which value should usually be derived instead of stored?"
+options = ["fullName from firstName and lastName", "The text a user is typing", "The current route", "The session token"]
+answer = 1
+explain = "Storing derived data invites drift."
+
+[[question]]
+track = "state"
+gate = "D"
+prompt = "A component uses useSelector(state => state.items.filter(i => i.done)). What happens?"
+options = ["It never re-renders", "It throws", "The result is memoized automatically", "It re-renders on every store update because a new array is returned each time"]
+answer = 4
+explain = "Return stable references or memoize with createSelector."
+
+[[question]]
+track = "state"
+gate = "D"
+prompt = "In XState, what decides the next state?"
+options = ["A random choice", "A reducer function", "The current state and the event, through the machine's transitions", "The context alone"]
+answer = 3
+explain = "State machines are deterministic transitions."
+
+[[question]]
+track = "state"
+gate = "C"
+prompt = "With default options, what does MobX reaction(data, effect) do?"
+options = ["Runs effect on any observable change", "Runs effect when the value returned by data changes, not on the first run", "Creates a new observable", "Computes a derived value"]
+answer = 2
+explain = "autorun runs immediately; reaction only on change."
+
+[[question]]
+track = "state"
+gate = "C"
+prompt = "In a statechart, what does a parallel state mean?"
+options = ["Several regions are active at once, each in its own state", "Two machines running on threads", "Automatic retries", "Concurrent network requests"]
+answer = 1
+explain = "Orthogonal regions avoid state explosion."
+
+[[question]]
+track = "state"
+gate = "B"
+prompt = "How does Immer's produce avoid copying the whole tree?"
+options = ["It deep clones and then diffs", "It freezes objects", "It uses JSON round trips", "Copy on write proxies copy only modified nodes and share the rest"]
+answer = 4
+explain = "Structural sharing keeps unchanged references."
+
+[[question]]
+track = "state"
+gate = "B"
+prompt = "What is tearing?"
+options = ["A memory leak", "A hydration mismatch", "Components in one commit showing values from different store versions", "CSS flicker"]
+answer = 3
+explain = "Concurrent rendering can read a mutable store at different times."
+
+[[question]]
+track = "state"
+gate = "A"
+prompt = "What does model based testing from a statechart do?"
+options = ["Tests reducer purity", "Generates paths covering states and transitions and checks the app follows them", "Clicks randomly", "Compares snapshots"]
+answer = 2
+explain = "The model drives test generation."
+
+[[question]]
+track = "state"
+gate = "A"
+prompt = "What is the key rule when an app has both a query cache and a client store?"
+options = ["Server data lives only in the query cache and is not copied into the client store", "Copy everything into both", "Put all state in the URL", "Use only context"]
+answer = 1
+explain = "Two copies drift apart."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "A search fires one request per keystroke and responses arrive out of order. What is the bug?"
+options = ["Too many re-renders", "A CORS error", "A memory leak", "An older response can overwrite the result of a newer query"]
+answer = 4
+explain = "Race conditions need cancellation or ignoring stale responses."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "What does abort() on an AbortController do to a pending fetch?"
+options = ["Resolves it with null", "Nothing", "Rejects the fetch promise with an AbortError", "Retries it"]
+answer = 3
+explain = "Aborted fetches reject."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "In TanStack Query, what does staleTime control?"
+options = ["When unused cache entries are garbage collected", "How long data is fresh before it may be refetched", "The retry delay", "The request timeout"]
+answer = 2
+explain = "gcTime controls garbage collection."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "After a mutation adds a project, what is the usual way to update the project list?"
+options = ["Invalidate the list query so it refetches", "Reload the page", "Restart the app", "Increase staleTime"]
+answer = 1
+explain = "Invalidation marks queries stale and refetches active ones."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "An optimistic update fails on the server. What must happen?"
+options = ["Keep the optimistic value", "Retry forever", "Clear the whole cache", "Roll back to the snapshot taken before the change and show the error"]
+answer = 4
+explain = "Snapshot, apply, roll back on error."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "With last writer wins and two concurrent edits to the same field, what goes wrong?"
+options = ["Both changes are duplicated", "The server crashes", "One user's change silently disappears", "Both are kept as conflicts"]
+answer = 3
+explain = "LWW discards the earlier write."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Which properties must a state based CRDT merge function have?"
+options = ["Fast and small", "Commutative, associative and idempotent", "Ordered by wall clock time", "Reversible"]
+answer = 2
+explain = "These make replicas converge regardless of delivery order."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "What does structural sharing do with a refetched response?"
+options = ["Keeps old references for parts that did not change", "Copies everything", "Freezes the response", "Compresses it"]
+answer = 1
+explain = "Stable references avoid needless renders."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What is partial replication in a sync engine?"
+options = ["Replicating half the columns", "Replicating to half the servers", "Lazy loading images", "Each client receives only the data its queries and permissions need"]
+answer = 4
+explain = "Clients sync subsets, not the whole database."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Why do sync engines rebase pending local mutations after pulling server state?"
+options = ["To compress history", "Because HTTP requires it", "To reapply local optimistic changes on top of the authoritative state", "To delete conflicts"]
+answer = 3
+explain = "The server is the authority; local changes replay on top."
+
+[[question]]
+track = "render"
+gate = "E"
+prompt = "Which page shows its content in view source?"
+options = ["A client side rendered SPA", "A server rendered or statically generated page", "Both show the same", "Neither"]
+answer = 2
+explain = "An SPA's initial HTML is mostly an empty root."
+
+[[question]]
+track = "render"
+gate = "E"
+prompt = "What does LCP measure?"
+options = ["When the largest content element in the viewport is rendered", "Time to first byte", "Layout shifts", "Input delay"]
+answer = 1
+explain = "Largest Contentful Paint."
+
+[[question]]
+track = "render"
+gate = "D"
+prompt = "What is hydration?"
+options = ["Refetching data", "Compressing HTML", "Rendering at build time", "Running components on the client to attach handlers and state to server rendered HTML"]
+answer = 4
+explain = "Hydration makes static HTML interactive."
+
+[[question]]
+track = "render"
+gate = "D"
+prompt = "In Astro, what does client:visible mean?"
+options = ["The component is always visible", "The component renders on the server only", "The island's JavaScript loads and hydrates when it scrolls into view", "The component renders on the client only"]
+answer = 3
+explain = "Client directives control island hydration."
+
+[[question]]
+track = "render"
+gate = "C"
+prompt = "Why is streaming HTML useful?"
+options = ["The HTML is smaller", "The browser can render the shell and fetch assets before slow data is ready", "No JavaScript is needed", "Caching gets easier"]
+answer = 2
+explain = "Earlier bytes mean earlier paint."
+
+[[question]]
+track = "render"
+gate = "C"
+prompt = "What does resumability mean in Qwik?"
+options = ["The client continues from serialized state without re-running components to attach listeners", "Hydration runs faster", "Failed requests are retried", "Rendering can be paused"]
+answer = 1
+explain = "No hydration replay is needed."
+
+[[question]]
+track = "render"
+gate = "B"
+prompt = "In out of order streaming, how is a late chunk put in place?"
+options = ["The page reloads", "The client fetches it separately", "It is loaded in an iframe", "It is sent inside a hidden template with an inline script that moves it to its placeholder"]
+answer = 4
+explain = "This is how Suspense streaming works."
+
+[[question]]
+track = "render"
+gate = "B"
+prompt = "Why does classic hydration cost grow with page size even for static parts?"
+options = ["Parsing HTML is slow", "CSS must be recomputed", "All component code must download and run to rebuild the tree", "Images block it"]
+answer = 3
+explain = "Islands and resumability avoid this."
+
+[[question]]
+track = "render"
+gate = "A"
+prompt = "What is the danger of embedding serialized state in an inline script tag?"
+options = ["The page gets larger", "An unescaped </script> in the data can end the tag and inject script", "It is slower", "It cannot be cached"]
+answer = 2
+explain = "Escape serialized state."
+
+[[question]]
+track = "render"
+gate = "A"
+prompt = "How can a cached static page show personalized content?"
+options = ["Serve a cached shell and fill personalized holes with streamed or server island content", "Disable caching", "Fetch everything on the client", "Generate one static page per user"]
+answer = 1
+explain = "Keep the shell cacheable."
+
+[[question]]
+track = "compile"
+gate = "D"
+prompt = "With the automatic JSX runtime, what does <Button kind=\"primary\">Go</Button> compile to?"
+options = ["createElement(\"Button\", { kind: \"primary\" }, \"Go\")", "Button({ kind: \"primary\" }, \"Go\")", "h(\"button\", { kind: \"primary\" }, \"Go\")", "jsx(Button, { kind: \"primary\", children: \"Go\" })"]
+answer = 4
+explain = "Capitalized tags are references, and children go in props."
+
+[[question]]
+track = "compile"
+gate = "D"
+prompt = "In a Babel plugin, what does path.replaceWith(node) do?"
+options = ["Writes the file to disk", "Renames a variable everywhere", "Replaces the current AST node with a new one", "Adds an import"]
+answer = 3
+explain = "Paths wrap nodes with editing operations."
+
+[[question]]
+track = "compile"
+gate = "C"
+prompt = "What does a Vite virtual module let a plugin do?"
+options = ["Bundle CSS", "Serve generated code for an import id that has no file on disk", "Type check code", "Minify output"]
+answer = 2
+explain = "resolveId and load handle virtual ids."
+
+[[question]]
+track = "compile"
+gate = "C"
+prompt = "Why might a module not be tree shaken?"
+options = ["It has top level side effects the bundler must keep", "It is too large", "It is written in TypeScript", "It uses a default export"]
+answer = 1
+explain = "Mark pure code and set sideEffects."
+
+[[question]]
+track = "compile"
+gate = "B"
+prompt = "Why is template cloning faster than many createElement calls?"
+options = ["It draws on canvas", "It skips layout", "It uses workers", "Static HTML is parsed once and cloneNode copies the subtree in one native call"]
+answer = 4
+explain = "Fewer JS to DOM crossings."
+
+[[question]]
+track = "compile"
+gate = "B"
+prompt = "What is a reactive scope in the React Compiler?"
+options = ["A context provider", "An effect", "A group of values computed together, cached and recomputed only when its inputs change", "A Suspense boundary"]
+answer = 3
+explain = "Scopes become memo cache blocks."
+
+[[question]]
+track = "compile"
+gate = "A"
+prompt = "Why use SSA form in a compiler IR?"
+options = ["Parsing becomes faster", "Each variable is assigned once, making data flow and dependencies easy to analyze", "Output becomes smaller", "JavaScript requires it"]
+answer = 2
+explain = "SSA simplifies dependency analysis."
+
+[[question]]
+track = "compile"
+gate = "A"
+prompt = "How is type checking for a custom template language usually done?"
+options = ["Generate virtual TypeScript from templates and map diagnostics back with source maps", "Always write a separate type checker", "Check types at runtime", "Use a linter"]
+answer = 1
+explain = "Vue and Svelte language tools work this way."
+
+[[question]]
+track = "quality"
+gate = "E"
+prompt = "Which query does Testing Library recommend trying first?"
+options = ["getByTestId", "container.querySelector", "getByClassName", "getByRole"]
+answer = 4
+explain = "Role queries match how users and assistive tech find elements."
+
+[[question]]
+track = "quality"
+gate = "E"
+prompt = "What does vi.fn() give you in Vitest?"
+options = ["A fake timer", "A DOM spy", "A mock function that records its calls", "A snapshot"]
+answer = 3
+explain = "Mocks record calls and arguments."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "Why prefer user-event over fireEvent?"
+options = ["It is faster", "It simulates whole interactions, firing the event sequence a browser would", "It does not need jsdom", "Vitest requires it"]
+answer = 2
+explain = "Typing fires keydown, input, keyup and more."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "In a performance trace, a long task is any task longer than?"
+options = ["50 ms", "16 ms", "100 ms", "1 s"]
+answer = 1
+explain = "Long tasks block input for over 50 ms."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "What does INP measure?"
+options = ["Page load time", "Layout shift", "Network latency", "Latency from user interactions to the next paint over the page's lifetime"]
+answer = 4
+explain = "Interaction to Next Paint."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "What does the three heap snapshot technique find?"
+options = ["CPU hotspots", "Wasted network requests", "Objects allocated during a repeated action that are never freed", "Layout thrashing"]
+answer = 3
+explain = "Compare snapshots after repeating an action."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "In property based tests of a signal library, what do you compare against?"
+options = ["Saved snapshots", "A simple reference model such as full recomputation", "Hand written expected values", "Another library's output"]
+answer = 2
+explain = "The model is obviously correct, if slow."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "What does scheduler.yield() help with?"
+options = ["Breaking long tasks so the browser can handle input between chunks", "Loading scripts asynchronously", "Reducing memory", "Moving work to workers"]
+answer = 1
+explain = "Yielding improves INP."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "What does sharding a large Playwright suite require to be reliable?"
+options = ["A single worker", "A shared login that tests modify", "Unlimited retries", "Each test is isolated and does not depend on other tests' state or order"]
+answer = 4
+explain = "Order dependence breaks under sharding."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "Why should lab benchmarks report multiple runs and their variance?"
+options = ["Lawyers require it", "Browsers cache results", "Single runs are noisy; differences smaller than the variance are not real", "CI requires it"]
+answer = 3
+explain = "Measure noise before claiming a win."
