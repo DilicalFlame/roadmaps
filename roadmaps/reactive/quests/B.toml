@@ -1,11 +1,1511 @@
-# B-Rank: TODO theme
-# Level of this rank: Internals, systems, projects of days. Quests and dungeons, a few raids.
-# List quests in the recommended order. Keep the boss block last.
+[[quest]]
+id = "tc39-signals-polyfill"
+title = "Signals Proposal Polyfill"
+track = "found"
+kind = "dungeon"
+brief = "Implement the API surface of the TC39 Signals proposal, `Signal.State`, `Signal.Computed` and `Signal.subtle.Watcher`, on top of your push-pull core, and pass a port of the proposal's polyfill tests."
+skills = ["TC39 Signals"]
 
 [[quest]]
-id = "b-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "read-preact-signals"
+title = "Reading Preact Signals"
+track = "found"
+kind = "drill"
+brief = "Read the core of Preact Signals and draw its doubly linked dependency nodes and version numbers. Write how it avoids allocating arrays on every run."
+skills = ["source reading"]
+
+[[quest]]
+id = "read-alien-signals"
+title = "Reading alien-signals"
+track = "found"
+kind = "drill"
+brief = "Read alien-signals and explain its propagation and flag scheme in one page, with a diagram of a write traveling through a diamond."
+skills = ["source reading"]
+
+[[quest]]
+id = "version-counters"
+title = "Version Counters"
+track = "found"
+kind = "quest"
+brief = "Rework your library to use global and per node version counters so a computed can verify freshness without recomputing. Measure the gain on your layered benchmark."
+skills = ["versioning"]
+
+[[quest]]
+id = "linked-deps"
+title = "Linked List Dependencies"
+track = "found"
+kind = "quest"
+brief = "Replace the Set based dependency storage in your library with intrusive linked lists that are reused between runs, and measure allocation in a heap profile."
+skills = ["data structures"]
+
+[[quest]]
+id = "classic-frp"
+title = "Classic FRP"
+track = "found"
+kind = "dungeon"
+brief = "Implement a small classic FRP library with continuous behaviors and discrete events, `stepper`, `snapshot` and `integral`, and build a bouncing ball whose physics are behaviors over time."
+skills = ["FRP", "behaviors"]
+
+[[quest]]
+id = "self-adjusting"
+title = "Self-Adjusting Computation"
+track = "found"
+kind = "dungeon"
+brief = "Implement a small Adapton style incremental engine with demanded computation and memoization across edits, and use it to keep a sorted list and a sum up to date under edits."
+skills = ["incremental computation"]
+
+[[quest]]
+id = "transactions"
+title = "Transactions and Rollback"
+track = "found"
+kind = "quest"
+brief = "Add transactions to your store so a batch of writes can be rolled back if any validation effect throws, leaving no partial effects behind."
+skills = ["transactions"]
+
+[[quest]]
+id = "forked-graphs"
+title = "Forking the Graph"
+track = "found"
+kind = "dungeon"
+brief = "Let your library fork the current state into a draft world where writes are invisible to the main world until committed, as needed for transitions. Test with two drafts in flight."
+skills = ["concurrent state"]
+
+[[quest]]
+id = "graph-serialization"
+title = "Serializing the Graph"
+track = "found"
+kind = "quest"
+brief = "Serialize the state and dependency graph of a running app to JSON and resume it in another page without re-running computations."
+skills = ["serialization"]
+
+[[quest]]
+id = "incremental-collections"
+title = "Incremental Collections"
+track = "found"
+kind = "dungeon"
+brief = "Build incremental `map`, `filter`, `sort` and `groupBy` over a reactive collection that propagate only the diffs of each change. Test against full recomputation on random edits."
+skills = ["dataflow"]
+
+[[quest]]
+id = "js-reactivity-bench"
+title = "Standard Benchmarks"
+track = "found"
+kind = "drill"
+brief = "Port a public JavaScript reactivity benchmark suite and run your library against two published ones. Explain the slowest case."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "observable-notebook"
+title = "Reactive Notebook"
+track = "found"
+kind = "dungeon"
+brief = "Build a notebook where each cell is JavaScript that defines a named value, cells form a DAG by name, re-evaluate in order on edit, and support async cells, generators and errors per cell."
+skills = ["dataflow", "runtime"]
+
+[[quest]]
+id = "lenses"
+title = "Bidirectional Bindings"
+track = "found"
+kind = "quest"
+brief = "Implement lenses over your store so a form can edit a projection of the state that writes back through `get` and `set`, and prove the lens laws with property tests."
+skills = ["lenses"]
+
+[[quest]]
+id = "weak-refs"
+title = "Weak References"
+track = "found"
+kind = "drill"
+brief = "Use `WeakRef` and `FinalizationRegistry` to let computed values without owners be collected, and test it with forced garbage collection in Node."
+skills = ["memory", "WeakRef"]
+
+[[quest]]
+id = "mini-observable"
+title = "Mini RxJS: Observable"
+track = "rx"
+kind = "quest"
+brief = "Implement `Observable`, `Subscriber` and `Subscription` with safe teardown, error and complete semantics. Your E rank Observable drills must run unchanged against it."
+skills = ["Observable", "teardown"]
+
+[[quest]]
+id = "mini-operators"
+title = "Mini RxJS: Operators"
+track = "rx"
+kind = "quest"
+brief = "Add `pipe` and implement `map`, `filter`, `take`, `scan`, `tap`, `catchError` and `finalize` for your mini RxJS, with marble tests."
+skills = ["operators"]
+
+[[quest]]
+id = "mini-flattening"
+title = "Mini RxJS: Flattening"
+track = "rx"
+kind = "dungeon"
+brief = "Implement `mergeMap` with concurrency, `concatMap`, `switchMap` and `exhaustMap` for your mini RxJS, and pass your flattening marble tests."
+skills = ["mergeMap", "switchMap"]
+
+[[quest]]
+id = "mini-subjects"
+title = "Mini RxJS: Subjects"
+track = "rx"
+kind = "quest"
+brief = "Implement `Subject`, `BehaviorSubject` and `ReplaySubject`, and `share` with reset options."
+skills = ["Subject"]
+
+[[quest]]
+id = "mini-schedulers"
+title = "Mini RxJS: Schedulers and Virtual Time"
+track = "rx"
+kind = "dungeon"
+brief = "Implement schedulers and a `TestScheduler` that runs marble tests in virtual time, then test your own operators with it."
+skills = ["schedulers", "virtual time"]
+
+[[quest]]
+id = "read-rxjs-source"
+title = "Reading RxJS"
+track = "rx"
+kind = "drill"
+brief = "Read the RxJS source for `switchMap` and `share` and compare with your versions. List every edge case they handle that you did not."
+skills = ["source reading"]
+
+[[quest]]
+id = "dom-observable"
+title = "The Web Observable"
+track = "rx"
+kind = "dungeon"
+brief = "Implement a polyfill for the WHATWG Observable proposal with `EventTarget.prototype.when` and its operators, and compare its semantics with RxJS."
+skills = ["Observable proposal"]
+
+[[quest]]
+id = "request-n"
+title = "Backpressure with request(n)"
+track = "rx"
+kind = "dungeon"
+brief = "Implement a Reactive Streams style publisher and subscriber in TypeScript where consumers signal demand with `request(n)`, and show a fast producer staying in bounds."
+skills = ["backpressure"]
+
+[[quest]]
+id = "web-streams"
+title = "Web Streams Backpressure"
+track = "rx"
+kind = "quest"
+brief = "Build a pipeline with `ReadableStream`, `TransformStream` and `WritableStream` and show backpressure through `desiredSize`. Bridge it to your mini RxJS."
+skills = ["ReadableStream"]
+
+[[quest]]
+id = "async-iter-ops"
+title = "Async Iterator Operators"
+track = "rx"
+kind = "quest"
+brief = "Implement `map`, `filter`, `merge` and `switchLatest` over async iterators and compare pull based streams with your push based ones."
+skills = ["async iterators"]
+
+[[quest]]
+id = "rxjs-glitches"
+title = "Glitches in Streams"
+track = "rx"
+kind = "drill"
+brief = "Show the diamond glitch with `combineLatest` over two maps of one source and fix it with a single derived pipeline."
+skills = ["glitches"]
+
+[[quest]]
+id = "signals-bridge"
+title = "Signals and Streams"
+track = "rx"
+kind = "quest"
+brief = "Write adapters between your signal library and your mini RxJS in both directions and decide what an error and completion mean in each."
+skills = ["interop"]
+
+[[quest]]
+id = "event-sourcing"
+title = "Event Sourcing Stream"
+track = "rx"
+kind = "dungeon"
+brief = "Build an event sourced todo app where every change is an event in a stream, state is a fold, and projections update incrementally, with replay from storage."
+skills = ["event sourcing"]
+
+[[quest]]
+id = "stream-processor"
+title = "Stream Processor"
+track = "rx"
+kind = "dungeon"
+brief = "Build a small in-browser stream processor with tumbling and sliding windows, joins of two streams by key and late event handling, fed by a simulated sensor network."
+skills = ["windows", "joins"]
+
+[[quest]]
+id = "operator-perf"
+title = "Operator Overhead"
+track = "rx"
+kind = "drill"
+brief = "Measure the per value cost of a 10 operator pipeline in RxJS, your mini RxJS and a plain loop, and explain the gap."
+skills = ["performance"]
+
+[[quest]]
+id = "mini-react-render"
+title = "Mini React: Render"
+track = "react"
+kind = "quest"
+brief = "Implement `createElement` and a `render` that builds DOM from your element tree, with props, events and text."
+skills = ["createElement"]
+
+[[quest]]
+id = "mini-react-reconcile"
+title = "Mini React: Reconciliation"
+track = "react"
+kind = "dungeon"
+brief = "Add a diffing reconciler with keyed children, prop updates and removals to your mini React, and count DOM operations against a full re-render."
+skills = ["reconciliation", "keys"]
+
+[[quest]]
+id = "mini-react-hooks"
+title = "Mini React: Hooks"
+track = "react"
+kind = "dungeon"
+brief = "Implement `useState`, `useReducer`, `useEffect`, `useMemo` and `useRef` as a list of hooks on each component instance, with the rules of hooks enforced."
+skills = ["hooks"]
+
+[[quest]]
+id = "mini-react-fiber"
+title = "Mini React: Fiber"
+track = "react"
+kind = "dungeon"
+brief = "Restructure your mini React into a Fiber work loop that can pause between units of work and a separate commit phase. Show a long render staying interruptible."
+skills = ["Fiber", "scheduling"]
+
+[[quest]]
+id = "mini-react-context"
+title = "Mini React: Context"
+track = "react"
+kind = "quest"
+brief = "Add context with providers and consumers to your mini React, propagating changes past components that bail out."
+skills = ["context"]
+
+[[quest]]
+id = "trace-setstate"
+title = "Tracing setState"
+track = "react"
+kind = "drill"
+brief = "Step through React's source in the debugger from `setState` to the DOM commit, and write the path with function names."
+skills = ["source reading"]
+
+[[quest]]
+id = "lanes"
+title = "Lanes"
+track = "react"
+kind = "quest"
+brief = "Explain React's lanes model with experiments: mix a sync update, a transition and a deferred value, and log the render order with the profiler."
+skills = ["lanes", "priorities"]
+
+[[quest]]
+id = "scheduler-package"
+title = "The Scheduler Package"
+track = "react"
+kind = "quest"
+brief = "Read the scheduler package, then write a minimal priority scheduler with a min heap and `MessageChannel` and use it in your mini React."
+skills = ["scheduler"]
+
+[[quest]]
+id = "suspense-internals"
+title = "How Suspense Works"
+track = "react"
+kind = "dungeon"
+brief = "Add Suspense to your mini React by catching thrown promises, showing fallbacks and retrying on resolve."
+skills = ["Suspense"]
+
+[[quest]]
+id = "synthetic-events"
+title = "Event Delegation"
+track = "react"
+kind = "quest"
+brief = "Read how React attaches listeners at the root and implement delegated events with bubbling and `stopPropagation` in your mini React."
+skills = ["events"]
+
+[[quest]]
+id = "react-custom-renderer"
+title = "A Custom Renderer"
+track = "react"
+kind = "dungeon"
+brief = "Write a custom renderer with `react-reconciler` that renders React components to a terminal UI with boxes and text."
+skills = ["react-reconciler"]
+
+[[quest]]
+id = "react-hydration-internals"
+title = "Hydration Internals"
+track = "react"
+kind = "quest"
+brief = "Add hydration to your mini React that walks existing DOM and attaches to it, with a mismatch warning."
+skills = ["hydration"]
+
+[[quest]]
+id = "compiler-output"
+title = "Reading Compiler Output"
+track = "react"
+kind = "drill"
+brief = "Read the React Compiler output for five components and explain the memo cache slots and the conditions guarding them."
+skills = ["React Compiler"]
+
+[[quest]]
+id = "strict-mode-internals"
+title = "StrictMode Internals"
+track = "react"
+kind = "quest"
+brief = "Find in the source how StrictMode double invokes renders and effects, and add the same development check to your mini React."
+skills = ["StrictMode"]
+
+[[quest]]
+id = "mini-react-complete"
+title = "Mini React Complete"
+track = "react"
+kind = "raid"
+brief = "Finish your mini React with Fiber, hooks, context, Suspense, keys and hydration, and run your kanban board and markdown notes on it unchanged."
+skills = ["Fiber", "hooks", "Suspense"]
+
+[[quest]]
+id = "render-phase-purity"
+title = "Render Purity"
+track = "react"
+kind = "drill"
+brief = "Write five impure components that break under concurrent rendering and explain each failure with the Fiber model."
+skills = ["purity"]
+
+[[quest]]
+id = "use-sync-store-internals"
+title = "Tearing"
+track = "react"
+kind = "quest"
+brief = "Show tearing with a mutable store read during a transition, and read how `useSyncExternalStore` forces a sync re-render to prevent it."
+skills = ["concurrent rendering"]
+
+[[quest]]
+id = "flight-payload"
+title = "The Flight Payload"
+track = "next"
+kind = "quest"
+brief = "Capture and annotate the RSC payload of three pages of your storefront: element rows, client references, promises and chunk ids."
+skills = ["RSC"]
+
+[[quest]]
+id = "mini-rsc"
+title = "Mini Server Components"
+track = "next"
+kind = "dungeon"
+brief = "Build a server that renders an async component tree to a line based stream of your own format, with client references the browser resolves and renders."
+skills = ["RSC", "streaming"]
+
+[[quest]]
+id = "client-manifest"
+title = "Client References"
+track = "next"
+kind = "quest"
+brief = "Implement the bundler side of `\"use client\"`: find client modules, emit a manifest and replace them with references in the server graph."
+skills = ["bundling"]
+
+[[quest]]
+id = "server-action-encoding"
+title = "Server Actions Internals"
+track = "next"
+kind = "quest"
+brief = "Trace how a server action id is created, how arguments are encoded and how the result updates the tree. Implement a simplified version in your mini RSC."
+skills = ["server actions"]
+
+[[quest]]
+id = "cache-layers"
+title = "Caching Layers"
+track = "next"
+kind = "dungeon"
+brief = "Write experiments that isolate request memoization, the data cache, prerendered routes and the client router cache, and document when each is filled and invalidated."
+skills = ["caching"]
+
+[[quest]]
+id = "file-router"
+title = "A File System Router"
+track = "next"
+kind = "dungeon"
+brief = "Build a file system router with nested layouts, dynamic segments, catch all routes and route groups, used by your mini RSC server."
+skills = ["routing"]
+
+[[quest]]
+id = "react-server-dom"
+title = "Using react-server-dom"
+track = "next"
+kind = "quest"
+brief = "Build a minimal RSC app without Next using React's server DOM package and a small bundler config."
+skills = ["RSC"]
+
+[[quest]]
+id = "turbopack-graph"
+title = "Module Graphs per Environment"
+track = "next"
+kind = "drill"
+brief = "Inspect how the build splits server, client and edge module graphs, and list the files each route needs."
+skills = ["bundling"]
+
+[[quest]]
+id = "tanstack-start"
+title = "Another Meta-Framework"
+track = "next"
+kind = "quest"
+brief = "Rebuild a slice of your storefront in TanStack Start and compare routing, data loading and server functions."
+skills = ["TanStack Start"]
+
+[[quest]]
+id = "streaming-ssr"
+title = "Streaming SSR from Scratch"
+track = "next"
+kind = "quest"
+brief = "Stream React's HTML from your own server with `renderToPipeableStream`, Suspense and an inline data script, without a framework."
+skills = ["streaming"]
+
+[[quest]]
+id = "taint"
+title = "Keeping Secrets on the Server"
+track = "next"
+kind = "drill"
+brief = "Use the taint APIs and `server-only` to make it impossible to pass a secret object to a client component, and test it."
+skills = ["security"]
+
+[[quest]]
+id = "ppr-internals"
+title = "PPR from Scratch"
+track = "next"
+kind = "dungeon"
+brief = "Implement partial prerendering in your mini RSC: build a static shell at build time with holes, and fill the holes by streaming at request time."
+skills = ["prerendering"]
+
+[[quest]]
+id = "server-action-security"
+title = "Securing Server Actions"
+track = "next"
+kind = "quest"
+brief = "Attack your own storefront's server actions locally: missing auth checks, unvalidated input, id tampering. Fix each with a regression test."
+skills = ["security"]
+
+[[quest]]
+id = "router-cache-client"
+title = "The Client Router"
+track = "next"
+kind = "quest"
+brief = "Build the client side of your mini meta-framework: link prefetching, a segment cache and soft navigation that keeps layouts."
+skills = ["navigation"]
+
+[[quest]]
+id = "mini-meta-framework"
+title = "Mini Meta-Framework"
+track = "next"
+kind = "raid"
+brief = "Combine your file router, mini RSC, client references, server actions and client router into a meta-framework, and port your personal site to it."
+skills = ["RSC", "routing", "bundling"]
+
+[[quest]]
+id = "compiled-runes"
+title = "How Runes Compile"
+track = "svelte"
+kind = "quest"
+brief = "Read the compiled output of ten components and map each rune to its runtime calls, such as `$.state`, `$.get`, `$.set` and `$.derived`."
+skills = ["compiler output"]
+
+[[quest]]
+id = "read-signal-runtime"
+title = "Svelte's Signal Runtime"
+track = "svelte"
+kind = "dungeon"
+brief = "Read Svelte's internal reactivity: sources, deriveds, effects, flags and the scheduling of effects. Write a guide with diagrams for each."
+skills = ["source reading"]
+
+[[quest]]
+id = "deep-proxy"
+title = "Deep State Proxies"
+track = "svelte"
+kind = "quest"
+brief = "Implement Svelte style deep state proxies with per property sources and array length tracking, and compare with your deep store."
+skills = ["Proxy"]
+
+[[quest]]
+id = "mini-svelte-parser"
+title = "Mini Svelte: Parser"
+track = "svelte"
+kind = "dungeon"
+brief = "Write a parser for a subset of Svelte: script, markup with expressions, attributes, events, `{#if}` and `{#each}`, producing an AST."
+skills = ["parsing"]
+
+[[quest]]
+id = "mini-svelte-codegen"
+title = "Mini Svelte: Codegen"
+track = "svelte"
+kind = "dungeon"
+brief = "Generate JavaScript from your AST that creates DOM once and updates it with your signal library, and compile three of your components."
+skills = ["codegen"]
+
+[[quest]]
+id = "rune-analysis"
+title = "Analyzing Runes"
+track = "svelte"
+kind = "quest"
+brief = "Add an analysis pass to your mini Svelte that finds `$state` declarations and rewrites reads and writes to signal calls."
+skills = ["static analysis"]
+
+[[quest]]
+id = "hydration-svelte"
+title = "Hydration in Svelte"
+track = "svelte"
+kind = "quest"
+brief = "Read how Svelte hydrates with comment markers and implement server output and hydration in your mini Svelte."
+skills = ["hydration"]
+
+[[quest]]
+id = "devalue"
+title = "Serializing Load Data"
+track = "svelte"
+kind = "quest"
+brief = "Read how SvelteKit serializes load data with devalue and implement a serializer that handles dates, maps, cycles and repeated references."
+skills = ["serialization"]
+
+[[quest]]
+id = "kit-internals"
+title = "How SvelteKit Loads"
+track = "svelte"
+kind = "quest"
+brief = "Trace a client navigation in SvelteKit: route matching, invalidation of loads, data requests and rendering. Document it."
+skills = ["SvelteKit"]
+
+[[quest]]
+id = "preprocessor"
+title = "A Preprocessor"
+track = "svelte"
+kind = "quest"
+brief = "Write a Svelte preprocessor that adds a custom markup syntax and keeps source maps correct."
+skills = ["preprocess"]
+
+[[quest]]
+id = "transition-engine"
+title = "How Transitions Run"
+track = "svelte"
+kind = "drill"
+brief = "Read how Svelte runs transitions with CSS animations and the Web Animations API and write a mini version."
+skills = ["animations"]
+
+[[quest]]
+id = "vite-plugin-svelte"
+title = "The Vite Plugin"
+track = "svelte"
+kind = "quest"
+brief = "Read the Svelte Vite plugin and wire your mini Svelte into Vite with HMR that keeps state."
+skills = ["Vite"]
+
+[[quest]]
+id = "effect-ordering"
+title = "Effect Ordering"
+track = "svelte"
+kind = "drill"
+brief = "Write tests that pin down the order of `$effect.pre`, `$effect` and template updates for nested components."
+skills = ["effects"]
+
+[[quest]]
+id = "mini-svelte"
+title = "Mini Svelte"
+track = "svelte"
+kind = "raid"
+brief = "Finish your mini Svelte with components, props, events, each with keys, SSR and hydration, and run your quiz app on it."
+skills = ["compiler", "runtime"]
+
+[[quest]]
+id = "mini-reactive"
+title = "Mini Vue: reactive"
+track = "vue"
+kind = "quest"
+brief = "Implement `reactive` with `track` and `trigger` over a `WeakMap` of targets to keys to dependencies, with nested objects and arrays."
+skills = ["Proxy", "track", "trigger"]
+
+[[quest]]
+id = "mini-ref-computed"
+title = "Mini Vue: ref and computed"
+track = "vue"
+kind = "dungeon"
+brief = "Add `ref`, `computed`, `effect` with a scheduler and `watch` to your mini Vue reactivity, and pass a port of a slice of the official tests."
+skills = ["ref", "computed"]
+
+[[quest]]
+id = "collection-handlers"
+title = "Collection Handlers"
+track = "vue"
+kind = "quest"
+brief = "Add reactive `Map` and `Set` support with iteration tracking to your mini Vue reactivity."
+skills = ["Map", "Set"]
+
+[[quest]]
+id = "read-vue-reactivity"
+title = "Reading Vue Reactivity"
+track = "vue"
+kind = "drill"
+brief = "Read the current `@vue/reactivity` dependency and subscriber linked lists and version checks, and compare with your library and alien-signals."
+skills = ["source reading"]
+
+[[quest]]
+id = "patch-flags"
+title = "Patch Flags and Hoisting"
+track = "vue"
+kind = "quest"
+brief = "Read the template compiler output for static hoisting, patch flags and block trees, and explain how they speed up the diff."
+skills = ["compiler output"]
+
+[[quest]]
+id = "mini-vue-runtime"
+title = "Mini Vue: Renderer"
+track = "vue"
+kind = "dungeon"
+brief = "Build a renderer with `h`, mount, patch with keyed children and component instances driven by your mini Vue reactivity."
+skills = ["renderer", "vdom"]
+
+[[quest]]
+id = "vue-custom-renderer"
+title = "createRenderer"
+track = "vue"
+kind = "quest"
+brief = "Write a custom renderer with `createRenderer` that draws Vue components onto a canvas."
+skills = ["custom renderer"]
+
+[[quest]]
+id = "vue-mini-template-compiler"
+title = "Mini Vue: Template Compiler"
+track = "vue"
+kind = "dungeon"
+brief = "Compile a subset of Vue templates with interpolation, `v-if`, `v-for` and `v-on` to render functions using your renderer."
+skills = ["compiler"]
+
+[[quest]]
+id = "vapor-output"
+title = "Vapor Mode"
+track = "vue"
+kind = "quest"
+brief = "Compile components with Vapor mode and compare the output and runtime size with the virtual DOM output."
+skills = ["Vapor"]
+
+[[quest]]
+id = "nuxt-payload"
+title = "Nuxt Payloads"
+track = "vue"
+kind = "quest"
+brief = "Trace how Nuxt serializes state and `useAsyncData` results into the payload and restores them on hydration."
+skills = ["SSR"]
+
+[[quest]]
+id = "nitro-internals"
+title = "Inside Nitro"
+track = "vue"
+kind = "drill"
+brief = "Read how Nitro builds server routes and storage drivers, and write a custom storage driver."
+skills = ["Nitro"]
+
+[[quest]]
+id = "scheduler-queue"
+title = "The Update Queue"
+track = "vue"
+kind = "quest"
+brief = "Read the Vue scheduler queue and `nextTick`, and add a deduplicating job queue to your mini Vue."
+skills = ["scheduler"]
+
+[[quest]]
+id = "ssr-renderer"
+title = "Vue SSR by Hand"
+track = "vue"
+kind = "quest"
+brief = "Render your Vue app to a string and stream with the server renderer, then hydrate it, without Nuxt."
+skills = ["SSR"]
+
+[[quest]]
+id = "mini-vue"
+title = "Mini Vue"
+track = "vue"
+kind = "raid"
+brief = "Finish your mini Vue with reactivity, renderer, template compiler, scheduler and SSR, and run your meal planner on it."
+skills = ["reactivity", "renderer", "compiler"]
+
+[[quest]]
+id = "mini-solid-core"
+title = "Mini Solid: Core"
+track = "solid"
+kind = "dungeon"
+brief = "Implement Solid's core with owners, computations with STALE and PENDING states, memos and effects, and port Solid's core tests for signals."
+skills = ["ownership", "computations"]
+
+[[quest]]
+id = "dom-expressions"
+title = "DOM Expressions"
+track = "solid"
+kind = "quest"
+brief = "Read the dom-expressions runtime and compiled output: `template`, `insert`, `effect` and event delegation. Write a guide."
+skills = ["compiled output"]
+
+[[quest]]
+id = "mini-jsx-compiler"
+title = "Mini Solid: JSX Compiler"
+track = "solid"
+kind = "dungeon"
+brief = "Write a Babel plugin that compiles JSX to template cloning and fine-grained `insert` calls for your mini Solid."
+skills = ["Babel", "codegen"]
+
+[[quest]]
+id = "map-array"
+title = "mapArray and indexArray"
+track = "solid"
+kind = "quest"
+brief = "Implement `mapArray` and `indexArray` with stable mappings and disposal of removed rows, and benchmark against Solid's."
+skills = ["reconciliation"]
+
+[[quest]]
+id = "store-proxy"
+title = "Store Internals"
+track = "solid"
+kind = "quest"
+brief = "Implement Solid style stores with proxies, path setters, `produce` and `reconcile`."
+skills = ["stores"]
+
+[[quest]]
+id = "hydration-keys"
+title = "Hydration Keys"
+track = "solid"
+kind = "quest"
+brief = "Read how Solid assigns hydration keys and implement SSR plus hydration in your mini Solid."
+skills = ["SSR", "hydration"]
+
+[[quest]]
+id = "async-model"
+title = "Async in the Graph"
+track = "solid"
+kind = "quest"
+brief = "Read how Solid's async primitives and Suspense track pending state, and add resources with Suspense to your mini Solid."
+skills = ["async"]
+
+[[quest]]
+id = "event-delegation"
+title = "Delegated Events"
+track = "solid"
+kind = "drill"
+brief = "Read how Solid delegates events at the document and implement it with a `$$click` style property."
+skills = ["events"]
+
+[[quest]]
+id = "solid-router-internals"
+title = "Router Internals"
+track = "solid"
+kind = "quest"
+brief = "Read how Solid Router preloads data and integrates with Suspense and transitions, and write a minimal version."
+skills = ["routing"]
+
+[[quest]]
+id = "ssr-streaming"
+title = "Solid Streaming"
+track = "solid"
+kind = "drill"
+brief = "Stream a SolidStart page with async resources and inspect the inline scripts that resolve them."
+skills = ["streaming"]
+
+[[quest]]
+id = "server-functions-internals"
+title = "Server Functions Internals"
+track = "solid"
+kind = "quest"
+brief = "Trace how a `\"use server\"` function becomes an endpoint and a client stub, and implement the transform in a Vite plugin."
+skills = ["RPC"]
+
+[[quest]]
+id = "read-solid-2"
+title = "Solid's Next Model"
+track = "solid"
+kind = "drill"
+brief = "Read the design notes for Solid's next major version and summarize what changes for async and derivations."
+skills = ["async", "signals"]
+
+[[quest]]
+id = "mini-solid"
+title = "Mini Solid"
+track = "solid"
+kind = "raid"
+brief = "Finish your mini Solid with the core, JSX compiler, stores, control flow components and SSR, and run your expense tracker on it."
+skills = ["runtime", "compiler"]
+
+[[quest]]
+id = "zone-patching"
+title = "How Zone.js Works"
+track = "angular"
+kind = "quest"
+brief = "Write a mini zone that patches `setTimeout`, promises and `addEventListener` to know when async work ends, and trigger a render from it."
+skills = ["zone.js"]
+
+[[quest]]
+id = "change-detection-tree"
+title = "The Change Detection Tree"
+track = "angular"
+kind = "quest"
+brief = "Trace a change detection cycle through the view tree with OnPush, dirty marking and signal notifications, and diagram it."
+skills = ["change detection"]
+
+[[quest]]
+id = "signal-primitives"
+title = "Angular Signal Primitives"
+track = "angular"
+kind = "quest"
+brief = "Read Angular's signal primitives package and explain the producer and consumer nodes, versions and live consumers."
+skills = ["signals"]
+
+[[quest]]
+id = "ivy-instructions"
+title = "Ivy Instructions"
+track = "angular"
+kind = "quest"
+brief = "Read the compiled output of five components: creation and update blocks, `ɵɵ` instructions and binding indexes. Write a guide."
+skills = ["compiler output"]
+
+[[quest]]
+id = "mini-di"
+title = "Mini Dependency Injection"
+track = "angular"
+kind = "dungeon"
+brief = "Implement a hierarchical injector with tokens, providers, factories and `inject` in a context, and pass a test suite modeled on Angular's behavior."
+skills = ["dependency injection"]
+
+[[quest]]
+id = "angular-hydration-internals"
+title = "Hydration and Event Replay"
+track = "angular"
+kind = "quest"
+brief = "Read how Angular annotates SSR output for hydration and replays events, and reproduce event replay in a small page."
+skills = ["hydration"]
+
+[[quest]]
+id = "mini-angular-compiler"
+title = "Mini Template Compiler"
+track = "angular"
+kind = "dungeon"
+brief = "Compile a subset of Angular templates with bindings, events, `@if` and `@for` into update instructions bound to signals."
+skills = ["compiler"]
+
+[[quest]]
+id = "rx-to-signals"
+title = "RxJS to Signals Migration"
+track = "angular"
+kind = "quest"
+brief = "Migrate an RxJS heavy service and its components to signals and resources, keeping RxJS where streams are the right fit."
+skills = ["migration"]
+
+[[quest]]
+id = "resource-internals"
+title = "How resource Works"
+track = "angular"
+kind = "quest"
+brief = "Read the resource implementation and build your own with abort, status signals and reload."
+skills = ["resource"]
+
+[[quest]]
+id = "defer-internals"
+title = "How defer Works"
+track = "angular"
+kind = "drill"
+brief = "Read the compiled output of `@defer` blocks and explain dependency loading and triggers."
+skills = ["defer"]
+
+[[quest]]
+id = "schematics"
+title = "Schematics"
+track = "angular"
+kind = "quest"
+brief = "Write a schematic that adds a signal store feature to a project with a migration step."
+skills = ["schematics"]
+
+[[quest]]
+id = "change-detection-perf"
+title = "Change Detection Performance"
+track = "angular"
+kind = "quest"
+brief = "Profile a large table app in default, OnPush and zoneless modes and report the differences with numbers."
+skills = ["performance"]
+
+[[quest]]
+id = "mini-angular"
+title = "Mini Angular"
+track = "angular"
+kind = "dungeon"
+brief = "Combine your mini DI, template compiler and a signal based view tree into a mini framework with components and services, and port the habit tracker to it."
+skills = ["DI", "compiler", "signals"]
+
+[[quest]]
+id = "mini-redux"
+title = "Mini Redux"
+track = "state"
+kind = "quest"
+brief = "Implement `createStore`, `combineReducers`, `applyMiddleware` and a React binding with `useSyncExternalStore` and selectors."
+skills = ["Redux"]
+
+[[quest]]
+id = "mini-zustand"
+title = "Mini Zustand"
+track = "state"
+kind = "quest"
+brief = "Implement Zustand's vanilla store and React hook with selector equality in under 100 lines and pass tests from your D rank cart."
+skills = ["Zustand"]
+
+[[quest]]
+id = "mini-jotai"
+title = "Mini Jotai"
+track = "state"
+kind = "dungeon"
+brief = "Implement Jotai style atoms with a store, dependency tracking between atoms, async atoms and garbage collection through `WeakMap`."
+skills = ["atoms"]
+
+[[quest]]
+id = "mini-mobx"
+title = "Mini MobX"
+track = "state"
+kind = "dungeon"
+brief = "Implement observables with proxies, computed values, autorun and reactions with transparent tracking, and an `observer` wrapper for React."
+skills = ["transparent reactivity"]
+
+[[quest]]
+id = "mini-xstate"
+title = "Mini Statecharts"
+track = "state"
+kind = "dungeon"
+brief = "Implement a statechart interpreter with nested and parallel states, guards, actions, history and delayed transitions. Run your checkout chart on it."
+skills = ["statecharts"]
+
+[[quest]]
+id = "mini-immer"
+title = "Mini Immer"
+track = "state"
+kind = "quest"
+brief = "Implement `produce` with copy on write proxies, structural sharing and patches, and pass a property test against deep cloning."
+skills = ["copy on write"]
+
+[[quest]]
+id = "selector-memo"
+title = "Selector Memoization"
+track = "state"
+kind = "quest"
+brief = "Implement a memoized selector with weak caches and argument equality, and benchmark it against reselect."
+skills = ["memoization"]
+
+[[quest]]
+id = "tearing-lab"
+title = "Tearing Lab"
+track = "state"
+kind = "quest"
+brief = "Build a lab that shows which of five store libraries tear under concurrent rendering and why."
+skills = ["concurrent rendering"]
+
+[[quest]]
+id = "actor-model"
+title = "The Actor Model"
+track = "state"
+kind = "quest"
+brief = "Build an actor system with mailboxes, spawn and supervision in TypeScript, and model a chat room with it."
+skills = ["actors"]
+
+[[quest]]
+id = "undo-tree"
+title = "Undo Trees"
+track = "state"
+kind = "quest"
+brief = "Replace linear undo with an undo tree that keeps branches, and visualize it."
+skills = ["history"]
+
+[[quest]]
+id = "proxy-compare"
+title = "Proxy Based Tracking"
+track = "state"
+kind = "drill"
+brief = "Read how proxy based render tracking records accessed paths and implement a tiny version for selectors."
+skills = ["proxy-compare"]
+
+[[quest]]
+id = "store-devtools"
+title = "Store Devtools"
+track = "state"
+kind = "quest"
+brief = "Write a devtools panel for your mini stores that logs actions, diffs state and supports time travel."
+skills = ["devtools"]
+
+[[quest]]
+id = "signal-store-compare"
+title = "Stores vs Signals"
+track = "state"
+kind = "drill"
+brief = "Port your mini Zustand to use your signal library underneath and compare re-render counts."
+skills = ["comparison"]
+
+[[quest]]
+id = "persistence-sync"
+title = "Persistence Layer"
+track = "state"
+kind = "quest"
+brief = "Write a storage layer for your stores with migrations, partial persistence and a cross tab lock."
+skills = ["persistence"]
+
+[[quest]]
+id = "framework-agnostic-store"
+title = "Framework Agnostic Store"
+track = "state"
+kind = "dungeon"
+brief = "Build a store library with signals at its core and adapters for React, Vue, Svelte, Solid and Angular, with tests per adapter."
+skills = ["adapters"]
+
+[[quest]]
+id = "mini-query-cache"
+title = "Mini Query: Cache"
+track = "data"
+kind = "quest"
+brief = "Implement a query cache with keys, stale time, garbage collection and observers that notify subscribed components."
+skills = ["caching"]
+
+[[quest]]
+id = "mini-query"
+title = "Mini Query"
+track = "data"
+kind = "dungeon"
+brief = "Grow your query cache into a library with retries, deduplication, refetch on focus, mutations, invalidation and a React hook. Run your project dashboard on it."
+skills = ["server state"]
+
+[[quest]]
+id = "structural-sharing"
+title = "Structural Sharing"
+track = "data"
+kind = "quest"
+brief = "Implement structural sharing between old and new JSON responses so unchanged branches keep identity, and show render savings."
+skills = ["structural sharing"]
+
+[[quest]]
+id = "normalized-cache"
+title = "Normalized Cache"
+track = "data"
+kind = "dungeon"
+brief = "Build a normalized cache that splits responses into entities by type and id and rebuilds query results reactively from them."
+skills = ["normalization"]
+
+[[quest]]
+id = "crdt-counters"
+title = "CRDT Basics"
+track = "data"
+kind = "quest"
+brief = "Implement a G-counter, PN-counter, LWW register and OR-set with merge functions, and property test commutativity and idempotence."
+skills = ["CRDTs"]
+
+[[quest]]
+id = "crdt-text"
+title = "Text CRDT"
+track = "data"
+kind = "dungeon"
+brief = "Implement a sequence CRDT for collaborative text with inserts and deletes, and sync two editors through a relay server with random latency."
+skills = ["CRDTs"]
+
+[[quest]]
+id = "yjs"
+title = "Yjs in Practice"
+track = "data"
+kind = "quest"
+brief = "Use Yjs with awareness to build a collaborative todo list and inspect the encoded updates."
+skills = ["Yjs"]
+
+[[quest]]
+id = "sync-engine"
+title = "Push and Pull Sync"
+track = "data"
+kind = "dungeon"
+brief = "Build a sync engine where clients run mutations optimistically, push them to a server that is the authority, and pull and rebase on new server state."
+skills = ["sync engines"]
+
+[[quest]]
+id = "sqlite-wasm"
+title = "SQLite in the Browser"
+track = "data"
+kind = "dungeon"
+brief = "Run SQLite compiled to WebAssembly with OPFS storage and build live queries that re-run when tables they read change."
+skills = ["SQLite", "OPFS"]
+
+[[quest]]
+id = "live-queries"
+title = "Live Queries"
+track = "data"
+kind = "quest"
+brief = "Make live queries incremental for simple filters so an insert updates results without re-running the query."
+skills = ["reactive queries"]
+
+[[quest]]
+id = "swr-protocol"
+title = "Stale While Revalidate"
+track = "data"
+kind = "quest"
+brief = "Implement the stale while revalidate behavior in a service worker for an API and measure perceived speed."
+skills = ["caching"]
+
+[[quest]]
+id = "presence"
+title = "Presence"
+track = "data"
+kind = "quest"
+brief = "Add cursors and presence to your whiteboard with throttled updates and timeouts."
+skills = ["real time"]
+
+[[quest]]
+id = "clock-sync"
+title = "Logical Clocks"
+track = "data"
+kind = "drill"
+brief = "Implement Lamport clocks and hybrid logical clocks and use them to order events from three tabs."
+skills = ["clocks"]
+
+[[quest]]
+id = "websocket-protocol"
+title = "A Sync Protocol"
+track = "data"
+kind = "quest"
+brief = "Design a WebSocket protocol for subscribe, snapshot, diff and acknowledge with reconnection that resumes from a version."
+skills = ["protocol design"]
+
+[[quest]]
+id = "local-first-app"
+title = "Local First App"
+track = "data"
+kind = "raid"
+brief = "Build a local first task manager on your sync engine or CRDTs that works offline, syncs between devices through a relay and survives conflicting edits."
+skills = ["local first"]
+
+[[quest]]
+id = "islands-from-scratch"
+title = "Islands from Scratch"
+track = "render"
+kind = "dungeon"
+brief = "Implement an islands renderer: server render a page, mark islands with props in attributes and hydrate each with its own framework on demand."
+skills = ["islands"]
+
+[[quest]]
+id = "out-of-order-streaming"
+title = "Out of Order Streaming"
+track = "render"
+kind = "dungeon"
+brief = "Implement out of order streaming where slow sections are sent later in hidden templates and moved into place with inline scripts."
+skills = ["streaming"]
+
+[[quest]]
+id = "resumability-from-scratch"
+title = "Resumability from Scratch"
+track = "render"
+kind = "dungeon"
+brief = "Serialize listeners as references to lazily loaded modules in HTML attributes and state in a JSON script, then resume a page with a tiny global event loader."
+skills = ["resumability"]
+
+[[quest]]
+id = "progressive-hydration"
+title = "Progressive Hydration"
+track = "render"
+kind = "quest"
+brief = "Hydrate components when they become visible or on interaction, with a queue that respects priority."
+skills = ["hydration"]
+
+[[quest]]
+id = "qwik-optimizer"
+title = "The Qwik Optimizer"
+track = "render"
+kind = "drill"
+brief = "Read what the Qwik optimizer does to `$` boundaries and explain how it extracts closures into separate chunks."
+skills = ["code splitting"]
+
+[[quest]]
+id = "astro-internals"
+title = "Inside Astro"
+track = "render"
+kind = "drill"
+brief = "Trace how Astro renders a page with components from two frameworks and serializes island props."
+skills = ["Astro"]
+
+[[quest]]
+id = "declarative-shadow-dom"
+title = "Declarative Shadow DOM"
+track = "render"
+kind = "quest"
+brief = "Server render web components with declarative shadow DOM and hydrate them with a small reactive base class."
+skills = ["web components"]
+
+[[quest]]
+id = "hydration-cost"
+title = "The Cost of Hydration"
+track = "render"
+kind = "drill"
+brief = "Measure hydration time and memory for the same page in four frameworks on a throttled CPU."
+skills = ["performance"]
+
+[[quest]]
+id = "ssr-cache"
+title = "Caching Rendered HTML"
+track = "render"
+kind = "quest"
+brief = "Add an HTML cache with stale while revalidate and per segment keys to your SSR server, with purge on content change."
+skills = ["caching"]
+
+[[quest]]
+id = "edge-ssr"
+title = "SSR at the Edge"
+track = "render"
+kind = "quest"
+brief = "Deploy your streaming SSR server to a local edge runtime emulator with data at a distant origin, and measure the effect of streaming."
+skills = ["edge"]
+
+[[quest]]
+id = "render-server"
+title = "A Rendering Server"
+track = "render"
+kind = "dungeon"
+brief = "Build a framework neutral SSR server that renders React, Vue and Svelte routes, streams, injects data and handles errors per route."
+skills = ["SSR"]
+
+[[quest]]
+id = "speculation-rules"
+title = "Speculation Rules"
+track = "render"
+kind = "drill"
+brief = "Use the Speculation Rules API to prerender likely next pages of a multi page site and measure navigation time."
+skills = ["prerendering"]
+
+[[quest]]
+id = "bfcache"
+title = "Back Forward Cache"
+track = "render"
+kind = "quest"
+brief = "Make two of your apps eligible for the back forward cache and test restored state."
+skills = ["bfcache"]
+
+[[quest]]
+id = "mpa-vs-spa"
+title = "MPA or SPA"
+track = "render"
+kind = "quest"
+brief = "Rebuild a section of an SPA as a multi page app with view transitions and compare the code and metrics."
+skills = ["architecture"]
+
+[[quest]]
+id = "ssr-framework"
+title = "Your Rendering Framework"
+track = "render"
+kind = "dungeon"
+brief = "Build a rendering framework on your signal library with SSR, streaming, islands and resumable event handlers, and port a content site to it."
+skills = ["SSR", "hydration"]
+
+[[quest]]
+id = "reactive-transform"
+title = "A Reactivity Transform"
+track = "compile"
+kind = "quest"
+brief = "Write a Babel plugin that turns `let` declarations marked with a label into signals and rewrites reads and writes."
+skills = ["Babel"]
+
+[[quest]]
+id = "dependency-analysis"
+title = "Compile Time Dependencies"
+track = "compile"
+kind = "quest"
+brief = "Analyze template expressions at compile time to find which state each binding reads, and emit precise update code."
+skills = ["static analysis"]
+
+[[quest]]
+id = "template-cloning"
+title = "Template Cloning Codegen"
+track = "compile"
+kind = "dungeon"
+brief = "Emit code that clones static template HTML and walks to dynamic nodes with `firstChild` and `nextSibling` paths, and benchmark against `createElement`."
+skills = ["codegen"]
+
+[[quest]]
+id = "read-react-compiler"
+title = "Inside the React Compiler"
+track = "compile"
+kind = "dungeon"
+brief = "Read the React Compiler pipeline: HIR, SSA, reactive scopes and codegen, and write a guide with one example through each stage."
+skills = ["React Compiler"]
+
+[[quest]]
+id = "memo-compiler"
+title = "A Memoization Compiler"
+track = "compile"
+kind = "dungeon"
+brief = "Write a Babel plugin that groups JSX and derived values in components into cached scopes keyed by their inputs, in the spirit of the React Compiler."
+skills = ["compiler"]
+
+[[quest]]
+id = "hmr-runtime"
+title = "An HMR Runtime"
+track = "compile"
+kind = "quest"
+brief = "Implement hot module replacement for your fine-grained framework, swapping component code while keeping signals."
+skills = ["HMR"]
+
+[[quest]]
+id = "vite-framework-plugin"
+title = "A Framework Vite Plugin"
+track = "compile"
+kind = "quest"
+brief = "Write a Vite plugin for your mini framework with transform, SSR transform, HMR and an error overlay."
+skills = ["Vite"]
+
+[[quest]]
+id = "css-scoping"
+title = "Scoped CSS"
+track = "compile"
+kind = "quest"
+brief = "Implement scoped styles for your template compiler with hashed attributes and keyframe renaming."
+skills = ["CSS"]
+
+[[quest]]
+id = "ssr-transform"
+title = "SSR Transforms"
+track = "compile"
+kind = "drill"
+brief = "Compile the same template to a DOM version and a string concatenation version for SSR."
+skills = ["SSR"]
+
+[[quest]]
+id = "source-map-chain"
+title = "Chaining Source Maps"
+track = "compile"
+kind = "quest"
+brief = "Chain source maps through your compiler, TypeScript and the bundler so errors point to the original template line."
+skills = ["source maps"]
+
+[[quest]]
+id = "lsp-diagnostics"
+title = "Editor Diagnostics"
+track = "compile"
+kind = "quest"
+brief = "Write a small language server that reports errors in your template language with locations and quick fixes."
+skills = ["language server"]
+
+[[quest]]
+id = "swc-plugin"
+title = "An SWC Plugin"
+track = "compile"
+kind = "drill"
+brief = "Write a small SWC plugin in Rust that adds display names to components, and compare with your Babel plugin."
+skills = ["SWC", "Rust"]
+
+[[quest]]
+id = "dead-code"
+title = "Dead Code in Templates"
+track = "compile"
+kind = "quest"
+brief = "Add constant folding and dead branch removal for `{#if}` with static conditions to your compiler."
+skills = ["optimization"]
+
+[[quest]]
+id = "mini-framework-compiler"
+title = "Framework Compiler"
+track = "compile"
+kind = "raid"
+brief = "Build a compiler for your template language with parser, analysis, scoped CSS, DOM and SSR codegen, source maps and a Vite plugin."
+skills = ["compiler pipeline"]
+
+[[quest]]
+id = "perf-ci"
+title = "Performance in CI"
+track = "quality"
+kind = "quest"
+brief = "Run browser benchmarks of your mini frameworks in CI with stable settings and fail on regressions over 10 percent."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "framework-bench"
+title = "Framework Benchmark"
+track = "quality"
+kind = "quest"
+brief = "Port a standard table benchmark to your mini React, mini Vue, mini Svelte and mini Solid and compare with the real ones."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "memory-profiling"
+title = "Memory per Framework"
+track = "quality"
+kind = "quest"
+brief = "Measure retained memory for 10,000 rows in each framework and in your mini versions, and explain the structures behind the numbers."
+skills = ["memory"]
+
+[[quest]]
+id = "test-runner"
+title = "A Test Runner"
+track = "quality"
+kind = "dungeon"
+brief = "Write a small test runner with describe, it, hooks, async support and watch mode, and run your signal tests on it."
+skills = ["testing"]
+
+[[quest]]
+id = "dom-testing-lib"
+title = "A Testing Library"
+track = "quality"
+kind = "quest"
+brief = "Write a small DOM query library with role and label queries and use it in your test runner."
+skills = ["testing"]
+
+[[quest]]
+id = "long-tasks"
+title = "Long Tasks"
+track = "quality"
+kind = "drill"
+brief = "Use the Long Animation Frames API to find scripts causing jank in an app and attribute them."
+skills = ["scheduling"]
+
+[[quest]]
+id = "scheduler-yield"
+title = "Yielding"
+track = "quality"
+kind = "quest"
+brief = "Break a long task with `scheduler.yield` and a fallback, and measure INP before and after."
+skills = ["scheduling"]
+
+[[quest]]
+id = "lab-vs-field"
+title = "Lab and Field"
+track = "quality"
+kind = "drill"
+brief = "Compare lab and field numbers for one app and explain the differences."
+skills = ["measurement"]
+
+[[quest]]
+id = "property-tests"
+title = "Property Based Tests"
+track = "quality"
+kind = "quest"
+brief = "Write property based tests for your signal library: random graphs and writes must match full recomputation."
+skills = ["property testing"]
+
+[[quest]]
+id = "fuzz-reconciler"
+title = "Fuzzing a Reconciler"
+track = "quality"
+kind = "quest"
+brief = "Fuzz your mini React reconciler with random tree pairs and check the DOM matches a fresh render."
+skills = ["fuzzing"]
+
+[[quest]]
+id = "a11y-audit"
+title = "Accessibility Audit"
+track = "quality"
+kind = "quest"
+brief = "Audit your design system with a screen reader and keyboard on two platforms and fix all findings."
+skills = ["accessibility"]
+
+[[quest]]
+id = "observability"
+title = "Frontend Observability"
+track = "quality"
+kind = "dungeon"
+brief = "Add error tracking, traces from browser to server and vitals to your planner, with dashboards on a local stack."
+skills = ["telemetry"]
+
+[[quest]]
+id = "bundle-budget"
+title = "Bundle Budgets"
+track = "quality"
+kind = "drill"
+brief = "Enforce per route bundle budgets in CI with a clear report on failure."
+skills = ["budgets"]
+
+[[quest]]
+id = "b-boss-framework"
+title = "BOSS: Your Own Framework"
+track = "found"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from B-Rank."
+brief = "Ship a framework of your own: a glitch-free signal runtime, a template compiler with scoped CSS and HMR, SSR with streaming and hydration, a file router, a store and a query cache, documented, benchmarked and tested, with the collaborative planner from your C boss ported to it."
 skills = ["everything from B-Rank"]
