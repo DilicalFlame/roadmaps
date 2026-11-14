@@ -1,11 +1,1103 @@
-# D-Rank: TODO theme
-# Level of this rank: Fundamentals used correctly. Mostly drills and quests.
-# List quests in the recommended order. Keep the boss block last.
+[[quest]]
+id = "signal-effect"
+title = "Signal and Effect"
+track = "found"
+kind = "quest"
+brief = "Write `signal(v)` and `effect(fn)` where an effect re-runs when any signal it read changes, using a global stack of running observers. No manual subscribe calls allowed."
+skills = ["signals", "tracking"]
 
 [[quest]]
-id = "d-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "computed-lazy"
+title = "Lazy Computed"
+track = "found"
+kind = "drill"
+brief = "Add `computed(fn)` to your signal library that caches its value, recomputes only when a dependency changed and only when read. Count evaluations in tests."
+skills = ["computed", "caching"]
+
+[[quest]]
+id = "dynamic-deps"
+title = "Dynamic Dependencies"
+track = "found"
+kind = "drill"
+brief = "Make an effect that reads `a` or `b` depending on a flag. Prove that after switching the flag, writes to the unused signal no longer trigger it."
+skills = ["dependency tracking"]
+
+[[quest]]
+id = "found-effect-cleanup"
+title = "Effect Cleanup"
+track = "found"
+kind = "drill"
+brief = "Let effects return a cleanup function that runs before each re-run and on `dispose()`. Use it to manage an interval whose delay is a signal."
+skills = ["cleanup", "disposal"]
+
+[[quest]]
+id = "found-batch-untrack"
+title = "batch and untrack"
+track = "found"
+kind = "drill"
+brief = "Add `batch(fn)` so many writes trigger each effect once, and `untrack(fn)` to read without subscribing. Test both with call counters."
+skills = ["batching", "untrack"]
+
+[[quest]]
+id = "equality"
+title = "Equality Cutoff"
+track = "found"
+kind = "drill"
+brief = "Skip notifications when a signal is set to an equal value, with an optional custom `equals`. Show a computed that stops propagation when its result does not change."
+skills = ["equality"]
+
+[[quest]]
+id = "diamond-glitch"
+title = "The Diamond Glitch"
+track = "found"
+kind = "drill"
+brief = "Build the diamond `a -> b, c -> d` with a naive push implementation and log the inconsistent intermediate value `d` sees. Write a failing test for it."
+skills = ["glitches"]
+
+[[quest]]
+id = "topo-order"
+title = "Topological Fix"
+track = "found"
+kind = "quest"
+brief = "Fix the diamond glitch by collecting dirty nodes and running them in topological order by height. Your failing test now passes."
+skills = ["topological sort"]
+
+[[quest]]
+id = "infinite-loop-guard"
+title = "Cycle Guard"
+track = "found"
+kind = "drill"
+brief = "Detect an effect that writes a signal it reads and throw a clear error after a configurable depth, naming the nodes in the cycle."
+skills = ["cycles"]
+
+[[quest]]
+id = "signal-tests"
+title = "A Test Suite for Signals"
+track = "found"
+kind = "quest"
+brief = "Write 30 Vitest cases covering your signal library: tracking, laziness, batching, cleanup, equality and glitches. Keep it, you will run it against every later version."
+skills = ["testing"]
+
+[[quest]]
+id = "reactive-spreadsheet"
+title = "Reactive Spreadsheet"
+track = "found"
+kind = "quest"
+brief = "Build a 10 by 20 spreadsheet where each cell is a signal or a computed from a formula like `=A1+B2*2`. Editing a cell updates only the cells that depend on it."
+skills = ["signals", "parsing"]
+
+[[quest]]
+id = "pull-vs-push-bench"
+title = "Pull vs Push Bench"
+track = "found"
+kind = "quest"
+brief = "Implement the spreadsheet engine twice, pull on every read and push with your library, and benchmark a chain of 1000 cells and a fan of 1000 readers."
+skills = ["benchmarks"]
+
+[[quest]]
+id = "switchmap-typeahead"
+title = "Typeahead with switchMap"
+track = "rx"
+kind = "drill"
+brief = "Build a search box over your mock API with `debounceTime`, `distinctUntilChanged` and `switchMap` so stale responses never appear."
+skills = ["switchMap"]
+
+[[quest]]
+id = "flattening-compare"
+title = "Four Flattening Operators"
+track = "rx"
+kind = "drill"
+brief = "Send five fake requests of random length through `mergeMap`, `concatMap`, `switchMap` and `exhaustMap` and draw the resulting marble diagram for each."
+skills = ["mergeMap", "concatMap", "exhaustMap"]
+
+[[quest]]
+id = "combine-latest"
+title = "combineLatest Forms"
+track = "rx"
+kind = "drill"
+brief = "Derive a form's validity and a summary from three input streams with `combineLatest`. Compare with `withLatestFrom` and `zip`."
+skills = ["combineLatest"]
+
+[[quest]]
+id = "behavior-subject"
+title = "BehaviorSubject State"
+track = "rx"
+kind = "drill"
+brief = "Hold a theme setting in a `BehaviorSubject` and have three components read it. Show what a late subscriber receives."
+skills = ["BehaviorSubject"]
+
+[[quest]]
+id = "replay-subject"
+title = "ReplaySubject"
+track = "rx"
+kind = "drill"
+brief = "Build a chat log where new subscribers get the last 20 messages using `ReplaySubject` with a buffer size and a time window."
+skills = ["ReplaySubject"]
+
+[[quest]]
+id = "catch-retry"
+title = "Errors and Retry"
+track = "rx"
+kind = "drill"
+brief = "Call a flaky endpoint and recover with `retry` using an exponential delay and `catchError` that emits a fallback. Show that an error completes the stream."
+skills = ["catchError", "retry"]
+
+[[quest]]
+id = "take-until"
+title = "Cleanup with takeUntil"
+track = "rx"
+kind = "drill"
+brief = "Stop every stream of a widget with a single `destroy$` subject and `takeUntil`. Show the bug when `takeUntil` is not the last operator."
+skills = ["takeUntil"]
+
+[[quest]]
+id = "share-replay"
+title = "share and shareReplay"
+track = "rx"
+kind = "drill"
+brief = "Make one HTTP observable used by three subscribers fire one request with `shareReplay`. Show the refCount behavior when all unsubscribe."
+skills = ["multicasting"]
+
+[[quest]]
+id = "hot-cold"
+title = "Hot or Cold"
+track = "rx"
+kind = "drill"
+brief = "Classify ten observables as hot or cold, then prove each with two delayed subscribers."
+skills = ["hot", "cold"]
+
+[[quest]]
+id = "from-promise-iter"
+title = "Promises and Iterables"
+track = "rx"
+kind = "drill"
+brief = "Convert between Observables, promises and async iterables with `from`, `firstValueFrom`, `lastValueFrom` and a `for await` loop. Note what is lost each way."
+skills = ["interop"]
+
+[[quest]]
+id = "drag-drop"
+title = "Drag and Drop Streams"
+track = "rx"
+kind = "quest"
+brief = "Implement drag and drop of cards using `mousedown`, `mousemove` and `mouseup` streams with `switchMap` and `takeUntil`, including snap to grid."
+skills = ["composition"]
+
+[[quest]]
+id = "autocomplete"
+title = "Autocomplete Widget"
+track = "rx"
+kind = "quest"
+brief = "Build an accessible autocomplete with keyboard navigation, loading state, cancellation and caching of earlier queries, all from streams."
+skills = ["composition", "accessibility"]
+
+[[quest]]
+id = "effect-deps"
+title = "Effect Dependencies"
+track = "react"
+kind = "drill"
+brief = "Write three effects with missing, correct and object dependencies and use the lint rule to find the bug. Show the infinite loop from an object dependency and fix it."
+skills = ["useEffect"]
+
+[[quest]]
+id = "use-ref"
+title = "useRef"
+track = "react"
+kind = "drill"
+brief = "Use `useRef` to focus an input, to store a timer id and to keep the previous value of a prop. Show that changing a ref does not render."
+skills = ["useRef"]
+
+[[quest]]
+id = "use-reducer"
+title = "useReducer"
+track = "react"
+kind = "drill"
+brief = "Rewrite a multi step form with `useReducer` and typed actions. Test the reducer without React."
+skills = ["useReducer"]
+
+[[quest]]
+id = "react-context"
+title = "Context"
+track = "react"
+kind = "quest"
+brief = "Share theme and current user through context with a provider and a custom hook that throws outside the provider."
+skills = ["createContext"]
+
+[[quest]]
+id = "custom-hook"
+title = "Custom Hooks"
+track = "react"
+kind = "quest"
+brief = "Write `useLocalStorage`, `useDebounce` and `useInterval` hooks with tests using `renderHook`."
+skills = ["custom hooks"]
+
+[[quest]]
+id = "memo-callback"
+title = "useMemo and useCallback"
+track = "react"
+kind = "drill"
+brief = "Measure a slow list filter with and without `useMemo` and a `memo` child with and without `useCallback`. Remove the memoization that does not pay off."
+skills = ["memoization"]
+
+[[quest]]
+id = "key-reset"
+title = "Reset with key"
+track = "react"
+kind = "drill"
+brief = "Reset a form's internal state when the selected contact changes by changing its `key`. Compare with an effect that resets."
+skills = ["keys", "state"]
+
+[[quest]]
+id = "error-boundary"
+title = "Error Boundaries"
+track = "react"
+kind = "drill"
+brief = "Write an error boundary component with a retry button and show which errors it does not catch, such as in event handlers."
+skills = ["error boundaries"]
+
+[[quest]]
+id = "portal-modal"
+title = "Portals"
+track = "react"
+kind = "quest"
+brief = "Build an accessible modal rendered with `createPortal`, with focus trap, Escape to close and scroll lock."
+skills = ["createPortal"]
+
+[[quest]]
+id = "lazy-suspense"
+title = "lazy and Suspense"
+track = "react"
+kind = "drill"
+brief = "Split a heavy chart page with `lazy` and a `Suspense` fallback. Check the separate chunk in the network panel."
+skills = ["lazy", "Suspense"]
+
+[[quest]]
+id = "strict-mode"
+title = "StrictMode Double Calls"
+track = "react"
+kind = "drill"
+brief = "Show the double render and double effect in development under `StrictMode` and fix an effect that was not idempotent."
+skills = ["StrictMode"]
+
+[[quest]]
+id = "router-basics"
+title = "React Router Basics"
+track = "react"
+kind = "quest"
+brief = "Add React Router in declarative mode with nested routes, a dynamic `:id` route and a not found page to a contact app."
+skills = ["React Router"]
+
+[[quest]]
+id = "kanban"
+title = "Kanban Board"
+track = "react"
+kind = "quest"
+brief = "Build a kanban board with columns, cards, drag between columns, editing and persistence to `localStorage`."
+skills = ["state", "components"]
+
+[[quest]]
+id = "markdown-notes"
+title = "Markdown Notes"
+track = "react"
+kind = "quest"
+brief = "Build a notes app with a list, a markdown editor with live preview, search and autosave using your custom hooks."
+skills = ["effects", "hooks"]
+
+[[quest]]
+id = "dynamic-routes"
+title = "Dynamic Routes"
+track = "next"
+kind = "drill"
+brief = "Add `/blog/[slug]` that renders a post from local Markdown files and a not found response for unknown slugs."
+skills = ["params"]
+
+[[quest]]
+id = "static-params"
+title = "generateStaticParams"
+track = "next"
+kind = "drill"
+brief = "Prerender every post with `generateStaticParams` and confirm in the build output that the pages are static."
+skills = ["SSG"]
+
+[[quest]]
+id = "loading-error"
+title = "loading and error Files"
+track = "next"
+kind = "drill"
+brief = "Add `loading.tsx` with a skeleton and `error.tsx` with retry to the blog. Trigger both with a slow and a failing loader."
+skills = ["loading.tsx", "error.tsx"]
+
+[[quest]]
+id = "route-handlers"
+title = "Route Handlers"
+track = "next"
+kind = "quest"
+brief = "Write `GET` and `POST` handlers in `app/api/notes/route.ts` that read and write a JSON file, with validation."
+skills = ["route.ts"]
+
+[[quest]]
+id = "server-actions"
+title = "Server Actions"
+track = "next"
+kind = "quest"
+brief = "Add a comment form to posts that submits with a server action, revalidates the page and works with JavaScript disabled."
+skills = ["server actions"]
+
+[[quest]]
+id = "search-params"
+title = "Search Params"
+track = "next"
+kind = "drill"
+brief = "Add filtering and pagination to the blog index driven by `searchParams`, with links that keep the other params."
+skills = ["searchParams"]
+
+[[quest]]
+id = "route-groups"
+title = "Route Groups"
+track = "next"
+kind = "drill"
+brief = "Organize the app into `(marketing)` and `(app)` route groups with different layouts and no change in URLs."
+skills = ["route groups"]
+
+[[quest]]
+id = "proxy-redirect"
+title = "Request Proxy"
+track = "next"
+kind = "drill"
+brief = "Redirect `/old/*` paths and add a header to every response using the request proxy file. Check what runs where."
+skills = ["proxy", "redirects"]
+
+[[quest]]
+id = "personal-site"
+title = "Personal Site"
+track = "next"
+kind = "quest"
+brief = "Build a personal site with a blog from Markdown, a projects page, an RSS feed route and good metadata."
+skills = ["App Router"]
+
+[[quest]]
+id = "client-islands"
+title = "Client Components in Server Trees"
+track = "next"
+kind = "drill"
+brief = "Pass a server component as `children` into a client component. Show which props can cross the boundary and which cannot be serialized."
+skills = ["composition"]
+
+[[quest]]
+id = "svelte-effect-cleanup"
+title = "$effect Cleanup"
+track = "svelte"
+kind = "drill"
+brief = "Draw on a canvas in an `$effect` that depends on size and color state, with a cleanup that cancels the animation frame."
+skills = ["$effect"]
+
+[[quest]]
+id = "bindable"
+title = "$bindable Props"
+track = "svelte"
+kind = "drill"
+brief = "Build a reusable `NumberInput` with a `$bindable` value, min, max and step, used two ways in a parent."
+skills = ["$bindable"]
+
+[[quest]]
+id = "class-style"
+title = "class and style Directives"
+track = "svelte"
+kind = "drill"
+brief = "Build a status pill using `class:` and `style:` directives and the object form of `class`."
+skills = ["class:", "style:"]
+
+[[quest]]
+id = "transitions"
+title = "Transitions"
+track = "svelte"
+kind = "drill"
+brief = "Animate a todo list with `fade`, `fly` and `animate:flip` when items are added, removed and reordered."
+skills = ["transitions", "animate"]
+
+[[quest]]
+id = "context-api"
+title = "Context"
+track = "svelte"
+kind = "drill"
+brief = "Share a typed theme object through `setContext` and `getContext` and update it reactively."
+skills = ["setContext", "getContext"]
+
+[[quest]]
+id = "shared-state"
+title = "Shared State Modules"
+track = "svelte"
+kind = "quest"
+brief = "Move cart state into a `.svelte.ts` module that exports a class with `$state` fields and use it in three components."
+skills = [".svelte.ts"]
+
+[[quest]]
+id = "stores-vs-runes"
+title = "Stores vs Runes"
+track = "svelte"
+kind = "drill"
+brief = "Write the same counter with a `writable` store and with a runes class. Show the `$store` auto subscription and when stores are still useful."
+skills = ["stores"]
+
+[[quest]]
+id = "kit-routing"
+title = "SvelteKit Routing"
+track = "svelte"
+kind = "drill"
+brief = "Create a SvelteKit app with `+page.svelte`, `+layout.svelte` and a dynamic `[id]` route for a recipe collection."
+skills = ["SvelteKit"]
+
+[[quest]]
+id = "kit-load"
+title = "load Functions"
+track = "svelte"
+kind = "drill"
+brief = "Load recipes in `+page.ts` and in `+page.server.ts` and explain where each runs, on the first load and on client navigation."
+skills = ["load"]
+
+[[quest]]
+id = "kit-actions"
+title = "Form Actions"
+track = "svelte"
+kind = "quest"
+brief = "Add create and delete recipe form actions in `+page.server.ts` with validation errors returned through `fail`."
+skills = ["form actions"]
+
+[[quest]]
+id = "recipe-box"
+title = "Recipe Box"
+track = "svelte"
+kind = "quest"
+brief = "Finish the recipe collection with search, tags, a shopping list built from selected recipes and transitions."
+skills = ["SvelteKit"]
+
+[[quest]]
+id = "watch"
+title = "watch and watchEffect"
+track = "vue"
+kind = "drill"
+brief = "Save a draft with `watch` and a debounce, and track a computed condition with `watchEffect`. Show the difference in what each tracks."
+skills = ["watch", "watchEffect"]
+
+[[quest]]
+id = "vue-lifecycle"
+title = "Lifecycle Hooks"
+track = "vue"
+kind = "drill"
+brief = "Log every lifecycle hook in a parent and child component and draw the order for mount, update and unmount."
+skills = ["lifecycle"]
+
+[[quest]]
+id = "composables"
+title = "Composables"
+track = "vue"
+kind = "quest"
+brief = "Write `useMouse`, `useFetch` and `useLocalStorage` composables and use them in two components."
+skills = ["composables"]
+
+[[quest]]
+id = "provide-inject"
+title = "provide and inject"
+track = "vue"
+kind = "drill"
+brief = "Share a notification service with `provide` and typed `inject` with an `InjectionKey`."
+skills = ["provide", "inject"]
+
+[[quest]]
+id = "slots"
+title = "Slots and Scoped Slots"
+track = "vue"
+kind = "drill"
+brief = "Build a `DataList` component with named slots and a scoped slot that passes each item back to the parent."
+skills = ["slots"]
+
+[[quest]]
+id = "define-model"
+title = "defineModel"
+track = "vue"
+kind = "drill"
+brief = "Build a custom input with `defineModel` supporting a modifier, and use `v-model` on it twice."
+skills = ["defineModel"]
+
+[[quest]]
+id = "vue-router"
+title = "Vue Router"
+track = "vue"
+kind = "quest"
+brief = "Add Vue Router with nested routes, a param route, navigation guards and lazy loaded route components."
+skills = ["Vue Router"]
+
+[[quest]]
+id = "pinia"
+title = "Pinia"
+track = "vue"
+kind = "drill"
+brief = "Move cart state into a Pinia setup store with getters and actions, and inspect it in the devtools."
+skills = ["Pinia"]
+
+[[quest]]
+id = "transition-teleport"
+title = "Transition and Teleport"
+track = "vue"
+kind = "drill"
+brief = "Build a toast system with `Teleport` to body and `TransitionGroup` for enter and leave animations."
+skills = ["Transition", "Teleport"]
+
+[[quest]]
+id = "recipe-planner"
+title = "Meal Planner"
+track = "vue"
+kind = "quest"
+brief = "Build a weekly meal planner with drag and drop days, a recipe library, a generated shopping list and persistence."
+skills = ["Vue Router", "Pinia"]
+
+[[quest]]
+id = "async-component"
+title = "Async Components"
+track = "vue"
+kind = "drill"
+brief = "Load a heavy editor with `defineAsyncComponent` with loading and error components and a delay."
+skills = ["defineAsyncComponent"]
+
+[[quest]]
+id = "create-store"
+title = "createStore"
+track = "solid"
+kind = "quest"
+brief = "Hold a todo list in `createStore` and update nested fields with path syntax and `produce`. Show which DOM nodes update."
+skills = ["createStore", "produce"]
+
+[[quest]]
+id = "create-resource"
+title = "createResource"
+track = "solid"
+kind = "drill"
+brief = "Load user data with `createResource` keyed by a signal, showing loading and error states and `refetch`."
+skills = ["createResource"]
+
+[[quest]]
+id = "solid-context"
+title = "Context in Solid"
+track = "solid"
+kind = "drill"
+brief = "Share a theme store through Solid context and toggle it from a deeply nested button."
+skills = ["createContext"]
+
+[[quest]]
+id = "on-cleanup"
+title = "onCleanup"
+track = "solid"
+kind = "drill"
+brief = "Start a websocket mock in a component with `onCleanup` closing it, and prove the cleanup by toggling the component."
+skills = ["onCleanup"]
+
+[[quest]]
+id = "switch-match"
+title = "Switch and Match"
+track = "solid"
+kind = "drill"
+brief = "Render a request state machine with `<Switch>` and `<Match>` and a `<Dynamic>` component chosen at runtime."
+skills = ["Switch", "Match"]
+
+[[quest]]
+id = "index-vs-for"
+title = "Index vs For"
+track = "solid"
+kind = "drill"
+brief = "Render a list of inputs with `<For>` and `<Index>` and show which one keeps focus when the array is replaced."
+skills = ["For", "Index"]
+
+[[quest]]
+id = "solid-batch-untrack"
+title = "batch and untrack in Solid"
+track = "solid"
+kind = "drill"
+brief = "Use `batch` and `untrack` in Solid to fix an effect that ran twice and one that tracked too much."
+skills = ["batch", "untrack"]
+
+[[quest]]
+id = "solid-router"
+title = "Solid Router"
+track = "solid"
+kind = "quest"
+brief = "Add Solid Router with nested routes, params and a data loading function for a contact list."
+skills = ["Solid Router"]
+
+[[quest]]
+id = "refs-directives"
+title = "Refs"
+track = "solid"
+kind = "drill"
+brief = "Measure and animate an element through a `ref`, and write a `clickOutside` helper for a dropdown."
+skills = ["refs"]
+
+[[quest]]
+id = "expense-tracker"
+title = "Expense Tracker"
+track = "solid"
+kind = "quest"
+brief = "Build an expense tracker with categories, monthly charts in SVG, filters and persistence using stores."
+skills = ["stores", "resources"]
+
+[[quest]]
+id = "routing"
+title = "Angular Routing"
+track = "angular"
+kind = "quest"
+brief = "Add routes with lazy loaded components, a param route read with `input()` binding and a wildcard route."
+skills = ["router"]
+
+[[quest]]
+id = "http-to-signal"
+title = "HttpClient and toSignal"
+track = "angular"
+kind = "drill"
+brief = "Fetch data with `HttpClient` and turn it into a signal with `toSignal`, handling errors and the initial value."
+skills = ["HttpClient", "toSignal"]
+
+[[quest]]
+id = "reactive-forms"
+title = "Reactive Forms"
+track = "angular"
+kind = "quest"
+brief = "Build a signup form with `FormGroup`, built in and custom validators and an async username check."
+skills = ["reactive forms"]
+
+[[quest]]
+id = "effect"
+title = "effect in Angular"
+track = "angular"
+kind = "drill"
+brief = "Persist settings with `effect`, and show why writing signals inside effects is discouraged."
+skills = ["effect"]
+
+[[quest]]
+id = "linked-signal"
+title = "linkedSignal"
+track = "angular"
+kind = "drill"
+brief = "Use `linkedSignal` to reset a selected option when the list of options changes, keeping it when still valid."
+skills = ["linkedSignal"]
+
+[[quest]]
+id = "resource"
+title = "resource and httpResource"
+track = "angular"
+kind = "drill"
+brief = "Load a product by id with `httpResource` and show status, value, error and reload."
+skills = ["resource"]
+
+[[quest]]
+id = "custom-pipe"
+title = "Custom Pipes"
+track = "angular"
+kind = "drill"
+brief = "Write a pure `relativeTime` pipe and an impure one. Show how often each runs."
+skills = ["pipes"]
+
+[[quest]]
+id = "content-projection"
+title = "Content Projection"
+track = "angular"
+kind = "drill"
+brief = "Build a card component with multi slot `ng-content` selectors."
+skills = ["ng-content"]
+
+[[quest]]
+id = "model-input"
+title = "model Two Way Binding"
+track = "angular"
+kind = "drill"
+brief = "Build a toggle switch with `model()` and use it with the banana in a box syntax."
+skills = ["model"]
+
+[[quest]]
+id = "library-app"
+title = "Library Catalog"
+track = "angular"
+kind = "quest"
+brief = "Build a book catalog with search, a details route, a borrow form and a service backed by signals and HttpClient."
+skills = ["routing", "forms"]
+
+[[quest]]
+id = "angular-lifecycle"
+title = "Lifecycle and afterRender"
+track = "angular"
+kind = "drill"
+brief = "Log `ngOnInit`, `ngOnDestroy` and `afterNextRender` and use `DestroyRef` to clean up a subscription."
+skills = ["lifecycle"]
+
+[[quest]]
+id = "rtk-slice"
+title = "Redux Toolkit Slice"
+track = "state"
+kind = "drill"
+brief = "Rebuild your cart reducer with `createSlice` and `configureStore`, connected to React with hooks."
+skills = ["Redux Toolkit"]
+
+[[quest]]
+id = "zustand"
+title = "Zustand"
+track = "state"
+kind = "drill"
+brief = "Rebuild the cart with Zustand and select slices to show which components re-render."
+skills = ["Zustand"]
+
+[[quest]]
+id = "jotai"
+title = "Jotai Atoms"
+track = "state"
+kind = "drill"
+brief = "Rebuild the cart with Jotai atoms and a derived total atom."
+skills = ["Jotai"]
+
+[[quest]]
+id = "mobx"
+title = "MobX"
+track = "state"
+kind = "drill"
+brief = "Rebuild the cart as a MobX observable class with computed total and an `observer` component."
+skills = ["MobX"]
+
+[[quest]]
+id = "xstate-first"
+title = "First State Machine"
+track = "state"
+kind = "quest"
+brief = "Model a traffic light and a fetch flow with XState and visualize both in the inspector."
+skills = ["XState"]
+
+[[quest]]
+id = "reselect"
+title = "Memoized Selectors"
+track = "state"
+kind = "drill"
+brief = "Write memoized selectors with `createSelector` and show the bug when a selector returns a new array every time."
+skills = ["reselect"]
+
+[[quest]]
+id = "persist"
+title = "Persisted State"
+track = "state"
+kind = "drill"
+brief = "Persist a Zustand store to `localStorage` with versioning and a migration from version 1 to 2."
+skills = ["persistence"]
+
+[[quest]]
+id = "redux-devtools"
+title = "Time Travel"
+track = "state"
+kind = "drill"
+brief = "Use Redux DevTools to jump between states and replay actions. Explain why reducers must be pure for this to work."
+skills = ["Redux DevTools"]
+
+[[quest]]
+id = "nanostores"
+title = "Framework Agnostic Store"
+track = "state"
+kind = "drill"
+brief = "Share one Nanostores atom between a React and a Svelte component on the same page."
+skills = ["Nanostores"]
+
+[[quest]]
+id = "cart-four-ways"
+title = "Cart Four Ways"
+track = "state"
+kind = "quest"
+brief = "Put the Redux Toolkit, Zustand, Jotai and MobX carts behind one UI and write a table of boilerplate, re-render counts and testability."
+skills = ["comparison"]
+
+[[quest]]
+id = "signup-machine"
+title = "Signup Wizard Machine"
+track = "state"
+kind = "quest"
+brief = "Model a multi step signup with back, skip, validation and submission errors as an XState machine driving a React UI."
+skills = ["XState"]
+
+[[quest]]
+id = "tanstack-query"
+title = "TanStack Query"
+track = "data"
+kind = "drill"
+brief = "Replace your fetch effect with `useQuery`, and read the cache in the devtools. Explain `staleTime` and `gcTime` with an experiment."
+skills = ["useQuery"]
+
+[[quest]]
+id = "mutations"
+title = "Mutations and Invalidation"
+track = "data"
+kind = "drill"
+brief = "Add a create form with `useMutation` that invalidates the list query on success."
+skills = ["useMutation"]
+
+[[quest]]
+id = "query-keys"
+title = "Query Keys"
+track = "data"
+kind = "drill"
+brief = "Design a query key factory for a project tracker with lists, filters and details, and invalidate exactly one branch."
+skills = ["query keys"]
+
+[[quest]]
+id = "swr"
+title = "SWR"
+track = "data"
+kind = "drill"
+brief = "Rebuild the list with SWR and compare its revalidation on focus and reconnect with TanStack Query."
+skills = ["SWR"]
+
+[[quest]]
+id = "pagination"
+title = "Pagination"
+track = "data"
+kind = "drill"
+brief = "Paginate the project list with keep previous data so the table does not flash between pages."
+skills = ["pagination"]
+
+[[quest]]
+id = "infinite"
+title = "Infinite Scroll"
+track = "data"
+kind = "drill"
+brief = "Load a feed with `useInfiniteQuery` and an `IntersectionObserver` sentinel, with a retry for failed pages."
+skills = ["useInfiniteQuery"]
+
+[[quest]]
+id = "websocket"
+title = "WebSocket Updates"
+track = "data"
+kind = "quest"
+brief = "Add a WebSocket to your mock server that broadcasts changes and update the client cache when a message arrives."
+skills = ["WebSocket"]
+
+[[quest]]
+id = "sse"
+title = "Server-Sent Events"
+track = "data"
+kind = "drill"
+brief = "Stream build log lines from the server with Server-Sent Events and render them live with reconnect."
+skills = ["EventSource"]
+
+[[quest]]
+id = "msw-dev"
+title = "MSW in Development"
+track = "data"
+kind = "drill"
+brief = "Use Mock Service Worker in the browser to fake every endpoint, including slow and failing ones, behind a toggle."
+skills = ["MSW"]
+
+[[quest]]
+id = "project-dashboard"
+title = "Project Dashboard"
+track = "data"
+kind = "quest"
+brief = "Build a dashboard with projects, tasks and comments using TanStack Query, live updates over WebSocket and a loading skeleton for every view."
+skills = ["server state"]
+
+[[quest]]
+id = "ssr-by-hand"
+title = "SSR by Hand"
+track = "render"
+kind = "quest"
+brief = "Render your weather cards to HTML in a Node server with a template function and send it with the data embedded in a script tag."
+skills = ["SSR"]
+
+[[quest]]
+id = "hydrate-root"
+title = "Hydrating React"
+track = "render"
+kind = "drill"
+brief = "Server render a React counter with `renderToString` and hydrate it with `hydrateRoot`. Break hydration on purpose and read the warning."
+skills = ["hydrateRoot"]
+
+[[quest]]
+id = "csr-ssr-ssg"
+title = "Three Ways to Serve"
+track = "render"
+kind = "quest"
+brief = "Serve the same page as CSR, SSR and SSG and measure TTFB, FCP and time to interactive on a throttled connection."
+skills = ["comparison"]
+
+[[quest]]
+id = "astro-first"
+title = "First Astro Site"
+track = "render"
+kind = "drill"
+brief = "Build a small Astro site from Markdown pages and confirm it ships no JavaScript by default."
+skills = ["Astro"]
+
+[[quest]]
+id = "astro-islands"
+title = "Islands"
+track = "render"
+kind = "drill"
+brief = "Add a React counter island to the Astro site with `client:visible` and a Svelte one with `client:idle`. Watch when each loads."
+skills = ["client directives"]
+
+[[quest]]
+id = "qwik-first"
+title = "First Qwik App"
+track = "render"
+kind = "drill"
+brief = "Build a counter in Qwik and watch in the network panel that no JS loads until you click."
+skills = ["Qwik"]
+
+[[quest]]
+id = "web-vitals"
+title = "Measuring Web Vitals"
+track = "render"
+kind = "drill"
+brief = "Add the `web-vitals` library to two of your apps and log LCP, CLS and INP to the console with attribution."
+skills = ["web-vitals"]
+
+[[quest]]
+id = "seo-crawl"
+title = "What Crawlers See"
+track = "render"
+kind = "drill"
+brief = "Fetch your SPA, SSR and SSG pages with `curl` and a script and compare titles, links and content present without JS."
+skills = ["SEO"]
+
+[[quest]]
+id = "jsx-by-hand"
+title = "JSX by Hand"
+track = "compile"
+kind = "drill"
+brief = "Rewrite a component with nested JSX as `createElement` calls, then as `jsx` calls from the automatic runtime."
+skills = ["JSX", "createElement"]
+
+[[quest]]
+id = "babel-repl"
+title = "What Babel Does"
+track = "compile"
+kind = "drill"
+brief = "Paste JSX, TypeScript and optional chaining into a Babel REPL with different presets and note each transform."
+skills = ["Babel"]
+
+[[quest]]
+id = "ast-explorer"
+title = "Reading ASTs"
+track = "compile"
+kind = "drill"
+brief = "Use an AST explorer to find the node types of an arrow function, a JSX element and an import. Write their shapes down."
+skills = ["AST"]
+
+[[quest]]
+id = "babel-plugin-log"
+title = "First Babel Plugin"
+track = "compile"
+kind = "quest"
+brief = "Write a Babel plugin that adds the file name and line to every `console.log` call, with tests."
+skills = ["Babel plugin"]
+
+[[quest]]
+id = "vite-plugin-hello"
+title = "First Vite Plugin"
+track = "compile"
+kind = "drill"
+brief = "Write a Vite plugin that replaces `__BUILD_TIME__` and adds a banner comment to every chunk."
+skills = ["Vite plugin"]
+
+[[quest]]
+id = "source-maps"
+title = "Source Maps"
+track = "compile"
+kind = "drill"
+brief = "Check that breakpoints in the original TypeScript work after your Babel plugin runs, then break the source maps and see the difference."
+skills = ["source maps"]
+
+[[quest]]
+id = "user-event"
+title = "User Events"
+track = "quality"
+kind = "drill"
+brief = "Test your kanban board with `user-event` typing, clicking and keyboard moves instead of `fireEvent`."
+skills = ["user-event"]
+
+[[quest]]
+id = "msw-tests"
+title = "MSW in Tests"
+track = "quality"
+kind = "drill"
+brief = "Reuse your MSW handlers in component tests, overriding one handler per test for error states."
+skills = ["MSW"]
+
+[[quest]]
+id = "playwright-first"
+title = "First End to End Test"
+track = "quality"
+kind = "quest"
+brief = "Write Playwright tests for the meal planner: add a recipe, plan a day and see the shopping list."
+skills = ["Playwright"]
+
+[[quest]]
+id = "axe"
+title = "Automated Accessibility"
+track = "quality"
+kind = "drill"
+brief = "Run axe in your component tests and in Playwright on two apps and fix every violation."
+skills = ["axe"]
+
+[[quest]]
+id = "snapshot-critique"
+title = "Snapshots, Carefully"
+track = "quality"
+kind = "drill"
+brief = "Add a snapshot test, make a harmless change that breaks it and a real bug that does not. Replace it with focused assertions."
+skills = ["snapshot testing"]
+
+[[quest]]
+id = "perf-record"
+title = "Recording a Trace"
+track = "quality"
+kind = "drill"
+brief = "Record a performance trace while typing in a slow list and find the long task in the flame chart."
+skills = ["performance panel"]
+
+[[quest]]
+id = "bundle-analyze"
+title = "Bundle Analysis"
+track = "quality"
+kind = "drill"
+brief = "Analyze the bundle of your React app with a visualizer and remove one dependency that is not worth its size."
+skills = ["bundle size"]
+
+[[quest]]
+id = "react-profiler"
+title = "React Profiler"
+track = "quality"
+kind = "drill"
+brief = "Use the React Profiler to find the component that re-renders most when typing in a form, and fix it."
+skills = ["Profiler"]
+
+[[quest]]
+id = "coverage"
+title = "Coverage"
+track = "quality"
+kind = "drill"
+brief = "Measure coverage of your signal library tests and add tests until every branch is covered."
+skills = ["coverage"]
+
+[[quest]]
+id = "ci-pipeline"
+title = "CI for a Frontend"
+track = "quality"
+kind = "quest"
+brief = "Run lint, type check, unit tests and Playwright in a CI workflow on every push, with a cache."
+skills = ["CI"]
+
+[[quest]]
+id = "storybook"
+title = "Component Stories"
+track = "quality"
+kind = "drill"
+brief = "Add Storybook to one app and write stories for every state of three components."
+skills = ["Storybook"]
+
+[[quest]]
+id = "d-boss-reactive-notebook"
+title = "BOSS: Reactive Dashboard Builder"
+track = "found"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from D-Rank."
+brief = "Build a dashboard builder where users add tiles bound to formulas over live data from your mock API: your own signal library drives the values, RxJS handles the streams, and one React, one Svelte and one Vue tile render the same data. Include tests, an XState machine for editing mode and TanStack Query for loading."
 skills = ["everything from D-Rank"]
