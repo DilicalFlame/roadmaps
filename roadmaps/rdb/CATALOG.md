@@ -2,7 +2,7 @@
 
 > Generated from `quests/*.toml` by `python3 system.py build rdb`. Edit the TOML files, not this file.
 
-The complete catalog: **884 quests** worth **504690 XP**. You do not have to walk all of it: run `python3 system.py assess rdb` and the System hands you the 500 quests that fit your current level.
+The complete catalog: **884 quests** worth **504690 XP**. You do not have to walk all of it: run `python3 system.py assess rdb` and the System clears what you already know and hands you every quest still ahead of you.
 
 | Rank | Theme | Quests | XP | Levels |
 |---|---|---|---|---|
