@@ -1,3 +1,1098 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
 # Run `python3 system.py lint dart` to see which gates still need questions.
+
+# ---------------------------------------------------------------- core
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+print(7 ~/ 2);
+'''
+options = ["3.5", "3", "4", "3.0"]
+answer = 2
+explain = "`~/` is truncating integer division and returns an int."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+String? name;
+print(name ?? 'guest');
+'''
+options = ["null", "A compile error", "guest", "A runtime error"]
+answer = 3
+explain = "`name` is null, so `??` evaluates to its right side."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print, line by line?"
+code = '''
+final it = [1, 2, 3].map((x) { print(x); return x * 2; });
+print('before');
+print(it.first);
+'''
+options = ["1, 2, 3, before, 2", "before, 1, 2", "before, 2", "1, before, 2"]
+answer = 2
+explain = "`map` is lazy: nothing runs until `first` pulls the first element."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What happens if you delete the `_ => 'other'` line?"
+code = '''
+String f(int code) => switch (code) {
+  >= 200 && < 300 => 'ok',
+  404 => 'missing',
+  _ => 'other',
+};
+'''
+options = ["It compiles and returns null for other codes", "It throws a StateError at runtime for other codes", "It compiles with only a warning", "Compile error: the switch expression is not exhaustive"]
+answer = 4
+explain = "Switch expressions must be exhaustive, and int cases without a wildcard are not."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+const a = [1, 2];
+const b = [1, 2];
+print(identical(a, b));
+'''
+options = ["true", "false", "A compile error", "It depends on the platform"]
+answer = 1
+explain = "Equal constant values are canonicalized into one instance."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "Compiled to JavaScript with dart2js, what does `print(1.0 is int);` print?"
+options = ["false", "A compile error", "It throws", "true"]
+answer = 4
+explain = "On the JS platforms ints and doubles are both JS numbers, so an integral double is an int."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "On the native Dart VM, what does this print?"
+code = '''
+print(9223372036854775807 + 1);
+'''
+options = ["9223372036854775808", "-9223372036854775808", "It throws an overflow error", "Infinity"]
+answer = 2
+explain = "VM ints are 64 bit two's complement and wrap around on overflow."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "Since Dart 3.2, which fields can be promoted by a null check such as `if (_x != null)`?"
+options = ["Any final field", "Only late fields", "Private final fields, unless something else in the library prevents it", "No fields, only local variables"]
+answer = 3
+explain = "Field promotion applies to private final fields with no conflicting getter or noSuchMethod forwarder in the library."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "For a string holding one flag emoji made of two regional indicator symbols, what are `length`, `runes.length` and `characters.length`?"
+options = ["1, 1, 1", "2, 2, 1", "4, 4, 2", "4, 2, 1"]
+answer = 4
+explain = "Two code points outside the BMP are four UTF-16 code units and form one grapheme cluster."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Which change to a published library, whose class Foo has no class modifiers, is NOT a breaking change?"
+options = ["Adding a new abstract method to Foo", "Adding a required named parameter to a public method", "Adding an optional named parameter to a top level function", "Marking Foo as final"]
+answer = 3
+explain = "Every existing call and tear off stays valid; the others break implementers, callers or subclasses."
+
+# ---------------------------------------------------------------- types
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+class Point { final int x, y; Point(this.x, this.y); }
+void main() => print(Point(1, 2) == Point(1, 2));
+'''
+options = ["true", "false", "A compile error", "It throws"]
+answer = 2
+explain = "Without an `==` override, objects compare by identity."
+
+[[question]]
+track = "types"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+enum Color { red, green, blue }
+void main() => print(Color.blue.index);
+'''
+options = ["blue", "3", "2", "1"]
+answer = 3
+explain = "Enum indexes start at 0 in declaration order."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+mixin A { String hi() => 'A'; }
+mixin B { String hi() => 'B'; }
+class C with A, B {}
+void main() => print(C().hi());
+'''
+options = ["A", "B", "AB", "A compile error about conflicting members"]
+answer = 2
+explain = "Mixins are applied left to right, so the last one wins."
+
+[[question]]
+track = "types"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+var (a, b) = (1, 2);
+(a, b) = (b, a);
+print('$a $b');
+'''
+options = ["1 2", "2 2", "2 1", "A compile error"]
+answer = 3
+explain = "Pattern assignment evaluates the record first, then destructures it, so this swaps."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+extension type UserId(int value) {}
+void main() {
+  Object id = UserId(42);
+  print(id is int);
+}
+'''
+options = ["true", "false", "A compile error", "It throws"]
+answer = 1
+explain = "Extension types are erased at runtime, so the value is just an int."
+
+[[question]]
+track = "types"
+gate = "C"
+prompt = "Library a declares `sealed class Shape {}`. What may library b do with Shape?"
+options = ["Extend it", "Implement it", "Construct it but not subtype it", "None of these"]
+answer = 4
+explain = "A sealed class is implicitly abstract and can only be subtyped inside its own library."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "What happens when this runs?"
+code = '''
+List<num> nums = <int>[1, 2];
+nums.add(1.5);
+'''
+options = ["A compile error", "1.5 is added", "A TypeError at runtime", "1.5 is silently converted to 1"]
+answer = 3
+explain = "Generic classes are covariant, so the static check passes and the runtime check fails."
+
+[[question]]
+track = "types"
+gate = "B"
+prompt = "What is the inferred static type of `f`?"
+code = '''
+final f = Future.wait([Future.value(1), Future.value('a')]);
+'''
+options = ["Future<List<dynamic>>", "Future<List<Object>>", "Future<(int, String)>", "A compile error"]
+answer = 2
+explain = "The list element type is the upper bound Future<Object>, so Future.wait returns Future<List<Object>>."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "Library a declares `base class A {}`. Which declaration compiles in library b?"
+options = ["class B extends A {}", "class B implements A {}", "base class B implements A {}", "base class B extends A {}"]
+answer = 4
+explain = "A base class cannot be implemented outside its library, and its subclasses must be base, final or sealed."
+
+[[question]]
+track = "types"
+gate = "A"
+prompt = "Library a declares `interface class I {}`. Which declaration compiles in library b?"
+options = ["class X extends I {}", "class X implements I {}", "class X with I {}", "None of these"]
+answer = 2
+explain = "An interface class can be implemented and constructed but not extended outside its library."
+
+# ---------------------------------------------------------------- dsa
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "About how many comparisons does binary search need in the worst case on a sorted list of one million items?"
+options = ["20", "1000", "500000", "1000000"]
+answer = 1
+explain = "log2 of one million is about 20."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+int f(int n) => n <= 1 ? n : f(n - 1) + f(n - 2);
+void main() => print(f(6));
+'''
+options = ["6", "13", "8", "5"]
+answer = 3
+explain = "f is fibonacci: 0, 1, 1, 2, 3, 5, 8."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Which algorithm finds the shortest path by number of edges in an unweighted graph?"
+options = ["Depth first search", "Breadth first search", "Binary search", "Quicksort"]
+answer = 2
+explain = "BFS visits nodes in order of distance from the start."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Quicksort that always picks the first element as pivot runs on an already sorted list in which time?"
+options = ["O(n)", "O(n log n)", "O(log n)", "O(n^2)"]
+answer = 4
+explain = "Every partition is maximally unbalanced, giving n levels of linear work."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Dijkstra's algorithm can give wrong answers when the graph has..."
+options = ["cycles", "negative edge weights", "more than a thousand nodes", "undirected edges"]
+answer = 2
+explain = "It finalizes a node when popped, which assumes no later edge can lower its distance."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "What is the amortized cost of an operation on union find with path compression and union by rank?"
+options = ["O(n)", "O(log n) in the worst case only", "O(1) exactly", "The inverse Ackermann function, effectively constant"]
+answer = 4
+explain = "Together the two optimizations give an amortized inverse Ackermann bound."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "In a B+ tree, where are the values stored?"
+options = ["In every node", "Only in the leaves, which are linked for range scans", "Only in the root", "Only in internal nodes"]
+answer = 2
+explain = "Internal nodes hold only separator keys; leaves hold values and link to their neighbors."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "Which properties must a state based CRDT merge function have?"
+options = ["Commutative, associative and idempotent", "Commutative only", "Ordered by wall clock timestamps", "Invertible"]
+answer = 1
+explain = "These guarantee replicas converge regardless of message order or duplication."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "Why do LSM tree storage engines keep a Bloom filter per sorted table?"
+options = ["To compress keys", "To skip reading tables that cannot contain the key", "To order tables for compaction", "To detect corruption"]
+answer = 2
+explain = "A negative Bloom filter answer is certain, so point reads avoid most disk lookups."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "Compared with plain TF-IDF, what does BM25 ranking add?"
+options = ["Stemming", "Phrase matching", "Term frequency saturation and document length normalization", "Vector embeddings"]
+answer = 3
+explain = "BM25 caps the gain from repeated terms and normalizes by document length."
+
+# ---------------------------------------------------------------- async
+
+[[question]]
+track = "async"
+gate = "E"
+prompt = "What does this print, in order?"
+code = '''
+void main() {
+  Future(() => print('a'));
+  print('b');
+}
+'''
+options = ["a then b", "b then a", "only b", "only a"]
+answer = 2
+explain = "`Future(...)` schedules its callback on the event queue after main finishes."
+
+[[question]]
+track = "async"
+gate = "E"
+prompt = "What does `await` do inside an `async` function?"
+options = ["Suspends this function until the future completes while other work keeps running", "Blocks the whole program until the future completes", "Starts a new thread", "Turns the future into a stream"]
+answer = 1
+explain = "Dart is single threaded per isolate; await yields to the event loop."
+
+[[question]]
+track = "async"
+gate = "D"
+prompt = "What does this print, in order?"
+code = '''
+scheduleMicrotask(() => print('m'));
+Future(() => print('f'));
+Future.value(1).then((_) => print('v'));
+print('s');
+'''
+options = ["s m v f", "s v m f", "m v s f", "s f m v"]
+answer = 1
+explain = "Synchronous code first, then microtasks in order, then event queue tasks."
+
+[[question]]
+track = "async"
+gate = "D"
+prompt = "What happens when you call `listen` twice on the stream of a plain `StreamController()`?"
+options = ["Both listeners get every event", "The second listener replaces the first", "The second listen throws a StateError", "Events alternate between listeners"]
+answer = 3
+explain = "It is a single subscription stream; use a broadcast controller for several listeners."
+
+[[question]]
+track = "async"
+gate = "C"
+prompt = "Two isolates both use a top level `List` variable. One adds an element. What does the other isolate see?"
+options = ["The new element", "Its own separate list, unchanged", "A ConcurrentModificationError", "It depends on timing"]
+answer = 2
+explain = "Isolates do not share mutable memory; each has its own globals."
+
+[[question]]
+track = "async"
+gate = "C"
+prompt = "Which API catches an error thrown inside a future that nobody awaits?"
+options = ["A try catch around the call", "Future.sync", "runZonedGuarded", "Isolate.run"]
+answer = 3
+explain = "Uncaught async errors go to the zone's error handler."
+
+[[question]]
+track = "async"
+gate = "B"
+prompt = "In an `async*` function, what happens at `yield` while the listener's subscription is paused?"
+options = ["The value is buffered and execution continues", "Execution suspends at the yield until the subscription resumes", "The value is dropped", "It throws a StateError"]
+answer = 2
+explain = "async* generators respect pause, which gives natural backpressure."
+
+[[question]]
+track = "async"
+gate = "B"
+prompt = "Which `ZoneSpecification` hook lets you intercept calls to `print`?"
+options = ["handleUncaughtError", "scheduleMicrotask", "run", "print"]
+answer = 4
+explain = "The print hook receives every print call made inside the zone."
+
+[[question]]
+track = "async"
+gate = "A"
+prompt = "In a work stealing pool, where does an idle worker take tasks from?"
+options = ["A global queue only", "The opposite end of another worker's deque", "The front of its own deque", "A random new task it creates"]
+answer = 2
+explain = "Owners push and pop at one end, thieves steal from the other to reduce contention."
+
+[[question]]
+track = "async"
+gate = "A"
+prompt = "How does a stream processor give effectively exactly once results on top of at least once delivery?"
+options = ["By never retrying", "With idempotent or transactional writes tied to checkpointed input offsets", "By sending each message twice", "By using a single isolate"]
+answer = 2
+explain = "Replays after a crash then produce no duplicate effects."
+
+# ---------------------------------------------------------------- tooling
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command formats Dart source files?"
+options = ["dart fmt", "dart fix", "dart format", "dart pretty"]
+answer = 3
+explain = "`dart format` applies the official formatter."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which file declares a Dart package's dependencies?"
+options = ["package.json", "pubspec.lock", "analysis_options.yaml", "pubspec.yaml"]
+answer = 4
+explain = "pubspec.yaml declares them; pubspec.lock records the resolved versions."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "What does the constraint `^1.2.3` allow?"
+options = ["Exactly 1.2.3", ">=1.2.3 <2.0.0", ">=1.2.3 <1.3.0", "Any version above 1.2.3"]
+answer = 2
+explain = "Caret syntax allows versions up to the next breaking version."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "How does `import 'package:foo/bar.dart'` find its file?"
+options = ["Through .dart_tool/package_config.json, which maps foo to its lib folder", "By searching the pub cache by name", "Through pubspec.lock", "Through an environment variable"]
+answer = 1
+explain = "`dart pub get` writes package_config.json, which tools use to resolve package URIs."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Compiled for the web, which file does this import?"
+code = '''
+import 'stub.dart'
+    if (dart.library.io) 'io.dart'
+    if (dart.library.js_interop) 'web.dart';
+'''
+options = ["stub.dart", "io.dart", "web.dart", "All three"]
+answer = 3
+explain = "The first condition that holds wins; dart:io is not available on the web."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "In a pub workspace, how are dependencies resolved?"
+options = ["Once for the whole workspace, with one lock file at the root", "Separately for each package", "Only for the root package", "By path dependencies only"]
+answer = 1
+explain = "Workspace members share one resolution, so they always agree on versions."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Which algorithm does pub use to solve version constraints?"
+options = ["Nearest wins, like Maven", "PubGrub", "A generic SAT solver", "Newest version first with no backtracking"]
+answer = 2
+explain = "PubGrub learns incompatibilities and explains failures in readable terms."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What does `dart pub downgrade` do?"
+options = ["Removes the newest dependency", "Reverts pubspec.yaml to the last commit", "Switches to an older SDK", "Resolves every dependency to the lowest version your constraints allow"]
+answer = 4
+explain = "It is how you check that your lower bounds actually work."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What sets the default language version of the libraries in a package?"
+options = ["The installed SDK version", "The lower bound of the sdk constraint in pubspec.yaml", "analysis_options.yaml", "The newest dependency"]
+answer = 2
+explain = "Language versioning follows the minimum SDK the package declares."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Which comment sets the language version of a single library?"
+options = ["// ignore: language", "#pragma dart 3.0", "/// version: 3.0", "// @dart=3.0"]
+answer = 4
+explain = "A `// @dart=` comment before any code overrides the package language version."
+
+# ---------------------------------------------------------------- testing
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Which line correctly asserts that `f` throws a FormatException?"
+options = ["expect(f(), throwsFormatException);", "expect(() => f(), throwsFormatException);", "expect(f, isException);", "expect(() => f(), equals(FormatException));"]
+answer = 2
+explain = "Pass a closure; calling f() directly throws before expect runs."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "What does `dart test` report for this test?"
+code = '''
+test('adds', () {
+  expect(2 + 2, equals(5));
+});
+'''
+options = ["It passes", "A compile error", "The test fails, showing expected 5 and actual 4", "It is skipped"]
+answer = 3
+explain = "A failed expectation throws a TestFailure with a description of the mismatch."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "In a widget test, why call `await tester.pump()` after `tester.tap(...)`?"
+options = ["To trigger a frame so the rebuilt widgets appear", "To wait for real network calls", "To reset the widget tree", "To dispose the widget"]
+answer = 1
+explain = "Taps schedule a rebuild; pump renders the next frame."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "With mocktail, how do you stub `repo.fetch()` to return a future of 42?"
+options = ["when(repo.fetch()).thenReturn(42);", "repo.fetch = () async => 42;", "when(() => repo.fetch()).thenAnswer((_) async => 42);", "stub(repo.fetch).returns(42);"]
+answer = 3
+explain = "mocktail takes a closure in when, and futures are returned with thenAnswer."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "What does `flutter test --update-goldens` do?"
+options = ["Deletes failing goldens", "Rewrites the golden image files with the current rendering", "Compares goldens with a tolerance", "Uploads goldens to CI"]
+answer = 2
+explain = "It regenerates the reference images; review the diff before committing."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "Inside `fakeAsync((async) { ... })`, how do you make a 5 second timer fire without waiting?"
+options = ["await Future.delayed(const Duration(seconds: 5))", "tester.pump()", "Timer.run(() {})", "async.elapse(const Duration(seconds: 5))"]
+answer = 4
+explain = "elapse advances the fake clock and runs due timers and microtasks."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What does shrinking do after a property based test fails?"
+options = ["Searches for a smaller input that still fails", "Reduces the number of test runs", "Compresses the test log", "Removes the failing property"]
+answer = 1
+explain = "A minimal counterexample is far easier to debug."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "A coverage guided fuzzer keeps a mutated input in its corpus when it..."
+options = ["is shorter than the original", "reaches code that no earlier input covered", "passes the test", "is random enough"]
+answer = 2
+explain = "New coverage is the signal that steers mutation toward unexplored code."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What makes a deterministic simulation test reproducible?"
+options = ["Running it many times", "Mocking only the database", "Running it on one CPU core", "Controlling time, scheduling, network and randomness from one seed"]
+answer = 4
+explain = "With every source of nondeterminism seeded, a failing seed replays exactly."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "In consumer driven contract testing, who writes the contract?"
+options = ["The provider, and consumers verify against it", "The consumer, and the provider verifies against it", "A QA team after release", "It is generated from production traffic"]
+answer = 2
+explain = "Consumers state what they rely on; the provider proves it still delivers."
+
+# ---------------------------------------------------------------- cli
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "Running `dart run bin/app.dart a \"b c\"` in a shell, what is `args.length` in `main(List<String> args)`?"
+options = ["1", "3", "2", "4"]
+answer = 3
+explain = "The shell passes the quoted text as one argument."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "Which call reads a line the user types in the terminal?"
+options = ["print()", "File.readLine()", "stdin.readLineSync()", "stdout.read()"]
+answer = 3
+explain = "readLineSync blocks until Enter and returns the line or null at end of input."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "What does `Process.run('ls', ['-l'])` return?"
+options = ["A Stream of output lines", "A Future of a ProcessResult with exitCode, stdout and stderr", "A Process you must wait on", "The exit code directly"]
+answer = 2
+explain = "Process.run waits for the process to exit; Process.start gives streams."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+final p = ArgParser()..addFlag('verbose', abbr: 'v');
+final r = p.parse(['-v', 'file.txt']);
+print('${r['verbose']} ${r.rest}');
+'''
+options = ["true [file.txt]", "false [-v, file.txt]", "-v file.txt", "true []"]
+answer = 1
+explain = "-v sets the flag and positional arguments end up in rest."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "To read single keypresses without waiting for Enter, what do you set?"
+options = ["stdout.supportsAnsiEscapes = true", "stdin.lineMode = false", "Platform.raw = true", "stdin.echoMode = true"]
+answer = 2
+explain = "Turning off line mode delivers bytes as keys are pressed."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "Why write a new file to a temporary path and then rename it over the old one?"
+options = ["Rename is faster than write", "A rename on the same file system is atomic, so readers never see a partial file", "It avoids file permissions", "It compresses the file"]
+answer = 2
+explain = "Readers see either the old or the new content, never half of each."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "How is a loose git object stored on disk?"
+options = ["As plain text named by date", "zlib compressed `type size` header and content, in a path named by its hash", "In a SQLite database", "As a diff against its parent"]
+answer = 2
+explain = "Objects are content addressed by the hash of header plus content."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "What does `Isolate.spawnUri` do that `Isolate.spawn` does not?"
+options = ["Shares memory with the parent", "Runs on a GPU", "Loads and runs a separate program from a URI, with its own main", "Runs synchronously"]
+answer = 3
+explain = "spawn runs a function from the current program; spawnUri loads other code."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "Why does content defined chunking dedupe better than fixed size chunks?"
+options = ["Its chunks are smaller", "Chunk boundaries depend on the content, so an insertion only changes nearby chunks", "It encrypts each chunk", "It skips binary files"]
+answer = 2
+explain = "With fixed sizes, one inserted byte shifts every later chunk boundary."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "What is an OCI image layer?"
+options = ["A running container", "A virtual machine disk", "A tar archive of file system changes, addressed by its digest", "A Dockerfile instruction"]
+answer = 3
+explain = "Layers are tar archives (often gzipped) stacked to form the root file system."
+
+# ---------------------------------------------------------------- flutter
+
+[[question]]
+track = "flutter"
+gate = "E"
+prompt = "Which widget lays out its children vertically?"
+options = ["Row", "Stack", "Wrap", "Column"]
+answer = 4
+explain = "Column uses the vertical main axis; Row is horizontal."
+
+[[question]]
+track = "flutter"
+gate = "E"
+prompt = "Which call tells Flutter that a State changed and its widget must rebuild?"
+options = ["setState", "notify", "rebuild", "markNeedsPaint"]
+answer = 1
+explain = "setState marks the element dirty so build runs again next frame."
+
+[[question]]
+track = "flutter"
+gate = "D"
+prompt = "Stateful tiles in a list keep the wrong state after the list is reordered. What fixes it?"
+options = ["Making the tiles stateless with const", "Giving each tile a ValueKey from its item id", "Calling setState twice", "Using a GridView instead"]
+answer = 2
+explain = "Keys let the framework match elements to widgets by identity, not position."
+
+[[question]]
+track = "flutter"
+gate = "D"
+prompt = "A ListView placed directly in a Column throws a layout error. What is the usual fix?"
+options = ["Wrap the ListView in Expanded", "Wrap the Column in a Center", "Add a Key to the ListView", "Use setState"]
+answer = 1
+explain = "Column gives unbounded height; Expanded gives the list a bounded share."
+
+[[question]]
+track = "flutter"
+gate = "C"
+prompt = "In a State, what must you check after an `await` before using `context`?"
+options = ["widget != null", "context.isEmpty", "mounted", "debugDisposed"]
+answer = 3
+explain = "The State may have been disposed while awaiting."
+
+[[question]]
+track = "flutter"
+gate = "C"
+prompt = "Which mixin provides `vsync` for one AnimationController in a State?"
+options = ["TickerMixin", "AnimationMixin", "SingleTickerProviderStateMixin", "VsyncStateMixin"]
+answer = 3
+explain = "It provides a Ticker that is muted when the widget is not visible."
+
+[[question]]
+track = "flutter"
+gate = "B"
+prompt = "Which rule summarizes Flutter's layout protocol?"
+options = ["Children choose their size and position freely", "Sizes go down, constraints go up", "Constraints go down, sizes go up, the parent sets the position", "The root measures every widget twice"]
+answer = 3
+explain = "Each render box receives constraints, picks a size within them, and is positioned by its parent."
+
+[[question]]
+track = "flutter"
+gate = "B"
+prompt = "What does a RepaintBoundary do?"
+options = ["Prevents rebuilds of its subtree", "Gives its subtree its own layer so it repaints independently", "Clips painting to its bounds", "Disables animations inside it"]
+answer = 2
+explain = "Repaints inside stay inside, and outside repaints can reuse the cached layer."
+
+[[question]]
+track = "flutter"
+gate = "A"
+prompt = "A profile trace shows slow frames on the raster thread while the UI thread is fast. Where is the problem most likely?"
+options = ["Too many setState calls", "Expensive painting or compositing such as saveLayer, clips or shaders", "Slow JSON parsing", "Deep widget trees in build"]
+answer = 2
+explain = "Build and layout run on the UI thread; raster cost comes from what is painted."
+
+[[question]]
+track = "flutter"
+gate = "A"
+prompt = "Large photos shown as small thumbnails use too much memory. What is the best fix?"
+options = ["Wrap them in RepaintBoundary", "Decode them at display size with cacheWidth or cacheHeight", "Use const constructors", "Increase the image cache size"]
+answer = 2
+explain = "Images are decoded at full resolution unless you ask for a smaller size."
+
+# ---------------------------------------------------------------- web
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which is the current way to use DOM APIs from Dart?"
+options = ["dart:html", "package:web", "dart:js", "package:dom"]
+answer = 2
+explain = "package:web is built on dart:js_interop and works for both JS and Wasm builds."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which command compiles a Dart program to JavaScript?"
+options = ["dart build web", "dart2js run", "dart compile js", "dart compile exe --target=js"]
+answer = 3
+explain = "dart compile js runs the dart2js compiler."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "With dart:js_interop, how do you get a Dart Future from a JSPromise `p`?"
+options = ["await p", "p.toDart", "Future.fromJS(p)", "p.then.toDart()"]
+answer = 2
+explain = "The toDart extension converts a JSPromise into a Future."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "What does a browser need to run an app built with `dart compile wasm`?"
+options = ["Support for WebAssembly garbage collection (WasmGC)", "A Node.js runtime", "The Dart SDK installed", "A browser extension"]
+answer = 1
+explain = "dart2wasm targets WasmGC, so the browser must implement it."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Why does a virtual DOM list diff need keys?"
+options = ["To sort the list", "To match old and new children by identity, so moved items are moved instead of recreated", "To make rendering faster on the server", "To give each element an HTML id"]
+answer = 2
+explain = "Without keys, items are matched by position and lose their state when reordered."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "In server side rendering, what is hydration?"
+options = ["Compressing HTML", "Attaching client side behavior to server rendered HTML without re rendering it", "Rendering on a worker", "Caching pages on a CDN"]
+answer = 2
+explain = "The client adopts the existing DOM and wires up events and state."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What do Trusted Types protect against?"
+options = ["Cross site request forgery", "DOM based XSS through sinks such as innerHTML", "Clickjacking", "Man in the middle attacks"]
+answer = 2
+explain = "Dangerous sinks only accept values created by vetted policies."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What does a signaling server do in a WebRTC video call?"
+options = ["Relays all audio and video", "Encodes the video", "Exchanges session descriptions and ICE candidates so peers can connect", "Stores recordings"]
+answer = 3
+explain = "Media flows peer to peer, or through TURN when a direct path fails."
+
+# ---------------------------------------------------------------- server
+
+[[question]]
+track = "server"
+gate = "D"
+prompt = "Which status code fits a successful POST that created a resource?"
+options = ["200", "201", "204", "302"]
+answer = 2
+explain = "201 Created, usually with a Location header."
+
+[[question]]
+track = "server"
+gate = "D"
+prompt = "What is a shelf Handler?"
+options = ["A class that extends HttpServer", "A function from Request to FutureOr<Response>", "A middleware list", "A route table"]
+answer = 2
+explain = "Middleware wraps handlers, and handlers turn requests into responses."
+
+[[question]]
+track = "server"
+gate = "C"
+prompt = "Why send SQL values as query parameters instead of interpolating them into the SQL string?"
+options = ["It is shorter", "Values travel separately from the SQL text, which prevents SQL injection", "It enables caching in the client", "Interpolation is not allowed in Dart"]
+answer = 2
+explain = "The database never parses parameter values as SQL."
+
+[[question]]
+track = "server"
+gate = "C"
+prompt = "How should a server store user passwords?"
+options = ["Encrypted with AES", "Hashed with SHA-256", "With a slow salted password hash such as argon2id or bcrypt", "Base64 encoded"]
+answer = 3
+explain = "Slow salted hashes make offline guessing expensive."
+
+[[question]]
+track = "server"
+gate = "B"
+prompt = "In the WebSocket protocol, which frames must be masked?"
+options = ["Frames from server to client", "Frames from client to server", "Only control frames", "None"]
+answer = 2
+explain = "Client masking protects intermediaries from cache poisoning attacks."
+
+[[question]]
+track = "server"
+gate = "B"
+prompt = "What does `Transfer-Encoding: chunked` allow in HTTP/1.1?"
+options = ["Sending a body of unknown length as size prefixed chunks", "Compressing the body", "Multiplexing requests", "Splitting headers"]
+answer = 1
+explain = "The body ends with a zero length chunk, so no Content-Length is needed."
+
+[[question]]
+track = "server"
+gate = "A"
+prompt = "Why do Postgres job queues select work with `FOR UPDATE SKIP LOCKED`?"
+options = ["To read uncommitted rows", "So workers claim different rows without blocking on rows others hold", "To lock the whole table", "To skip failed jobs"]
+answer = 2
+explain = "Each worker locks its own rows and skips rows locked by others."
+
+[[question]]
+track = "server"
+gate = "A"
+prompt = "A GraphQL server makes one database query per item in a list field. What is the standard fix?"
+options = ["Increase the connection pool", "Batch the loads per request with a dataloader", "Cache responses on a CDN", "Disable nested queries"]
+answer = 2
+explain = "A dataloader collects keys during one tick and loads them in one query."
+
+# ---------------------------------------------------------------- apps
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "With provider, how do `context.watch<T>()` and `context.read<T>()` differ?"
+options = ["They are the same", "watch rebuilds the widget when T notifies; read gets T once without listening", "read rebuilds and watch does not", "watch only works in callbacks"]
+answer = 2
+explain = "Use watch in build and read in callbacks such as onPressed."
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "How does a ChangeNotifier tell its listeners that it changed?"
+options = ["setState()", "notifyListeners()", "emit()", "markNeedsBuild()"]
+answer = 2
+explain = "notifyListeners calls every registered listener."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "In flutter_bloc, which widget runs side effects such as navigation or snackbars on state changes without rebuilding?"
+options = ["BlocBuilder", "BlocProvider", "BlocListener", "BlocSelector"]
+answer = 3
+explain = "BlocListener calls its listener once per state change and never rebuilds."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "What does go_router's StatefulShellRoute provide?"
+options = ["Animated route transitions", "A separate navigator per branch, so each tab keeps its own stack", "Redirects for signed out users", "Typed route parameters"]
+answer = 2
+explain = "Switching tabs preserves each branch's navigation state."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "In an offline first app, what is the outbox pattern?"
+options = ["Caching server responses", "Recording local writes as pending operations that are sent and retried until the server acknowledges them", "Sending email from the app", "Deleting local data on sign out"]
+answer = 2
+explain = "The local database stays the source of truth while sync happens in the background."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "Where should a mobile app keep a refresh token?"
+options = ["In shared preferences", "In a global variable", "In platform secure storage backed by the Keychain or Keystore", "In the app bundle"]
+answer = 3
+explain = "Secure storage is encrypted with keys the OS protects."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "What do deferred components let a Flutter Android app do?"
+options = ["Run Dart code in the background", "Download parts of its Dart code and assets on demand, reducing install size", "Update code without a store release in any form", "Share code with iOS"]
+answer = 2
+explain = "Deferred libraries are split into dynamic feature modules loaded at runtime."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "In an add to app integration, why pre warm a FlutterEngine?"
+options = ["To enable hot reload in release", "To avoid engine startup delay when the first Flutter screen opens", "To share memory with native code", "To skip AOT compilation"]
+answer = 2
+explain = "Starting the engine early hides its initialization cost from the user."
+
+# ---------------------------------------------------------------- native
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "Which call turns a C symbol into a callable Dart function?"
+options = ["DynamicLibrary.open", "lib.lookupFunction<NativeSig, DartSig>('name')", "Pointer.fromAddress", "Native.call('name')"]
+answer = 2
+explain = "lookupFunction finds the symbol and converts it with both signatures."
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "Memory you allocate with `calloc` from package:ffi is freed by..."
+options = ["The Dart garbage collector", "calloc.free, or an Arena that frees it for you", "Closing the DynamicLibrary", "Isolate exit only"]
+answer = 2
+explain = "Native memory is outside the Dart heap and must be freed explicitly."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "Which way of passing a Dart callback to C is safe to invoke from any native thread?"
+options = ["Pointer.fromFunction", "NativeCallable.isolateLocal", "NativeCallable.listener", "A MethodChannel"]
+answer = 3
+explain = "listener posts the call to the owning isolate; it must return void."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "What does marking an FFI call `isLeaf: true` promise?"
+options = ["The call is pure", "The native function does not call back into Dart and is short, so the VM can skip transition work", "It runs on a separate thread", "It never allocates memory"]
+answer = 2
+explain = "Leaf calls avoid the full safepoint transition, which makes them cheaper."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "Why use a NativeFinalizer rather than a Finalizer for a native handle?"
+options = ["It is faster to allocate", "It calls a native function and is guaranteed to run, even at isolate shutdown", "It runs synchronously at the end of scope", "It works on the web"]
+answer = 2
+explain = "Finalizer callbacks are Dart code and may never run; native finalizers are guaranteed."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "Which tool catches use after free in your own native code while tests run?"
+options = ["dart analyze", "AddressSanitizer", "DevTools memory view", "dart fix"]
+answer = 2
+explain = "ASan instruments native memory accesses and reports invalid ones."
+
+# ---------------------------------------------------------------- meta
+
+[[question]]
+track = "meta"
+gate = "C"
+prompt = "Which command runs a project's code generators once?"
+options = ["dart generate", "dart run build_runner build", "dart pub gen", "dart compile build"]
+answer = 2
+explain = "build_runner build runs all builders; watch keeps running them."
+
+[[question]]
+track = "meta"
+gate = "C"
+prompt = "A source_gen `GeneratorForAnnotation<T>` is called for..."
+options = ["Every file in the package", "Each element annotated with T in the library", "Only the main library", "Each import of T"]
+answer = 2
+explain = "It receives the annotated element and the annotation value."
+
+[[question]]
+track = "meta"
+gate = "B"
+prompt = "What do you lose using `parseString` instead of a resolved unit from an AnalysisContextCollection?"
+options = ["Comments", "Line numbers", "Static types and resolved elements", "Nothing"]
+answer = 3
+explain = "parseString gives syntax only; resolution needs the whole analysis context."
+
+[[question]]
+track = "meta"
+gate = "B"
+prompt = "How does a RecursiveAstVisitor differ from a SimpleAstVisitor?"
+options = ["It visits all descendant nodes by default", "It only visits declarations", "It runs in parallel", "It modifies the AST"]
+answer = 1
+explain = "SimpleAstVisitor does nothing for nodes you do not override."
+
+[[question]]
+track = "meta"
+gate = "A"
+prompt = "What is SARIF?"
+options = ["A Dart lint package", "A standard JSON format for static analysis results used by code scanning tools", "A formatter style", "A build system"]
+answer = 2
+explain = "Emitting SARIF lets CI platforms show your findings inline."
+
+[[question]]
+track = "meta"
+gate = "A"
+prompt = "When does a taint analysis report a finding?"
+options = ["When a variable is unused", "When data from an untrusted source reaches a sensitive sink without a sanitizer", "When a function is too long", "When types are dynamic"]
+answer = 2
+explain = "Sources, sinks and sanitizers define the dataflow rule."
+
+# ---------------------------------------------------------------- internals
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "What is a .dill file?"
+options = ["A native executable", "Serialized Dart kernel, the front end's intermediate representation", "A source map", "A pub archive"]
+answer = 2
+explain = "Kernel is what the VM and the AOT compiler consume."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Why does an AOT compiled executable start faster than `dart run` on source?"
+options = ["It skips garbage collection", "It is already machine code, with no parsing, compiling or JIT warm up", "It runs on more cores", "It disables null safety checks"]
+answer = 2
+explain = "The JIT path compiles source to kernel and then warms up at runtime."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "How does the Dart VM collect young objects?"
+options = ["Reference counting", "A copying scavenger over semispaces", "Conservative mark sweep", "It never frees them"]
+answer = 2
+explain = "Most objects die young, so copying the few survivors is cheap."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "What typically causes the VM to deoptimize a function?"
+options = ["A long running loop", "A speculative assumption failing, such as a call site seeing a new receiver class", "Running out of memory", "Hot reload being disabled"]
+answer = 2
+explain = "Optimized code speculates on types; when that fails it falls back to unoptimized code."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "How does dart2wasm represent Dart objects?"
+options = ["In linear memory with its own allocator", "As WasmGC structs, dispatching methods through a table indexed by class id", "As JavaScript objects", "As Wasm tables of closures only"]
+answer = 2
+explain = "WasmGC lets the browser's collector manage Dart objects directly."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "What does a polymorphic inline cache at a call site store?"
+options = ["The last return value", "Several receiver class to target method pairs, to skip a full lookup", "The call stack", "Argument types for logging"]
+answer = 2
+explain = "Monomorphic and polymorphic sites then dispatch with a quick class check."
