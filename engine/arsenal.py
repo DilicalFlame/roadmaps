@@ -202,6 +202,10 @@ class Builder:
 # Live board
 
 
+def _n(count: int, word: str) -> str:
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
 def _clock(seconds: float) -> str:
     m, s = divmod(int(seconds), 60)
     return f"{m:02d}:{s:02d}"
@@ -498,7 +502,7 @@ def run(args) -> int:
 
     tty = sys.stdout.isatty()
     clear = "\r\033[2K" if tty else ""  # wipe the transient "Reading" line before real output
-    print(c(f"[SYSTEM] Reading {len(ids)} catalogs...", "dim"), end="\r" if tty else "\n", flush=True)
+    print(c(f"[SYSTEM] Reading {_n(len(ids), 'catalog')}...", "dim"), end="\r" if tty else "\n", flush=True)
     rms: list[Roadmap] = []
     for rid in ids:
         try:
@@ -525,7 +529,7 @@ def run(args) -> int:
     builder = Builder(args.jobs or latex.default_jobs(), args.rebuild, not args.no_pdf, compile_pdf)
     builder.submit([d for rm in rms for d in latex.plan(rm)] if builder.enabled else [])
     total, _f, _b, cached, _x = builder.totals()
-    print(clear + c(f"[SYSTEM] {len(rms)} roadmaps, {total} books: {cached} up to date, {total - cached} to compile "
+    print(clear + c(f"[SYSTEM] {_n(len(rms), 'roadmap')}, {_n(total, 'book')}: {cached} up to date, {total - cached} to compile "
             f"on {args.jobs or latex.default_jobs()} workers.", "blue"))
 
     tally = HunterTally()
