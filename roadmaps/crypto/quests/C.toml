@@ -1,0 +1,1881 @@
+# C-Rank: The Cryptopals Road. File order is the recommended path, boss last.
+
+[[quest]]
+id = "cbc-padding-oracle"
+title = "The Padding Oracle"
+track = "ana"
+kind = "quest"
+brief = "Run a local service that decrypts CBC cookies and returns a distinct error for bad padding, and decrypt any cookie byte by byte through that error alone. Then forge a cookie for chosen plaintext with the same oracle."
+skills = ["padding oracle", "CBC"]
+
+[[quest]]
+id = "padding-oracle-http"
+title = "Oracle Over HTTP"
+track = "ana"
+kind = "drill"
+brief = "Turn your padding oracle attack into a Breaker tool that talks to an HTTP endpoint in your lab, detects the oracle from status codes or timing, and resumes after interruption."
+skills = ["attack tooling", "automation"]
+
+[[quest]]
+id = "cbc-key-as-iv"
+title = "The Key as IV"
+track = "ana"
+kind = "drill"
+brief = "Against your service that uses the key as CBC IV and echoes invalid ASCII in errors, recover the key with one crafted three block ciphertext."
+skills = ["IV misuse", "key recovery"]
+
+[[quest]]
+id = "ctr-fixed-nonce"
+title = "Fixed Nonce CTR, Statistically"
+track = "ana"
+kind = "quest"
+brief = "Encrypt 60 lines of English under CTR with one fixed nonce and recover all of them without a crib by treating each keystream byte as a single byte XOR problem across lines. Fix the last bytes by hand."
+skills = ["keystream reuse", "statistics"]
+
+[[quest]]
+id = "ctr-seek-and-edit"
+title = "The Edit Function"
+track = "ana"
+kind = "drill"
+brief = "Against your CTR storage API with an `edit(offset, newtext)` call, recover the whole plaintext by editing with zeros and XORing."
+skills = ["random access", "keystream reuse"]
+
+[[quest]]
+id = "bsgs-dlog"
+title = "Baby Step, Giant Step"
+track = "math"
+kind = "drill"
+brief = "Solve discrete logs in subgroups of order up to 2^48 with baby step giant step and a hash table, and measure memory against time."
+skills = ["discrete logarithm", "time memory trade off"]
+
+[[quest]]
+id = "pollard-rho-dlog"
+title = "Rho for Logarithms"
+track = "math"
+kind = "quest"
+brief = "Solve discrete logs with Pollard's rho using a three way partition walk and distinguished points, in constant memory, and compare with baby step giant step at 2^48."
+skills = ["Pollard rho", "random walks"]
+
+[[quest]]
+id = "pohlig-hellman"
+title = "Pohlig-Hellman"
+track = "math"
+kind = "quest"
+brief = "Solve discrete logs modulo primes where p - 1 is smooth by solving in each prime power subgroup and combining with CRT. Break a 1024 bit Diffie-Hellman you set up with such a prime."
+skills = ["Pohlig-Hellman", "smooth orders"]
+
+[[quest]]
+id = "pollard-p-minus-1"
+title = "Pollard's p - 1"
+track = "math"
+kind = "drill"
+brief = "Factor moduli where one prime has a smooth p - 1 with Pollard's p - 1 method, and show that safe primes defeat it."
+skills = ["factoring", "smoothness"]
+
+[[quest]]
+id = "smooth-numbers"
+title = "How Many Are Smooth"
+track = "math"
+kind = "drill"
+brief = "Count B-smooth numbers below x for several B and x, and compare with Dickman's rho estimate. This number drives every sub exponential algorithm you will meet."
+skills = ["smoothness", "Dickman"]
+
+[[quest]]
+id = "gcm-ghash"
+title = "GHASH"
+track = "sym"
+kind = "drill"
+brief = "Implement multiplication in GF(2^128) with GCM's reflected bit order and GHASH over associated data and ciphertext, and match the intermediate values in the GCM specification's test cases."
+skills = ["GHASH", "binary fields"]
+
+[[quest]]
+id = "aes-gcm"
+title = "AES-GCM From SP 800-38D"
+track = "sym"
+kind = "quest"
+brief = "Implement AES-GCM with 96 bit and other IV lengths, tags from 96 to 128 bits and associated data, and pass the specification's test cases and the Wycheproof GCM vectors."
+skills = ["AES-GCM", "AEAD"]
+
+[[quest]]
+id = "xchacha20"
+title = "XChaCha20"
+track = "sym"
+kind = "drill"
+brief = "Implement HChaCha20 and XChaCha20-Poly1305 with 192 bit nonces and match the vectors in the XChaCha draft and libsodium."
+skills = ["extended nonces"]
+
+[[quest]]
+id = "ccm-mode"
+title = "CCM"
+track = "sym"
+kind = "quest"
+brief = "Implement AES-CCM from SP 800-38C with its formatting of nonce, length and associated data, and pass its example vectors."
+skills = ["CCM", "AEAD"]
+
+[[quest]]
+id = "encrypt-then-mac"
+title = "Encrypt Then MAC"
+track = "sym"
+kind = "drill"
+brief = "Compose AES-CBC with HMAC-SHA256 as encrypt then MAC and match the AES_128_CBC_HMAC_SHA_256 vectors from RFC 7518. Verify the tag before touching the padding."
+skills = ["generic composition"]
+
+[[quest]]
+id = "three-compositions"
+title = "Three Ways to Compose"
+track = "sym"
+kind = "drill"
+brief = "Build MAC then encrypt, encrypt and MAC, and encrypt then MAC from CBC and HMAC, and run your padding oracle against all three. Record which ones fall and why."
+skills = ["composition", "padding oracles"]
+
+[[quest]]
+id = "mt19937-clone"
+title = "Cloning the Twister"
+track = "ana"
+kind = "quest"
+brief = "Implement MT19937, then invert its tempering and rebuild the full state from 624 outputs so your clone predicts every future value. Use it to predict password reset tokens from your own toy app."
+skills = ["PRNG state recovery", "untempering"]
+
+[[quest]]
+id = "mt-seed-recovery"
+title = "Guess the Seed"
+track = "ana"
+kind = "drill"
+brief = "Recover a 32 bit time based MT19937 seed from one output by trying every second in the last day, and a 16 bit seed used as a stream cipher key from known plaintext."
+skills = ["seed recovery"]
+
+[[quest]]
+id = "montgomery-multiplication"
+title = "Montgomery Multiplication"
+track = "math"
+kind = "quest"
+brief = "Implement Montgomery form and REDC on multi limb integers, convert in and out, and rebuild modular exponentiation on it. Benchmark against plain modular reduction at 2048 bits."
+skills = ["Montgomery reduction", "big integers"]
+
+[[quest]]
+id = "barrett-reduction"
+title = "Barrett Reduction"
+track = "math"
+kind = "drill"
+brief = "Implement Barrett reduction for a fixed modulus, prove the bound on the final correction step on paper, and test on a billion random inputs."
+skills = ["Barrett reduction"]
+
+[[quest]]
+id = "bignum-in-c"
+title = "Big Integers in C"
+track = "math"
+kind = "quest"
+brief = "Write a fixed size bignum library in C with 64 bit limbs: add, subtract with borrow, schoolbook multiply, compare and shifts. Test against GMP on millions of random inputs."
+skills = ["multi precision", "C"]
+
+[[quest]]
+id = "karatsuba"
+title = "Karatsuba"
+track = "math"
+kind = "drill"
+brief = "Add Karatsuba multiplication to your bignum library and find the limb count where it beats schoolbook on your machine."
+skills = ["fast multiplication"]
+
+[[quest]]
+id = "hill-climb-playfair"
+title = "Breaking Playfair"
+track = "classical"
+kind = "quest"
+brief = "Crack Playfair ciphertexts of 200 letters with simulated annealing over key squares and quadgram scoring, and report the success rate over 50 random keys."
+skills = ["simulated annealing", "Playfair"]
+
+[[quest]]
+id = "columnar-crack"
+title = "Unknown Columns"
+track = "classical"
+kind = "quest"
+brief = "Crack columnar transposition with unknown key length and order by hill climbing over permutations with quadgram scoring, including irregular last rows."
+skills = ["transposition cryptanalysis"]
+
+[[quest]]
+id = "double-transposition"
+title = "Double Transposition"
+track = "classical"
+kind = "drill"
+brief = "Implement double columnar transposition and show that your single transposition solver fails on it. Write two sentences on why it served armies for decades."
+skills = ["transposition"]
+
+[[quest]]
+id = "sha512"
+title = "SHA-512 and Its Truncations"
+track = "hash"
+kind = "quest"
+brief = "Implement SHA-512, SHA-384 and SHA-512/256 including the IV generation function for the truncated variants, and pass the NIST vectors."
+skills = ["SHA-2", "64 bit words"]
+
+[[quest]]
+id = "md5"
+title = "MD5, for Breaking"
+track = "hash"
+kind = "drill"
+brief = "Implement MD5 from RFC 1321 with an injectable state and pass the RFC vectors. It will be your target for collision work."
+skills = ["MD5"]
+
+[[quest]]
+id = "md5-collision-files"
+title = "Two Files, One MD5"
+track = "ana"
+kind = "drill"
+brief = "Use an identical prefix collision tool such as `fastcoll` to make two different executables or documents with the same MD5, and check them with your own MD5. Write down why SHA-256 checksums do not have this problem."
+skills = ["collisions", "MD5"]
+
+[[quest]]
+id = "hmac-drbg"
+title = "HMAC_DRBG"
+track = "hash"
+kind = "quest"
+brief = "Implement HMAC_DRBG from SP 800-90A with instantiate, reseed and generate, and pass the NIST CAVP vectors."
+skills = ["DRBG", "SP 800-90A"]
+
+[[quest]]
+id = "universal-hashing"
+title = "Carter-Wegman"
+track = "hash"
+kind = "drill"
+brief = "Build a Carter-Wegman MAC from a polynomial universal hash over a prime field and a pseudorandom pad, and show that reusing a nonce lets you solve for the hash key."
+skills = ["universal hashing", "nonce reuse"]
+
+[[quest]]
+id = "siphash"
+title = "SipHash"
+track = "hash"
+kind = "quest"
+brief = "Implement SipHash-2-4 and pass the reference vectors, then put it behind a hash table in your own toy server. Show that the flooding attack from the next drill stops working."
+skills = ["keyed hashing", "hash tables"]
+
+[[quest]]
+id = "hash-flooding"
+title = "Hash Flooding"
+track = "hash"
+kind = "drill"
+brief = "Generate thousands of colliding keys for an unkeyed FNV hash table in your own toy server and measure the slowdown of inserting them."
+skills = ["denial of service", "collisions"]
+
+[[quest]]
+id = "rsa-kem"
+title = "RSA-KEM"
+track = "pk"
+kind = "drill"
+brief = "Implement RSA-KEM: encrypt a random integer, derive the key with a KDF, and wrap a message with AES-GCM. Note why no padding scheme is needed."
+skills = ["KEM", "hybrid encryption"]
+
+[[quest]]
+id = "rsa-from-d"
+title = "Factoring From d"
+track = "pk"
+kind = "drill"
+brief = "Given n, e and d, recover p and q with the randomized algorithm from RFC 8017's appendix or SP 800-56B, and explain why leaking d is as bad as leaking the factors."
+skills = ["RSA", "key recovery"]
+
+[[quest]]
+id = "rabin-cryptosystem"
+title = "The Rabin Cryptosystem"
+track = "pk"
+kind = "drill"
+brief = "Implement Rabin encryption with redundancy to pick the right square root, then show that a decryption oracle without redundancy checks lets you factor n."
+skills = ["Rabin", "chosen ciphertext"]
+
+[[quest]]
+id = "goldwasser-micali"
+title = "Goldwasser-Micali"
+track = "pk"
+kind = "drill"
+brief = "Implement Goldwasser-Micali bit encryption with quadratic residues and show its XOR homomorphism. Compare the ciphertext expansion with ElGamal."
+skills = ["probabilistic encryption"]
+
+[[quest]]
+id = "elgamal-ddh-leak"
+title = "ElGamal in the Wrong Group"
+track = "pk"
+kind = "drill"
+brief = "Run ElGamal in the full group of units modulo p and distinguish encryptions of residues from non residues with the Legendre symbol. Move it to the prime order subgroup and show the leak is gone."
+skills = ["DDH", "group choice"]
+
+[[quest]]
+id = "projective-coordinates"
+title = "Projective Coordinates"
+track = "ecc"
+kind = "drill"
+brief = "Rewrite point addition and doubling in Jacobian coordinates without inversions, check against your affine code, and measure the speedup of scalar multiplication."
+skills = ["coordinates", "performance"]
+
+[[quest]]
+id = "x25519"
+title = "X25519"
+track = "ecc"
+kind = "quest"
+brief = "Implement X25519 with the x only Montgomery ladder and constant time swaps over GF(2^255 - 19), and pass the RFC 7748 vectors including the iterated one million step test."
+skills = ["X25519", "Montgomery ladder"]
+
+[[quest]]
+id = "x25519-clamping"
+title = "Why Clamp"
+track = "ecc"
+kind = "drill"
+brief = "List the low order points of Curve25519, show what an unclamped scalar leaks when the peer sends one, and check that your X25519 rejects or handles the all zero output as RFC 7748 says."
+skills = ["cofactor", "low order points"]
+
+[[quest]]
+id = "edwards-curves"
+title = "Twisted Edwards Curves"
+track = "ecc"
+kind = "drill"
+brief = "Implement the unified addition law on edwards25519 in extended coordinates, map to and from the birationally equivalent Montgomery curve, and check both agree."
+skills = ["Edwards curves", "birational maps"]
+
+[[quest]]
+id = "ed25519"
+title = "Ed25519"
+track = "ecc"
+kind = "quest"
+brief = "Implement Ed25519 key generation, signing and verification from RFC 8032 and pass its vectors. Cross verify with a library in both directions."
+skills = ["EdDSA", "deterministic signatures"]
+
+[[quest]]
+id = "courier-v0"
+title = "The Courier, Version 0"
+track = "proto"
+kind = "quest"
+brief = "Start the Courier, your end to end encrypted messenger: clients with X25519 identity keys, a relay server that only ever sees ciphertext, and messages sealed with a library AEAD. Write a threat model listing what the server can still learn."
+skills = ["end to end encryption", "threat modeling"]
+
+[[quest]]
+id = "station-to-station"
+title = "Station to Station"
+track = "proto"
+kind = "drill"
+brief = "Implement the station to station protocol with signatures encrypted under the session key and run it between two processes."
+skills = ["authenticated key exchange"]
+
+[[quest]]
+id = "sigma-key-exchange"
+title = "SIGMA"
+track = "proto"
+kind = "quest"
+brief = "Implement SIGMA (sign and MAC) key exchange with identity protection for the initiator, and show the identity misbinding attack on a variant that drops the MAC."
+skills = ["SIGMA", "identity binding"]
+
+[[quest]]
+id = "tls13-key-schedule"
+title = "The TLS 1.3 Key Schedule"
+track = "proto"
+kind = "quest"
+brief = "Implement HKDF-Expand-Label and Derive-Secret and compute every secret and traffic key of the RFC 8448 simple 1-RTT handshake trace from its inputs, matching each value."
+skills = ["TLS 1.3", "key schedule"]
+
+[[quest]]
+id = "tls13-record-layer"
+title = "TLS Records"
+track = "proto"
+kind = "drill"
+brief = "Implement TLS 1.3 record protection with per record nonces from the sequence number, inner content type and padding, and decrypt the records of the RFC 8448 trace."
+skills = ["record layer", "nonce construction"]
+
+[[quest]]
+id = "secure-channel-properties"
+title = "What Each Protocol Gives"
+track = "proto"
+kind = "drill"
+brief = "Make a table of every protocol you have built or studied and mark confidentiality, integrity, mutual authentication, forward secrecy, KCI resistance, identity hiding and replay protection, with one line of evidence each."
+skills = ["security properties"]
+
+[[quest]]
+id = "ct-verification-tools"
+title = "Prove It Is Constant Time"
+track = "impl"
+kind = "quest"
+brief = "Run dudect style timing tests and Valgrind with secrets marked undefined (the ctgrind trick) on your byte oriented AES, your Montgomery ladder and your tag compare. Fix every reported leak and keep the checks in CI."
+skills = ["constant time verification", "tooling"]
+
+[[quest]]
+id = "property-tests-crypto"
+title = "Properties of a Cipher"
+track = "impl"
+kind = "drill"
+brief = "Add property based tests to the Armory: decrypt inverts encrypt for every length, any single bit change in an AEAD ciphertext fails, and incremental hashing equals one shot."
+skills = ["property based testing"]
+
+[[quest]]
+id = "constant-time-hex"
+title = "Constant Time Decoding"
+track = "impl"
+kind = "drill"
+brief = "Write hex and base64 decoders with no table lookups or branches on secret data for loading keys, and test them against the standard library on random input."
+skills = ["constant time", "encoding"]
+
+[[quest]]
+id = "error-hygiene"
+title = "One Error for Everything"
+track = "impl"
+kind = "drill"
+brief = "Make every decryption failure in the Vault and Armory return the same error after the same work, and add a test that your padding oracle from this rank gets no signal."
+skills = ["error oracles"]
+
+[[quest]]
+id = "perfectly-random-oracle"
+title = "Lazy Random Oracles"
+track = "theory"
+kind = "drill"
+brief = "Implement a random oracle with lazy sampling in your game harness and use it to model a hash in a toy scheme. Add programming, where a reduction sets chosen outputs, and test it."
+skills = ["random oracle model"]
+
+[[quest]]
+id = "ind-cpa-ctr-proof"
+title = "CTR Is IND-CPA"
+track = "theory"
+kind = "quest"
+brief = "Write the proof that randomized CTR mode is IND-CPA secure if the block cipher is a PRF, as a sequence of games with the bound for each hop. Code each game in your harness and check the measured advantages follow the hops."
+skills = ["game hopping", "IND-CPA"]
+
+[[quest]]
+id = "ind-cca-break"
+title = "Not CCA Secure"
+track = "theory"
+kind = "drill"
+brief = "Write adversaries in your harness that win the IND-CCA2 game against CTR and CBC with advantage close to 1, using one decryption query each."
+skills = ["IND-CCA2"]
+
+[[quest]]
+id = "euf-cma-game"
+title = "The Forgery Game"
+track = "theory"
+kind = "drill"
+brief = "Add the EUF-CMA game to your harness and run your CBC-MAC variable length forger and textbook RSA forger against it, then a PSS signer that they cannot beat."
+skills = ["EUF-CMA", "unforgeability"]
+
+[[quest]]
+id = "lattice-svp-small"
+title = "Shortest Vectors by Hand"
+track = "pqc"
+kind = "drill"
+brief = "Enumerate all short combinations of a 2 and 3 dimensional lattice basis to find the shortest vector, and plot the lattice with a good and a bad basis for the same points."
+skills = ["lattices", "SVP"]
+
+[[quest]]
+id = "lagrange-gauss-reduction"
+title = "Reducing a 2D Basis"
+track = "math"
+kind = "drill"
+brief = "Implement Lagrange-Gauss reduction of a two dimensional basis and show the output contains a shortest vector of the lattice."
+skills = ["lattice reduction"]
+
+[[quest]]
+id = "gram-schmidt"
+title = "Gram-Schmidt"
+track = "math"
+kind = "drill"
+brief = "Compute the Gram-Schmidt orthogonalization of integer bases with exact rationals, and the Hadamard ratio of good and bad bases."
+skills = ["Gram-Schmidt", "basis quality"]
+
+[[quest]]
+id = "lll"
+title = "LLL"
+track = "math"
+kind = "quest"
+brief = "Implement textbook LLL with exact rationals and delta = 0.99, check the Lovasz condition holds on output, and compare results and speed with `fpylll` on random bases up to dimension 40."
+skills = ["LLL", "lattice reduction"]
+
+[[quest]]
+id = "shor-classically"
+title = "Shor's Algorithm, Classically"
+track = "pqc"
+kind = "drill"
+brief = "Factor small N by finding the order of a random a modulo N by brute force and using it as Shor does. Write a page on which part a quantum computer makes fast and what that means for RSA and ECC."
+skills = ["Shor", "order finding"]
+
+[[quest]]
+id = "grover-cost"
+title = "What Grover Really Costs"
+track = "pqc"
+kind = "drill"
+brief = "Compute the quantum cost of Grover search on AES-128 and AES-256 with NIST's maximum circuit depth limits, and explain why AES-128 is still listed as category 1."
+skills = ["Grover", "security categories"]
+
+[[quest]]
+id = "lamport-signatures"
+title = "Lamport Signatures"
+track = "pqc"
+kind = "drill"
+brief = "Implement Lamport one time signatures on SHA-256, sign and verify, and measure key and signature sizes."
+skills = ["hash based signatures", "one time signatures"]
+
+[[quest]]
+id = "lamport-reuse"
+title = "Signing Twice"
+track = "pqc"
+kind = "drill"
+brief = "Sign two chosen messages with the same Lamport key and forge a signature on a third message from the revealed preimages."
+skills = ["key reuse", "forgery"]
+
+[[quest]]
+id = "commitments-pedersen"
+title = "Pedersen Commitments"
+track = "zk"
+kind = "drill"
+brief = "Implement Pedersen commitments in a prime order group with independently generated bases, show they are additively homomorphic, and show that knowing log_g(h) lets you open to anything."
+skills = ["commitments", "binding and hiding"]
+
+[[quest]]
+id = "schnorr-identification"
+title = "Schnorr Identification"
+track = "zk"
+kind = "drill"
+brief = "Implement the interactive Schnorr identification protocol between two processes, and show a cheating prover who guesses the challenge passes with probability one over the challenge space."
+skills = ["sigma protocols", "soundness"]
+
+[[quest]]
+id = "special-soundness"
+title = "Extract the Witness"
+track = "zk"
+kind = "drill"
+brief = "Rewind a Schnorr prover to get two accepting transcripts with the same commitment and different challenges, and compute its secret from them."
+skills = ["special soundness", "extractors"]
+
+[[quest]]
+id = "hvzk-simulator"
+title = "Transcripts Without a Witness"
+track = "zk"
+kind = "drill"
+brief = "Generate Schnorr transcripts without the secret by picking the response and challenge first, and check statistically that they are distributed like real ones."
+skills = ["simulation", "zero knowledge"]
+
+[[quest]]
+id = "graph-coloring-zk"
+title = "Three Colors, Zero Knowledge"
+track = "zk"
+kind = "quest"
+brief = "Implement the zero knowledge proof of graph 3-coloring with hash commitments and random color permutations over many rounds, and measure how fast a prover with a bad coloring gets caught."
+skills = ["zero knowledge", "NP statements"]
+
+[[quest]]
+id = "oblivious-transfer-rsa"
+title = "Oblivious Transfer"
+track = "mpc"
+kind = "quest"
+brief = "Implement Even-Goldreich-Lempel 1 out of 2 oblivious transfer with RSA between two processes, and show the sender cannot tell which message was taken and the receiver learns only one."
+skills = ["oblivious transfer"]
+
+[[quest]]
+id = "beaver-triples"
+title = "Multiplying Shares"
+track = "mpc"
+kind = "quest"
+brief = "Multiply additively shared values among three parties using Beaver triples from a trusted dealer, then evaluate a small polynomial on shared inputs and check the result."
+skills = ["Beaver triples", "secure multiplication"]
+
+[[quest]]
+id = "secure-sum-dropouts"
+title = "When Someone Leaves"
+track = "mpc"
+kind = "drill"
+brief = "Extend your salary sum so the total is still computed when one party drops out mid protocol, using Shamir shares instead of additive ones, and test every dropout point."
+skills = ["robustness", "threshold sharing"]
+
+[[quest]]
+id = "kms-local"
+title = "A Key Management Service"
+track = "eng"
+kind = "drill"
+brief = "Use a cloud sandbox KMS or LocalStack KMS: create a key, write a key policy, encrypt data keys and decrypt them from an app with least privilege credentials. Read the audit log of each call."
+skills = ["KMS", "key policy"]
+
+[[quest]]
+id = "tls-hardening"
+title = "A Hardened TLS Config"
+track = "eng"
+kind = "drill"
+brief = "Configure nginx on your local server with a modern TLS profile, HSTS and OCSP stapling, and scan it with `testssl.sh` until every finding is either fixed or justified in a comment."
+skills = ["TLS configuration"]
+
+[[quest]]
+id = "ssh-hardening"
+title = "Hardened SSH"
+track = "eng"
+kind = "drill"
+brief = "Restrict `sshd` on your VM to modern key exchange, cipher, MAC and host key algorithms, scan it with `ssh-audit`, and check old clients fail with a clear message."
+skills = ["SSH configuration"]
+
+[[quest]]
+id = "jwt-pitfalls"
+title = "JWT Pitfalls"
+track = "eng"
+kind = "drill"
+brief = "Plant the `alg: none`, HS256 versus RS256 confusion and unchecked `kid` bugs in your own toy API, exploit each with a crafted token, then fix them with an algorithm allowlist per key and add regression tests."
+skills = ["JWT", "algorithm confusion"]
+
+[[quest]]
+id = "password-service"
+title = "Password Storage Done Right"
+track = "eng"
+kind = "quest"
+brief = "Build a login service with Argon2id, a pepper held in your secrets manager, parameter upgrades on login, rate limiting and a constant time path for unknown users. Measure that response times do not reveal whether a user exists."
+skills = ["password storage", "user enumeration"]
+
+[[quest]]
+id = "rsa-parity-oracle"
+title = "The Parity Oracle"
+track = "ana"
+kind = "quest"
+brief = "Against your service that decrypts RSA ciphertexts and reveals only whether the plaintext is even, recover the whole plaintext by repeatedly doubling it with the homomorphism. Watch the message appear bit by bit."
+skills = ["RSA oracles", "binary search"]
+
+[[quest]]
+id = "rsa-sig-forgery-e3"
+title = "Lax Signature Parsing"
+track = "ana"
+kind = "quest"
+brief = "Write a PKCS#1 v1.5 verifier that parses the block and ignores trailing garbage, then forge signatures on any message for e = 3 keys with a cube root. Your D-Rank re-encoding verifier must reject every forgery."
+skills = ["signature forgery", "parsing bugs"]
+
+[[quest]]
+id = "wiener-attack"
+title = "Wiener's Attack"
+track = "ana"
+kind = "drill"
+brief = "Generate RSA keys with a small private exponent and recover d from the continued fraction convergents of `e/n`. Find the size of d where the attack stops working."
+skills = ["Wiener", "continued fractions"]
+
+[[quest]]
+id = "dsa-small-nonce"
+title = "Nonces Too Small"
+track = "ana"
+kind = "drill"
+brief = "Sign with DSA nonces of only 24 bits and recover the private key from one signature by searching the nonce space."
+skills = ["nonce weakness", "key recovery"]
+
+[[quest]]
+id = "dh-parameter-injection"
+title = "Injected Parameters"
+track = "ana"
+kind = "drill"
+brief = "In your chat with negotiated Diffie-Hellman groups, act as a man in the middle that replaces g with 1, p and p - 1, and predict the shared secret in each case. Fix the client to accept only named groups."
+skills = ["parameter negotiation", "man in the middle"]
+
+[[quest]]
+id = "small-subgroup-confinement"
+title = "Small Subgroup Confinement"
+track = "ana"
+kind = "quest"
+brief = "Against your Diffie-Hellman service that does not check public values and uses a prime with many small factors of p - 1, send elements of small order, learn the secret modulo each order from the MAC it returns, and combine with CRT."
+skills = ["small subgroup attack", "CRT"]
+
+[[quest]]
+id = "invalid-curve-attack"
+title = "Invalid Curves"
+track = "ana"
+kind = "quest"
+brief = "Against your ECDH service that skips the on curve check, send points on curves with different b and small order subgroups, recover the private key modulo each order and combine. Add the check and show the attack dies."
+skills = ["invalid curve attack", "point validation"]
+
+[[quest]]
+id = "compression-oracle"
+title = "Compression Leaks"
+track = "ana"
+kind = "quest"
+brief = "Against your oracle that compresses a request containing a secret session id and your input, then encrypts it, recover the session id from ciphertext lengths alone, for a stream cipher and then for CBC."
+skills = ["compression side channel", "length leaks"]
+
+[[quest]]
+id = "rc4-broadcast-bias"
+title = "RC4 Broadcast"
+track = "ana"
+kind = "quest"
+brief = "Encrypt the same secret cookie under millions of fresh RC4 keys and recover its first bytes from the single byte biases of the keystream. Plot success against the number of ciphertexts."
+skills = ["keystream biases", "statistical attacks"]
+
+[[quest]]
+id = "ntt"
+title = "The Number Theoretic Transform"
+track = "math"
+kind = "quest"
+brief = "Implement forward and inverse NTT over Z_q with q = 12289 and q = 8380417, and multiply polynomials modulo `x^n + 1` with negacyclic twisting. Check against schoolbook multiplication."
+skills = ["NTT", "polynomial multiplication"]
+
+[[quest]]
+id = "dixon-factoring"
+title = "Random Squares"
+track = "math"
+kind = "quest"
+brief = "Factor 60 to 80 bit integers with Dixon's method: collect smooth squares, find a dependency with your GF(2) solver, and take a gcd. This is the skeleton of the quadratic sieve."
+skills = ["congruence of squares", "factor bases"]
+
+[[quest]]
+id = "tail-bounds"
+title = "How Many Samples"
+track = "math"
+kind = "drill"
+brief = "Compare Chernoff and Hoeffding bounds with simulation for estimating a bias, and write a helper that tells your attacks how many samples they need for a target success rate."
+skills = ["concentration bounds", "attack budgets"]
+
+[[quest]]
+id = "walsh-hadamard"
+title = "The Walsh-Hadamard Transform"
+track = "math"
+kind = "drill"
+brief = "Compute the Walsh spectrum of Boolean functions with the fast transform and use it to find the best linear approximation of each output bit of a 4 bit S-box."
+skills = ["Walsh transform", "linear approximations"]
+
+[[quest]]
+id = "boolean-function-properties"
+title = "Measuring an S-box"
+track = "math"
+kind = "drill"
+brief = "Compute balance, algebraic degree through the Moebius transform, nonlinearity and differential uniformity for the AES S-box, the PRESENT S-box and random S-boxes, and compare."
+skills = ["nonlinearity", "differential uniformity"]
+
+[[quest]]
+id = "entropy-measures"
+title = "Three Kinds of Entropy"
+track = "math"
+kind = "drill"
+brief = "Compute Shannon entropy, min entropy and guessing entropy for a leaked password list and for a biased RNG, and explain which one a key derivation should be judged by."
+skills = ["entropy", "min entropy"]
+
+[[quest]]
+id = "enigma-ioc-attack"
+title = "Enigma Without a Crib"
+track = "classical"
+kind = "quest"
+brief = "Recover rotor order and positions of your Enigma from ciphertext alone by maximizing the index of coincidence, then hill climb the plugboard with n-gram scores, on messages of 500 letters."
+skills = ["ciphertext only attack", "Enigma"]
+
+[[quest]]
+id = "bombe"
+title = "A Bombe of Your Own"
+track = "classical"
+kind = "dungeon"
+brief = "Build a bombe simulator: turn a crib into a menu of letter pairs, test every rotor order and start position for contradictions in the plugboard hypothesis, and output the stops. It must recover the settings of your Enigma from a 20 letter crib."
+skills = ["Turing bombe", "constraint propagation"]
+
+[[quest]]
+id = "adfgvx-crack"
+title = "Breaking ADFGVX"
+track = "classical"
+kind = "quest"
+brief = "Recover the transposition key of ADFGVX ciphertexts by searching column orders for pair statistics that look like a substitution, then solve the substitution with your hill climber."
+skills = ["fractionation", "multi stage attacks"]
+
+[[quest]]
+id = "m209-simulator"
+title = "A Pin and Lug Machine"
+track = "classical"
+kind = "quest"
+brief = "Simulate the M-209 with its six pin wheels and lug cage, and recover the lug settings from known plaintext given the pins."
+skills = ["cipher machines", "known plaintext"]
+
+[[quest]]
+id = "lorenz-simulator"
+title = "Twelve Wheels"
+track = "classical"
+kind = "quest"
+brief = "Simulate a Lorenz SZ40 style teleprinter cipher on 5 bit Baudot code and show that two messages sent with the same settings give away both plaintexts and the key stream, as in 1941."
+skills = ["Baudot", "depth"]
+
+[[quest]]
+id = "straddling-checkerboard"
+title = "The Straddling Checkerboard"
+track = "classical"
+kind = "drill"
+brief = "Implement the straddling checkerboard that turns letters into a variable length digit stream, combine it with digit addition from a pad, and decrypt back."
+skills = ["variable length codes"]
+
+[[quest]]
+id = "historical-break-report"
+title = "How They Broke It"
+track = "classical"
+kind = "drill"
+brief = "Pick one historical break (Purple, Venona, the Zimmermann telegram or the Japanese JN-25 code) and write a two page technical account of the mistake that made it possible and the method used."
+skills = ["history", "operational failures"]
+
+[[quest]]
+id = "aes-gcm-siv"
+title = "AES-GCM-SIV"
+track = "sym"
+kind = "quest"
+brief = "Implement AES-GCM-SIV from RFC 8452 with POLYVAL and per nonce key derivation, pass its vectors, and show that a repeated nonce reveals only whether two messages were equal."
+skills = ["nonce misuse resistance", "POLYVAL"]
+
+[[quest]]
+id = "aes-siv"
+title = "AES-SIV"
+track = "sym"
+kind = "quest"
+brief = "Implement S2V and AES-SIV from RFC 5297 with several associated data strings, pass its vectors, and use it for deterministic key wrapping."
+skills = ["SIV", "deterministic AEAD"]
+
+[[quest]]
+id = "deterministic-leakage"
+title = "What Determinism Leaks"
+track = "sym"
+kind = "drill"
+brief = "Encrypt a column of 10000 records with deterministic encryption and recover most values from their frequencies using public statistics about the data."
+skills = ["frequency analysis", "deterministic encryption"]
+
+[[quest]]
+id = "ocb3"
+title = "OCB"
+track = "sym"
+kind = "quest"
+brief = "Implement OCB3 from RFC 7253 with its offset calculations and pass the RFC vectors. Compare the number of block cipher calls per block with GCM."
+skills = ["OCB", "single pass AEAD"]
+
+[[quest]]
+id = "aes-xts"
+title = "XTS for Disks"
+track = "sym"
+kind = "quest"
+brief = "Implement AES-XTS with ciphertext stealing from IEEE 1619 and pass its vectors, then encrypt sectors of a disk image and show what moving a sector does."
+skills = ["XTS", "disk encryption"]
+
+[[quest]]
+id = "aes-key-wrap"
+title = "AES Key Wrap"
+track = "sym"
+kind = "drill"
+brief = "Implement AES Key Wrap and Key Wrap with Padding from RFC 3394 and RFC 5649 and pass their vectors."
+skills = ["key wrapping"]
+
+[[quest]]
+id = "fpe-ff1"
+title = "Format Preserving Encryption"
+track = "sym"
+kind = "quest"
+brief = "Implement FF1 from SP 800-38G and pass its sample vectors, then encrypt 16 digit card numbers to 16 digit card numbers. Write down the domain size limits and why small domains are dangerous."
+skills = ["FPE", "Feistel"]
+
+[[quest]]
+id = "blowfish"
+title = "Blowfish"
+track = "sym"
+kind = "quest"
+brief = "Implement Blowfish with its key dependent S-boxes and pass the reference vectors. Time the key setup and note why bcrypt likes it."
+skills = ["Blowfish", "key setup"]
+
+[[quest]]
+id = "present-cipher"
+title = "PRESENT"
+track = "sym"
+kind = "drill"
+brief = "Implement the PRESENT lightweight block cipher and pass its vectors. Count gates for one round and compare with AES."
+skills = ["lightweight ciphers", "SPN"]
+
+[[quest]]
+id = "speck"
+title = "Speck"
+track = "sym"
+kind = "drill"
+brief = "Implement Speck64/128 and Speck128/256 and pass the designers' vectors. Note how few operations a round needs."
+skills = ["ARX", "lightweight ciphers"]
+
+[[quest]]
+id = "trivium"
+title = "Trivium"
+track = "sym"
+kind = "drill"
+brief = "Implement Trivium from its specification as three shift registers, pass the eSTREAM vectors, and measure throughput in bit sliced form."
+skills = ["hardware oriented stream ciphers"]
+
+[[quest]]
+id = "ascon"
+title = "Ascon"
+track = "sym"
+kind = "quest"
+brief = "Implement the Ascon permutation, Ascon-AEAD128 and Ascon-Hash256 from NIST SP 800-232 and pass the official known answer tests."
+skills = ["Ascon", "lightweight AEAD"]
+
+[[quest]]
+id = "toy-spn"
+title = "A Cipher to Break"
+track = "sym"
+kind = "drill"
+brief = "Design a 16 bit substitution permutation network with four 4 bit S-boxes, a bit permutation and four rounds, in the style of Heys' tutorial. It is the target of your first differential and linear attacks."
+skills = ["SPN design"]
+
+[[quest]]
+id = "wide-trail"
+title = "The Wide Trail"
+track = "sym"
+kind = "quest"
+brief = "Compute the branch number of AES MixColumns by brute force over all inputs and count the minimum number of active S-boxes over four rounds. Turn that into a bound on differential trails."
+skills = ["wide trail strategy", "branch number"]
+
+[[quest]]
+id = "aes-ttables"
+title = "T-Table AES"
+track = "sym"
+kind = "drill"
+brief = "Rewrite your AES encryption with four 1 KiB T-tables combining SubBytes, ShiftRows and MixColumns, and measure the speedup. Keep it: it is the target of your cache timing lab."
+skills = ["table based AES", "performance"]
+
+[[quest]]
+id = "aes-ni"
+title = "AES-NI"
+track = "sym"
+kind = "quest"
+brief = "Implement AES-128 encryption, key expansion and CTR mode with AES-NI intrinsics, pipeline eight blocks at a time, and pass your vectors. Report cycles per byte against your T-table version."
+skills = ["AES-NI", "pipelining"]
+
+[[quest]]
+id = "stream-construction"
+title = "Chunked AEAD"
+track = "sym"
+kind = "drill"
+brief = "Implement the STREAM construction for online authenticated encryption of long files with a last chunk flag, and show your test suite catches truncation, reordering and chunk duplication."
+skills = ["online AEAD", "STREAM"]
+
+[[quest]]
+id = "cipher-benchmarks"
+title = "Cycles per Byte"
+track = "sym"
+kind = "quest"
+brief = "Benchmark every cipher and AEAD in the Armory against OpenSSL and libsodium in cycles per byte for 64 byte, 1 KiB and 1 MiB messages, with warm up and repeated runs, and publish the table."
+skills = ["benchmarking", "performance"]
+
+[[quest]]
+id = "blake3"
+title = "BLAKE3"
+track = "hash"
+kind = "quest"
+brief = "Implement BLAKE3 with chunk chaining, the binary tree and the keyed and derive key modes, and pass the official vectors. Verify a slice of a large file from the tree without hashing the rest."
+skills = ["tree hashing", "BLAKE3"]
+
+[[quest]]
+id = "kangarootwelve"
+title = "KangarooTwelve"
+track = "hash"
+kind = "drill"
+brief = "Implement KangarooTwelve on your reduced round Keccak and pass the vectors in RFC 9861 or its draft."
+skills = ["tree hashing", "reduced rounds"]
+
+[[quest]]
+id = "kmac"
+title = "cSHAKE and KMAC"
+track = "hash"
+kind = "drill"
+brief = "Implement cSHAKE and KMAC from SP 800-185 with its encoding functions and pass the sample vectors."
+skills = ["KMAC", "customization strings"]
+
+[[quest]]
+id = "tuplehash"
+title = "Hashing Structured Data"
+track = "hash"
+kind = "drill"
+brief = "Show that hashing `user || role` lets `ad` + `min` collide with `admin` + empty, then fix it with length prefixed encoding and with TupleHash, and add tests for both."
+skills = ["canonical encoding", "ambiguity"]
+
+[[quest]]
+id = "hkdf-design"
+title = "Designing the Derivation"
+track = "hash"
+kind = "drill"
+brief = "Write a key derivation plan for the Courier: one root secret, every derived key with its HKDF salt and info label, and a test that no two labels collide. Show why using one key for two purposes would hurt."
+skills = ["domain separation", "key hierarchy"]
+
+[[quest]]
+id = "scrypt"
+title = "scrypt"
+track = "hash"
+kind = "quest"
+brief = "Implement scrypt with ROMix and the Salsa20/8 core on your PBKDF2 and pass the RFC 7914 vectors."
+skills = ["memory hard functions", "scrypt"]
+
+[[quest]]
+id = "bcrypt"
+title = "bcrypt"
+track = "hash"
+kind = "quest"
+brief = "Implement bcrypt on your Blowfish with the expensive key setup and the modular crypt format, and match a library on several costs. Show the 72 byte password limit with a test."
+skills = ["bcrypt", "work factor"]
+
+[[quest]]
+id = "argon2"
+title = "Argon2id"
+track = "hash"
+kind = "quest"
+brief = "Implement Argon2id from RFC 9106 on your BLAKE2b, including the data independent first pass, and pass its vectors."
+skills = ["Argon2", "memory hardness"]
+
+[[quest]]
+id = "memory-hardness"
+title = "Squeezing the Memory"
+track = "hash"
+kind = "drill"
+brief = "Run your scrypt and Argon2id with a fraction of the memory by recomputing what is missing, and plot time against memory. Compare with PBKDF2, which needs none."
+skills = ["time memory trade offs"]
+
+[[quest]]
+id = "transparency-merkle"
+title = "A Transparency Log Tree"
+track = "hash"
+kind = "quest"
+brief = "Implement the Merkle tree of RFC 9162 for an append only log with inclusion and consistency proofs, and verify proofs for trees of every size up to 300."
+skills = ["transparency logs", "consistency proofs"]
+
+[[quest]]
+id = "verity-tree"
+title = "A Verified Disk Image"
+track = "hash"
+kind = "drill"
+brief = "Build a hash tree over the 4 KiB blocks of a disk image as dm-verity does and check each block on read against a trusted root. Corrupt one block and show only reads of that block fail."
+skills = ["hash trees", "integrity"]
+
+[[quest]]
+id = "content-defined-chunking"
+title = "Content Defined Chunks"
+track = "hash"
+kind = "quest"
+brief = "Split files into chunks with a rolling hash so an insertion changes only nearby chunks, and dedupe a folder of versions of the same files by chunk hash. Measure the saving against fixed size chunks."
+skills = ["rolling hashes", "deduplication"]
+
+[[quest]]
+id = "paillier"
+title = "Paillier"
+track = "pk"
+kind = "quest"
+brief = "Implement Paillier encryption with additive homomorphism and multiplication by constants, and check `D(E(a) * E(b)) = a + b` on random values. Measure the ciphertext size."
+skills = ["Paillier", "homomorphic encryption"]
+
+[[quest]]
+id = "cramer-shoup"
+title = "Cramer-Shoup"
+track = "pk"
+kind = "quest"
+brief = "Implement Cramer-Shoup encryption, show that ElGamal is malleable in a way Cramer-Shoup rejects, and measure the cost of the extra group elements."
+skills = ["CCA secure encryption"]
+
+[[quest]]
+id = "multi-prime-rsa"
+title = "Multi Prime RSA"
+track = "pk"
+kind = "drill"
+brief = "Generate RSA keys with three and four primes, decrypt with multi prime CRT, and compare speed and factoring risk with two primes of the same modulus size."
+skills = ["multi prime RSA"]
+
+[[quest]]
+id = "pkcs8-encrypted"
+title = "Encrypted Private Keys"
+track = "pk"
+kind = "quest"
+brief = "Parse an encrypted PKCS#8 key written by `openssl` with your DER decoder: read the PBES2 parameters, derive the key with your PBKDF2 and decrypt with your AES-CBC."
+skills = ["PKCS#8", "PBES2"]
+
+[[quest]]
+id = "provable-primes"
+title = "Provable Primes"
+track = "pk"
+kind = "drill"
+brief = "Generate primes with the Shawe-Taylor method from FIPS 186-5 that come with a proof, and verify the proof chain independently."
+skills = ["prime certificates"]
+
+[[quest]]
+id = "rfc6979"
+title = "Deterministic Nonces"
+track = "pk"
+kind = "quest"
+brief = "Implement RFC 6979 deterministic nonce generation for DSA and ECDSA with HMAC_DRBG and pass the RFC vectors. Show that signing the same message twice now gives the same signature."
+skills = ["deterministic signatures", "nonce generation"]
+
+[[quest]]
+id = "x509-from-scratch"
+title = "X.509 From Scratch"
+track = "pk"
+kind = "dungeon"
+brief = "Parse X.509 certificates with your own DER decoder: names, validity, extensions and SPKI. Verify a chain your local CA issued with your own RSA and ECDSA code, and fuzz the parser for a day."
+skills = ["X.509", "parsing", "path verification"]
+
+[[quest]]
+id = "sign-and-encrypt"
+title = "Sign Then Encrypt, Carefully"
+track = "pk"
+kind = "drill"
+brief = "Show surreptitious forwarding: Alice signs and encrypts to Bob, Bob re-encrypts the same signed message to Carol. Fix it by naming the recipient inside the signed data."
+skills = ["composition", "sign and encrypt"]
+
+[[quest]]
+id = "signature-comparison"
+title = "Choosing a Signature"
+track = "pk"
+kind = "drill"
+brief = "Benchmark keygen, sign and verify and record key and signature sizes for RSA-2048, RSA-4096, ECDSA P-256, Ed25519 and Ed448 in a library, and recommend one for firmware updates and one for an API with a justification."
+skills = ["algorithm selection"]
+
+[[quest]]
+id = "blind-rsa-standard"
+title = "Blind RSA, Standardized"
+track = "pk"
+kind = "quest"
+brief = "Implement RSA blind signatures as specified in RFC 9474 and pass its vectors, then build a privacy pass style token issuer and redeemer on it."
+skills = ["blind signatures", "anonymous tokens"]
+
+[[quest]]
+id = "proxy-reencryption"
+title = "Proxy Re-Encryption"
+track = "pk"
+kind = "quest"
+brief = "Implement BBS98 ElGamal proxy re-encryption: a proxy turns ciphertexts for Alice into ciphertexts for Bob with a re-encryption key and learns nothing. Show the scheme is bidirectional."
+skills = ["proxy re-encryption"]
+
+[[quest]]
+id = "ring-signatures"
+title = "Ring Signatures"
+track = "pk"
+kind = "quest"
+brief = "Implement Schnorr based ring signatures over a ring of public keys, and show a verifier cannot tell which member signed by checking the signature distribution."
+skills = ["ring signatures", "anonymity"]
+
+[[quest]]
+id = "rsa-accumulator"
+title = "An RSA Accumulator"
+track = "pk"
+kind = "drill"
+brief = "Accumulate a set of primes into one RSA group element, produce and verify membership witnesses, and update witnesses when an element is added."
+skills = ["accumulators"]
+
+[[quest]]
+id = "time-lock-puzzle"
+title = "A Time Lock Puzzle"
+track = "pk"
+kind = "drill"
+brief = "Lock a key behind t sequential squarings modulo an RSA modulus as Rivest, Shamir and Wagner describe, create it fast with the factorization, and measure how long solving takes without it."
+skills = ["time lock puzzles", "sequential work"]
+
+[[quest]]
+id = "dh-to-key"
+title = "From Shared Secret to Key"
+track = "pk"
+kind = "drill"
+brief = "Show that the raw Diffie-Hellman shared secret in a subgroup is far from uniform bytes, then derive keys with the one step KDF from SP 800-56C and with HKDF."
+skills = ["key derivation", "SP 800-56"]
+
+[[quest]]
+id = "complete-formulas"
+title = "Complete Addition"
+track = "ecc"
+kind = "quest"
+brief = "Implement the Renes-Costello-Batina complete addition formulas for prime order short Weierstrass curves and check they handle doubling, inverses and infinity with no special cases on P-256."
+skills = ["complete formulas", "exception free arithmetic"]
+
+[[quest]]
+id = "point-validation"
+title = "Is That a Point?"
+track = "ecc"
+kind = "drill"
+brief = "Write full public key validation for P-256 and X25519 inputs: range of coordinates, on curve, not infinity and subgroup membership where needed. Test with crafted bad points."
+skills = ["point validation"]
+
+[[quest]]
+id = "ecdsa-low-s"
+title = "Two Valid Signatures"
+track = "ecc"
+kind = "drill"
+brief = "Show that `(r, n - s)` is also a valid ECDSA signature, and add a low S rule to your signer and verifier as Bitcoin does."
+skills = ["malleability", "ECDSA"]
+
+[[quest]]
+id = "ed25519-edge-cases"
+title = "When Verifiers Disagree"
+track = "ecc"
+kind = "quest"
+brief = "Craft Ed25519 signatures with small order components and non canonical encodings, run them through two libraries and your own code, and tabulate where they disagree. Read ZIP 215 and pick a rule."
+skills = ["verification rules", "consensus bugs"]
+
+[[quest]]
+id = "ristretto255"
+title = "Ristretto255"
+track = "ecc"
+kind = "quest"
+brief = "Implement ristretto255 encoding, decoding and hash to group from RFC 9496 on your edwards25519 code and pass its vectors, then port your Pedersen commitments to it."
+skills = ["prime order groups", "Ristretto"]
+
+[[quest]]
+id = "ecies"
+title = "ECIES"
+track = "ecc"
+kind = "quest"
+brief = "Build ECIES on X25519 with an ephemeral key, HKDF and ChaCha20-Poly1305, binding both public keys into the derivation, and show what breaks if you leave them out."
+skills = ["ECIES", "hybrid encryption"]
+
+[[quest]]
+id = "hash-to-curve"
+title = "Hashing to a Curve"
+track = "ecc"
+kind = "quest"
+brief = "Implement hash to curve for P-256 with the simplified SWU map and `expand_message_xmd` from RFC 9380, and pass its vectors. Explain why `hash(m) * G` is not a substitute."
+skills = ["hash to curve", "SWU"]
+
+[[quest]]
+id = "wnaf"
+title = "Windows and wNAF"
+track = "ecc"
+kind = "drill"
+brief = "Implement fixed window and wNAF scalar multiplication, count additions per scalar bit, and note which one is easy to make constant time."
+skills = ["scalar recoding"]
+
+[[quest]]
+id = "multi-scalar"
+title = "Two Scalars at Once"
+track = "ecc"
+kind = "drill"
+brief = "Compute `a*P + b*Q` with Straus-Shamir interleaving and speed up your ECDSA verification with it."
+skills = ["multi scalar multiplication"]
+
+[[quest]]
+id = "curve-criteria"
+title = "Judging a Curve"
+track = "ecc"
+kind = "drill"
+brief = "For P-256, secp256k1, Curve25519 and a curve you generate, compute in Sage the order, cofactor, twist order, embedding degree and CM discriminant, and say which criteria each meets."
+skills = ["curve selection", "SafeCurves"]
+
+[[quest]]
+id = "generate-a-curve"
+title = "A Curve of Your Own"
+track = "ecc"
+kind = "quest"
+brief = "Search in Sage for a prime order curve over a 255 bit prime with a twist secure order, deriving b from a published seed so the choice is explainable."
+skills = ["curve generation", "nothing up my sleeve"]
+
+[[quest]]
+id = "bip340"
+title = "BIP-340 Schnorr"
+track = "ecc"
+kind = "quest"
+brief = "Implement BIP-340 Schnorr signatures with x only public keys and tagged hashes on secp256k1, and pass all of its test vectors."
+skills = ["Schnorr signatures", "tagged hashes"]
+
+[[quest]]
+id = "ec-key-formats"
+title = "Curve Keys in Every Format"
+track = "ecc"
+kind = "drill"
+brief = "Convert the same P-256 and Ed25519 keys among SEC1, PKCS#8, SPKI, JWK and OpenSSH formats with your parsers, and round trip each through `openssl` or `ssh-keygen`."
+skills = ["key formats", "interoperability"]
+
+[[quest]]
+id = "tls13-client"
+title = "A TLS 1.3 Client"
+track = "proto"
+kind = "dungeon"
+brief = "Write a minimal TLS 1.3 client on your own primitives: one cipher suite, X25519, certificate chain validation and HTTP GET. It must fetch a page from your local nginx and from your own CA's chain, and fail cleanly on a bad certificate."
+skills = ["TLS 1.3", "state machines", "integration"]
+
+[[quest]]
+id = "alpn-sni"
+title = "SNI and ALPN"
+track = "proto"
+kind = "drill"
+brief = "Serve two hostnames with different certificates and protocols from one local server, select them through SNI and ALPN, and check in a capture that both appear in the clear in the ClientHello."
+skills = ["SNI", "ALPN"]
+
+[[quest]]
+id = "tls-resumption"
+title = "Resumption and 0-RTT"
+track = "proto"
+kind = "drill"
+brief = "Resume TLS 1.3 sessions with PSKs on your local server, send 0-RTT early data, and replay a captured early data flight to show why it must be idempotent."
+skills = ["PSK resumption", "early data"]
+
+[[quest]]
+id = "noise-nn"
+title = "Noise NN"
+track = "proto"
+kind = "quest"
+brief = "Implement the Noise framework's symmetric state, cipher state and the NN pattern with X25519, ChaChaPoly and BLAKE2s, and pass the cacophony test vectors."
+skills = ["Noise", "handshake patterns"]
+
+[[quest]]
+id = "noise-xx"
+title = "Noise XX and IK"
+track = "proto"
+kind = "quest"
+brief = "Add the XX and IK patterns with static keys to your Noise code, pass their vectors, and switch the Courier transport to Noise XX."
+skills = ["Noise", "mutual authentication"]
+
+[[quest]]
+id = "symmetric-ratchet"
+title = "A KDF Chain"
+track = "proto"
+kind = "drill"
+brief = "Implement a symmetric ratchet where every message key comes from a KDF chain step and old chain keys are deleted, and show that stealing the current state reveals no earlier message."
+skills = ["ratchets", "forward secrecy"]
+
+[[quest]]
+id = "x3dh"
+title = "X3DH"
+track = "proto"
+kind = "quest"
+brief = "Implement X3DH with identity keys, signed prekeys and one time prekeys in the Courier, so a message can be sent to an offline user. Check the signed prekey signature and delete used one time prekeys."
+skills = ["asynchronous key agreement", "prekeys"]
+
+[[quest]]
+id = "age-format"
+title = "Speak age"
+track = "proto"
+kind = "quest"
+brief = "Implement the age file format with X25519 and scrypt recipient stanzas, the header MAC and the STREAM payload, and decrypt files `age` writes and the other way round."
+skills = ["file formats", "interoperability"]
+
+[[quest]]
+id = "srp"
+title = "SRP-6a"
+track = "proto"
+kind = "quest"
+brief = "Implement the SRP-6a password authenticated key exchange with RFC 5054 groups and pass its vectors, so the server stores only a verifier."
+skills = ["PAKE", "SRP"]
+
+[[quest]]
+id = "srp-zero-key"
+title = "Logging In With Zero"
+track = "ana"
+kind = "drill"
+brief = "Against a copy of your SRP server that skips the check on A, log in without the password by sending A = 0 and A = N. Restore the check and show both fail."
+skills = ["missing checks", "authentication bypass"]
+
+[[quest]]
+id = "spake2"
+title = "SPAKE2"
+track = "proto"
+kind = "quest"
+brief = "Implement SPAKE2 from RFC 9382 on your elliptic curve code and pass its vectors, then use it to pair two Courier devices with a short code."
+skills = ["PAKE", "device pairing"]
+
+[[quest]]
+id = "kerberos-lab"
+title = "Kerberos in the Lab"
+track = "proto"
+kind = "quest"
+brief = "Run an MIT Kerberos KDC between two VMs, get tickets with `kinit`, capture AS and TGS exchanges, and match the fields to the Needham-Schroeder ideas you built in D-Rank."
+skills = ["Kerberos", "ticket based auth"]
+
+[[quest]]
+id = "ssh-certificates"
+title = "An SSH Certificate Authority"
+track = "proto"
+kind = "drill"
+brief = "Create an OpenSSH CA, sign user and host certificates with principals and short validity, and configure your VMs to trust it so no known_hosts prompt ever appears."
+skills = ["SSH certificates"]
+
+[[quest]]
+id = "ipsec-ike"
+title = "IKEv2 Between Two VMs"
+track = "proto"
+kind = "quest"
+brief = "Set up an IKEv2 tunnel with strongSwan between two VMs with certificates from your CA, capture the IKE_SA_INIT and IKE_AUTH exchanges, and map them to SIGMA."
+skills = ["IPsec", "IKEv2"]
+
+[[quest]]
+id = "dnssec-lab"
+title = "DNSSEC in the Lab"
+track = "proto"
+kind = "quest"
+brief = "Sign a lab zone with a KSK and ZSK, run a validating resolver with your root as trust anchor, verify answers with `delv`, then break a signature and watch validation fail. Roll the ZSK without downtime."
+skills = ["DNSSEC", "key rollover"]
+
+[[quest]]
+id = "jwe"
+title = "JWE"
+track = "proto"
+kind = "quest"
+brief = "Implement JWE compact serialization with RSA-OAEP-256 and ECDH-ES key management and A256GCM content encryption, interoperate with a library, and reject unexpected algorithms."
+skills = ["JOSE", "JWE"]
+
+[[quest]]
+id = "webauthn"
+title = "WebAuthn"
+track = "proto"
+kind = "quest"
+brief = "Build a local WebAuthn relying party, register a passkey or security key, parse the attestation and authenticator data yourself, and verify login assertions with your own signature code, including the signature counter."
+skills = ["WebAuthn", "passkeys"]
+
+[[quest]]
+id = "aes-cache-timing"
+title = "Cache Timing on AES"
+track = "impl"
+kind = "quest"
+brief = "Measure encryption time of your T-table AES against plaintext bytes on your own machine, and recover key byte information from the correlations as in Bernstein's attack. Then show your bitsliced or AES-NI version gives no signal."
+skills = ["cache timing", "statistics"]
+
+[[quest]]
+id = "bitslicing"
+title = "Bitslicing"
+track = "impl"
+kind = "quest"
+brief = "Bitslice the PRESENT S-box and then the AES S-box with a known boolean circuit, encrypt 64 blocks in parallel, and verify your results against the table version."
+skills = ["bitslicing", "constant time"]
+
+[[quest]]
+id = "ct-bignum"
+title = "Constant Time Big Integers"
+track = "impl"
+kind = "drill"
+brief = "Make the final subtraction of your Montgomery multiplication and your bignum compare constant time with masks, and check with your timing tools."
+skills = ["constant time arithmetic"]
+
+[[quest]]
+id = "ct-inversion"
+title = "Inversion Without Leaks"
+track = "impl"
+kind = "drill"
+brief = "Show that extended Euclid's step count depends on its input, then invert with Fermat's little theorem in constant time and compare speed. Read how safegcd closes the gap."
+skills = ["modular inversion", "timing"]
+
+[[quest]]
+id = "python-timing"
+title = "Why Python Leaks"
+track = "impl"
+kind = "drill"
+brief = "Measure the time of Python's `pow` against the Hamming weight of the exponent, and of `==` on bytes against the position of the first difference. Write down which Armory parts can never be constant time in Python."
+skills = ["language level leaks"]
+
+[[quest]]
+id = "compiler-breaks-ct"
+title = "When the Compiler Helps Too Much"
+track = "impl"
+kind = "drill"
+brief = "Find a branchless C select that a compiler turns into a branch at some optimization level, then defend it with a value barrier in inline assembly and confirm in the output."
+skills = ["compiler optimizations", "value barriers"]
+
+[[quest]]
+id = "rsa-crt-fault"
+title = "One Faulty Signature"
+track = "impl"
+kind = "quest"
+brief = "Inject a simulated fault into one half of your RSA-CRT signing and factor n from the faulty signature with a gcd. Add verify after sign and show the fault no longer escapes."
+skills = ["fault attacks", "countermeasures"]
+
+[[quest]]
+id = "rng-fork-safety"
+title = "Fork and Repeat"
+track = "impl"
+kind = "quest"
+brief = "Write a user space CSPRNG seeded once, fork the process, and show both children produce the same nonces. Fix it with fork detection and reseeding from `getrandom`, and test it."
+skills = ["RNG state", "fork safety"]
+
+[[quest]]
+id = "memory-locking"
+title = "Keys in the Core Dump"
+track = "impl"
+kind = "drill"
+brief = "Crash a program holding a key and find the key in its core dump, then lock the page with `mlock`, exclude it with `MADV_DONTDUMP` and zeroize on exit, and confirm it is gone."
+skills = ["memory protection", "core dumps"]
+
+[[quest]]
+id = "differential-testing"
+title = "Three Implementations Agree"
+track = "impl"
+kind = "quest"
+brief = "Run a cross implementation fuzzer that feeds the same random inputs to the Armory, OpenSSL and a second library for every primitive they share and stops on any disagreement. Triage everything it finds."
+skills = ["differential fuzzing"]
+
+[[quest]]
+id = "rust-port"
+title = "Port to Rust"
+track = "impl"
+kind = "quest"
+brief = "Port your ChaCha20-Poly1305 and X25519 to Rust using `subtle` for constant time choices and `zeroize` for key material, pass the same vectors, and fuzz with `cargo fuzz`."
+skills = ["Rust", "secure coding"]
+
+[[quest]]
+id = "simd-chacha"
+title = "Vectorized ChaCha20"
+track = "impl"
+kind = "quest"
+brief = "Vectorize ChaCha20 with SSE2 and AVX2 or NEON so several blocks are computed at once, pass the vectors, and report cycles per byte against your scalar version."
+skills = ["SIMD", "performance"]
+
+[[quest]]
+id = "mutation-testing"
+title = "Do the Tests Bite?"
+track = "impl"
+kind = "quest"
+brief = "Run mutation testing on the Armory and kill every surviving mutant in tag checks, padding checks and point validation by adding tests."
+skills = ["mutation testing", "test quality"]
+
+[[quest]]
+id = "review-checklist"
+title = "A Crypto Review Checklist"
+track = "impl"
+kind = "drill"
+brief = "Write a review checklist of 40 items (randomness, nonces, comparisons, error paths, key lifetimes, parsing, encodings) and apply it to the Vault, filing an issue for each finding."
+skills = ["code review"]
+
+[[quest]]
+id = "int-ctxt"
+title = "Integrity of Ciphertexts"
+track = "theory"
+kind = "drill"
+brief = "Add the INT-CTXT game to your harness, show MAC then encrypt with CBC fails it with your padding oracle tricks, and show encrypt then MAC passes every adversary you can write."
+skills = ["INT-CTXT", "authenticated encryption"]
+
+[[quest]]
+id = "hybrid-argument"
+title = "The Hybrid Argument"
+track = "theory"
+kind = "drill"
+brief = "Write the hybrid argument showing single message security implies multi message security with a loss of factor q, and measure the loss on a toy scheme in your harness."
+skills = ["hybrid argument"]
+
+[[quest]]
+id = "ggm-prf"
+title = "A PRF From a PRG"
+track = "theory"
+kind = "quest"
+brief = "Implement the GGM tree construction of a PRF from a length doubling PRG, write the proof sketch with its hybrids, and use it to derive per user keys from one secret."
+skills = ["GGM", "PRF construction"]
+
+[[quest]]
+id = "luby-rackoff"
+title = "Luby-Rackoff"
+track = "theory"
+kind = "quest"
+brief = "Build Feistel permutations with random round functions and show distinguishers for one and two rounds that win with advantage near 1. Show three rounds resist every chosen plaintext distinguisher you write and state the theorem."
+skills = ["Feistel", "PRP"]
+
+[[quest]]
+id = "commitment-definitions"
+title = "Hiding and Binding"
+track = "theory"
+kind = "drill"
+brief = "Write the hiding and binding games for commitments, run your hash and Pedersen commitments in the harness, and show that no scheme can be both perfectly hiding and perfectly binding."
+skills = ["commitment security"]
+
+[[quest]]
+id = "dh-assumptions"
+title = "DL, CDH and DDH"
+track = "theory"
+kind = "drill"
+brief = "Write the reductions DL to CDH to DDH as code in your harness, and show DDH is easy in the full group of units modulo p while it is believed hard in a prime order subgroup."
+skills = ["hardness assumptions"]
+
+[[quest]]
+id = "birthday-bound-proof"
+title = "The Birthday Bound, Proved"
+track = "theory"
+kind = "drill"
+brief = "Prove the upper and lower bounds on the collision probability of q uniform samples and compare both with exact computation and your E-Rank simulation."
+skills = ["birthday bound", "proofs"]
+
+[[quest]]
+id = "code-based-games"
+title = "Games as Code"
+track = "theory"
+kind = "quest"
+brief = "Read Bellare and Rogaway's code based game playing paper and rewrite your CTR proof with identical until bad games and the fundamental lemma, checking every hop in the harness."
+skills = ["identical until bad", "game playing"]
+
+[[quest]]
+id = "concrete-limits"
+title = "When to Rekey"
+track = "theory"
+kind = "drill"
+brief = "Using published bounds for AES-GCM and ChaCha20-Poly1305, compute how many messages and bytes one key may protect for an attacker advantage of 2^-57, and set the rekey policy of the Courier."
+skills = ["concrete security", "usage limits"]
+
+[[quest]]
+id = "ake-models"
+title = "Models for Key Exchange"
+track = "theory"
+kind = "drill"
+brief = "Summarize the Bellare-Rogaway and Canetti-Krawczyk models in a page: sessions, partners, freshness and the test query. Mark which of your protocols could be proven in each."
+skills = ["AKE models"]
+
+[[quest]]
+id = "lwe-toy"
+title = "Learning With Errors"
+track = "pqc"
+kind = "quest"
+brief = "Implement Regev's bit by bit LWE encryption with chosen n, q and error width, measure the decryption failure rate, and find parameters where it reaches zero in a million trials."
+skills = ["LWE", "decryption failures"]
+
+[[quest]]
+id = "lwe-without-noise"
+title = "Remove the Noise"
+track = "pqc"
+kind = "drill"
+brief = "Show LWE without error is solved by Gaussian elimination, then brute force the error for tiny dimensions to see how quickly noise makes it hard."
+skills = ["LWE hardness"]
+
+[[quest]]
+id = "ring-lwe-toy"
+title = "Ring-LWE"
+track = "pqc"
+kind = "quest"
+brief = "Implement Ring-LWE public key encryption on polynomials modulo `x^n + 1` using your NTT, encrypt 256 bit messages, and compare key sizes with your plain LWE."
+skills = ["Ring-LWE", "NTT"]
+
+[[quest]]
+id = "winternitz"
+title = "Winternitz Signatures"
+track = "pqc"
+kind = "quest"
+brief = "Implement Winternitz one time signatures with a checksum for w = 4 and w = 16, and show the forgery that the checksum prevents. Plot signature size against hashing cost."
+skills = ["WOTS", "checksums"]
+
+[[quest]]
+id = "merkle-signatures"
+title = "Merkle Signatures"
+track = "pqc"
+kind = "quest"
+brief = "Combine 1024 Winternitz key pairs under a Merkle tree into a many time signature scheme with a state counter, and make the signer refuse to reuse a leaf even after a crash."
+skills = ["Merkle signatures", "state management"]
+
+[[quest]]
+id = "toy-mceliece"
+title = "Codes as Keys"
+track = "pqc"
+kind = "quest"
+brief = "Build a toy McEliece with a Hamming code, a scrambler and a permutation, encrypt with added errors and decrypt. Then recover the structure from the public key and note why real schemes use Goppa codes."
+skills = ["code based crypto", "McEliece"]
+
+[[quest]]
+id = "pqc-landscape"
+title = "The Post-Quantum Landscape"
+track = "pqc"
+kind = "drill"
+brief = "Measure key, ciphertext and signature sizes and speeds of ML-KEM, ML-DSA, SLH-DSA, FN-DSA and HQC with liboqs, and write one paragraph per family on what its security rests on."
+skills = ["NIST PQC", "trade offs"]
+
+[[quest]]
+id = "fiat-shamir"
+title = "Fiat-Shamir"
+track = "zk"
+kind = "quest"
+brief = "Make your Schnorr proof non interactive with Fiat-Shamir, then implement the weak version that hashes only the commitment and forge a proof for a statement you choose. Fix it by hashing the whole statement."
+skills = ["Fiat-Shamir", "weak Fiat-Shamir"]
+
+[[quest]]
+id = "chaum-pedersen"
+title = "Equal Logarithms"
+track = "zk"
+kind = "drill"
+brief = "Implement the Chaum-Pedersen proof that two group elements share a discrete log, and use it to prove a Diffie-Hellman tuple is correct."
+skills = ["DLEQ proofs"]
+
+[[quest]]
+id = "and-composition"
+title = "Proving Two Things"
+track = "zk"
+kind = "drill"
+brief = "Compose two Schnorr proofs with one shared challenge to prove knowledge of two secrets at once, and prove a linear relation between committed values."
+skills = ["AND composition", "linear relations"]
+
+[[quest]]
+id = "or-proofs"
+title = "One of Two"
+track = "zk"
+kind = "quest"
+brief = "Implement the Cramer-Damgard-Schoenmakers OR proof: prove knowledge of one of two discrete logs without revealing which, and check both branches look the same."
+skills = ["OR proofs", "witness indistinguishability"]
+
+[[quest]]
+id = "graph-isomorphism-zk"
+title = "Isomorphic Graphs"
+track = "zk"
+kind = "drill"
+brief = "Implement the interactive zero knowledge proof of graph isomorphism and its simulator, and check that simulated and real transcripts have the same distribution of permutations."
+skills = ["zero knowledge", "simulation"]
+
+[[quest]]
+id = "range-proof-bits"
+title = "A Range Proof From Bits"
+track = "zk"
+kind = "quest"
+brief = "Prove a Pedersen committed value lies in 0 to 2^32 - 1 by committing to each bit with an OR proof that it is 0 or 1 and showing the bits add up. Measure the proof size."
+skills = ["range proofs", "bit decomposition"]
+
+[[quest]]
+id = "first-circuit"
+title = "Your First Circuit"
+track = "zk"
+kind = "quest"
+brief = "Write a Circom or Noir circuit proving knowledge of a Poseidon or SHA-256 preimage, generate a trusted setup, prove and verify with its tooling, and count the constraints."
+skills = ["circuits", "SNARK tooling"]
+
+[[quest]]
+id = "simplest-ot"
+title = "The Simplest OT"
+track = "mpc"
+kind = "quest"
+brief = "Implement the Chou-Orlandi simplest OT on your elliptic curve code and run a batch of 1000 transfers between two processes. Check correctness and timing."
+skills = ["oblivious transfer", "elliptic curves"]
+
+[[quest]]
+id = "garbled-gate"
+title = "One Garbled Gate"
+track = "mpc"
+kind = "drill"
+brief = "Garble a single AND gate with random wire labels and four encrypted rows, evaluate it with one label per input, and show the evaluator learns only the output label."
+skills = ["garbled circuits"]
+
+[[quest]]
+id = "paillier-voting"
+title = "A Tally Nobody Sees"
+track = "mpc"
+kind = "quest"
+brief = "Build a toy election where voters encrypt 0 or 1 with Paillier and prove their vote is valid with an OR style proof, and only the sum is decrypted. Show a malformed vote of 5 is rejected."
+skills = ["e-voting", "homomorphic tally"]
+
+[[quest]]
+id = "feldman-vss"
+title = "Verifiable Secret Sharing"
+track = "mpc"
+kind = "quest"
+brief = "Add Feldman commitments to your Shamir sharing so each party checks its share, and catch a dealer who hands out an inconsistent share."
+skills = ["VSS", "malicious dealers"]
+
+[[quest]]
+id = "dh-psi"
+title = "Private Set Intersection"
+track = "mpc"
+kind = "quest"
+brief = "Implement Diffie-Hellman based private set intersection between two processes holding 10000 email addresses each, so each learns only the common entries. Measure time and bandwidth."
+skills = ["PSI"]
+
+[[quest]]
+id = "xor-pir"
+title = "Two Server PIR"
+track = "mpc"
+kind = "drill"
+brief = "Implement two server XOR private information retrieval over a database of records, and show each server alone sees a uniformly random query."
+skills = ["PIR"]
+
+[[quest]]
+id = "threshold-elgamal"
+title = "Shared Decryption"
+track = "mpc"
+kind = "quest"
+brief = "Generate an ElGamal key whose secret is Shamir shared among five parties, and decrypt with any three partial decryptions without ever rebuilding the key."
+skills = ["threshold decryption"]
+
+[[quest]]
+id = "vault-format-spec"
+title = "A Spec for the Vault"
+track = "eng"
+kind = "quest"
+brief = "Write a specification of the Vault file format with byte layouts, a security considerations section and published test vectors, then write a second decoder from the spec alone and fuzz both against each other."
+skills = ["specification writing", "test vectors"]
+
+[[quest]]
+id = "hsm-signing-service"
+title = "A Signing Service"
+track = "eng"
+kind = "quest"
+brief = "Build a signing service whose key lives in SoftHSM behind PKCS#11, with per client authorization, an append only audit log of every signature, and rate limits."
+skills = ["HSM", "audit logging"]
+
+[[quest]]
+id = "spki-pinning"
+title = "Pinning a Key"
+track = "eng"
+kind = "drill"
+brief = "Pin the SPKI hash of your local server in a client with a backup pin, rotate the server key to the backup without breaking the client, and show the failure for an unpinned key."
+skills = ["pinning", "rotation"]
+
+[[quest]]
+id = "certificate-transparency"
+title = "Certificate Transparency"
+track = "eng"
+kind = "drill"
+brief = "Extract the SCTs embedded in a public certificate, verify one against the log's public key, and search CT logs for certificates issued for a domain you control or a test domain."
+skills = ["CT", "SCTs"]
+
+[[quest]]
+id = "step-ca"
+title = "Short Lived Certificates"
+track = "eng"
+kind = "quest"
+brief = "Run `step-ca` with 24 hour certificates, automatic renewal on your lab services and an SSH CA, and show that revocation becomes nearly unnecessary."
+skills = ["short lived certificates", "automation"]
+
+[[quest]]
+id = "field-level-encryption"
+title = "Encrypting Columns"
+track = "eng"
+kind = "quest"
+brief = "Encrypt sensitive columns of a database in your app with per tenant keys, randomized AEAD for values and an HMAC blind index for equality search. Show a database dump reveals neither values nor cross tenant equality."
+skills = ["field level encryption", "blind indexes"]
+
+[[quest]]
+id = "database-encryption-layers"
+title = "Who Sees What"
+track = "eng"
+kind = "drill"
+brief = "Compare disk encryption, database transparent encryption and application layer encryption on one PostgreSQL deployment, and list for each what a database admin, a stolen disk and a SQL injection reveal."
+skills = ["encryption at rest", "threat models"]
+
+[[quest]]
+id = "library-footguns"
+title = "Footguns in APIs"
+track = "eng"
+kind = "drill"
+brief = "Compare the AEAD, signature and RNG APIs of OpenSSL, libsodium, Tink and your language's standard library, and list every way each lets a caller shoot themselves in the foot."
+skills = ["API usability"]
+
+[[quest]]
+id = "tpm-sealing"
+title = "Sealed to the Machine"
+track = "eng"
+kind = "quest"
+brief = "In a VM with `swtpm`, seal a disk key to PCR values with `tpm2-tools`, show it unseals after a normal boot and not after a changed boot component, and wire it into LUKS unlock."
+skills = ["TPM", "measured boot"]
+
+[[quest]]
+id = "secure-boot-keys"
+title = "Your Own Boot Keys"
+track = "eng"
+kind = "drill"
+brief = "In a VM, enroll your own Machine Owner Key, sign a kernel module with it, and show the unsigned module is refused while the signed one loads."
+skills = ["secure boot", "code signing"]
+
+[[quest]]
+id = "artifact-signing"
+title = "Signing Artifacts"
+track = "eng"
+kind = "drill"
+brief = "Sign a container image and a release file with `cosign` using your own key pair, verify both, and write a policy that refuses unsigned images in your local registry."
+skills = ["supply chain signing"]
+
+[[quest]]
+id = "backup-encryption"
+title = "Encrypted Backups"
+track = "eng"
+kind = "drill"
+brief = "Back up a folder with `restic`, read its design document on keys and encryption, and test a restore with a lost password file to see what you would really need."
+skills = ["backups", "key recovery"]
+
+[[quest]]
+id = "fips-provider"
+title = "FIPS Mode"
+track = "eng"
+kind = "drill"
+brief = "Enable the OpenSSL 3 FIPS provider, run your library tour against it, and list which calls are refused and why."
+skills = ["FIPS 140-3", "compliance"]
+
+[[quest]]
+id = "key-ceremony"
+title = "A Key Ceremony"
+track = "eng"
+kind = "quest"
+brief = "Write and rehearse a root CA key ceremony on an offline VM: a script, two witnesses, key generation, backup split into Shamir shares from your own code, and a signed transcript. Then rehearse recovery from three shares."
+skills = ["key ceremonies", "backup and recovery"]
+
+[[quest]]
+id = "vault-v2"
+title = "The Vault, Version 2"
+track = "eng"
+kind = "dungeon"
+brief = "Grow the Vault to its spec: hardware backed recipients through a FIDO2 `hmac-secret` key or PIV token, Shamir split recovery keys, key rotation and a `verify` command. Publish it with a threat model and the fuzzers in CI."
+skills = ["hardware keys", "recovery", "release engineering"]
+
+[[quest]]
+id = "boss-c-courier"
+title = "BOSS: The Courier Delivers"
+track = "proto"
+kind = "boss"
+brief = "Ship the Courier end to end: X3DH with signed prekeys, symmetric ratchets, Noise XX to the relay, SPAKE2 device pairing, safety numbers and encrypted attachments, built on your own primitives and checked against libraries. Ship a Breaker suite that runs this rank's oracle attacks against a deliberately weakened build and proves the real build resists every one."
+skills = ["everything from C-Rank"]
