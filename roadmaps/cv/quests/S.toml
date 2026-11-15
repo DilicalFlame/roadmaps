@@ -1,11 +1,1261 @@
-# S-Rank: TODO theme
-# Level of this rank: Build what others build on. Multi part raid campaigns.
+# S-Rank: Thousand Eyes
+# Build what others build on: multi part campaigns for a vision library, a
+# reconstruction engine, a SLAM system, a perception model, a diffusion stack,
+# a vision language model, an inference runtime and a camera from raw to pixel.
 # List quests in the recommended order. Keep the boss block last.
 
+# --- Campaign: Solver ---
+
 [[quest]]
-id = "s-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "solver-1-core"
+title = "Solver 1: The Core"
+track = "math"
+kind = "dungeon"
+brief = "Start a nonlinear least squares library in C++ or Rust with a residual block API, automatic differentiation by dual numbers, dense Levenberg Marquardt and dogleg, and tests on standard curve fitting problems."
+skills = ["nonlinear least squares", "automatic differentiation"]
+
+[[quest]]
+id = "solver-2-sparse"
+title = "Solver 2: Sparse Linear Algebra"
+track = "math"
+kind = "raid"
+brief = "Add sparse Cholesky with fill reducing ordering, Schur complement elimination and iterative solvers with preconditioners, choosing automatically by problem structure."
+skills = ["sparse cholesky", "ordering"]
+
+[[quest]]
+id = "solver-3-manifolds"
+title = "Solver 3: Manifolds and Robustness"
+track = "math"
+kind = "raid"
+brief = "Add manifold parameterizations, robust losses, parameter bounds, covariance estimation and a callback API, with `sfmlite` and `vslam` ported onto it."
+skills = ["manifolds", "covariance estimation"]
+
+[[quest]]
+id = "solver-4-benchmarks"
+title = "Solver 4: Speed and Proof"
+track = "math"
+kind = "raid"
+brief = "Add multithreaded Jacobian evaluation and a GPU backend, then benchmark against established solvers on bundle adjustment and pose graph datasets and publish the results."
+skills = ["performance", "benchmarking"]
+
+# --- Campaign: Toolkit ---
+
+[[quest]]
+id = "toolkit-1-api"
+title = "Toolkit 1: One Front Door"
+track = "py"
+kind = "raid"
+brief = "Build a Python toolkit that puts `pixkit`, `pixcore`, `cukern`, `sfmlite`, `trackr` and `detlab` behind one coherent, typed, documented API with lazy imports and optional GPU."
+skills = ["api design", "integration"]
+
+[[quest]]
+id = "toolkit-2-pipelines"
+title = "Toolkit 2: Lazy Pipelines"
+track = "py"
+kind = "raid"
+brief = "Add a lazy pipeline graph to the toolkit that fuses steps, chooses CPU or GPU per node, caches results and runs on streams and on folders with the same code."
+skills = ["lazy evaluation", "pipelines"]
+
+[[quest]]
+id = "toolkit-3-ecosystem"
+title = "Toolkit 3: An Ecosystem"
+track = "py"
+kind = "raid"
+brief = "Publish the toolkit with tutorials, a plugin registry, a gallery of examples that run in CI, a deprecation policy and a first group of outside users."
+skills = ["open source", "community"]
+
+# --- Campaign: Library ---
+
+[[quest]]
+id = "lib-1-core"
+title = "Library 1: The Core"
+track = "native"
+kind = "dungeon"
+brief = "Start a new C++ vision library with lessons from `pixcore`: image containers with allocators for CPU and GPU, a threading model, error handling and a module structure, with an RFC process written down."
+skills = ["library architecture", "design documents"]
+
+[[quest]]
+id = "lib-2-imgproc"
+title = "Library 2: Image Processing"
+track = "native"
+kind = "raid"
+brief = "Implement the image processing module with runtime dispatched SIMD and GPU paths: filters, warps, color, morphology and pyramids, with bit exact tests across paths."
+skills = ["image processing", "dispatch"]
+
+[[quest]]
+id = "lib-3-features"
+title = "Library 3: Features"
+track = "native"
+kind = "raid"
+brief = "Implement detectors, descriptors and matchers, including a learned matcher through the DNN module, all benchmarked against OpenCV."
+skills = ["features", "benchmarking"]
+
+[[quest]]
+id = "lib-4-geometry"
+title = "Library 4: Geometry"
+track = "native"
+kind = "raid"
+brief = "Implement camera models, calibration, robust estimators and pose solvers on top of your `Solver`, with accuracy suites on synthetic and real data."
+skills = ["geometry", "calibration"]
+
+[[quest]]
+id = "lib-5-video"
+title = "Library 5: Video"
+track = "native"
+kind = "raid"
+brief = "Implement video capture and file I/O with hardware decode and encode across three platforms, with timestamps you can trust."
+skills = ["video io", "platforms"]
+
+[[quest]]
+id = "lib-6-dnn"
+title = "Library 6: Inference"
+track = "native"
+kind = "raid"
+brief = "Integrate your `Runtime` and ONNX Runtime as inference backends with zero copy tensors from images, and ship pre and post processing for common tasks."
+skills = ["inference integration"]
+
+[[quest]]
+id = "lib-7-bindings"
+title = "Library 7: Bindings and Docs"
+track = "native"
+kind = "raid"
+brief = "Generate Python, Rust and JavaScript bindings, write the reference documentation and tutorials, and run every example in CI."
+skills = ["bindings", "documentation"]
+
+[[quest]]
+id = "lib-8-release"
+title = "Library 8: Release and Governance"
+track = "native"
+kind = "raid"
+brief = "Release 1.0 with semantic versioning, an LTS branch, a security policy, contributor guidelines and reproducible builds for every platform."
+skills = ["governance", "release engineering"]
+
+# --- Campaign: Engine ---
+
+[[quest]]
+id = "engine-1-tensor"
+title = "Engine 1: Tensors on the GPU"
+track = "gpu"
+kind = "dungeon"
+brief = "Start a GPU tensor library with strided views, a caching allocator, streams and events, and elementwise and reduction kernels generated from templates."
+skills = ["tensor libraries", "memory allocators"]
+
+[[quest]]
+id = "engine-2-autodiff"
+title = "Engine 2: Autodiff"
+track = "gpu"
+kind = "raid"
+brief = "Add reverse mode autodiff with a tape, gradient checkpointing and in place op safety checks, validated against PyTorch on random graphs."
+skills = ["autodiff", "gradient checkpointing"]
+
+[[quest]]
+id = "engine-3-conv-attn"
+title = "Engine 3: Convolution and Attention"
+track = "gpu"
+kind = "raid"
+brief = "Add your implicit GEMM convolution, fused attention forward and backward and normalization kernels, with autotuning per shape."
+skills = ["kernels", "autotuning"]
+
+[[quest]]
+id = "engine-4-planner"
+title = "Engine 4: Memory Planning"
+track = "gpu"
+kind = "raid"
+brief = "Add a graph mode with liveness analysis, memory planning, in place reuse and CUDA graph capture, and halve peak memory on a ViT step."
+skills = ["memory planning", "graph capture"]
+
+[[quest]]
+id = "engine-5-fusion"
+title = "Engine 5: Fusion"
+track = "gpu"
+kind = "raid"
+brief = "Plug your fusion compiler into the engine so elementwise chains and epilogues fuse automatically, and measure the speedup on CNN and ViT training."
+skills = ["kernel fusion", "compilers"]
+
+[[quest]]
+id = "engine-6-multi-gpu"
+title = "Engine 6: Many GPUs"
+track = "gpu"
+kind = "raid"
+brief = "Add data, tensor and pipeline parallelism with overlapping communication, and scale a ViT across eight GPUs."
+skills = ["parallelism", "communication overlap"]
+
+[[quest]]
+id = "engine-7-low-precision"
+title = "Engine 7: Low Precision"
+track = "gpu"
+kind = "raid"
+brief = "Add bfloat16, FP8 and int8 paths with scaling and stochastic rounding where needed, and train and serve with them."
+skills = ["low precision", "numerics"]
+
+[[quest]]
+id = "engine-8-video-ops"
+title = "Engine 8: Video Native"
+track = "gpu"
+kind = "raid"
+brief = "Add GPU native image and video ops (decode, resize, color, augment, warp) so data never leaves the GPU from file to loss."
+skills = ["gpu data pipelines", "video"]
+
+[[quest]]
+id = "engine-9-portability"
+title = "Engine 9: Beyond CUDA"
+track = "gpu"
+kind = "raid"
+brief = "Port the engine's core kernels to a second backend (ROCm, Metal or Vulkan) and keep both green in CI."
+skills = ["portability", "backends"]
+
+[[quest]]
+id = "engine-10-parity"
+title = "Engine 10: Parity"
+track = "gpu"
+kind = "raid"
+brief = "Train a ResNet-50 and a ViT-B on ImageNet with your engine to the same accuracy as PyTorch within 20 percent of its speed, and publish the report."
+skills = ["end-to-end validation", "performance"]
+
+# --- Campaign: Codec ---
+
+[[quest]]
+id = "codec-1-transform"
+title = "Codec 1: Transforms"
+track = "image"
+kind = "dungeon"
+brief = "Start an image codec with adaptive block sizes, integer transforms and intra prediction, and measure coding gain on a test set."
+skills = ["transform coding", "intra prediction"]
+
+[[quest]]
+id = "codec-2-entropy"
+title = "Codec 2: Entropy Coding"
+track = "image"
+kind = "raid"
+brief = "Add an adaptive arithmetic or ANS coder with context modeling, and show the bitrate saving over static coding."
+skills = ["entropy coding", "context modeling"]
+
+[[quest]]
+id = "codec-3-rate"
+title = "Codec 3: Rate Control"
+track = "image"
+kind = "raid"
+brief = "Add rate distortion optimized mode decisions and rate control to hit a target size within 2 percent."
+skills = ["rate-distortion optimization", "rate control"]
+
+[[quest]]
+id = "codec-4-learned"
+title = "Codec 4: Learned Tools"
+track = "image"
+kind = "raid"
+brief = "Add learned in loop filtering and a learned entropy model as optional tools, and report gains against their decode time."
+skills = ["learned coding tools"]
+
+[[quest]]
+id = "codec-5-progressive"
+title = "Codec 5: Progressive and Fast"
+track = "image"
+kind = "raid"
+brief = "Add progressive decoding, tiling for parallelism and a SIMD decoder that decodes 4K images in milliseconds."
+skills = ["progressive decoding", "performance"]
+
+[[quest]]
+id = "codec-6-spec"
+title = "Codec 6: The Spec"
+track = "image"
+kind = "raid"
+brief = "Write a bitstream specification precise enough that someone else can write a conforming decoder, with conformance streams and a reference decoder."
+skills = ["specification", "conformance"]
+
+# --- Campaign: Camera ---
+
+[[quest]]
+id = "camera-1-sensor"
+title = "Camera 1: Know the Sensor"
+track = "comp"
+kind = "dungeon"
+brief = "Characterize a camera module completely (noise, gain, linearity, lens shading, color response, MTF) with an automated lab procedure and a report."
+skills = ["sensor characterization", "lab automation"]
+
+[[quest]]
+id = "camera-2-isp"
+title = "Camera 2: The ISP"
+track = "comp"
+kind = "raid"
+brief = "Build a real time ISP for that module on the GPU from `rawlab`: denoise, demosaic, color, tone and sharpening, tuned against charts."
+skills = ["isp", "real time"]
+
+[[quest]]
+id = "camera-3-burst"
+title = "Camera 3: Burst"
+track = "comp"
+kind = "raid"
+brief = "Add zero shutter lag burst capture with alignment and merging that runs in under a second on device."
+skills = ["burst photography", "zero shutter lag"]
+
+[[quest]]
+id = "camera-4-hdr"
+title = "Camera 4: HDR"
+track = "comp"
+kind = "raid"
+brief = "Add HDR capture and local tone mapping that hold up in backlit scenes, judged in a blind comparison with a commercial phone."
+skills = ["hdr", "tone mapping"]
+
+[[quest]]
+id = "camera-5-night"
+title = "Camera 5: Night"
+track = "comp"
+kind = "raid"
+brief = "Add a night mode with motion metering to choose exposure, learned denoising and color that keeps the scene's mood."
+skills = ["low light", "motion metering"]
+
+[[quest]]
+id = "camera-6-portrait"
+title = "Camera 6: Portrait"
+track = "comp"
+kind = "raid"
+brief = "Add portrait mode with learned depth and matting, and a bokeh renderer with lens character."
+skills = ["computational bokeh", "segmentation"]
+
+[[quest]]
+id = "camera-7-video"
+title = "Camera 7: Video"
+track = "comp"
+kind = "raid"
+brief = "Add video with stabilization, temporal denoising, HDR tone mapping and real time encode at 4K."
+skills = ["video pipeline", "stabilization"]
+
+[[quest]]
+id = "camera-8-ship"
+title = "Camera 8: Ship It"
+track = "comp"
+kind = "raid"
+brief = "Package the camera as an app with auto exposure, auto focus and auto white balance tuned on hundreds of scenes, and run a public blind comparison."
+skills = ["3a algorithms", "image quality evaluation"]
+
+# --- Campaign: Atlas ---
+
+[[quest]]
+id = "atlas-1-maps"
+title = "Atlas 1: Maps"
+track = "feat"
+kind = "dungeon"
+brief = "Start a localization service: build maps from image collections with `sfmlite`, store them in a versioned map format with descriptors and covisibility."
+skills = ["map formats", "versioning"]
+
+[[quest]]
+id = "atlas-2-retrieval"
+title = "Atlas 2: Retrieval"
+track = "feat"
+kind = "raid"
+brief = "Add a sharded global descriptor index with product quantization for millions of map images, with recall checks."
+skills = ["retrieval at scale", "sharding"]
+
+[[quest]]
+id = "atlas-3-localize"
+title = "Atlas 3: Localize"
+track = "feat"
+kind = "raid"
+brief = "Add a localization API that returns a 6DoF pose with uncertainty from a phone photo in under 200 ms, using retrieval, matching and robust PnP."
+skills = ["visual localization", "apis"]
+
+[[quest]]
+id = "atlas-4-updates"
+title = "Atlas 4: Maps That Change"
+track = "feat"
+kind = "raid"
+brief = "Update maps continuously from new query images, detect changes and retire stale parts without breaking existing localizations."
+skills = ["map maintenance", "change detection"]
+
+[[quest]]
+id = "atlas-5-device"
+title = "Atlas 5: On Device"
+track = "feat"
+kind = "raid"
+brief = "Ship a compressed map tile and a small matcher to phones so localization works offline in a covered area."
+skills = ["on-device localization", "compression"]
+
+[[quest]]
+id = "atlas-6-evaluate"
+title = "Atlas 6: Prove It"
+track = "feat"
+kind = "raid"
+brief = "Evaluate the whole service on public benchmarks and your own captures across time, and publish accuracy by condition."
+skills = ["evaluation", "long-term localization"]
+
+# --- Campaign: SLAM ---
+
+[[quest]]
+id = "slam-1-sensors"
+title = "SLAM 1: Sensors"
+track = "geom"
+kind = "dungeon"
+brief = "Start a SLAM system with a sensor abstraction for monocular, stereo, RGB-D and IMU input, a calibration format and dataset readers for five public benchmarks."
+skills = ["sensor abstraction", "datasets"]
+
+[[quest]]
+id = "slam-2-frontend"
+title = "SLAM 2: The Front End"
+track = "geom"
+kind = "raid"
+brief = "Build a front end with learned and classical features, robust tracking, keyframe selection and failure detection."
+skills = ["visual front end", "tracking"]
+
+[[quest]]
+id = "slam-3-vio"
+title = "SLAM 3: Inertial Back End"
+track = "geom"
+kind = "raid"
+brief = "Build a visual inertial back end on your `Solver` with preintegration, marginalization and online calibration of time offset and extrinsics."
+skills = ["vio back end", "online calibration"]
+
+[[quest]]
+id = "slam-4-mapping"
+title = "SLAM 4: Mapping"
+track = "geom"
+kind = "raid"
+brief = "Add local mapping with covisibility, point culling and keyframe culling, keeping the map compact on long runs."
+skills = ["local mapping", "covisibility"]
+
+[[quest]]
+id = "slam-5-loops"
+title = "SLAM 5: Loops"
+track = "geom"
+kind = "raid"
+brief = "Add loop detection, verification and global optimization that runs without stalling tracking."
+skills = ["loop closure", "concurrency"]
+
+[[quest]]
+id = "slam-6-multimap"
+title = "SLAM 6: Many Maps"
+track = "geom"
+kind = "raid"
+brief = "Add a multi map atlas that starts new maps on tracking loss and merges them when places repeat."
+skills = ["multi-map slam", "map merging"]
+
+[[quest]]
+id = "slam-7-dense"
+title = "SLAM 7: Dense"
+track = "geom"
+kind = "raid"
+brief = "Add a dense mapping thread producing a TSDF or Gaussian map in real time from the sparse system's poses."
+skills = ["dense mapping", "real time"]
+
+[[quest]]
+id = "slam-8-persist"
+title = "SLAM 8: Remember"
+track = "geom"
+kind = "raid"
+brief = "Save and load maps, relocalize into them and run localization only mode with bounded memory."
+skills = ["map persistence", "relocalization"]
+
+[[quest]]
+id = "slam-9-eval"
+title = "SLAM 9: Evaluation"
+track = "geom"
+kind = "raid"
+brief = "Build an evaluation suite that runs every supported sensor setup on every benchmark nightly and reports accuracy, robustness and timing."
+skills = ["evaluation", "regression testing"]
+
+[[quest]]
+id = "slam-10-release"
+title = "SLAM 10: Release"
+track = "geom"
+kind = "raid"
+brief = "Release the system with docs, ROS 2 integration, a paper style report and comparisons with established open source SLAM systems."
+skills = ["release", "comparison"]
+
+# --- Campaign: Video ---
+
+[[quest]]
+id = "video-1-ingest"
+title = "Video 1: Ingest"
+track = "motion"
+kind = "dungeon"
+brief = "Start a video understanding platform: ingest thousands of hours of video with hardware decoding, shot detection and keyframes, stored with timestamps and thumbnails."
+skills = ["video ingest", "indexing"]
+
+[[quest]]
+id = "video-2-track"
+title = "Video 2: Track Everything"
+track = "motion"
+kind = "raid"
+brief = "Add detection, multi object tracking and long range point tracking over the whole archive with `trackr` and your point tracker."
+skills = ["tracking at scale"]
+
+[[quest]]
+id = "video-3-segment"
+title = "Video 3: Segment"
+track = "motion"
+kind = "raid"
+brief = "Add promptable video segmentation so a click on one frame yields a mask track through the clip."
+skills = ["video segmentation", "interaction"]
+
+[[quest]]
+id = "video-4-actions"
+title = "Video 4: Actions"
+track = "motion"
+kind = "raid"
+brief = "Add action recognition and temporal localization with your video backbone, with a taxonomy fit to the archive."
+skills = ["action recognition", "temporal localization"]
+
+[[quest]]
+id = "video-5-search"
+title = "Video 5: Search"
+track = "motion"
+kind = "raid"
+brief = "Add text to video search over moments with video language embeddings and reranking."
+skills = ["video retrieval", "moments"]
+
+[[quest]]
+id = "video-6-summaries"
+title = "Video 6: Summaries"
+track = "motion"
+kind = "raid"
+brief = "Add automatic highlights and summaries with a VLM, evaluated against human picked highlights."
+skills = ["video summarization"]
+
+[[quest]]
+id = "video-7-scale"
+title = "Video 7: Scale"
+track = "motion"
+kind = "raid"
+brief = "Run the platform over the full archive on a GPU cluster with job scheduling, retries and cost accounting."
+skills = ["distributed processing", "cost"]
+
+[[quest]]
+id = "video-8-product"
+title = "Video 8: Product"
+track = "motion"
+kind = "raid"
+brief = "Ship a web interface for browsing, searching and annotating the archive, used by real users for a month with feedback recorded."
+skills = ["product", "user feedback"]
+
+# --- Campaign: Recon ---
+
+[[quest]]
+id = "recon-1-capture"
+title = "Recon 1: Capture"
+track = "three"
+kind = "dungeon"
+brief = "Start a reconstruction engine with a capture app that guides the user, records video with IMU and exposure data, and checks coverage live."
+skills = ["capture guidance", "data collection"]
+
+[[quest]]
+id = "recon-2-matching"
+title = "Recon 2: Matching"
+track = "three"
+kind = "raid"
+brief = "Add GPU feature extraction and matching with learned and classical features and retrieval based pair selection."
+skills = ["feature matching", "pair selection"]
+
+[[quest]]
+id = "recon-3-sfm"
+title = "Recon 3: Poses"
+track = "three"
+kind = "raid"
+brief = "Integrate `sfmlite` with feed forward initialization and IMU priors so captures that defeat classical SfM still register."
+skills = ["sfm", "priors"]
+
+[[quest]]
+id = "recon-4-mvs"
+title = "Recon 4: Dense"
+track = "three"
+kind = "raid"
+brief = "Add dense multi view stereo with learned and PatchMatch depth, and fused point clouds with confidence."
+skills = ["multi-view stereo", "fusion"]
+
+[[quest]]
+id = "recon-5-mesh"
+title = "Recon 5: Meshes"
+track = "three"
+kind = "raid"
+brief = "Add watertight meshing, simplification and texturing with seam leveling, exporting to standard formats."
+skills = ["meshing", "texturing"]
+
+[[quest]]
+id = "recon-6-splats"
+title = "Recon 6: Splats"
+track = "three"
+kind = "raid"
+brief = "Add Gaussian splat training initialized from the dense points, with your CUDA rasterizer and appearance handling."
+skills = ["gaussian splatting", "integration"]
+
+[[quest]]
+id = "recon-7-surfaces"
+title = "Recon 7: Surfaces From Splats"
+track = "three"
+kind = "raid"
+brief = "Add accurate surface extraction from splats with regularization so one capture gives both a photoreal model and a measurable mesh."
+skills = ["surface extraction", "hybrid representations"]
+
+[[quest]]
+id = "recon-8-large"
+title = "Recon 8: Large Scenes"
+track = "three"
+kind = "raid"
+brief = "Split large captures into blocks, reconstruct in parallel and merge seamlessly, and reconstruct a building or a city block."
+skills = ["large-scale reconstruction", "partitioning"]
+
+[[quest]]
+id = "recon-9-viewer"
+title = "Recon 9: The Viewer"
+track = "three"
+kind = "raid"
+brief = "Ship a web viewer that streams meshes and splats with level of detail, measurement tools and annotations."
+skills = ["streaming", "level of detail"]
+
+[[quest]]
+id = "recon-10-semantic"
+title = "Recon 10: Understanding"
+track = "three"
+kind = "raid"
+brief = "Add semantic labels and object instances lifted from 2D models onto the 3D result, searchable by text."
+skills = ["3d semantics", "open-vocabulary"]
+
+[[quest]]
+id = "recon-11-dynamic"
+title = "Recon 11: Motion"
+track = "three"
+kind = "raid"
+brief = "Add reconstruction of dynamic elements (people, moving objects) separated from the static scene."
+skills = ["dynamic reconstruction"]
+
+[[quest]]
+id = "recon-12-release"
+title = "Recon 12: Release"
+track = "three"
+kind = "raid"
+brief = "Release the engine with benchmarks against open source and commercial tools on public scenes and your own, and documentation for users."
+skills = ["release", "benchmarking"]
+
+# --- Campaign: Platform ---
+
+[[quest]]
+id = "platform-1-jobs"
+title = "Platform 1: Jobs"
+track = "ml"
+kind = "dungeon"
+brief = "Start a training platform: a job scheduler for a small GPU cluster with queues, quotas, preemption and logs."
+skills = ["scheduling", "clusters"]
+
+[[quest]]
+id = "platform-2-data"
+title = "Platform 2: Data"
+track = "ml"
+kind = "raid"
+brief = "Add a dataset service with versioned shards, streaming to jobs with caching near the GPUs, and lineage."
+skills = ["data services", "caching"]
+
+[[quest]]
+id = "platform-3-train"
+title = "Platform 3: Training"
+track = "ml"
+kind = "raid"
+brief = "Add a training library on top with distributed strategies, automatic checkpointing, elastic resizing and resume on failure."
+skills = ["elastic training", "fault tolerance"]
+
+[[quest]]
+id = "platform-4-tracking"
+title = "Platform 4: Tracking"
+track = "ml"
+kind = "raid"
+brief = "Add an experiment tracking server with a web UI, comparisons, artifacts and search over runs."
+skills = ["experiment tracking", "web ui"]
+
+[[quest]]
+id = "platform-5-eval"
+title = "Platform 5: Evaluation"
+track = "ml"
+kind = "raid"
+brief = "Add continuous evaluation of checkpoints on a suite of benchmarks with dashboards and regression alerts."
+skills = ["continuous evaluation"]
+
+[[quest]]
+id = "platform-6-audit"
+title = "Platform 6: Reproducibility Audit"
+track = "ml"
+kind = "raid"
+brief = "Pick five past runs at random, reproduce them from the platform's records alone, and fix every gap you find."
+skills = ["reproducibility", "auditing"]
+
+# --- Campaign: Foundation ---
+
+[[quest]]
+id = "found-1-data"
+title = "Foundation 1: Data"
+track = "net"
+kind = "dungeon"
+brief = "Curate a pretraining set of tens of millions of images with deduplication, safety filtering, balancing by retrieval clustering and a datasheet."
+skills = ["data curation", "balancing"]
+
+[[quest]]
+id = "found-2-arch"
+title = "Foundation 2: Architecture"
+track = "net"
+kind = "raid"
+brief = "Choose the architecture by small scale ablations of depth, width, patch size and registers, with a scaling law to pick the final size."
+skills = ["architecture search", "scaling laws"]
+
+[[quest]]
+id = "found-3-objective"
+title = "Foundation 3: Objective"
+track = "net"
+kind = "raid"
+brief = "Choose the self supervised objective by ablation (masked modeling, self distillation, a combination) at small scale on dense and global evaluations."
+skills = ["self-supervised objectives"]
+
+[[quest]]
+id = "found-4-infra"
+title = "Foundation 4: Infrastructure"
+track = "net"
+kind = "raid"
+brief = "Prepare the large run: sharded training, throughput tuning, monitoring of loss and representation health, and a restart playbook."
+skills = ["large-scale training", "monitoring"]
+
+[[quest]]
+id = "found-5-pretrain"
+title = "Foundation 5: The Run"
+track = "net"
+kind = "raid"
+brief = "Run the pretraining to completion on your budget, handling the incidents, and keep a log of every intervention."
+skills = ["pretraining", "operations"]
+
+[[quest]]
+id = "found-6-dense"
+title = "Foundation 6: Dense Evaluation"
+track = "net"
+kind = "raid"
+brief = "Evaluate frozen features on depth, segmentation, correspondence and retrieval against public foundation models."
+skills = ["dense evaluation", "benchmarking"]
+
+[[quest]]
+id = "found-7-family"
+title = "Foundation 7: A Family"
+track = "net"
+kind = "raid"
+brief = "Distill the model into a family of smaller backbones for servers, laptops and phones."
+skills = ["distillation", "model family"]
+
+[[quest]]
+id = "found-8-robust"
+title = "Foundation 8: Robustness"
+track = "net"
+kind = "raid"
+brief = "Measure robustness to distribution shifts, fairness across geographies and memorization of training images, and mitigate the worst finding."
+skills = ["robustness", "memorization"]
+
+[[quest]]
+id = "found-9-release"
+title = "Foundation 9: Release"
+track = "net"
+kind = "raid"
+brief = "Release weights with a model card, license, intended uses, evaluation code and a responsible release review."
+skills = ["model release", "responsible ai"]
+
+[[quest]]
+id = "found-10-report"
+title = "Foundation 10: The Report"
+track = "net"
+kind = "raid"
+brief = "Write a technical report with every ablation, the compute used and the failures, good enough to be read by people who will build on it."
+skills = ["technical writing", "research communication"]
+
+# --- Campaign: Perceive ---
+
+[[quest]]
+id = "perceive-1-design"
+title = "Perceive 1: One Model"
+track = "det"
+kind = "dungeon"
+brief = "Design a universal perception model with one backbone and query based heads for boxes, masks and keypoints, with a unified data format."
+skills = ["universal perception", "multitask design"]
+
+[[quest]]
+id = "perceive-2-data"
+title = "Perceive 2: Data Mixture"
+track = "det"
+kind = "raid"
+brief = "Assemble a training mixture from detection, segmentation, pose and grounding datasets with label space unification."
+skills = ["label spaces", "dataset mixing"]
+
+[[quest]]
+id = "perceive-3-train"
+title = "Perceive 3: Training"
+track = "det"
+kind = "raid"
+brief = "Train the model with balanced sampling and task weighting, and reach competitive numbers on each task's benchmark."
+skills = ["multitask training"]
+
+[[quest]]
+id = "perceive-4-open"
+title = "Perceive 4: Open Vocabulary"
+track = "det"
+kind = "raid"
+brief = "Add text prompts so the model detects and segments named categories it never saw labeled."
+skills = ["open-vocabulary perception"]
+
+[[quest]]
+id = "perceive-5-prompt"
+title = "Perceive 5: Prompts"
+track = "det"
+kind = "raid"
+brief = "Add point, box and mask prompts for interactive segmentation in the same model."
+skills = ["promptable segmentation"]
+
+[[quest]]
+id = "perceive-6-video"
+title = "Perceive 6: Video"
+track = "det"
+kind = "raid"
+brief = "Add temporal queries so the model tracks and segments objects through video with consistent ids."
+skills = ["video perception", "temporal queries"]
+
+[[quest]]
+id = "perceive-7-3d"
+title = "Perceive 7: Into 3D"
+track = "det"
+kind = "raid"
+brief = "Add monocular 3D boxes and depth heads, evaluated on indoor and outdoor 3D benchmarks."
+skills = ["3d perception"]
+
+[[quest]]
+id = "perceive-8-efficient"
+title = "Perceive 8: Real Time"
+track = "det"
+kind = "raid"
+brief = "Distill and quantize a real time variant that runs on an edge GPU and a phone."
+skills = ["efficient inference", "distillation"]
+
+[[quest]]
+id = "perceive-9-eval"
+title = "Perceive 9: Evaluation"
+track = "det"
+kind = "raid"
+brief = "Evaluate on all tasks with one harness, with robustness and fairness slices, and compare to specialist models."
+skills = ["evaluation", "specialists vs generalists"]
+
+[[quest]]
+id = "perceive-10-release"
+title = "Perceive 10: Release"
+track = "det"
+kind = "raid"
+brief = "Release models, code and a demo, with documentation of failure modes found in the evaluation."
+skills = ["release", "documentation"]
+
+# --- Campaign: Genesis ---
+
+[[quest]]
+id = "genesis-1-autoencoder"
+title = "Genesis 1: The Autoencoder"
+track = "gen"
+kind = "dungeon"
+brief = "Train a high quality image autoencoder with a latent space designed for diffusion, measured by reconstruction and by how easy it is to model."
+skills = ["autoencoders", "latent design"]
+
+[[quest]]
+id = "genesis-2-data"
+title = "Genesis 2: Data"
+track = "gen"
+kind = "raid"
+brief = "Curate captioned image data with recaptioning by your VLM, aesthetic and safety filtering, and deduplication."
+skills = ["recaptioning", "data curation"]
+
+[[quest]]
+id = "genesis-3-model"
+title = "Genesis 3: The Model"
+track = "gen"
+kind = "raid"
+brief = "Train a diffusion or flow transformer with text conditioning at increasing resolutions, tracking quality and prompt following throughout."
+skills = ["diffusion transformers", "multi-resolution training"]
+
+[[quest]]
+id = "genesis-4-distill"
+title = "Genesis 4: Speed"
+track = "gen"
+kind = "raid"
+brief = "Distill it to a few step model with matched quality on your evaluation suite."
+skills = ["distillation", "fast sampling"]
+
+[[quest]]
+id = "genesis-5-control"
+title = "Genesis 5: Control"
+track = "gen"
+kind = "raid"
+brief = "Add control by edges, depth, pose and reference images with adapters."
+skills = ["conditioning", "adapters"]
+
+[[quest]]
+id = "genesis-6-edit"
+title = "Genesis 6: Editing"
+track = "gen"
+kind = "raid"
+brief = "Add instruction editing, inpainting and outpainting in one model."
+skills = ["image editing"]
+
+[[quest]]
+id = "genesis-7-video"
+title = "Genesis 7: Motion"
+track = "gen"
+kind = "raid"
+brief = "Extend the model to short video with temporal layers and image to video."
+skills = ["video generation"]
+
+[[quest]]
+id = "genesis-8-safety"
+title = "Genesis 8: Safety and Provenance"
+track = "gen"
+kind = "raid"
+brief = "Add safety filtering, red team evaluations and provenance metadata plus robust watermarking on every output."
+skills = ["safety", "provenance"]
+
+[[quest]]
+id = "genesis-9-serve"
+title = "Genesis 9: Serving"
+track = "gen"
+kind = "raid"
+brief = "Serve the model with low latency and cost, with queues, batching and caching."
+skills = ["serving", "efficiency"]
+
+[[quest]]
+id = "genesis-10-report"
+title = "Genesis 10: Report"
+track = "gen"
+kind = "raid"
+brief = "Evaluate against open models with automatic metrics and a human study, and write the report."
+skills = ["evaluation", "technical report"]
+
+# --- Campaign: Lens ---
+
+[[quest]]
+id = "lens-1-encoder"
+title = "Lens 1: The Encoder"
+track = "vlm"
+kind = "dungeon"
+brief = "Train or adapt a vision encoder for a VLM with high resolution support and strong dense features."
+skills = ["vision encoders"]
+
+[[quest]]
+id = "lens-2-data"
+title = "Lens 2: Data"
+track = "vlm"
+kind = "raid"
+brief = "Build pretraining and instruction data: interleaved documents, recaptioned images, OCR heavy pages, charts and synthetic reasoning tasks, with decontamination against benchmarks."
+skills = ["multimodal data", "decontamination"]
+
+[[quest]]
+id = "lens-3-pretrain"
+title = "Lens 3: Pretraining"
+track = "vlm"
+kind = "raid"
+brief = "Pretrain the connector and then the full model on image text data with a schedule chosen by small scale ablations."
+skills = ["multimodal pretraining"]
+
+[[quest]]
+id = "lens-4-sft"
+title = "Lens 4: Instruction Tuning"
+track = "vlm"
+kind = "raid"
+brief = "Instruction tune on your mixture and track gains and regressions per skill."
+skills = ["instruction tuning", "skill tracking"]
+
+[[quest]]
+id = "lens-5-ground"
+title = "Lens 5: Grounding"
+track = "vlm"
+kind = "raid"
+brief = "Teach the model to point, box and segment by text, and to reason about where things are."
+skills = ["grounding", "spatial reasoning"]
+
+[[quest]]
+id = "lens-6-video"
+title = "Lens 6: Video"
+track = "vlm"
+kind = "raid"
+brief = "Add video with efficient token handling and long context memory."
+skills = ["video understanding", "long context"]
+
+[[quest]]
+id = "lens-7-preference"
+title = "Lens 7: Preference"
+track = "vlm"
+kind = "raid"
+brief = "Align the model with preference data to reduce hallucination and improve helpfulness, measured on held out sets."
+skills = ["alignment", "preference learning"]
+
+[[quest]]
+id = "lens-8-eval"
+title = "Lens 8: Evaluation"
+track = "vlm"
+kind = "raid"
+brief = "Evaluate on a broad suite with your harness, including your own benchmarks, and publish per skill results."
+skills = ["evaluation"]
+
+[[quest]]
+id = "lens-9-efficient"
+title = "Lens 9: Small and Fast"
+track = "vlm"
+kind = "raid"
+brief = "Distill and quantize the model for a laptop and a phone, and measure what each size can still do."
+skills = ["distillation", "on-device"]
+
+[[quest]]
+id = "lens-10-release"
+title = "Lens 10: Release"
+track = "vlm"
+kind = "raid"
+brief = "Release the model with a card, demo and documented limitations, and support its first users."
+skills = ["release", "support"]
+
+# --- Campaign: Datasets ---
+
+[[quest]]
+id = "dataset-1-define"
+title = "Datasets 1: Define"
+track = "data"
+kind = "dungeon"
+brief = "Define a new benchmark for a gap you found in the field: the task, the metric, what success means and why existing benchmarks miss it."
+skills = ["benchmark design", "task definition"]
+
+[[quest]]
+id = "dataset-2-collect"
+title = "Datasets 2: Collect"
+track = "data"
+kind = "raid"
+brief = "Collect the data with consent and licenses in order, with diversity targets tracked as you go."
+skills = ["data collection", "consent"]
+
+[[quest]]
+id = "dataset-3-annotate"
+title = "Datasets 3: Annotate"
+track = "data"
+kind = "raid"
+brief = "Annotate with a trained team and `tagger`, with gold checks, adjudication and measured agreement."
+skills = ["annotation", "adjudication"]
+
+[[quest]]
+id = "dataset-4-baselines"
+title = "Datasets 4: Baselines"
+track = "data"
+kind = "raid"
+brief = "Run strong baselines with your frameworks, analyze errors and confirm the benchmark measures what you intended."
+skills = ["baselines", "validity"]
+
+[[quest]]
+id = "dataset-5-release"
+title = "Datasets 5: Release"
+track = "data"
+kind = "raid"
+brief = "Release with a datasheet, an evaluation server or script, a hidden test split and a maintenance plan."
+skills = ["dataset release", "evaluation servers"]
+
+[[quest]]
+id = "dataset-6-maintain"
+title = "Datasets 6: Maintain"
+track = "data"
+kind = "raid"
+brief = "Run the benchmark for a year: handle errata, takedown requests and new submissions, and publish a retrospective."
+skills = ["maintenance", "stewardship"]
+
+# --- Campaign: Runtime ---
+
+[[quest]]
+id = "runtime-1-ir"
+title = "Runtime 1: The IR"
+track = "deploy"
+kind = "dungeon"
+brief = "Start an inference runtime with its own graph IR, importers from ONNX and PyTorch export, and a reference interpreter."
+skills = ["intermediate representation", "importers"]
+
+[[quest]]
+id = "runtime-2-passes"
+title = "Runtime 2: Passes"
+track = "deploy"
+kind = "raid"
+brief = "Add shape inference, constant folding, layout optimization and fusion passes with tests that each preserves outputs."
+skills = ["compiler passes", "graph rewriting"]
+
+[[quest]]
+id = "runtime-3-cpu"
+title = "Runtime 3: CPU Backend"
+track = "deploy"
+kind = "raid"
+brief = "Add a CPU backend with SIMD kernels and a thread pool that beats ONNX Runtime on your vision models."
+skills = ["cpu kernels", "threading"]
+
+[[quest]]
+id = "runtime-4-gpu"
+title = "Runtime 4: GPU Backend"
+track = "deploy"
+kind = "raid"
+brief = "Add a GPU backend from your `Engine` kernels with memory planning and stream scheduling."
+skills = ["gpu backend", "scheduling"]
+
+[[quest]]
+id = "runtime-5-quant"
+title = "Runtime 5: Quantization"
+track = "deploy"
+kind = "raid"
+brief = "Add int8 and int4 quantization with calibration and per layer precision search built into the runtime."
+skills = ["quantization", "precision search"]
+
+[[quest]]
+id = "runtime-6-web"
+title = "Runtime 6: The Web"
+track = "deploy"
+kind = "raid"
+brief = "Add a WebGPU backend and a WebAssembly fallback so the same model files run in browsers."
+skills = ["webgpu", "webassembly"]
+
+[[quest]]
+id = "runtime-7-npu"
+title = "Runtime 7: Accelerators"
+track = "deploy"
+kind = "raid"
+brief = "Add a delegate interface and one NPU delegate with fallback for unsupported ops."
+skills = ["delegates", "accelerators"]
+
+[[quest]]
+id = "runtime-8-mobile"
+title = "Runtime 8: Mobile"
+track = "deploy"
+kind = "raid"
+brief = "Package the runtime for iOS and Android with Swift and Kotlin APIs and camera helpers."
+skills = ["mobile sdks", "packaging"]
+
+[[quest]]
+id = "runtime-9-tools"
+title = "Runtime 9: Tools"
+track = "deploy"
+kind = "raid"
+brief = "Add a profiler, a model inspector and a numerics debugger that finds the first layer where outputs diverge."
+skills = ["developer tools", "debugging"]
+
+[[quest]]
+id = "runtime-10-release"
+title = "Runtime 10: Release"
+track = "deploy"
+kind = "raid"
+brief = "Release with a model zoo, benchmarks on five devices and documentation, and support external users."
+skills = ["release", "benchmarks"]
+
+# --- Campaign: Rig ---
+
+[[quest]]
+id = "rig-1-design"
+title = "Rig 1: Design"
+track = "sys"
+kind = "dungeon"
+brief = "Design a multi sensor camera device from off the shelf modules (stereo cameras, an IMU, optionally a time of flight sensor) with a timing diagram and a mechanical mount."
+skills = ["system design", "sensor selection"]
+
+[[quest]]
+id = "rig-2-sync"
+title = "Rig 2: Sync"
+track = "sys"
+kind = "raid"
+brief = "Implement hardware sync and timestamping across all sensors with a microcontroller, verified with an LED and an oscilloscope or a high speed camera."
+skills = ["synchronization", "firmware"]
+
+[[quest]]
+id = "rig-3-firmware"
+title = "Rig 3: Firmware and Host"
+track = "sys"
+kind = "raid"
+brief = "Write the device firmware and a host driver that streams all sensors with metadata over USB or Ethernet."
+skills = ["firmware", "drivers"]
+
+[[quest]]
+id = "rig-4-calibration"
+title = "Rig 4: Calibration"
+track = "sys"
+kind = "raid"
+brief = "Build the calibration procedure for intrinsics, extrinsics, IMU and time offsets, run per unit with quality gates."
+skills = ["factory calibration", "quality gates"]
+
+[[quest]]
+id = "rig-5-isp"
+title = "Rig 5: Image Quality"
+track = "sys"
+kind = "raid"
+brief = "Tune the image pipeline for each camera with your `Camera` work, matched across units."
+skills = ["isp tuning", "unit matching"]
+
+[[quest]]
+id = "rig-6-sdk"
+title = "Rig 6: SDK"
+track = "sys"
+kind = "raid"
+brief = "Ship an SDK with depth, VIO and recording on top of the device, with Python and C++ APIs and ROS 2 drivers."
+skills = ["sdk", "apis"]
+
+[[quest]]
+id = "rig-7-test"
+title = "Rig 7: Testing"
+track = "sys"
+kind = "raid"
+brief = "Build an automated test station and a soak test, and run a batch of units through them."
+skills = ["hardware testing", "reliability"]
+
+[[quest]]
+id = "rig-8-users"
+title = "Rig 8: Users"
+track = "sys"
+kind = "raid"
+brief = "Put the device in the hands of five users with real projects, and fix what their feedback reveals."
+skills = ["user feedback", "iteration"]
+
+# --- Campaign: Mission ---
+
+[[quest]]
+id = "mission-1-partner"
+title = "Mission 1: The Partner"
+track = "apps"
+kind = "dungeon"
+brief = "Find a real partner (a conservation group, a clinic research lab, a school for the blind, a farm or a museum) with a vision problem, and write requirements with them."
+skills = ["requirements", "stakeholders"]
+
+[[quest]]
+id = "mission-2-data"
+title = "Mission 2: Data"
+track = "apps"
+kind = "raid"
+brief = "Collect and label data with the partner under an agreement on privacy, consent and ownership."
+skills = ["data agreements", "collection"]
+
+[[quest]]
+id = "mission-3-model"
+title = "Mission 3: Model"
+track = "apps"
+kind = "raid"
+brief = "Build the model and the tools around it, iterating with the partner on errors that matter to them."
+skills = ["applied ml", "iteration"]
+
+[[quest]]
+id = "mission-4-validate"
+title = "Mission 4: Validate"
+track = "apps"
+kind = "raid"
+brief = "Validate in the partner's real conditions with an evaluation protocol agreed beforehand."
+skills = ["validation", "field evaluation"]
+
+[[quest]]
+id = "mission-5-deploy"
+title = "Mission 5: Deploy"
+track = "apps"
+kind = "raid"
+brief = "Deploy in a form the partner can run without you, with training and documentation."
+skills = ["deployment", "handover"]
+
+[[quest]]
+id = "mission-6-impact"
+title = "Mission 6: Impact"
+track = "apps"
+kind = "raid"
+brief = "Measure the impact after three months, publish a case study with the partner's approval, and hand over maintenance."
+skills = ["impact assessment", "case study"]
+
+# --- Rank exam ---
+
+[[quest]]
+id = "s-boss-seeing-machine"
+title = "BOSS: The Seeing Machine"
+track = "deploy"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from S-Rank."
+brief = "Assemble your campaigns into one product: your `Rig` running your `Runtime` with models from `Foundation` and `Perceive`, localized by `SLAM` and `Atlas`, reconstructing with `Recon` and answering questions about its surroundings with `Lens`, released with documentation, benchmarks and real users."
 skills = ["everything from S-Rank"]
