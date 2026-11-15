@@ -1,0 +1,19 @@
+#!/bin/sh
+# Create ds/<name>/ from the template: <name>.h, <name>.c, test_<name>.c.
+#   ./new-ds darray
+set -eu
+name=${1:?usage: ./new-ds <name>  (lowercase letters, digits, underscores)}
+case $name in *[!a-z0-9_]*|[0-9]*) echo "bad name: $name" >&2; exit 2;; esac
+here=$(cd "$(dirname "$0")" && pwd)
+dir=$here/ds/$name
+[ -e "$dir" ] && { echo "ds/$name already exists" >&2; exit 1; }
+upper=$(printf '%s' "$name" | tr a-z A-Z)
+mkdir -p "$dir"
+for f in x.h x.c test_x.c; do
+    out=$(printf '%s' "$f" | sed "s/x\./$name./")
+    sed -e "s/x_/${name}_/g" -e "s/X_H/${upper}_H/g" -e "s/\"x\.h\"/\"$name.h\"/g" \
+        -e "s/test_x\.c/test_$name.c/g" -e "s/^\/\* x:/\/* $name:/" \
+        -e "s/\"x: /\"$name: /" -e "s/CHECK_INV(x,/CHECK_INV($name,/g" \
+        "$here/ds/_template/$f" > "$dir/$out"
+done
+echo "created ds/$name: write its PCA and invariants block first, then make test"

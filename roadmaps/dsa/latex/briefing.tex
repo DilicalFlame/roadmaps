@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% DSA roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,219 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Every program is a structure plus the algorithms that walk it. This roadmap teaches both in a
+fixed order: first you build the structure, then you hunt with it. Every structure you build is
+designed with one model, the same at E-Rank and at N-Rank. Learn it here before the first gate.
 \end{pqWindow}
+
+\pqSection{The method}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Build first.} For every structure, the build quest comes before any algorithm that
+        runs on it. Dijkstra waits until your binary heap exists and passes its tests.
+  \item \textbf{Two models per structure.} Its \emph{schema} is designed with PCA, held together by
+        Invariants. Its \emph{API} is designed with CMDQ.
+  \item \textbf{Always checked.} Every structure ships a query
+        {\ttfamily x\_check\_invariants}, and every test calls it after every mutation.
+\end{enumerate}
+
+\pqSection{The schema: Payload, Controller, Accelerator}
+The schema is the set of variables that make up a structure. Classify every one of them with the
+\textbf{deletion test}: \emph{what happens if I delete it?}
+
+\begin{description}[leftmargin=*]
+  \item[Payload] Deleting it loses information. The elements and the links between them: stored
+        values, {\ttfamily next} pointers, children, {\ttfamily root}, {\ttfamily head}. The only
+        category that can never be empty.
+  \item[Controller] Deleting or changing it keeps the data intact but changes behavior or policy:
+        capacity, growth factor, comparator, hash function, load factor threshold, B-tree order,
+        skip list promotion probability.
+  \item[Accelerator] Deleting it keeps the structure correct, because it can be recomputed from the
+        Payload, only slower: a linked list's size and tail, subtree sizes, red-black colors, AVL
+        heights, union-find ranks, skip list upper levels, segment tree internal nodes. An
+        accelerator can be a whole structure: the hash map in an LRU cache accelerates its list.
+\end{description}
+
+Membership depends on the structure, not on the name. {\ttfamily size} is Payload in a dynamic
+array, because it marks which slots hold elements, but an Accelerator in a linked list, because you
+can count the nodes. Controller and Accelerator may each be empty for a given structure.
+
+\pqSection{Invariants}
+Invariants are rules about the PCA variables that are true after every API call: the heap
+property, BST ordering, {\ttfamily size <= capacity}, no cycle in a singly linked list, every
+accelerator equal to its recomputation from the Payload. A mutator may break an invariant for a
+few lines inside its body; it must repair it before it returns.
+
+\pqSection{The API: Create, Mutate, Destroy, Query}
+\begin{description}[leftmargin=*]
+  \item[Create (required)] {\ttfamily x\_init}, build from data ({\ttfamily heapify},
+        {\ttfamily build}), clone, load from a file. Establishes every invariant.
+  \item[Mutate (optional)] insert, update, delete. Must preserve every invariant and keep every
+        accelerator up to date. Absent in static structures: sparse table, suffix array, perfect
+        hash.
+  \item[Destroy (required)] Frees memory and resources. Distinct from {\ttfamily clear}, which is a
+        Mutate.
+  \item[Query (required, at least one)] get, find, size, iterate, range queries, kth smallest.
+        Pure reads that rely on the invariants, taking a {\ttfamily const} pointer.
+\end{description}
+The minimum viable structure is C + Q + D. Mutate is what makes a structure dynamic.
+
+\pqSection{Worked example: the dynamic array}
+\begin{verbatim}
+struct darray { int *data; size_t size; size_t capacity; double growth; };
+\end{verbatim}
+
+\noindent
+\begin{tabular}{@{}p{0.15\linewidth}p{0.55\linewidth}p{0.22\linewidth}@{}}
+\textbf{Variable} & \textbf{Deletion test} & \textbf{Category}\\
+{\ttfamily data} & The elements are gone. & Payload\\
+{\ttfamily size} & Slots past the last element hold garbage, and nothing says where that is. & Payload\\
+{\ttfamily capacity} & The elements survive; only the moment of the next reallocation changes. & Controller\\
+{\ttfamily growth} & The elements survive; only how much each reallocation grows changes. & Controller\\
+\end{tabular}
+
+\smallskip
+It has no Accelerator. Add a cached {\ttfamily sum} and you have one: deleting it loses nothing,
+because the sum can be recomputed from {\ttfamily data} and {\ttfamily size}, but every push, pop
+and set must now update it. That is the accelerator tax.
+
+\pqSub{Invariants}
+\begin{itemize}
+  \item {\ttfamily size <= capacity}
+  \item {\ttfamily capacity == 0} if and only if {\ttfamily data == NULL}
+  \item {\ttfamily growth > 1}
+  \item with a cached sum: {\ttfamily sum} equals the sum of {\ttfamily data[0..size)}
+\end{itemize}
+
+\pqSub{CMDQ}
+\begin{itemize}
+  \item \textbf{Create}: {\ttfamily darray\_init}, {\ttfamily darray\_from\_array},
+        {\ttfamily darray\_clone}
+  \item \textbf{Mutate}: {\ttfamily darray\_push}, {\ttfamily darray\_pop},
+        {\ttfamily darray\_set}, {\ttfamily darray\_insert\_at}, {\ttfamily darray\_clear}
+  \item \textbf{Destroy}: {\ttfamily darray\_destroy}
+  \item \textbf{Query}: {\ttfamily darray\_get}, {\ttfamily darray\_size},
+        {\ttfamily darray\_check\_invariants}
+\end{itemize}
+
+\pqSub{The header}
+\begin{verbatim}
+/* darray: growable array of int.
+ * Payload:     data, size
+ * Controller:  capacity, growth
+ * Accelerator: none
+ * Invariants:  size <= capacity; capacity == 0 iff data == NULL;
+ *              growth > 1
+ */
+typedef struct darray {
+    /* Payload */     int *data; size_t size;
+    /* Controller */  size_t capacity; double growth;
+    /* Accelerator */ /* none */
+} darray;
+
+/* Create  */ int    darray_init(darray *a, size_t cap, double growth);
+/* Mutate  */ int    darray_push(darray *a, int x);
+/* Destroy */ void   darray_destroy(darray *a);
+/* Query   */ int    darray_get(const darray *a, size_t i);
+/* Query   */ size_t darray_size(const darray *a);
+/* Query   */ const char *darray_check_invariants(const darray *a);
+\end{verbatim}
+{\ttfamily darray\_check\_invariants} returns {\ttfamily NULL} when every invariant holds, or the
+name of the first one that fails.
+
+\pqSection{Rules you will drill}
+\begin{itemize}
+  \item \textbf{Every accelerator is a tax on every mutator.} It speeds up queries and slows down
+        mutations. Every accelerator quest asks you to measure both sides.
+  \item \textbf{One ADT, many schemas.} A stack, queue, map or priority queue can be built on many
+        schemas. They differ mainly in their accelerators and invariants, and that is where their
+        complexity trade-offs come from.
+  \item \textbf{Check everything, always.} {\ttfamily x\_check\_invariants} verifies every invariant
+        and recomputes every accelerator from the Payload. Tests call it after every mutation,
+        including the randomized test against a simple reference implementation.
+\end{itemize}
+
+\pqSection{How quests use the model}
+\begin{itemize}
+  \item \textbf{Build quests} (titles start with {\ttfamily Build:}): write the PCA and invariants
+        block, implement CMDQ with {\ttfamily x\_check\_invariants}, and prove it with tests,
+        including a randomized test against a reference.
+  \item \textbf{Classification drills}: label variables P, C or A with the deletion test, or name
+        the invariant a buggy mutator breaks.
+  \item \textbf{Accelerator quests}: add an accelerator to a structure you own and report the
+        query speedup and the mutation cost.
+  \item \textbf{Static versus dynamic}: build one capability as C + Q + D and again with M, and
+        compare.
+  \item \textbf{Algorithm quests} name the structure they run on, which you already built.
+  \item \textbf{ADT quests}: one contract, two or more schemas, one shared test suite, one
+        benchmark.
+  \item \textbf{Bosses} combine the rank's structures with full PCA documentation and invariant
+        checked tests.
+\end{itemize}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Linux}: {\ttfamily gcc} or {\ttfamily clang}, {\ttfamily make}, {\ttfamily gdb},
+        {\ttfamily valgrind} and {\ttfamily perf} from your package manager (for example
+        {\ttfamily sudo apt install build-essential clang gdb valgrind linux-tools-generic}).
+  \item \textbf{macOS}: the Xcode command line tools give you clang, make and lldb. Valgrind and
+        {\ttfamily perf} are Linux tools: keep a Linux VM or container for the measurement quests.
+  \item \textbf{Windows}: use WSL2 with Ubuntu and follow the Linux steps.
+  \item AddressSanitizer and UndefinedBehaviorSanitizer (built into gcc and clang), and libFuzzer
+        or AFL++ from C-Rank on.
+  \item A plotting tool for benchmark CSV files: gnuplot, or Python with matplotlib.
+  \item From A-Rank: a second language for comparison (Rust, C++ or a functional language) and,
+        for the verification quests, Frama-C or a proof assistant.
+  \item Git, from the very first quest.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{Introduction to Algorithms} by Cormen, Leiserson, Rivest and Stein: the reference
+        for proofs and analysis.
+  \item \emph{Algorithms} by Sedgewick and Wayne, and Jeff Erickson's free \emph{Algorithms}: clear
+        implementations and clear thinking.
+  \item \emph{The Algorithm Design Manual} by Skiena: choosing the right tool for a problem.
+  \item \emph{The Art of Computer Programming} by Knuth: sorting, searching and arithmetic at full
+        depth.
+  \item \emph{Algorithms and Data Structures: The Basic Toolbox} by Mehlhorn and Sanders:
+        engineering minded, with external memory and parallel chapters.
+  \item \emph{Purely Functional Data Structures} by Okasaki, and \emph{Compact Data Structures} by
+        Navarro, for A-Rank and beyond.
+  \item \emph{The Art of Multiprocessor Programming} by Herlihy and Shavit for the concurrent
+        track; \emph{Computational Geometry} by de Berg and others for geometry; Gusfield's
+        \emph{Algorithms on Strings, Trees and Sequences} for text.
+  \item MIT 6.851 Advanced Data Structures lecture notes and videos, and cp-algorithms.com for
+        compact descriptions of contest algorithms.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one repository. The roadmap folder contains a ready template
+({\ttfamily roadmaps/dsa/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item One folder per structure under {\ttfamily ds/}: {\ttfamily x.h} with the PCA and invariants
+        block, the struct grouped into Payload, Controller and Accelerator, and CMDQ prototypes;
+        {\ttfamily x.c}; and {\ttfamily test\_x.c}.
+  \item {\ttfamily ./new-ds name} copies the template folder and renames it.
+  \item A shared test harness ({\ttfamily common/check.h}): a seeded generator, an allocation
+        counter that proves Destroy, and helpers that call {\ttfamily x\_check\_invariants} after
+        every mutation.
+  \item A shared benchmark helper ({\ttfamily common/bench.h}) that every accelerator report uses.
+  \item Algorithms live under {\ttfamily algo/} and include the structures they run on, never
+        copies of them.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Build: Dynamic Array}{20}{ARRAYS AND LISTS}{12}{0}
+The brief: what to build and how to know it works. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
