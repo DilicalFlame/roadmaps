@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Embedded roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,90 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Embedded systems are the computers nobody sees: in cars, pacemakers, satellites, keyboards, chargers and factory lines.
+They run with kilobytes of memory, hard deadlines and batteries that must last for years, and they touch the physical world through electronics you can measure.
+This field spans circuits, firmware, processors, operating systems and silicon. This chapter equips you before the first gate opens.
 \end{pqWindow}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Boards}: a Cortex-M4F development board with an on board debug probe (a Nucleo class board),
+        an RP2040 or RP2350 board, and a Wi-Fi and BLE capable RISC-V board such as an ESP32-C3 or C6.
+        Later: an iCE40 or ECP5 FPGA board supported by the open toolchain, and a Linux single board computer.
+  \item \textbf{Bench, E-Rank}: a breadboard, jumper wires, an assortment of resistors, capacitors, LEDs, buttons,
+        potentiometers, transistors and a few sensor modules, a multimeter, a USB to UART adapter and an 8 channel
+        logic analyzer that works with sigrok and PulseView.
+  \item \textbf{Bench, D-Rank on}: an entry level digital oscilloscope, a current limited bench power supply,
+        a temperature controlled soldering iron, flux, wick and a magnifier. From C-Rank: hot air, a microamp capable
+        current measurement tool, and a separate SWD or JTAG probe.
+  \item \textbf{Linux}: {\ttfamily gcc-arm-none-eabi}, {\ttfamily gdb-multiarch}, {\ttfamily openocd}, {\ttfamily make},
+        {\ttfamily cmake}, {\ttfamily picocom}, {\ttfamily sigrok} and {\ttfamily pulseview} from your package manager,
+        plus {\ttfamily probe-rs}, {\ttfamily qemu-system-arm} and {\ttfamily renode}. Linux is the smoothest host for this field.
+  \item \textbf{macOS}: the Arm GNU toolchain from Arm's site, OpenOCD and PulseView through Homebrew. Keep a Linux VM
+        or container for the embedded Linux track.
+  \item \textbf{Windows}: use WSL2 with Ubuntu and forward USB devices into it with {\ttfamily usbipd}, or install the
+        native Arm toolchain, OpenOCD and PulseView.
+  \item \textbf{Later tracks}: KiCad for hardware, Yosys, nextpnr, Icarus Verilog, Verilator, GTKWave and cocotb for gateware,
+        ngspice for circuits, the Zephyr SDK with {\ttfamily west}, Buildroot or Yocto for Linux images, and Python 3
+        for every host tool you will write.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item Your chip's \emph{datasheet}, \emph{reference manual}, \emph{errata sheet} and the core's
+        \emph{technical reference manual}: the real textbooks of this field. Keep them open at every rank.
+  \item \emph{The Art of Electronics} by Horowitz and Hill: the electronics bible. \emph{Practical Electronics for Inventors}
+        is a gentler start.
+  \item \emph{Making Embedded Systems} by Elecia White: the craft of firmware, from architecture to power.
+  \item \emph{The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors} by Joseph Yiu, and the
+        \emph{Armv7-M} and \emph{Armv8-M Architecture Reference Manuals}. The RISC-V unprivileged and privileged specifications.
+  \item \emph{Test Driven Development for Embedded C} by James Grenning for the testing track.
+  \item \emph{Practical UML Statecharts in C/C++} by Miro Samek for state machines and active objects.
+  \item \emph{Mastering the FreeRTOS Real Time Kernel} and the Zephyr documentation; \emph{Hard Real-Time Computing Systems}
+        by Giorgio Buttazzo for scheduling theory.
+  \item \emph{Digital Design and Computer Architecture} by Harris and Harris (the RISC-V edition) for the FPGA and CPU tracks.
+  \item \emph{Mastering Embedded Linux Programming} by Frank Vasquez and Chris Simmonds, and \emph{Linux Device Drivers}
+        with the kernel's own documentation for the Linux track.
+  \item \emph{Understanding Digital Signal Processing} by Richard Lyons and \emph{Feedback Systems} by
+        Astr\"om and Murray for signals and control.
+  \item \emph{High Speed Digital Design} by Johnson and Graham and \emph{Electromagnetic Compatibility Engineering} by Henry Ott
+        for the PCB track at B-Rank and beyond.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one repository. The roadmap folder contains a ready template
+({\ttfamily roadmaps/embedded/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground.c} lives in the root, is ignored by git, and holds the {\ttfamily main} of the quest you are
+        on right now. {\ttfamily make flash BOARD=<name>} builds and flashes it, {\ttfamily ./q host} runs it on your PC.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it into {\ttfamily quests/<rank>/<id>.c}.
+        {\ttfamily ./q load} brings an old quest back and {\ttfamily ./q flash} reflashes it.
+  \item Every board gets a folder under {\ttfamily boards/} with its pins, linker script, startup code and probe configuration.
+        Hardware free code lives in {\ttfamily lib/} with host tests, register level drivers in {\ttfamily drivers/}.
+  \item Dungeons, raids and bosses get {\ttfamily projects/<id>/}, boards you design {\ttfamily hardware/<id>/},
+        gateware {\ttfamily fpga/<id>/}. Captures that prove a quest go in {\ttfamily captures/}.
+\end{itemize}
+
+\pqSection{How to work in this field}
+\begin{itemize}
+  \item \textbf{Measure, do not guess.} A quest about timing, a bus or power is cleared by a capture, not by code that looks right.
+  \item \textbf{Read the manual first.} Every register you touch, look it up. Every surprise, check the errata.
+  \item \textbf{Fail safe on the bench.} Current limit first power ups, double check polarity, and treat batteries with respect.
+  \item \textbf{Own your targets.} Every attack and security quest runs against hardware and networks you own.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
