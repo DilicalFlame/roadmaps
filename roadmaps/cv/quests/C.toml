@@ -1,11 +1,2317 @@
-# C-Rank: TODO theme
-# Level of this rank: Real structure and real tooling. Quests, some dungeons.
+# C-Rank: Depth of Field
+# Real structure: calibration, panoramas, stereo, flow, disciplined CNN training,
+# detection and segmentation, data pipelines, evaluation, export, and native code.
+# Half drills, half quests, a few dungeons.
 # List quests in the recommended order. Keep the boss block last.
 
+# --- Estimation toolbox ---
+
 [[quest]]
-id = "c-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "so3-exp-log"
+title = "The Exponential Map"
+track = "math"
+kind = "drill"
+brief = "Implement the exponential and logarithm maps of SO(3) with care near zero and near pi, and verify `exp(log(R)) == R` on a million random rotations."
+skills = ["lie groups", "so3"]
+
+[[quest]]
+id = "se3-poses"
+title = "Poses as Transforms"
+track = "math"
+kind = "drill"
+brief = "Implement SE(3) compose, inverse, exp and log, chain transforms through a tree of frames (world, robot, camera, marker), and test round trips."
+skills = ["se3", "transform trees"]
+
+[[quest]]
+id = "levenberg-marquardt"
+title = "Levenberg Marquardt"
+track = "math"
+kind = "quest"
+brief = "Implement Levenberg Marquardt with adaptive damping, and show it converging on a curve fit where your Gauss Newton diverges from the same start."
+skills = ["levenberg-marquardt", "damping"]
+
+[[quest]]
+id = "robust-losses"
+title = "Robust Losses"
+track = "math"
+kind = "drill"
+brief = "Plot the squared, Huber, Cauchy and Tukey losses and their influence functions, then fit a line with each to data with 30 percent outliers."
+skills = ["robust estimation", "m-estimators"]
+
+[[quest]]
+id = "irls"
+title = "Iteratively Reweighted"
+track = "math"
+kind = "quest"
+brief = "Implement iteratively reweighted least squares for the Huber and Cauchy losses, and use it to refine a homography from matches that RANSAC left slightly contaminated."
+skills = ["irls", "robust fitting"]
+
+[[quest]]
+id = "sparse-systems"
+title = "Sparse Systems"
+track = "math"
+kind = "drill"
+brief = "Build a large sparse normal equation for a chain of 1D poses with relative measurements, solve it with SciPy's sparse solvers, and plot the sparsity pattern."
+skills = ["sparse matrices", "pose graphs"]
+
+[[quest]]
+id = "schur-complement"
+title = "The Schur Complement"
+track = "math"
+kind = "drill"
+brief = "Partition a block linear system into cameras and points, eliminate the points with the Schur complement, and check the solution against the full solve."
+skills = ["schur complement", "block systems"]
+
+[[quest]]
+id = "jax-jacobians"
+title = "Jacobians for Free"
+track = "math"
+kind = "drill"
+brief = "Write pinhole projection with distortion in JAX, get its Jacobians with `jacfwd`, and check them against your hand derived ones."
+skills = ["automatic differentiation", "jax"]
+
+[[quest]]
+id = "em-gmm"
+title = "Expectation Maximization"
+track = "math"
+kind = "quest"
+brief = "Implement EM for a Gaussian mixture, fit it to pixel colors, and use the posterior to segment a photo into soft regions."
+skills = ["em", "gaussian mixtures"]
+
+[[quest]]
+id = "graph-cut"
+title = "Graph Cuts"
+track = "math"
+kind = "quest"
+brief = "Denoise a binary image by minimizing an MRF energy with a max flow solver, and compare with a median filter as the smoothness weight changes."
+skills = ["mrf", "graph cuts"]
+
+[[quest]]
+id = "mutual-information"
+title = "Mutual Information"
+track = "math"
+kind = "quest"
+brief = "Compute the mutual information between two images from a joint histogram, and use it to align a visible and an infrared or a CT and an MR slice by brute force over shifts."
+skills = ["mutual information", "registration"]
+
+[[quest]]
+id = "ista-sparse"
+title = "Proximal Gradient"
+track = "math"
+kind = "quest"
+brief = "Implement ISTA and FISTA for L1 regularized least squares, and recover a sparse signal from fewer measurements than unknowns."
+skills = ["proximal methods", "sparsity"]
+
+[[quest]]
+id = "monte-carlo"
+title = "Monte Carlo"
+track = "math"
+kind = "drill"
+brief = "Estimate integrals with uniform and importance sampling, show the variance drop, and estimate the area of a shape inside an image by random points."
+skills = ["monte carlo", "importance sampling"]
+
+[[quest]]
+id = "ekf"
+title = "Extended Kalman Filter"
+track = "math"
+kind = "quest"
+brief = "Implement an EKF for a 2D robot with odometry and range bearing measurements to known landmarks, and plot the estimate with covariance ellipses against the truth."
+skills = ["ekf", "state estimation"]
+
+[[quest]]
+id = "pca-whitening"
+title = "Whitening"
+track = "math"
+kind = "drill"
+brief = "Compute PCA through the SVD and the covariance eigendecomposition, show they agree, and whiten image patches so their covariance is the identity."
+skills = ["pca", "whitening"]
+
+[[quest]]
+id = "particle-filter"
+title = "Particle Filter"
+track = "math"
+kind = "quest"
+brief = "Localize a simulated robot on a known map with a particle filter, plot the particle cloud over time, and show recovery after a kidnapping."
+skills = ["particle filter", "resampling"]
+
+# --- Python at scale ---
+
+[[quest]]
+id = "shared-memory-frames"
+title = "Share Frames Between Processes"
+track = "py"
+kind = "drill"
+brief = "Pass camera frames from a capture process to two worker processes through `multiprocessing.shared_memory` without pickling, and measure the throughput gain over a queue."
+skills = ["shared memory", "multiprocessing"]
+
+[[quest]]
+id = "jax-intro"
+title = "JAX"
+track = "py"
+kind = "drill"
+brief = "Rewrite three `pixkit` filters in JAX, `jit` and `vmap` them over a batch, and compare speed with NumPy on CPU and GPU."
+skills = ["jax", "jit"]
+
+[[quest]]
+id = "torch-compile"
+title = "torch.compile"
+track = "py"
+kind = "drill"
+brief = "Compile a preprocessing and inference function with `torch.compile`, measure the first call and steady state, and find a graph break and remove it."
+skills = ["torch.compile", "graph breaks"]
+
+[[quest]]
+id = "custom-autograd"
+title = "A Custom Autograd Function"
+track = "py"
+kind = "drill"
+brief = "Write a `torch.autograd.Function` for a soft histogram with a hand written backward, and pass `gradcheck`."
+skills = ["autograd", "custom ops"]
+
+[[quest]]
+id = "kornia-pipeline"
+title = "Differentiable Augmentation"
+track = "py"
+kind = "quest"
+brief = "Build a GPU augmentation pipeline with Kornia that transforms images, masks and boxes together, and backpropagate through a differentiable warp to recover a known rotation."
+skills = ["kornia", "differentiable vision"]
+
+[[quest]]
+id = "hypothesis-tests"
+title = "Property Based Tests"
+track = "py"
+kind = "drill"
+brief = "Test `pixkit` invariants with Hypothesis: warp then inverse warp, color conversions round trip, and filters preserving constant images."
+skills = ["property-based testing"]
+
+[[quest]]
+id = "memory-profile"
+title = "Find the Leak"
+track = "py"
+kind = "drill"
+brief = "Find and fix a memory leak in a long running Python video loop with a memory profiler, and show a flat memory plot over an hour."
+skills = ["memory profiling", "leaks"]
+
+[[quest]]
+id = "dask-stacks"
+title = "Stacks Bigger Than RAM"
+track = "py"
+kind = "quest"
+brief = "Process a 50 GB microscopy or satellite image stack with Dask arrays, chunked by tile, with overlap for filtering, and write the result to Zarr."
+skills = ["dask", "chunked arrays"]
+
+[[quest]]
+id = "napari-viewer"
+title = "Look at N Dimensions"
+track = "py"
+kind = "quest"
+brief = "Inspect a 3D or time lapse image stack in napari, add points and label layers, and write a small plugin that runs a `pixkit` filter on the current layer."
+skills = ["napari", "nd images"]
+
+[[quest]]
+id = "julia-port"
+title = "Julia for Comparison"
+track = "py"
+kind = "drill"
+brief = "Port one `pixkit` filter to Julia, benchmark it against your NumPy and Numba versions, and note where Julia's loops change how you write the code."
+skills = ["julia", "performance"]
+
+[[quest]]
+id = "perf-regression"
+title = "Speed Is a Test"
+track = "py"
+kind = "drill"
+brief = "Add benchmark tests to `pixkit` CI that fail when a function gets more than 20 percent slower than the stored baseline."
+skills = ["benchmark tests", "ci"]
+
+[[quest]]
+id = "array-api"
+title = "One Code, Three Backends"
+track = "py"
+kind = "quest"
+brief = "Make five `pixkit` functions work unchanged on NumPy, CuPy and PyTorch arrays through the array API standard, tested on all three."
+skills = ["array api", "portability"]
+
+[[quest]]
+id = "rerun-logging"
+title = "Log Everything You See"
+track = "py"
+kind = "drill"
+brief = "Log images, points, boxes and camera poses from a running pipeline to a visual logging tool such as Rerun, and replay a recorded session."
+skills = ["visual logging", "debugging"]
+
+[[quest]]
+id = "asyncio-streams"
+title = "Many Streams"
+track = "py"
+kind = "quest"
+brief = "Read four video streams concurrently with `asyncio` or threads, process them in a shared worker pool, and keep each stream's latency bounded."
+skills = ["concurrency", "video streams"]
+
+# --- Native performance ---
+
+[[quest]]
+id = "simd-gaussian"
+title = "A SIMD Gaussian"
+track = "native"
+kind = "quest"
+brief = "Write a separable Gaussian blur in `pixcore` with SIMD intrinsics on uint8 and float, handle borders and unaligned rows, and beat your scalar version by at least 4x."
+skills = ["simd", "separable filters"]
+
+[[quest]]
+id = "cache-tiling"
+title = "Mind the Cache"
+track = "native"
+kind = "drill"
+brief = "Implement image transpose naively and with cache tiles, measure cache misses with `perf` or a similar tool, and plot time against tile size."
+skills = ["cache", "tiling"]
+
+[[quest]]
+id = "opencv-from-source"
+title = "Build OpenCV Yourself"
+track = "native"
+kind = "drill"
+brief = "Build OpenCV from source with the contrib modules and only the features you need, and compare binary size and startup time with a packaged build."
+skills = ["opencv", "builds"]
+
+[[quest]]
+id = "ceres-intro"
+title = "Ceres Solver"
+track = "native"
+kind = "quest"
+brief = "Fit a curve and then refine a homography with Ceres using automatic derivatives and a robust loss, and compare with your LM implementation."
+skills = ["ceres", "nonlinear optimization"]
+
+[[quest]]
+id = "pixcore-wheel"
+title = "Ship pixcore to Python"
+track = "native"
+kind = "quest"
+brief = "Package `pixcore` as a Python wheel with scikit-build-core, build wheels for two platforms in CI, and import it in a clean environment."
+skills = ["packaging", "scikit-build"]
+
+[[quest]]
+id = "spsc-ring"
+title = "A Lock Free Frame Queue"
+track = "native"
+kind = "quest"
+brief = "Implement a single producer single consumer ring buffer for frames with atomics, test it under a thread sanitizer, and compare latency with a mutex queue."
+skills = ["lock-free", "atomics"]
+
+[[quest]]
+id = "png-decoder"
+title = "Decode PNG"
+track = "native"
+kind = "quest"
+brief = "Write a PNG decoder in `pixcore` for 8 and 16 bit color types with filters and interlacing, using zlib for inflate, and compare against a library on the PNG test suite."
+skills = ["png", "decoders"]
+
+[[quest]]
+id = "fuzz-decoders"
+title = "Fuzz Your Decoders"
+track = "native"
+kind = "quest"
+brief = "Fuzz your PPM and PNG decoders with libFuzzer or AFL++ under sanitizers, fix every crash, and keep the crashing inputs as regression tests."
+skills = ["fuzzing", "robustness"]
+
+[[quest]]
+id = "rust-camera-app"
+title = "A Rust Camera App"
+track = "native"
+kind = "quest"
+brief = "Build a Rust app that captures webcam frames, runs your Rust filters and displays them in a window at full frame rate, with stage timings."
+skills = ["rust", "real time"]
+
+[[quest]]
+id = "pixcore-rs"
+title = "pixcore-rs"
+track = "native"
+kind = "quest"
+brief = "Start `pixcore-rs`, the Rust edition of your library: a generic image type over pixel traits, views with strides, safe parallel iteration, and tests against the C++ outputs."
+skills = ["rust", "traits"]
+
+[[quest]]
+id = "frame-pool"
+title = "No Allocations in the Hot Loop"
+track = "native"
+kind = "quest"
+brief = "Add a frame pool allocator to the `pixcore` pipeline, show with a heap profiler that the steady state allocates nothing, and measure the latency jitter drop."
+skills = ["allocators", "latency"]
+
+[[quest]]
+id = "cross-compile"
+title = "Cross Compile for ARM"
+track = "native"
+kind = "quest"
+brief = "Cross compile `pixcore` and its demo for a 64 bit ARM board with a CMake toolchain file, run it on the board, and compare speed with your desktop."
+skills = ["cross-compilation", "arm"]
+
+[[quest]]
+id = "flame-graphs"
+title = "Flame Graphs"
+track = "native"
+kind = "drill"
+brief = "Profile the `pixcore` pipeline with a sampling profiler, render a flame graph, and fix the widest frame."
+skills = ["profiling", "flame graphs"]
+
+[[quest]]
+id = "opencv-tapi"
+title = "OpenCV on the GPU"
+track = "native"
+kind = "drill"
+brief = "Run the same pipeline with `cv::Mat`, `cv::UMat` through OpenCL and the `cv::cuda` module if available, and tabulate where each wins."
+skills = ["opencv t-api", "gpu"]
+
+[[quest]]
+id = "c-api"
+title = "A Stable C API"
+track = "native"
+kind = "quest"
+brief = "Give `pixcore` a C API with opaque handles and error codes, and call it from Python with `ctypes` and from Rust with bindgen."
+skills = ["c api", "ffi"]
+
+[[quest]]
+id = "rust-simd"
+title = "SIMD in Rust"
+track = "native"
+kind = "drill"
+brief = "Vectorize a Rust brightness and blend kernel with portable SIMD or a crate like `wide`, and compare with the C++ intrinsics version."
+skills = ["rust", "simd"]
+
+# --- GPU memory and parallel patterns ---
+
+[[quest]]
+id = "shared-tiling"
+title = "Tiled Convolution"
+track = "gpu"
+kind = "quest"
+brief = "Rewrite your GPU blur with shared memory tiles and halos, compare global memory traffic and throughput with the naive kernel, and explain the halo cost."
+skills = ["shared memory", "tiling"]
+
+[[quest]]
+id = "coalescing"
+title = "Coalesced Access"
+track = "gpu"
+kind = "drill"
+brief = "Write a kernel that reads an image row wise and one that reads it column wise, profile memory throughput, and fix the slow one with a transpose through shared memory."
+skills = ["memory coalescing"]
+
+[[quest]]
+id = "constant-memory"
+title = "Constant Memory"
+track = "gpu"
+kind = "drill"
+brief = "Put convolution weights in constant memory, compare with global memory and with template unrolled weights, and explain the broadcast behavior."
+skills = ["constant memory"]
+
+[[quest]]
+id = "separable-gpu"
+title = "Separable on the GPU"
+track = "gpu"
+kind = "quest"
+brief = "Implement separable Gaussian blur as two kernels with coalesced reads, add it to `cukern`, your GPU kernel collection, and reach a throughput you can justify from bandwidth."
+skills = ["separable filters", "bandwidth"]
+
+[[quest]]
+id = "reduction"
+title = "Parallel Reduction"
+track = "gpu"
+kind = "quest"
+brief = "Implement sum, min and max reductions over an image with shared memory and warp shuffles, and compare each version's bandwidth to the device peak."
+skills = ["reduction", "warp shuffles"]
+
+[[quest]]
+id = "histogram-atomics"
+title = "Histograms on the GPU"
+track = "gpu"
+kind = "quest"
+brief = "Compute a 256 bin histogram with global atomics, shared memory privatization and warp aggregation, and explain the speedup on dark and on uniform images."
+skills = ["atomics", "privatization"]
+
+[[quest]]
+id = "prefix-scan"
+title = "Prefix Scan"
+track = "gpu"
+kind = "quest"
+brief = "Implement a work efficient scan and use it for stream compaction of keypoints that pass a threshold, verified against the CPU."
+skills = ["scan", "stream compaction"]
+
+[[quest]]
+id = "streams-overlap"
+title = "Overlap Copy and Compute"
+track = "gpu"
+kind = "drill"
+brief = "Process a video with CUDA streams so uploads, kernels and downloads of different frames overlap, and show it on a profiler timeline."
+skills = ["cuda streams", "concurrency"]
+
+[[quest]]
+id = "nsight-systems"
+title = "The Timeline"
+track = "gpu"
+kind = "drill"
+brief = "Profile a whole capture to inference pipeline with Nsight Systems, find the biggest idle gap on the GPU, and close it."
+skills = ["nsight systems", "profiling"]
+
+[[quest]]
+id = "roofline"
+title = "Roofline"
+track = "gpu"
+kind = "quest"
+brief = "Measure the arithmetic intensity and achieved throughput of three kernels with Nsight Compute, plot them on a roofline for your GPU, and name each one's limiter."
+skills = ["roofline", "nsight compute"]
+
+[[quest]]
+id = "triton-fused"
+title = "Triton"
+track = "gpu"
+kind = "quest"
+brief = "Write a Triton kernel that fuses normalization, a color conversion and a clamp, and compare it with the PyTorch eager sequence and with `torch.compile`."
+skills = ["triton", "kernel fusion"]
+
+[[quest]]
+id = "sgemm-tiled"
+title = "Matrix Multiply"
+track = "gpu"
+kind = "quest"
+brief = "Write a tiled SGEMM in CUDA, improve it step by step with register tiling and vectorized loads, and chart each step against cuBLAS."
+skills = ["gemm", "register tiling"]
+
+[[quest]]
+id = "texture-sampling"
+title = "Texture Hardware"
+track = "gpu"
+kind = "quest"
+brief = "Implement image remap with texture objects and hardware bilinear filtering, and compare accuracy and speed with your manual interpolation."
+skills = ["texture memory", "interpolation"]
+
+[[quest]]
+id = "gpu-undistort"
+title = "Undistort on the GPU"
+track = "gpu"
+kind = "quest"
+brief = "Undistort and rectify a live camera stream on the GPU with precomputed maps, keeping frames on the device between stages."
+skills = ["remapping", "zero copy"]
+
+# --- Edge aware and restoration filters ---
+
+[[quest]]
+id = "nl-means"
+title = "Non Local Means"
+track = "image"
+kind = "quest"
+brief = "Implement non local means denoising with a patch search window, speed it up with integral images, and compare PSNR and SSIM against Gaussian and bilateral filters."
+skills = ["non-local means", "denoising"]
+
+[[quest]]
+id = "guided-filter"
+title = "Guided Filter"
+track = "image"
+kind = "quest"
+brief = "Implement the guided filter in constant time per pixel with box filters, and use it for edge aware smoothing and to refine a coarse matting mask."
+skills = ["guided filter", "edge-aware filtering"]
+
+[[quest]]
+id = "perona-malik"
+title = "Anisotropic Diffusion"
+track = "image"
+kind = "drill"
+brief = "Implement Perona Malik diffusion with both conductance functions, and show how iterations and the edge threshold trade noise for detail."
+skills = ["anisotropic diffusion", "pde"]
+
+[[quest]]
+id = "tv-denoise"
+title = "Total Variation"
+track = "image"
+kind = "quest"
+brief = "Implement total variation denoising with a primal dual algorithm, and show the staircasing on smooth gradients that TV is known for."
+skills = ["total variation", "primal-dual"]
+
+[[quest]]
+id = "haar-wavelets"
+title = "Wavelets"
+track = "image"
+kind = "drill"
+brief = "Implement a multi level Haar wavelet transform and its inverse, denoise by soft thresholding the detail bands, and compare with Gaussian blur at equal PSNR."
+skills = ["wavelets", "thresholding"]
+
+[[quest]]
+id = "dct-energy"
+title = "The DCT"
+track = "image"
+kind = "drill"
+brief = "Implement the 8x8 DCT, show energy compaction on photo blocks, and reconstruct blocks from the 1, 4 and 16 largest coefficients."
+skills = ["dct", "energy compaction"]
+
+[[quest]]
+id = "jpeg-encoder"
+title = "A JPEG Encoder"
+track = "image"
+kind = "dungeon"
+brief = "Write a baseline JPEG encoder in `pixkit`: color conversion, chroma subsampling, DCT, quantization with a quality factor, zigzag, run length and Huffman coding, producing files that standard viewers open."
+skills = ["jpeg", "entropy coding"]
+
+[[quest]]
+id = "ssim"
+title = "SSIM"
+track = "image"
+kind = "drill"
+brief = "Implement SSIM with a Gaussian window, verify it against a reference implementation, and find distortions where PSNR and SSIM rank images oppositely."
+skills = ["ssim", "image quality"]
+
+[[quest]]
+id = "color-science"
+title = "Lab and Delta E"
+track = "image"
+kind = "drill"
+brief = "Implement conversions through CIE XYZ to Lab, the CIEDE2000 color difference, and show pairs with equal RGB distance but very different perceived difference."
+skills = ["color science", "cielab"]
+
+[[quest]]
+id = "color-correction"
+title = "Color Correct a Camera"
+track = "image"
+kind = "quest"
+brief = "Photograph a color checker chart, fit a 3x3 color correction matrix by least squares in linear light, and report Delta E before and after."
+skills = ["color correction", "calibration"]
+
+[[quest]]
+id = "seam-carving"
+title = "Seam Carving"
+track = "image"
+kind = "quest"
+brief = "Implement content aware resizing with dynamic programming over an energy map, removing and inserting seams, with a protection mask."
+skills = ["seam carving", "dynamic programming"]
+
+[[quest]]
+id = "poisson-editing"
+title = "Poisson Image Editing"
+track = "image"
+kind = "quest"
+brief = "Implement seamless cloning by solving the Poisson equation with a sparse solver, and compare with naive pasting and with OpenCV's `seamlessClone`."
+skills = ["poisson editing", "gradient domain"]
+
+[[quest]]
+id = "exemplar-inpainting"
+title = "Fill the Hole"
+track = "image"
+kind = "quest"
+brief = "Implement exemplar based inpainting with priority ordering, remove an object from three photos, and compare with diffusion based inpainting from OpenCV."
+skills = ["inpainting", "patch synthesis"]
+
+[[quest]]
+id = "gabor-bank"
+title = "Gabor Filters"
+track = "image"
+kind = "quest"
+brief = "Build a bank of Gabor filters at several scales and orientations, and segment a texture mosaic by clustering the filter responses."
+skills = ["gabor filters", "texture"]
+
+[[quest]]
+id = "lbp"
+title = "Local Binary Patterns"
+track = "image"
+kind = "quest"
+brief = "Implement uniform rotation invariant LBP histograms and classify a texture dataset with them and a nearest neighbor classifier."
+skills = ["lbp", "texture classification"]
+
+[[quest]]
+id = "slic"
+title = "Superpixels"
+track = "image"
+kind = "quest"
+brief = "Implement SLIC superpixels, show the effect of compactness, and measure boundary recall against human segmentations."
+skills = ["slic", "superpixels"]
+
+[[quest]]
+id = "felzenszwalb"
+title = "Graph Based Segmentation"
+track = "image"
+kind = "quest"
+brief = "Implement Felzenszwalb and Huttenlocher segmentation with a union find over sorted edges, and compare its regions with SLIC."
+skills = ["graph segmentation", "minimum spanning tree"]
+
+[[quest]]
+id = "blur-detect"
+title = "Is It Sharp"
+track = "image"
+kind = "drill"
+brief = "Score image sharpness with the variance of the Laplacian and with spectral energy, and use it to drop blurry frames from a video."
+skills = ["focus measure", "quality"]
+
+# --- Computational photography ---
+
+[[quest]]
+id = "raw-anatomy"
+title = "Anatomy of a Raw File"
+track = "comp"
+kind = "drill"
+brief = "Read a raw or DNG file with rawpy, show the Bayer mosaic, black and white levels and the camera matrices from its metadata."
+skills = ["raw images", "bayer pattern"]
+
+[[quest]]
+id = "rawlab-pipeline"
+title = "rawlab, Part 1"
+track = "comp"
+kind = "quest"
+brief = "Start `rawlab`, your raw processing pipeline: black level, white balance, bilinear demosaicing, the camera to sRGB matrix and gamma, producing an image close to the camera's own JPEG."
+skills = ["isp", "raw pipeline"]
+
+[[quest]]
+id = "demosaic-algos"
+title = "Demosaicing"
+track = "comp"
+kind = "quest"
+brief = "Implement Malvar He Cutler demosaicing next to bilinear, crop zipper and false color artifacts from both, and measure CPSNR on a standard image set mosaicked in code."
+skills = ["demosaicing", "interpolation"]
+
+[[quest]]
+id = "hdr-merge"
+title = "Merge an Exposure Stack"
+track = "comp"
+kind = "quest"
+brief = "Recover the camera response curve with the Debevec and Malik method from a bracketed stack you shot, and merge a radiance map."
+skills = ["hdr", "response curve"]
+
+[[quest]]
+id = "tone-mapping"
+title = "Tone Mapping"
+track = "comp"
+kind = "quest"
+brief = "Tone map your radiance map with a global Reinhard operator and a bilateral base and detail operator, and compare halos and contrast."
+skills = ["tone mapping"]
+
+[[quest]]
+id = "exposure-fusion"
+title = "Exposure Fusion"
+track = "comp"
+kind = "drill"
+brief = "Fuse the bracketed stack directly with Mertens exposure fusion using your Laplacian pyramids, and compare with the tone mapped HDR."
+skills = ["exposure fusion", "pyramids"]
+
+[[quest]]
+id = "wiener-deconv"
+title = "Wiener Deconvolution"
+track = "comp"
+kind = "drill"
+brief = "Blur an image with a known kernel and noise, restore it with inverse filtering and Wiener deconvolution, and plot error against the noise level."
+skills = ["deconvolution", "wiener filter"]
+
+[[quest]]
+id = "richardson-lucy"
+title = "Richardson Lucy"
+track = "comp"
+kind = "quest"
+brief = "Implement Richardson Lucy deconvolution, show its ringing and noise amplification over iterations, and add a total variation term to tame it."
+skills = ["richardson-lucy", "regularization"]
+
+[[quest]]
+id = "focus-stacking"
+title = "Focus Stacking"
+track = "comp"
+kind = "quest"
+brief = "Shoot a macro focus bracket, align the frames, and merge them by local sharpness into an all in focus image without halos."
+skills = ["focus stacking", "alignment"]
+
+[[quest]]
+id = "flat-field"
+title = "Flat Fielding"
+track = "comp"
+kind = "drill"
+brief = "Capture dark frames and flat frames with your camera, correct vignetting and fixed pattern noise, and show the corrected uniformity."
+skills = ["flat field", "vignetting"]
+
+[[quest]]
+id = "photon-transfer"
+title = "Photon Transfer"
+track = "comp"
+kind = "quest"
+brief = "Measure your sensor's gain in electrons per digital number and read noise from pairs of flat frames at many exposures, and plot the photon transfer curve."
+skills = ["sensor characterization", "noise"]
+
+[[quest]]
+id = "mtf-slanted-edge"
+title = "Measure Sharpness"
+track = "comp"
+kind = "quest"
+brief = "Measure your lens's MTF with the slanted edge method on a printed target, at the center and the corner, and compare two apertures."
+skills = ["mtf", "optics"]
+
+# --- Features in depth ---
+
+[[quest]]
+id = "sift-scratch"
+title = "SIFT, Part 1"
+track = "feat"
+kind = "dungeon"
+brief = "Implement SIFT detection in `pixkit`: the DoG pyramid, extrema in scale space, subpixel refinement, contrast and edge rejection, and keypoints that match OpenCV's on most of a test set."
+skills = ["scale space", "keypoint detection"]
+
+[[quest]]
+id = "sift-descriptor"
+title = "SIFT, Part 2"
+track = "feat"
+kind = "quest"
+brief = "Add orientation assignment and the 128 dimensional descriptor with trilinear binning to your SIFT, and match it against OpenCV's descriptors on rotated and scaled pairs."
+skills = ["descriptors", "orientation"]
+
+[[quest]]
+id = "orb-scratch"
+title = "ORB From Scratch"
+track = "feat"
+kind = "quest"
+brief = "Implement oriented FAST with the intensity centroid and rotated BRIEF with learned pairs, and compare repeatability and matching score with OpenCV's ORB."
+skills = ["orb", "binary features"]
+
+[[quest]]
+id = "homography-ransac"
+title = "Robust Homography"
+track = "feat"
+kind = "quest"
+brief = "Estimate homographies with RANSAC around your normalized DLT, refine on inliers with Levenberg Marquardt, and report inlier ratio and error on real pairs."
+skills = ["ransac", "homography"]
+
+[[quest]]
+id = "stitch-two"
+title = "stitch, Part 1"
+track = "feat"
+kind = "quest"
+brief = "Start `stitch`, your panorama tool: match two overlapping photos, estimate the homography, warp into a common canvas and feather the seam."
+skills = ["panorama", "warping"]
+
+[[quest]]
+id = "stitch-pano"
+title = "stitch, Part 2"
+track = "feat"
+kind = "dungeon"
+brief = "Grow `stitch` into a multi image panorama tool: pick a reference, cylindrical or spherical projection, gain compensation and multi band blending, and stitch a 360 degree set you shot."
+skills = ["panorama stitching", "blending"]
+
+[[quest]]
+id = "hpatches-eval"
+title = "Evaluate Descriptors"
+track = "feat"
+kind = "quest"
+brief = "Evaluate SIFT, ORB, AKAZE and BRISK on a homography benchmark such as HPatches with mean matching accuracy at several pixel thresholds, and plot the results."
+skills = ["benchmarking", "descriptors"]
+
+[[quest]]
+id = "lsh-binary"
+title = "Hashing Binary Descriptors"
+track = "feat"
+kind = "drill"
+brief = "Implement locality sensitive hashing for binary descriptors, and plot recall against query time compared to brute force."
+skills = ["lsh", "approximate search"]
+
+[[quest]]
+id = "vocab-tree"
+title = "Vocabulary Tree"
+track = "feat"
+kind = "quest"
+brief = "Build a hierarchical k-means vocabulary tree over SIFT descriptors with tf-idf weighting and query a few thousand images in milliseconds."
+skills = ["vocabulary tree", "retrieval"]
+
+[[quest]]
+id = "image-retrieval"
+title = "Find This Building"
+track = "feat"
+kind = "quest"
+brief = "Run retrieval on a landmark benchmark with your vocabulary tree, add spatial verification by homography or affine RANSAC, and report mean average precision before and after."
+skills = ["image retrieval", "spatial verification"]
+
+[[quest]]
+id = "learned-matching"
+title = "Learned Keypoints"
+track = "feat"
+kind = "drill"
+brief = "Run a pretrained learned detector and matcher such as SuperPoint with LightGlue on hard pairs (night, season, viewpoint) and compare inliers with SIFT."
+skills = ["learned features", "matching"]
+
+[[quest]]
+id = "line-segments"
+title = "Line Segments"
+track = "feat"
+kind = "drill"
+brief = "Detect line segments with the LSD algorithm, merge collinear pieces, and find the dominant vanishing directions of an indoor photo."
+skills = ["line detection", "vanishing points"]
+
+[[quest]]
+id = "mser"
+title = "Stable Regions"
+track = "feat"
+kind = "drill"
+brief = "Detect MSER regions in photos of signs, filter them by shape to find text candidates, and draw them."
+skills = ["mser", "region detection"]
+
+[[quest]]
+id = "subpixel-corners"
+title = "Subpixel Accuracy"
+track = "feat"
+kind = "drill"
+brief = "Refine checkerboard corners to subpixel accuracy with the gradient method and with a quadratic fit, and measure error on synthetic boards with known corners."
+skills = ["subpixel refinement", "accuracy"]
+
+[[quest]]
+id = "ransac-variants"
+title = "Better RANSAC"
+track = "feat"
+kind = "drill"
+brief = "Compare plain RANSAC, PROSAC, LO-RANSAC and MAGSAC style scoring through OpenCV's USAC on hard pairs, tabulating time, iterations and accuracy."
+skills = ["ransac variants"]
+
+[[quest]]
+id = "degenerate-cases"
+title = "When RANSAC Lies"
+track = "feat"
+kind = "drill"
+brief = "Construct degenerate cases for homography and fundamental matrix fitting (collinear points, a dominant plane) and show the wrong models RANSAC returns."
+skills = ["degeneracy", "robust estimation"]
+
+[[quest]]
+id = "affine-regions"
+title = "Affine Invariance"
+track = "feat"
+kind = "drill"
+brief = "Normalize keypoint regions with the second moment matrix and show matching improves on a strongly slanted planar scene compared to plain SIFT."
+skills = ["affine adaptation", "invariance"]
+
+[[quest]]
+id = "dense-descriptors"
+title = "Dense Descriptors"
+track = "feat"
+kind = "drill"
+brief = "Compute dense SIFT or DAISY descriptors on a grid, and use them to match pixels between two similar scenes with a nearest neighbor field."
+skills = ["dense descriptors", "correspondence"]
+
+# --- Two views and calibration ---
+
+[[quest]]
+id = "zhang-calib"
+title = "Zhang's Method"
+track = "geom"
+kind = "quest"
+brief = "Implement camera calibration from scratch: homographies of a planar board, the closed form intrinsics, and Levenberg Marquardt refinement with radial distortion, matching OpenCV on your data."
+skills = ["camera calibration", "zhang's method"]
+
+[[quest]]
+id = "calib-uncertainty"
+title = "How Good Is the Calibration"
+track = "geom"
+kind = "drill"
+brief = "Compute parameter standard deviations from the calibration Jacobian, and plot how they shrink with the number and the angles of the views."
+skills = ["uncertainty", "calibration"]
+
+[[quest]]
+id = "fisheye-calib"
+title = "Fisheye Lenses"
+track = "geom"
+kind = "quest"
+brief = "Calibrate a fisheye or wide angle lens with the Kannala Brandt model and the pinhole plus radial model, and show where the pinhole model fails."
+skills = ["fisheye", "camera models"]
+
+[[quest]]
+id = "camera-zoo"
+title = "Camera Model Zoo"
+track = "geom"
+kind = "quest"
+brief = "Implement project and unproject with Jacobians for pinhole, Brown Conrady, Kannala Brandt and double sphere models, with round trip tests over the whole image."
+skills = ["camera models", "jacobians"]
+
+[[quest]]
+id = "eight-point"
+title = "The Eight Point Algorithm"
+track = "geom"
+kind = "quest"
+brief = "Estimate the fundamental matrix with the normalized eight point algorithm, enforce rank two, and draw epipolar lines that pass through the matches."
+skills = ["fundamental matrix", "epipolar geometry"]
+
+[[quest]]
+id = "fundamental-ransac"
+title = "Robust Fundamental"
+track = "geom"
+kind = "drill"
+brief = "Wrap the eight point algorithm in RANSAC with the Sampson error, and compare accuracy against algebraic error on real matches."
+skills = ["ransac", "sampson error"]
+
+[[quest]]
+id = "essential-pose"
+title = "Relative Pose"
+track = "geom"
+kind = "quest"
+brief = "Estimate the essential matrix with the five point solver, decompose it into four poses, pick the right one by cheirality, and compare with `recoverPose`."
+skills = ["essential matrix", "relative pose"]
+
+[[quest]]
+id = "triangulation-methods"
+title = "Triangulation Compared"
+track = "geom"
+kind = "drill"
+brief = "Compare midpoint, linear and optimal triangulation on noisy correspondences, and plot error against the angle between rays."
+skills = ["triangulation", "geometry"]
+
+[[quest]]
+id = "pnp-methods"
+title = "Pose From Points"
+track = "geom"
+kind = "quest"
+brief = "Implement the DLT pose and compare it with P3P and EPnP inside RANSAC from OpenCV on synthetic and real data, measuring rotation and translation error."
+skills = ["pnp", "pose estimation"]
+
+[[quest]]
+id = "homography-decompose"
+title = "Decompose a Homography"
+track = "geom"
+kind = "drill"
+brief = "Decompose a plane induced homography into rotation, translation and plane normal, and pick the physical solution with a second view."
+skills = ["homography decomposition"]
+
+[[quest]]
+id = "gauge-scale"
+title = "Scale Is Lost"
+track = "geom"
+kind = "drill"
+brief = "Show with a synthetic scene that two view reconstruction recovers geometry only up to scale, and fix the scale with one known distance."
+skills = ["gauge freedom", "scale ambiguity"]
+
+[[quest]]
+id = "stereo-rectify"
+title = "Build a Stereo Camera"
+track = "geom"
+kind = "quest"
+brief = "Mount two webcams rigidly, calibrate the pair, rectify them so epipolar lines are horizontal, and verify with a line overlay on live frames."
+skills = ["stereo calibration", "rectification"]
+
+[[quest]]
+id = "sgm-scratch"
+title = "Semi Global Matching"
+track = "geom"
+kind = "dungeon"
+brief = "Implement semi global matching with a census cost, 8 path aggregation, subpixel refinement and left right consistency, and score it on a stereo benchmark."
+skills = ["stereo matching", "sgm"]
+
+[[quest]]
+id = "two-view-recon"
+title = "Two View Reconstruction"
+track = "geom"
+kind = "quest"
+brief = "Reconstruct a sparse colored point cloud from two photos of an object: matches, essential matrix, pose, triangulation and outlier filtering, viewed in 3D."
+skills = ["two-view reconstruction"]
+
+[[quest]]
+id = "tiny-ba"
+title = "A Tiny Bundle Adjustment"
+track = "geom"
+kind = "quest"
+brief = "Refine your two and three view reconstructions with bundle adjustment using SciPy's `least_squares` and a sparse Jacobian pattern, and report the reprojection error drop."
+skills = ["bundle adjustment", "sparse jacobians"]
+
+[[quest]]
+id = "plane-homography"
+title = "Plane Induced Warps"
+track = "geom"
+kind = "drill"
+brief = "Given two calibrated views and a plane, compute the induced homography and warp one view onto the other, showing where off plane points misalign."
+skills = ["plane-induced homography", "parallax"]
+
+[[quest]]
+id = "hand-eye"
+title = "Hand Eye Calibration"
+track = "geom"
+kind = "quest"
+brief = "Solve hand eye calibration (AX = XB) for a camera on a simulated robot arm or a turntable, and compare the closed form solvers in OpenCV with your nonlinear refinement."
+skills = ["hand-eye calibration"]
+
+[[quest]]
+id = "absolute-orientation"
+title = "Align Two Point Sets"
+track = "geom"
+kind = "drill"
+brief = "Implement the Umeyama and Kabsch alignment with and without scale, and test it on point sets with known transforms and noise."
+skills = ["absolute orientation", "procrustes"]
+
+# --- Optical flow and tracking ---
+
+[[quest]]
+id = "lk-scratch"
+title = "Lucas Kanade From Scratch"
+track = "motion"
+kind = "quest"
+brief = "Implement pyramidal Lucas Kanade with iterative refinement and bilinear sampling, and match OpenCV's tracks on a test video within a fraction of a pixel."
+skills = ["lucas-kanade", "pyramids"]
+
+[[quest]]
+id = "horn-schunck"
+title = "Horn Schunck"
+track = "motion"
+kind = "quest"
+brief = "Implement Horn Schunck variational flow with a coarse to fine scheme, and compare endpoint error with Farneback on a benchmark sequence."
+skills = ["variational flow"]
+
+[[quest]]
+id = "flow-eval"
+title = "Score Your Flow"
+track = "motion"
+kind = "drill"
+brief = "Compute average endpoint error and the fraction of outliers on a flow benchmark's training sequences, and show error maps for your methods."
+skills = ["evaluation", "endpoint error"]
+
+[[quest]]
+id = "flow-warping"
+title = "Warp With Flow"
+track = "motion"
+kind = "drill"
+brief = "Backward warp frames with flow, detect occlusions with a forward backward check, and visualize the warping error."
+skills = ["warping", "occlusion"]
+
+[[quest]]
+id = "stabilize"
+title = "Stabilize a Video"
+track = "motion"
+kind = "quest"
+brief = "Stabilize a shaky handheld video by tracking features, estimating per frame similarity transforms, smoothing the trajectory and cropping the result."
+skills = ["stabilization", "trajectory smoothing"]
+
+[[quest]]
+id = "klt-tracker"
+title = "A KLT Tracker"
+track = "motion"
+kind = "quest"
+brief = "Build a KLT feature tracker that replenishes features in empty regions, rejects bad tracks with forward backward error and RANSAC, and runs at frame rate."
+skills = ["klt", "feature tracking"]
+
+[[quest]]
+id = "hungarian"
+title = "The Assignment Problem"
+track = "motion"
+kind = "drill"
+brief = "Implement the Hungarian algorithm, test it against SciPy, and use it to match detections to tracks by IoU cost."
+skills = ["hungarian algorithm", "assignment"]
+
+[[quest]]
+id = "trackr-sort"
+title = "trackr, Part 1"
+track = "motion"
+kind = "quest"
+brief = "Start `trackr`, your multi object tracker: Kalman filtered boxes, Hungarian association on IoU, track birth and death, in the style of SORT, running on detector output."
+skills = ["multi-object tracking", "sort"]
+
+[[quest]]
+id = "mot-metrics"
+title = "Score a Tracker"
+track = "motion"
+kind = "quest"
+brief = "Implement MOTA, IDF1 and HOTA for your tracker from ground truth tracks, and check against a reference toolkit."
+skills = ["tracking metrics"]
+
+[[quest]]
+id = "mosse"
+title = "Correlation Filters"
+track = "motion"
+kind = "quest"
+brief = "Implement a MOSSE correlation filter tracker with online updates and a peak to sidelobe check, and track an object through a video at hundreds of fps."
+skills = ["correlation filters", "fft"]
+
+[[quest]]
+id = "codec-vectors"
+title = "Motion Vectors Inside the Codec"
+track = "motion"
+kind = "drill"
+brief = "Export the motion vectors from an H.264 stream with FFmpeg, draw them on frames, and compare them with your optical flow."
+skills = ["video codecs", "motion vectors"]
+
+[[quest]]
+id = "frame-interp"
+title = "Frame Interpolation"
+track = "motion"
+kind = "quest"
+brief = "Interpolate an in between frame from bidirectional flow with occlusion aware blending, and compare with frame averaging on a fast motion clip."
+skills = ["frame interpolation", "flow"]
+
+[[quest]]
+id = "raft-inference"
+title = "Learned Flow"
+track = "motion"
+kind = "drill"
+brief = "Run a pretrained learned flow network such as RAFT on your sequences, compare endpoint error and speed with your classical methods, and show where it still fails."
+skills = ["learned optical flow"]
+
+[[quest]]
+id = "action-pretrained"
+title = "Recognize Actions"
+track = "motion"
+kind = "drill"
+brief = "Run a pretrained video classification model on your own short clips of actions, and show how predictions change when you shuffle the frames."
+skills = ["action recognition", "temporal reasoning"]
+
+# --- Depth and point clouds ---
+
+[[quest]]
+id = "rgbd-backproject"
+title = "Depth to Points"
+track = "three"
+kind = "drill"
+brief = "Back project an RGB-D frame from a depth camera or a public RGB-D dataset into a colored point cloud with the intrinsics, and view it in 3D."
+skills = ["rgb-d", "back-projection"]
+
+[[quest]]
+id = "ply-io"
+title = "Point Cloud Files"
+track = "three"
+kind = "drill"
+brief = "Write PLY readers and writers for ASCII and binary point clouds with colors and normals, and round trip files with Open3D."
+skills = ["ply", "point cloud io"]
+
+[[quest]]
+id = "normals-pca"
+title = "Surface Normals"
+track = "three"
+kind = "drill"
+brief = "Estimate point normals by PCA over k nearest neighbors, orient them consistently toward the sensor, and color the cloud by normal."
+skills = ["normals", "pca"]
+
+[[quest]]
+id = "voxel-filter"
+title = "Thin the Cloud"
+track = "three"
+kind = "quest"
+brief = "Implement voxel grid downsampling and statistical outlier removal, and compare the result with Open3D on a noisy scan."
+skills = ["downsampling", "outlier removal"]
+
+[[quest]]
+id = "ransac-planes"
+title = "Find the Planes"
+track = "three"
+kind = "quest"
+brief = "Segment the floor, walls and table of an indoor scan by sequential RANSAC plane fitting with normal consistency, and color each plane."
+skills = ["plane segmentation", "ransac"]
+
+[[quest]]
+id = "icp-point"
+title = "ICP, Point to Point"
+track = "three"
+kind = "quest"
+brief = "Implement point to point ICP with a k d tree and your Kabsch alignment, and plot convergence from several initial misalignments."
+skills = ["icp", "registration"]
+
+[[quest]]
+id = "icp-plane"
+title = "ICP, Point to Plane"
+track = "three"
+kind = "quest"
+brief = "Add point to plane ICP with a linearized rotation, compare convergence speed with point to point, and register two real scans."
+skills = ["point-to-plane icp"]
+
+[[quest]]
+id = "depth-mesh"
+title = "Depth to Mesh"
+track = "three"
+kind = "drill"
+brief = "Turn a depth map into a triangle mesh by grid triangulation, drop triangles across depth discontinuities, and export it as OBJ."
+skills = ["meshing", "depth maps"]
+
+[[quest]]
+id = "stereo-cloud"
+title = "Stereo to 3D"
+track = "three"
+kind = "drill"
+brief = "Turn the disparity map from your stereo camera into a colored point cloud in meters, and check one known distance with a tape measure."
+skills = ["stereo", "3d reconstruction"]
+
+[[quest]]
+id = "tsdf-fusion"
+title = "TSDF Fusion"
+track = "three"
+kind = "dungeon"
+brief = "Fuse a sequence of RGB-D frames with known poses into a truncated signed distance volume, extract the surface, and compare with Open3D's integration."
+skills = ["tsdf", "volumetric fusion"]
+
+[[quest]]
+id = "marching-cubes"
+title = "Marching Cubes"
+track = "three"
+kind = "quest"
+brief = "Implement marching cubes over a signed distance grid with the standard case tables, and mesh analytic shapes and your TSDF volume."
+skills = ["marching cubes", "isosurfaces"]
+
+[[quest]]
+id = "mesh-basics"
+title = "Meshes"
+track = "three"
+kind = "quest"
+brief = "Build a half edge mesh structure, compute vertex normals and run Laplacian smoothing, and show the shrinkage it causes."
+skills = ["mesh data structures", "smoothing"]
+
+[[quest]]
+id = "mono-depth"
+title = "Depth From One Image"
+track = "three"
+kind = "drill"
+brief = "Run a pretrained monocular depth model on your photos, align its relative depth to your stereo depth with a scale and shift fit, and map the error."
+skills = ["monocular depth", "scale ambiguity"]
+
+[[quest]]
+id = "chamfer-fscore"
+title = "Score a Reconstruction"
+track = "three"
+kind = "drill"
+brief = "Implement chamfer distance and F-score at a threshold between two point clouds, and use them to compare two of your reconstructions against a reference."
+skills = ["metrics", "chamfer distance"]
+
+# --- Learning discipline ---
+
+[[quest]]
+id = "gradlet-conv"
+title = "gradlet, Part 3"
+track = "ml"
+kind = "quest"
+brief = "Add convolution, pooling and batch normalization with gradients to `gradlet`, and train a small CNN on the digit set with it, checking every layer against PyTorch."
+skills = ["conv backprop", "batch norm"]
+
+[[quest]]
+id = "learning-curves"
+title = "Learning Curves"
+track = "ml"
+kind = "drill"
+brief = "Plot training and validation error against training set size for a small and a large model, and decide for each whether more data or a bigger model helps."
+skills = ["bias-variance", "learning curves"]
+
+[[quest]]
+id = "calibration-ece"
+title = "Calibrated Confidence"
+track = "ml"
+kind = "drill"
+brief = "Measure expected calibration error and draw reliability diagrams for your CIFAR model, then fix it with temperature scaling on the validation set."
+skills = ["calibration", "temperature scaling"]
+
+[[quest]]
+id = "ensembles-tta"
+title = "Ensembles"
+track = "ml"
+kind = "drill"
+brief = "Ensemble five seeds of your CIFAR model and add test time augmentation, plotting accuracy and calibration gains against the cost."
+skills = ["ensembles", "test-time augmentation"]
+
+[[quest]]
+id = "label-noise"
+title = "Noisy Labels"
+track = "ml"
+kind = "drill"
+brief = "Corrupt 20 and 40 percent of training labels, train with cross entropy and with a robust loss, and compare test accuracy."
+skills = ["label noise", "robust losses"]
+
+[[quest]]
+id = "embedding-viz"
+title = "See the Embedding"
+track = "ml"
+kind = "drill"
+brief = "Project your model's penultimate features with t-SNE and UMAP, color them by class and by correctness, and find clusters of errors."
+skills = ["embeddings", "visualization"]
+
+[[quest]]
+id = "metric-learning"
+title = "Metric Learning"
+track = "ml"
+kind = "quest"
+brief = "Train an embedding with triplet or contrastive loss and hard negative mining for retrieval on a product or bird dataset, and report recall at k."
+skills = ["metric learning", "triplet loss"]
+
+[[quest]]
+id = "forge-tracking"
+title = "forge, Part 2"
+track = "ml"
+kind = "quest"
+brief = "Give `forge` experiment tracking: every run stores its config, git commit, seeds, environment and metrics, with a command to diff two runs and a sweep launcher."
+skills = ["experiment tracking", "reproducibility"]
+
+[[quest]]
+id = "corruption-robustness"
+title = "Corrupted Test Sets"
+track = "ml"
+kind = "drill"
+brief = "Evaluate your model on test images with noise, blur, JPEG and fog at five severities, and plot accuracy against severity."
+skills = ["robustness", "distribution shift"]
+
+[[quest]]
+id = "active-learning"
+title = "Active Learning"
+track = "ml"
+kind = "drill"
+brief = "Run an active learning loop that labels the most uncertain images from a pool, and compare accuracy per label against random sampling."
+skills = ["active learning", "uncertainty"]
+
+[[quest]]
+id = "pseudo-labels"
+title = "Pseudo Labels"
+track = "ml"
+kind = "drill"
+brief = "Train with 10 percent of the labels plus confident pseudo labels on the rest, and compare with the labeled only baseline."
+skills = ["semi-supervised learning"]
+
+[[quest]]
+id = "distillation"
+title = "Knowledge Distillation"
+track = "ml"
+kind = "quest"
+brief = "Distill a large pretrained classifier into a small CNN with soft targets, and plot student accuracy against temperature and the loss mix."
+skills = ["distillation", "compression"]
+
+[[quest]]
+id = "seeds-significance"
+title = "Is It Better"
+track = "ml"
+kind = "drill"
+brief = "Run five seeds of two training recipes, compute bootstrap confidence intervals, and decide whether the difference is real."
+skills = ["statistics", "significance"]
+
+[[quest]]
+id = "gradlet-graph"
+title = "Draw the Graph"
+track = "ml"
+kind = "drill"
+brief = "Export `gradlet` computation graphs to Graphviz with shapes and gradients on each node, and use it to find a broadcasting bug you plant."
+skills = ["computation graphs", "debugging"]
+
+# --- Architectures ---
+
+[[quest]]
+id = "resnet-scratch"
+title = "ResNet From Scratch"
+track = "net"
+kind = "quest"
+brief = "Implement ResNet-18 with basic blocks and projection shortcuts, train it on CIFAR-10 to at least 93 percent with `forge`, and log the recipe."
+skills = ["resnet", "residual learning"]
+
+[[quest]]
+id = "skip-ablation"
+title = "Without the Skips"
+track = "net"
+kind = "drill"
+brief = "Train a 30 layer plain network and its residual twin, and plot per layer gradient norms and loss to show why the skips matter."
+skills = ["degradation", "gradient flow"]
+
+[[quest]]
+id = "norm-zoo"
+title = "Normalization Zoo"
+track = "net"
+kind = "drill"
+brief = "Compare batch, layer, group and instance normalization in your network at batch sizes 2, 8 and 64, plotting accuracy and speed."
+skills = ["normalization layers"]
+
+[[quest]]
+id = "imagenette"
+title = "A Real Dataset"
+track = "net"
+kind = "quest"
+brief = "Train a ResNet on Imagenette or a similar ImageNet subset from scratch to a target accuracy, with a data pipeline fast enough to keep the GPU busy."
+skills = ["imagenet training", "input pipelines"]
+
+[[quest]]
+id = "depthwise"
+title = "Depthwise Separable"
+track = "net"
+kind = "drill"
+brief = "Replace convolutions with depthwise separable blocks, compare parameters, FLOPs and measured latency on CPU and GPU, and explain why FLOPs lie."
+skills = ["mobilenet", "efficiency"]
+
+[[quest]]
+id = "squeeze-excite"
+title = "Channel Attention"
+track = "net"
+kind = "drill"
+brief = "Add squeeze and excitation blocks to your ResNet and measure the accuracy gain and the latency cost."
+skills = ["squeeze-and-excitation"]
+
+[[quest]]
+id = "vit-scratch"
+title = "A Vision Transformer"
+track = "net"
+kind = "quest"
+brief = "Implement a ViT with patch embedding, multi head attention, MLP blocks and a class token, and train it on CIFAR with strong augmentation, comparing with your ResNet."
+skills = ["vision transformer", "attention"]
+
+[[quest]]
+id = "attention-maps"
+title = "Where It Looks"
+track = "net"
+kind = "drill"
+brief = "Visualize attention maps and attention rollout of a pretrained ViT for a few images, and compare with Grad-CAM on a CNN."
+skills = ["attention visualization"]
+
+[[quest]]
+id = "pos-embed"
+title = "Positions"
+track = "net"
+kind = "drill"
+brief = "Compare learned, sinusoidal and 2D position embeddings in your ViT, and interpolate them to evaluate at a higher resolution."
+skills = ["position embeddings"]
+
+[[quest]]
+id = "mixup-cutmix"
+title = "Mix It Up"
+track = "net"
+kind = "drill"
+brief = "Add mixup, CutMix and label smoothing to your recipe and measure each one's effect on accuracy and calibration."
+skills = ["regularization", "augmentation"]
+
+[[quest]]
+id = "adamw-vs-sgd"
+title = "Optimizers for Architectures"
+track = "net"
+kind = "drill"
+brief = "Train your ResNet and your ViT with SGD and with AdamW, and show which one each architecture needs and why."
+skills = ["optimizers", "adamw"]
+
+[[quest]]
+id = "ema-weights"
+title = "Weight Averaging"
+track = "net"
+kind = "drill"
+brief = "Keep an exponential moving average of weights during training and compare it with the raw weights and with stochastic weight averaging."
+skills = ["ema", "weight averaging"]
+
+[[quest]]
+id = "unet"
+title = "U-Net"
+track = "net"
+kind = "quest"
+brief = "Implement a U-Net with skip connections and train it to segment a simple synthetic shapes dataset, then a real one, reporting IoU."
+skills = ["u-net", "encoder-decoder"]
+
+[[quest]]
+id = "fpn"
+title = "Feature Pyramids"
+track = "net"
+kind = "quest"
+brief = "Implement a feature pyramid network on top of your ResNet and visualize what each level responds to on images with objects of many sizes."
+skills = ["fpn", "multiscale features"]
+
+[[quest]]
+id = "ddp"
+title = "Many GPUs"
+track = "net"
+kind = "quest"
+brief = "Train with DistributedDataParallel on two or more GPUs (or CPU processes with the gloo backend), and verify the result matches single device training with the same global batch."
+skills = ["distributed training", "ddp"]
+
+[[quest]]
+id = "flax-cnn"
+title = "The Same Net in JAX"
+track = "net"
+kind = "quest"
+brief = "Train your CIFAR CNN in JAX with Flax and Optax, compare speed with PyTorch, and note the differences in handling state and randomness."
+skills = ["jax", "flax"]
+
+[[quest]]
+id = "profile-step"
+title = "Profile a Training Step"
+track = "net"
+kind = "drill"
+brief = "Profile a training step with the PyTorch profiler, find whether you are input, compute or memory bound, and remove the top bottleneck."
+skills = ["profiling", "performance"]
+
+[[quest]]
+id = "modernize-resnet"
+title = "Modernize a ResNet"
+track = "net"
+kind = "quest"
+brief = "Apply three of the design changes from ConvNeXt to your ResNet one at a time (patchify stem, large kernels, inverted bottleneck), and measure each change."
+skills = ["convnext", "ablation"]
+
+# --- Detection and segmentation ---
+
+[[quest]]
+id = "anchors"
+title = "Anchors"
+track = "det"
+kind = "drill"
+brief = "Generate anchors at several scales and ratios per feature level, match them to ground truth by IoU, and plot how many objects get no positive anchor."
+skills = ["anchors", "matching"]
+
+[[quest]]
+id = "box-coding"
+title = "Box Coding"
+track = "det"
+kind = "drill"
+brief = "Implement box delta encoding and decoding with normalization, and test the round trip on random boxes."
+skills = ["box regression", "encoding"]
+
+[[quest]]
+id = "focal-loss"
+title = "Focal Loss"
+track = "det"
+kind = "drill"
+brief = "Implement focal loss, plot it against cross entropy, and train a tiny dense detector with both to show the effect on the easy negatives."
+skills = ["focal loss", "class imbalance"]
+
+[[quest]]
+id = "roi-align"
+title = "RoI Align"
+track = "det"
+kind = "drill"
+brief = "Implement RoIAlign with bilinear sampling, compare with RoIPool on misaligned boxes, and check it against `torchvision.ops.roi_align`."
+skills = ["roi align", "feature sampling"]
+
+[[quest]]
+id = "finetune-detector"
+title = "Fine Tune a Detector"
+track = "det"
+kind = "quest"
+brief = "Fine tune a pretrained Faster R-CNN on your own labeled dataset from `tagger`, and report COCO style mAP with `evalkit` and the ten worst errors."
+skills = ["fine-tuning", "object detection"]
+
+[[quest]]
+id = "grid-detector"
+title = "detlab, Part 1"
+track = "det"
+kind = "dungeon"
+brief = "Start `detlab`, your detection codebase, with a single stage grid detector written from scratch (backbone, head, target assignment, loss, decoding, NMS) trained on Pascal VOC, reporting mAP."
+skills = ["single-stage detection", "detlab"]
+
+[[quest]]
+id = "fcn-seg"
+title = "Semantic Segmentation"
+track = "det"
+kind = "quest"
+brief = "Train a fully convolutional segmentation network on a city scenes or VOC subset, and report per class IoU and mean IoU with `evalkit`."
+skills = ["semantic segmentation", "fcn"]
+
+[[quest]]
+id = "dice-loss"
+title = "Dice Loss"
+track = "det"
+kind = "drill"
+brief = "Compare cross entropy, Dice and their sum for segmenting small structures, and show the effect on recall of thin objects."
+skills = ["dice loss", "imbalance"]
+
+[[quest]]
+id = "crf-refine"
+title = "Sharpen the Masks"
+track = "det"
+kind = "drill"
+brief = "Refine coarse segmentation outputs with a dense CRF or a guided filter, and measure the boundary F-score change."
+skills = ["crf", "boundary refinement"]
+
+[[quest]]
+id = "mask-rcnn"
+title = "Instance Segmentation"
+track = "det"
+kind = "quest"
+brief = "Fine tune a pretrained Mask R-CNN on your own instance masks, and evaluate box and mask mAP separately."
+skills = ["instance segmentation", "mask r-cnn"]
+
+[[quest]]
+id = "panoptic-quality"
+title = "Panoptic Quality"
+track = "det"
+kind = "drill"
+brief = "Implement the panoptic quality metric with segment matching, and compute it for a panoptic model's output on a few labeled images."
+skills = ["panoptic segmentation", "metrics"]
+
+[[quest]]
+id = "keypoint-heatmaps"
+title = "Keypoint Heatmaps"
+track = "det"
+kind = "quest"
+brief = "Train a heatmap regression model for a small keypoint task (corners of a card, joints of a toy figure), with subpixel decoding and PCK evaluation."
+skills = ["keypoint detection", "heatmaps"]
+
+[[quest]]
+id = "human-pose"
+title = "Human Pose"
+track = "det"
+kind = "drill"
+brief = "Run a pretrained 2D human pose model on videos of yourself, smooth the keypoints over time, and count squats or jumping jacks."
+skills = ["pose estimation", "temporal smoothing"]
+
+[[quest]]
+id = "promptable-seg"
+title = "Promptable Segmentation"
+track = "det"
+kind = "drill"
+brief = "Segment objects in your photos with a promptable segmentation model from points and boxes, and measure clicks needed to reach 90 percent IoU."
+skills = ["promptable segmentation"]
+
+[[quest]]
+id = "tradeoff-curve"
+title = "Speed Versus Accuracy"
+track = "det"
+kind = "drill"
+brief = "Benchmark five pretrained detectors on the same validation set and device, and plot mAP against latency with the Pareto front marked."
+skills = ["benchmarking", "trade-offs"]
+
+[[quest]]
+id = "small-objects"
+title = "Small Objects"
+track = "det"
+kind = "quest"
+brief = "Improve detection of small objects in large images with sliced inference and merging of the slices, and report the AP gain on small objects."
+skills = ["tiling", "small objects"]
+
+[[quest]]
+id = "weighted-box-fusion"
+title = "Fuse the Boxes"
+track = "det"
+kind = "drill"
+brief = "Implement weighted box fusion, combine predictions of two detectors and of test time flips, and compare with NMS."
+skills = ["box fusion", "ensembles"]
+
+[[quest]]
+id = "open-vocab-detect"
+title = "Detect Anything Named"
+track = "det"
+kind = "drill"
+brief = "Run an open vocabulary detector with free text queries on your photos, and measure precision at a fixed threshold for ten queries you write."
+skills = ["open-vocabulary detection"]
+
+# --- Generative models ---
+
+[[quest]]
+id = "autoencoder"
+title = "Autoencoder"
+track = "gen"
+kind = "drill"
+brief = "Train a convolutional autoencoder on faces or digits, show reconstructions at several bottleneck sizes, and explain why random latents decode to garbage."
+skills = ["autoencoders"]
+
+[[quest]]
+id = "vae"
+title = "Variational Autoencoder"
+track = "gen"
+kind = "quest"
+brief = "Implement a VAE with the reparameterization trick, plot the ELBO terms, sample new images and interpolate between two in latent space."
+skills = ["vae", "elbo"]
+
+[[quest]]
+id = "beta-vae"
+title = "Disentangle"
+track = "gen"
+kind = "drill"
+brief = "Train beta VAEs with several beta values on a dataset with known factors, and traverse each latent dimension to see which factor it controls."
+skills = ["beta-vae", "disentanglement"]
+
+[[quest]]
+id = "dcgan"
+title = "A GAN"
+track = "gen"
+kind = "quest"
+brief = "Train a DCGAN on a small dataset, track losses and samples per epoch, and document what you changed to make it stable."
+skills = ["gan", "adversarial training"]
+
+[[quest]]
+id = "gan-collapse"
+title = "Mode Collapse"
+track = "gen"
+kind = "drill"
+brief = "Reproduce mode collapse on a mixture of Gaussians in 2D, then fix it with a different loss or a minibatch trick, and plot the covered modes."
+skills = ["mode collapse", "gan training"]
+
+[[quest]]
+id = "fid"
+title = "Measure Fidelity"
+track = "gen"
+kind = "quest"
+brief = "Implement FID and KID from a pretrained feature extractor, and show how sample count biases FID."
+skills = ["fid", "generative evaluation"]
+
+[[quest]]
+id = "ddpm-toy"
+title = "Diffusion, Part 1"
+track = "gen"
+kind = "quest"
+brief = "Implement DDPM training and ancestral sampling on 2D toy data and then on digits, plotting samples along the reverse process."
+skills = ["diffusion models", "ddpm"]
+
+[[quest]]
+id = "noise-schedules"
+title = "Noise Schedules"
+track = "gen"
+kind = "drill"
+brief = "Plot the signal to noise ratio over time for linear and cosine schedules, show noised images at each step, and train with both."
+skills = ["noise schedules", "snr"]
+
+[[quest]]
+id = "ddim"
+title = "Fewer Steps"
+track = "gen"
+kind = "quest"
+brief = "Add DDIM sampling to your diffusion model, and plot FID against the number of steps for DDPM and DDIM."
+skills = ["ddim", "sampling"]
+
+[[quest]]
+id = "pixelcnn"
+title = "Autoregressive Pixels"
+track = "gen"
+kind = "quest"
+brief = "Implement a small PixelCNN with masked convolutions, train it on binarized digits, and report bits per dimension."
+skills = ["autoregressive models", "masked convolution"]
+
+[[quest]]
+id = "srcnn"
+title = "Super Resolution"
+track = "gen"
+kind = "drill"
+brief = "Train a small super resolution network on bicubic downsampled patches, and compare PSNR and visual sharpness with bicubic upscaling."
+skills = ["super-resolution"]
+
+[[quest]]
+id = "pretrained-diffusion"
+title = "A Pretrained Generator"
+track = "gen"
+kind = "drill"
+brief = "Run an open latent diffusion model locally, sweep seeds, steps and guidance scale, and save each image with its full parameters embedded."
+skills = ["text-to-image", "guidance"]
+
+[[quest]]
+id = "provenance"
+title = "Where Did This Image Come From"
+track = "gen"
+kind = "drill"
+brief = "Read content credentials from images that carry them, embed and detect an invisible watermark in your own generated images, and test its survival under JPEG and crops."
+skills = ["provenance", "watermarking"]
+
+# --- Vision and language ---
+
+[[quest]]
+id = "clip-zero-shot"
+title = "Zero Shot"
+track = "vlm"
+kind = "drill"
+brief = "Classify a labeled image set with a pretrained CLIP model and class name prompts, then with prompt ensembles, and compare with a supervised baseline."
+skills = ["clip", "zero-shot classification"]
+
+[[quest]]
+id = "seeker-search"
+title = "seeker, Part 1"
+track = "vlm"
+kind = "quest"
+brief = "Start `seeker`, a text to image search engine over your own photos with CLIP embeddings in a vector index, with a query interface and recall measured on queries you wrote."
+skills = ["image search", "embeddings"]
+
+[[quest]]
+id = "tokenizers"
+title = "Tokens"
+track = "vlm"
+kind = "drill"
+brief = "Tokenize captions with a BPE tokenizer, count tokens per caption, and explain why rare words fragment and how that hurts text conditioning."
+skills = ["tokenization"]
+
+[[quest]]
+id = "captioning-classic"
+title = "Captioning"
+track = "vlm"
+kind = "quest"
+brief = "Train a CNN encoder with an LSTM or small transformer decoder to caption images on a small captions dataset, with beam search decoding."
+skills = ["image captioning", "sequence models"]
+
+[[quest]]
+id = "caption-metrics"
+title = "Score a Caption"
+track = "vlm"
+kind = "drill"
+brief = "Implement BLEU and CIDEr, compute CLIPScore, and find captions that score well on one and badly on another."
+skills = ["captioning metrics"]
+
+[[quest]]
+id = "vqa-local"
+title = "Ask an Image"
+track = "vlm"
+kind = "drill"
+brief = "Run an open vision language model locally on your photos, write 50 questions with answers, and measure exact match and its failure types."
+skills = ["vqa", "vision-language models"]
+
+[[quest]]
+id = "prompt-sensitivity"
+title = "Prompt Sensitivity"
+track = "vlm"
+kind = "drill"
+brief = "Measure zero shot accuracy across ten prompt templates and three orderings of class names, and report the spread."
+skills = ["prompting", "robustness"]
+
+[[quest]]
+id = "linear-probe"
+title = "Linear Probes"
+track = "vlm"
+kind = "drill"
+brief = "Compare zero shot, a linear probe on frozen CLIP features and full fine tuning on a small labeled set, plotting accuracy against labels per class."
+skills = ["linear probing", "transfer"]
+
+[[quest]]
+id = "ocr-tesseract"
+title = "Classic OCR"
+track = "vlm"
+kind = "drill"
+brief = "Run Tesseract on scans and phone photos, add your own binarization and deskewing, and measure character error rate before and after."
+skills = ["ocr", "preprocessing"]
+
+[[quest]]
+id = "modality-gap"
+title = "The Modality Gap"
+track = "vlm"
+kind = "drill"
+brief = "Plot image and text embeddings of CLIP together, measure the gap between the two clouds, and test whether centering changes retrieval."
+skills = ["embedding geometry", "contrastive learning"]
+
+# --- Data and evaluation ---
+
+[[quest]]
+id = "coco-map"
+title = "COCO mAP From Scratch"
+track = "data"
+kind = "quest"
+brief = "Implement COCO style mAP over IoU thresholds 0.5 to 0.95 with area ranges in `evalkit`, matching pycocotools within 0.1 points on a real set of predictions."
+skills = ["map", "coco evaluation"]
+
+[[quest]]
+id = "mask-encoding"
+title = "Mask Encodings"
+track = "data"
+kind = "drill"
+brief = "Implement run length encoding and polygon to mask conversion for COCO masks, and test the round trip on real annotations."
+skills = ["rle", "masks"]
+
+[[quest]]
+id = "tagger-polygons"
+title = "tagger, Part 2"
+track = "data"
+kind = "quest"
+brief = "Add polygons, brush masks, keypoints, keyboard shortcuts and a review mode to `tagger`, exporting to COCO."
+skills = ["annotation tool", "masks"]
+
+[[quest]]
+id = "augment-lib"
+title = "Augment Everything Together"
+track = "data"
+kind = "drill"
+brief = "Build an augmentation pipeline with an augmentation library that transforms images, boxes, masks and keypoints together, and visually verify 50 samples."
+skills = ["augmentation", "albumentations"]
+
+[[quest]]
+id = "shards"
+title = "Shards"
+track = "data"
+kind = "quest"
+brief = "Pack a dataset into tar shards with a WebDataset style layout in `datakit`, stream it with shuffling buffers, and compare loader throughput with a folder of files."
+skills = ["data loading", "sharding"]
+
+[[quest]]
+id = "data-versioning"
+title = "Version the Data"
+track = "data"
+kind = "drill"
+brief = "Put a dataset under DVC or a similar tool, change some labels, and reproduce the old model from the old data version."
+skills = ["data versioning"]
+
+[[quest]]
+id = "label-errors"
+title = "Find Label Errors"
+track = "data"
+kind = "quest"
+brief = "Find likely label errors in a dataset with out of fold predictions and confident learning, and check the top 50 by hand."
+skills = ["label quality", "confident learning"]
+
+[[quest]]
+id = "agreement"
+title = "Annotator Agreement"
+track = "data"
+kind = "drill"
+brief = "Compute Cohen's kappa for class labels and mean IoU agreement for boxes between two annotators, and turn disagreements into guideline updates."
+skills = ["inter-annotator agreement"]
+
+[[quest]]
+id = "copy-paste"
+title = "Copy Paste Synthesis"
+track = "data"
+kind = "quest"
+brief = "Generate a synthetic detection dataset by pasting segmented objects onto backgrounds with blending and scale jitter, and measure what it adds to real data."
+skills = ["synthetic data", "copy-paste"]
+
+[[quest]]
+id = "group-splits"
+title = "Leak Free Splits"
+track = "data"
+kind = "drill"
+brief = "Split a dataset by group (scene, camera, patient or day) instead of by image, and show the accuracy drop that reveals the earlier leak."
+skills = ["data leakage", "group splits"]
+
+[[quest]]
+id = "slice-eval"
+title = "Slice the Errors"
+track = "data"
+kind = "quest"
+brief = "Evaluate a detector per slice (lighting, object size, occlusion, camera), find its weakest slice, and propose a data fix."
+skills = ["slice-based evaluation", "error analysis"]
+
+[[quest]]
+id = "anonymize"
+title = "Blur Before Sharing"
+track = "data"
+kind = "quest"
+brief = "Detect and blur faces and license plates in a dataset you collected, measure missed detections on a hand checked sample, and document the process."
+skills = ["privacy", "anonymization"]
+
+[[quest]]
+id = "contamination"
+title = "Is the Test in the Train"
+track = "data"
+kind = "drill"
+brief = "Search for near duplicates between a training set and a test set with embeddings, and report how many test images have a twin."
+skills = ["contamination", "deduplication"]
+
+[[quest]]
+id = "bootstrap-map"
+title = "Confidence in mAP"
+track = "data"
+kind = "drill"
+brief = "Compute bootstrap confidence intervals for mAP by resampling images, and decide whether two detectors really differ."
+skills = ["bootstrap", "uncertainty"]
+
+# --- Deployment ---
+
+[[quest]]
+id = "onnx-surgery"
+title = "ONNX Surgery"
+track = "deploy"
+kind = "quest"
+brief = "Inspect an exported detector graph, simplify it, fold constants, replace an unsupported op with an equivalent subgraph, and verify outputs stay equal."
+skills = ["onnx", "graph optimization"]
+
+[[quest]]
+id = "ptq-int8"
+title = "Post Training Quantization"
+track = "deploy"
+kind = "quest"
+brief = "Quantize a classifier to int8 with a calibration set, compare per tensor and per channel quantization, and report accuracy and latency."
+skills = ["quantization", "int8"]
+
+[[quest]]
+id = "qat"
+title = "Quantization Aware Training"
+track = "deploy"
+kind = "quest"
+brief = "Fine tune with fake quantization so the int8 model recovers the accuracy that post training quantization lost."
+skills = ["qat", "fake quantization"]
+
+[[quest]]
+id = "pruning"
+title = "Pruning"
+track = "deploy"
+kind = "drill"
+brief = "Apply unstructured magnitude pruning and structured channel pruning at several ratios, and show that only one of them speeds up a dense runtime."
+skills = ["pruning", "sparsity"]
+
+[[quest]]
+id = "tensorrt-engine"
+title = "An Optimized Engine"
+track = "deploy"
+kind = "quest"
+brief = "Build a TensorRT or OpenVINO engine from your ONNX detector in float16, match its outputs to PyTorch, and report the speedup."
+skills = ["tensorrt", "inference optimization"]
+
+[[quest]]
+id = "model-server"
+title = "A Model Server"
+track = "deploy"
+kind = "quest"
+brief = "Serve two vision models from a model server such as Triton Inference Server with dynamic batching, and plot throughput and tail latency against load."
+skills = ["model serving", "dynamic batching"]
+
+[[quest]]
+id = "android-app"
+title = "An Android Camera App"
+track = "deploy"
+kind = "quest"
+brief = "Build an Android app in Kotlin with CameraX that runs your classifier with LiteRT on live frames and shows the label and the per frame latency."
+skills = ["android", "kotlin"]
+
+[[quest]]
+id = "ios-app"
+title = "An iOS Camera App"
+track = "deploy"
+kind = "quest"
+brief = "Build an iOS app in Swift with AVFoundation that runs your classifier converted with coremltools through the Vision framework on live frames, with latency on screen."
+skills = ["ios", "swift"]
+
+[[quest]]
+id = "tflite-int8"
+title = "Convert for Phones"
+track = "deploy"
+kind = "drill"
+brief = "Convert your model to LiteRT with full integer quantization and to Core ML, and compare outputs and sizes with the original."
+skills = ["model conversion", "mobile"]
+
+[[quest]]
+id = "webgpu-app"
+title = "Vision in the Browser"
+track = "deploy"
+kind = "quest"
+brief = "Build a web page that preprocesses webcam frames on the GPU with WebGPU and runs a detector with ONNX Runtime Web, drawing boxes at a stable frame rate."
+skills = ["webgpu", "javascript"]
+
+[[quest]]
+id = "raspberry-pi"
+title = "A Small Computer"
+track = "deploy"
+kind = "drill"
+brief = "Run a small detector on a Raspberry Pi class board, measure fps and temperature over 30 minutes, and see throttling in the numbers."
+skills = ["edge devices", "thermal limits"]
+
+[[quest]]
+id = "container-gpu"
+title = "Containers With a GPU"
+track = "deploy"
+kind = "drill"
+brief = "Package your inference service in a container with GPU access, pin every version, and start it on a fresh machine with one command."
+skills = ["containers", "gpu"]
+
+[[quest]]
+id = "edgebox"
+title = "edgebox, Part 1"
+track = "deploy"
+kind = "quest"
+brief = "Start `edgebox`, your C++ inference app: one interface over ONNX Runtime, OpenCV DNN and TensorRT backends, a camera input, and a latency report per stage."
+skills = ["inference runtimes", "c++"]
+
+[[quest]]
+id = "preprocess-parity"
+title = "Train Serve Skew"
+track = "deploy"
+kind = "quest"
+brief = "Break your deployed model by changing the resize method and color order in preprocessing, measure the accuracy drop, and add a parity test that would have caught it."
+skills = ["preprocessing", "parity tests"]
+
+[[quest]]
+id = "batch-latency"
+title = "Batching Trade Offs"
+track = "deploy"
+kind = "drill"
+brief = "Measure throughput and latency for batch sizes 1 to 64 on CPU and GPU, and choose a batch size for a 50 millisecond latency budget."
+skills = ["batching", "latency budgets"]
+
+[[quest]]
+id = "model-cards"
+title = "Model Card"
+track = "deploy"
+kind = "drill"
+brief = "Write a model card for your deployed classifier with intended use, data, metrics by slice, limits and the conditions where it must not be used."
+skills = ["documentation", "responsible ai"]
+
+# --- Camera systems ---
+
+[[quest]]
+id = "camrig-calib"
+title = "camrig, Part 2"
+track = "sys"
+kind = "quest"
+brief = "Add a guided calibration mode to `camrig` that shows board coverage over the image, rejects blurry views, runs calibration and stores the result with the session."
+skills = ["calibration workflow", "tooling"]
+
+[[quest]]
+id = "multicam-extrinsics"
+title = "Calibrate a Rig"
+track = "sys"
+kind = "quest"
+brief = "Calibrate the extrinsics of two or three cameras with a shared board, and visualize the camera frustums in 3D."
+skills = ["extrinsic calibration", "multi-camera"]
+
+[[quest]]
+id = "industrial-camera"
+title = "An Industrial Camera"
+track = "sys"
+kind = "drill"
+brief = "Control an industrial camera through GenICam with Aravis or a vendor SDK, or use an emulated GenICam device, setting exposure, gain and triggers from code."
+skills = ["genicam", "machine vision cameras"]
+
+[[quest]]
+id = "gst-inference"
+title = "Inference in GStreamer"
+track = "sys"
+kind = "quest"
+brief = "Build a GStreamer pipeline with a custom Python element that runs a detector on frames and draws boxes, streaming the result over RTSP."
+skills = ["gstreamer", "streaming"]
+
+[[quest]]
+id = "ros2-camera"
+title = "Cameras in ROS 2"
+track = "sys"
+kind = "drill"
+brief = "Publish your webcam with calibration info in ROS 2, rectify it with the image pipeline, and view images and transforms in a visualizer."
+skills = ["ros 2", "camera_info"]
+
+[[quest]]
+id = "hw-decode"
+title = "Hardware Decoding"
+track = "sys"
+kind = "drill"
+brief = "Decode a 4K video with software, with your GPU's hardware decoder and with VAAPI or VideoToolbox, and compare CPU load and frame rate."
+skills = ["hardware video decode"]
+
+[[quest]]
+id = "clocks"
+title = "Which Clock"
+track = "sys"
+kind = "drill"
+brief = "Show the difference between wall clock and monotonic timestamps, sync two machines with NTP or PTP, and measure their residual offset."
+skills = ["clocks", "time synchronization"]
+
+[[quest]]
+id = "depth-align"
+title = "Align Depth to Color"
+track = "sys"
+kind = "drill"
+brief = "Capture from a depth camera or a recorded RGB-D dataset, register depth into the color frame with the extrinsics, and overlay edges to check alignment."
+skills = ["depth cameras", "registration"]
+
+[[quest]]
+id = "imu-camera-log"
+title = "Camera and IMU"
+track = "sys"
+kind = "quest"
+brief = "Record camera frames and IMU samples from a phone with timestamps, estimate the time offset between them from rotation rates, and plot both aligned."
+skills = ["imu", "temporal calibration"]
+
+[[quest]]
+id = "soak-test"
+title = "Run for a Day"
+track = "sys"
+kind = "quest"
+brief = "Run your capture and inference pipeline for 24 hours, logging fps, latency, memory and temperature, and fix anything that drifts."
+skills = ["reliability", "soak testing"]
+
+[[quest]]
+id = "mcap-replay"
+title = "Record and Replay"
+track = "sys"
+kind = "drill"
+brief = "Record multi camera sessions with metadata to MCAP or rosbag, and replay them deterministically through your pipeline at original and at maximum speed."
+skills = ["recording", "replay"]
+
+[[quest]]
+id = "auto-exposure"
+title = "Your Own Auto Exposure"
+track = "sys"
+kind = "quest"
+brief = "Implement an auto exposure loop with manual camera controls that targets a mean brightness, avoids oscillation, and recovers quickly when a light switches on."
+skills = ["auto exposure", "control loops"]
+
+[[quest]]
+id = "lens-choice"
+title = "Pick a Lens"
+track = "sys"
+kind = "drill"
+brief = "Given a target width, distance and the smallest defect to see, compute the needed field of view, focal length, sensor resolution and depth of field, and pick parts from a catalog."
+skills = ["optics design", "requirements"]
+
+[[quest]]
+id = "encode-ladder"
+title = "Encode for Streaming"
+track = "sys"
+kind = "drill"
+brief = "Encode one clip at several bitrates with H.264, H.265 and AV1, plot quality against bitrate with a perceptual metric, and pick settings for a stream."
+skills = ["video encoding", "rate-distortion"]
+
+# --- Applied vision ---
+
+[[quest]]
+id = "doc-scanner"
+title = "A Document Scanner"
+track = "apps"
+kind = "quest"
+brief = "Build a document scanner that finds the page in a phone photo, rectifies it, removes shadows, binarizes it cleanly and exports a multi page PDF."
+skills = ["document scanning", "rectification"]
+
+[[quest]]
+id = "ocr-pipeline"
+title = "Read Your Receipts"
+track = "apps"
+kind = "quest"
+brief = "Build an OCR pipeline with an open text detector and recognizer for your own receipts, extract the date and total, and report field accuracy on 50 receipts."
+skills = ["ocr", "information extraction"]
+
+[[quest]]
+id = "face-align"
+title = "Faces, With Consent"
+track = "apps"
+kind = "quest"
+brief = "Detect faces and landmarks of consenting friends, align them to a canonical template, and write down what you will never do with this data."
+skills = ["face detection", "alignment"]
+
+[[quest]]
+id = "dicom-intro"
+title = "Medical Images"
+track = "apps"
+kind = "drill"
+brief = "Read CT slices from a public DICOM dataset, convert to Hounsfield units, apply lung and bone windows, and rebuild a 3D volume with correct spacing."
+skills = ["dicom", "medical imaging"]
+
+[[quest]]
+id = "xray-classifier"
+title = "An Honest Medical Classifier"
+track = "apps"
+kind = "quest"
+brief = "Train a chest X ray classifier on a public dataset with patient level splits, report AUROC with confidence intervals, and list why it is not a diagnostic tool."
+skills = ["medical imaging", "evaluation"]
+
+[[quest]]
+id = "geotiff"
+title = "Satellite Images"
+track = "apps"
+kind = "drill"
+brief = "Read multispectral satellite tiles with rasterio, compute NDVI, reproject to a common grid, and overlay field boundaries from a vector file."
+skills = ["remote sensing", "geotiff"]
+
+[[quest]]
+id = "land-cover"
+title = "Land Cover"
+track = "apps"
+kind = "quest"
+brief = "Classify land cover patches from a public satellite benchmark with a CNN using all spectral bands, and show which bands matter most."
+skills = ["remote sensing", "multispectral"]
+
+[[quest]]
+id = "anomaly-inspection"
+title = "Find the Defect"
+track = "apps"
+kind = "quest"
+brief = "Detect defects on an industrial inspection benchmark with a pretrained feature memory bank approach, reporting image and pixel AUROC per category."
+skills = ["anomaly detection", "inspection"]
+
+[[quest]]
+id = "plant-count"
+title = "Count Plants From Above"
+track = "apps"
+kind = "quest"
+brief = "Count plants or trees in open drone imagery with a density map or a detector, and report the counting error per image."
+skills = ["counting", "aerial imagery"]
+
+[[quest]]
+id = "ball-tracking"
+title = "Track the Ball"
+track = "apps"
+kind = "quest"
+brief = "Track a ball in your own sports video with background subtraction, a small detector and a Kalman filter, and draw its trajectory."
+skills = ["sports analytics", "tracking"]
+
+[[quest]]
+id = "scene-describer"
+title = "Describe the Room"
+track = "apps"
+kind = "drill"
+brief = "Build a prototype that speaks a short description of a camera view with a local captioning model and text to speech, and test it with a friend with closed eyes."
+skills = ["accessibility", "captioning"]
+
+[[quest]]
+id = "microscopy-cells"
+title = "Count Cells"
+track = "apps"
+kind = "quest"
+brief = "Segment and count nuclei in a public fluorescence microscopy set with classical methods, then a pretrained cell segmentation model, and compare with the labels."
+skills = ["microscopy", "segmentation"]
+
+# --- Rank exam ---
+
+[[quest]]
+id = "c-boss-field-kit"
+title = "BOSS: The Field Kit"
+track = "three"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from C-Rank."
+brief = "Build a toolkit that turns a calibrated walk around a room or an object into a report: a stitched panorama, a two view and an RGB-D reconstruction, detected and segmented objects from your fine tuned models, tracked across the walk, all exported to ONNX and run through `edgebox`, with `evalkit` metrics for every stage."
 skills = ["everything from C-Rank"]
