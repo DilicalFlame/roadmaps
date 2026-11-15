@@ -42,7 +42,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Non-Relational Databases: Documents, Keys, Graphs and Beyond | [roadmaps/nrdb](roadmaps/nrdb) | 889 quests, 13 tracks, 128 assessment questions |
 | Servers, Identity and Security: From Sockets to Zero Trust | [roadmaps/server](roadmaps/server) | 1737 quests, 20 tracks, 200 assessment questions |
 | The Go Programming Language | [roadmaps/go](roadmaps/go) | 897 quests, 14 tracks, 138 assessment questions |
-| Cybersecurity: Attack, Defend, Investigate (in progress, E and D ranks) | [roadmaps/cyber](roadmaps/cyber) | 415 quests, 16 tracks, 46 assessment questions |
+| Cybersecurity: Attack, Defend, Investigate | [roadmaps/cyber](roadmaps/cyber) | 1076 quests, 16 tracks, 142 assessment questions |
 
 ## Quick start
 

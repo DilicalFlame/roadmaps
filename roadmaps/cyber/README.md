@@ -2,13 +2,13 @@
 
 From your first packet capture to a segmented lab range with a domain, a SIEM and a forensic casebook: systems, networks, web, crypto, detection and investigation, each one built, broken and fixed in your own lab.
 
-**Status: in progress.** The E and D ranks are written (415 quests across 14 tracks, 46 assessment questions). The C, B, A, S and N ranks only hold placeholder bosses, so `lint` still reports them, and placement above D has no quests yet.
+All seven ranks are written: 1076 quests across sixteen tracks, with 142 assessment questions. `lint` is clean, and placement at D leaves well over 500 open quests.
 
 | File | What it is |
 |------|------------|
 | [roadmap.toml](roadmap.toml) | rank themes and the sixteen skill tracks |
-| [quests/](quests) | the catalog, one TOML file per rank (E and D written) |
-| [assessment.toml](assessment.toml) | the question bank, two questions per track and gate (E and D) |
+| [quests/](quests) | the catalog, one TOML file per rank (E through N) |
+| [assessment.toml](assessment.toml) | the question bank, two questions per track and gate (E through A) |
 | [CATALOG.md](CATALOG.md) | the whole catalog as a Markdown tasklist (generated) |
 | [latex/](latex) | hand written chapters of the PDF codex |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
@@ -37,16 +37,18 @@ Everything happens in **your own environment**: your VMs, containers, isolated l
 
 ## Tracks
 
-Systems Foundations, Networks and Network Defense, Scripting and Security Tooling, Cryptography and Cryptanalysis, Web Application Security, Secure Development, Identity and Active Directory, Reverse Engineering, Binary Exploitation, Malware Analysis, Detection Engineering and SOC, Forensics and Incident Response, Cloud and Container Security, Threat Modeling, Risk and GRC, Hardware, Embedded and OT, Adversary Emulation and Purple Teaming. Malware Analysis and Adversary Emulation start at C and have no quests yet.
+Systems Foundations, Networks and Network Defense, Scripting and Security Tooling, Cryptography and Cryptanalysis, Web Application Security, Secure Development, Identity and Active Directory, Reverse Engineering, Binary Exploitation, Malware Analysis, Detection Engineering and SOC, Forensics and Incident Response, Cloud and Container Security, Threat Modeling, Risk and GRC, Hardware, Embedded and OT, Adversary Emulation and Purple Teaming. Malware Analysis and Adversary Emulation start at C; networking and some others start where they first make sense.
 
 ## The ranks
 
-| Rank | Theme | Status |
+| Rank | Theme | Quests |
 |------|-------|--------|
-| E | The Lab Awakens | 177 quests |
-| D | Know the Terrain | 238 quests |
-| C | Red and Blue | not written |
-| B | Into the Internals | not written |
-| A | Professional Engagements | not written |
-| S | Forging the Arsenal | not written |
-| N | National Level | not written |
+| E | The Lab Awakens | 177 |
+| D | Know the Terrain | 238 |
+| C | Red and Blue | 208 |
+| B | Into the Internals | 178 |
+| A | Professional Engagements | 161 |
+| S | Forging the Arsenal | 80 |
+| N | National Level | 34 |
+
+At S-Rank you stop using tools and start building them: your own host sensor, NSM engine, fuzzing platform, decompiler, SIEM, forensic framework and emulation platform, each one tested against the attacks and defenses of the earlier ranks. N-Rank is the frontier: coordinated disclosure, research, standards work, upstream contribution and teaching.
