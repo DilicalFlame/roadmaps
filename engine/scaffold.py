@@ -25,7 +25,7 @@ ROADMAP_TOML = '''id = "{id}"
 title = "{title}"
 subtitle = "TODO one line subtitle"
 language = ""
-quest_count = 500
+quest_count = 500        # design target for the 500 rule in stats, never a cap on hunter logs
 
 # PDF colors drawn from the field (its logo or mascot). paper is a very
 # light page tint, accent a darker brand color that reads on it.

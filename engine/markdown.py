@@ -78,7 +78,7 @@ def render_catalog(rm: Roadmap) -> str:
         "",
         f"The complete catalog: **{len(rm.quests)} quests** worth **{rm.total_xp} XP**. "
         f"You do not have to walk all of it: run `python3 system.py assess {rm.id}` and the System "
-        f"hands you the {rm.quest_count} quests that fit your current level.",
+        f"clears what you already know and hands you every quest still ahead of you.",
         "",
         *_rank_table(rm, spans),
         *_track_table(rm),
@@ -110,7 +110,7 @@ def render_log(rm: Roadmap, profile: Profile, sel: Selection) -> str:
         f"# Hunter Log: {rm.title}",
         "",
         f"> **[SYSTEM]** Assessment complete on {profile.created}. "
-        f"{len(sel.cleared)} quests cleared by assessment, {len(sel.issued)} quests issued.",
+        f"{len(sel.cleared)} quests cleared by assessment, {len(sel.issued) + len(sel.done)} quests ahead of you.",
         "> Check a box when you clear a quest, then run "
         f"`python3 system.py status {rm.id}` to see your level.",
         "",
@@ -156,8 +156,8 @@ def render_log(rm: Roadmap, profile: Profile, sel: Selection) -> str:
         out += [
             "## Sealed Gates",
             "",
-            f"> **[SYSTEM]** {sel.sealed} more quests wait beyond this log. Clear what is here, then run "
-            f"`python3 system.py quests {rm.id}` again to refill it. Your checked boxes are kept.",
+            f"> **[SYSTEM]** {sel.sealed} more quests wait beyond this log because it was capped with `--count`. "
+            f"Run `python3 system.py quests {rm.id}` without it to list them all. Your checked boxes are kept.",
             "",
         ]
     out.append(f"<sub>Generated {date.today().isoformat()} by the System.</sub>")
