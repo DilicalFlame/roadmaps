@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import assess, markdown, model
+from . import arsenal, assess, markdown, model
 from .model import KINDS, RANK_BY_CODE, RANKS, CatalogError
 from .progression import (
     Profile,
@@ -23,7 +23,14 @@ from .term import bar, c, window
 
 
 def _log_path(rm, given: str | None) -> Path:
-    return Path(given) if given else rm.hunter_dir / "HUNTER_LOG.md"
+    """The hunter log to use. The default one is first synced with its arsenal copy,
+    so boxes checked in arsenal/hunter/<id>.md count as well."""
+    if given:
+        return Path(given)
+    log = arsenal.default_log(rm)
+    if arsenal.pull_log(rm, log):
+        print(c(f"[SYSTEM] Picked up the newer log from {arsenal.log_copy(rm).relative_to(model.ROOT)}", "dim"))
+    return log
 
 
 def _load_profile(rm, given: str | None) -> Profile:
@@ -103,15 +110,18 @@ def cmd_lint(args) -> int:
     return 1 if bad else 0
 
 
-def _write_log(rm, profile: Profile, log: Path, count: int) -> None:
+def _write_log(rm, profile: Profile, log: Path, count: int = 0) -> None:
     done, _auto = markdown.parse_log(log)
     sel = select(rm, profile, done, count)
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(markdown.render_log(rm, profile, sel), encoding="utf-8")
+    if log == arsenal.default_log(rm):
+        arsenal.push_log(rm, log)
     print(c(f"[SYSTEM] Hunter log written: {log}", "green"))
+    held = f", {sel.sealed} held back by --count" if sel.sealed else ""
     print(
         f"         {len(sel.cleared)} cleared by assessment, {len(sel.done)} completed, "
-        f"{len(sel.issued)} issued, {sel.sealed} sealed."
+        f"{len(sel.issued)} open{held}."
     )
 
 
@@ -137,14 +147,14 @@ def cmd_assess(args) -> int:
     print()
     print(window("ASSESSMENT COMPLETE", lines))
     print(c(f"[SYSTEM] Profile saved: {path}", "green"))
-    _write_log(rm, profile, _log_path(rm, args.log), args.count or rm.quest_count)
+    _write_log(rm, profile, _log_path(rm, args.log), args.count or 0)
     return 0
 
 
 def cmd_quests(args) -> int:
     rm = model.load(args.roadmap)
     profile = _load_profile(rm, args.profile)
-    _write_log(rm, profile, _log_path(rm, args.log), args.count or rm.quest_count)
+    _write_log(rm, profile, _log_path(rm, args.log), args.count or 0)
     return 0
 
 
@@ -170,6 +180,7 @@ def cmd_status(args) -> int:
         f"XP     {xp} / {total}",
         f"NEXT   {bar(frac)} {nxt - xp} XP to level {min(100, lvl + 1)}",
         f"CLEAR  {len(cleared)} / {len(rm.quests)} quests  ({len(done & cleared)} by hand, {len(auto & cleared)} by assessment)",
+        f"OPEN   {len(rm.quests) - len(cleared)} quests ahead",
         "",
         c("STATS", "bold"),
     ]
@@ -231,7 +242,12 @@ def cmd_build(args) -> int:
     if ppath.is_file():
         profile = Profile.load(ppath)
     ranks = [args.rank.upper()] if args.rank else None
-    return latex.build(rm, ranks=ranks, profile=profile, log=log, count=rm.quest_count, compile_pdf=not args.no_pdf, hunter_only=args.hunter_only)
+    return latex.build(rm, ranks=ranks, profile=profile, log=log, compile_pdf=not args.no_pdf,
+                       hunter_only=args.hunter_only, rebuild=args.rebuild, jobs=args.jobs)
+
+
+def cmd_arsenal(args) -> int:
+    return arsenal.run(args)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -262,14 +278,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--seed", type=int, help="random seed for question order")
     s.add_argument("--profile", help="profile path (default roadmaps/<id>/hunter/profile.json)")
     s.add_argument("--log", help="hunter log path (default roadmaps/<id>/hunter/HUNTER_LOG.md)")
-    s.add_argument("--count", type=int, help="number of open quests to issue (default from roadmap.toml)")
+    s.add_argument("--count", type=int, help="optional cap on open quests in the log (default: no cap, every open quest)")
     s.set_defaults(fn=cmd_assess)
 
     s = sub.add_parser("quests", help="write or refill your hunter log from the saved profile")
     s.add_argument("roadmap")
     s.add_argument("--profile")
     s.add_argument("--log")
-    s.add_argument("--count", type=int)
+    s.add_argument("--count", type=int, help="optional cap on open quests in the log (default: no cap)")
     s.set_defaults(fn=cmd_quests)
 
     s = sub.add_parser("status", help="show your status window from the checked boxes in your log")
@@ -291,7 +307,17 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--profile")
     s.add_argument("--log")
     s.add_argument("--force", action="store_true", help="build even if lint finds problems")
+    s.add_argument("--rebuild", action="store_true", help="recompile every PDF, even the ones that are up to date")
+    s.add_argument("--jobs", type=int, help="PDFs compiled in parallel (default: one per CPU)")
     s.set_defaults(fn=cmd_build)
+
+    s = sub.add_parser("arsenal", help="build every roadmap's books and hunter logs, gathered in arsenal/")
+    s.add_argument("--only", metavar="IDS", help="comma separated roadmap ids (default: all)")
+    s.add_argument("--jobs", type=int, help="PDFs compiled in parallel (default: one per CPU)")
+    s.add_argument("--rebuild", action="store_true", help="recompile every PDF, ignoring the cache")
+    s.add_argument("--no-pdf", action="store_true", help="skip PDFs: only hunter logs, catalogs and the index")
+    s.add_argument("--no-assess", action="store_true", help="never ask questions; existing logs are refreshed and kept")
+    s.set_defaults(fn=cmd_arsenal)
 
     args = p.parse_args(argv)
     try:

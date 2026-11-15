@@ -2,7 +2,7 @@
 
 > Generated from `quests/*.toml` by `python3 system.py build server`. Edit the TOML files, not this file.
 
-The complete catalog: **1737 quests** worth **838200 XP**. You do not have to walk all of it: run `python3 system.py assess server` and the System hands you the 500 quests that fit your current level.
+The complete catalog: **1737 quests** worth **838200 XP**. You do not have to walk all of it: run `python3 system.py assess server` and the System clears what you already know and hands you every quest still ahead of you.
 
 | Rank | Theme | Quests | XP | Levels |
 |---|---|---|---|---|

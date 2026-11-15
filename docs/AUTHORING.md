@@ -29,7 +29,7 @@ Anything a second roadmap could reuse (sprites, fonts, theme macros, shared chap
 id = "c"
 title = "The C Programming Language"
 subtitle = "From the weakest hunter to national level"
-quest_count = 500
+quest_count = 500         # design target for the 500 rule in stats, never a cap on hunter logs
 
 [colors]
 paper = "F1F4F9"         # page tint for the PDFs, very light
@@ -111,3 +111,5 @@ python3 system.py build <id>
 ```
 
 Commit the TOML sources, `CATALOG.md` and the chapters. PDFs, profiles and hunter logs stay out of git.
+
+Hunter logs are never capped: they list every quest the assessment did not clear. Do not add per roadmap scripts that collect PDFs or logs somewhere else either; `python3 system.py arsenal` already builds every roadmap (cached and in parallel) and gathers everything in the ignored `arsenal/` folder.

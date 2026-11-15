@@ -7,9 +7,16 @@ this module only emits content and a few layout macros.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import shutil
+import signal
 import subprocess
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from .model import ASSETS_DIR, KIND_BY_CODE, KINDS, RANK_BY_CODE, RANKS, Quest, Roadmap
@@ -251,7 +258,7 @@ def codex_tex(rm: Roadmap, theme: str) -> str:
             r"\par\vspace{3pt}",
             rf"{{\pqLabel\color{{pqDim}}QUESTS}}\enspace {len(rm.quests)}\pqSep{{\pqLabel\color{{pqDim}}TOTAL XP}}\enspace{{\color{{pqGold}}{rm.total_xp}}}\pqSep{{\pqLabel\color{{pqDim}}LEVELS}}\enspace 1 to 100",
             r"\par\vspace{3pt}",
-            rf"Take the assessment and the System will issue the {rm.quest_count} quests that fit you: {{\ttfamily python3 system.py assess {tex(rm.id)}}}",
+            rf"Take the assessment and the System will clear what you know and issue every quest still ahead of you: {{\ttfamily python3 system.py assess {tex(rm.id)}}}",
         ],
     )
     body = [_preamble(rm, theme, f"{rm.title}: Codex"), cover, _chapters(rm)]
@@ -286,7 +293,7 @@ def rank_tex(rm: Roadmap, code: str, theme: str) -> str:
     return "\n\n".join(body)
 
 
-def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], count: int, theme: str) -> str:
+def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], theme: str, count: int = 0) -> str:
     levels = cumulative_levels(rm)
     sel = select(rm, profile, done_ids, count)
     cleared = {q.id for q in sel.cleared} | {q.id for q in sel.done}
@@ -309,7 +316,7 @@ def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], count: int, th
         rf"{{\pqLabel\color{{pqDim}}RANK}}\enspace{{\pqPixel\color{{pqAccent}}{tex(rank_label(rank).upper())}}}",
         r"\par\vspace{6pt}",
         rf"{{\pqLabel\color{{pqDim}}XP}}\enspace {xp} / {rm.total_xp}\pqSep{{\pqLabel\color{{pqDim}}CLEARED}}\enspace {len(cleared)} / {len(rm.quests)}"
-        rf"\pqSep{{\pqLabel\color{{pqDim}}ISSUED}}\enspace {len(sel.issued)}",
+        rf"\pqSep{{\pqLabel\color{{pqDim}}OPEN}}\enspace {len(sel.issued)}",
         r"\par\vspace{6pt}",
         r"\begin{tabular}{@{}L{9mm}L{56mm}L{16mm}L{50mm}L{24mm}@{}}",
         *stats,
@@ -330,8 +337,8 @@ def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], count: int, th
                     r"\vspace*{40mm}{\centering\pqSprite[3pt]{chest}\par\vspace{10mm}",
                     r"{\pqPixel\fontsize{14pt}{20pt}\selectfont\color{pqBright}SEALED GATES}\par}\vspace{10mm}",
                     r"\begin{pqWindow}[SYSTEM]",
-                    rf"{sel.sealed} more quests wait beyond this log. Clear what is here, then run "
-                    rf"{{\ttfamily python3 system.py quests {tex(rm.id)}}} to refill it. Your checked boxes are kept.",
+                    rf"{sel.sealed} more quests wait beyond this log because it was capped. Run "
+                    rf"{{\ttfamily python3 system.py quests {tex(rm.id)}}} without a count to list them all. Your checked boxes are kept.",
                     r"\end{pqWindow}",
                 ]
             )
@@ -341,52 +348,199 @@ def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], count: int, th
 
 
 # --------------------------------------------------------------------------
-# Build driver
+# Build driver: documents, cache stamps and parallel compilation
+#
+# Every PDF is a Doc. Its fingerprint hashes the generated .tex together
+# with every file XeLaTeX reads (the shared theme, sprites and chapters, the
+# roadmap's own chapters, the font files). A Doc is fresh when its PDF exists
+# and its stamp matches: then XeLaTeX is not run at all. The .tex is only
+# rewritten when its text changed, so latexmk's own bookkeeping stays valid.
 
 
-def _compile(rm: Roadmap, tex_path: Path) -> bool:
-    if not shutil.which("latexmk") or not shutil.which("xelatex"):
-        print(c("[SYSTEM] latexmk or xelatex not found; .tex written but not compiled.", "gold"))
-        return False
+@dataclass
+class Doc:
+    rm: Roadmap
+    name: str       # file stem, e.g. "c-rank-E"
+    label: str      # short label for progress output, e.g. "rank E"
+    text: str
+    weight: int     # rough cost, used to start the biggest books first
+
+    @property
+    def tex_path(self) -> Path:
+        return self.rm.build_dir / f"{self.name}.tex"
+
+    @property
+    def pdf_path(self) -> Path:
+        return self.rm.build_dir / f"{self.name}.pdf"
+
+    @property
+    def stamp_path(self) -> Path:
+        return self.rm.build_dir / f"{self.name}.stamp"
+
+    def fingerprint(self) -> str:
+        h = hashlib.sha256(self.text.encode("utf-8"))
+        h.update(_shared_digest().encode())
+        h.update(_roadmap_digest(self.rm.folder / "latex").encode())
+        return h.hexdigest()
+
+    def write(self) -> None:
+        """Write the .tex file, leaving it untouched when nothing changed."""
+        self.rm.build_dir.mkdir(parents=True, exist_ok=True)
+        if not self.tex_path.is_file() or self.tex_path.read_text(encoding="utf-8") != self.text:
+            self.tex_path.write_text(self.text, encoding="utf-8")
+
+    def fresh(self) -> bool:
+        if not self.pdf_path.is_file() or not self.stamp_path.is_file():
+            return False
+        return self.stamp_path.read_text(encoding="utf-8").strip() == self.fingerprint()
+
+    def seal(self) -> None:
+        self.stamp_path.write_text(self.fingerprint() + "\n", encoding="utf-8")
+
+
+def _digest_files(files) -> str:
+    h = hashlib.sha256()
+    for f in sorted(files):
+        h.update(str(f).encode())
+        st = f.stat()
+        if f.suffix in (".tex", ".sty", ".cls"):
+            h.update(f.read_bytes())
+        else:  # fonts and other binaries: size and mtime are enough
+            h.update(f"{st.st_size}:{int(st.st_mtime)}".encode())
+    return h.hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _shared_digest() -> str:
+    return _digest_files(p for p in ASSETS_DIR.rglob("*") if p.is_file())
+
+
+@lru_cache(maxsize=None)
+def _roadmap_digest(folder: Path) -> str:
+    return _digest_files(folder.rglob("*.tex") if folder.is_dir() else [])
+
+
+def plan(rm: Roadmap, ranks=None, profile: Profile | None = None, log: Path | None = None,
+         books: bool = True, theme: str = "light", count: int = 0) -> list[Doc]:
+    """Every document a build of this roadmap produces, not yet written or compiled."""
+    from . import markdown
+
+    docs: list[Doc] = []
+    if books:
+        if ranks is None:
+            docs.append(Doc(rm, f"{rm.id}-codex", "codex", codex_tex(rm, theme), len(rm.quests) + 40))
+        for code in ranks or [r.code for r in RANKS]:
+            qs = rm.quests_in(code)
+            if qs:
+                docs.append(Doc(rm, f"{rm.id}-rank-{code}", f"rank {code}", rank_tex(rm, code, theme), len(qs)))
+    if profile is not None:
+        done, _auto = markdown.parse_log(log) if log else (set(), set())
+        text = hunter_tex(rm, profile, done, theme, count)
+        docs.append(Doc(rm, f"{rm.id}-hunter", "hunter log", text, text.count(r"\begin{pq") + 10))
+    return docs
+
+
+def tex_available() -> bool:
+    return bool(shutil.which("latexmk") and shutil.which("xelatex"))
+
+
+@dataclass
+class Result:
+    doc: Doc
+    ok: bool
+    seconds: float
+    tail: str = ""
+
+
+_RUNNING: set[subprocess.Popen] = set()
+_RUNNING_LOCK = threading.Lock()
+
+
+def compile_doc(doc: Doc, detach: bool = False) -> Result:
+    """Run latexmk on one written document. Silent: the caller reports.
+
+    Only called for stale documents, so -g makes latexmk run even when an earlier
+    failure left it convinced there is nothing to do.
+
+    With detach, latexmk runs in its own process group, so a Ctrl+C typed while
+    the user answers questions in the foreground does not kill background
+    builds. kill_running() stops them on purpose.
+    """
+    start = time.monotonic()
     env = dict(os.environ)
-    sep = os.pathsep
-    env["TEXINPUTS"] = sep.join([str(ASSETS_DIR / "latex") + "//", str(rm.folder / "latex") + "//", ""])
-    cmd = ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "-quiet", tex_path.name]
-    res = subprocess.run(cmd, cwd=tex_path.parent, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    pdf = tex_path.with_suffix(".pdf")
-    if res.returncode != 0:
-        print(c(f"[SYSTEM] XeLaTeX failed on {tex_path.name}. See {tex_path.with_suffix('.log')}", "red"))
-        tail = "\n".join(res.stdout.splitlines()[-15:])
-        print(tail)
-        return False
-    print(c(f"[SYSTEM] PDF ready: {pdf}", "green"))
-    return True
+    env["TEXINPUTS"] = os.pathsep.join([str(ASSETS_DIR / "latex") + "//", str(doc.rm.folder / "latex") + "//", ""])
+    cmd = ["latexmk", "-g", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "-quiet", doc.tex_path.name]
+    extra = {}
+    if detach:
+        if os.name == "posix":
+            extra["start_new_session"] = True
+        else:
+            extra["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    proc = subprocess.Popen(cmd, cwd=doc.tex_path.parent, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            stdin=subprocess.DEVNULL, text=True, errors="replace", **extra)
+    with _RUNNING_LOCK:
+        _RUNNING.add(proc)
+    try:
+        out, _ = proc.communicate()
+    finally:
+        with _RUNNING_LOCK:
+            _RUNNING.discard(proc)
+    ok = proc.returncode == 0 and doc.pdf_path.is_file()
+    if ok:
+        doc.seal()
+    else:
+        doc.stamp_path.unlink(missing_ok=True)
+    tail = "" if ok else "\n".join((out or "").splitlines()[-15:])
+    return Result(doc, ok, time.monotonic() - start, tail)
+
+
+def kill_running() -> None:
+    """Stop every latexmk started by compile_doc, with the XeLaTeX it spawned."""
+    with _RUNNING_LOCK:
+        procs = list(_RUNNING)
+    for proc in procs:
+        try:
+            if os.name == "posix":
+                os.killpg(proc.pid, signal.SIGTERM)
+            else:
+                proc.kill()
+        except (ProcessLookupError, PermissionError, OSError):
+            pass
+
+
+def default_jobs() -> int:
+    return max(1, os.cpu_count() or 1)
 
 
 def build(rm: Roadmap, ranks=None, profile: Profile | None = None, log: Path | None = None,
-          count: int = 500, compile_pdf: bool = True, hunter_only: bool = False, theme: str = "light") -> int:
-    from . import markdown
-
-    rm.build_dir.mkdir(parents=True, exist_ok=True)
-    jobs: list[tuple[str, str]] = []
-    if not hunter_only:
-        if ranks is None:
-            jobs.append((f"{rm.id}-codex.tex", codex_tex(rm, theme)))
-        for code in ranks or [r.code for r in RANKS]:
-            if rm.quests_in(code):
-                jobs.append((f"{rm.id}-rank-{code}.tex", rank_tex(rm, code, theme)))
-    if profile is not None:
-        done, _auto = markdown.parse_log(log) if log else (set(), set())
-        jobs.append((f"{rm.id}-hunter.tex", hunter_tex(rm, profile, done, count, theme)))
-    elif hunter_only:
+          compile_pdf: bool = True, hunter_only: bool = False, theme: str = "light",
+          rebuild: bool = False, jobs: int | None = None, count: int = 0) -> int:
+    if hunter_only and profile is None:
         print(c(f"[SYSTEM] No profile yet. Run 'python3 system.py assess {rm.id}' first.", "red"))
         return 1
-
+    docs = plan(rm, ranks, profile, log, books=not hunter_only, theme=theme, count=count)
+    for d in docs:
+        d.write()
+    if not compile_pdf:
+        for d in docs:
+            print(c(f"[SYSTEM] Wrote {d.tex_path}", "dim"))
+        return 0
+    if not tex_available():
+        print(c("[SYSTEM] latexmk or xelatex not found; .tex written but not compiled.", "gold"))
+        return 1
+    stale = [d for d in docs if rebuild or not d.fresh()]
+    for d in docs:
+        if d not in stale:
+            print(c(f"[SYSTEM] Up to date: {d.pdf_path}", "dim"))
+    stale.sort(key=lambda d: -d.weight)
     ok = True
-    for name, text in jobs:
-        path = rm.build_dir / name
-        path.write_text(text, encoding="utf-8")
-        print(c(f"[SYSTEM] Wrote {path}", "dim"))
-        if compile_pdf:
-            ok = _compile(rm, path) and ok
+    with ThreadPoolExecutor(max_workers=jobs or default_jobs()) as pool:
+        for fut in as_completed([pool.submit(compile_doc, d) for d in stale]):
+            r = fut.result()
+            if r.ok:
+                print(c(f"[SYSTEM] PDF ready ({r.seconds:.0f}s): {r.doc.pdf_path}", "green"))
+            else:
+                ok = False
+                print(c(f"[SYSTEM] XeLaTeX failed on {r.doc.tex_path.name}. See {r.doc.tex_path.with_suffix('.log')}", "red"))
+                print(r.tail)
     return 0 if ok else 1

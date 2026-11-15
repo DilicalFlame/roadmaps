@@ -4,12 +4,12 @@ Context for AI agents working in this repository. It is written so that you can 
 
 ## What this repo is
 
-Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, presented as a pixel art leveling system inspired by the hunter ranks of Solo Leveling (ranks, gates, bosses, a "system" window; never its characters, names or quotes). Each roadmap is a TOML catalog of 800+ quests. `system.py` assesses a learner per skill track, auto clears what they already know, issues their next 500 quests as a Markdown tasklist, and renders PDF books with a shared LaTeX theme. The engine is generic: **a new roadmap needs no Python or LaTeX changes.**
+Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, presented as a pixel art leveling system inspired by the hunter ranks of Solo Leveling (ranks, gates, bosses, a "system" window; never its characters, names or quotes). Each roadmap is a TOML catalog of 800+ quests. `system.py` assesses a learner per skill track, auto clears what they already know, issues **every** quest still open for them as a Markdown tasklist (never capped), and renders PDF books with a shared LaTeX theme. `python3 system.py arsenal` builds all roadmaps at once and gathers the books and logs in `arsenal/`. The engine is generic: **a new roadmap needs no Python or LaTeX changes.**
 
 ## Save tokens: what not to read
 
 - Do not read `roadmaps/*/quests/*.toml`, `roadmaps/*/CATALOG.md` or `roadmaps/*/assessment.toml` of other roadmaps. They are huge. The formats and examples below replace them.
-- Never read `assets/fonts/`, `build/`, `hunter/`, PDFs or `.git`.
+- Never read `assets/fonts/`, `build/`, `hunter/`, `arsenal/`, PDFs or `.git`.
 - Do not read `engine/*.py` or `assets/latex/*.sty` unless the task is to change them.
 - If you truly need one reference quest, use `python3 system.py show c <number>` (a few lines), not the files.
 - Use `lint` and `stats` to check your work instead of re-reading files you wrote.
@@ -20,7 +20,8 @@ Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, p
 | Path | Purpose |
 |------|---------|
 | `system.py` | CLI entry point (Python 3.11+, stdlib only) |
-| `engine/` | model and lint, progression math, assessment, Markdown and LaTeX renderers, scaffold |
+| `engine/` | model and lint, progression math, assessment, Markdown and LaTeX renderers, scaffold, `arsenal.py` (build everything) |
+| `arsenal/` | generated, gitignored: every codex, rank book and hunter log of every roadmap, with `INDEX.md` |
 | `assets/` | shared fonts, `latex/pixelquest.sty` theme, `latex/pqsprites.tex`, `latex/chapters/system.tex` |
 | `docs/THE_SYSTEM.md` | the game rules for learners |
 | `docs/AUTHORING.md` | the same authoring rules, for humans |
@@ -37,7 +38,14 @@ Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, p
 7. Fill `latex/briefing.tex` (tools, references, how to organize work in this field). For a programming field, also add a `WORKSPACE.md` and, if useful, a `workspace/` template. Commit.
 8. Fill `README.md`, add the roadmap to the table in the root `README.md`, run `python3 system.py build <id> --markdown-only` to write `CATALOG.md`, then `python3 system.py build <id> --rank E` once to check the PDF. Commit.
 
-Commands: `lint <id>`, `stats <id>`, `show <id> <n>`, `build <id> [--rank X | --markdown-only | --no-pdf]`, `assess <id> --set 'all=D'` (quick non interactive test).
+Commands: `lint <id>`, `stats <id>`, `show <id> <n>`, `build <id> [--rank X | --markdown-only | --no-pdf | --rebuild]`, `assess <id> --set 'all=D'` (quick non interactive test), `arsenal [--only <id> --no-assess]` (every roadmap at once).
+
+## Builds and hunter logs (do not regress)
+
+- **Hunter logs are never capped.** The assessment is the only thing that removes quests from a log; every quest it does not clear is listed, and `status` counts them all. `--count` exists only as an explicit opt-in. Never reintroduce a default cap or a "sealed gates, refill later" flow, and never write rank themes, briefings or READMEs that promise "the next 500 quests".
+- **Per roadmap output stays where it is:** `roadmaps/<id>/build/` (generated `.tex`, PDFs, `.stamp` cache files) and `roadmaps/<id>/hunter/` (`profile.json`, `HUNTER_LOG.md`). They are the source of truth.
+- **Gathering is the arsenal's job.** `python3 system.py arsenal` compiles everything in parallel, skips any book whose fingerprint (its `.tex` plus the theme, sprites, chapters and fonts it reads) is unchanged, asks per roadmap before a question deck, and mirrors the results into the root `arsenal/` (gitignored). A new roadmap is picked up automatically: do not add per roadmap gather scripts, extra output folders or copies of PDFs and logs anywhere else.
+- A new kind of generated document belongs in `latex.plan()`, so `build`, the cache and the arsenal all see it; give it a place in `arsenal.organize()`.
 
 ## Formats
 
@@ -48,7 +56,7 @@ id = "rust"
 title = "The Rust Programming Language"
 subtitle = "From the weakest hunter to national level"
 language = "Rust"
-quest_count = 500
+quest_count = 500        # design target for the 500 rule, never a cap on the hunter log
 
 [colors]                 # PDF theme from the field's logo or mascot, 6 digit hex
 paper = "FBF3EC"         # page: very light tint (lightness about 95%), never dark
@@ -142,12 +150,12 @@ A gate question must be instant for someone who could clear every quest of that 
 ## Git
 
 - Small incremental commits with clear messages: what was added and why. One commit per rank file or logical step.
-- Commit sources and `CATALOG.md`. Never commit `build/` or `hunter/` (already ignored).
+- Commit sources and `CATALOG.md`. Never commit `build/`, `hunter/` or `arsenal/` (already ignored).
 - No model names or IDs in commits or files.
 
 ## Changing the engine (rare)
 
-Only when the task asks for it. Ranks, kinds and XP live in `engine/model.py`, the level curve and selection in `engine/progression.py`, the PDF layout in `engine/latex.py` and `assets/latex/pixelquest.sty`. After an engine change run `lint all`, an `assess --set` plus `status` round trip, and `build c --rank E`.
+Only when the task asks for it. Ranks, kinds and XP live in `engine/model.py`, the level curve and selection in `engine/progression.py`, the PDF layout and the cached build driver in `engine/latex.py` and `assets/latex/pixelquest.sty`, the all roadmaps build in `engine/arsenal.py`. After an engine change run `lint all`, an `assess --set` plus `status` round trip, `build c --rank E`, and `arsenal --no-assess` twice (the second run must compile nothing).
 
 ## Done means
 
