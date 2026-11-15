@@ -1,11 +1,1194 @@
-# D-Rank: TODO theme
-# Level of this rank: Fundamentals used correctly. Mostly drills and quests.
-# List quests in the recommended order. Keep the boss block last.
+# D-Rank: Linked and Stacked. Lists, queues, rings, the first hash table,
+# heap and BST, the classic sorts, graphs as adjacency lists. One ADT, many schemas.
 
 [[quest]]
-id = "d-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "classify-singly-list"
+title = "Classify the Singly Linked List"
+track = "model"
+kind = "drill"
+brief = "Before building it, classify every variable of a singly linked list with `head`, `tail`, `size` and nodes holding `value` and `next`. Write its invariants, including that following `next` from `head` reaches NULL after exactly `size` steps and that `tail` is the last node reached."
+skills = ["PCA", "invariants"]
+
+[[quest]]
+id = "singly-list-build"
+title = "Build: Singly Linked List"
+track = "linear"
+kind = "quest"
+brief = "Build `slist` with only `head` as Payload: push front, pop front, insert after, remove first match, find, size by walking, iterate and destroy, plus `slist_check_invariants` that detects cycles. Test with your randomized reference harness against your dynamic array."
+skills = ["build quest", "linked lists"]
+
+[[quest]]
+id = "reverse-a-list"
+title = "Reverse a List"
+track = "linear"
+kind = "drill"
+brief = "Reverse your singly linked list in place, once iteratively and once recursively. Check invariants after each and test lengths 0, 1, 2 and random."
+skills = ["pointer rewiring"]
+
+[[quest]]
+id = "middle-and-kth-from-end"
+title = "Middle and Kth From the End"
+track = "linear"
+kind = "drill"
+brief = "Find the middle node and the kth node from the end of your list in one pass each with two pointers. Test against indexing into an array copy."
+skills = ["two pointers"]
+
+[[quest]]
+id = "floyd-cycle-check"
+title = "Floyd's Cycle Check"
+track = "linear"
+kind = "drill"
+brief = "Detect a cycle and find where it starts with Floyd's tortoise and hare, in O(1) extra space. Use it inside `slist_check_invariants` and corrupt a list on purpose to watch the check catch it."
+skills = ["cycle detection", "invariants"]
+
+[[quest]]
+id = "tail-pointer-accelerator"
+title = "Accelerator: Tail Pointer and Size"
+track = "linear"
+kind = "quest"
+brief = "Add `tail` and `size` to your singly linked list as Accelerators. Update every mutator, recompute both from the payload in `slist_check_invariants`, then measure append and size queries before and after, and the extra cost of every pop and remove. Report both sides of the trade."
+skills = ["accelerator quest", "accelerator tax"]
+
+[[quest]]
+id = "accelerator-tax-ledger"
+title = "The Accelerator Tax Ledger"
+track = "model"
+kind = "drill"
+brief = "For your list with `tail` and `size`, make a table: for every mutator, how many extra writes and branches each accelerator costs, and for every query, how many steps it saves. Count them by instrumenting the code, not by guessing."
+skills = ["accelerator tax", "instrumentation"]
+
+[[quest]]
+id = "tail-bug-hunt"
+title = "Tail Bug Hunt"
+track = "linear"
+kind = "drill"
+brief = "Introduce the classic bug where removing the last node leaves `tail` dangling. Show that your randomized test finds it within a few hundred operations because `slist_check_invariants` compares `tail` with the payload, and that a test without the check misses it."
+skills = ["invariants", "testing"]
+
+[[quest]]
+id = "doubly-list-build"
+title = "Build: Doubly Linked List"
+track = "linear"
+kind = "quest"
+brief = "Build `dlist` with `prev` and `next`, push and pop at both ends, insert before and after a node, remove a node in O(1), and iterate both ways. `dlist_check_invariants` checks `n->next->prev == n` everywhere and the size accelerator. Randomized test against your dynamic array."
+skills = ["build quest", "doubly linked"]
+
+[[quest]]
+id = "sentinel-node"
+title = "The Sentinel Node"
+track = "linear"
+kind = "drill"
+brief = "Rewrite your doubly linked list as a circular list with one sentinel node. Classify the sentinel with the deletion test, count the branches removed from insert and remove, and keep the same CMDQ API so the old tests pass unchanged."
+skills = ["sentinels", "simplification"]
+
+[[quest]]
+id = "classify-ring-buffer"
+title = "Classify the Ring Buffer"
+track = "model"
+kind = "drill"
+brief = "A ring buffer can store `head`, `tail` and `count`. Show that any two determine the third, pick which pair is Payload, classify the third as an Accelerator, and write the invariants for both the full and empty cases. Repeat for the variant that wastes one slot instead of storing `count`."
+skills = ["PCA", "redundant state"]
+
+[[quest]]
+id = "ring-buffer-build"
+title = "Build: Ring Buffer"
+track = "linear"
+kind = "quest"
+brief = "Build `ring`, a fixed capacity circular buffer with push back, pop front, peek, get by logical index and destroy. Use a power of two capacity with a mask as a Controller. `ring_check_invariants` covers your chosen representation. Randomized test against your dynamic array, including wraparound."
+skills = ["build quest", "circular buffers"]
+
+[[quest]]
+id = "queue-contract"
+title = "The Queue Contract"
+track = "model"
+kind = "drill"
+brief = "Write a `queue.h` ADT contract with CMDQ prototypes and documented behavior but no struct. Write one test suite against the contract only, so any schema that implements it can be tested by relinking."
+skills = ["ADT", "contracts"]
+
+[[quest]]
+id = "queue-two-schemas"
+title = "Queue on Two Schemas"
+track = "linear"
+kind = "quest"
+brief = "Implement your queue contract on your growable ring buffer and on your singly linked list with tail. Pass the same test suite with both, then benchmark against your naive queue from E-Rank. Explain the difference by the accelerators and invariants of each schema."
+skills = ["ADT quest", "benchmarking"]
+
+[[quest]]
+id = "growable-ring"
+title = "Growable Ring"
+track = "linear"
+kind = "drill"
+brief = "Let your ring buffer grow when full by copying into a larger block in logical order. Add a test that grows while wrapped and keep `ring_check_invariants` green throughout."
+skills = ["growth", "wraparound"]
+
+[[quest]]
+id = "deque-on-ring"
+title = "Deque on a Ring"
+track = "linear"
+kind = "drill"
+brief = "Add push front and pop back to your growable ring to make a deque. Use it for the sliding window maximum in O(n) and test against the brute force version."
+skills = ["deque", "monotonic queue"]
+
+[[quest]]
+id = "stack-two-schemas"
+title = "Stack on Two Schemas"
+track = "linear"
+kind = "drill"
+brief = "Implement one stack contract on your dynamic array and on your singly linked list. Pass the same tests and benchmark ten million pushes and pops on both. Explain the gap with bytes per element and allocations per push."
+skills = ["ADT", "benchmarking"]
+
+[[quest]]
+id = "min-stack"
+title = "Min Stack"
+track = "linear"
+kind = "drill"
+brief = "Add O(1) `min` to your stack with a second stack of running minima as an Accelerator. Recompute the minima from the payload in `check_invariants` and measure the push cost."
+skills = ["accelerator", "stacks"]
+
+[[quest]]
+id = "josephus-circle"
+title = "Josephus Circle"
+track = "linear"
+kind = "drill"
+brief = "Solve the Josephus problem for n people and step k with a circular singly linked list, then with the recurrence. Check both agree for all n, k up to 100."
+skills = ["circular lists"]
+
+[[quest]]
+id = "merge-sorted-lists"
+title = "Merge Sorted Lists"
+track = "linear"
+kind = "drill"
+brief = "Merge two sorted singly linked lists by relinking nodes, without allocating. Assert sortedness and that the total node count is preserved."
+skills = ["merging", "relinking"]
+
+[[quest]]
+id = "intrusive-list"
+title = "Intrusive List"
+track = "linear"
+kind = "quest"
+brief = "Build a doubly linked list whose node is embedded in the user's struct, with a `container_of` macro. Put the same struct on two lists at once and explain who owns memory and what Destroy may and may not free."
+skills = ["intrusive structures", "ownership"]
+
+[[quest]]
+id = "element-destructor"
+title = "The Element Destructor"
+track = "model"
+kind = "drill"
+brief = "Give your generic vector and doubly linked list an optional `free_fn` set at Create. Classify it with the deletion test and prove with the allocation counter that Destroy frees elements when it is set and leaves them to the caller when it is not."
+skills = ["Destroy", "Controller"]
+
+[[quest]]
+id = "modification-counter"
+title = "The Modification Counter"
+track = "model"
+kind = "drill"
+brief = "Add iterators to your dynamic array and doubly linked list, and a `version` counter that every mutator bumps so a stale iterator fails loudly. Apply the deletion test to `version` and argue whether it is a Controller, an Accelerator or something else."
+skills = ["iterators", "deletion test"]
+
+[[quest]]
+id = "debug-only-checks"
+title = "Debug Only Checks"
+track = "model"
+kind = "drill"
+brief = "Measure how much `x_check_invariants` after every mutation slows your randomized tests. Add a `CHECK_LEVEL` build setting so release builds skip it while tests always run it, and keep the check itself a pure Query."
+skills = ["invariant checks", "build settings"]
+
+[[quest]]
+id = "node-pool-free-list"
+title = "Node Pool With a Free List"
+track = "systems"
+kind = "quest"
+brief = "Allocate list nodes from a pool of fixed size blocks with an intrusive free list. Classify the free list head, give the pool its own `check_invariants`, put your singly linked list on it and benchmark against `malloc`."
+skills = ["pools", "free lists"]
+
+[[quest]]
+id = "arena-allocator"
+title = "Arena Allocator"
+track = "systems"
+kind = "drill"
+brief = "Write a bump arena with aligned allocation and a single reset. Build a tree on it and show that Destroy becomes one call. Note which structures can live in an arena and which cannot."
+skills = ["arenas", "Destroy"]
+
+[[quest]]
+id = "fail-the-kth-malloc"
+title = "Fail the Kth Malloc"
+track = "systems"
+kind = "quest"
+brief = "Make your allocation wrapper fail the kth call. Run your dynamic array and doubly linked list tests for every k and require that each failed mutator returns an error and leaves the structure unchanged and passing `check_invariants`."
+skills = ["fault injection", "strong guarantee"]
+
+[[quest]]
+id = "stride-benchmark"
+title = "Stride Benchmark"
+track = "systems"
+kind = "drill"
+brief = "Walk arrays of growing size with growing strides and plot nanoseconds per access. Read your cache line size and the sizes of L1, L2 and L3 off the plot."
+skills = ["cache", "measurement"]
+
+[[quest]]
+id = "pointer-chasing"
+title = "Pointer Chasing"
+track = "systems"
+kind = "drill"
+brief = "Sum a million values in your dynamic array, in your linked list allocated in order, and in the same list after shuffling node addresses. Explain the three timings with your stride benchmark."
+skills = ["locality", "linked lists"]
+
+[[quest]]
+id = "aos-vs-soa"
+title = "Array of Structs or Struct of Arrays"
+track = "systems"
+kind = "drill"
+brief = "Store a million particles as an array of structs and as a struct of arrays. Time updating one field and updating all fields, and explain the difference."
+skills = ["data layout"]
+
+[[quest]]
+id = "handles-with-generations"
+title = "Handles With Generations"
+track = "systems"
+kind = "drill"
+brief = "Replace pointers with index handles into a pool, each slot with a generation counter that detects stale handles. Classify the generation counter with the deletion test."
+skills = ["handles", "generations"]
+
+[[quest]]
+id = "heap-profile"
+title = "Heap Profile"
+track = "systems"
+kind = "drill"
+brief = "Profile the heap of your E-Rank word frequency tool with Valgrind Massif or heaptrack. Find the peak, name the structure responsible, and cut the peak by changing one Controller."
+skills = ["heap profiling"]
+
+[[quest]]
+id = "save-and-load-darray"
+title = "Save and Load"
+track = "systems"
+kind = "drill"
+brief = "Write your dynamic array to a binary file with a magic number, version and count, and load it back. The loader is a Create: it must reject truncated and corrupted files and run `check_invariants` before returning."
+skills = ["serialization", "Create"]
+
+[[quest]]
+id = "nested-destroy"
+title = "Nested Destroy"
+track = "systems"
+kind = "quest"
+brief = "Build a vector of lists of strings and write its Destroy. Test with the allocation counter after every combination of empty and full levels, then make one level fail allocation mid build and prove nothing leaks."
+skills = ["ownership trees", "Destroy"]
+
+[[quest]]
+id = "unroll-recurrences"
+title = "Unroll the Recurrence"
+track = "analysis"
+kind = "drill"
+brief = "Unroll T(n) = 2T(n/2) + n, T(n) = T(n/2) + 1, T(n) = T(n-1) + n and T(n) = 2T(n-1) + 1 to closed forms. Verify each by computing T(n) with a program for n up to 2^20."
+skills = ["recurrences"]
+
+[[quest]]
+id = "master-theorem"
+title = "Master Theorem Drill"
+track = "analysis"
+kind = "drill"
+brief = "Solve ten recurrences of the form aT(n/b) + f(n) with the master theorem, covering all three cases and one where it does not apply. Check two of them by counting calls in real code."
+skills = ["master theorem"]
+
+[[quest]]
+id = "potential-method"
+title = "The Potential Method"
+track = "analysis"
+kind = "drill"
+brief = "Prove the amortized O(1) push of your dynamic array with the potential function 2 size minus capacity. Then log the potential after every operation in a run and check the inequality holds at each step."
+skills = ["amortized analysis", "potential"]
+
+[[quest]]
+id = "queue-from-two-stacks"
+title = "Queue From Two Stacks"
+track = "analysis"
+kind = "drill"
+brief = "Implement your queue contract with two stacks. Prove amortized O(1), then measure the worst single dequeue and the total over a million operations to show the difference between amortized and worst case."
+skills = ["amortized vs worst case"]
+
+[[quest]]
+id = "fit-the-exponent"
+title = "Fit the Exponent"
+track = "analysis"
+kind = "drill"
+brief = "Write a tool that reads benchmark CSV and fits the slope on a log-log scale. Run it on your elementary sorts and your dynamic array push, and check the slopes match the theory."
+skills = ["empirical complexity"]
+
+[[quest]]
+id = "input-generators"
+title = "Input Generators"
+track = "analysis"
+kind = "drill"
+brief = "Write seeded generators for sorted, reversed, random, few unique, organ pipe, sawtooth and nearly sorted arrays. Every sort benchmark from now on runs on all of them."
+skills = ["benchmark inputs"]
+
+[[quest]]
+id = "decision-tree-bound"
+title = "The Decision Tree Bound"
+track = "analysis"
+kind = "drill"
+brief = "Compute ceil(log2 n!) for n up to 64 and compare it with the worst case comparisons of your mergesort on all permutations of small n. Explain the comparison sorting lower bound in four sentences."
+skills = ["lower bounds"]
+
+[[quest]]
+id = "loop-invariant-proof"
+title = "A Loop Invariant Proof"
+track = "analysis"
+kind = "drill"
+brief = "Write a full correctness proof of insertion sort: invariant, initialization, maintenance and termination. Encode the invariant as a debug `assert` inside the loop."
+skills = ["correctness proofs"]
+
+[[quest]]
+id = "profile-a-hotspot"
+title = "Profile a Hotspot"
+track = "analysis"
+kind = "drill"
+brief = "Profile your word frequency tool with `perf` or `gprof`, find the function that takes the most time, and explain it by the structure behind it before changing anything."
+skills = ["profiling"]
+
+[[quest]]
+id = "mergesort-top-down"
+title = "Mergesort, Top Down"
+track = "sorting"
+kind = "drill"
+brief = "Implement top down mergesort with one auxiliary buffer allocated once. Test with your postconditions on all input generators and count comparisons."
+skills = ["mergesort"]
+
+[[quest]]
+id = "mergesort-bottom-up"
+title = "Mergesort, Bottom Up"
+track = "sorting"
+kind = "drill"
+brief = "Implement bottom up mergesort without recursion, ping ponging between two buffers. Benchmark it against the top down version."
+skills = ["mergesort", "iteration"]
+
+[[quest]]
+id = "quicksort-partitions"
+title = "Quicksort, Two Partitions"
+track = "sorting"
+kind = "drill"
+brief = "Implement quicksort with Lomuto and with Hoare partitioning. Count swaps on random and few unique inputs and explain which wins and why."
+skills = ["quicksort", "partitioning"]
+
+[[quest]]
+id = "quicksort-killer"
+title = "Quicksort Killer"
+track = "sorting"
+kind = "quest"
+brief = "Build inputs that drive first element, last element and median of three pivots to quadratic time, and show the timings. Then use a random pivot from your PRNG and show the attack no longer works."
+skills = ["worst case", "randomization"]
+
+[[quest]]
+id = "three-way-partition"
+title = "Three Way Partition"
+track = "sorting"
+kind = "drill"
+brief = "Add Dutch national flag partitioning to quicksort. Show it turns the few unique input from quadratic to near linear."
+skills = ["three way partition"]
+
+[[quest]]
+id = "lsd-radix-sort"
+title = "LSD Radix Sort"
+track = "sorting"
+kind = "drill"
+brief = "Sort 32 bit unsigned keys with LSD radix sort using 8 bit digits and your counting sort. Benchmark against your quicksort for n from 10^3 to 10^8."
+skills = ["radix sort"]
+
+[[quest]]
+id = "sort-a-linked-list"
+title = "Sort a Linked List"
+track = "sorting"
+kind = "drill"
+brief = "Sort your singly linked list with mergesort by relinking nodes, in O(n log n) and O(log n) stack. Keep `tail` and `size` correct and pass `slist_check_invariants` after."
+skills = ["mergesort", "accelerator upkeep"]
+
+[[quest]]
+id = "count-inversions"
+title = "Count Inversions"
+track = "sorting"
+kind = "drill"
+brief = "Count inversions in O(n log n) by piggybacking on mergesort. Verify against the O(n^2) count and against the move count of your insertion sort."
+skills = ["divide and conquer", "inversions"]
+
+[[quest]]
+id = "quickselect"
+title = "Quickselect"
+track = "sorting"
+kind = "drill"
+brief = "Find the kth smallest element with quickselect and a random pivot. Count comparisons over many runs and compare with sorting first."
+skills = ["selection", "expected time"]
+
+[[quest]]
+id = "binary-search-the-answer"
+title = "Binary Search the Answer"
+track = "sorting"
+kind = "drill"
+brief = "Find the minimum truck capacity that ships a list of package weights in d days by binary searching over capacities with a greedy check. Prove the check is monotone in one sentence."
+skills = ["binary search on answer"]
+
+[[quest]]
+id = "sort-indirect"
+title = "Sort Pointers or Records"
+track = "sorting"
+kind = "drill"
+brief = "Sort 10^6 records of 64 bytes by key directly and through an array of pointers, then apply the permutation. Time both and explain the result."
+skills = ["indirect sorting"]
+
+[[quest]]
+id = "sort-benchmark-suite"
+title = "Sort Benchmark Suite"
+track = "sorting"
+kind = "quest"
+brief = "Benchmark every sort you have written on every input generator for n from 10^3 to 10^7 with your timer harness. Produce one CSV and a set of plots, and write which sort you would pick for each input shape."
+skills = ["benchmarking", "sort selection"]
+
+[[quest]]
+id = "hybrid-sort"
+title = "Hybrid Sort"
+track = "sorting"
+kind = "quest"
+brief = "Combine quicksort with an insertion sort cutoff and a heapsort fallback past a depth limit. Treat the cutoff as a Controller, sweep it from 4 to 64 and pick the best value on your machine."
+skills = ["introsort", "tuning"]
+
+[[quest]]
+id = "classify-chained-table"
+title = "Classify the Chained Hash Table"
+track = "model"
+kind = "drill"
+brief = "Classify `buckets`, `bucket_count`, `count`, `max_load`, `hash_fn`, `eq_fn` and node fields for a chained hash table. Explain why `bucket_count` passes the deletion test as Controller only if a rehash is part of the change, and write the invariant that every node sits in the bucket its hash selects."
+skills = ["PCA", "hash tables"]
+
+[[quest]]
+id = "chained-hash-build"
+title = "Build: Hash Map With Chaining"
+track = "hashing"
+kind = "quest"
+brief = "Build a string to int `hmap` with separate chaining, insert, update, get, remove, iterate and destroy, resizing when `count / bucket_count` passes `max_load`. `hmap_check_invariants` verifies bucket placement, `count` and the load bound. Randomized test against your sorted array of pairs."
+skills = ["build quest", "chaining", "resizing"]
+
+[[quest]]
+id = "load-factor-sweep"
+title = "Load Factor Sweep"
+track = "hashing"
+kind = "quest"
+brief = "Sweep `max_load` from 0.25 to 8 on your chained map. Measure lookup time, average chain length and bytes per entry, and plot them on one chart."
+skills = ["Controller", "trade-offs"]
+
+[[quest]]
+id = "hash-set-of-ints"
+title = "Hash Set of Ints"
+track = "hashing"
+kind = "drill"
+brief = "Derive an int hash set from your chained map with an integer mixing function. Benchmark membership against your sorted array set from E-Rank."
+skills = ["hash sets", "integer hashing"]
+
+[[quest]]
+id = "cached-hash-accelerator"
+title = "Accelerator: Cached Hash"
+track = "hashing"
+kind = "quest"
+brief = "Store each key's full hash in its node. Use it to skip string compares on mismatches and to rehash without rehashing keys. Check it in `hmap_check_invariants`, then measure the lookup and resize speedup against the extra bytes per entry and report both."
+skills = ["accelerator quest"]
+
+[[quest]]
+id = "word-frequency-hash"
+title = "Word Frequency, Hashed"
+track = "hashing"
+kind = "drill"
+brief = "Replace the sort in your word frequency tool with your hash map and compare time and memory on a whole book."
+skills = ["hash maps", "applications"]
+
+[[quest]]
+id = "composite-keys"
+title = "Composite Keys"
+track = "hashing"
+kind = "drill"
+brief = "Hash a struct key of two ints and a string by combining field hashes. Write a test of the rule that equal keys must hash equal, and break it on purpose to see what your table does."
+skills = ["hash combining", "consistency"]
+
+[[quest]]
+id = "collide-your-own-table"
+title = "Collide Your Own Table"
+track = "hashing"
+kind = "quest"
+brief = "Generate thousands of keys that collide in your own map under djb2 and time the slowdown. Then add a random seed to the hash as a Controller and show the same keys spread out."
+skills = ["hash flooding", "seeding"]
+
+[[quest]]
+id = "two-sum-and-friends"
+title = "Two Sum and Friends"
+track = "hashing"
+kind = "drill"
+brief = "Solve two sum, longest run of consecutive values and the first repeated element in O(n) with your hash set. Verify each against an O(n^2) version."
+skills = ["hashing", "problem solving"]
+
+[[quest]]
+id = "group-anagrams"
+title = "Group Anagrams"
+track = "hashing"
+kind = "drill"
+brief = "Group the words of a dictionary into anagram classes with your hash map keyed by sorted letters. Print the five largest classes."
+skills = ["canonical keys"]
+
+[[quest]]
+id = "exact-distinct-count"
+title = "Exact Distinct Count"
+track = "hashing"
+kind = "drill"
+brief = "Count distinct values in a stream of 10^8 random 64 bit values with your hash set and record bytes used. Keep the number: sketches at B-Rank do it in kilobytes."
+skills = ["distinct counting", "memory cost"]
+
+[[quest]]
+id = "scoped-symbol-table"
+title = "Scoped Symbol Table"
+track = "hashing"
+kind = "quest"
+brief = "Build a symbol table for a toy language with nested scopes as a stack of hash maps: declare, lookup, enter scope, leave scope. Feed it a file of declarations and uses and report undeclared and shadowed names."
+skills = ["symbol tables", "scopes"]
+
+[[quest]]
+id = "classify-bst"
+title = "Classify the BST"
+track = "model"
+kind = "drill"
+brief = "Classify `root`, `count`, `cmp`, and node fields `key`, `value`, `left`, `right`, `parent` of a binary search tree map. Write every invariant, including that `parent` links mirror child links."
+skills = ["PCA", "BST"]
+
+[[quest]]
+id = "bst-build"
+title = "Build: Binary Search Tree"
+track = "trees"
+kind = "quest"
+brief = "Build `bst`, an int to int map with parent pointers: insert, find, remove with all three cases, min, max, in order iteration and postorder destroy. `bst_check_invariants` checks ordering by range, parent links and `count`. Randomized test against your sorted array set."
+skills = ["build quest", "BST"]
+
+[[quest]]
+id = "bst-remove-stress"
+title = "BST Remove Stress"
+track = "trees"
+kind = "drill"
+brief = "Stress removal on your BST: random inserts and removes weighted toward nodes with two children. Plant a successor bug and confirm the invariant check names it."
+skills = ["deletion", "stress testing"]
+
+[[quest]]
+id = "bst-height-experiment"
+title = "BST Height Experiment"
+track = "trees"
+kind = "drill"
+brief = "Insert n keys into your BST in random, sorted and zigzag order and plot height against n. Compare random order with 2 ln n."
+skills = ["tree height", "degeneration"]
+
+[[quest]]
+id = "successor-and-predecessor"
+title = "Successor and Predecessor"
+track = "trees"
+kind = "drill"
+brief = "Add successor and predecessor queries using parent pointers, and an in order iterator built on them with O(1) extra space."
+skills = ["iteration", "parent pointers"]
+
+[[quest]]
+id = "floor-and-ceiling"
+title = "Floor and Ceiling"
+track = "trees"
+kind = "drill"
+brief = "Add floor, ceiling and range report of keys in [lo, hi] to your BST, each in O(h + k). Test against your sorted array set."
+skills = ["ordered queries"]
+
+[[quest]]
+id = "subtree-size-accelerator"
+title = "Accelerator: Subtree Size"
+track = "trees"
+kind = "quest"
+brief = "Add `size` to every BST node. Keep it correct through insert and remove, verify it in `bst_check_invariants` by recounting, and use it for `select(k)` and `rank(key)` in O(h). Measure the extra cost of insert and remove and the speedup of select over in order walking."
+skills = ["accelerator quest", "order statistics"]
+
+[[quest]]
+id = "bst-from-sorted"
+title = "Build From Sorted"
+track = "trees"
+kind = "drill"
+brief = "Add `bst_build_sorted`, a Create that builds a perfectly balanced BST from a sorted array in O(n). Compare its height and build time with n inserts in random order."
+skills = ["Create", "balanced build"]
+
+[[quest]]
+id = "bst-serialize"
+title = "Serialize a BST"
+track = "trees"
+kind = "drill"
+brief = "Serialize your BST in preorder and rebuild it in O(n) with key bounds. Round trip random trees and compare shape and keys."
+skills = ["serialization"]
+
+[[quest]]
+id = "expression-tree"
+title = "Expression Tree"
+track = "trees"
+kind = "quest"
+brief = "Parse arithmetic with precedence and parentheses into a tree, evaluate it, print it fully parenthesized, and free it in postorder."
+skills = ["parsing", "trees"]
+
+[[quest]]
+id = "bst-lca"
+title = "Lowest Common Ancestor in a BST"
+track = "trees"
+kind = "drill"
+brief = "Find the lowest common ancestor of two keys in your BST in O(h) without parent pointers, then with them. Test against a brute force ancestor list."
+skills = ["LCA"]
+
+[[quest]]
+id = "first-child-next-sibling"
+title = "First Child, Next Sibling"
+track = "trees"
+kind = "quest"
+brief = "Store an n-ary tree as first child and next sibling pointers. Load a real directory tree into it and print sizes per folder like `du`."
+skills = ["n-ary trees"]
+
+[[quest]]
+id = "map-three-schemas"
+title = "One Map, Three Schemas"
+track = "model"
+kind = "quest"
+brief = "Write a `map.h` contract and implement it on your sorted array of pairs, your chained hash map and your BST. Pass one shared test suite and benchmark insert, lookup, ordered iteration and memory. Write a table explaining each result by the schema's accelerators and invariants."
+skills = ["ADT quest", "map"]
+
+[[quest]]
+id = "hidden-accelerators"
+title = "Find the Hidden Accelerators"
+track = "model"
+kind = "drill"
+brief = "Classify every field of a text editor buffer: an array of line strings, `line_count`, `longest_line_len`, `dirty`, `cursor_row`, `cursor_col`, `tab_width` and `total_bytes`. Find which fields are Accelerators, which are Controllers and which are Payload, and write the invariants linking them."
+skills = ["deletion test", "real structs"]
+
+[[quest]]
+id = "static-vs-dynamic-set"
+title = "Static or Dynamic Set"
+track = "model"
+kind = "quest"
+brief = "Build membership for 10^7 keys twice: as a static structure (C + Q + D, a sorted array built once) and as a dynamic one (your hash set, with M). Compare build time, query time, memory and how many invariants each has to defend."
+skills = ["static vs dynamic"]
+
+[[quest]]
+id = "classify-binary-heap-variants"
+title = "Classify Heap Variants"
+track = "model"
+kind = "drill"
+brief = "Classify the fields of a min heap with a position map from element id to array index. Show that the position map is an Accelerator for decrease key, and write the invariant tying it to the heap array."
+skills = ["PCA", "position maps"]
+
+[[quest]]
+id = "binary-heap-build"
+title = "Build: Binary Heap"
+track = "heaps"
+kind = "quest"
+brief = "Build `heap`, a min heap of ints with a comparator Controller: push, pop, peek, size, destroy and `heap_check_invariants` for the heap property. Randomized test against your sorted array set used as a reference priority queue."
+skills = ["build quest", "heap property"]
+
+[[quest]]
+id = "floyd-heapify"
+title = "Heapify in Linear Time"
+track = "heaps"
+kind = "drill"
+brief = "Add `heap_build`, a Create that heapifies an array bottom up. Count sift steps against n pushes and plot both for n up to 10^7."
+skills = ["Create", "heapify"]
+
+[[quest]]
+id = "heapsort"
+title = "Heapsort"
+track = "sorting"
+kind = "drill"
+brief = "Sort in place with heapify and repeated pop, reusing your sift down. Add it to your sort benchmark suite."
+skills = ["heapsort"]
+
+[[quest]]
+id = "top-k-with-heap"
+title = "Top K With a Heap"
+track = "heaps"
+kind = "drill"
+brief = "Redo your E-Rank top k with a min heap of size k and compare with your sorted array timings for k = 10 and k = 10000."
+skills = ["top k"]
+
+[[quest]]
+id = "k-way-merge"
+title = "K Way Merge"
+track = "heaps"
+kind = "drill"
+brief = "Merge k sorted files of integers into one with your heap. Test with k from 1 to 1000 and empty files."
+skills = ["merging", "heaps"]
+
+[[quest]]
+id = "running-median"
+title = "Running Median"
+track = "heaps"
+kind = "drill"
+brief = "Keep the median of a stream with a max heap and a min heap. Write the balancing invariant between the two and check it after every insert."
+skills = ["two heaps", "invariants"]
+
+[[quest]]
+id = "priority-queue-three-schemas"
+title = "Priority Queue on Three Schemas"
+track = "heaps"
+kind = "quest"
+brief = "Write a `pq.h` contract and implement it on an unsorted array, a sorted array and your binary heap. Pass the same tests, benchmark push heavy, pop heavy and mixed workloads, and explain the results by the invariants each schema keeps."
+skills = ["ADT quest", "priority queues"]
+
+[[quest]]
+id = "d-ary-heap"
+title = "D-ary Heap"
+track = "heaps"
+kind = "drill"
+brief = "Make the arity of your heap a Controller and benchmark d = 2, 4 and 8 on push heavy and pop heavy workloads."
+skills = ["d-ary heaps", "Controller"]
+
+[[quest]]
+id = "break-sift-down"
+title = "Break Sift Down"
+track = "heaps"
+kind = "drill"
+brief = "Plant three bugs in sift down: wrong child chosen, stopping one level early, and off by one at the last parent. Record how many random operations `heap_check_invariants` needs to catch each."
+skills = ["invariants", "fault injection"]
+
+[[quest]]
+id = "event-simulation"
+title = "Discrete Event Simulation"
+track = "heaps"
+kind = "quest"
+brief = "Simulate a bank with k tellers and random arrivals using your heap as the event queue. Report average waiting time against k."
+skills = ["simulation", "event queues"]
+
+[[quest]]
+id = "classify-adjacency-list"
+title = "Classify the Adjacency List"
+track = "graphs"
+kind = "drill"
+brief = "Classify the fields of a graph stored as an array of vertices, each with a dynamic array of neighbors, plus `vertex_count`, `edge_count` and `directed`. Write the invariants, including symmetry for undirected graphs."
+skills = ["PCA", "graphs"]
+
+[[quest]]
+id = "adjacency-list-build"
+title = "Build: Adjacency List Graph"
+track = "graphs"
+kind = "quest"
+brief = "Build `graph` with add vertex, add edge, remove edge, neighbors, degree, has edge, load from an edge list file and destroy. `graph_check_invariants` checks endpoints, symmetry and `edge_count`. Randomized test against your adjacency matrix from E-Rank."
+skills = ["build quest", "adjacency lists"]
+
+[[quest]]
+id = "bfs-distances"
+title = "BFS Distances"
+track = "graphs"
+kind = "drill"
+brief = "Compute BFS distances and parents from a source on your adjacency list graph, with your ring buffer as the queue. Print the path to any vertex."
+skills = ["BFS"]
+
+[[quest]]
+id = "dfs-two-ways"
+title = "DFS Two Ways"
+track = "graphs"
+kind = "drill"
+brief = "Write DFS recursively and with your stack, recording discovery and finish times. Show both give a valid DFS order on the same graph."
+skills = ["DFS", "explicit stack"]
+
+[[quest]]
+id = "connected-components"
+title = "Connected Components"
+track = "graphs"
+kind = "drill"
+brief = "Label connected components of an undirected graph with BFS and report their sizes. Test on random graphs around the threshold where a giant component appears."
+skills = ["components"]
+
+[[quest]]
+id = "bipartite-check"
+title = "Bipartite Check"
+track = "graphs"
+kind = "drill"
+brief = "Two color a graph with BFS or report an odd cycle as proof that it is not bipartite."
+skills = ["bipartite", "certificates"]
+
+[[quest]]
+id = "maze-shortest-path"
+title = "Maze Shortest Path"
+track = "graphs"
+kind = "drill"
+brief = "Find the shortest path through a character maze with BFS on your implicit grid graph and draw the path into the maze."
+skills = ["BFS", "path reconstruction"]
+
+[[quest]]
+id = "topological-sort"
+title = "Topological Sort"
+track = "graphs"
+kind = "drill"
+brief = "Order a build dependency file topologically with Kahn's algorithm, reporting a cycle when one exists. Check the output order against every edge."
+skills = ["topological sort"]
+
+[[quest]]
+id = "directed-cycle-colors"
+title = "Directed Cycles by Color"
+track = "graphs"
+kind = "drill"
+brief = "Detect a cycle in a directed graph with white, gray and black DFS colors and print the cycle. Cross check with your topological sort."
+skills = ["cycle detection"]
+
+[[quest]]
+id = "word-ladder"
+title = "Word Ladder"
+track = "graphs"
+kind = "quest"
+brief = "Find the shortest chain of single letter changes between two words of a dictionary with BFS on an implicit graph, using your hash set for visited words."
+skills = ["implicit graphs", "BFS"]
+
+[[quest]]
+id = "dijkstra-binary-heap"
+title = "Dijkstra With a Binary Heap"
+track = "graphs"
+kind = "quest"
+brief = "Run Dijkstra on your weighted adjacency list graph with your binary heap as the frontier, using lazy deletion. Test against Bellman-Ford style relaxation on random graphs and report the number of stale pops."
+skills = ["Dijkstra", "heaps"]
+
+[[quest]]
+id = "graph-statistics"
+title = "Graph Statistics"
+track = "graphs"
+kind = "quest"
+brief = "Load a real road or social network edge list into your graph and report vertex and edge counts, degree distribution, components and memory used."
+skills = ["real graphs"]
+
+[[quest]]
+id = "maximum-subarray"
+title = "Maximum Subarray"
+track = "paradigms"
+kind = "drill"
+brief = "Find the maximum subarray sum by divide and conquer in O(n log n) and by Kadane in O(n). Test both against brute force."
+skills = ["divide and conquer", "Kadane"]
+
+[[quest]]
+id = "majority-element"
+title = "Majority Element"
+track = "paradigms"
+kind = "drill"
+brief = "Find a majority element by divide and conquer, then by Boyer-Moore voting in O(1) space. Test arrays with and without a majority."
+skills = ["divide and conquer"]
+
+[[quest]]
+id = "dp-stairs-and-tiles"
+title = "Stairs and Tiles"
+track = "paradigms"
+kind = "drill"
+brief = "Count ways to climb n stairs with steps of 1, 2 or 3 and to tile a 2 by n board with dominoes, top down and bottom up. Reduce bottom up to O(1) memory."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "dp-coin-change"
+title = "Coin Change, Both Ways"
+track = "paradigms"
+kind = "drill"
+brief = "Compute the fewest coins and the number of ways to make an amount for any coin set. Explain why swapping the loop order changes counting combinations into permutations."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "dp-lcs"
+title = "Longest Common Subsequence"
+track = "paradigms"
+kind = "drill"
+brief = "Compute the LCS of two strings with a table and reconstruct one optimal subsequence. Test against brute force on short strings."
+skills = ["dynamic programming", "reconstruction"]
+
+[[quest]]
+id = "dp-edit-distance"
+title = "Edit Distance"
+track = "paradigms"
+kind = "quest"
+brief = "Compute Levenshtein distance with two rows of memory and print the edit script with a full table. Use it to suggest spelling fixes from a dictionary."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "dp-knapsack"
+title = "0/1 Knapsack"
+track = "paradigms"
+kind = "drill"
+brief = "Solve 0/1 knapsack with a one dimensional table, reconstruct the chosen items with a second table, and check against brute force for n up to 20."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "dp-lis-quadratic"
+title = "Longest Increasing Subsequence"
+track = "paradigms"
+kind = "drill"
+brief = "Find the LIS in O(n^2) with reconstruction. Keep it: C-Rank asks for O(n log n)."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "dp-grid-min-path"
+title = "Minimum Path in a Grid"
+track = "paradigms"
+kind = "drill"
+brief = "Find the minimum sum path from top left to bottom right moving right or down, print the path, and handle blocked cells."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "activity-selection"
+title = "Activity Selection"
+track = "paradigms"
+kind = "drill"
+brief = "Select the most non overlapping intervals greedily by end time. Prove the exchange argument in a paragraph and test against brute force."
+skills = ["greedy", "exchange argument"]
+
+[[quest]]
+id = "fractional-knapsack"
+title = "Fractional Knapsack"
+track = "paradigms"
+kind = "drill"
+brief = "Solve fractional knapsack greedily with your sorting, and show on one example that the same greedy fails for 0/1 knapsack."
+skills = ["greedy"]
+
+[[quest]]
+id = "subset-sum-backtracking"
+title = "Subset Sum by Backtracking"
+track = "paradigms"
+kind = "drill"
+brief = "Find all subsets summing to a target with backtracking and sorted pruning. Count nodes visited with and without pruning."
+skills = ["backtracking", "pruning"]
+
+[[quest]]
+id = "word-search-grid"
+title = "Word Search in a Grid"
+track = "paradigms"
+kind = "drill"
+brief = "Find whether a word can be traced through adjacent cells of a letter grid without reusing a cell, with backtracking and an in place visited mark that is always restored."
+skills = ["backtracking"]
+
+[[quest]]
+id = "sudoku-solver"
+title = "Sudoku Solver"
+track = "paradigms"
+kind = "quest"
+brief = "Solve sudoku with backtracking over row, column and box bitmasks as Accelerators, choosing the most constrained cell first. Verify every solution and report nodes visited on the hardest puzzles you can find."
+skills = ["backtracking", "bitmasks"]
+
+[[quest]]
+id = "dp-memo-vs-table"
+title = "Memo or Table"
+track = "paradigms"
+kind = "drill"
+brief = "Solve LCS top down with memoization and bottom up with a table. Compare memory, time and the number of states each one actually visits on similar and dissimilar strings."
+skills = ["memoization", "tabulation"]
+
+[[quest]]
+id = "classify-trie"
+title = "Classify the Trie"
+track = "strings"
+kind = "drill"
+brief = "Classify the fields of a trie node with 26 child pointers, `is_terminal` and `prefix_count`, plus a trie with `root` and `word_count`. Write the invariant that forbids dead branches."
+skills = ["PCA", "tries"]
+
+[[quest]]
+id = "trie-build"
+title = "Build: Trie"
+track = "strings"
+kind = "quest"
+brief = "Build `trie` over lowercase words: insert, contains, starts with, remove with pruning, iterate in order and destroy. `trie_check_invariants` checks that every leaf is terminal and `word_count` matches. Randomized test against your hash set of strings."
+skills = ["build quest", "tries"]
+
+[[quest]]
+id = "trie-autocomplete"
+title = "Autocomplete"
+track = "strings"
+kind = "drill"
+brief = "Return the first k completions of a prefix in lexicographic order from your trie, on a full dictionary."
+skills = ["prefix queries"]
+
+[[quest]]
+id = "prefix-count-accelerator"
+title = "Accelerator: Prefix Counts"
+track = "strings"
+kind = "drill"
+brief = "Add `prefix_count` to every trie node so counting words with a prefix is O(length). Verify it in `trie_check_invariants`, then measure insert and remove cost before and after."
+skills = ["accelerator quest"]
+
+[[quest]]
+id = "rabin-karp"
+title = "Rabin-Karp"
+track = "strings"
+kind = "drill"
+brief = "Find all occurrences of a pattern with a rolling hash, verifying each candidate. Count false positives with a small modulus and a large one."
+skills = ["rolling hash"]
+
+[[quest]]
+id = "kmp-prefix-function"
+title = "KMP"
+track = "strings"
+kind = "drill"
+brief = "Compute the prefix function and search with KMP. Count comparisons on the input that made your naive search quadratic at E-Rank."
+skills = ["KMP", "linear time"]
+
+[[quest]]
+id = "string-interning"
+title = "String Interning"
+track = "strings"
+kind = "drill"
+brief = "Intern strings in your hash map so equal strings share one pointer. Replace string comparisons in your symbol table with pointer comparisons and measure the speedup."
+skills = ["interning"]
+
+[[quest]]
+id = "line-index"
+title = "Line Index"
+track = "strings"
+kind = "drill"
+brief = "Build a static array of line start offsets for a file, then answer byte offset to line and column with your lower bound. Classify the line index as a static Accelerator over the text."
+skills = ["static structures", "binary search"]
+
+[[quest]]
+id = "longest-common-prefix"
+title = "Longest Common Prefix"
+track = "strings"
+kind = "drill"
+brief = "Find the longest common prefix of a word list by sorting and comparing first and last, and again with your trie."
+skills = ["prefixes"]
+
+[[quest]]
+id = "simple-tokenizer"
+title = "A Simple Tokenizer"
+track = "strings"
+kind = "quest"
+brief = "Tokenize C like source into identifiers, numbers, strings and operators into a vector of tokens with line numbers, rejecting unterminated strings."
+skills = ["lexing"]
+
+[[quest]]
+id = "prefix-sums"
+title = "Prefix Sums"
+track = "range"
+kind = "drill"
+brief = "Build a static prefix sum structure with `psum_build`, `psum_query(l, r)` and `psum_destroy`, and no mutator. Test against summing the range directly."
+skills = ["prefix sums", "static structures"]
+
+[[quest]]
+id = "prefix-sums-2d"
+title = "2D Prefix Sums"
+track = "range"
+kind = "drill"
+brief = "Extend prefix sums to rectangles of a matrix. Test every rectangle of small random matrices against direct sums."
+skills = ["2D prefix sums"]
+
+[[quest]]
+id = "difference-array"
+title = "Difference Array"
+track = "range"
+kind = "drill"
+brief = "Apply many range add updates offline with a difference array and one prefix pass. Compare with applying each update directly."
+skills = ["difference arrays"]
+
+[[quest]]
+id = "dynamic-prefix-sums"
+title = "Make Prefix Sums Dynamic"
+track = "range"
+kind = "drill"
+brief = "Add a point update to your prefix sum structure by rebuilding the suffix. Measure the O(n) update against the O(1) query, and explain why the static structure was the better one until updates appeared."
+skills = ["static vs dynamic"]
+
+[[quest]]
+id = "sqrt-block-sums"
+title = "Square Root Blocks"
+track = "range"
+kind = "quest"
+brief = "Split an array into blocks of size about sqrt n with a block sum Accelerator. Support point update and range sum, check block sums in `check_invariants`, and sweep the block size as a Controller."
+skills = ["sqrt decomposition"]
+
+[[quest]]
+id = "range-min-blocks"
+title = "Range Minimum With Blocks"
+track = "range"
+kind = "drill"
+brief = "Answer range minimum queries with block minima and point updates. Explain why updating a block minimum on increase costs more than on decrease."
+skills = ["range minimum", "accelerator upkeep"]
+
+[[quest]]
+id = "extended-euclid"
+title = "Extended Euclid"
+track = "math"
+kind = "drill"
+brief = "Compute x and y with ax + by = gcd(a, b), and use it to solve linear Diophantine equations. Check every solution by substitution."
+skills = ["extended Euclid"]
+
+[[quest]]
+id = "modular-inverse"
+title = "Modular Inverse"
+track = "math"
+kind = "drill"
+brief = "Compute modular inverses with extended Euclid and with Fermat's little theorem for prime moduli. Build an inverse table for 1 to n in O(n)."
+skills = ["inverses"]
+
+[[quest]]
+id = "fermat-test"
+title = "Fermat Test"
+track = "math"
+kind = "drill"
+brief = "Test primality with the Fermat test and fast power. Find the Carmichael numbers below 10^6 that fool it for every base."
+skills = ["probabilistic primality"]
+
+[[quest]]
+id = "classify-bigint"
+title = "Classify the Big Integer"
+track = "math"
+kind = "drill"
+brief = "Classify `limbs`, `len`, `cap` and `sign` of a big integer on a limb array. Write the invariants that there are no leading zero limbs and that zero has one sign."
+skills = ["PCA", "big integers"]
+
+[[quest]]
+id = "bigint-build"
+title = "Build: Big Integer"
+track = "math"
+kind = "quest"
+brief = "Build an unsigned big integer on 32 bit limbs with parse, print, compare, add, subtract and schoolbook multiply. `bigint_check_invariants` runs after every operation. Test against `__int128` for small values and against identities for large ones."
+skills = ["build quest", "arbitrary precision"]
+
+[[quest]]
+id = "bigint-factorial"
+title = "Big Factorials"
+track = "math"
+kind = "drill"
+brief = "Print 1000! and the 10000th Fibonacci number with your big integer, and check digit counts against known values."
+skills = ["big integers"]
+
+[[quest]]
+id = "matrix-multiply-orders"
+title = "Matrix Multiply Loop Orders"
+track = "math"
+kind = "quest"
+brief = "Multiply matrices from your row major matrix in all six loop orders and time them for n = 512 and 1024. Explain the winner with your stride benchmark."
+skills = ["matrices", "locality"]
+
+[[quest]]
+id = "matrix-power-fibonacci"
+title = "Fibonacci by Matrix Power"
+track = "math"
+kind = "drill"
+brief = "Compute the nth Fibonacci number modulo a prime with 2 by 2 matrix fast power for n up to 10^18."
+skills = ["matrix exponentiation"]
+
+[[quest]]
+id = "binomials-mod-p"
+title = "Binomials Modulo a Prime"
+track = "math"
+kind = "drill"
+brief = "Compute binomial coefficients modulo a prime with precomputed factorials and inverse factorials, and check against Pascal's triangle for small n."
+skills = ["combinatorics"]
+
+[[quest]]
+id = "segmented-sieve"
+title = "Segmented Sieve"
+track = "math"
+kind = "quest"
+brief = "Sieve primes in a range [L, L + 10^7) for L near 10^12 with a segmented sieve on your bitset. Check against trial division on samples."
+skills = ["sieve", "segmenting"]
+
+[[quest]]
+id = "rational-numbers"
+title = "Rational Numbers"
+track = "math"
+kind = "drill"
+brief = "Build a rational type with the invariant that gcd(num, den) is 1 and den is positive, checked after every arithmetic operation. Sum the harmonic series to 100 terms exactly."
+skills = ["invariants", "normalization"]
+
+[[quest]]
+id = "boss-two-schemas-one-contract"
+title = "BOSS: Two Schemas, One Contract"
+track = "model"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from D-Rank."
+brief = "Ship a route planner for a city road file: your map contract (two schemas) names places, your graph stores roads, your priority queue contract (two schemas) drives Dijkstra and your queue contract drives BFS for hop counts. Every structure carries its PCA and invariants block and `x_check_invariants`, every contract has a shared test suite, and a benchmark report compares the schemas for each ADT on this workload."
 skills = ["everything from D-Rank"]
