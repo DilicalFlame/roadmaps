@@ -1926,6 +1926,294 @@ kind = "quest"
 brief = "Build an ESP32 sensor with a web interface, a default password and an unauthenticated update endpoint. Attack it from your lab, then fix it with unique credentials, TLS and signed updates."
 skills = ["iot", "secure updates"]
 
+# ---- Malware Analysis ----
+
+[[quest]]
+id = "mal-static-strings-imports"
+title = "Static Triage: Strings and Imports"
+track = "mal"
+kind = "drill"
+brief = "On a benign sample you build, pull its strings and imported functions and reason from them about its likely capabilities (files, network, crypto) before running it. Write the capability guess and check it later."
+skills = ["static analysis", "imports"]
+
+[[quest]]
+id = "mal-pe-structure"
+title = "Reading a PE File"
+track = "mal"
+kind = "drill"
+brief = "Open a Windows executable you compiled in a PE viewer and read its sections, imports and a suspicious high entropy section you add on purpose. Note what each field would tell you about an unknown sample."
+skills = ["pe", "static"]
+
+[[quest]]
+id = "mal-dynamic-procmon"
+title = "Dynamic Analysis with a Process Monitor"
+track = "mal"
+kind = "drill"
+brief = "Run a benign test program in the analysis VM under a process and file monitor, capture the files, registry keys and processes it touches, and summarize its behavior. Revert the snapshot afterward."
+skills = ["dynamic analysis", "monitoring"]
+
+[[quest]]
+id = "mal-fake-services"
+title = "Faking the Network"
+track = "mal"
+kind = "drill"
+brief = "Point your analysis VM at a simulated network that answers DNS and HTTP, then run a benign program that tries to call home and capture where it wanted to go. Keep the VM off the real network."
+skills = ["network simulation", "dynamic"]
+
+[[quest]]
+id = "mal-persistence-hunt"
+title = "Finding Persistence"
+track = "mal"
+kind = "drill"
+brief = "Have a benign program install itself in an autostart location, then find it with an autoruns style tool as if you did not know where it was. Remove it and confirm it is gone."
+skills = ["persistence", "hunting"]
+
+[[quest]]
+id = "mal-basic-unpacking"
+title = "A Packed Sample, Observed"
+track = "mal"
+kind = "drill"
+brief = "Pack a benign program with a public packer, see how its strings and imports disappear from a static view, and note the point at runtime where the real code would appear in memory. Keep it in the VM."
+skills = ["packing", "static"]
+
+[[quest]]
+id = "mal-first-yara"
+title = "Your First YARA Rule"
+track = "mal"
+kind = "drill"
+brief = "Write a YARA rule that matches a distinctive string or byte pattern in a benign test sample and not in your clean files. Run it over a folder and check the hits."
+skills = ["yara", "signatures"]
+
+[[quest]]
+id = "mal-document-macro"
+title = "A Macro in a Document"
+track = "mal"
+kind = "quest"
+brief = "Build a document with a benign macro that writes a marker file, then analyze it the safe way: extract and read the macro without enabling it, and record what it would have done."
+skills = ["maldoc", "macros"]
+
+[[quest]]
+id = "mal-powershell-decode"
+title = "Decoding an Obfuscated Script"
+track = "mal"
+kind = "quest"
+brief = "Write a lightly obfuscated PowerShell or shell script for a benign action (encoded, with a layer of base64), then decode a copy of it back to readable code step by step."
+skills = ["deobfuscation", "scripting"]
+
+[[quest]]
+id = "mal-ioc-writeup"
+title = "Indicators and a Short Report"
+track = "mal"
+kind = "quest"
+brief = "From your analysis of a benign sample, write a short report with its hashes, the files and keys it touched, and its network target, in a form someone else could act on. Hand the indicators to the Watchtower."
+skills = ["iocs", "reporting"]
+
+[[quest]]
+id = "mal-sandbox-service"
+title = "Using an Analysis Sandbox"
+track = "mal"
+kind = "drill"
+brief = "Run a benign sample through an automated analysis sandbox and read its report, then compare what the automation found with your own manual look. Note what each one caught that the other missed."
+skills = ["sandbox", "automation"]
+
+[[quest]]
+id = "mal-family-triage"
+title = "Telling Two Samples Apart"
+track = "mal"
+kind = "quest"
+brief = "Build two benign samples that share some code and differ in the rest, then use static features to say what is common and what changed. This is the start of thinking in families."
+skills = ["families", "comparison"]
+
+# ---- Adversary Emulation and Purple Teaming ----
+
+[[quest]]
+id = "red-attack-navigator"
+title = "Navigating ATT&CK"
+track = "red"
+kind = "drill"
+brief = "Use the ATT&CK matrix to pick a small set of techniques you could run in your lab, and build a simple coverage sheet of which ones your defenses might see. You will fill it in as you test."
+skills = ["att&ck", "planning"]
+
+[[quest]]
+id = "red-first-emulation"
+title = "A First Emulation Step"
+track = "red"
+kind = "quest"
+brief = "Run one benign, well understood technique on a lab host you control (for example a scheduled task that writes a marker), then look for it from the defender's chair. Record whether it was visible."
+skills = ["emulation", "detection"]
+
+[[quest]]
+id = "red-phishing-basics"
+title = "Phishing, from Both Sides"
+track = "red"
+kind = "quest"
+brief = "Send a benign test lure to a consenting lab user, track the click, then look at what a defender would have seen. Write one technical control and one human control that would help."
+skills = ["phishing", "awareness"]
+
+[[quest]]
+id = "red-living-off-the-land"
+title = "Living Off the Land"
+track = "red"
+kind = "drill"
+brief = "Perform a benign action using only built in system tools on a lab host, then note why using normal tools makes an attacker harder to spot than dropping new binaries. Check what the logs captured."
+skills = ["lolbins", "stealth"]
+
+[[quest]]
+id = "red-basic-discovery"
+title = "Discovery on a Foothold"
+track = "red"
+kind = "drill"
+brief = "From a single lab host you control, enumerate users, shares and reachable services the way an attacker taking stock would, and record each command. Note which were loud in the logs."
+skills = ["discovery", "enumeration"]
+
+[[quest]]
+id = "red-c2-concept"
+title = "What Command and Control Is"
+track = "red"
+kind = "quest"
+brief = "Set up a simple benign beacon between two lab hosts that checks in on an interval, entirely inside the Range, to understand how command and control works. Then look at the pattern it leaves on the network."
+skills = ["c2", "concept"]
+
+[[quest]]
+id = "red-simple-exfil"
+title = "Moving Data Out, Marked"
+track = "red"
+kind = "drill"
+brief = "Move a marked dummy file from one lab host to a collector you control inside the Range, then look at how the transfer appears to a defender. Keep it all in the lab."
+skills = ["exfiltration", "detection"]
+
+[[quest]]
+id = "red-persistence-basics"
+title = "A Simple Persistence"
+track = "red"
+kind = "drill"
+brief = "Install one benign persistence mechanism on a lab host so a marker program survives a reboot, then find it from the defender's chair and remove it. Confirm it is gone."
+skills = ["persistence", "cleanup"]
+
+[[quest]]
+id = "red-map-to-attack"
+title = "Mapping Your Steps"
+track = "red"
+kind = "quest"
+brief = "Take a short chain of benign actions you ran in the lab and map each one to an ATT&CK technique with the evidence it left. Fill in your coverage sheet from it."
+skills = ["att&ck", "mapping"]
+
+[[quest]]
+id = "red-first-purple"
+title = "A First Purple Exercise"
+track = "red"
+kind = "quest"
+brief = "Run a handful of benign techniques against the Range while the defender watches, then sit together and note which were detected and which were not. Write one detection to close the clearest gap."
+skills = ["purple team", "detection"]
+
+[[quest]]
+id = "red-engagement-notes"
+title = "Keeping Engagement Notes"
+track = "red"
+kind = "drill"
+brief = "Build the habit of a clean engagement log: every action, its time, its target in scope, and the result. Produce one for a short lab exercise so a reader could follow exactly what you did."
+skills = ["documentation", "method"]
+
+# ---- Binary Exploitation (depth) ----
+
+[[quest]]
+id = "pwn-stack-layout-draw"
+title = "Drawing the Stack"
+track = "pwn"
+kind = "drill"
+brief = "For a small C function you wrote, draw the stack frame: saved return address, saved frame pointer, locals and buffer, then confirm the layout in a debugger. This picture underlies every stack bug."
+skills = ["stack", "layout"]
+
+[[quest]]
+id = "pwn-controlling-eip"
+title = "Taking the Return Address"
+track = "pwn"
+kind = "quest"
+brief = "In a lab program with an unchecked buffer and no mitigations, overflow it to overwrite the saved return address with a value you choose and redirect execution. Then rebuild with a stack canary and show it caught."
+skills = ["overflow", "control flow"]
+
+[[quest]]
+id = "pwn-shellcode-intro"
+title = "A First Payload"
+track = "pwn"
+kind = "drill"
+brief = "On a lab program that runs injected bytes with the stack executable, deliver a tiny payload that runs a local command you choose. Then turn on a non executable stack and watch it stop working."
+skills = ["shellcode", "dep"]
+
+[[quest]]
+id = "pwn-bad-chars"
+title = "Bad Characters and Offsets"
+track = "pwn"
+kind = "drill"
+brief = "Find the exact overflow offset with a cyclic pattern and identify which bytes your input mangles, the fiddly groundwork of a reliable exploit. Script both steps for your lab target."
+skills = ["offsets", "exploitation"]
+
+[[quest]]
+id = "pwn-integer-bugs"
+title = "Integer Bugs Lead to Memory Bugs"
+track = "pwn"
+kind = "drill"
+brief = "Write a lab program where an integer overflow or signedness bug makes an allocation or a length wrong, then show it leads to an out of bounds access. Fix it with correct checks."
+skills = ["integers", "memory"]
+
+[[quest]]
+id = "pwn-gdb-exploit-workflow"
+title = "A Debugger Exploitation Workflow"
+track = "pwn"
+kind = "drill"
+brief = "Build a repeatable debugger workflow for your lab targets: inspect memory, find where input lands, and watch the crash. Use a scripting extension to speed the repetitive parts."
+skills = ["gdb", "workflow"]
+
+# ---- Hardware, Embedded and OT (depth) ----
+
+[[quest]]
+id = "hw-datasheet-reading"
+title = "Reading a Datasheet"
+track = "hw"
+kind = "drill"
+brief = "Take a chip on a board you own, find its datasheet, and identify the power, ground and the debug or serial pins. Confirm one pin's role with a multimeter."
+skills = ["datasheet", "hardware"]
+
+[[quest]]
+id = "hw-multimeter-basics"
+title = "The Multimeter"
+track = "hw"
+kind = "drill"
+brief = "Use a multimeter to measure voltage, check continuity and identify ground on a device you own, the first tool for understanding any board. Record the pinout you work out."
+skills = ["multimeter", "electronics"]
+
+[[quest]]
+id = "hw-flash-chip-id"
+title = "Identifying a Flash Chip"
+track = "hw"
+kind = "drill"
+brief = "Find the flash chip on a device you own, read its part number, and look up its interface and size from the datasheet. Note how you would read it off the board later."
+skills = ["flash", "hardware"]
+
+[[quest]]
+id = "hw-serial-console-listen"
+title = "Listening on a Serial Console"
+track = "hw"
+kind = "quest"
+brief = "Connect a USB serial adapter to the UART header of a device you own at the right baud rate and capture its boot output. Write down what the boot log reveals."
+skills = ["uart", "console"]
+
+[[quest]]
+id = "hw-firmware-strings"
+title = "Strings in a Firmware Image"
+track = "hw"
+kind = "drill"
+brief = "Take a firmware image for a device you own, run strings and a file carver over it, and find configuration, URLs or credentials left in the clear. Note the risk each one poses."
+skills = ["firmware", "triage"]
+
+[[quest]]
+id = "hw-gpio-first"
+title = "Your First Circuit"
+track = "hw"
+kind = "drill"
+brief = "Wire an LED and a button to a microcontroller you own and write the few lines that read the button and light the LED. This is the base you build sensors and attacks on later."
+skills = ["gpio", "microcontroller"]
+
 # ---- Boss ----
 
 [[quest]]

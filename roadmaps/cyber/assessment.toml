@@ -1154,3 +1154,69 @@ prompt = "Emulating a named threat actor is grounded in:"
 options = ["Guesswork", "That actor's documented techniques", "Random tooling", "The newest CVE"]
 answer = 2
 explain = "Faithful emulation reproduces the actor's known, documented behavior."
+
+# ---- E and D gates for mal and red ----
+
+[[question]]
+track = "mal"
+gate = "E"
+prompt = "What must be true of the environment before you run any real malware sample?"
+options = ["It has fast internet", "It is isolated with no path to anything you value, and can be reverted", "It runs the latest antivirus", "It has lots of memory"]
+answer = 2
+explain = "Isolation and snapshots come first: a sample must never reach a network or data you care about."
+
+[[question]]
+track = "mal"
+gate = "E"
+prompt = "Why do you gather a sample's hashes, type and strings before running it?"
+options = ["To speed it up", "To form a static first impression safely, without executing it", "To delete it", "To sign it"]
+answer = 2
+explain = "Static triage tells you a lot at zero risk, before any dynamic analysis."
+
+[[question]]
+track = "mal"
+gate = "D"
+prompt = "Imported functions in a benign sample are useful because they:"
+options = ["Reveal the source code", "Hint at its capabilities, such as network, file or crypto use", "Contain the key", "Show the author"]
+answer = 2
+explain = "The import table suggests what the program can do before you run it."
+
+[[question]]
+track = "mal"
+gate = "D"
+prompt = "Pointing an analysis VM at a simulated network lets you:"
+options = ["Speed up the sample", "See where a sample tries to connect without it reaching the real internet", "Patch the sample", "Sign the sample"]
+answer = 2
+explain = "A fake network captures callback behavior while keeping the sample contained."
+
+[[question]]
+track = "red"
+gate = "E"
+prompt = "What must precede every engagement, even against your own lab?"
+options = ["A new tool", "A written scope and authorization note", "A faster computer", "A vulnerability scan"]
+answer = 2
+explain = "Scope and authorization define what is in bounds and when to stop; nothing runs without them."
+
+[[question]]
+track = "red"
+gate = "E"
+prompt = "The cyber kill chain is useful because it:"
+options = ["Lists every CVE", "Breaks an intrusion into phases you can map actions and defenses to", "Ranks antivirus products", "Encrypts traffic"]
+answer = 2
+explain = "Thinking in phases helps you plan attacks and place defenses along the chain."
+
+[[question]]
+track = "red"
+gate = "D"
+prompt = "Living off the land means an attacker:"
+options = ["Brings many custom tools", "Uses built in system tools to blend in with normal activity", "Works only offline", "Avoids all logging by default"]
+answer = 2
+explain = "Using normal system tools makes malicious activity harder to distinguish from legitimate use."
+
+[[question]]
+track = "red"
+gate = "D"
+prompt = "In a purple team exercise, the point of running a technique is to:"
+options = ["Score a win against the defenders", "See whether it is detected and improve the detection together", "Avoid the blue team", "Break production"]
+answer = 2
+explain = "Purple teaming pairs attack and defense so each tested technique improves coverage."
