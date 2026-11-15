@@ -1,0 +1,969 @@
+# E-Rank: The First Cipher. File order is the recommended path, boss last.
+
+[[quest]]
+id = "the-workbench"
+title = "The Workbench"
+track = "eng"
+kind = "drill"
+brief = "Install Python 3 with the `cryptography` and `pynacl` packages, `openssl`, `gpg`, `age` and SageMath or a Jupyter kernel. Create a repository called the Armory with a test runner, and make one passing test that hashes `abc` with SHA-256 and compares it to the published digest."
+skills = ["tooling", "test vectors"]
+
+[[quest]]
+id = "dont-roll-your-own"
+title = "Don't Roll Your Own (Yet)"
+track = "eng"
+kind = "drill"
+brief = "For every language you use, find the vetted library (libsodium, Tink, `cryptography`, BoringSSL, RustCrypto, Go `x/crypto`) and write down the one high level API it recommends for encrypting a message. Add a note to the Armory README: everything in the Armory is for learning, real secrets go through these libraries."
+skills = ["library choice", "threat awareness"]
+
+[[quest]]
+id = "the-notebook"
+title = "The Notebook"
+track = "math"
+kind = "drill"
+brief = "Open the Notebook (SageMath or Jupyter) and compute `gcd`, `factor`, `inverse_mod` and `power_mod` on ten numbers of your choice. Save it in the Armory as the first page of your math notes."
+skills = ["SageMath", "notebooks"]
+
+[[quest]]
+id = "bits-bytes-bases"
+title = "Bits, Bytes and Bases"
+track = "math"
+kind = "drill"
+brief = "Write converters between bytes, binary, hex, decimal integers (big and little endian) and base64, and round trip 1000 random byte strings through every pair. Convert `Hi!` to all five by hand first and check against your code."
+skills = ["encodings", "endianness"]
+
+[[quest]]
+id = "encoding-pitfalls"
+title = "Encoding Pitfalls"
+track = "eng"
+kind = "drill"
+brief = "Produce five broken round trips on purpose: a key printed as UTF-8 text, base64 versus base64url, lost leading zero bytes when converting through an integer, a newline added by `echo`, and hex with mixed case compared as strings. Fix each and keep them as tests."
+skills = ["encodings", "byte handling"]
+
+[[quest]]
+id = "xor-bytes"
+title = "XOR Two Buffers"
+track = "sym"
+kind = "drill"
+brief = "Write `xor(a, b)` for equal length byte strings and a CLI that takes two hex strings and prints their XOR in hex. Reject unequal lengths with a clear error."
+skills = ["XOR", "bytes"]
+
+[[quest]]
+id = "xor-properties"
+title = "The Laws of XOR"
+track = "sym"
+kind = "drill"
+brief = "Check with property tests on random inputs that XOR is associative, commutative, has identity zero and that every value is its own inverse. Use the laws to swap two variables without a temporary and explain in one line why `c XOR k XOR k` gives back `c`."
+skills = ["XOR", "property testing"]
+
+[[quest]]
+id = "caesar-cipher"
+title = "Caesar's Shift"
+track = "classical"
+kind = "drill"
+brief = "Build a Caesar cipher CLI with a shift key that keeps case, leaves digits and punctuation alone, and decrypts with the same key. Encrypting then decrypting any text file must give the file back byte for byte."
+skills = ["substitution", "modular arithmetic"]
+
+[[quest]]
+id = "caesar-brute-force"
+title = "Twenty Six Keys"
+track = "classical"
+kind = "drill"
+brief = "Print all 26 decryptions of a Caesar ciphertext and spot the right one by eye. Time how long it takes your program, and write one sentence on why a key space this small is no protection."
+skills = ["brute force", "key space"]
+
+[[quest]]
+id = "rot13-atbash"
+title = "ROT13 and Atbash"
+track = "classical"
+kind = "drill"
+brief = "Implement ROT13 and Atbash and show with a test that each is its own inverse. Find one English word that ROT13 maps to another English word using a dictionary file."
+skills = ["involutions", "substitution"]
+
+[[quest]]
+id = "kerckhoffs-principle"
+title = "Kerckhoffs' Principle"
+track = "classical"
+kind = "drill"
+brief = "Write Kerckhoffs' principles in your own words and restate them for modern software. Find two documented cases where a secret proprietary algorithm was published or reverse engineered and broken, and note what the designers relied on."
+skills = ["security design", "history"]
+
+[[quest]]
+id = "cipher-timeline"
+title = "Three Thousand Years of Secrets"
+track = "classical"
+kind = "drill"
+brief = "Make a one page timeline of fifteen events from the scytale to AES and post-quantum standards, with a date and one sentence each. Mark which ones were breaks rather than new designs."
+skills = ["history"]
+
+[[quest]]
+id = "integer-division"
+title = "Division With Remainder"
+track = "math"
+kind = "drill"
+brief = "Compute quotient and remainder for positive and negative operands in Python, C and one more language and tabulate where they disagree. Write a `mod(a, n)` that always returns a value in 0 to n-1."
+skills = ["division", "remainders"]
+
+[[quest]]
+id = "modular-clock"
+title = "Clock Arithmetic"
+track = "math"
+kind = "drill"
+brief = "Print the addition and multiplication tables modulo 7 and modulo 8. Mark the rows of the multiplication table that contain a 1 and write down the pattern you see."
+skills = ["modular arithmetic", "units"]
+
+[[quest]]
+id = "letter-frequency"
+title = "Counting Letters"
+track = "classical"
+kind = "drill"
+brief = "Count letter frequencies in a public domain novel and print a terminal bar chart. Save the frequency table to a file the rest of your solvers will load."
+skills = ["frequency analysis", "corpora"]
+
+[[quest]]
+id = "chi-squared-scorer"
+title = "How English Is This?"
+track = "classical"
+kind = "drill"
+brief = "Score a text by the chi-squared distance of its letter counts from your English table. Use it to crack Caesar automatically and test on 50 random sentences encrypted with random shifts."
+skills = ["scoring", "statistics"]
+
+[[quest]]
+id = "single-byte-xor-crack"
+title = "One Byte Key"
+track = "sym"
+kind = "drill"
+brief = "Encrypt English sentences by XOR with a random single byte, then recover the byte and the text with your scorer. Extend the scorer to handle spaces and punctuation, and find the one encrypted line hidden among 300 random lines."
+skills = ["XOR", "scoring"]
+
+[[quest]]
+id = "repeating-key-xor"
+title = "Repeating Key XOR"
+track = "sym"
+kind = "drill"
+brief = "Encrypt and decrypt files with a repeating multi byte XOR key. Show that a file of zero bytes leaks the key directly."
+skills = ["XOR", "known plaintext"]
+
+[[quest]]
+id = "sha256sum-files"
+title = "Fingerprint a File"
+track = "hash"
+kind = "drill"
+brief = "Hash files with `sha256sum`, write a checksum file, and verify it with `sha256sum -c`. Change one byte in one file and confirm only that file fails."
+skills = ["hash functions", "integrity"]
+
+[[quest]]
+id = "hash-in-code"
+title = "The Hash Zoo"
+track = "hash"
+kind = "drill"
+brief = "Hash the same input with MD5, SHA-1, SHA-256, SHA-512, SHA3-256 and BLAKE2b in code. Print a table of output lengths and mark which ones are broken for collisions."
+skills = ["hash families", "digest sizes"]
+
+[[quest]]
+id = "avalanche-effect"
+title = "The Avalanche"
+track = "hash"
+kind = "drill"
+brief = "Flip one random input bit 1000 times and count how many SHA-256 output bits change each time. Plot the histogram and compare it with the binomial distribution around 128."
+skills = ["avalanche", "diffusion"]
+
+[[quest]]
+id = "streaming-hash"
+title = "Hashing in Pieces"
+track = "hash"
+kind = "drill"
+brief = "Hash a multi gigabyte file in 64 KiB chunks with the incremental API and check the result equals the one shot digest of a smaller file. Report throughput for SHA-256 and BLAKE2b."
+skills = ["incremental hashing", "performance"]
+
+[[quest]]
+id = "file-dedup"
+title = "Find the Twins"
+track = "hash"
+kind = "drill"
+brief = "Find duplicate files in a directory tree by size first and SHA-256 second, and print the groups. Explain why comparing sizes first is safe and saves time."
+skills = ["content addressing"]
+
+[[quest]]
+id = "git-blob-hash"
+title = "How Git Names Things"
+track = "hash"
+kind = "drill"
+brief = "Compute a git blob id yourself from the header `blob <size>`, a NUL byte and the content, and match `git hash-object`. Do the same for a SHA-256 repository created with `git init --object-format=sha256`."
+skills = ["content addressing", "git"]
+
+[[quest]]
+id = "crypto-glossary"
+title = "The Hunter's Glossary"
+track = "eng"
+kind = "drill"
+brief = "Write a glossary of 40 terms in your own words: plaintext, key, nonce, IV, salt, pepper, MAC, tag, digest, KDF, entropy, forward secrecy and more. Each entry gets one sentence and one example of misuse."
+skills = ["vocabulary"]
+
+[[quest]]
+id = "powers-of-two"
+title = "Feeling 2^128"
+track = "math"
+kind = "drill"
+brief = "Compute how long a machine doing 10^9, 10^12 and 10^18 operations per second needs to try 2^40, 2^64, 2^80 and 2^128 keys, and print the table in human units. Compare the last row with the age of the universe."
+skills = ["security levels", "estimation"]
+
+[[quest]]
+id = "bit-lengths"
+title = "Bits, Digits and Logarithms"
+track = "math"
+kind = "drill"
+brief = "Write `bit_length` and `digits10` without library helpers and check them on numbers up to 4096 bits. Answer with code: how many decimal digits does a 2048 bit RSA modulus have?"
+skills = ["logarithms", "big integers"]
+
+[[quest]]
+id = "euclid-gcd"
+title = "Euclid's Algorithm"
+track = "math"
+kind = "drill"
+brief = "Implement gcd iteratively and recursively, test it against the library on 10000 random pairs, and record the maximum number of steps. Find the pair under 1000 that needs the most steps and name the sequence it belongs to."
+skills = ["gcd", "Euclid"]
+
+[[quest]]
+id = "extended-euclid"
+title = "Bezout's Coefficients"
+track = "math"
+kind = "drill"
+brief = "Extend your gcd to return x and y with `a*x + b*y = gcd(a, b)` and property test the identity on large random inputs."
+skills = ["extended Euclid", "Bezout"]
+
+[[quest]]
+id = "modular-inverse"
+title = "Dividing Without Division"
+track = "math"
+kind = "drill"
+brief = "Compute modular inverses with extended Euclid, raising a clear error when none exists. Check against `pow(a, -1, n)` and print which residues modulo 26 have inverses."
+skills = ["modular inverse", "units"]
+
+[[quest]]
+id = "linear-congruences"
+title = "Solving ax = b mod n"
+track = "math"
+kind = "drill"
+brief = "Solve linear congruences, returning every solution in 0 to n-1, including the cases with no solution and with several. Test against brute force for all a, b below n = 60."
+skills = ["congruences", "gcd"]
+
+[[quest]]
+id = "affine-cipher"
+title = "The Affine Cipher"
+track = "classical"
+kind = "drill"
+brief = "Implement the affine cipher `E(x) = a*x + b mod 26` using your modular inverse for decryption. Reject keys whose `a` is not coprime with 26."
+skills = ["affine cipher", "modular inverse"]
+
+[[quest]]
+id = "affine-crack"
+title = "312 Keys"
+track = "classical"
+kind = "drill"
+brief = "Crack the affine cipher by trying every valid key with your scorer, then again from just two known plaintext letters by solving a linear congruence."
+skills = ["brute force", "known plaintext"]
+
+[[quest]]
+id = "substitution-cipher"
+title = "Mixed Alphabet"
+track = "classical"
+kind = "drill"
+brief = "Implement a monoalphabetic substitution cipher with a random key alphabet. Compute the size of its key space in bits and compare it with DES."
+skills = ["substitution", "key space"]
+
+[[quest]]
+id = "keyword-cipher"
+title = "Keyword Alphabets"
+track = "classical"
+kind = "drill"
+brief = "Generate a key alphabet from a keyword (deduplicated letters first, then the rest) and use it with your substitution cipher. Show that it is a tiny subset of the full key space."
+skills = ["key derivation", "substitution"]
+
+[[quest]]
+id = "ngram-tables"
+title = "Quadgram Statistics"
+track = "classical"
+kind = "drill"
+brief = "Build bigram, trigram and quadgram log probability tables from a large corpus and save them. Score real and shuffled sentences and show that quadgrams separate them far better than single letters."
+skills = ["n-grams", "language models"]
+
+[[quest]]
+id = "substitution-hill-climb"
+title = "Climbing to the Key"
+track = "classical"
+kind = "quest"
+brief = "Crack monoalphabetic substitution with hill climbing over key swaps and your quadgram score, with random restarts. It must solve 95 of 100 random ciphertexts of 300 letters in under a minute each."
+skills = ["hill climbing", "cryptanalysis"]
+
+[[quest]]
+id = "csprng-vs-random"
+title = "Predictable Randomness"
+track = "eng"
+kind = "drill"
+brief = "Show that two runs of Python's `random` with the same seed produce the same password, and that a time based seed can be guessed by trying seeds near the current time. Rewrite the generator with `secrets` and say why that fixes it."
+skills = ["CSPRNG", "seeding"]
+
+[[quest]]
+id = "os-randomness"
+title = "Where Randomness Comes From"
+track = "eng"
+kind = "drill"
+brief = "Read random bytes from `getrandom`, `/dev/urandom` and your language's API, and run `ent` or your own chi-squared test on 10 MB from each. Note why passing such a test proves nothing about unpredictability."
+skills = ["OS RNG", "statistical tests"]
+
+[[quest]]
+id = "password-entropy"
+title = "Entropy of a Password"
+track = "eng"
+kind = "drill"
+brief = "Compute the entropy of random passwords for several alphabets and lengths and of diceware passphrases. Roll real dice to create one six word passphrase and compute its entropy."
+skills = ["entropy", "passphrases"]
+
+[[quest]]
+id = "password-manager"
+title = "A Vault for Passwords"
+track = "eng"
+kind = "drill"
+brief = "Set up KeePassXC or Bitwarden, generate passwords for ten test accounts, and find in its documentation or settings which KDF and parameters protect the vault. Raise the KDF cost and time how long unlocking takes."
+skills = ["password managers", "KDF parameters"]
+
+[[quest]]
+id = "one-time-pad"
+title = "The One Time Pad"
+track = "sym"
+kind = "drill"
+brief = "Encrypt files with a pad from `os.urandom` as long as the file. Given one ciphertext, produce the pad that makes it decrypt to any other message of the same length, and write down why that is perfect secrecy."
+skills = ["one time pad", "perfect secrecy"]
+
+[[quest]]
+id = "pencil-otp"
+title = "A Pad Made of Dice"
+track = "classical"
+kind = "drill"
+brief = "Make a 50 letter pad with a 26 sided die or two dice, encrypt a message by hand with addition mod 26, and have your program decrypt it. Note every way the process could leak in the real world."
+skills = ["one time pad", "operational security"]
+
+[[quest]]
+id = "two-time-pad"
+title = "The Pad Used Twice"
+track = "sym"
+kind = "quest"
+brief = "Encrypt 20 English sentences with the same pad and recover them all without the pad, using crib dragging and your scorer column by column. Keep it as the first tool in the Breaker, your cryptanalysis toolkit."
+skills = ["key reuse", "crib dragging"]
+
+[[quest]]
+id = "vigenere-cipher"
+title = "Le Chiffre Indechiffrable"
+track = "classical"
+kind = "drill"
+brief = "Implement the Vigenere cipher with a keyword, skipping non letters without advancing the key. Encrypt then decrypt a novel chapter as a test."
+skills = ["polyalphabetic", "Vigenere"]
+
+[[quest]]
+id = "vigenere-known-length"
+title = "Splitting the Columns"
+track = "classical"
+kind = "drill"
+brief = "Given the key length, split a Vigenere ciphertext into columns and crack each as a Caesar cipher with your scorer. Test on ciphertexts of 200 letters with keys of length 3 to 12."
+skills = ["Vigenere", "decomposition"]
+
+[[quest]]
+id = "kasiski-examination"
+title = "Kasiski's Repeats"
+track = "classical"
+kind = "drill"
+brief = "Find repeated trigrams in a Vigenere ciphertext, collect the distances between them and rank candidate key lengths by how many distances they divide."
+skills = ["Kasiski", "key length"]
+
+[[quest]]
+id = "index-of-coincidence"
+title = "Index of Coincidence"
+track = "classical"
+kind = "drill"
+brief = "Compute the index of coincidence of English, random text and Vigenere ciphertexts, then estimate key length by averaging the IoC of columns for each candidate length."
+skills = ["index of coincidence", "statistics"]
+
+[[quest]]
+id = "vigenere-auto-crack"
+title = "The Indecipherable, Deciphered"
+track = "classical"
+kind = "quest"
+brief = "Combine Kasiski, IoC and column cracking into one automatic Vigenere solver in the Breaker. It must recover keys up to length 20 from 400 letters of ciphertext with no human help, and report a confidence."
+skills = ["Vigenere", "automation"]
+
+[[quest]]
+id = "autokey-cipher"
+title = "The Autokey Cipher"
+track = "classical"
+kind = "drill"
+brief = "Implement the autokey cipher where the plaintext extends the key. Show why your Vigenere solver fails on it and write two sentences on what a solver would need instead."
+skills = ["autokey", "polyalphabetic"]
+
+[[quest]]
+id = "rail-fence"
+title = "Rail Fence"
+track = "classical"
+kind = "drill"
+brief = "Implement the rail fence transposition for any number of rails and crack it by trying every rail count with your quadgram score."
+skills = ["transposition"]
+
+[[quest]]
+id = "columnar-transposition"
+title = "Columnar Transposition"
+track = "classical"
+kind = "drill"
+brief = "Implement keyword columnar transposition with irregular last row and show that letter frequencies are unchanged, which tells an analyst it is a transposition."
+skills = ["transposition", "frequency"]
+
+[[quest]]
+id = "playfair"
+title = "The Playfair Square"
+track = "classical"
+kind = "drill"
+brief = "Implement Playfair with a keyword square, the I/J merge and filler letters for doubled pairs. Decrypting must give back the plaintext up to fillers and the merged letter."
+skills = ["digraphic cipher"]
+
+[[quest]]
+id = "single-rotor"
+title = "One Rotor Turning"
+track = "classical"
+kind = "drill"
+brief = "Simulate a single stepping rotor: a wired substitution that advances one position per keypress. Show that pressing the same key 26 times gives 26 different letters and that decryption needs the starting position."
+skills = ["rotor machines"]
+
+[[quest]]
+id = "sieve-of-eratosthenes"
+title = "The Sieve"
+track = "math"
+kind = "drill"
+brief = "Sieve primes up to 10^8 with a bit array, count them, and compare the count with `n / ln n` at each power of ten."
+skills = ["primes", "sieves"]
+
+[[quest]]
+id = "trial-division"
+title = "Trial Division"
+track = "math"
+kind = "drill"
+brief = "Factor integers by trial division with your sieved primes and time it on semiprimes of 20, 30, 40 and 50 bits. Extrapolate how long a 2048 bit RSA modulus would take."
+skills = ["factoring", "complexity"]
+
+[[quest]]
+id = "square-and-multiply"
+title = "Square and Multiply"
+track = "math"
+kind = "drill"
+brief = "Implement modular exponentiation by left to right and right to left square and multiply, count multiplications for 2048 bit exponents, and test against `pow` on random inputs."
+skills = ["modular exponentiation"]
+
+[[quest]]
+id = "fermat-little-theorem"
+title = "Fermat's Little Theorem"
+track = "math"
+kind = "drill"
+brief = "Check `a^(p-1) = 1 mod p` for every a and the primes below 1000. Then find every composite below 100000 that passes the check for all bases coprime to it."
+skills = ["Fermat", "Carmichael numbers"]
+
+[[quest]]
+id = "euler-phi"
+title = "Euler's Totient"
+track = "math"
+kind = "drill"
+brief = "Compute phi(n) by factoring and by counting, check that they agree up to 10000, and verify Euler's theorem `a^phi(n) = 1 mod n` for random coprime a."
+skills = ["totient", "Euler's theorem"]
+
+[[quest]]
+id = "order-and-generators"
+title = "Orders and Generators"
+track = "math"
+kind = "drill"
+brief = "Compute the multiplicative order of every element modulo 11, 13 and 23, list the generators, and check that each order divides p - 1."
+skills = ["group order", "generators"]
+
+[[quest]]
+id = "chinese-remainder"
+title = "The Chinese Remainder Theorem"
+track = "math"
+kind = "drill"
+brief = "Solve systems of congruences with pairwise coprime moduli and test against brute force. Then use CRT to compute `x mod 1001` from `x mod 7`, `mod 11` and `mod 13`."
+skills = ["CRT"]
+
+[[quest]]
+id = "fixed-width-overflow"
+title = "When Integers Wrap"
+track = "math"
+kind = "drill"
+brief = "Compute `a * b mod n` with 64 bit integers in C for n near 2^63 and show the wrong answer from overflow. Fix it with 128 bit intermediates and then with GMP, checking against Python."
+skills = ["overflow", "big integers"]
+
+[[quest]]
+id = "birthday-simulation"
+title = "The Birthday Paradox"
+track = "math"
+kind = "drill"
+brief = "Simulate how many random values from a set of size N you draw before the first repeat, for N from 2^8 to 2^32. Plot the mean against `sqrt(pi * N / 2)`."
+skills = ["probability", "birthday bound"]
+
+[[quest]]
+id = "prime-hunter"
+title = "Prime Hunter"
+track = "math"
+kind = "quest"
+brief = "Generate random 512 and 1024 bit primes: sieve candidates with small primes, then test with the Fermat test to many bases. Measure how many candidates you try on average and compare with the prime number theorem."
+skills = ["prime generation", "probabilistic testing"]
+
+[[quest]]
+id = "proof-of-work"
+title = "Leading Zeros"
+track = "hash"
+kind = "drill"
+brief = "Find a nonce such that SHA-256 of a message and the nonce starts with k zero bits, for k from 8 to 28. Plot the number of tries against 2^k."
+skills = ["preimage search", "proof of work"]
+
+[[quest]]
+id = "truncated-collision"
+title = "A Collision of Your Own"
+track = "hash"
+kind = "quest"
+brief = "Find collisions on SHA-256 truncated to 24, 32 and 40 bits with a birthday search using a dictionary, and then with Floyd cycle finding in constant memory. Compare tries with 2^(n/2)."
+skills = ["birthday attack", "cycle finding"]
+
+[[quest]]
+id = "crc-is-not-a-hash"
+title = "CRC32 Is Not a Hash"
+track = "hash"
+kind = "drill"
+brief = "Find two different short strings with the same CRC32 by birthday search and show that `crc(a XOR b XOR c) = crc(a) XOR crc(b) XOR crc(c)` for equal length inputs. Write one sentence on what that means for integrity."
+skills = ["checksums", "linearity"]
+
+[[quest]]
+id = "hash-commitment"
+title = "Sealed Guess"
+track = "hash"
+kind = "drill"
+brief = "Commit to a guess by publishing `SHA-256(nonce || guess)` and reveal later. Show why the commitment without a random nonce can be brute forced when the guess is a number from 1 to 100."
+skills = ["commitments", "hiding"]
+
+[[quest]]
+id = "openssl-enc"
+title = "openssl enc"
+track = "sym"
+kind = "drill"
+brief = "Encrypt and decrypt a file with `openssl enc -aes-256-cbc -pbkdf2`, then inspect the `Salted__` header in hex. Show that the same password gives a different ciphertext each run, and find where the salt is."
+skills = ["openssl", "salts"]
+
+[[quest]]
+id = "aes-black-box"
+title = "AES as a Black Box"
+track = "sym"
+kind = "drill"
+brief = "Call raw AES on single 16 byte blocks through a library's ECB mode with 128, 192 and 256 bit keys. Check the FIPS 197 appendix vectors and show encryption is a permutation by decrypting."
+skills = ["block ciphers", "test vectors"]
+
+[[quest]]
+id = "pkcs7-padding"
+title = "PKCS#7 Padding"
+track = "sym"
+kind = "drill"
+brief = "Implement PKCS#7 pad and strict unpad that rejects every malformed padding. Test the full block case and fuzz unpad with random bytes."
+skills = ["padding", "validation"]
+
+[[quest]]
+id = "ecb-penguin"
+title = "The ECB Penguin"
+track = "sym"
+kind = "drill"
+brief = "Encrypt the pixel data of an uncompressed image with AES-ECB and AES-CBC, keep the header intact and view both. Save the pair as your reminder of why ECB leaks structure."
+skills = ["ECB", "modes"]
+
+[[quest]]
+id = "cbc-by-hand"
+title = "CBC From the Block"
+track = "sym"
+kind = "drill"
+brief = "Build CBC encryption and decryption on top of the single block function and your padding, and match the NIST SP 800-38A CBC vectors and the library's CBC mode."
+skills = ["CBC", "test vectors"]
+
+[[quest]]
+id = "ctr-by-hand"
+title = "CTR From the Block"
+track = "sym"
+kind = "drill"
+brief = "Build CTR mode from the block function with a 64 bit nonce and 64 bit counter, match the SP 800-38A CTR vectors, and show no padding is needed."
+skills = ["CTR", "stream from block"]
+
+[[quest]]
+id = "iv-and-nonce"
+title = "Same Message, Different Ciphertext"
+track = "sym"
+kind = "drill"
+brief = "Encrypt the same message twice with a fixed and with a random IV in CBC, and with a fixed and a fresh nonce in CTR. Write down what an observer learns in each of the four cases."
+skills = ["IVs", "nonces"]
+
+[[quest]]
+id = "ctr-bit-flip"
+title = "Flipping Bits"
+track = "sym"
+kind = "drill"
+brief = "Change the amount in a CTR encrypted `amount=100` message to `amount=900` without the key by XORing the ciphertext. Note that encryption alone gave no integrity."
+skills = ["malleability"]
+
+[[quest]]
+id = "lfsr"
+title = "Linear Feedback Shift Register"
+track = "sym"
+kind = "drill"
+brief = "Implement a 16 bit Fibonacci LFSR, find a tap set with maximal period 65535, and use it as a keystream. Show that a non maximal tap set gives a short period."
+skills = ["LFSR", "stream ciphers"]
+
+[[quest]]
+id = "rc4-toy"
+title = "RC4, Once Famous"
+track = "sym"
+kind = "drill"
+brief = "Implement RC4 and match the RFC 6229 test vectors. Measure the bias of the second output byte toward zero over a million random keys."
+skills = ["RC4", "keystream bias"]
+
+[[quest]]
+id = "chacha-quarter-round"
+title = "The Quarter Round"
+track = "sym"
+kind = "drill"
+brief = "Implement the ChaCha quarter round with 32 bit add, rotate and XOR and match the RFC 8439 quarter round test vector."
+skills = ["ARX", "ChaCha"]
+
+[[quest]]
+id = "aead-first-use"
+title = "Encryption That Notices"
+track = "sym"
+kind = "drill"
+brief = "Encrypt with AES-GCM and ChaCha20-Poly1305 through a library, attach associated data, then tamper with one ciphertext byte, one tag byte and the associated data. Every tamper must fail to decrypt."
+skills = ["AEAD", "integrity"]
+
+[[quest]]
+id = "unsalted-passwords"
+title = "Passwords in the Clear (Almost)"
+track = "hash"
+kind = "drill"
+brief = "Store 50 passwords you invent as plain SHA-256 and crack most of them with a wordlist and simple rules. Count how many shared a hash."
+skills = ["password storage", "dictionary attacks"]
+
+[[quest]]
+id = "salted-passwords"
+title = "Add Salt"
+track = "hash"
+kind = "drill"
+brief = "Add a random per user salt to the same table, show identical passwords now hash differently, and measure how much longer cracking all of them takes."
+skills = ["salts", "password storage"]
+
+[[quest]]
+id = "slow-password-hash"
+title = "Make Guessing Slow"
+track = "hash"
+kind = "drill"
+brief = "Hash the same passwords with bcrypt, scrypt and Argon2id through libraries and measure guesses per second against salted SHA-256. Pick parameters that take about 250 ms on your machine."
+skills = ["password hashing", "work factors"]
+
+[[quest]]
+id = "hmac-first-use"
+title = "First MAC"
+track = "hash"
+kind = "drill"
+brief = "Compute HMAC-SHA256 with a library and with `openssl dgst -hmac` and check they agree. Verify the RFC 4231 test cases and show a modified message fails."
+skills = ["HMAC", "test vectors"]
+
+[[quest]]
+id = "safe-tag-compare"
+title = "Compare Tags Safely"
+track = "hash"
+kind = "drill"
+brief = "Replace `==` with `hmac.compare_digest` or your language's constant time compare in your MAC verifier, and write one paragraph on what an early exit compare leaks."
+skills = ["constant time", "MAC verification"]
+
+[[quest]]
+id = "merkle-root"
+title = "A Small Merkle Tree"
+track = "hash"
+kind = "quest"
+brief = "Build a Merkle tree over a list of files, print the root, and produce and verify inclusion proofs for any file. Use distinct prefixes for leaves and inner nodes and test that changing any file changes the root."
+skills = ["Merkle trees", "inclusion proofs"]
+
+[[quest]]
+id = "toy-rsa-by-hand"
+title = "RSA on Paper"
+track = "pk"
+kind = "drill"
+brief = "With p = 61, q = 53 and e = 17 compute n, phi, d on paper, encrypt m = 65 and decrypt it. Check every step in the Notebook."
+skills = ["RSA", "modular arithmetic"]
+
+[[quest]]
+id = "toy-rsa-keygen"
+title = "Toy RSA Keys"
+track = "pk"
+kind = "drill"
+brief = "Generate RSA keys from your Prime Hunter primes using your inverse and exponentiation code. Encrypt and decrypt 1000 random integers below n."
+skills = ["RSA key generation"]
+
+[[quest]]
+id = "text-to-integer"
+title = "Messages as Numbers"
+track = "pk"
+kind = "drill"
+brief = "Convert text to an integer and back, encrypt it with toy RSA, and show what goes wrong when the message integer is larger than n."
+skills = ["encoding", "RSA"]
+
+[[quest]]
+id = "rsa-malleable"
+title = "Multiplying Ciphertexts"
+track = "pk"
+kind = "drill"
+brief = "Show that textbook RSA satisfies `E(a) * E(b) = E(a * b) mod n`, and use it to turn an encryption of 100 into an encryption of 300 without the private key."
+skills = ["homomorphism", "malleability"]
+
+[[quest]]
+id = "toy-rsa-signature"
+title = "Textbook Signatures"
+track = "pk"
+kind = "drill"
+brief = "Sign integers with `s = m^d mod n` and verify with `s^e`. Forge a valid signature on some message by choosing s first, and note why real schemes hash and pad."
+skills = ["signatures", "existential forgery"]
+
+[[quest]]
+id = "dh-by-hand"
+title = "Diffie-Hellman on Paper"
+track = "pk"
+kind = "drill"
+brief = "With p = 23 and g = 5, play both sides of a Diffie-Hellman exchange on paper with secrets you choose and check the shared value in the Notebook."
+skills = ["Diffie-Hellman"]
+
+[[quest]]
+id = "dh-toy-code"
+title = "Diffie-Hellman in Code"
+track = "pk"
+kind = "drill"
+brief = "Run a Diffie-Hellman exchange between two processes that swap public values through files, with a 64 bit prime. Both must print the same shared secret."
+skills = ["Diffie-Hellman", "key agreement"]
+
+[[quest]]
+id = "dlog-brute-force"
+title = "The Discrete Log, Slowly"
+track = "pk"
+kind = "drill"
+brief = "Recover the secret exponent of toy Diffie-Hellman by brute force for primes from 16 to 40 bits and plot time against bit size."
+skills = ["discrete logarithm", "complexity"]
+
+[[quest]]
+id = "key-roles"
+title = "Which Key, Whose Key"
+track = "pk"
+kind = "drill"
+brief = "For eight scenarios (email to a friend, a software update, an SSH login, a TLS server, a signed PDF and three more) write who holds each key and which key encrypts, decrypts, signs and verifies. Check each against the tool's documentation."
+skills = ["key roles", "public key model"]
+
+[[quest]]
+id = "openssl-keys"
+title = "Look Inside a Key"
+track = "pk"
+kind = "drill"
+brief = "Generate RSA-2048 and P-256 keys with `openssl genpkey`, print them with `openssl pkey -text`, and check in Python that n = p * q and that `e * d = 1 mod lcm(p-1, q-1)`."
+skills = ["openssl", "key formats"]
+
+[[quest]]
+id = "ssh-keygen"
+title = "SSH Keys"
+track = "pk"
+kind = "drill"
+brief = "Generate an Ed25519 SSH key, log into a local VM or container with it, and decode the public key line (type, length prefixed fields) with your own parser. Compute its SHA-256 fingerprint and match `ssh-keygen -lf`."
+skills = ["SSH", "key formats"]
+
+[[quest]]
+id = "gpg-basics"
+title = "GPG for Yourself"
+track = "pk"
+kind = "drill"
+brief = "Create a GPG key, encrypt and sign a file to yourself, verify it, and list the packets with `gpg --list-packets`. Note which algorithm encrypted the session key and which encrypted the data."
+skills = ["OpenPGP", "hybrid encryption"]
+
+[[quest]]
+id = "ed25519-library"
+title = "Sign and Verify"
+track = "pk"
+kind = "drill"
+brief = "Sign messages with Ed25519 in a library, verify them, and show that flipping a bit of the message, signature or public key makes verification fail."
+skills = ["signatures", "Ed25519"]
+
+[[quest]]
+id = "minisign-release"
+title = "Sign a Release"
+track = "pk"
+kind = "drill"
+brief = "Sign a release tarball with `minisign` or `signify`, publish the public key in your repo README, and verify. Tamper with the tarball and with the trusted comment and confirm both fail."
+skills = ["release signing"]
+
+[[quest]]
+id = "dh-chat"
+title = "A Secret Line"
+track = "pk"
+kind = "quest"
+brief = "Two programs agree on a key with your toy Diffie-Hellman over a local socket, derive a keystream from SHA-256 of the secret and a counter, and exchange encrypted chat lines. Then run a man in the middle program between them and show it reads everything."
+skills = ["key agreement", "man in the middle"]
+
+[[quest]]
+id = "key-file-permissions"
+title = "Guard the Key File"
+track = "eng"
+kind = "drill"
+brief = "Make `ssh` refuse a private key with mode 0644, fix the permissions, and write a script that audits your home directory for readable private keys of every format you have created so far."
+skills = ["key storage", "file permissions"]
+
+[[quest]]
+id = "secret-in-repo"
+title = "The Leaked Key"
+track = "eng"
+kind = "drill"
+brief = "Commit a fake API key to a throwaway repo, find it with `gitleaks`, remove it from all history, and write the rotation steps you would follow if it were real."
+skills = ["secret scanning", "rotation"]
+
+[[quest]]
+id = "signed-commits"
+title = "Signed Commits"
+track = "eng"
+kind = "drill"
+brief = "Sign git commits with your SSH or GPG key, configure an allowed signers file, and make `git log --show-signature` report good and bad signatures."
+skills = ["git signing"]
+
+[[quest]]
+id = "verify-an-iso"
+title = "Verify a Download"
+track = "eng"
+kind = "drill"
+brief = "Download a Linux ISO with its checksum file and signature, verify the signature on the checksums with the distribution key, then the checksum of the ISO. Write down how you decided to trust that key."
+skills = ["signature verification", "trust"]
+
+[[quest]]
+id = "age-encryption"
+title = "age"
+track = "eng"
+kind = "drill"
+brief = "Encrypt a file with `age` to an X25519 recipient, to an SSH key and to a passphrase, and read the text header of each. Decrypt all three."
+skills = ["age", "file encryption"]
+
+[[quest]]
+id = "zip-encryption"
+title = "Locked Archives"
+track = "eng"
+kind = "drill"
+brief = "Create encrypted ZIP files with legacy ZipCrypto and with AES, and list the contents of both without the password. Note what metadata stays visible."
+skills = ["archive encryption", "metadata"]
+
+[[quest]]
+id = "luks-volume"
+title = "An Encrypted Volume"
+track = "eng"
+kind = "drill"
+brief = "Create a LUKS2 volume in a file on a loop device, put a filesystem in it, mount it, and read the header with `cryptsetup luksDump`. Add a second passphrase and remove the first."
+skills = ["disk encryption", "LUKS"]
+
+[[quest]]
+id = "cert-file-formats"
+title = "PEM, DER and PKCS#12"
+track = "eng"
+kind = "drill"
+brief = "Convert a key and certificate between PEM, DER and a password protected PKCS#12 bundle with `openssl`, and identify each format by its first bytes in hex."
+skills = ["file formats", "openssl"]
+
+[[quest]]
+id = "read-a-certificate"
+title = "Behind the Padlock"
+track = "proto"
+kind = "drill"
+brief = "Open the certificate of a website you use in your browser and write down subject, issuer, chain, validity, SANs, key type and signature algorithm. Repeat for two other sites and compare."
+skills = ["X.509", "certificate chains"]
+
+[[quest]]
+id = "openssl-s-client"
+title = "openssl s_client"
+track = "proto"
+kind = "drill"
+brief = "Connect to a public HTTPS site with `openssl s_client` and read off the TLS version, cipher suite, key exchange group and chain. Force TLS 1.2 and compare."
+skills = ["TLS", "openssl"]
+
+[[quest]]
+id = "local-https"
+title = "Your Own HTTPS"
+track = "proto"
+kind = "drill"
+brief = "Create a self signed certificate for `localhost`, serve HTTPS with a few lines of Python, and make `curl` trust it with `--cacert` instead of `-k`. Show the error with neither."
+skills = ["TLS servers", "trust anchors"]
+
+[[quest]]
+id = "wireshark-handshake"
+title = "Watch the Handshake"
+track = "proto"
+kind = "drill"
+brief = "Capture a `curl` request to your local HTTPS server in Wireshark and find the ClientHello, SNI, supported groups, ServerHello and the first encrypted record."
+skills = ["packet capture", "TLS handshake"]
+
+[[quest]]
+id = "tls-keylog"
+title = "Decrypt Your Own Traffic"
+track = "proto"
+kind = "drill"
+brief = "Set `SSLKEYLOGFILE`, capture your own browser or `curl` session to your local server, and decrypt it in Wireshark. Note which secrets the key log file contains."
+skills = ["key logging", "TLS"]
+
+[[quest]]
+id = "cipher-suite-names"
+title = "Reading Cipher Suites"
+track = "proto"
+kind = "drill"
+brief = "Decode ten TLS 1.2 and all five TLS 1.3 cipher suite names into key exchange, authentication, cipher, mode and hash. Mark which TLS 1.2 suites lack forward secrecy."
+skills = ["cipher suites"]
+
+[[quest]]
+id = "ssh-host-keys"
+title = "Trust on First Use"
+track = "proto"
+kind = "drill"
+brief = "Connect to your VM over SSH, check its host key fingerprint through the console instead of trusting the prompt, then regenerate the host keys and read the warning. Write down what it protects against."
+skills = ["SSH", "TOFU"]
+
+[[quest]]
+id = "jwt-by-hand"
+title = "Decode a JWT"
+track = "eng"
+kind = "drill"
+brief = "Create an HS256 JWT with a library, decode header and payload with base64url by hand, and recompute the signature with HMAC to match. Change the payload and show verification fails."
+skills = ["JWT", "base64url"]
+
+[[quest]]
+id = "totp"
+title = "Six Digits Every Thirty Seconds"
+track = "eng"
+kind = "quest"
+brief = "Implement HOTP and TOTP from RFC 4226 and RFC 6238, pass their test vectors, and enroll your generator in an authenticator app with a QR code. Both must show the same codes."
+skills = ["HOTP", "TOTP"]
+
+[[quest]]
+id = "challenge-response-login"
+title = "Never Send the Password"
+track = "proto"
+kind = "quest"
+brief = "Build a login over a local socket where the server sends a random challenge and the client answers with HMAC of it under a key derived from the password. Show that a recorded session cannot be replayed."
+skills = ["challenge response", "replay"]
+
+[[quest]]
+id = "vault-v0"
+title = "The Vault, Version 0"
+track = "eng"
+kind = "quest"
+brief = "Build the Vault: a CLI that encrypts and decrypts files with a passphrase using Argon2id and XChaCha20-Poly1305 from libsodium or `cryptography`, with a versioned header holding salt, parameters and nonce. Test wrong passwords, truncation and tampering."
+skills = ["file encryption", "KDF", "AEAD"]
+
+[[quest]]
+id = "boss-e-first-seal"
+title = "BOSS: The First Seal"
+track = "eng"
+kind = "boss"
+brief = "Ship one tested CLI, `seal`, that auto cracks Caesar, affine, substitution and Vigenere ciphertexts, hashes and verifies files, generates toy RSA keys and signs with them, runs an encrypted Diffie-Hellman chat, and wraps the Vault. Every command has tests with official vectors where they exist and a README that says which parts are toys."
+skills = ["everything from E-Rank"]
