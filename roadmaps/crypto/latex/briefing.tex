@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Cryptography roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,118 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Every message you send, every update you install and every login you make rests on a few pages
+of mathematics and a few thousand lines of very careful code. Cryptography is the craft of
+building that code, proving it does what it claims, and breaking it when it does not. This
+roadmap trains all three: you implement every primitive from its standard, you attack your own
+implementations until you understand how they fail, and you learn to prove and deploy the ones
+that survive.
 \end{pqWindow}
+
+\pqSection{The two rules}
+\textbf{Learn by building, protect with vetted code.} You will implement AES, RSA, X25519,
+ML-KEM and much more yourself, because nothing teaches a primitive like writing it. Those
+implementations are for learning. Anything that protects a real secret, yours or anyone
+else's, uses a vetted library such as libsodium, Tink, BoringSSL, the Python
+{\ttfamily cryptography} package or RustCrypto, until your own code has been reviewed, fuzzed
+and audited at A-Rank and beyond.
+
+\textbf{Attack only what is yours.} Every oracle, server, device and network you attack is one
+you built or run in your own lab. Breaking your own code is the point, and every attack quest
+ends with a fix and a regression test. Bugs you find in other people's open source code go to
+the maintainers through their security policy before anything is published.
+
+\pqSection{Languages}
+Python is the language of learning and attacks: every primitive is first written there, next to
+the Notebook. SageMath does the heavy mathematics: finite fields, curves, lattices and
+isogenies. C is where constant time code, bignums and assembly live, and Rust is where the
+hardened versions end up. Later ranks add Verilog or VHDL for hardware, a circuit language such
+as Circom, Noir or halo2 for proofs, and the proof languages of ProVerif, Tamarin, EasyCrypt
+and Lean or Coq.
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Everyday tools}: {\ttfamily openssl}, {\ttfamily gpg}, {\ttfamily age},
+        {\ttfamily minisign}, {\ttfamily ssh-keygen}, {\ttfamily cryptsetup}, Wireshark and
+        {\ttfamily curl}.
+  \item \textbf{Languages}: Python 3 with {\ttfamily cryptography} and {\ttfamily pynacl},
+        SageMath or Jupyter, GCC or Clang, and a Rust toolchain.
+  \item \textbf{Testing}: Project Wycheproof, the NIST CAVP and ACVP vectors, libFuzzer or
+        Atheris, {\ttfamily cargo fuzz}, sanitizers, Valgrind and a dudect style timing harness.
+  \item \textbf{Lab machines}: two or three virtual machines on an isolated network for TLS,
+        SSH, VPN, DNSSEC and PKI work, with {\ttfamily swtpm} for TPM quests and SoftHSM2 for
+        PKCS\#11.
+  \item \textbf{Mathematics}: {\ttfamily fpylll}, G6K, the lattice estimator, CADO-NFS,
+        CryptoMiniSat and a Groebner basis engine (Sage has one).
+  \item \textbf{Proofs}: ProVerif, Tamarin, EasyCrypt and one of Lean, Coq or F*.
+  \item \textbf{Proof systems and secure computation}: Circom with snarkjs or Noir, a SNARK
+        library such as arkworks or halo2, MP-SPDZ, OpenFHE or SEAL, and TFHE-rs.
+  \item \textbf{Post-quantum}: liboqs and a current OpenSSL with ML-KEM groups.
+  \item \textbf{Hardware} (optional, from B-Rank): a microcontroller board, a ChipWhisperer or
+        a shunt resistor and a USB oscilloscope, a FIDO2 or PIV token, and later an FPGA board.
+        Only ever on devices you own.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{Serious Cryptography} by Jean-Philippe Aumasson, for the practical overview.
+  \item \emph{A Graduate Course in Applied Cryptography} by Dan Boneh and Victor Shoup, free
+        online, for definitions and proofs.
+  \item \emph{Introduction to Modern Cryptography} by Jonathan Katz and Yehuda Lindell, for the
+        theory track.
+  \item \emph{An Introduction to Mathematical Cryptography} by Hoffstein, Pipher and
+        Silverman, for number theory, curves and lattices.
+  \item \emph{The Code Book} by Simon Singh and \emph{The Codebreakers} by David Kahn, for the
+        history behind the classical track.
+  \item \emph{The Design of Rijndael} by Daemen and Rijmen, and Howard Heys' tutorial on linear
+        and differential cryptanalysis.
+  \item \emph{The Hardware Hacking Handbook} by Colin O'Flynn and Jasper van Woudenberg, for
+        side channels and faults.
+  \item \emph{Proofs, Arguments, and Zero-Knowledge} by Justin Thaler, free online, for the
+        proof systems track.
+  \item The Cryptopals challenges, which the C-Rank oracles follow in spirit.
+  \item The standards themselves: FIPS 197, 180-4, 202, 186-5, 203, 204 and 205, NIST SP 800-38
+        series, SP 800-56, SP 800-90A and the RFCs for HMAC, HKDF, ChaCha20-Poly1305, X25519,
+        Ed25519, TLS 1.3, HPKE, MLS and hash to curve. Reading a standard closely is a core
+        skill of this field.
 \end{itemize}
+
+\pqSection{Your workshop}
+Every quest feeds a handful of projects that grow with you:
+
+\begin{itemize}
+  \item \textbf{The Armory}: your own cryptography library, from the first SHA-256 test to
+        constant time assembly, always checked against official vectors and vetted libraries.
+  \item \textbf{The Breaker}: your cryptanalysis toolkit, from Caesar solvers to trail search,
+        lattice attacks and side channel analysis.
+  \item \textbf{The Vault}: a file encryption tool built on vetted libraries, grown from a
+        passphrase CLI into a specified, multi recipient, post-quantum ready format.
+  \item \textbf{The Courier}: an end to end encrypted messenger that gains X3DH, the Double
+        Ratchet, groups, key transparency and post-quantum security over the ranks.
+  \item \textbf{The Notebook}: your SageMath or Jupyter notes, where every piece of mathematics
+        is checked before it becomes code.
+  \item \textbf{The lab}: your virtual machines, local certificate authority, HSM and later the
+        Keystone key management service, where everything is deployed and attacked.
+\end{itemize}
+
+\pqSection{The path}
+Each rank repeats one loop: \textbf{read} the standard or paper, \textbf{build} the primitive
+until it matches the official vectors, \textbf{break} a weakened copy of it in your lab,
+\textbf{fix} it and keep the attack as a regression test, and finally \textbf{prove or measure}
+why the fixed version holds. A primitive you have built, broken and proved is one you will never
+misuse.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and how to know it works. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
