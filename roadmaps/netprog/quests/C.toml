@@ -1,0 +1,1717 @@
+# C-Rank: Open Ports
+# Real structure: an event loop library, tinystack learns TCP, a recursive
+# resolver, an HTTP/1.1 server, TLS everywhere, routing protocols in the lab,
+# and honest measurement. Half drills, half quests, a few dungeons. Boss last.
+# --- The lab becomes a tool ---
+
+[[quest]]
+id = "netlab-impair"
+title = "Impairments in Topology Files"
+track = "found"
+kind = "drill"
+brief = "Let topology files set delay, loss, rate and MTU per link, applied with netem and tbf, and verify each setting with ping and iperf3."
+skills = ["lab automation", "netem"]
+
+[[quest]]
+id = "netlab-scenarios"
+title = "Scenario Runner"
+track = "found"
+kind = "quest"
+brief = "Add `netlab run scenario.toml` that brings up a topology, runs commands on nodes in order, collects pcaps, logs and exit codes, and tears down even on failure. Every test from now on is a scenario."
+skills = ["scenario testing"]
+
+[[quest]]
+id = "netlab-vms"
+title = "Real Kernels in the Lab"
+track = "found"
+kind = "quest"
+brief = "Boot two small QEMU VMs on tap devices and attach them to netlab bridges next to namespaces, for quests that need a separate kernel or a kernel module."
+skills = ["QEMU", "tap devices"]
+
+[[quest]]
+id = "ipv6-only-lab"
+title = "IPv6 Only Lab"
+track = "found"
+kind = "quest"
+brief = "Build a lab with no IPv4 inside, with NAT64 and DNS64 at the edge (Jool or Tayga plus your resolver of choice), and make every tool you wrote so far work in it."
+skills = ["IPv6 only", "NAT64"]
+
+[[quest]]
+id = "dhcpv6-pd"
+title = "Prefix Delegation"
+track = "found"
+kind = "drill"
+brief = "Delegate a /56 from a lab ISP router to a home router with DHCPv6 prefix delegation, and have the home router advertise /64s on two inside links."
+skills = ["DHCPv6", "prefix delegation"]
+
+[[quest]]
+id = "mtu-budget"
+title = "MTU Across Tunnels"
+track = "found"
+kind = "drill"
+brief = "Build a path through a VXLAN and a GRE tunnel, compute the MTU at every hop from the header overheads, and set MTUs so nothing fragments."
+skills = ["MTU", "encapsulation overhead"]
+
+[[quest]]
+id = "flow-index"
+title = "Capture Search Tool"
+track = "found"
+kind = "quest"
+brief = "Index a folder of pcaps by flow and time and extract one flow into a new pcap in under a second, using your decoder."
+skills = ["flow indexing"]
+
+[[quest]]
+id = "multipoint-capture"
+title = "Capture Everywhere"
+track = "found"
+kind = "drill"
+brief = "Capture one flow on the host, bridge, router and far host at once with netlab and line the captures up by timestamp to measure the delay added at each hop."
+skills = ["multi point capture"]
+
+[[quest]]
+id = "spec-vs-linux"
+title = "Spec Versus Reality"
+track = "found"
+kind = "drill"
+brief = "Pick five TCP or DNS behaviors where implementations differ from the original RFC text (errata, later updates), and test what Linux and one other system do in each."
+skills = ["specifications"]
+
+[[quest]]
+id = "homelab"
+title = "A Network Done Right"
+track = "found"
+kind = "dungeon"
+brief = "On hardware you own (an OpenWrt router or a small Linux box), build a home or lab network with separate VLANs for trusted, guest and IoT devices, IPv6, local DNS, a zone firewall and a diagram that matches reality."
+skills = ["network design", "VLANs", "firewall zones"]
+# --- Sockets, advanced ---
+
+[[quest]]
+id = "error-queue"
+title = "The Socket Error Queue"
+track = "sock"
+kind = "drill"
+brief = "Enable IP_RECVERR on a UDP socket and read ICMP errors with MSG_ERRQUEUE, printing the offending address and the error type."
+skills = ["IP_RECVERR"]
+
+[[quest]]
+id = "pktinfo"
+title = "Which Address Did It Arrive On"
+track = "sock"
+kind = "drill"
+brief = "On a multi homed lab host, answer UDP requests from the address they were sent to using IP_PKTINFO and IPV6_RECVPKTINFO."
+skills = ["IP_PKTINFO", "multihoming"]
+
+[[quest]]
+id = "reuseport"
+title = "SO_REUSEPORT"
+track = "sock"
+kind = "drill"
+brief = "Run four processes on one port with SO_REUSEPORT, measure how the kernel spreads connections, and show what happens to queued connections when one exits."
+skills = ["SO_REUSEPORT"]
+
+[[quest]]
+id = "backlog"
+title = "The Listen Backlog"
+track = "sock"
+kind = "drill"
+brief = "Fill the accept queue by never calling accept, watch it in `ss -lnt`, and see the overflow counters move in `nstat`."
+skills = ["backlog", "accept queue"]
+
+[[quest]]
+id = "fastopen"
+title = "TCP Fast Open"
+track = "sock"
+kind = "drill"
+brief = "Enable TCP Fast Open on a lab server and client, capture the cookie exchange and then data carried in the SYN."
+skills = ["TCP Fast Open"]
+
+[[quest]]
+id = "mmsg"
+title = "Batch Datagrams"
+track = "sock"
+kind = "drill"
+brief = "Send and receive UDP with sendmmsg and recvmmsg and measure packets per second against one call per datagram."
+skills = ["recvmmsg", "batching"]
+
+[[quest]]
+id = "udp-gso-gro"
+title = "UDP GSO and GRO"
+track = "sock"
+kind = "drill"
+brief = "Send large buffers segmented by the kernel with UDP_SEGMENT and receive coalesced ones with UDP_GRO, and measure the gain."
+skills = ["GSO", "GRO"]
+
+[[quest]]
+id = "kernel-timestamps"
+title = "Kernel Timestamps"
+track = "sock"
+kind = "drill"
+brief = "Get receive timestamps with SO_TIMESTAMPNS and transmit timestamps with SO_TIMESTAMPING and compare them with user space clock readings."
+skills = ["timestamps"]
+
+[[quest]]
+id = "vrf-bind"
+title = "Bind to a Device or VRF"
+track = "sock"
+kind = "drill"
+brief = "Bind sockets to an interface and to a VRF with SO_BINDTODEVICE in the lab and show how routing changes for each."
+skills = ["VRF", "SO_BINDTODEVICE"]
+
+[[quest]]
+id = "so-mark"
+title = "Packet Marks"
+track = "sock"
+kind = "drill"
+brief = "Set SO_MARK on a socket and route marked traffic through another table with `ip rule`."
+skills = ["SO_MARK", "policy routing"]
+
+[[quest]]
+id = "cloexec"
+title = "Descriptor Hygiene"
+track = "sock"
+kind = "drill"
+brief = "Show a socket leaking into a child after `exec`, then use accept4 with SOCK_CLOEXEC and SOCK_NONBLOCK everywhere."
+skills = ["CLOEXEC"]
+
+[[quest]]
+id = "portable-sockets"
+title = "Portable Socket Layer"
+track = "sock"
+kind = "quest"
+brief = "Wrap your socket calls in a small layer that builds on Linux, macOS and Windows (Winsock), and run your echo tests on all three."
+skills = ["portability", "Winsock"]
+
+[[quest]]
+id = "own-netcat"
+title = "Your Own netcat"
+track = "sock"
+kind = "quest"
+brief = "Write a netcat with TCP and UDP, listen and connect, both address families, Unix sockets, timeouts and half close on input EOF."
+skills = ["tool building"]
+
+[[quest]]
+id = "socks5"
+title = "SOCKS5 Proxy"
+track = "sock"
+kind = "quest"
+brief = "Implement a SOCKS5 server (RFC 1928) with CONNECT, no authentication and username and password (RFC 1929), and use it from curl and your fetch client."
+skills = ["SOCKS5", "proxying"]
+
+[[quest]]
+id = "splice-proxy"
+title = "TCP Proxy With splice"
+track = "sock"
+kind = "quest"
+brief = "Write a TCP forwarding proxy that copies both directions with correct half close, then move the copying to `splice` through a pipe and measure CPU."
+skills = ["proxying", "splice"]
+# --- Wire formats with schemas ---
+
+[[quest]]
+id = "protobuf-by-hand"
+title = "Protobuf Wire Format by Hand"
+track = "wire"
+kind = "quest"
+brief = "Encode and decode Protocol Buffers without the library (varints, fixed, length delimited, unknown fields kept) and match protoc output byte for byte."
+skills = ["protobuf"]
+
+[[quest]]
+id = "schema-evolution"
+title = "Schema Evolution"
+track = "wire"
+kind = "drill"
+brief = "Add, remove, retype and renumber fields in a protobuf schema and record which changes old readers survive and which break them."
+skills = ["compatibility"]
+
+[[quest]]
+id = "cbor"
+title = "CBOR"
+track = "wire"
+kind = "quest"
+brief = "Implement a CBOR encoder and decoder per RFC 8949 with deterministic encoding, tested against the appendix vectors."
+skills = ["CBOR"]
+
+[[quest]]
+id = "messagepack"
+title = "MessagePack"
+track = "wire"
+kind = "quest"
+brief = "Implement MessagePack and compare encoded size and speed with JSON, CBOR and your TLV codec on relay messages."
+skills = ["MessagePack"]
+
+[[quest]]
+id = "der-reader"
+title = "ASN.1 DER Reader"
+track = "wire"
+kind = "quest"
+brief = "Write a DER reader for the types in an X.509 certificate (SEQUENCE, INTEGER, OID, BIT STRING, strings, times) on your bounded cursor and print a certificate as a tree."
+skills = ["ASN.1", "DER"]
+
+[[quest]]
+id = "oids"
+title = "Object Identifiers"
+track = "wire"
+kind = "drill"
+brief = "Encode and decode OIDs including large arcs, and name the 20 OIDs that appear in your lab certificates."
+skills = ["OID"]
+
+[[quest]]
+id = "ber-vs-der"
+title = "BER Versus DER"
+track = "wire"
+kind = "drill"
+brief = "Decode the same structure in BER with indefinite lengths and in DER, and explain why signatures need one canonical encoding."
+skills = ["BER", "canonical encoding"]
+
+[[quest]]
+id = "dissector-table"
+title = "Dissector Table"
+track = "wire"
+kind = "quest"
+brief = "Restructure your capture decoder around a dissector table keyed by EtherType, IP protocol and port, so a new protocol is one file."
+skills = ["dissector design"]
+
+[[quest]]
+id = "lua-dissector"
+title = "A Wireshark Dissector"
+track = "wire"
+kind = "quest"
+brief = "Write a Lua dissector for relay's TLV frames and see live relay traffic decoded in Wireshark."
+skills = ["Wireshark dissectors"]
+
+[[quest]]
+id = "pcapng"
+title = "pcapng"
+track = "wire"
+kind = "quest"
+brief = "Read pcapng with section headers, interface descriptions, enhanced packet blocks and comments, and convert to classic pcap."
+skills = ["pcapng"]
+
+[[quest]]
+id = "utf8-strict"
+title = "Strict UTF-8"
+track = "wire"
+kind = "drill"
+brief = "Write a strict UTF-8 validator (overlong forms, surrogates, truncated sequences) for WebSocket text frames and header values."
+skills = ["UTF-8"]
+
+[[quest]]
+id = "header-codegen"
+title = "Codec Generator Lite"
+track = "wire"
+kind = "quest"
+brief = "Describe a header as a table of fields, widths and types, generate encode and decode functions from it, and check they match three decoders you wrote by hand."
+skills = ["code generation"]
+
+[[quest]]
+id = "incremental-checksum"
+title = "Incremental Checksum Update"
+track = "wire"
+kind = "drill"
+brief = "Update IPv4 and TCP checksums incrementally after rewriting a TTL or a port (RFC 1624) and test against a full recomputation."
+skills = ["RFC 1624", "header rewriting"]
+
+[[quest]]
+id = "parser-limits"
+title = "Parser Resource Limits"
+track = "wire"
+kind = "drill"
+brief = "Add depth, count and total size limits to your TLV, CBOR and DNS parsers and test each limit with a crafted input."
+skills = ["resource limits"]
+# --- Link layer, deeper ---
+
+[[quest]]
+id = "any-crc"
+title = "Any CRC"
+track = "link"
+kind = "quest"
+brief = "Write a table driven CRC engine parameterized by width, polynomial, reflection, initial value and final xor, and check ten CRCs against published check values."
+skills = ["CRC parameters"]
+
+[[quest]]
+id = "sliding-window"
+title = "Go-Back-N and Selective Repeat"
+track = "link"
+kind = "quest"
+brief = "Extend stop and wait to Go-Back-N and Selective Repeat and measure goodput for each under netem loss and delay."
+skills = ["sliding window", "ARQ"]
+
+[[quest]]
+id = "reed-solomon"
+title = "Reed-Solomon With a Library"
+track = "link"
+kind = "drill"
+brief = "Protect blocks with Reed-Solomon from a library and measure how many byte errors and erasures it repairs compared with Hamming."
+skills = ["FEC"]
+
+[[quest]]
+id = "spanning-tree"
+title = "Spanning Tree"
+track = "link"
+kind = "quest"
+brief = "Build a loop of three lab bridges, watch a broadcast storm with STP off, then turn STP on and capture BPDUs and find the blocked port."
+skills = ["STP", "loops"]
+
+[[quest]]
+id = "lldp"
+title = "LLDP"
+track = "link"
+kind = "drill"
+brief = "Run lldpd on lab nodes and decode LLDP frames in your capture tool to build a neighbor table."
+skills = ["LLDP"]
+
+[[quest]]
+id = "macvlan-ipvlan"
+title = "macvlan and ipvlan"
+track = "link"
+kind = "drill"
+brief = "Attach namespaces with macvlan and ipvlan in their different modes and explain how each one reaches the outside."
+skills = ["macvlan", "ipvlan"]
+
+[[quest]]
+id = "own-wpa-handshake"
+title = "Your Own WPA2 Handshake"
+track = "link"
+kind = "drill"
+brief = "Capture your own device joining your own access point and identify the four EAPOL messages and the nonces in them."
+skills = ["WPA2", "EAPOL"]
+
+[[quest]]
+id = "ble-gatt"
+title = "BLE GATT Client"
+track = "link"
+kind = "quest"
+brief = "Write a GATT client that discovers the services of a BLE device you own and reads and subscribes to a characteristic."
+skills = ["BLE GATT"]
+
+[[quest]]
+id = "sdr-fm"
+title = "Software Defined Radio: FM"
+track = "link"
+kind = "quest"
+brief = "With an RTL-SDR receiver, demodulate broadcast FM from raw IQ samples in your own code. Receive only."
+skills = ["SDR", "demodulation"]
+
+[[quest]]
+id = "odd-frames"
+title = "Odd Frames"
+track = "link"
+kind = "drill"
+brief = "Send runt, jumbo and double tagged (QinQ) frames over AF_PACKET in the lab and record which component drops each."
+skills = ["QinQ", "jumbo frames"]
+# --- tinystack learns TCP ---
+
+[[quest]]
+id = "tcb-design"
+title = "Design the TCB"
+track = "stack"
+kind = "drill"
+brief = "Write tinystack's transmission control block from RFC 9293: state, send and receive sequence variables, buffers and timers, with a drawing of SND.UNA, SND.NXT and RCV.NXT."
+skills = ["TCB", "RFC 9293"]
+
+[[quest]]
+id = "passive-open"
+title = "Passive Open"
+track = "stack"
+kind = "quest"
+brief = "Make tinystack answer SYN with SYN ACK, reach ESTABLISHED, and answer RST to SYNs for closed ports. Connect from the host with nc."
+skills = ["TCP handshake"]
+
+[[quest]]
+id = "receive-in-order"
+title = "Receive Data in Order"
+track = "stack"
+kind = "quest"
+brief = "Accept in order data, acknowledge it, deliver it through a socket like buffer, and answer out of window segments with a pure ACK."
+skills = ["TCP receive"]
+
+[[quest]]
+id = "send-data"
+title = "Send Data"
+track = "stack"
+kind = "quest"
+brief = "Send data from tinystack within the peer's window and MSS and advance SND.UNA as acknowledgments arrive."
+skills = ["TCP send"]
+
+[[quest]]
+id = "close-states"
+title = "Close Correctly"
+track = "stack"
+kind = "quest"
+brief = "Implement FIN in both directions through FIN_WAIT_1, FIN_WAIT_2, CLOSING, CLOSE_WAIT, LAST_ACK and TIME_WAIT, tested for active, passive and simultaneous close."
+skills = ["TCP teardown"]
+
+[[quest]]
+id = "active-open"
+title = "Active Open"
+track = "stack"
+kind = "quest"
+brief = "Make tinystack connect out to a server on the host, retrying SYNs on a timer."
+skills = ["TCP active open"]
+
+[[quest]]
+id = "state-table"
+title = "State Machine as a Table"
+track = "stack"
+kind = "drill"
+brief = "Express tinystack's TCP state machine as a table of state, event, action and next state, and generate a diagram from it to compare with RFC 9293."
+skills = ["state machines"]
+
+[[quest]]
+id = "reassembly"
+title = "Out of Order Segments"
+track = "stack"
+kind = "quest"
+brief = "Buffer out of order segments with a byte limit and deliver once the gap fills."
+skills = ["reassembly"]
+
+[[quest]]
+id = "retransmit"
+title = "Retransmission Timer"
+track = "stack"
+kind = "quest"
+brief = "Retransmit unacknowledged data on a single timer with exponential backoff, and pass a file transfer test under 5% netem loss."
+skills = ["RTO", "backoff"]
+
+[[quest]]
+id = "rtt-estimator"
+title = "RTT Estimation"
+track = "stack"
+kind = "quest"
+brief = "Implement RFC 6298 (SRTT, RTTVAR, Karn's rule, minimum RTO) and test it on a recorded RTT trace."
+skills = ["RFC 6298"]
+
+[[quest]]
+id = "ip-reassembly"
+title = "IP Reassembly"
+track = "stack"
+kind = "quest"
+brief = "Reassemble fragmented IPv4 in tinystack with timeouts, overlap rules and a memory limit, tested with fragments in random order."
+skills = ["fragmentation"]
+
+[[quest]]
+id = "socket-api"
+title = "A Socket API for tinystack"
+track = "stack"
+kind = "quest"
+brief = "Give tinystack listen, accept, read, write and close calls and run your echo server on it with only the calls changed."
+skills = ["API design"]
+
+[[quest]]
+id = "tiny-ipv6"
+title = "IPv6 and NDP in tinystack"
+track = "stack"
+kind = "quest"
+brief = "Add IPv6 with neighbor discovery and ICMPv6 echo to tinystack, reachable from the host by its link local and global address."
+skills = ["IPv6", "NDP"]
+
+[[quest]]
+id = "tiny-icmp-errors"
+title = "ICMP Errors"
+track = "stack"
+kind = "drill"
+brief = "Make tinystack send port unreachable and time exceeded with rate limiting, and report received ICMP errors to its sockets."
+skills = ["ICMP errors"]
+
+[[quest]]
+id = "linux-rx-path"
+title = "Linux Receive Path Tour"
+track = "stack"
+kind = "drill"
+brief = "Follow a received TCP segment through the Linux source from the driver poll to `tcp_v4_rcv`, `tcp_rcv_established` and the socket queue, and write down every function."
+skills = ["kernel source"]
+
+[[quest]]
+id = "tinystack-http"
+title = "tinystack Serves a Page"
+track = "stack"
+kind = "dungeon"
+brief = "Run your static HTTP server on tinystack and load a page from a browser on the host through the TAP device, with several connections open at once."
+skills = ["integration"]
+# --- Routing protocols in the lab ---
+
+[[quest]]
+id = "ospf-frr"
+title = "OSPF With FRR"
+track = "route"
+kind = "quest"
+brief = "Run single area OSPF on five lab routers with FRR, read the link state database and neighbor states, and break links to watch convergence."
+skills = ["OSPF"]
+
+[[quest]]
+id = "ospf-areas"
+title = "OSPF Areas"
+track = "route"
+kind = "drill"
+brief = "Split the lab into a backbone and two areas and explain every summary LSA you see."
+skills = ["OSPF areas"]
+
+[[quest]]
+id = "ospf-packets"
+title = "OSPF in a Capture"
+track = "route"
+kind = "drill"
+brief = "Decode OSPF Hello, DBD, LSR, LSU and LSAck in your capture tool and map them to the adjacency states."
+skills = ["OSPF packets"]
+
+[[quest]]
+id = "ebgp-frr"
+title = "eBGP Between Lab ASes"
+track = "route"
+kind = "quest"
+brief = "Build three lab autonomous systems with private ASNs that peer over eBGP in FRR and exchange their prefixes."
+skills = ["BGP", "eBGP"]
+
+[[quest]]
+id = "bgp-best-path"
+title = "BGP Best Path"
+track = "route"
+kind = "drill"
+brief = "Change local preference, AS path prepending and MED and predict then verify the chosen path each time."
+skills = ["BGP path selection"]
+
+[[quest]]
+id = "bgp-messages"
+title = "BGP in a Capture"
+track = "route"
+kind = "drill"
+brief = "Decode BGP OPEN, UPDATE, KEEPALIVE and NOTIFICATION and the path attributes inside updates."
+skills = ["BGP messages"]
+
+[[quest]]
+id = "bgp-filters"
+title = "Route Filters"
+track = "route"
+kind = "quest"
+brief = "Apply prefix lists and route maps so each lab AS accepts only its customers' prefixes, and show a leaked route being stopped."
+skills = ["route filtering"]
+
+[[quest]]
+id = "own-rip"
+title = "Your Own RIP"
+track = "route"
+kind = "quest"
+brief = "Implement a RIPv2 speaker in user space that exchanges routes with FRR and installs them through netlink."
+skills = ["distance vector", "RIP"]
+
+[[quest]]
+id = "ecmp"
+title = "Equal Cost Multipath"
+track = "route"
+kind = "drill"
+brief = "Configure ECMP on a lab router, watch flows hash onto different paths, and change the hash policy to include ports."
+skills = ["ECMP"]
+
+[[quest]]
+id = "vrfs"
+title = "VRFs"
+track = "route"
+kind = "drill"
+brief = "Put two customers with overlapping addresses into VRFs on one lab router and keep them apart."
+skills = ["VRF"]
+
+[[quest]]
+id = "ospfv3"
+title = "OSPFv3"
+track = "route"
+kind = "drill"
+brief = "Run OSPFv3 in your IPv6 lab and compare its LSAs with OSPFv2."
+skills = ["OSPFv3"]
+
+[[quest]]
+id = "bfd"
+title = "BFD"
+track = "route"
+kind = "drill"
+brief = "Enable BFD between lab routers and measure how much faster failover becomes than with protocol timers alone."
+skills = ["BFD", "failure detection"]
+
+[[quest]]
+id = "patricia"
+title = "Path Compressed Trie"
+track = "route"
+kind = "quest"
+brief = "Implement a Patricia trie for longest prefix match and compare memory and speed with your binary trie on a real BGP table dump."
+skills = ["Patricia trie"]
+
+[[quest]]
+id = "mrt-dumps"
+title = "Read MRT Dumps"
+track = "route"
+kind = "quest"
+brief = "Parse a public RouteViews or RIPE RIS MRT table dump and count prefixes per origin AS."
+skills = ["MRT", "BGP data"]
+# --- DNS services ---
+
+[[quest]]
+id = "iterative"
+title = "Iterative Resolution"
+track = "dns"
+kind = "quest"
+brief = "Make `mydig +trace` resolve from the root hints by following referrals and glue, without any recursive server."
+skills = ["iterative resolution"]
+
+[[quest]]
+id = "recursive-resolver"
+title = "Recursive Resolver"
+track = "dns"
+kind = "dungeon"
+brief = "Turn it into `dnsr`, a recursive resolver service on UDP and TCP 53 in the lab, serving stub clients concurrently on evloop."
+skills = ["recursive resolution"]
+
+[[quest]]
+id = "resolver-cache"
+title = "The Cache"
+track = "dns"
+kind = "quest"
+brief = "Give dnsr a TTL respecting cache with negative caching (RFC 2308) and a size limit."
+skills = ["caching", "negative caching"]
+
+[[quest]]
+id = "cname-chains"
+title = "CNAME Chains"
+track = "dns"
+kind = "drill"
+brief = "Follow CNAME chains across zones with a depth limit and loop detection."
+skills = ["CNAME"]
+
+[[quest]]
+id = "bailiwick"
+title = "Bailiwick Rules"
+track = "dns"
+kind = "drill"
+brief = "Reject out of bailiwick records in referrals and explain the poisoning they allow. Prove the check against a lying server you run in the lab."
+skills = ["cache poisoning defense"]
+
+[[quest]]
+id = "auth-server"
+title = "Authoritative Server"
+track = "dns"
+kind = "quest"
+brief = "Write `dnsa`, an authoritative server that loads your zone file and answers with correct AA, NXDOMAIN versus NODATA, and referrals for delegated subzones."
+skills = ["authoritative DNS"]
+
+[[quest]]
+id = "axfr"
+title = "Zone Transfers"
+track = "dns"
+kind = "quest"
+brief = "Implement AXFR in dnsa and transfer the zone to an NSD or Knot secondary, restricted by address."
+skills = ["AXFR"]
+
+[[quest]]
+id = "dynamic-update"
+title = "Dynamic Updates"
+track = "dns"
+kind = "quest"
+brief = "Accept RFC 2136 updates signed with TSIG in dnsa and apply them to the zone."
+skills = ["dynamic DNS", "TSIG"]
+
+[[quest]]
+id = "dhcp-ddns"
+title = "DHCP to DNS"
+track = "dns"
+kind = "drill"
+brief = "Make your lab DHCP server register every lease in dnsa automatically."
+skills = ["DDNS"]
+
+[[quest]]
+id = "dhcp-server"
+title = "DHCP Server"
+track = "dns"
+kind = "quest"
+brief = "Write a DHCPv4 server that hands out leases from a pool, persists them, and handles renewals, releases and declines in the lab."
+skills = ["DHCP server"]
+
+[[quest]]
+id = "dnssec-chain"
+title = "DNSSEC by Inspection"
+track = "dns"
+kind = "drill"
+brief = "Query a signed zone with `+dnssec` and follow the DS, DNSKEY and RRSIG chain from the root by hand."
+skills = ["DNSSEC"]
+
+[[quest]]
+id = "dot-doh"
+title = "Encrypted DNS Clients"
+track = "dns"
+kind = "quest"
+brief = "Add DNS over TLS and DNS over HTTPS to mydig and compare latency with plain UDP."
+skills = ["DoT", "DoH"]
+
+[[quest]]
+id = "mdns-responder"
+title = "mDNS Responder"
+track = "dns"
+kind = "quest"
+brief = "Write an mDNS responder that announces a host name and a service with SRV and TXT, answers queries, and probes for conflicts."
+skills = ["mDNS", "DNS-SD"]
+
+[[quest]]
+id = "dnsperf"
+title = "Benchmark Your Resolver"
+track = "dns"
+kind = "drill"
+brief = "Replay a list of names through dnsr and through Unbound with dnsperf and compare latency and cache hit rate."
+skills = ["dnsperf"]
+# --- Application protocols as products ---
+
+[[quest]]
+id = "toyhttp"
+title = "HTTP/1.1 Server"
+track = "app"
+kind = "dungeon"
+brief = "Combine your parser, keep alive, chunked encoding and ranges into `toyhttp`, an HTTP/1.1 server on your event loop, and pass a conformance checklist you write from RFC 9110 and RFC 9112."
+skills = ["HTTP/1.1 server"]
+
+[[quest]]
+id = "pipelining"
+title = "Pipelining"
+track = "app"
+kind = "drill"
+brief = "Make toyhttp answer pipelined requests in order and show which clients actually pipeline."
+skills = ["HTTP pipelining"]
+
+[[quest]]
+id = "reverse-proxy"
+title = "Reverse Proxy"
+track = "app"
+kind = "quest"
+brief = "Add a reverse proxy mode to toyhttp with pooled backend connections, hop by hop header removal and X-Forwarded-For."
+skills = ["reverse proxy"]
+
+[[quest]]
+id = "smuggling-own"
+title = "Request Smuggling in Your Lab"
+track = "app"
+kind = "drill"
+brief = "Reproduce a CL.TE desync between your proxy and your backend, fix both to reject ambiguous framing, and add a regression test."
+skills = ["request smuggling"]
+
+[[quest]]
+id = "websocket-server"
+title = "WebSocket Server"
+track = "app"
+kind = "quest"
+brief = "Implement RFC 6455 in toyhttp: the upgrade, masked frames, fragmentation, ping and pong, and close codes, and chat from a browser."
+skills = ["WebSocket"]
+
+[[quest]]
+id = "autobahn"
+title = "Autobahn Test Suite"
+track = "app"
+kind = "quest"
+brief = "Run the Autobahn WebSocket suite against your server and fix failures until the core cases pass."
+skills = ["conformance"]
+
+[[quest]]
+id = "imap-client"
+title = "IMAP Client"
+track = "app"
+kind = "quest"
+brief = "Write an IMAP client that logs into a lab Dovecot, lists folders and fetches headers and a message with literals parsed correctly."
+skills = ["IMAP"]
+
+[[quest]]
+id = "mqtt-client"
+title = "MQTT Client"
+track = "app"
+kind = "quest"
+brief = "Implement an MQTT 3.1.1 client with CONNECT, SUBSCRIBE, PUBLISH at QoS 0 and 1 and keep alive, against Mosquitto in the lab."
+skills = ["MQTT"]
+
+[[quest]]
+id = "irc-server"
+title = "A Server Real Clients Can Use"
+track = "app"
+kind = "quest"
+brief = "Implement enough of the IRC client protocol (RFC 2812) that a real IRC client can join channels and chat on your server."
+skills = ["IRC"]
+
+[[quest]]
+id = "client-pool"
+title = "Client Connection Pool"
+track = "app"
+kind = "quest"
+brief = "Give fetch a connection pool keyed by host, port and TLS settings, with idle limits and stale connection detection."
+skills = ["connection pooling"]
+
+[[quest]]
+id = "tftp"
+title = "TFTP"
+track = "app"
+kind = "quest"
+brief = "Implement a TFTP client and server (RFC 1350) with retransmission and the block size option, and transfer a file under netem loss."
+skills = ["TFTP"]
+
+[[quest]]
+id = "connect-proxy"
+title = "CONNECT Proxy"
+track = "app"
+kind = "quest"
+brief = "Add a forward proxy with CONNECT tunnels to toyhttp and use it from curl for HTTPS sites."
+skills = ["HTTP proxy"]
+
+[[quest]]
+id = "sse"
+title = "Server Sent Events"
+track = "app"
+kind = "drill"
+brief = "Stream events to a browser from toyhttp with Server Sent Events, using event IDs to resume after reconnect."
+skills = ["SSE"]
+
+[[quest]]
+id = "postgres-wire"
+title = "Postgres Wire Protocol"
+track = "app"
+kind = "quest"
+brief = "Write a client for the PostgreSQL protocol: startup, simple query, and decoding of row descriptions and data rows."
+skills = ["database wire protocol"]
+
+[[quest]]
+id = "content-encoding"
+title = "Content Encoding"
+track = "app"
+kind = "drill"
+brief = "Negotiate gzip in toyhttp and fetch with Accept-Encoding and Vary."
+skills = ["content negotiation"]
+
+[[quest]]
+id = "syslog"
+title = "Syslog Receiver"
+track = "app"
+kind = "quest"
+brief = "Receive RFC 5424 syslog over UDP and over TCP with octet counting, and store parsed records."
+skills = ["syslog"]
+# --- The event loop as a library ---
+
+[[quest]]
+id = "evloop"
+title = "A Reactor Library"
+track = "io"
+kind = "quest"
+brief = "Extract your epoll code into `evloop` with read and write callbacks, timers and deferred calls, covered by tests. Move relay and toyhttp onto it."
+skills = ["reactor pattern"]
+
+[[quest]]
+id = "timer-wheel"
+title = "Timer Wheel"
+track = "io"
+kind = "quest"
+brief = "Replace the timer heap with a hierarchical timing wheel and benchmark one million timers with both."
+skills = ["timer wheels"]
+
+[[quest]]
+id = "kqueue-backend"
+title = "A kqueue Backend"
+track = "io"
+kind = "quest"
+brief = "Give evloop a kqueue backend chosen at build time and run the same tests on macOS or a BSD."
+skills = ["portability"]
+
+[[quest]]
+id = "write-coalescing"
+title = "Write Coalescing"
+track = "io"
+kind = "drill"
+brief = "Batch small writes per loop iteration with writev and measure syscall counts and throughput."
+skills = ["batching"]
+
+[[quest]]
+id = "backpressure"
+title = "Backpressure"
+track = "io"
+kind = "drill"
+brief = "Stop reading from a client while its peer's output buffer is full and resume when it drains, tested with a deliberately slow reader."
+skills = ["backpressure"]
+
+[[quest]]
+id = "offload-pool"
+title = "Offload Blocking Work"
+track = "io"
+kind = "quest"
+brief = "Run blocking work (file reads, getaddrinfo) on a thread pool and post results back to the loop through eventfd."
+skills = ["thread pools"]
+
+[[quest]]
+id = "loop-per-core"
+title = "One Loop per Core"
+track = "io"
+kind = "quest"
+brief = "Run one evloop per core with SO_REUSEPORT and compare throughput and latency with a single loop."
+skills = ["thread per core"]
+
+[[quest]]
+id = "thundering-herd"
+title = "Thundering Herd"
+track = "io"
+kind = "drill"
+brief = "Show the herd with many processes in accept or epoll_wait, then fix it with EPOLLEXCLUSIVE or SO_REUSEPORT."
+skills = ["thundering herd"]
+
+[[quest]]
+id = "slow-clients"
+title = "Slow Clients in Your Lab"
+track = "io"
+kind = "drill"
+brief = "Hold many connections open with slowly sent headers against toyhttp, then add header timeouts and connection limits with a regression test."
+skills = ["slow clients", "timeouts"]
+
+[[quest]]
+id = "async-runtime"
+title = "Async in Your Language"
+track = "io"
+kind = "quest"
+brief = "Rewrite relay with Tokio, asyncio or Go's net package and compare code size, latency and memory with the evloop version."
+skills = ["async runtimes"]
+
+[[quest]]
+id = "coroutines"
+title = "Coroutines Over a Loop"
+track = "io"
+kind = "quest"
+brief = "Write a coroutine wrapper over evloop so connection handlers read like blocking code."
+skills = ["coroutines"]
+
+[[quest]]
+id = "first-io-uring"
+title = "First io_uring"
+track = "io"
+kind = "quest"
+brief = "Accept, read and write on sockets with liburing, and count syscalls against your epoll server."
+skills = ["io_uring"]
+
+[[quest]]
+id = "loop-reentrancy"
+title = "Event Loop Edge Cases"
+track = "io"
+kind = "drill"
+brief = "Test evloop when a callback closes another connection, a socket closes while queued, and a timer cancels itself."
+skills = ["reentrancy"]
+
+[[quest]]
+id = "graceful-drain"
+title = "Graceful Drain"
+track = "io"
+kind = "drill"
+brief = "Stop accepting, finish in flight requests within a deadline and exit, without cutting off any response."
+skills = ["graceful shutdown"]
+
+[[quest]]
+id = "hot-restart"
+title = "Hand Over the Listener"
+track = "io"
+kind = "quest"
+brief = "Restart toyhttp without losing a connection by passing the listening socket to the new process."
+skills = ["zero downtime restart"]
+
+[[quest]]
+id = "evloop-soak"
+title = "evloop Under Load"
+track = "io"
+kind = "dungeon"
+brief = "Run relay and toyhttp on evloop with 50000 connections across lab hosts for an hour with leak checks, and fix every leak and stall you find."
+skills = ["soak testing"]
+# --- HTTP/2 and QUIC, in pieces ---
+
+[[quest]]
+id = "h2-frame-codec"
+title = "HTTP/2 Frame Codec"
+track = "quic"
+kind = "quest"
+brief = "Encode and decode every HTTP/2 frame type with the length and flag checks of RFC 9113."
+skills = ["HTTP/2 frames"]
+
+[[quest]]
+id = "hpack"
+title = "HPACK"
+track = "quic"
+kind = "quest"
+brief = "Implement HPACK with static and dynamic tables and Huffman coding, tested against the RFC 7541 examples."
+skills = ["HPACK"]
+
+[[quest]]
+id = "h2-flow-control"
+title = "HTTP/2 Flow Control"
+track = "quic"
+kind = "drill"
+brief = "Track connection and stream windows from SETTINGS and WINDOW_UPDATE and stall correctly when they run out."
+skills = ["flow control"]
+
+[[quest]]
+id = "h2c-client"
+title = "HTTP/2 Client"
+track = "quic"
+kind = "quest"
+brief = "Write an h2c client that opens several streams, sends HEADERS and DATA and assembles responses from a local server."
+skills = ["HTTP/2 client"]
+
+[[quest]]
+id = "h2-stream-states"
+title = "Stream States"
+track = "quic"
+kind = "quest"
+brief = "Implement the HTTP/2 stream state machine and reject frames illegal in each state with the right error code."
+skills = ["stream states"]
+
+[[quest]]
+id = "quic-headers"
+title = "QUIC Packet Headers"
+track = "quic"
+kind = "drill"
+brief = "Implement QUIC variable length integers and parse long and short header packets from your decrypted captures."
+skills = ["QUIC packets"]
+
+[[quest]]
+id = "initial-keys"
+title = "Initial Secrets"
+track = "quic"
+kind = "drill"
+brief = "Derive QUIC Initial keys from the destination connection ID with HKDF (RFC 9001) and decrypt a captured Initial packet."
+skills = ["QUIC crypto"]
+
+[[quest]]
+id = "quic-frames"
+title = "QUIC Frames"
+track = "quic"
+kind = "quest"
+brief = "Decode the frames inside decrypted packets: PADDING, PING, ACK, CRYPTO, STREAM, NEW_CONNECTION_ID and CONNECTION_CLOSE."
+skills = ["QUIC frames"]
+
+[[quest]]
+id = "quic-lib-echo"
+title = "QUIC With a Library"
+track = "quic"
+kind = "quest"
+brief = "Build an echo service over QUIC streams with quiche, quinn, msquic or quic-go and compare it with your TCP echo under netem loss."
+skills = ["QUIC"]
+
+[[quest]]
+id = "qlog"
+title = "qlog and qvis"
+track = "quic"
+kind = "drill"
+brief = "Record qlog traces from a QUIC library and inspect congestion and stream behavior in qvis."
+skills = ["qlog"]
+# --- Secure channels in practice ---
+
+[[quest]]
+id = "evloop-tls"
+title = "TLS on the Event Loop"
+track = "sec"
+kind = "quest"
+brief = "Add TLS to evloop with nonblocking handshakes and want read and want write handling, and use it in relay and toyhttp."
+skills = ["nonblocking TLS"]
+
+[[quest]]
+id = "sni"
+title = "SNI"
+track = "sec"
+kind = "quest"
+brief = "Serve several names from toyhttp with SNI choosing the certificate, and route raw TLS connections by SNI in a proxy."
+skills = ["SNI"]
+
+[[quest]]
+id = "acme-rotation"
+title = "Certificate Rotation"
+track = "sec"
+kind = "quest"
+brief = "Issue short lived certificates from an ACME server in the lab (step-ca or Pebble) and rotate them automatically."
+skills = ["ACME", "rotation"]
+
+[[quest]]
+id = "revocation"
+title = "Revocation"
+track = "sec"
+kind = "drill"
+brief = "Revoke a lab certificate, make your client check a CRL and an OCSP response, and staple OCSP from your server."
+skills = ["revocation"]
+
+[[quest]]
+id = "break-own-tls"
+title = "Break Your Own TLS"
+track = "sec"
+kind = "quest"
+brief = "Make your client accept any certificate, skip hostname checks and allow TLS 1.0. Attack it in the lab with an interception proxy, then fix each flaw and add tests."
+skills = ["certificate validation"]
+
+[[quest]]
+id = "wireguard-lab"
+title = "WireGuard in the Lab"
+track = "sec"
+kind = "quest"
+brief = "Connect two lab sites with WireGuard, route a subnet through it, and decode the handshake and transport messages."
+skills = ["WireGuard"]
+
+[[quest]]
+id = "ipsec-lab"
+title = "IPsec in the Lab"
+track = "sec"
+kind = "quest"
+brief = "Connect two lab sites with strongSwan IKEv2 and capture IKE and ESP."
+skills = ["IPsec", "IKEv2"]
+
+[[quest]]
+id = "toy-vpn"
+title = "A Toy VPN"
+track = "sec"
+kind = "quest"
+brief = "Build a VPN over UDP that moves packets between TUN devices on two lab hosts, unencrypted for now, with keepalives and reconnect."
+skills = ["tunneling"]
+
+[[quest]]
+id = "syn-flood-own"
+title = "SYN Flood Your Own Server"
+track = "sec"
+kind = "drill"
+brief = "Flood a lab server you run with SYNs from another namespace, watch the backlog fill, and turn on SYN cookies. Measure the difference."
+skills = ["SYN cookies"]
+
+[[quest]]
+id = "zone-firewall"
+title = "Zone Firewall"
+track = "sec"
+kind = "quest"
+brief = "Write an nftables policy for the lab router with zones, default deny between them and logged drops, tested from every zone."
+skills = ["firewall policy"]
+
+[[quest]]
+id = "port-knock"
+title = "Port Knocking"
+track = "sec"
+kind = "drill"
+brief = "Hide SSH on a lab host behind a knock sequence built from nftables sets with timeouts."
+skills = ["nftables sets"]
+
+[[quest]]
+id = "spoof-own-resolver"
+title = "Spoof Your Own Resolver"
+track = "sec"
+kind = "drill"
+brief = "Give dnsr predictable IDs on purpose, race forged replies against it in the lab, then show randomization and bailiwick checks defeat the race."
+skills = ["DNS spoofing"]
+
+[[quest]]
+id = "ssh-transport"
+title = "SSH Transport Walkthrough"
+track = "sec"
+kind = "drill"
+brief = "Map the version exchange, KEXINIT and key exchange of RFC 4253 onto a capture of your own session."
+skills = ["SSH protocol"]
+
+[[quest]]
+id = "suricata-own"
+title = "Suricata on Your Lab"
+track = "sec"
+kind = "drill"
+brief = "Run Suricata on the lab router with rules that detect your own scanner and spoofing quests, and read the alerts."
+skills = ["IDS"]
+# --- Into the kernel ---
+
+[[quest]]
+id = "netlink-client"
+title = "Talk Netlink"
+track = "kern"
+kind = "quest"
+brief = "Write a netlink client that lists links, addresses and routes and adds a route, without iproute2."
+skills = ["netlink", "rtnetlink"]
+
+[[quest]]
+id = "netlink-events"
+title = "Netlink Events"
+track = "kern"
+kind = "drill"
+brief = "Subscribe to netlink multicast groups and print link and route events in your own tool."
+skills = ["netlink multicast"]
+
+[[quest]]
+id = "nft-from-code"
+title = "nftables From Code"
+track = "kern"
+kind = "quest"
+brief = "Add and remove nftables rules from code through libnftables or the JSON API, in transactions."
+skills = ["nftables API"]
+
+[[quest]]
+id = "first-xdp"
+title = "First XDP Program"
+track = "kern"
+kind = "quest"
+brief = "Write an XDP program that counts packets per protocol in a map and drops one UDP port, attached to a lab veth."
+skills = ["XDP", "eBPF maps"]
+
+[[quest]]
+id = "libbpf-maps"
+title = "Maps From User Space"
+track = "kern"
+kind = "drill"
+brief = "Read and update your XDP program's maps from a libbpf loader and print live counters."
+skills = ["libbpf"]
+
+[[quest]]
+id = "tc-bpf"
+title = "tc BPF"
+track = "kern"
+kind = "quest"
+brief = "Attach an eBPF program at tc egress that marks packets by port, and see the marks match in nftables."
+skills = ["tc BPF"]
+
+[[quest]]
+id = "tcp-tracepoints"
+title = "Trace TCP With eBPF"
+track = "kern"
+kind = "quest"
+brief = "Log TCP state changes and retransmits per connection from tracepoints with a libbpf program."
+skills = ["tracepoints"]
+
+[[quest]]
+id = "offloads"
+title = "Offloads"
+track = "kern"
+kind = "drill"
+brief = "Toggle TSO, GSO, GRO and checksum offload with ethtool on a veth and a real NIC, and see the effect on captures and CPU."
+skills = ["offloads"]
+
+[[quest]]
+id = "qdiscs"
+title = "Queue Disciplines"
+track = "kern"
+kind = "drill"
+brief = "Compare pfifo, fq_codel and fq on a loaded lab bottleneck while measuring ping latency."
+skills = ["qdiscs", "bufferbloat"]
+
+[[quest]]
+id = "rss-rps"
+title = "RSS, RPS and RFS"
+track = "kern"
+kind = "drill"
+brief = "Read your NIC's queues and IRQ affinity, configure RPS on a veth, and show the CPU spread with mpstat."
+skills = ["packet steering"]
+
+[[quest]]
+id = "nf-hook-module"
+title = "A Netfilter Hook Module"
+track = "kern"
+kind = "quest"
+brief = "In a lab VM only, write a kernel module that registers a netfilter hook counting packets per protocol."
+skills = ["kernel modules", "netfilter hooks"]
+
+[[quest]]
+id = "tpacket-ring"
+title = "AF_PACKET Ring"
+track = "kern"
+kind = "quest"
+brief = "Capture with a TPACKET_V3 ring and compare drops and CPU with plain recv at a high rate."
+skills = ["TPACKET_V3"]
+# --- Programmable networks ---
+
+[[quest]]
+id = "netconf"
+title = "NETCONF and YANG"
+track = "sdn"
+kind = "quest"
+brief = "Run a NETCONF server (netopeer2 or a router VM) in the lab, read its YANG models, and get and edit config with ncclient."
+skills = ["NETCONF", "YANG"]
+
+[[quest]]
+id = "read-yang"
+title = "Read YANG"
+track = "sdn"
+kind = "drill"
+brief = "Read ietf-interfaces and ietf-routing and map each leaf you use to a field in your lab data file."
+skills = ["YANG modeling"]
+
+[[quest]]
+id = "openflow-switch"
+title = "First OpenFlow Controller"
+track = "sdn"
+kind = "quest"
+brief = "Write a learning switch controller for Open vSwitch with Ryu or os-ken, then compare its behavior with your userspace switch."
+skills = ["OpenFlow"]
+
+[[quest]]
+id = "openflow-capture"
+title = "OpenFlow in a Capture"
+track = "sdn"
+kind = "drill"
+brief = "Decode HELLO, FEATURES, PACKET_IN, FLOW_MOD and PACKET_OUT messages between OVS and your controller."
+skills = ["OpenFlow messages"]
+
+[[quest]]
+id = "ovs-pipeline"
+title = "Multi Table Pipelines"
+track = "sdn"
+kind = "drill"
+brief = "Build a two table OVS pipeline, an ACL table then a forwarding table, with goto_table."
+skills = ["flow pipelines"]
+
+[[quest]]
+id = "first-p4"
+title = "First P4 Program"
+track = "sdn"
+kind = "quest"
+brief = "Write a P4_16 program for the BMv2 simple switch that forwards by a table, and fill the table from the runtime CLI in a lab topology."
+skills = ["P4", "BMv2"]
+
+[[quest]]
+id = "p4-counters"
+title = "P4 Counters"
+track = "sdn"
+kind = "drill"
+brief = "Add counters and a drop action keyed by source address to your P4 switch."
+skills = ["P4 tables"]
+
+[[quest]]
+id = "gnmi"
+title = "Streaming Telemetry"
+track = "sdn"
+kind = "quest"
+brief = "Stream interface counters over gNMI from a lab device or simulator into a time series store."
+skills = ["gNMI", "telemetry"]
+
+[[quest]]
+id = "batfish"
+title = "Verify Before Push"
+track = "sdn"
+kind = "quest"
+brief = "Load your generated FRR configs into Batfish and answer reachability questions before deploying them."
+skills = ["configuration verification"]
+
+[[quest]]
+id = "reconcile"
+title = "Reconcile Loop"
+track = "sdn"
+kind = "quest"
+brief = "Turn your drift checker into a loop that moves every lab node toward the data file once a minute."
+skills = ["reconciliation"]
+# --- Overlays and peers ---
+
+[[quest]]
+id = "grpc-relay"
+title = "RPC With a Schema"
+track = "dist"
+kind = "quest"
+brief = "Define relay's API in protobuf, generate client and server with gRPC, and compare with your tiny RPC."
+skills = ["gRPC"]
+
+[[quest]]
+id = "grpc-streaming"
+title = "Streaming RPC"
+track = "dist"
+kind = "quest"
+brief = "Add server streaming and bidirectional calls for relay messages with deadlines and cancellation."
+skills = ["streaming RPC"]
+
+[[quest]]
+id = "retries"
+title = "Retries and Idempotency"
+track = "dist"
+kind = "drill"
+brief = "Add retries with exponential backoff and jitter to your RPC client, with idempotency keys so retries are safe."
+skills = ["retries", "idempotency"]
+
+[[quest]]
+id = "stun-client"
+title = "STUN Client"
+track = "dist"
+kind = "quest"
+brief = "Implement a STUN binding client (RFC 8489) and learn your mapping from a STUN server you run in the lab."
+skills = ["STUN"]
+
+[[quest]]
+id = "stun-server"
+title = "STUN Server"
+track = "dist"
+kind = "quest"
+brief = "Write a STUN server and use it to classify the lab NATs you built earlier."
+skills = ["NAT classification"]
+
+[[quest]]
+id = "turn-relay"
+title = "TURN Relay"
+track = "dist"
+kind = "drill"
+brief = "Run coturn in the lab and relay traffic between two hosts behind symmetric NATs."
+skills = ["TURN"]
+
+[[quest]]
+id = "gossip"
+title = "Gossip Membership"
+track = "dist"
+kind = "quest"
+brief = "Build gossip membership over UDP for 20 lab nodes with suspicion and failure detection, and measure detection time."
+skills = ["gossip", "failure detection"]
+
+[[quest]]
+id = "chord"
+title = "A Chord DHT"
+track = "dist"
+kind = "dungeon"
+brief = "Implement Chord on 16 lab nodes with joins, finger tables and lookups, and measure hops per lookup as nodes come and go."
+skills = ["DHT"]
+
+[[quest]]
+id = "consistent-hashing"
+title = "Consistent Hashing"
+track = "dist"
+kind = "drill"
+brief = "Spread keys over nodes with a hash ring and virtual nodes, and measure how many keys move when a node joins."
+skills = ["consistent hashing"]
+
+[[quest]]
+id = "swarm"
+title = "A Small Swarm"
+track = "dist"
+kind = "quest"
+brief = "Build a file sharing swarm where peers exchange hash verified chunks found through a tracker you write."
+skills = ["peer to peer"]
+
+[[quest]]
+id = "multicast-routing"
+title = "Multicast Across Routers"
+track = "dist"
+kind = "drill"
+brief = "Route multicast between lab subnets with FRR pimd and stream to receivers on both sides."
+skills = ["multicast routing"]
+
+[[quest]]
+id = "evpn"
+title = "VXLAN With BGP EVPN"
+track = "dist"
+kind = "quest"
+brief = "Run BGP EVPN for VXLAN between two lab leaf routers in FRR and watch MAC and IP routes being advertised."
+skills = ["EVPN"]
+
+[[quest]]
+id = "broker-bridge"
+title = "Bridge Two Brokers"
+track = "dist"
+kind = "drill"
+brief = "Bridge two Mosquitto brokers across lab sites and measure delivery latency under netem."
+skills = ["brokers"]
+
+[[quest]]
+id = "overlay-plan"
+title = "Overlay Addressing"
+track = "dist"
+kind = "drill"
+brief = "Plan addresses for an overlay of 50 nodes across three lab sites that never overlaps any underlay, as a data file your tools read."
+skills = ["address planning"]
+# --- Measurement you can trust ---
+
+[[quest]]
+id = "http-loadgen"
+title = "HTTP Load Generator"
+track = "perf"
+kind = "quest"
+brief = "Write an open loop HTTP load generator with keep alive, a target rate and HDR histogram output, and compare its numbers with wrk2."
+skills = ["load generation"]
+
+[[quest]]
+id = "bench-toyhttp"
+title = "Benchmark toyhttp"
+track = "perf"
+kind = "drill"
+brief = "Measure toyhttp against nginx serving the same file at fixed rates and plot latency against throughput."
+skills = ["benchmarking"]
+
+[[quest]]
+id = "hunt-a-tail"
+title = "Hunt a Tail"
+track = "perf"
+kind = "quest"
+brief = "Find the cause of a p99 spike in one of your servers with perf and off CPU analysis, fix it, and show the new distribution."
+skills = ["tail latency"]
+
+[[quest]]
+id = "mathis"
+title = "The Mathis Formula"
+track = "perf"
+kind = "drill"
+brief = "Measure TCP throughput under several loss rates and RTTs in the lab and compare with the Mathis model."
+skills = ["TCP throughput model"]
+
+[[quest]]
+id = "bufferbloat"
+title = "Measure Bufferbloat"
+track = "perf"
+kind = "drill"
+brief = "Load a lab bottleneck and measure latency under load with a deep FIFO and then with fq_codel."
+skills = ["bufferbloat"]
+
+[[quest]]
+id = "ipfix"
+title = "Flow Exporter"
+track = "perf"
+kind = "quest"
+brief = "Export flow records from captures as IPFIX and read them back with your own collector."
+skills = ["IPFIX", "flows"]
+
+[[quest]]
+id = "capture-analytics"
+title = "Analyze a Big Capture"
+track = "perf"
+kind = "quest"
+brief = "Compute per flow RTT, retransmission rate and throughput from a large capture and list the worst flows."
+skills = ["capture analysis"]
+
+[[quest]]
+id = "nstat"
+title = "Kernel Counters"
+track = "perf"
+kind = "drill"
+brief = "Watch `nstat` TCP and UDP counters during your tests and explain each one that moves."
+skills = ["kernel counters"]
+
+[[quest]]
+id = "lab-dashboard"
+title = "Lab Dashboard"
+track = "perf"
+kind = "quest"
+brief = "Scrape metrics from your servers and lab nodes into Prometheus and graph connections, latency and drops in Grafana."
+skills = ["monitoring"]
+
+[[quest]]
+id = "syscall-cost"
+title = "What a Syscall Costs"
+track = "perf"
+kind = "drill"
+brief = "Measure send, recv, epoll_wait and a context switch on your machine and estimate what one core can serve."
+skills = ["cost model"]
+
+[[quest]]
+id = "packet-rate"
+title = "Packets per Second"
+track = "perf"
+kind = "quest"
+brief = "Measure how many small UDP packets per second one core can send and receive with plain sockets, recvmmsg and GSO."
+skills = ["packet rate"]
+
+[[quest]]
+id = "paris-traceroute"
+title = "Paris Traceroute"
+track = "perf"
+kind = "quest"
+brief = "Show how load balancers fool classic traceroute in your ECMP lab and add flow constant probes to your traceroute."
+skills = ["load balancing", "traceroute"]
+
+[[quest]]
+id = "one-way-delay"
+title = "One Way Delay"
+track = "perf"
+kind = "drill"
+brief = "Measure one way delay between lab hosts with synced clocks, add asymmetric delay with netem and detect it."
+skills = ["one way delay"]
+
+[[quest]]
+id = "pinning"
+title = "Pinning and NUMA"
+track = "perf"
+kind = "drill"
+brief = "Pin server threads and IRQs to cores and measure latency variance before and after."
+skills = ["CPU affinity"]
+# --- Testing for real ---
+
+[[quest]]
+id = "scenario-ci"
+title = "Scenario Tests in CI"
+track = "test"
+kind = "quest"
+brief = "Turn your scenarios into a test suite where each one asserts on outputs and captures, and run them all in CI."
+skills = ["integration tests"]
+
+[[quest]]
+id = "fuzz-http"
+title = "Fuzz the HTTP Parser"
+track = "test"
+kind = "quest"
+brief = "Fuzz toyhttp's request parser with a dictionary of HTTP tokens and fix every crash, hang and leak."
+skills = ["fuzzing"]
+
+[[quest]]
+id = "structure-aware"
+title = "Structure Aware Fuzzing"
+track = "test"
+kind = "drill"
+brief = "Fuzz your DNS and TLV parsers with a structure aware mutator."
+skills = ["structure aware fuzzing"]
+
+[[quest]]
+id = "differential-http"
+title = "Differential Testing"
+track = "test"
+kind = "quest"
+brief = "Feed the same requests to toyhttp's parser and to llhttp or picohttpparser and report every disagreement."
+skills = ["differential testing"]
+
+[[quest]]
+id = "codec-properties"
+title = "Property Tests for Codecs"
+track = "test"
+kind = "drill"
+brief = "Write property tests that decoding an encoding gives back the original for every codec you have, with shrinking."
+skills = ["property based testing"]
+
+[[quest]]
+id = "sim-lite"
+title = "Deterministic Simulation Lite"
+track = "test"
+kind = "quest"
+brief = "Run relay's server and clients in one process over a simulated network with a seeded scheduler, loss and delay, and reproduce any failure from its seed."
+skills = ["deterministic simulation"]
+
+[[quest]]
+id = "packetdrill"
+title = "Packetdrill"
+track = "test"
+kind = "quest"
+brief = "Write packetdrill scripts for Linux TCP behaviors (handshake, retransmission timing, window updates) and run them in a namespace."
+skills = ["packetdrill"]
+
+[[quest]]
+id = "drill-tinystack"
+title = "Scripted Segments Against tinystack"
+track = "test"
+kind = "drill"
+brief = "Drive tinystack through TAP with scripted segments in the packetdrill style and check every response."
+skills = ["stack testing"]
+
+[[quest]]
+id = "chaos-lab"
+title = "Chaos in the Lab"
+track = "test"
+kind = "quest"
+brief = "Kill nodes, flap links and inject loss at random in a running scenario while clients work, and check invariants afterwards."
+skills = ["chaos testing"]
+
+[[quest]]
+id = "interop-matrix"
+title = "Interop Matrix"
+track = "test"
+kind = "quest"
+brief = "Test your HTTP and DNS clients against three servers and your servers against three clients, and publish the matrix."
+skills = ["interop"]
+
+[[quest]]
+id = "ns3"
+title = "ns-3 Simulation"
+track = "test"
+kind = "quest"
+brief = "Simulate a dumbbell topology in ns-3 with TCP flows and compare throughput with your lab measurement."
+skills = ["ns-3"]
+
+[[quest]]
+id = "mininet"
+title = "Mininet"
+track = "test"
+kind = "drill"
+brief = "Recreate one of your netlab topologies in Mininet and compare the two tools."
+skills = ["Mininet"]
+# --- Boss ---
+
+[[quest]]
+id = "c-boss-little-internet"
+title = "BOSS: Your Own Little Internet"
+track = "route"
+kind = "boss"
+brief = "Build a lab internet: three autonomous systems peering over eBGP with OSPF inside each, an IPv6 only access network with NAT64, dnsa serving your zones and dnsr resolving for clients, toyhttp over TLS from your CA, and relay on evloop. Clients in every AS reach every service by name. A scenario suite cuts links and kills routers while load runs, and the dashboard shows convergence and latency."
+skills = ["everything from C-Rank"]

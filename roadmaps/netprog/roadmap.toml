@@ -1,0 +1,165 @@
+id = "netprog"
+title = "Computer Network Programming: Sockets, Protocols and Packets"
+subtitle = "From your first ping to the protocols the internet runs on"
+language = "C for sockets and stacks, Go, Rust or Python for tools, eBPF C and P4 for data planes"
+quest_count = 500
+
+# PDF colors. The blue of a patch cable on a pale switch faceplate.
+[colors]
+paper = "EEF2F9"
+accent = "1E4D8C"
+
+# ---------------------------------------------------------------------------
+# Ranks: what each gate means for this field. XP and titles are shared by
+# every roadmap and live in engine/model.py.
+
+[rank.E]
+theme = "First Packet"
+summary = "Meet the network from the outside: addresses, ports, the layers, the command line tools, Wireshark, and your first TCP and UDP programs in a lab of network namespaces."
+unlocks = "Read a packet capture, explain what happened, and write a small client and server that talk."
+
+[rank.D]
+theme = "Handshake"
+summary = "The fundamentals used correctly: the sockets API with every error handled, framing on a byte stream, binary headers parsed by hand, DNS and HTTP spoken raw, and many clients at once."
+unlocks = "Write network tools and servers that survive partial reads, slow peers and bad input."
+
+[rank.C]
+theme = "Open Ports"
+summary = "Real structure: event loops on epoll and kqueue, a userspace stack that answers ARP and ping, a recursive resolver, an HTTP/1.1 server, TLS in your programs, routing protocols in a lab, and real measurement."
+unlocks = "Build and debug the services, tools and daemons that networks are made of."
+
+[rank.B]
+theme = "Three Way Breach"
+summary = "Internals: TCP from scratch with retransmission and congestion control, HTTP/2, a QUIC handshake, link state routing, eBPF and XDP, an overlay, a VPN tunnel, fuzzed parsers and projects that take days."
+unlocks = "Explain and reproduce what the kernel and the protocols do, byte by byte."
+
+[rank.A]
+theme = "Backbone"
+summary = "Professional depth: BGP speakers, kernel bypass with DPDK and AF_XDP, io_uring servers, full QUIC with recovery, TLS 1.3 from the spec, P4 data planes, and measurement at internet scale."
+unlocks = "Do the work network, infrastructure and protocol teams are hired for."
+
+[rank.S]
+theme = "Autonomous System"
+summary = "Build what others build on: multi part campaigns for a production grade userspace stack, a QUIC and HTTP/3 implementation, a router platform, a programmable switch, a mesh VPN and a network emulator."
+unlocks = "Rare skill. You write the stacks and planes other engineers depend on."
+
+[rank.N]
+theme = "Internet Scale"
+summary = "The frontier: upstream contributions, IETF drafts and interop, new congestion control and transport research, formal verification of protocols, measurement studies, and teaching the field."
+unlocks = "The title of Monarch."
+
+# ---------------------------------------------------------------------------
+# Tracks: the skill lines the assessment measures independently. Every quest
+# belongs to exactly one track. `stat` is the short label in status windows.
+
+[[track]]
+id = "found"
+name = "Foundations and Lab"
+stat = "FND"
+summary = "The layered model, addressing, subnetting, the command line tools, packet captures, and a lab of network namespaces, veth pairs and bridges that grows into an emulator."
+precheck = "Can you explain an IP address, a port and a subnet mask, and have you used tcpdump or Wireshark?"
+
+[[track]]
+id = "sock"
+name = "Sockets API"
+stat = "SCK"
+summary = "BSD sockets in depth: TCP and UDP clients and servers, addresses, options, nonblocking and partial I/O, signals, errors, Unix domain sockets and raw sockets."
+precheck = "Have you written a TCP client and server with socket, bind, listen, accept and connect?"
+
+[[track]]
+id = "wire"
+name = "Wire Formats and Parsing"
+stat = "WIR"
+summary = "Bytes on the wire: endianness, bit fields, checksums, framing, TLV, varints, schema based serialization, ASN.1, and parsers that never trust their input."
+precheck = "Have you parsed a binary protocol header or file format by hand, handling byte order?"
+
+[[track]]
+id = "link"
+name = "Link Layer and Wireless"
+stat = "LNK"
+summary = "Below IP: Ethernet framing, CRC and error correction, ARQ, MAC learning, VLANs, Wi-Fi and Bluetooth Low Energy frames, and simple radios with software defined radio."
+precheck = "Do you know what an Ethernet frame, a MAC address and a CRC are?"
+
+[[track]]
+id = "stack"
+name = "TCP/IP Stack Internals"
+stat = "STK"
+summary = "A userspace stack on TUN and TAP: ARP, IPv4, IPv6, ICMP, UDP, then TCP with its state machine, retransmission, flow and congestion control, and the kernel's own stack."
+precheck = "Can you draw the TCP state machine and explain sequence numbers, windows and retransmission?"
+
+[[track]]
+id = "route"
+name = "Routing and Switching"
+stat = "RTE"
+summary = "Forwarding tables, longest prefix match, learning switches, spanning tree, distance vector and link state protocols, OSPF, BGP, MPLS and IPv6 routing, built and run in the lab."
+precheck = "Can you explain longest prefix match and the difference between distance vector and link state routing?"
+
+[[track]]
+id = "dns"
+name = "Naming and Discovery"
+stat = "DNS"
+summary = "DNS from the stub resolver to authoritative servers, caching, DNSSEC and encrypted DNS, plus DHCP, multicast DNS and service discovery."
+precheck = "Have you built or decoded DNS messages, or run your own resolver or DNS server?"
+
+[[track]]
+id = "app"
+name = "Application Protocols"
+stat = "APP"
+summary = "Text and binary protocols above transport: HTTP/1.1, SMTP, IMAP, FTP, chat, WebSocket, MQTT, Redis and database wire protocols, written as clients and servers from their specifications."
+precheck = "Have you implemented an application protocol such as HTTP or SMTP from its RFC?"
+
+[[track]]
+id = "io"
+name = "Event Loops and I/O"
+stat = "EVT"
+summary = "Serving many connections: select, poll, epoll, kqueue and io_uring, reactors and proactors, timers, buffers, backpressure, thread per core designs and async runtimes."
+precheck = "Have you written a single threaded server that handles many clients with epoll, kqueue or an event loop?"
+
+[[track]]
+id = "quic"
+name = "HTTP/2, QUIC and HTTP/3"
+stat = "QUC"
+summary = "The modern transports: HTTP/2 framing and HPACK, QUIC packets, streams, loss recovery and migration, HTTP/3 and QPACK, and the interop work around them."
+precheck = "Have you worked with HTTP/2 frames or QUIC at the protocol level?"
+
+[[track]]
+id = "sec"
+name = "Secure Channels"
+stat = "SEC"
+summary = "Protecting traffic in your own programs: TLS usage and certificates, mutual TLS, the TLS 1.3 handshake from the spec, Noise, tunnels and VPNs, firewalls, and breaking then fixing your own lab."
+precheck = "Have you added TLS to a program you wrote and debugged a certificate or handshake failure?"
+
+[[track]]
+id = "kern"
+name = "Kernel Fast Path"
+stat = "KRN"
+summary = "Inside and around the kernel: netlink, netfilter and nftables, traffic control, eBPF, XDP, AF_XDP, offloads, zero copy, DPDK and kernel modules."
+precheck = "Have you written an eBPF program, a netfilter rule set or used netlink from code?"
+
+[[track]]
+id = "sdn"
+name = "Programmable Networks"
+stat = "SDN"
+summary = "Networks as software: network automation, NETCONF, YANG and gNMI, OpenFlow and SDN controllers, P4 data planes, intent and verification of network configuration."
+precheck = "Have you automated network devices or written an SDN controller or P4 program?"
+
+[[track]]
+id = "dist"
+name = "Overlays, P2P and RPC"
+stat = "P2P"
+summary = "Networks built on networks: RPC and message framing, NAT traversal, tunnels and overlays, peer to peer swarms, distributed hash tables, gossip and multicast."
+precheck = "Have you built a peer to peer program, an RPC system or worked through NAT traversal?"
+
+[[track]]
+id = "perf"
+name = "Performance and Measurement"
+stat = "PRF"
+summary = "Knowing instead of guessing: latency and throughput benchmarks, profiling network code, capture analysis, active probing, and measurement of real networks you are allowed to measure."
+precheck = "Have you benchmarked a network service and explained its latency percentiles and throughput limits?"
+
+[[track]]
+id = "test"
+name = "Testing, Fuzzing and Simulation"
+stat = "TST"
+summary = "Proving network code works: loopback and lab tests, impairment with netem, deterministic simulation, fuzzing parsers and state machines, conformance and interop suites, and formal models."
+precheck = "Have you tested network code under packet loss, reordering or fuzzed input?"

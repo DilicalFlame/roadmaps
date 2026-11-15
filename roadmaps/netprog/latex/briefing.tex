@@ -1,0 +1,113 @@
+% Network programming roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Every program that talks to another machine stands on a tower of protocols: frames, packets,
+segments, records and messages, each written down in a specification and each implemented by
+someone. This roadmap teaches you to read that tower, to program against it, and finally to build
+every floor of it yourself, from a socket call to a TCP stack, a router, a resolver and a QUIC
+implementation. You work in a lab of virtual networks on your own machine, and you prove every
+claim with a packet capture.
+\end{pqWindow}
+
+\pqSection{The one rule}
+Everything here runs in \textbf{networks you own}: the namespace lab on your machine, your own
+virtual machines, your own home network and devices. Scanning, spoofing, flooding and breaking
+are fair game inside that lab, always followed by the fix and a test that the attack now fails.
+Never probe, scan, flood or capture traffic on networks, hosts or radios that are not yours, and
+for the measurement quests use only platforms and vantage points that permit it. Radio quests
+receive freely but transmit only on bands and powers you are licensed for, or into a cable.
+
+\pqSection{Languages}
+Sockets, {\ttfamily tinystack} and anything close to the kernel are written in \textbf{C}: the
+sockets API is a C API and the details matter. For tools, servers and later projects use one of
+Go, Rust or Python as you prefer, and port a few C programs to it early so you see both sides.
+eBPF programs are restricted C, data planes later use P4. The briefs say what to build and how
+to know it works, never which syntax to use.
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{Linux}, native or in a VM, with root. The lab is built from network namespaces,
+        veth pairs and bridges, which need a Linux kernel (a recent LTS is best for XDP and
+        io\_uring). On macOS or Windows, run a Linux VM; WSL2 works for most quests.
+  \item \textbf{The wire}: {\ttfamily iproute2} ({\ttfamily ip}, {\ttfamily ss}, {\ttfamily tc},
+        {\ttfamily bridge}), {\ttfamily tcpdump}, Wireshark and {\ttfamily tshark},
+        {\ttfamily nc} and {\ttfamily socat}, {\ttfamily curl}, {\ttfamily dig},
+        {\ttfamily iperf3}, {\ttfamily nftables}, {\ttfamily conntrack}, {\ttfamily ethtool}.
+  \item \textbf{Services for the lab}: {\ttfamily dnsmasq}, FRRouting, an authoritative DNS
+        server (NSD or Knot), Unbound, Mosquitto, an SMTP sink, Open vSwitch.
+  \item \textbf{Builders}: {\ttfamily gcc} or {\ttfamily clang}, {\ttfamily make}, {\ttfamily gdb},
+        sanitizers, {\ttfamily strace}, {\ttfamily perf}, {\ttfamily bpftrace}, {\ttfamily bpftool}
+        and {\ttfamily libbpf}, a fuzzer (libFuzzer or AFL++), Python with Scapy, and QEMU for
+        quests that need a separate kernel.
+  \item \textbf{Hardware} (optional, from C-Rank on, each listed in its quest): a Wi-Fi adapter
+        with monitor mode, a router that runs OpenWrt, an RTL-SDR receiver, a BLE board, and a NIC
+        with native XDP support for the fast path quests.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{UNIX Network Programming, Volume 1} by Stevens, Fenner and Rudoff: the sockets bible.
+  \item \emph{TCP/IP Illustrated, Volume 1} by Fall and Stevens: every protocol shown as packets.
+  \item \emph{Computer Networks: A Systems Approach} by Peterson and Davie, free online, and
+        \emph{Computer Networking: A Top-Down Approach} by Kurose and Ross for the big picture.
+  \item \emph{The Linux Programming Interface} by Kerrisk, the sockets and I/O chapters.
+  \item The RFCs themselves, from rfc-editor.org and the IETF datatracker: 791, 768, 9293 (TCP),
+        1034 and 1035 (DNS), 9110 to 9114 (HTTP), 8446 (TLS 1.3), 9000 to 9002 (QUIC), 4271 (BGP).
+  \item \emph{High Performance Browser Networking} by Grigorik, free online, for latency thinking.
+  \item \emph{Network Algorithmics} by Varghese for fast paths, \emph{Learning eBPF} by Rice.
+\end{itemize}
+
+\pqSection{Programs that grow}
+Most quests extend something you built earlier. These are the long lived projects, named in the
+briefs:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+{\ttfamily netlab} & Your lab: topology files that become namespaces, veths and bridges, then
+scenarios, link models, an API and an emulator.\\
+{\ttfamily relay} & A chat server that starts as two clients and becomes an epoll service, a TLS
+service, a cluster and a peer to peer network.\\
+{\ttfamily tinystack} & A userspace TCP/IP stack on TUN and TAP: ping, ARP, UDP, then TCP with
+congestion control, then a production grade library.\\
+{\ttfamily mydig}, {\ttfamily dnsr}, {\ttfamily dnsa} & A stub resolver, a recursive resolver
+and an authoritative server, later signed with DNSSEC.\\
+{\ttfamily toyhttp} & An HTTP server that grows from HTTP/1.0 to HTTP/2 and a reverse proxy.\\
+{\ttfamily evloop} & Your event loop library on epoll, kqueue and io\_uring.\\
+{\ttfamily libnet} & Your networking library: everything you wrote twice.
+\end{tabular}
+
+\pqSection{Your workspace}
+Keep everything in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/netprog/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+\begin{itemize}
+  \item {\ttfamily lab/} holds topology and scenario files and the {\ttfamily netlab} tool.
+        Every quest that touches the network runs inside a topology, never on your real network.
+  \item {\ttfamily projects/} holds one folder per long lived program; quests extend them in place.
+  \item {\ttfamily captures/} keeps the pcaps that prove each quest; {\ttfamily notes/} your RFC checklists.
+\end{itemize}
+
+\pqSection{How to read an RFC}
+Read the contents and terminology first, then the message formats, then the processing rules.
+Turn every MUST and MUST NOT into a checklist line linked to a test, and check the errata and
+updating RFCs before you trust a sentence. When text and implementations disagree, capture both.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

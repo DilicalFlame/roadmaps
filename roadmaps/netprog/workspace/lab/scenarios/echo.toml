@@ -1,0 +1,16 @@
+# A scenario: bring up a topology, run steps on nodes, assert, collect
+# captures, tear down. Your netlab runs these (C-Rank: Scenario Runner).
+
+name = "echo-over-router"
+topology = "../topos/router.toml"
+capture = ["h1:eth0"]
+
+[[step]]
+node = "h2"
+run = "projects/echo/echo-server 7000"
+background = true
+
+[[step]]
+node = "h1"
+run = "projects/echo/echo-test 10.0.2.2 7000"
+expect_exit = 0

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run a command only inside a named lab network namespace.
+# Put it in front of scanners, flooders and spoofers so they can never run
+# on your real network by accident:
+#
+#   ip netns exec h1 lab/in-lab ./syn-scan 10.0.1.2
+set -eu
+ns=$(ip netns identify $$ 2>/dev/null || true)
+if [ -z "$ns" ]; then
+    echo "in-lab: refusing to run outside a lab namespace (use: ip netns exec <node> lab/in-lab ...)" >&2
+    exit 1
+fi
+exec "$@"

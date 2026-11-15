@@ -1,0 +1,1228 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+# Run `python3 system.py lint netprog` to see which gates still need questions.
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "How many usable host addresses does an IPv4 /26 subnet have?"
+options = ["126", "64", "62", "30"]
+answer = 3
+explain = "A /26 has 64 addresses; the network and broadcast addresses leave 62 for hosts."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which IPv6 prefix holds link local addresses?"
+options = ["ff00::/8", "fe80::/10", "2000::/3", "fc00::/7"]
+answer = 2
+explain = "fe80::/10 is link local; fc00::/7 is unique local, ff00::/8 multicast, 2000::/3 global unicast."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "Which message does IPv6 use where IPv4 would send an ARP request?"
+options = ["ICMPv6 Router Solicitation", "ICMPv6 Neighbor Solicitation", "ICMPv6 Echo Request", "ICMPv6 Redirect"]
+answer = 2
+explain = "Neighbor Discovery (RFC 4861) resolves addresses with Neighbor Solicitation and Advertisement."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "In RFC 2119 language, what does SHOULD mean?"
+options = ["An absolute requirement of the specification", "A purely optional feature with no preference", "An absolute prohibition", "Recommended; valid reasons to ignore it may exist, but the implications must be weighed"]
+answer = 4
+explain = "SHOULD is a strong recommendation that may be ignored for good, understood reasons."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "An underlay link has a 1500 byte MTU and carries VXLAN over IPv4 without VLAN tags. Which inner MTU avoids fragmentation?"
+options = ["1500", "1476", "1450", "1480"]
+answer = 3
+explain = "VXLAN adds 50 bytes: outer Ethernet 14, IPv4 20, UDP 8 and VXLAN 8."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "An IPv6 only client behind NAT64 with DNS64 looks up a name that has only an A record. What does DNS64 return?"
+options = ["NXDOMAIN, because there is no AAAA record", "The A record unchanged, for the client to use over IPv4", "A synthesized AAAA record embedding the IPv4 address in the NAT64 prefix, such as 64:ff9b::/96", "A CNAME to a translation server"]
+answer = 3
+explain = "DNS64 synthesizes AAAA records so the client reaches IPv4 hosts through NAT64."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "What does the Gilbert-Elliott loss model emulate that plain random loss does not?"
+options = ["Jitter around a mean delay", "Packet reordering", "Bursty loss, by switching between a good state and a bad state", "Bandwidth limits"]
+answer = 3
+explain = "Its two state Markov chain produces loss in bursts, like real wireless and congested links."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "In 464XLAT, which component on the client side translates an application's IPv4 packets into IPv6?"
+options = ["The AFTR", "The CLAT", "The PLAT", "The B4"]
+answer = 2
+explain = "The CLAT translates on the client; the PLAT is the provider's NAT64. AFTR and B4 belong to DS-Lite."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "How can a host on an IPv6 only network discover the NAT64 prefix so it can synthesize addresses for IPv4 literals?"
+options = ["Do a reverse lookup of the router's address", "Request DHCPv6 prefix delegation", "Send a Neighbor Solicitation to the default gateway", "Query AAAA records for ipv4only.arpa and read the prefix from the answer (RFC 7050)"]
+answer = 4
+explain = "RFC 7050 discovery uses the well known name ipv4only.arpa, whose only records are A records."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "Retransmissions rise on one host. Which data source names the exact connections that retransmit?"
+options = ["Resolver query logs", "The ARP table", "Interface error counters from ip -s link", "The tcp:tcp_retransmit_skb tracepoint or per socket TCP_INFO from ss -ti"]
+answer = 4
+explain = "Per socket data or the retransmit tracepoint identifies flows; interface counters only show totals."
+
+[[question]]
+track = "sock"
+gate = "E"
+prompt = "On a blocking TCP socket, recv returns 0. What happened?"
+options = ["The peer closed its sending side: end of stream", "No data has arrived yet", "Your receive buffer is full", "An error occurred; check errno"]
+answer = 1
+explain = "Zero from recv on a stream socket is end of file, an orderly shutdown by the peer."
+
+[[question]]
+track = "sock"
+gate = "E"
+prompt = "A server restarted right after serving connections fails in bind with EADDRINUSE. What is the usual fix?"
+options = ["Set TCP_NODELAY", "Set SO_REUSEADDR before bind", "Set SO_KEEPALIVE", "Call listen before bind"]
+answer = 2
+explain = "Old connections sit in TIME_WAIT; SO_REUSEADDR lets the listener bind anyway."
+
+[[question]]
+track = "sock"
+gate = "D"
+prompt = "A nonblocking TCP socket calls connect to a remote host and gets -1. Which errno means: wait for writability, then read SO_ERROR?"
+code = '''
+fcntl(fd, F_SETFL, O_NONBLOCK);
+int r = connect(fd, addr, len);
+'''
+options = ["EISCONN", "EALREADY", "EINPROGRESS", "EAGAIN"]
+answer = 3
+explain = "Nonblocking connect returns EINPROGRESS; completion shows as writability and the result is in SO_ERROR."
+
+[[question]]
+track = "sock"
+gate = "D"
+prompt = "A client makes two small writes, then waits for the reply, and each request takes about 40 ms longer than the RTT. Most likely cause?"
+options = ["The listen backlog is full", "Nagle's algorithm holding the second write while the server delays its ACK", "SO_LINGER is set to zero", "The receive buffer is too large"]
+answer = 2
+explain = "Nagle waits for an ACK that delayed ACK withholds; TCP_NODELAY or one write fixes it."
+
+[[question]]
+track = "sock"
+gate = "C"
+prompt = "Four processes bind the same TCP port with SO_REUSEPORT. How does Linux spread new connections?"
+options = ["By a hash of each connection's addresses and ports across the listening sockets", "Strict round robin", "All to the first process that bound", "To the process with the fewest connections"]
+answer = 1
+explain = "The kernel hashes the four tuple to pick a socket in the reuseport group."
+
+[[question]]
+track = "sock"
+gate = "C"
+prompt = "A UDP server bound to 0.0.0.0 on a multi homed host must reply from the address each request was sent to. What gives it that address?"
+options = ["getsockname on the socket", "IP_PKTINFO ancillary data received with recvmsg", "SO_BINDTODEVICE", "getpeername on the socket"]
+answer = 2
+explain = "getsockname returns the wildcard; IP_PKTINFO reports the destination address of each datagram."
+
+[[question]]
+track = "sock"
+gate = "B"
+prompt = "With MSG_ZEROCOPY, when may the application reuse a buffer it passed to send?"
+options = ["Never; zero copy buffers are owned by the kernel forever", "After the peer acknowledges the bytes at application level", "After a completion notification for that send arrives on the socket error queue", "As soon as send returns"]
+answer = 3
+explain = "The kernel signals buffer release through MSG_ERRQUEUE completions."
+
+[[question]]
+track = "sock"
+gate = "B"
+prompt = "What does TCP_USER_TIMEOUT limit?"
+options = ["How long transmitted data may stay unacknowledged before the connection is aborted", "How long an idle connection waits before sending keepalives", "How long a socket stays in TIME_WAIT", "How long connect waits for a SYN ACK"]
+answer = 1
+explain = "It bounds unacknowledged data time, catching dead peers faster than retransmission limits."
+
+[[question]]
+track = "sock"
+gate = "A"
+prompt = "What default Connection Attempt Delay does Happy Eyeballs v2 (RFC 8305) recommend between attempts?"
+options = ["50 ms", "250 ms", "2 seconds", "1 second"]
+answer = 2
+explain = "RFC 8305 recommends 250 ms between attempts; 50 ms is its Resolution Delay."
+
+[[question]]
+track = "sock"
+gate = "A"
+prompt = "What does SO_TXTIME together with the etf qdisc let an application do?"
+options = ["Limit a socket to a byte rate", "Delay ACKs until a deadline", "Read the time a packet was received by the NIC", "Give each packet the exact time it should leave the NIC"]
+answer = 4
+explain = "SO_TXTIME attaches a launch time; etf releases packets at that time."
+
+[[question]]
+track = "wire"
+gate = "E"
+prompt = "What are the two bytes of port 8080 in network byte order?"
+options = ["1f 90", "90 1f", "50 00", "00 50"]
+answer = 1
+explain = "8080 is 0x1F90; network order is big endian, most significant byte first."
+
+[[question]]
+track = "wire"
+gate = "E"
+prompt = "An IPv4 header has IHL = 6. How long is the header?"
+options = ["48 bytes", "24 bytes", "12 bytes", "6 bytes"]
+answer = 2
+explain = "IHL counts 32 bit words: 6 times 4 is 24 bytes, so 4 bytes of options."
+
+[[question]]
+track = "wire"
+gate = "D"
+prompt = "What bytes encode the unsigned value 300 in LEB128?"
+options = ["02 ac", "01 2c", "ac 02", "2c 02"]
+answer = 3
+explain = "Low 7 bits 0x2C with the continuation bit give 0xAC, then 300 >> 7 = 2."
+
+[[question]]
+track = "wire"
+gate = "D"
+prompt = "Why is casting a received byte buffer to a C struct pointer a risky way to parse a header?"
+options = ["Padding, alignment and byte order may not match the wire, and it can break aliasing rules", "It is always slower than reading bytes one by one", "The kernel forbids pointers into socket buffers", "C structs cannot contain fields smaller than an int"]
+answer = 1
+explain = "Explicit byte reads through a bounded cursor avoid all of these hazards."
+
+[[question]]
+track = "wire"
+gate = "C"
+prompt = "Protobuf field number 1 with wire type varint holds 150. Which bytes encode it?"
+options = ["0a 96 01", "01 96 01", "08 01 96", "08 96 01"]
+answer = 4
+explain = "The tag is (1 << 3) | 0 = 0x08, then 150 as a varint is 96 01."
+
+[[question]]
+track = "wire"
+gate = "C"
+prompt = "How is a length of 300 encoded in DER?"
+options = ["82 01 2c", "81 2c", "ac 02", "01 2c"]
+answer = 1
+explain = "Lengths above 127 use the long form: 0x82 says two length bytes follow, 0x012C."
+
+[[question]]
+track = "wire"
+gate = "B"
+prompt = "In a classic BPF filter on an Ethernet frame, what does `ldh [12]` load?"
+options = ["The TCP destination port", "The IPv4 TTL", "The source MAC address", "The EtherType, the two bytes at offset 12"]
+answer = 4
+explain = "Destination and source MACs fill bytes 0 to 11, the EtherType follows."
+
+[[question]]
+track = "wire"
+gate = "B"
+prompt = "A zero copy format reads fields through offsets stored in the message. What must its verifier ensure before any field is read?"
+options = ["Every field has a default value", "The message was compressed", "The schema file is newer than the message", "Every offset and length points inside the buffer, with valid alignment"]
+answer = 4
+explain = "Untrusted offsets are the attack surface; the verifier bounds them all first."
+
+[[question]]
+track = "wire"
+gate = "A"
+prompt = "An IPFIX collector receives a data set with set ID 300. What must it already have to decode it?"
+options = ["The exporter's TLS certificate", "A NetFlow v5 header", "The template record with template ID 300 from that exporter", "The options template for sampling only"]
+answer = 3
+explain = "Set IDs of 256 and above refer to templates that the exporter sends separately."
+
+[[question]]
+track = "wire"
+gate = "A"
+prompt = "In a Wireshark C dissector for a protocol over TCP, how do you handle a message split across segments?"
+options = ["Disable TCP checksum validation", "Apply a display filter on the port", "Use tcp_dissect_pdus, reporting each PDU's length so TCP reassembles before your dissector runs", "Raise the capture snap length"]
+answer = 3
+explain = "tcp_dissect_pdus drives desegmentation from a length callback."
+
+[[question]]
+track = "link"
+gate = "E"
+prompt = "Which bit marks a MAC address as multicast?"
+options = ["The second least significant bit of the first octet", "The most significant bit of the first octet", "The least significant bit of the first octet", "The least significant bit of the last octet"]
+answer = 3
+explain = "Bit 0 of the first octet is the group bit; bit 1 is the locally administered bit."
+
+[[question]]
+track = "link"
+gate = "E"
+prompt = "What can Hamming(7,4) do with one 7 bit code word?"
+options = ["Detect any number of errors", "Correct one error and detect all others", "Correct any two bit error", "Correct any single bit error"]
+answer = 4
+explain = "With minimum distance 3 it corrects one error; two errors get miscorrected."
+
+[[question]]
+track = "link"
+gate = "D"
+prompt = "A frame carries an 802.1Q VLAN tag. Which value sits where the EtherType normally is?"
+options = ["0x0800", "0x86dd", "0x8100", "0x0806"]
+answer = 3
+explain = "The TPID 0x8100 announces the tag; the real EtherType follows the tag."
+
+[[question]]
+track = "link"
+gate = "D"
+prompt = "Stop and wait over a 1 Mbit/s link with a 100 ms RTT sends 1000 byte frames. What is the best possible utilization?"
+options = ["About 50%", "100%", "About 93%", "About 7%"]
+answer = 4
+explain = "Each frame takes 8 ms to send, then the sender idles for the 100 ms round trip: 8/108."
+
+[[question]]
+track = "link"
+gate = "C"
+prompt = "Which bridge becomes the root of a spanning tree?"
+options = ["The one with the highest MAC address", "The one with the lowest bridge ID, priority first and then MAC address", "The one that booted first", "The one with the most ports"]
+answer = 2
+explain = "STP elects the lowest bridge ID as root."
+
+[[question]]
+track = "link"
+gate = "C"
+prompt = "Selective Repeat uses n bit sequence numbers. What is the largest safe window?"
+options = ["n", "2^n - 1", "2^(n-1)", "2^n"]
+answer = 3
+explain = "A larger window lets old and new frames share numbers; 2^n - 1 is the Go-Back-N limit."
+
+[[question]]
+track = "link"
+gate = "B"
+prompt = "How many byte errors per block can RS(255,223) correct?"
+options = ["16", "8", "32", "223"]
+answer = 1
+explain = "It has 32 parity symbols and corrects half as many errors: 16."
+
+[[question]]
+track = "link"
+gate = "B"
+prompt = "What does MACsec (802.1AE) protect?"
+options = ["TLS records between applications", "IP packets end to end across routers", "Only spanning tree BPDUs", "Ethernet frames on a link between two MACsec peers, with integrity and optional confidentiality"]
+answer = 4
+explain = "MACsec is hop by hop at layer 2; each link segment is protected separately."
+
+[[question]]
+track = "link"
+gate = "A"
+prompt = "Why does OFDM put a cyclic prefix on each symbol?"
+options = ["To encrypt the payload", "To carry the frame's CRC", "To absorb multipath delay spread so symbols do not interfere and subcarriers stay orthogonal", "To mark the start of each packet"]
+answer = 3
+explain = "A prefix longer than the channel's delay spread turns convolution into a simple per subcarrier gain."
+
+[[question]]
+track = "link"
+gate = "A"
+prompt = "The Linux taprio qdisc implements which TSN mechanism?"
+options = ["802.1Q VLAN tagging", "802.1AS time synchronization", "The 802.1Qbv time aware shaper", "The 802.1Qav credit based shaper"]
+answer = 3
+explain = "taprio gates traffic classes on a schedule; the cbs qdisc implements 802.1Qav."
+
+[[question]]
+track = "stack"
+gate = "E"
+prompt = "A client SYN carries sequence number x. What acknowledgment number does the server's SYN ACK carry?"
+options = ["The server's own initial sequence number", "0", "x", "x + 1"]
+answer = 4
+explain = "The SYN consumes one sequence number, so the server acknowledges x + 1."
+
+[[question]]
+track = "stack"
+gate = "E"
+prompt = "Which end of a TCP connection ends up in TIME_WAIT?"
+options = ["The one that sent the first FIN", "The server, always", "Both ends", "The one that received the first FIN"]
+answer = 1
+explain = "The active closer waits 2 MSL in TIME_WAIT; the passive closer goes through CLOSE_WAIT."
+
+[[question]]
+track = "stack"
+gate = "D"
+prompt = "What does a read from a TAP device return?"
+options = ["An IP packet without a link header", "A TCP segment", "A whole Ethernet frame", "Only ARP messages"]
+answer = 3
+explain = "TUN carries IP packets; TAP carries Ethernet frames."
+
+[[question]]
+track = "stack"
+gate = "D"
+prompt = "With seq_lt(a, b) defined as below, is seq_lt(0xFFFFFFF0, 0x00000010) true?"
+code = '''
+static int seq_lt(uint32_t a, uint32_t b) {
+    return (int32_t)(a - b) < 0;
+}
+'''
+options = ["It is undefined behavior", "Yes, a comes before b after wraparound", "No, a is numerically larger", "Only when the window is zero"]
+answer = 2
+explain = "a - b wraps to 0xFFFFFFE0, which is -32 as int32_t."
+
+[[question]]
+track = "stack"
+gate = "C"
+prompt = "Under RFC 6298, what happens to the RTO when the retransmission timer expires?"
+options = ["It is recomputed from the retransmitted segment's RTT sample", "It doubles, up to a maximum", "It resets to 1 second", "It stays the same"]
+answer = 2
+explain = "Exponential backoff doubles RTO; Karn's rule forbids sampling retransmitted segments."
+
+[[question]]
+track = "stack"
+gate = "C"
+prompt = "An ESTABLISHED endpoint receives a FIN. Which state does it enter?"
+options = ["TIME_WAIT", "CLOSE_WAIT", "FIN_WAIT_1", "LAST_ACK"]
+answer = 2
+explain = "The passive closer waits in CLOSE_WAIT until its application closes, then goes to LAST_ACK."
+
+[[question]]
+track = "stack"
+gate = "B"
+prompt = "How many duplicate ACKs trigger fast retransmit in NewReno?"
+options = ["1", "2", "4", "3"]
+answer = 4
+explain = "Three duplicate ACKs signal a lost segment rather than mild reordering."
+
+[[question]]
+track = "stack"
+gate = "B"
+prompt = "During slow start, how does cwnd grow?"
+options = ["It grows by one MSS every RTT", "It roughly doubles every RTT", "It halves every RTT", "It stays fixed until loss"]
+answer = 2
+explain = "Each ACK adds one MSS, which doubles the window per round trip."
+
+[[question]]
+track = "stack"
+gate = "A"
+prompt = "Which two quantities does BBR estimate to set its pacing rate and cwnd?"
+options = ["Bottleneck bandwidth and minimum RTT", "Loss rate and average RTT", "Queue length and jitter", "Receive window and MSS"]
+answer = 1
+explain = "BBR models the path by its bottleneck rate and propagation delay."
+
+[[question]]
+track = "stack"
+gate = "A"
+prompt = "RFC 5961: a RST arrives with a sequence number inside the window but not equal to RCV.NXT. What should the stack do?"
+options = ["Reset the connection immediately", "Close with a FIN", "Send a challenge ACK and keep the connection", "Ignore it silently and stop acknowledging"]
+answer = 3
+explain = "The challenge ACK lets a genuine peer resend an exact RST while blind attackers fail."
+
+[[question]]
+track = "route"
+gate = "E"
+prompt = "Routes: 10.0.0.0/8 via A, 10.1.0.0/16 via B, 10.1.2.0/24 via C, default via D. Where does a packet to 10.1.3.4 go?"
+options = ["C", "D", "A", "B"]
+answer = 4
+explain = "10.1.3.4 is outside 10.1.2.0/24; the longest matching prefix is 10.1.0.0/16."
+
+[[question]]
+track = "route"
+gate = "E"
+prompt = "Two routers forward a prefix to each other in a loop. What stops a packet circling forever?"
+options = ["TCP retransmission gives up", "The second router detects its own address in the header", "Its TTL reaches zero and a router drops it, sending ICMP time exceeded", "The switch blocks the port"]
+answer = 3
+explain = "Each hop decrements TTL; at zero the packet is discarded."
+
+[[question]]
+track = "route"
+gate = "D"
+prompt = "What does split horizon prevent in a distance vector protocol?"
+options = ["Learning routes from more than one neighbor", "Advertising a route back out of the interface it was learned on, which causes two node loops", "Sending periodic updates", "Advertising routes to more than one neighbor"]
+answer = 2
+explain = "It stops simple count to infinity loops between neighbors."
+
+[[question]]
+track = "route"
+gate = "D"
+prompt = "What does each router compute with Dijkstra in a link state protocol?"
+options = ["A shortest path tree rooted at itself over the whole topology database", "A spanning tree rooted at the lowest router ID", "Distances advertised by its neighbors only", "The path with the fewest hops to the backbone only"]
+answer = 1
+explain = "Every router holds the full map and computes its own tree."
+
+[[question]]
+track = "route"
+gate = "C"
+prompt = "Among these BGP attributes, which one is compared first in best path selection?"
+options = ["Lowest router ID", "Highest LOCAL_PREF", "Lowest MED", "Shortest AS_PATH"]
+answer = 2
+explain = "Local preference beats AS path length, origin, MED and the tie breakers."
+
+[[question]]
+track = "route"
+gate = "C"
+prompt = "Two OSPF neighbors stay stuck in EXSTART or EXCHANGE. What is the classic cause?"
+options = ["An interface MTU mismatch", "A missing default route", "Different router IDs", "Different hello source ports"]
+answer = 1
+explain = "DBD packets carry the MTU and a mismatch stalls the database exchange."
+
+[[question]]
+track = "route"
+gate = "B"
+prompt = "A route reflector learns a route from a non client iBGP peer. Which iBGP peers does it reflect it to?"
+options = ["All iBGP peers", "Only other non clients", "None", "Only its clients"]
+answer = 4
+explain = "Routes from non clients go to clients; routes from clients go to everyone."
+
+[[question]]
+track = "route"
+gate = "B"
+prompt = "A route's origin AS matches a ROA, but the prefix is longer than the ROA's maxLength. What is the RPKI validation state?"
+options = ["Valid", "Invalid", "Unknown", "NotFound"]
+answer = 2
+explain = "A covering ROA exists and the prefix length exceeds maxLength, so the route is invalid."
+
+[[question]]
+track = "route"
+gate = "A"
+prompt = "What does ASPA verification check?"
+options = ["That each AS in the path is an authorized provider of the next, catching leaks and forged paths", "That BGP sessions are encrypted", "That MED values are consistent across peers", "That the origin AS is authorized for the prefix"]
+answer = 1
+explain = "ROAs authorize origins; ASPA objects authorize provider relationships along the path."
+
+[[question]]
+track = "route"
+gate = "A"
+prompt = "What does the BGP ADD-PATH capability allow?"
+options = ["Adding prefixes without withdrawing old ones", "Advertising several paths for the same prefix in one session", "Adding communities to a path", "Adding a second next hop to every route"]
+answer = 2
+explain = "Without ADD-PATH a new advertisement for a prefix replaces the old one."
+
+[[question]]
+track = "dns"
+gate = "E"
+prompt = "Which record type maps a name to an IPv6 address?"
+options = ["PTR", "A", "MX", "AAAA"]
+answer = 4
+explain = "A is IPv4, AAAA is IPv6, PTR maps addresses back to names."
+
+[[question]]
+track = "dns"
+gate = "E"
+prompt = "dig prints status: NXDOMAIN. What does it mean?"
+options = ["The server failed internally", "The server refused to answer", "The name exists but has no record of that type", "The name does not exist"]
+answer = 4
+explain = "No record type is NOERROR with an empty answer; refusal is REFUSED, failure is SERVFAIL."
+
+[[question]]
+track = "dns"
+gate = "D"
+prompt = "Inside a DNS message, a name field contains the bytes c0 0c. What do they mean?"
+options = ["An EDNS option", "A label of length 192", "The end of the name", "A compression pointer to the name at offset 12"]
+answer = 4
+explain = "The two top bits set mark a pointer; the remaining 14 bits are the offset 12, the question name."
+
+[[question]]
+track = "dns"
+gate = "D"
+prompt = "A UDP DNS response arrives with the TC bit set. What should the client do?"
+options = ["Treat it as SERVFAIL", "Repeat the query over TCP", "Retry over UDP with a new ID", "Use the partial answer"]
+answer = 2
+explain = "TC means truncated; TCP returns the full answer."
+
+[[question]]
+track = "dns"
+gate = "C"
+prompt = "You query TXT for a name that has only A records. What comes back from a correct authoritative server?"
+options = ["REFUSED", "SERVFAIL", "NXDOMAIN", "NOERROR with an empty answer section"]
+answer = 4
+explain = "The name exists, so this is NODATA, not NXDOMAIN."
+
+[[question]]
+track = "dns"
+gate = "C"
+prompt = "Why must a resolver drop out of bailiwick records found in a referral?"
+options = ["They are always expired", "They break name compression", "They are only valid over TCP", "Otherwise the server for one zone could plant records for unrelated zones in the cache"]
+answer = 4
+explain = "Bailiwick checks keep each server authoritative only for its own part of the tree."
+
+[[question]]
+track = "dns"
+gate = "B"
+prompt = "What does a DS record in the parent zone contain?"
+options = ["A signature over the child's NS records", "A digest of the child zone's key signing DNSKEY", "The address of the child's name servers", "The child zone's full zone signing key"]
+answer = 2
+explain = "The DS digest links the parent's chain of trust to the child's KSK."
+
+[[question]]
+track = "dns"
+gate = "B"
+prompt = "With QNAME minimisation, what does a resolver ask a root server when resolving www.example.com from an empty cache?"
+options = ["For example.com NS", "For the root DNSKEY only", "Only for com, typically as an NS query", "For www.example.com A"]
+answer = 3
+explain = "Each server learns only the label it needs to answer."
+
+[[question]]
+track = "dns"
+gate = "A"
+prompt = "Which port does DNS over QUIC (RFC 9250) use by default?"
+options = ["443", "8853", "53", "853"]
+answer = 4
+explain = "DoQ uses UDP port 853, the same number DoT uses over TCP."
+
+[[question]]
+track = "dns"
+gate = "A"
+prompt = "What does aggressive use of DNSSEC validated cache (RFC 8198) allow a resolver to do?"
+options = ["Cache answers beyond their TTL", "Prefetch every name in a zone", "Synthesize NXDOMAIN answers from cached NSEC records without asking the authority", "Skip DNSSEC validation for popular names"]
+answer = 3
+explain = "A cached NSEC range proves that names inside it do not exist."
+
+[[question]]
+track = "app"
+gate = "E"
+prompt = "Which header must every HTTP/1.1 request carry?"
+options = ["User-Agent", "Host", "Content-Length", "Accept"]
+answer = 2
+explain = "RFC 9112 requires Host; a server answers 400 when it is missing."
+
+[[question]]
+track = "app"
+gate = "E"
+prompt = "What does SMTP reply code 250 mean?"
+options = ["Requested action completed", "Permanent failure", "Temporary failure, try again later", "Start mail input; end with a single dot"]
+answer = 1
+explain = "354 starts data input, 4xx is temporary and 5xx is permanent failure."
+
+[[question]]
+track = "app"
+gate = "D"
+prompt = "How does a chunked HTTP/1.1 body end?"
+options = ["With the bytes 0xFF 0xFF", "With a Content-Length header after the body", "With a chunk of size zero, optional trailers, then an empty line", "When the connection closes"]
+answer = 3
+explain = "The zero length chunk ends the body; trailers may follow it."
+
+[[question]]
+track = "app"
+gate = "D"
+prompt = "A GET carries If-None-Match with the current ETag of the resource. What should the server answer?"
+options = ["304 Not Modified, without a body", "204 No Content", "200 OK with the full body", "412 Precondition Failed"]
+answer = 1
+explain = "A matching validator on a GET means the client's copy is fresh."
+
+[[question]]
+track = "app"
+gate = "C"
+prompt = "A request arrives with both Content-Length and Transfer-Encoding: chunked. What is the safe behavior for a proxy?"
+options = ["Reject it, or use chunked framing and remove Content-Length; never forward both", "Forward both and let the backend decide", "Use whichever header came first", "Use Content-Length because it is simpler"]
+answer = 1
+explain = "Ambiguous framing is the root of request smuggling; RFC 9112 makes Transfer-Encoding win."
+
+[[question]]
+track = "app"
+gate = "C"
+prompt = "Which WebSocket frames must be masked?"
+options = ["Only text frames", "Every frame from server to client", "Every frame from client to server", "Only control frames"]
+answer = 3
+explain = "Masking client frames protects intermediaries from cache poisoning; servers must not mask."
+
+[[question]]
+track = "app"
+gate = "B"
+prompt = "May a shared cache store a response with Cache-Control: no-cache?"
+options = ["No, it must never be stored", "Yes, and serve it until max-age expires", "Only a private browser cache may store it", "Yes, but it must revalidate with the origin before every reuse"]
+answer = 4
+explain = "no-cache forbids reuse without validation; no-store forbids storing."
+
+[[question]]
+track = "app"
+gate = "B"
+prompt = "Where does a receiver find the key to verify a DKIM signature?"
+options = ["In the sending server's TLS certificate", "In a DNS TXT record at selector._domainkey of the signing domain", "In the message's From header", "In the SPF record of the domain"]
+answer = 2
+explain = "The s= and d= tags of the signature name the selector and domain to look up."
+
+[[question]]
+track = "app"
+gate = "A"
+prompt = "Over HTTP/2, where does a server send grpc-status for a successful unary call?"
+options = ["In the first response HEADERS frame only", "In trailers: a final HEADERS frame with END_STREAM after the DATA", "Inside the protobuf payload", "In a separate RST_STREAM frame"]
+answer = 2
+explain = "gRPC reports status in trailers so it can follow a streamed body."
+
+[[question]]
+track = "app"
+gate = "A"
+prompt = "What does a selective forwarding unit do with simulcast streams?"
+options = ["Records streams and replays them later", "Decodes and mixes all streams into one", "Forwards one of the sender's encodings to each receiver based on its bandwidth, without transcoding", "Transcodes every stream to the lowest bitrate"]
+answer = 3
+explain = "An SFU switches layers per receiver; mixing is what an MCU does."
+
+[[question]]
+track = "io"
+gate = "E"
+prompt = "Why can a simple blocking echo server not serve a second client while the first stays connected?"
+options = ["accept only works once per process", "The second client's SYN is dropped by the firewall", "The kernel allows one TCP connection per port", "It is blocked in read on the first client's socket"]
+answer = 4
+explain = "A single thread blocked on one socket cannot accept or read another."
+
+[[question]]
+track = "io"
+gate = "E"
+prompt = "A forking server leaves children listed as defunct. What fixes it?"
+options = ["Calling exit twice in the child", "Reaping them with waitpid, typically from a SIGCHLD handler", "Closing the listening socket in the parent", "Raising the file descriptor limit"]
+answer = 2
+explain = "Zombies keep their exit status until the parent collects it."
+
+[[question]]
+track = "io"
+gate = "D"
+prompt = "With edge triggered epoll, you read once after EPOLLIN and leave data in the socket. What happens?"
+options = ["The kernel drops the remaining data", "No new event arrives until more data comes in, so the connection can stall", "The socket switches to level triggered mode", "epoll reports EPOLLIN again immediately"]
+answer = 2
+explain = "Edge triggered mode reports changes, so you must drain until EAGAIN."
+
+[[question]]
+track = "io"
+gate = "D"
+prompt = "What limit of select does poll remove?"
+options = ["select cannot take a timeout", "select only watches reads", "Descriptors numbered at or above FD_SETSIZE, often 1024, cannot be used", "select cannot watch UDP sockets"]
+answer = 3
+explain = "fd_set is a fixed size bitmap indexed by descriptor number."
+
+[[question]]
+track = "io"
+gate = "C"
+prompt = "Many processes wait in epoll_wait on one listening socket and all wake for each new connection. Which flag helps?"
+options = ["EPOLLEXCLUSIVE", "EPOLLONESHOT", "EPOLLET", "EPOLLRDHUP"]
+answer = 1
+explain = "EPOLLEXCLUSIVE wakes one waiter instead of the whole herd."
+
+[[question]]
+track = "io"
+gate = "C"
+prompt = "What is the main advantage of a hierarchical timer wheel over a binary heap for connection timeouts?"
+options = ["No need for a clock", "Exact ordering of equal deadlines", "Lower memory per timer in every case", "Constant time insert and cancel"]
+answer = 4
+explain = "Heaps cost O(log n) per insert and cancel; wheels cost O(1)."
+
+[[question]]
+track = "io"
+gate = "B"
+prompt = "What are io_uring provided buffers (buffer rings) for?"
+options = ["Letting the kernel pick a buffer when data arrives, so idle pending receives pin no memory", "Encrypting data in the kernel", "Registering files to avoid lookups", "Sharing buffers between processes"]
+answer = 1
+explain = "Without them each outstanding receive needs its own buffer up front."
+
+[[question]]
+track = "io"
+gate = "B"
+prompt = "On what signal does CoDel style load shedding decide the server is overloaded?"
+options = ["CPU above 90 percent", "Any single slow request", "Queueing delay staying above a target for an interval", "Queue length above a fixed count"]
+answer = 3
+explain = "Sojourn time distinguishes a standing queue from a harmless burst."
+
+[[question]]
+track = "io"
+gate = "A"
+prompt = "Which cost does a shared nothing thread per core design mainly avoid?"
+options = ["Memory allocation", "TLS handshakes", "System call overhead", "Synchronization and cache line traffic between cores"]
+answer = 4
+explain = "Each core owns its connections and data, so the fast path takes no shared locks."
+
+[[question]]
+track = "io"
+gate = "A"
+prompt = "How do hedged requests cut tail latency?"
+options = ["Send every request twice immediately", "Queue requests by priority", "Retry only after a timeout", "Send a second copy after a short delay such as the p95, and use whichever reply comes first"]
+answer = 4
+explain = "Delaying the hedge bounds the extra load to the slow tail."
+
+[[question]]
+track = "quic"
+gate = "D"
+prompt = "What does ALPN negotiate?"
+options = ["The certificate to use", "The application protocol, such as h2 or http/1.1, inside the TLS handshake", "The TCP window scale", "The cipher suite"]
+answer = 2
+explain = "The client offers protocols in the ClientHello and the server picks one."
+
+[[question]]
+track = "quic"
+gate = "D"
+prompt = "How does the HTTP/2 client connection preface begin?"
+options = ["With a SETTINGS frame", "With the string PRI * HTTP/2.0 followed by SM", "With a HEADERS frame on stream 1", "With GET / HTTP/2"]
+answer = 2
+explain = "The fixed preface makes HTTP/1.1 servers fail fast; SETTINGS follows it."
+
+[[question]]
+track = "quic"
+gate = "C"
+prompt = "What is HPACK static table entry 2?"
+options = [":path /", ":status 200", ":method GET", ":authority"]
+answer = 3
+explain = "Index 1 is :authority, 2 is :method GET, 3 is :method POST, 4 is :path /."
+
+[[question]]
+track = "quic"
+gate = "C"
+prompt = "A QUIC variable length integer starts with the bits 01. How many bytes does it occupy?"
+options = ["4", "8", "2", "1"]
+answer = 3
+explain = "The two top bits 00, 01, 10, 11 mean 1, 2, 4 and 8 bytes."
+
+[[question]]
+track = "quic"
+gate = "B"
+prompt = "From what are QUIC Initial packet keys derived?"
+options = ["A pre shared key from configuration", "The Destination Connection ID of the client's first Initial, with a version specific salt", "The TLS session ticket", "The server certificate's public key"]
+answer = 2
+explain = "Initial keys protect against tampering, not eavesdropping: anyone can derive them."
+
+[[question]]
+track = "quic"
+gate = "B"
+prompt = "What does the HTTP/2 rapid reset attack abuse?"
+options = ["Huge SETTINGS frames", "HPACK Huffman bombs", "Opening streams and immediately resetting them, so they never count against the concurrent stream limit", "Server push"]
+answer = 3
+explain = "The server still does work for each request while the client keeps none open."
+
+[[question]]
+track = "quic"
+gate = "A"
+prompt = "A QUIC client changes address mid connection. What must the server do before sending much data to the new address?"
+options = ["Reset all streams", "Start a new handshake", "Validate the path with PATH_CHALLENGE and PATH_RESPONSE", "Send a Retry packet"]
+answer = 3
+explain = "Path validation stops traffic being amplified toward an address that did not ask for it."
+
+[[question]]
+track = "quic"
+gate = "A"
+prompt = "What is the main security risk of 0-RTT data?"
+options = ["It disables forward secrecy for the whole connection", "It is sent unencrypted", "It reveals the server name", "It can be replayed by an attacker"]
+answer = 4
+explain = "0-RTT data has no proof of freshness, so only idempotent requests belong there."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Why does curl reject your server's self signed certificate unless told to trust it?"
+options = ["It is not signed by any certificate authority that curl trusts", "Self signed certificates use weaker keys", "curl only accepts certificates for public domains", "The certificate has no expiry date"]
+answer = 1
+explain = "Pass --cacert with your certificate instead of disabling verification with -k."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "What is the subject alternative name extension used for?"
+options = ["Listing the DNS names and addresses the certificate is valid for, checked against the host name", "Naming the CA that issued it", "Listing revoked certificates", "Holding a second public key"]
+answer = 1
+explain = "Clients match the host they connected to against the SAN entries."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "What makes a TLS connection mutual TLS?"
+options = ["The handshake runs twice", "The client also presents a certificate that the server verifies", "Both sides use the same key", "The server presents two certificates"]
+answer = 2
+explain = "In plain TLS only the server authenticates with a certificate."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "Why does ARP spoofing work on a shared LAN segment?"
+options = ["MAC addresses are random", "ARP has no authentication, and hosts accept replies they did not ask for", "IP addresses are encrypted", "Switches forward all traffic to every port"]
+answer = 2
+explain = "Static entries, arp_ignore settings and switch features like dynamic ARP inspection defend against it."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "Without ECH, where is the server name a client wants visible on the wire?"
+options = ["In the server's certificate request", "Only in the encrypted HTTP Host header", "Nowhere; TLS hides it", "In the SNI extension of the ClientHello, in cleartext"]
+answer = 4
+explain = "SNI lets the server choose a certificate before keys exist, so it is plaintext."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "What do SYN cookies let a server do?"
+options = ["Encrypt the handshake", "Reject SYNs from unknown addresses", "Answer SYNs without keeping state, encoding it in the initial sequence number", "Skip the third packet of the handshake"]
+answer = 3
+explain = "State is rebuilt from the ACK, so a SYN flood cannot fill the queue."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "How is the per record nonce built in TLS 1.3?"
+options = ["A random value sent in each record header", "The static IV XORed with the 64 bit record sequence number, left padded", "The record length concatenated with a counter", "The handshake hash"]
+answer = 2
+explain = "Nonces are implicit and never repeat for a key, as AEAD requires."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "Which Noise handshake pattern does WireGuard use?"
+options = ["NN", "KK", "IK, with a pre shared key mixed in", "XX"]
+answer = 3
+explain = "The initiator knows the responder's static key in advance; the protocol is Noise_IKpsk2."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "When does a TLS 1.3 server send HelloRetryRequest?"
+options = ["When the certificate has expired", "When the client sent 0-RTT data", "When the client's key shares contain no group the server accepts, or to demand a cookie", "When the session ticket is invalid"]
+answer = 3
+explain = "The client then resends its ClientHello with a key share for the chosen group."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "How do hybrid key exchanges such as X25519 with ML-KEM combine the two shared secrets in TLS?"
+options = ["They concatenate both secrets and feed the result into the key schedule", "They XOR the two secrets", "They use only the ML-KEM secret and X25519 for authentication", "They use whichever secret is computed first"]
+answer = 1
+explain = "The connection stays secure as long as either component is unbroken."
+
+[[question]]
+track = "kern"
+gate = "D"
+prompt = "Which sysctl turns on IPv4 forwarding?"
+options = ["net.core.somaxconn", "net.ipv4.conf.all.rp_filter", "net.ipv4.ip_forward", "net.ipv4.tcp_syncookies"]
+answer = 3
+explain = "Setting it to 1 makes the host route between interfaces."
+
+[[question]]
+track = "kern"
+gate = "D"
+prompt = "What does the nftables rule `ct state established,related accept` match?"
+options = ["Only TCP packets with the ACK flag", "New connections to listening ports", "Every packet from a known IP address", "Packets of connections conntrack already knows, plus related ones such as ICMP errors for them"]
+answer = 4
+explain = "It is the usual first rule of a stateful firewall."
+
+[[question]]
+track = "kern"
+gate = "C"
+prompt = "Which XDP return code drops the packet as a normal decision?"
+options = ["XDP_REDIRECT", "XDP_DROP", "XDP_TX", "XDP_PASS"]
+answer = 2
+explain = "XDP_PASS hands it to the stack, XDP_TX sends it back out, XDP_REDIRECT moves it elsewhere."
+
+[[question]]
+track = "kern"
+gate = "C"
+prompt = "Which rtnetlink message type adds a route?"
+options = ["RTM_NEWLINK", "RTM_NEWADDR", "RTM_NEWROUTE", "RTM_GETROUTE"]
+answer = 3
+explain = "Sent with NLM_F_CREATE; RTM_GETROUTE only queries."
+
+[[question]]
+track = "kern"
+gate = "B"
+prompt = "What is the UMEM in AF_XDP?"
+options = ["The NIC's on board memory", "The kernel's socket receive buffer", "A BPF map of statistics", "A memory area registered by user space and split into frames that the kernel fills and drains"]
+answer = 4
+explain = "Fill, completion, RX and TX rings pass frame addresses inside the UMEM."
+
+[[question]]
+track = "kern"
+gate = "B"
+prompt = "An XDP load balancer rewrites a destination port. How should it fix the checksums cheaply?"
+options = ["Leave them; the NIC fixes them on receive", "Recompute the full TCP checksum over the payload", "Update them incrementally from the old and new values, as in RFC 1624 or with bpf_csum_diff", "Set the checksum to zero"]
+answer = 3
+explain = "Only the changed 16 bit words need to enter the one's complement sum."
+
+[[question]]
+track = "kern"
+gate = "A"
+prompt = "What does the bpf_fib_lookup helper give an XDP program?"
+options = ["A copy of the socket's TCP_INFO", "The kernel FIB's egress interface and next hop MAC addresses, so it can forward the packet itself", "The route's BGP attributes", "The packet's conntrack entry"]
+answer = 2
+explain = "It lets XDP forward with the kernel's routing and neighbor tables."
+
+[[question]]
+track = "kern"
+gate = "A"
+prompt = "What is the main property of Maglev hashing?"
+options = ["Evenly balanced lookup tables with minimal remapping of flows when backends change", "Ordering flows by arrival time", "Cryptographic resistance to hash flooding", "Sticky sessions through cookies"]
+answer = 1
+explain = "Load balancers built on it keep most connections on their backend during changes."
+
+[[question]]
+track = "sdn"
+gate = "D"
+prompt = "Several OpenFlow entries in one table match a packet. Which one applies?"
+options = ["The first one added", "The one with the highest priority", "The one with the lowest priority", "The most specific match"]
+answer = 2
+explain = "OpenFlow uses explicit priorities, not longest prefix."
+
+[[question]]
+track = "sdn"
+gate = "D"
+prompt = "What does `ovs-ofctl add-flow br0 in_port=1,actions=drop` do?"
+options = ["Drops packets leaving through port 1", "Drops every packet arriving on port 1 of br0", "Removes port 1 from the bridge", "Deletes all flows on the bridge"]
+answer = 2
+explain = "A flow with no output action discards matching packets."
+
+[[question]]
+track = "sdn"
+gate = "C"
+prompt = "A switch has a table miss entry pointing at the controller and a packet matches nothing else. Which message reaches the controller?"
+options = ["FLOW_MOD", "PACKET_OUT", "PACKET_IN", "FEATURES_REPLY"]
+answer = 3
+explain = "The controller answers with FLOW_MOD and often PACKET_OUT."
+
+[[question]]
+track = "sdn"
+gate = "C"
+prompt = "Over which transport does NETCONF normally run?"
+options = ["SSH, on port 830", "Plain HTTP/1.1", "Telnet", "SNMP over UDP"]
+answer = 1
+explain = "RFC 6242 maps NETCONF onto SSH; RESTCONF is the HTTP based sibling."
+
+[[question]]
+track = "sdn"
+gate = "B"
+prompt = "Your P4 IPv4 router decrements the TTL. What else must it update?"
+options = ["The Ethernet FCS in the pipeline", "The IPv4 header checksum", "The IP identification field", "The TCP checksum"]
+answer = 2
+explain = "The IPv4 checksum covers the TTL; the FCS is added by the MAC."
+
+[[question]]
+track = "sdn"
+gate = "B"
+prompt = "What does data plane verification in header space style check?"
+options = ["That configs parse without syntax errors", "That routing protocols converge quickly", "Reachability, loops and black holes for every possible header, from the forwarding and ACL state", "That links are up"]
+answer = 3
+explain = "It reasons over sets of packets rather than testing a few samples."
+
+[[question]]
+track = "sdn"
+gate = "A"
+prompt = "Why must a stateful P4 load balancer remember existing connections?"
+options = ["Hashing is too slow in hardware", "When the backend set changes, hashing alone would move existing flows to new backends", "Backends require session cookies", "P4 cannot compute hashes"]
+answer = 2
+explain = "Connection tables keep established flows pinned while new flows use the new mapping."
+
+[[question]]
+track = "sdn"
+gate = "A"
+prompt = "What does a gNMI Subscribe in ON_CHANGE mode send?"
+options = ["Only the schema of the path", "Updates only when a value changes", "A full snapshot at fixed intervals", "One response and then closes"]
+answer = 2
+explain = "SAMPLE mode sends at intervals; ON_CHANGE sends on change."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "What does endpoint independent mapping mean for a NAT?"
+options = ["An internal address and port keep the same external address and port for every destination", "Each destination gets a new external port", "The NAT translates only the address, never the port", "The NAT forwards nothing without port forwarding"]
+answer = 1
+explain = "It is what makes UDP hole punching easy."
+
+[[question]]
+track = "dist"
+gate = "D"
+prompt = "What does VXLAN carry its Ethernet frames inside?"
+options = ["TCP segments", "Raw IP with protocol number 47", "GRE packets", "UDP datagrams, on port 4789 by default"]
+answer = 4
+explain = "Outer IP and UDP headers plus an 8 byte VXLAN header with the VNI."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "What does a STUN binding response tell the client?"
+options = ["The server's internal address", "Its server reflexive address: its address and port as the server saw them", "Whether the server supports TURN", "The path MTU"]
+answer = 2
+explain = "The XOR-MAPPED-ADDRESS attribute carries the reflexive address."
+
+[[question]]
+track = "dist"
+gate = "C"
+prompt = "How many hops does a Chord lookup take in an N node ring with finger tables?"
+options = ["O(sqrt N)", "O(N)", "O(log N)", "O(1)"]
+answer = 3
+explain = "Each finger halves the remaining distance on the ring."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "How does Kademlia measure the distance between two IDs?"
+options = ["The XOR of the IDs read as an integer", "Number of shared prefix bits", "Clockwise difference on a ring", "Round trip time"]
+answer = 1
+explain = "XOR is symmetric and makes k-buckets map to prefix lengths."
+
+[[question]]
+track = "dist"
+gate = "B"
+prompt = "When may a Raft leader treat a log entry from its current term as committed?"
+options = ["Once every server has stored it", "After one election timeout", "Once it is in the leader's own log", "Once a majority of servers have stored it"]
+answer = 4
+explain = "Majority replication guarantees any future leader holds the entry."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "What does Plumtree combine?"
+options = ["Gossip with a Raft log", "A central broker with gossip fallback", "Eager push along a spanning tree and lazy push of message IDs to repair it", "Flooding to every peer twice"]
+answer = 3
+explain = "The tree keeps overhead low; lazy IDs heal the tree when links fail."
+
+[[question]]
+track = "dist"
+gate = "A"
+prompt = "Why does a mesh VPN need relays besides hole punching?"
+options = ["Some peer pairs sit behind NATs or firewalls that defeat hole punching, such as two endpoint dependent mappings", "WireGuard cannot send UDP directly", "Relays make the tunnels encrypted", "Relays are required to distribute keys"]
+answer = 1
+explain = "Relays carry encrypted traffic until a direct path works, if ever."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "What is the bandwidth delay product of a 100 Mbit/s path with a 40 ms RTT?"
+options = ["500 KB", "4 MB", "50 KB", "4 KB"]
+answer = 1
+explain = "100,000,000 bit/s times 0.04 s is 4,000,000 bits, which is 500 KB."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "A 1 KB download crosses a path with 50 ms of delay each way on a 1 Gbit/s link. What dominates its time?"
+options = ["Link bandwidth", "Disk speed", "Round trip latency", "The size of the file"]
+answer = 3
+explain = "Serializing 1 KB at 1 Gbit/s takes microseconds; the handshake and request cost round trips."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Why does a closed loop load generator underestimate latency when the server stalls?"
+options = ["It uses the mean instead of the median", "It measures in the wrong time zone", "It waits for replies before sending more, so it stops sending during the stall and never measures the requests that would have queued", "It sends too many requests"]
+answer = 3
+explain = "This is coordinated omission; measure from intended send times on a fixed schedule."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "You have 1000 latency samples. What is the p99?"
+options = ["The value below which 99 percent of samples fall, about the 990th in sorted order", "The maximum minus 1 percent", "The 99th sample in arrival order", "The mean of the slowest 1 percent"]
+answer = 1
+explain = "Percentiles come from the sorted distribution, not from averages."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "By the Mathis model, TCP throughput is proportional to what?"
+options = ["The receive window only", "Link bandwidth times loss rate", "MSS divided by RTT times the square root of the loss rate", "RTT divided by MSS"]
+answer = 3
+explain = "Throughput falls with RTT and with the square root of loss."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "How does fq_codel keep latency low on a loaded bottleneck?"
+options = ["Dropping packets at random regardless of delay", "Fair queueing per flow plus dropping or marking when a queue's sojourn time stays above a target", "Prioritizing large flows", "Making the buffer larger"]
+answer = 2
+explain = "Short flows avoid standing queues built by bulk transfers."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What does the packet pair technique estimate?"
+options = ["Bottleneck capacity, from the gap between two back to back packets after the bottleneck", "Loss rate", "Round trip time", "Jitter only"]
+answer = 1
+explain = "The bottleneck spreads the pair by one packet's transmission time at its rate."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "A transfer is slow. TCP_INFO shows a large cwnd but the peer keeps advertising a tiny window. Which limit is it?"
+options = ["Congestion limited", "Receiver limited", "Network limited", "Sender application limited"]
+answer = 2
+explain = "The receive window, not the network, caps data in flight."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "A server handles 2000 requests per second with a mean latency of 50 ms. How many requests are in flight on average?"
+options = ["40", "2000", "25", "100"]
+answer = 4
+explain = "Little's law: L = lambda times W = 2000 times 0.05."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What does Paris traceroute keep constant across probes?"
+options = ["The header fields that load balancers hash, so every probe follows one path", "The TTL", "The probe's payload checksum only", "The source port of the replies"]
+answer = 1
+explain = "Classic traceroute varies ports and can report links that do not exist."
+
+[[question]]
+track = "test"
+gate = "E"
+prompt = "What does `tc qdisc add dev veth0 root netem loss 10%` do?"
+options = ["Drops 10 percent of packets in both directions on veth0", "Delays 10 percent of packets", "Drops about 10 percent of packets leaving veth0", "Limits veth0 to 10 percent of its rate"]
+answer = 3
+explain = "A root qdisc shapes egress only; impair the other end too for both directions."
+
+[[question]]
+track = "test"
+gate = "E"
+prompt = "Why split protocol parsing from socket code?"
+options = ["Because parsers must run in another thread", "So you can test the parser with byte strings, including messages split across reads, without a network", "Because sockets cannot read text", "To make the binary smaller"]
+answer = 2
+explain = "Pure functions on bytes are easy to test and fuzz."
+
+[[question]]
+track = "test"
+gate = "D"
+prompt = "A fuzzer finds an input that crashes your parser. After the fix, what do you keep?"
+options = ["The fuzzer's random seed only", "Only the stack trace", "The input, as a regression test in the corpus", "Nothing; the fuzzer will find it again"]
+answer = 3
+explain = "Crash inputs become permanent tests so the bug never returns."
+
+[[question]]
+track = "test"
+gate = "D"
+prompt = "What does AddressSanitizer detect?"
+options = ["Slow functions", "Memory errors such as out of bounds access and use after free", "Integer overflow only", "Data races"]
+answer = 2
+explain = "ThreadSanitizer finds races and UBSan finds undefined behavior like signed overflow."
+
+[[question]]
+track = "test"
+gate = "C"
+prompt = "In deterministic simulation testing, what lets you reproduce a failure exactly?"
+options = ["A faster machine", "Running the test many times", "Logging at debug level", "A seed that drives scheduling, network faults and time"]
+answer = 4
+explain = "Everything nondeterministic is derived from the seed."
+
+[[question]]
+track = "test"
+gate = "C"
+prompt = "What does a packetdrill script describe?"
+options = ["A network topology", "Wireshark display filters", "A fuzzing dictionary", "System calls, packets to inject and packets expected from the stack, with timing"]
+answer = 4
+explain = "It drives the stack under test through scripted segments and checks its replies."
+
+[[question]]
+track = "test"
+gate = "B"
+prompt = "What does a linearizability checker need as input?"
+options = ["The network topology", "The source code of the system", "A history of operations with their invocation and completion times and results", "A packet capture"]
+answer = 3
+explain = "It searches for a sequential order consistent with real time and results."
+
+[[question]]
+track = "test"
+gate = "B"
+prompt = "What does the TLC model checker do with a TLA+ specification?"
+options = ["Proves the spec for unbounded inputs", "Explores every reachable state within the model's bounds and checks the invariants and properties", "Fuzzes the implementation", "Generates C code from it"]
+answer = 2
+explain = "Bounded exhaustive exploration finds rare interleavings tests miss."
+
+[[question]]
+track = "test"
+gate = "A"
+prompt = "What does active model learning reveal about a TLS implementation?"
+options = ["Its memory usage", "Its actual state machine, so unexpected transitions can be compared with the specification", "Its cipher performance", "Its code coverage"]
+answer = 2
+explain = "Learned state machines have exposed real handshake bugs in many TLS stacks."
+
+[[question]]
+track = "test"
+gate = "A"
+prompt = "How does symbolic execution differ from coverage guided fuzzing?"
+options = ["It only checks types", "It runs the program on random inputs", "It solves path constraints to generate inputs that reach new paths", "It needs no program at all"]
+answer = 3
+explain = "A solver computes inputs for branches that random mutation rarely hits."
