@@ -1,0 +1,158 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>      start a quest in playground/ (the old playground is stashed first)
+#   ./q save [-f]            archive the playground to quests/<rank>/<id>/ and reset it
+#   ./q load <rank>/<id>     copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q play [args...]       run playground/main.dart
+#   ./q test [args...]       format check, analyze, and test everything: playground, quests, lib and projects
+#   ./q project <id> [--flutter]   create a package (or Flutter app) for a dungeon, raid or boss in projects/
+#   ./q list                 list archived quests
+#   ./q stash                list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` copies the
+# quest brief into the playground header:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground
+TEMPLATE=templates
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-dart}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() {   # prints rank/id from the "// Quest:" header line of main.dart, or "none"
+    sed -n 's|^// Quest: *\([^ ]*\).*|\1|p' "$1/main.dart" 2>/dev/null | head -n 1
+}
+
+pristine() {   # true when the playground holds only the untouched template
+    cmp -s "$PLAY/main.dart" "$TEMPLATE/main.dart" || return 1
+    [ "$(ls "$PLAY" | grep -v '^main\.dart$' | grep -v '^main_test\.dart$' || true)" = "" ] || return 1
+    ! [ -f "$PLAY/main_test.dart" ] || cmp -s "$PLAY/main_test.dart" "$TEMPLATE/main_test.dart"
+}
+
+reset() {      # empty the playground and put the template back
+    find "$PLAY" -mindepth 1 -delete
+    cp "$TEMPLATE/main.dart" "$TEMPLATE/main_test.dart" "$PLAY/"
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY/main.dart" ] || return 0
+    pristine && return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && diff -r "$PLAY" "$ARCHIVE/$q" >/dev/null 2>&1; then return 0; fi
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -)"
+    mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    echo "q: stashed the previous playground in $dest"
+}
+
+pub() {        # dart pub, or flutter pub once a Flutter app joined the workspace
+    if grep -qs 'sdk: flutter' projects/*/pubspec.yaml; then flutter pub "$@"; else dart pub "$@"; fi
+}
+
+has_tests() { [ -d "$1" ] && [ -n "$(find "$1" -name '*_test.dart' | head -n 1)" ]; }
+
+mkdir -p "$PLAY"
+[ -f "$PLAY/main.dart" ] || cp "$TEMPLATE/main.dart" "$PLAY/main.dart"
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -eq 2 ] || die "usage: ./q new <rank> <quest-id>   (for example: ./q new e hello-dart)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2
+    [ -d "$ARCHIVE/$rank/$id" ] && die "$ARCHIVE/$rank/$id already exists. Use ./q load $rank/$id"
+    stash
+    reset
+    {
+        echo "// Quest: $rank/$id"
+        echo "// Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo "//"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's|^|// |; s| *$||' || true
+        fi
+        echo
+        sed '1,/^$/d' "$TEMPLATE/main.dart"
+    } > "$PLAY/main.dart"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "the playground has no '// Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest="$ARCHIVE/$q"
+    if [ -d "$dest" ] && [ $force -eq 0 ] && ! diff -r "$PLAY" "$dest" >/dev/null 2>&1; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    rm -rf "$dest"; mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    reset
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="$ARCHIVE/$1"
+    [ -d "$src" ] || die "no such quest: $src"
+    stash
+    find "$PLAY" -mindepth 1 -delete
+    cp -R "$src/." "$PLAY/"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="$ARCHIVE/$1"; shift
+    [ -f "$src/main.dart" ] || die "no such quest: $src"
+    exec dart run "$src/main.dart" "$@"
+    ;;
+play)
+    exec dart run "$PLAY/main.dart" "$@"
+    ;;
+test)
+    dart format --output=none --set-exit-if-changed lib test "$PLAY" "$ARCHIVE" projects
+    dart analyze --fatal-infos
+    dirs=""
+    for d in test "$PLAY" "$ARCHIVE"; do has_tests "$d" && dirs="$dirs $d"; done
+    # shellcheck disable=SC2086
+    [ -z "$dirs" ] || dart test "$@" $dirs
+    for p in projects/*/; do
+        [ -f "$p/pubspec.yaml" ] && has_tests "$p/test" || continue
+        if grep -qs 'sdk: flutter' "$p/pubspec.yaml"; then
+            (cd "$p" && flutter test "$@")
+        else
+            (cd "$p" && dart test "$@")
+        fi
+    done
+    ;;
+project)
+    [ $# -ge 1 ] || die "usage: ./q project <quest-id> [--flutter]"
+    name=$(echo "$1" | tr '-' '_')
+    dir="projects/$name"
+    [ -e "$dir" ] && die "$dir already exists"
+    if [ "${2:-}" = "--flutter" ]; then
+        flutter create --no-pub --project-name "$name" "$dir" >/dev/null
+    else
+        dart create --no-pub -t console "$dir" >/dev/null
+    fi
+    printf '\nresolution: workspace\n' >> "$dir/pubspec.yaml"
+    printf 'include: ../../analysis_options.yaml\n' > "$dir/analysis_options.yaml"
+    grep -q '^workspace:' pubspec.yaml || printf '\nworkspace:\n' >> pubspec.yaml
+    printf '  - %s\n' "$dir" >> pubspec.yaml
+    pub get
+    echo "q: created $dir and added it to the workspace"
+    ;;
+list)
+    find "$ARCHIVE" -name main.dart | sed "s|^$ARCHIVE/||; s|/main\.dart$||" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

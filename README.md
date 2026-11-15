@@ -45,6 +45,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Cybersecurity: Attack, Defend, Investigate | [roadmaps/cyber](roadmaps/cyber) | 1213 quests, 16 tracks, 150 assessment questions |
 | Reactive Programming: Signals, Streams and UI Frameworks | [roadmaps/reactive](roadmaps/reactive) | 894 quests, 13 tracks, 128 assessment questions |
 | Cryptography: Ciphers, Proofs and Protocols | [roadmaps/crypto](roadmaps/crypto) | 1096 quests, 14 tracks, 122 assessment questions |
+| The Dart Programming Language | [roadmaps/dart](roadmaps/dart) | 885 quests, 14 tracks, 122 assessment questions |
 
 ## Quick start
 

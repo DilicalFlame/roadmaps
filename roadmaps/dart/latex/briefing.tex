@@ -1,0 +1,79 @@
+% Dart roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Dart is a client optimized language with sound null safety, a fast development loop with hot reload, and compilers to machine code, JavaScript and WebAssembly.
+It is the language of Flutter, which ships apps on phones, desktops, browsers and embedded screens from one codebase, and it runs command line tools and servers just as well.
+Its friendly surface hides a deep stack: a type system with patterns and class modifiers, isolates, a VM with JIT and AOT, and a UI engine you can read line by line.
+\end{pqWindow}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{All systems}: the Flutter SDK from flutter.dev includes a matching Dart SDK, so one download covers
+        every track. If you only want Dart at first, install the Dart SDK from dart.dev. Either gives you
+        {\ttfamily dart run}, {\ttfamily dart test}, {\ttfamily dart analyze}, {\ttfamily dart format},
+        {\ttfamily dart fix}, {\ttfamily dart doc}, {\ttfamily dart compile} and DevTools.
+  \item \textbf{Linux}: {\ttfamily git}, {\ttfamily curl}, {\ttfamily clang}, {\ttfamily cmake}, {\ttfamily ninja} and the GTK
+        development headers for Flutter desktop ({\ttfamily flutter doctor} lists them), plus a C compiler for the FFI quests.
+  \item \textbf{macOS}: Xcode for iOS and macOS targets and the command line tools for FFI. CocoaPods or
+        Swift Package Manager for plugins.
+  \item \textbf{Windows}: Visual Studio with the desktop C++ workload for Windows apps and FFI. Use WSL2 with
+        Ubuntu for the shell, container and Linux system quests.
+  \item \textbf{Mobile}: Android Studio with an emulator, and a real Android or iOS device by C-Rank.
+        Run {\ttfamily flutter doctor} until every target you care about is green.
+  \item An editor with the Dart and Flutter extensions (VS Code or an IntelliJ based IDE): analysis as you type,
+        format on save, debugging and DevTools from the editor. Git from the very first quest.
+  \item Later ranks: Docker or Podman for Postgres, Redis and your servers; Chrome for web debugging;
+        {\ttfamily protoc} for gRPC; a checkout of the Dart SDK and the Flutter engine with their build tools
+        ({\ttfamily depot\_tools}) for the internals and upstream quests.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{The Dart language tour} and \emph{Effective Dart} on dart.dev: the first afternoon, then again at D-Rank.
+  \item The core library documentation on api.dart.dev and the Flutter API docs on api.flutter.dev. Read the source
+        behind them often: it is one click away in your editor.
+  \item \emph{Dart Apprentice} and \emph{Flutter Apprentice} (Kodeco) for a gentle start, E-Rank to D-Rank.
+  \item \emph{The Dart Language Specification} and the feature specifications in the dart-lang/language repository
+        (null safety, patterns, class modifiers, extension types): precise and final. Read them by B-Rank.
+  \item The Flutter documentation on layout, constraints and the rendering pipeline, and the talk and article
+        series on how Flutter renders widgets, for the Flutter track.
+  \item The Dart and Flutter blogs and the release notes of every version: the language changes several times a year.
+  \item \emph{Crafting Interpreters} by Robert Nystrom, written by a member of the Dart team, for the language quests.
+  \item \emph{Designing Data-Intensive Applications} by Martin Kleppmann for the server, storage and sync quests.
+\end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one pub workspace. The roadmap folder contains a ready template
+({\ttfamily roadmaps/dart/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/} is ignored by git and holds the quest you are working on right now.
+        {\ttfamily ./q play} runs it and {\ttfamily ./q test} runs its tests with everything else.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it in {\ttfamily quests/<rank>/<id>/}.
+        {\ttfamily ./q load} brings any old quest back, and {\ttfamily ./q run} runs it without touching your playground.
+  \item Anything you write twice moves into {\ttfamily lib/}, the {\ttfamily hunter} library, with tests. Later quests
+        import {\ttfamily package:hunter/hunter.dart} instead of starting from zero.
+  \item Dungeons, raids, bosses and every Flutter app get their own package under {\ttfamily projects/},
+        created with {\ttfamily ./q project <id>} (add {\ttfamily -{}-flutter} for an app) and joined to the
+        pub workspace, so one {\ttfamily pub get} resolves them all.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
