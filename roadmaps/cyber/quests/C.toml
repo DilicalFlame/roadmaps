@@ -1,0 +1,2072 @@
+# C-Rank: Red and Blue
+# Real structure and real tooling. About half drills and half quests, a few dungeons.
+# Everything happens inside your own Range, your own apps and your own sandbox account.
+# Every offensive quest ends in a fix, a regression test and a detection. Boss last.
+
+# ---- Systems Foundations ----
+
+[[quest]]
+id = "kernel-hardening-params"
+title = "Kernel Hardening Parameters"
+track = "found"
+kind = "drill"
+brief = "Harden a Range host with `kptr_restrict`, `dmesg_restrict`, `yama.ptrace_scope` and restricted unprivileged BPF. For each one, record a command that worked before and is refused after, so you know exactly what the setting bought you."
+skills = ["kernel", "sysctl"]
+
+[[quest]]
+id = "systemd-sandboxing"
+title = "Sandboxing with systemd"
+track = "found"
+kind = "quest"
+brief = "Confine a Range service with `ProtectSystem`, `PrivateTmp`, `NoNewPrivileges`, a syscall filter and a capability bounding set until `systemd-analyze security` scores it well, while it still serves requests. Keep the unit file as your hardening template."
+skills = ["systemd", "sandboxing"]
+
+[[quest]]
+id = "seccomp-filter"
+title = "A seccomp Filter"
+track = "found"
+kind = "drill"
+brief = "Write a small C program that installs a seccomp allowlist of only the syscalls it needs, then have it attempt one you left out. Confirm the kill shows up in the audit log and write down why an allowlist beats a denylist here."
+skills = ["seccomp", "syscalls"]
+
+[[quest]]
+id = "golden-image-pipeline"
+title = "Golden Images"
+track = "found"
+kind = "quest"
+brief = "Build hardened Linux and Windows VM images with Packer from your Ansible baseline, scan each with your benchmark tool in the pipeline, and have the pipeline refuse to publish an image whose score regressed below the last one."
+skills = ["packer", "images"]
+
+[[quest]]
+id = "windows-laps-tiering"
+title = "Local Admin Passwords and Tiers"
+track = "found"
+kind = "quest"
+brief = "Deploy LAPS in your lab domain so every workstation has a unique rotating local admin password, and split admin accounts into tier 0, 1 and 2 with logon restrictions enforced by Group Policy. Confirm a tier 2 account cannot log on to a domain controller."
+skills = ["laps", "tiering"]
+
+[[quest]]
+id = "credential-guard"
+title = "Credential Guard and LSA Protection"
+track = "found"
+kind = "drill"
+brief = "Turn on LSA protection and Credential Guard on a lab workstation and show that the local secret dumping you did at D-Rank now comes back empty. Note what protection each one adds and what it does not cover."
+skills = ["lsa", "windows"]
+
+[[quest]]
+id = "wdac-policy"
+title = "Application Control That Holds"
+track = "found"
+kind = "quest"
+brief = "Write a WDAC policy in audit mode for a lab workstation, review a week of audit events to build the allowlist, then enforce it. Confirm a script run from a user writable folder is blocked, and that your approved tools still run."
+skills = ["wdac", "allowlisting"]
+
+[[quest]]
+id = "linux-privesc-audit-tool"
+title = "Your Own Privesc Auditor"
+track = "found"
+kind = "quest"
+brief = "Write a Kit tool that checks a Linux host for the weaknesses from your D-Rank privesc lab (SUID binaries, writable cron, loose sudo rules, dangerous capabilities, a bad PATH) and prints the fix for each. Run it against every Range host and close what it finds."
+skills = ["privesc", "auditing"]
+
+[[quest]]
+id = "patch-orchestration"
+title = "Patch Orchestration"
+track = "found"
+kind = "drill"
+brief = "Patch every Range host from one playbook with a reboot window and a before and after version report. Make the run fail loudly if any host is more than a week behind, so drift is visible rather than silent."
+skills = ["patching", "ansible"]
+
+[[quest]]
+id = "immutable-logging-host"
+title = "A Tamper Evident Log Host"
+track = "found"
+kind = "quest"
+brief = "Send Range logs to a host where even root on the senders cannot rewrite them: append only storage and a daily hash chain. Edit one archived line and confirm the chain verification flags the day as altered."
+skills = ["logging", "integrity"]
+
+[[quest]]
+id = "backup-ransomware-drill"
+title = "Backups That Survive an Attacker"
+track = "found"
+kind = "quest"
+brief = "Design backups for the Range with offline or immutable copies, then in the lab simulate an attacker who holds admin and tries to delete them. Show the protected copies survive, and time a full restore of one server."
+skills = ["backup", "resilience"]
+
+[[quest]]
+id = "windows-baseline-gpo"
+title = "A Security Baseline in Group Policy"
+track = "found"
+kind = "drill"
+brief = "Apply the Microsoft security baseline GPOs to your lab workstations, measure the drift from default with a baseline tool, and document every setting you loosened and the reason it was needed."
+skills = ["gpo", "baseline"]
+
+# ---- Networks and Network Defense ----
+
+[[quest]]
+id = "vlan-trunk-lab"
+title = "VLANs and Trunks"
+track = "net"
+kind = "drill"
+brief = "Split the Range into tagged VLANs on a virtual switch with an 802.1Q trunk to the router VM. Confirm a host placed on the wrong VLAN reaches nothing it should not, so your segmentation is real and not just a diagram."
+skills = ["vlan", "segmentation"]
+
+[[quest]]
+id = "vlan-isolation-test"
+title = "Testing VLAN Isolation"
+track = "net"
+kind = "drill"
+brief = "From a host on one lab VLAN, try the classic layer 2 tricks that cross VLAN boundaries when a switch is misconfigured. Then set the native VLAN and trunk mode correctly and confirm the crossing frame is now dropped."
+skills = ["vlan", "layer 2"]
+
+[[quest]]
+id = "pfsense-router"
+title = "A Real Router Firewall"
+track = "net"
+kind = "quest"
+brief = "Replace the Range router with pfSense or OPNsense: default deny between zones, egress filtering, a local DNS resolver, and every rule annotated with the reason it exists. Keep the config in version control."
+skills = ["firewall", "egress"]
+
+[[quest]]
+id = "egress-control"
+title = "Egress Control"
+track = "net"
+kind = "drill"
+brief = "Allow each Range server to reach only the update mirrors and DNS it genuinely needs. Confirm that a connection to any other host fails and that the block is recorded in the firewall log where the Watchtower can see it."
+skills = ["egress", "firewall"]
+
+[[quest]]
+id = "dns-sinkhole"
+title = "A DNS Sinkhole"
+track = "net"
+kind = "drill"
+brief = "Run a resolver with response policy zones in the Range that sinkholes a blocklist and logs each hit. Forward the hits to the Watchtower as alerts so a lab host reaching a known bad name surfaces as an event."
+skills = ["dns", "rpz"]
+
+[[quest]]
+id = "suricata-custom-rules"
+title = "Suricata Rules You Wrote"
+track = "net"
+kind = "quest"
+brief = "Write Suricata rules that match the lab traffic you generated at D-Rank (ARP spoofing, zone transfers, noisy scans and the Ledger attack scripts). Test each one against the pcap you saved for it and keep the rules in a repo with tests."
+skills = ["suricata", "ids"]
+
+[[quest]]
+id = "zeek-scripting"
+title = "Zeek Scripts"
+track = "net"
+kind = "quest"
+brief = "Write Zeek scripts that surface long lived connections, rare user agents and self signed certificates on the Range. Test each against a capture you recorded on purpose so you know the script fires on the thing it was written for."
+skills = ["zeek", "scripting"]
+
+[[quest]]
+id = "beacon-detection"
+title = "Finding Beacons"
+track = "net"
+kind = "quest"
+brief = "Generate periodic callback traffic between two lab VMs with some jitter, then detect it from Zeek connection logs using the timing of the intervals. Measure how much jitter it takes to hide from your method and write up the limit."
+skills = ["beaconing", "statistics"]
+
+[[quest]]
+id = "ja3-ja4-fingerprints"
+title = "TLS Client Fingerprints"
+track = "net"
+kind = "drill"
+brief = "Compute JA3 or JA4 fingerprints for five clients in your lab and raise an alert on any fingerprint you have never seen before. Then explain in your notes why a fingerprint alone is weak evidence on its own."
+skills = ["tls", "fingerprinting"]
+
+[[quest]]
+id = "netflow-analysis"
+title = "Flow Records"
+track = "net"
+kind = "drill"
+brief = "Export flow records from the Range router into the Watchtower and use them to find the top talkers and the one lab host sweeping its neighbors. Note what flows show you that full packet capture would have made too expensive."
+skills = ["netflow", "analysis"]
+
+[[quest]]
+id = "nac-8021x"
+title = "Port Based Access Control"
+track = "net"
+kind = "quest"
+brief = "Put 802.1X with a RADIUS server in front of one lab switch segment, using certificates from your lab CA. Confirm an unknown device lands in a quarantine VLAN with no route to the rest of the Range."
+skills = ["802.1x", "radius"]
+
+[[quest]]
+id = "wifi-enterprise-lab"
+title = "WPA2 Enterprise the Right Way"
+track = "net"
+kind = "quest"
+brief = "Run WPA2 Enterprise with EAP-TLS on a lab access point. Stand up a rogue access point against your own network and confirm that clients configured to validate the server certificate refuse to associate with it."
+skills = ["wifi", "eap"]
+
+[[quest]]
+id = "network-monitoring-coverage"
+title = "Mapping Your Blind Spots"
+track = "net"
+kind = "drill"
+brief = "Draw where on the Range you actually have network visibility (spans, taps, flow) and where you do not. Move a sensor to cover one blind spot and confirm traffic that was invisible before now reaches the Watchtower."
+skills = ["monitoring", "coverage"]
+
+[[quest]]
+id = "network-pentest-report"
+title = "A Network Assessment"
+track = "net"
+kind = "dungeon"
+brief = "Assess the Range from the attack box with written scope and rules of engagement, from discovery to findings ranked by risk. Fix the top five weaknesses, rescan to prove each is closed, and write it up as a client would receive it."
+skills = ["assessment", "reporting"]
+
+# ---- Scripting and Security Tooling ----
+
+[[quest]]
+id = "kit-plugin-system"
+title = "The Kit Gets Plugins"
+track = "tool"
+kind = "quest"
+brief = "Refactor the Kit into a small core plus plugins for scanning, recon and reporting, with a shared config and the scope guard enforced in the core so no plugin can bypass it. Add tests for each plugin."
+skills = ["architecture", "plugins"]
+
+[[quest]]
+id = "mutation-fuzzer"
+title = "A Mutation Fuzzer"
+track = "tool"
+kind = "quest"
+brief = "Write a fuzzer that mutates seed files with bit flips, byte inserts and dictionary tokens, runs a target on each, and saves any input that crashes it. Point it at your own PNG parser from D-Rank, then fix the first crash it finds."
+skills = ["fuzzing", "mutation"]
+
+[[quest]]
+id = "coverage-guided-fuzzing"
+title = "Coverage Guided Fuzzing"
+track = "tool"
+kind = "quest"
+brief = "Fuzz your own PNG and ZIP parsers with AFL++ or libFuzzer, minimize the corpus, and drive each unique crash to a root cause and a fix. Add the crashing inputs to your test suite so the bug cannot return."
+skills = ["fuzzing", "coverage"]
+
+[[quest]]
+id = "grammar-fuzzer"
+title = "A Grammar Fuzzer"
+track = "tool"
+kind = "quest"
+brief = "Write a fuzzer that generates valid but unusual inputs from a grammar for a format you own, such as your calculator language or a config file. Find a bug a blind mutation fuzzer would have missed, and fix it."
+skills = ["fuzzing", "grammars"]
+
+[[quest]]
+id = "http-fuzzer"
+title = "An HTTP Fuzzer"
+track = "tool"
+kind = "quest"
+brief = "Add a Kit plugin that replays a recorded Ledger request while varying one parameter at a time from a payload list, flagging responses that stand out by status, length or timing. Run it against both Ledger branches."
+skills = ["fuzzing", "web"]
+
+[[quest]]
+id = "scapy-protocol-fuzzer"
+title = "Fuzzing a Network Service"
+track = "tool"
+kind = "drill"
+brief = "Fuzz a small TCP service you wrote yourself with Scapy or boofuzz until the parser crashes, then fix the parser. Keep the crashing packets as regression tests so the fix stays proven."
+skills = ["network fuzzing", "scapy"]
+
+[[quest]]
+id = "proxy-extension"
+title = "A Proxy Extension"
+track = "tool"
+kind = "quest"
+brief = "Write an extension for your intercepting proxy that flags Ledger responses leaking account numbers or stack traces. Test it against the vulnerable and the fixed Ledger and confirm it is quiet on the fixed one."
+skills = ["proxy", "extensions"]
+
+[[quest]]
+id = "nuclei-templates"
+title = "Templates for Your Own Findings"
+track = "tool"
+kind = "drill"
+brief = "Write detection templates for five findings from your network assessment and the Ledger, and run them in CI against the fixed builds so a regression that reopens one of them fails the pipeline."
+skills = ["nuclei", "regression"]
+
+[[quest]]
+id = "yara-scanner-tool"
+title = "A YARA Scanner"
+track = "tool"
+kind = "drill"
+brief = "Build a Kit tool that walks a directory or a mounted image and runs your YARA rules with clean output and sensible exit codes. Test it against a file you planted so you know it reports a hit correctly."
+skills = ["yara", "scanning"]
+
+[[quest]]
+id = "pcap-carver"
+title = "Carving Files from Captures"
+track = "tool"
+kind = "quest"
+brief = "Write a tool that reassembles TCP streams from a pcap and carves out files that were sent over HTTP and SMB. Verify every carved file against the hash of the original so you trust the output."
+skills = ["pcap", "carving"]
+
+[[quest]]
+id = "log-normalizer"
+title = "A Log Normalizer"
+track = "tool"
+kind = "quest"
+brief = "Write a tool that reads auth logs, Windows event exports and web logs and emits one common schema such as ECS. Test it on the logs from your D-Rank case so the output lines up across sources."
+skills = ["logs", "normalization"]
+
+[[quest]]
+id = "vuln-tracker-tool"
+title = "A Vulnerability Tracker"
+track = "tool"
+kind = "quest"
+brief = "Build a small service that ingests scanner output from the Range, deduplicates findings, records an owner and a due date for each, and reports the overdue ones. Use it to drive the fixes from your assessment to closure."
+skills = ["vulnerability management", "automation"]
+
+[[quest]]
+id = "kit-packaging"
+title = "Ship the Kit"
+track = "tool"
+kind = "drill"
+brief = "Package the Kit with a lockfile, signed releases, a container image and a short man page per tool. Install it on a fresh attack box from the release alone and confirm every tool runs."
+skills = ["packaging", "releases"]
+
+[[quest]]
+id = "rust-or-go-tool"
+title = "A Tool in a Systems Language"
+track = "tool"
+kind = "quest"
+brief = "Rewrite your port scanner or hash cracker in Rust or Go, benchmark it against the Python version, and carry over the scope guard and the tests so the faster tool is just as safe to run."
+skills = ["rust", "go"]
+
+# ---- Cryptography and Cryptanalysis ----
+
+[[quest]]
+id = "cbc-padding-oracle"
+title = "The Padding Oracle"
+track = "crypto"
+kind = "quest"
+brief = "Build a lab service that decrypts AES-CBC tokens and reveals padding errors, then recover a token's plaintext through that leak alone. Replace it with an AEAD construction and confirm the same attack now fails."
+skills = ["padding oracle", "cbc"]
+
+[[quest]]
+id = "cbc-bitflipping"
+title = "CBC Bit Flipping"
+track = "crypto"
+kind = "drill"
+brief = "Show that editing ciphertext bits in your own lab service flips a decrypted cookie from a normal role to an admin role, because CBC without a MAC is malleable. Fix it with authenticated encryption and retest."
+skills = ["malleability", "cbc"]
+
+[[quest]]
+id = "ecb-byte-at-a-time"
+title = "ECB Byte at a Time"
+track = "crypto"
+kind = "quest"
+brief = "Against a lab oracle that encrypts your input followed by a secret under ECB, recover the secret one byte at a time. Write up why this is a mode design flaw rather than a key compromise, then switch the oracle to a safe mode."
+skills = ["ecb", "oracles"]
+
+[[quest]]
+id = "mt19937-clone"
+title = "Cloning a PRNG"
+track = "crypto"
+kind = "quest"
+brief = "Recover the full state of a Mersenne Twister from its output in a toy token service you wrote, then predict the next reset token. Fix the service by moving to a CSPRNG and confirm the prediction no longer works."
+skills = ["prng", "randomness"]
+
+[[quest]]
+id = "rsa-small-e"
+title = "RSA Without Padding"
+track = "crypto"
+kind = "drill"
+brief = "Show that textbook RSA with a tiny exponent and a short message leaks the message to an integer cube root, with no key compromise at all. Then show that OAEP padding removes the leak."
+skills = ["rsa", "padding"]
+
+[[quest]]
+id = "rsa-common-factors"
+title = "Shared Prime Factors"
+track = "crypto"
+kind = "drill"
+brief = "Generate a set of RSA keys where two of them share a prime, find the pair with a batch GCD, and factor both. Write down how weak entropy at boot caused exactly this in real deployments."
+skills = ["rsa", "gcd"]
+
+[[quest]]
+id = "ecdsa-nonce-reuse"
+title = "Signature Nonce Reuse"
+track = "crypto"
+kind = "quest"
+brief = "In your own toy ECDSA implementation, sign two messages with the same nonce and recover the private key from the two signatures. Switch to deterministic nonces (RFC 6979) and confirm the recovery no longer applies."
+skills = ["ecdsa", "nonces"]
+
+[[quest]]
+id = "timing-attack-hmac"
+title = "A Timing Leak"
+track = "crypto"
+kind = "quest"
+brief = "Build a lab server that checks an HMAC with an early exit comparison and recover a valid tag by measuring response timing. Replace the check with a constant time compare and confirm the timing signal is gone."
+skills = ["timing", "side channels"]
+
+[[quest]]
+id = "tls-pki-lab"
+title = "Two Tier PKI"
+track = "crypto"
+kind = "quest"
+brief = "Grow your lab CA into an offline root and an online intermediate with name constraints, a CRL and OCSP. Issue mutual TLS client certificates and rotate the intermediate without taking services down."
+skills = ["pki", "mtls"]
+
+[[quest]]
+id = "password-hash-migration"
+title = "Migrating Password Hashes"
+track = "crypto"
+kind = "drill"
+brief = "Move a Ledger copy from salted SHA-256 to Argon2id without forcing a reset, by rehashing each password at the next successful login. Confirm a database with both old and new hashes authenticates everyone correctly."
+skills = ["password hashing", "migration"]
+
+[[quest]]
+id = "crypto-code-review"
+title = "Reviewing Crypto Code"
+track = "crypto"
+kind = "quest"
+brief = "Review three small crypto using projects in a local checkout for misuse: static IVs, ECB, home made MACs, weak randomness. Write each finding next to the safe replacement so the review teaches the fix."
+skills = ["code review", "misuse"]
+
+[[quest]]
+id = "cryptopals-sets"
+title = "The Classic Crypto Challenge Sets"
+track = "crypto"
+kind = "dungeon"
+brief = "Work through the first four sets of a well known crypto challenge series in your own code, with a test that runs every solution. Keep short notes on the lesson each challenge taught about misusing a primitive."
+skills = ["cryptanalysis", "practice"]
+
+# ---- Web Application Security ----
+
+[[quest]]
+id = "ledger-v2-api"
+title = "Ledger 2: An API"
+track = "web"
+kind = "quest"
+brief = "Add a JSON API to the Ledger with token auth, pagination and export, in both the vulnerable and the fixed branch, and document it with OpenAPI. This API is the target for the rest of the rank."
+skills = ["api", "ledger"]
+
+[[quest]]
+id = "bola-bfla"
+title = "Object and Function Level Authorization"
+track = "web"
+kind = "drill"
+brief = "Find a broken object level and a broken function level authorization flaw in your Ledger API, then fix both in a central authorization layer and add a test for every endpoint so the matrix is pinned."
+skills = ["api security", "authorization"]
+
+[[quest]]
+id = "jwt-attacks"
+title = "Hardening Your Own JWTs"
+track = "web"
+kind = "quest"
+brief = "In the vulnerable Ledger, reproduce the three classic token verification mistakes (an unsigned algorithm accepted, an algorithm confusion, a trusted key path). Replace them with one strict verifier and test each case is now rejected."
+skills = ["jwt", "auth"]
+
+[[quest]]
+id = "oauth-flaws"
+title = "OAuth Flow Flaws"
+track = "web"
+kind = "quest"
+brief = "Add OAuth login to the Ledger with a lab identity provider and reproduce a redirect bypass, a missing anti forgery value and a code interception without PKCE. Fix each and keep a test for it."
+skills = ["oauth", "oidc"]
+
+[[quest]]
+id = "ssti-lab"
+title = "Template Injection"
+track = "web"
+kind = "drill"
+brief = "Add a feature to the vulnerable Ledger that renders user text through a template, reach code execution inside your own container, then fix it with a sandboxed or logic free template and confirm the payload is now inert."
+skills = ["ssti", "templates"]
+
+[[quest]]
+id = "ssrf-cloud-metadata"
+title = "SSRF to the Cloud"
+track = "web"
+kind = "quest"
+brief = "Deploy the vulnerable Ledger to your cloud sandbox with a request fetcher that an attacker can steer, reach the metadata service from it, then close it with an allowlist, IMDSv2 and a network policy. Retest to prove it."
+skills = ["ssrf", "cloud"]
+
+[[quest]]
+id = "deserialization-gadget"
+title = "Deserialization in Depth"
+track = "web"
+kind = "quest"
+brief = "Make the vulnerable Ledger load a serialized object from a cookie and reach code execution with a known gadget chain for your stack. Replace it with a data only format and confirm the chain no longer triggers."
+skills = ["deserialization", "rce"]
+
+[[quest]]
+id = "xxe-oob"
+title = "Blind XXE"
+track = "web"
+kind = "drill"
+brief = "Make an XML import in the vulnerable Ledger disclose a local file through an out of band channel back to your attack box. Disable external entities, add a test, and confirm the channel goes silent."
+skills = ["xxe", "out of band"]
+
+[[quest]]
+id = "request-smuggling-lab"
+title = "Request Smuggling"
+track = "web"
+kind = "quest"
+brief = "Put the Ledger behind two proxies you deliberately configured to disagree on message length and slip a request past the front one. Fix it by normalizing requests at the edge and retest with your saved payloads."
+skills = ["http", "smuggling"]
+
+[[quest]]
+id = "cache-poisoning-lab"
+title = "Web Cache Poisoning"
+track = "web"
+kind = "quest"
+brief = "Put a cache in front of the Ledger that keys on less than the app actually reads, poison a shared page through an unkeyed header, then fix the cache key and confirm the poisoned response cannot be served to others."
+skills = ["caching", "http"]
+
+[[quest]]
+id = "race-condition-transfer"
+title = "Race Conditions"
+track = "web"
+kind = "quest"
+brief = "Drain more than the balance from the vulnerable Ledger by firing parallel transfers at the same account. Fix it with a transaction and a lock, and keep the race as a test that fails against the unfixed code."
+skills = ["race conditions", "concurrency"]
+
+[[quest]]
+id = "prototype-pollution"
+title = "Prototype Pollution"
+track = "web"
+kind = "drill"
+brief = "Add a JSON merge feature to a small Node lab app, pollute the base object prototype to flip an admin check, then fix it with a safe merge and a null prototype. Add a test that pins the safe behavior."
+skills = ["javascript", "prototype pollution"]
+
+[[quest]]
+id = "csp-strict"
+title = "A Strict CSP"
+track = "web"
+kind = "quest"
+brief = "Give the Ledger a nonce based Content Security Policy in report only mode, work through every violation, then enforce it. Confirm your D-Rank stored cross site scripting payload is now blocked by the policy."
+skills = ["csp", "xss"]
+
+[[quest]]
+id = "graphql-security"
+title = "GraphQL Attack Surface"
+track = "web"
+kind = "quest"
+brief = "Add a GraphQL endpoint to the Ledger and show how introspection leaks the schema, a deep query exhausts the server and batching enables a brute force. Fix each with limits and per resolver authorization."
+skills = ["graphql", "api"]
+
+[[quest]]
+id = "websocket-security"
+title = "WebSocket Security"
+track = "web"
+kind = "drill"
+brief = "Add live balance updates over WebSockets to the Ledger, show a cross site WebSocket hijack against the vulnerable version, then fix it with an Origin check and a token and confirm the hijack fails."
+skills = ["websockets", "csrf"]
+
+[[quest]]
+id = "file-upload-deep"
+title = "File Uploads in Depth"
+track = "web"
+kind = "quest"
+brief = "Get past the D-Rank upload filter with double extensions, content type tricks and a polyglot file, then rebuild the upload with storage outside the web root and real content validation. Retest each bypass against the fix."
+skills = ["file upload", "polyglots"]
+
+[[quest]]
+id = "web-academy-practitioner"
+title = "Practitioner Labs"
+track = "web"
+kind = "dungeon"
+brief = "Clear the practitioner level labs of a public web security training platform across injection, access control, SSRF and authentication. For each class, write one line connecting it to the matching fix in your Ledger."
+skills = ["practice", "web"]
+
+[[quest]]
+id = "ledger-pentest-report"
+title = "Pentest the Ledger 2"
+track = "web"
+kind = "dungeon"
+brief = "Run a time boxed test of the vulnerable Ledger 2 as if for a client, with scope, methodology, findings rated by severity and clear reproductions, then retest against the fixed branch and record each as closed."
+skills = ["pentest", "reporting"]
+
+# ---- Secure Development ----
+
+[[quest]]
+id = "threat-model-in-design"
+title = "Security in the Design Review"
+track = "appsec"
+kind = "drill"
+brief = "Write a design doc for a new Ledger feature such as scheduled transfers, with a security section, abuse cases and the control each abuse case needs, before any code is written. Review it as if it were someone else's."
+skills = ["design review", "abuse cases"]
+
+[[quest]]
+id = "sast-in-ci-tuned"
+title = "SAST That People Trust"
+track = "appsec"
+kind = "quest"
+brief = "Run Semgrep and CodeQL on every Ledger pull request, tune out the false positives with documented suppressions, and block a merge on a genuine high severity finding. Measure the false positive rate before and after tuning."
+skills = ["sast", "ci"]
+
+[[quest]]
+id = "dast-authenticated"
+title = "Authenticated DAST"
+track = "appsec"
+kind = "quest"
+brief = "Run an authenticated DAST scan of the Ledger 2 API from its OpenAPI spec inside CI, and have it fail the build when it finds a planted authorization flaw. Confirm it passes against the fixed branch."
+skills = ["dast", "api"]
+
+[[quest]]
+id = "secrets-pre-commit"
+title = "Secrets Never Leave the Laptop"
+track = "appsec"
+kind = "drill"
+brief = "Add a pre commit hook and a CI check that block committed secrets, then rotate the credential you leaked on purpose at E-Rank and record the rotation steps as a short runbook."
+skills = ["secrets", "pre-commit"]
+
+[[quest]]
+id = "supply-chain-pinning"
+title = "Pin Everything"
+track = "appsec"
+kind = "drill"
+brief = "Pin Ledger dependencies by hash, base images by digest and CI actions by commit. Confirm that a tampered package fails the install rather than being pulled in silently."
+skills = ["supply chain", "pinning"]
+
+[[quest]]
+id = "dependency-confusion-lab"
+title = "Dependency Confusion"
+track = "appsec"
+kind = "quest"
+brief = "In the lab, set up a private package index and show how a public package of the same name can win the install. Fix it with scoped names and explicit index configuration, then confirm the private package wins."
+skills = ["supply chain", "packages"]
+
+[[quest]]
+id = "slsa-provenance"
+title = "Build Provenance"
+track = "appsec"
+kind = "quest"
+brief = "Produce signed build provenance for Ledger artifacts with Sigstore and verify it before deployment. Confirm that an artifact built outside the pipeline is rejected at deploy time."
+skills = ["slsa", "signing"]
+
+[[quest]]
+id = "memory-safe-rewrite"
+title = "A Memory Safe Rewrite"
+track = "appsec"
+kind = "quest"
+brief = "Take one parser from your D-Rank bug zoo and rewrite it in a memory safe language. Fuzz both versions for an hour and compare what each one does with the inputs that crashed the original."
+skills = ["memory safety", "rust"]
+
+[[quest]]
+id = "secure-code-review-c"
+title = "Reviewing C for Bugs"
+track = "appsec"
+kind = "quest"
+brief = "Review a small open source C project in a local checkout for memory and integer bugs with a written checklist, then confirm each candidate with a sanitizer before you call it real. Report the confirmed ones clearly."
+skills = ["code review", "c"]
+
+[[quest]]
+id = "security-unit-tests"
+title = "Security Unit Tests"
+track = "appsec"
+kind = "drill"
+brief = "Write a test suite that pins every security decision in the Ledger (the authorization matrix, input limits, headers, cookie flags) so a later refactor cannot quietly drop one. Break one on purpose and watch a test fail."
+skills = ["testing", "regression"]
+
+[[quest]]
+id = "container-signing-admission"
+title = "Only Signed Images Run"
+track = "appsec"
+kind = "quest"
+brief = "Sign Ledger images in CI and add an admission policy to your local Kubernetes that refuses unsigned images. Try to deploy an unsigned image and confirm the cluster turns it away."
+skills = ["signing", "admission control"]
+
+[[quest]]
+id = "vuln-disclosure-policy"
+title = "A Security Policy for Your Repos"
+track = "appsec"
+kind = "drill"
+brief = "Add a SECURITY.md, a private reporting channel and a short triage process to your public repos, then run a test report through it from first contact to a shipped fix so the process is real, not just a file."
+skills = ["disclosure", "process"]
+
+[[quest]]
+id = "appsec-champions-guide"
+title = "A Secure Coding Guide"
+track = "appsec"
+kind = "drill"
+brief = "Write a one page secure coding guide for your stack, built from the Ledger bugs you have fixed, each rule paired with a short bad example and the good version. Keep it next to the code."
+skills = ["guidance", "secure coding"]
+
+# ---- Identity and Active Directory ----
+
+[[quest]]
+id = "ad-enumeration-deep"
+title = "Enumerating Your Domain"
+track = "iam"
+kind = "drill"
+brief = "As a low privilege user in your own lab domain, enumerate users, groups, trusts and permissions with PowerShell and LDAP. Write down which of these queries a normal user should never need, as a detection idea for later."
+skills = ["active directory", "enumeration"]
+
+[[quest]]
+id = "kerberoast-lab"
+title = "Service Account Ticket Attacks"
+track = "iam"
+kind = "quest"
+brief = "In your lab domain, request service tickets for accounts with weak passwords and crack them offline, then fix it with long managed service account passwords and a detection for anomalous ticket requests."
+skills = ["kerberos", "service accounts"]
+
+[[quest]]
+id = "asrep-roast-lab"
+title = "Pre-Authentication Weaknesses"
+track = "iam"
+kind = "drill"
+brief = "Find the lab accounts that do not require Kerberos pre-authentication, show why that lets an attacker request crackable material, then require pre-authentication everywhere and add an alert for accounts without it."
+skills = ["kerberos", "hardening"]
+
+[[quest]]
+id = "ad-acl-paths"
+title = "Dangerous ACL Paths"
+track = "iam"
+kind = "quest"
+brief = "Use a graph tool against your own lab domain to find an ACL based path from a normal user to Domain Admin, walk one step of it, then remove the misconfigured right and confirm the path is gone from the graph."
+skills = ["active directory", "acl"]
+
+[[quest]]
+id = "delegation-lab"
+title = "Kerberos Delegation"
+track = "iam"
+kind = "quest"
+brief = "Reproduce how unconstrained and misconfigured constrained delegation let a lab host impersonate others, then reconfigure delegation to the safe constrained form and mark sensitive accounts as not delegatable."
+skills = ["kerberos", "delegation"]
+
+[[quest]]
+id = "ad-cs-lab"
+title = "Certificate Services Misconfigurations"
+track = "iam"
+kind = "quest"
+brief = "Stand up AD Certificate Services in your lab, find a template that lets a user request a certificate for someone else, abuse it once, then fix the template permissions and enable the relevant safeguards."
+skills = ["adcs", "pki"]
+
+[[quest]]
+id = "lsass-protections"
+title = "Protecting Credentials in Memory"
+track = "iam"
+kind = "drill"
+brief = "On a lab workstation, measure what credential material sits in memory, then apply Credential Guard, LSA protection and reduced logon caching and measure again. Record what each control removed."
+skills = ["credentials", "hardening"]
+
+[[quest]]
+id = "tiered-admin-model"
+title = "A Tiered Admin Model"
+track = "iam"
+kind = "quest"
+brief = "Design and enforce a tiered administration model in your lab forest with logon restrictions and a privileged access workstation, then confirm a tier 1 credential cannot be replayed onto a tier 0 system."
+skills = ["active directory", "tiering"]
+
+[[quest]]
+id = "entra-conditional-access"
+title = "Conditional Access"
+track = "iam"
+kind = "quest"
+brief = "In your cloud identity sandbox, build conditional access policies that require MFA and a compliant device, then test them from an allowed and a blocked context and confirm each lands where the policy says."
+skills = ["entra", "conditional access"]
+
+[[quest]]
+id = "oidc-provider-lab"
+title = "Running an Identity Provider"
+track = "iam"
+kind = "quest"
+brief = "Run an OIDC identity provider in your lab and connect the Ledger to it, then review your own configuration for the common flaws (loose redirect URIs, long lived tokens, missing audience checks) and fix each."
+skills = ["oidc", "sso"]
+
+[[quest]]
+id = "ad-tiering-detection"
+title = "Detecting Identity Attacks"
+track = "iam"
+kind = "drill"
+brief = "Write detections in the Watchtower for the identity attacks you ran this rank: anomalous ticket requests, accounts without pre-authentication, and risky ACL changes. Fire each attack once and confirm the alert."
+skills = ["detection", "active directory"]
+
+[[quest]]
+id = "password-spray-defense"
+title = "Defending Against Password Spraying"
+track = "iam"
+kind = "quest"
+brief = "Simulate a slow password spray against your lab directory, then defend with smart lockout, MFA and a detection that correlates single failures across many accounts. Confirm the spray now trips the alert."
+skills = ["authentication", "detection"]
+
+[[quest]]
+id = "ad-attack-path-review"
+title = "An Attack Path Review"
+track = "iam"
+kind = "dungeon"
+brief = "Run a full attack path review of your lab forest: enumerate, map every path to high privilege, fix the top findings, and rerun the graph tool to show the paths closed. Write it up as a hardening report."
+skills = ["active directory", "assessment"]
+
+# ---- Reverse Engineering ----
+
+[[quest]]
+id = "re-static-triage"
+title = "Static Triage Workflow"
+track = "re"
+kind = "drill"
+brief = "Build a repeatable static triage checklist for an unknown binary you compiled yourself: format, imports, strings, sections and entropy. Run it on three of your own test binaries and record what each step revealed."
+skills = ["triage", "static analysis"]
+
+[[quest]]
+id = "ghidra-scripting"
+title = "Scripting Ghidra"
+track = "re"
+kind = "quest"
+brief = "Write a Ghidra script that renames functions from a pattern and annotates calls to interesting APIs across one of your own binaries. Run it and confirm it saves you the manual labeling you did by hand before."
+skills = ["ghidra", "scripting"]
+
+[[quest]]
+id = "re-structs-and-classes"
+title = "Recovering Structures"
+track = "re"
+kind = "quest"
+brief = "In a C++ program you wrote and then stripped, recover the layout of a structure and a class with a vtable from the disassembly alone, and confirm your recovered types against the original source."
+skills = ["c++", "structures"]
+
+[[quest]]
+id = "re-dynamic-instrumentation"
+title = "Dynamic Instrumentation"
+track = "re"
+kind = "quest"
+brief = "Use Frida or a debugger script to trace the arguments to a function in a program you own as it runs, then change one return value live and observe the effect. Keep the script as a reusable probe."
+skills = ["frida", "instrumentation"]
+
+[[quest]]
+id = "re-anti-debug"
+title = "Anti-Debugging Tricks"
+track = "re"
+kind = "drill"
+brief = "Add three common anti-debugging checks to a program you wrote, then defeat each from a debugger. Write up the tell for each check so you recognize it next time in something you are allowed to analyze."
+skills = ["anti-debug", "debugging"]
+
+[[quest]]
+id = "re-packed-binary"
+title = "A Packed Binary You Packed"
+track = "re"
+kind = "quest"
+brief = "Pack one of your own binaries with a public packer, observe the unpacking stub at runtime in a debugger, and dump the unpacked image from memory. Confirm the dump matches the original program's behavior."
+skills = ["packing", "unpacking"]
+
+[[quest]]
+id = "re-obfuscation"
+title = "Reading Obfuscated Code"
+track = "re"
+kind = "quest"
+brief = "Compile a small program with control flow flattening or string encryption, then recover the original logic with static and dynamic analysis. Write a short script that decrypts the strings in bulk."
+skills = ["obfuscation", "deobfuscation"]
+
+[[quest]]
+id = "re-firmware-blob"
+title = "A Firmware Blob"
+track = "re"
+kind = "quest"
+brief = "Take a firmware image from a device you own, identify the architecture, load it at the right base address in a disassembler, and find the function that handles one input. Confirm your reading against the device's behavior."
+skills = ["firmware", "disassembly"]
+
+[[quest]]
+id = "re-network-protocol"
+title = "Reversing a Protocol"
+track = "re"
+kind = "quest"
+brief = "Capture the traffic of a small application you wrote with an undocumented binary protocol, reconstruct the message format from the captures, and write a client that speaks it. Verify against the real server in your lab."
+skills = ["protocol", "reversing"]
+
+[[quest]]
+id = "re-decompiler-cleanup"
+title = "From Decompiler to Readable"
+track = "re"
+kind = "drill"
+brief = "Take a messy decompiler output for one of your own optimized functions and rewrite it into clean, correct C, applying types and names until it compiles to equivalent behavior. Diff the behavior to confirm."
+skills = ["decompilation", "cleanup"]
+
+[[quest]]
+id = "re-symbolic-execution"
+title = "Symbolic Execution"
+track = "re"
+kind = "quest"
+brief = "Use angr or a similar engine to find the input that reaches a target branch in a small crackme you wrote. Compare the solver's path to the one you would have found by hand."
+skills = ["symbolic execution", "solving"]
+
+[[quest]]
+id = "re-crackme-campaign"
+title = "A Crackme Campaign"
+track = "re"
+kind = "dungeon"
+brief = "Work through a graded set of public crackmes from easy to hard, keeping a short writeup for each with the technique that cracked it. Build a personal cheat sheet of patterns from the campaign."
+skills = ["crackmes", "practice"]
+
+# ---- Binary Exploitation ----
+
+[[quest]]
+id = "pwn-stack-protections"
+title = "Stack Protections, Measured"
+track = "pwn"
+kind = "drill"
+brief = "On a vulnerable program you compiled, turn the stack canary, DEP and ASLR on and off in every combination and record which of your D-Rank techniques each one stops. Keep the table as a reference."
+skills = ["mitigations", "stack"]
+
+[[quest]]
+id = "pwn-ret2libc"
+title = "Return to libc"
+track = "pwn"
+kind = "quest"
+brief = "In a lab program you built with a stack overflow and non-executable memory, redirect execution to an existing library function to reach a shell in your container. Then rebuild with the mitigations that stop it."
+skills = ["ret2libc", "exploitation"]
+
+[[quest]]
+id = "pwn-rop-chain"
+title = "A ROP Chain"
+track = "pwn"
+kind = "quest"
+brief = "Build a return oriented chain from gadgets in your own vulnerable binary to call a function with controlled arguments. Script the gadget search, then show a shadow stack or CFI build defeating the chain."
+skills = ["rop", "gadgets"]
+
+[[quest]]
+id = "pwn-format-string-write"
+title = "Format String to Write"
+track = "pwn"
+kind = "quest"
+brief = "In a program you wrote with a format string bug, turn it into an arbitrary write and change a variable that controls the program. Fix the bug by passing a fixed format and confirm the write is gone."
+skills = ["format string", "arbitrary write"]
+
+[[quest]]
+id = "pwn-heap-overflow"
+title = "Heap Overflow Basics"
+track = "pwn"
+kind = "quest"
+brief = "Overflow a heap buffer in a lab program to corrupt an adjacent structure and redirect a function pointer. Study the allocator state before and after, then fix the bug and add a sanitizer build to catch it."
+skills = ["heap", "overflow"]
+
+[[quest]]
+id = "pwn-tcache"
+title = "Allocator Metadata"
+track = "pwn"
+kind = "quest"
+brief = "In a lab program, abuse freed chunk metadata in a modern allocator to get a controlled allocation. Read the allocator source for the check you are bypassing, then rebuild with hardening that restores the check."
+skills = ["heap", "allocator"]
+
+[[quest]]
+id = "pwn-uaf-exploit"
+title = "Use After Free to Control"
+track = "pwn"
+kind = "quest"
+brief = "Take a use after free in your own program from crash to control by reclaiming the freed object with data you choose. Fix it by clearing the pointer on free and confirm the reclaim no longer helps."
+skills = ["use after free", "exploitation"]
+
+[[quest]]
+id = "pwn-aslr-leak"
+title = "Defeating ASLR with a Leak"
+track = "pwn"
+kind = "quest"
+brief = "Chain an information leak in a lab binary to defeat ASLR and make a later overflow reliable. Then add the missing bounds check that removes the leak and show the exploit become unreliable again."
+skills = ["aslr", "infoleak"]
+
+[[quest]]
+id = "pwn-automation"
+title = "Exploit Automation"
+track = "pwn"
+kind = "drill"
+brief = "Rewrite one of your working exploits as a clean pwntools script with a local and a remote mode against your own lab service, so it is repeatable and readable. Add it to the bug's regression notes."
+skills = ["pwntools", "automation"]
+
+[[quest]]
+id = "pwn-shellcode"
+title = "Writing Shellcode"
+track = "pwn"
+kind = "drill"
+brief = "Write position independent shellcode for your own test harness that runs a chosen local command, with no null bytes. Understand every instruction, then note why DEP makes injected code far less useful in practice."
+skills = ["shellcode", "assembly"]
+
+[[quest]]
+id = "pwn-mitigation-writeup"
+title = "A Mitigation Writeup"
+track = "pwn"
+kind = "quest"
+brief = "For every exploit you built this rank, write the one mitigation that would have stopped it earliest in the chain, with the evidence from your own tests. Turn it into a short defender's checklist."
+skills = ["mitigations", "writeup"]
+
+[[quest]]
+id = "pwn-ctf-pwn-set"
+title = "A Pwn Challenge Set"
+track = "pwn"
+kind = "dungeon"
+brief = "Clear a graded set of public binary exploitation challenges in your lab, keeping a writeup per challenge and the pwntools script that solves it. Group them by the bug class so the set becomes a reference."
+skills = ["ctf", "practice"]
+
+# ---- Malware Analysis ----
+
+[[quest]]
+id = "mal-lab-setup"
+title = "An Isolated Analysis Lab"
+track = "mal"
+kind = "drill"
+brief = "Build an analysis VM with no route to anything you care about, snapshots, a fake network service, and a clear teardown routine. Write the one page rule that no live sample ever touches a real network."
+skills = ["sandbox", "isolation"]
+
+[[quest]]
+id = "mal-static-triage"
+title = "Static Triage of a Sample"
+track = "mal"
+kind = "drill"
+brief = "On a sample you built to behave like malware, gather hashes, imports, strings, sections and signatures without running it, and write a one paragraph hypothesis of what it does before any execution."
+skills = ["static analysis", "triage"]
+
+[[quest]]
+id = "mal-dynamic-behavior"
+title = "Watching It Run"
+track = "mal"
+kind = "quest"
+brief = "Detonate your own test sample in the isolated lab while recording process, file, registry and network activity. Produce a behavior report and compare it with your static hypothesis."
+skills = ["dynamic analysis", "behavior"]
+
+[[quest]]
+id = "mal-fake-network"
+title = "A Fake Internet"
+track = "mal"
+kind = "drill"
+brief = "Point your analysis VM at a simulated network service that answers DNS and HTTP, so a sample you wrote reveals its callback behavior without ever reaching the real internet. Capture and read the attempted traffic."
+skills = ["inetsim", "network"]
+
+[[quest]]
+id = "mal-unpacking"
+title = "Unpacking in the Lab"
+track = "mal"
+kind = "quest"
+brief = "Pack a benign test program you wrote, then unpack it in the lab by finding the point where the real code is in memory and dumping it. Confirm the dump reproduces the original behavior."
+skills = ["unpacking", "memory"]
+
+[[quest]]
+id = "mal-config-extraction"
+title = "Extracting Configuration"
+track = "mal"
+kind = "quest"
+brief = "Write a sample with an encrypted configuration block (its callback address and key), then write a static extractor that pulls and decrypts the config without running it. Validate against the known values."
+skills = ["config extraction", "scripting"]
+
+[[quest]]
+id = "mal-yara-authoring"
+title = "Writing Good YARA Rules"
+track = "mal"
+kind = "quest"
+brief = "Write YARA rules for a family of three related test samples you built, tuned to catch all three and none of your clean files. Measure false positives against a folder of normal binaries."
+skills = ["yara", "signatures"]
+
+[[quest]]
+id = "mal-persistence-catalog"
+title = "A Persistence Catalog"
+track = "mal"
+kind = "drill"
+brief = "Implement five persistence techniques in test programs on your lab machines (service, scheduled task, run key, startup folder, WMI), then write the exact artifact each one leaves for a defender to find."
+skills = ["persistence", "artifacts"]
+
+[[quest]]
+id = "mal-document-maldoc"
+title = "Analyzing a Malicious Document"
+track = "mal"
+kind = "quest"
+brief = "Build a document with an embedded macro that drops a benign payload in your lab, then analyze it the way a responder would: extract the macro, follow the logic, and record the indicators without enabling it on a real machine."
+skills = ["maldoc", "macros"]
+
+[[quest]]
+id = "mal-script-deobfuscation"
+title = "Deobfuscating a Script"
+track = "mal"
+kind = "quest"
+brief = "Write a heavily obfuscated PowerShell or JavaScript loader for a benign action, then deobfuscate a copy of it step by step back to readable code, and script the layers of decoding so it is repeatable."
+skills = ["deobfuscation", "scripting"]
+
+[[quest]]
+id = "mal-sandbox-evasion"
+title = "Sandbox Evasion, Both Sides"
+track = "mal"
+kind = "quest"
+brief = "Add three environment checks to a test sample that make it stay quiet in an obvious sandbox, then harden your analysis lab so those checks pass and the sample runs. Document the arms race you just played."
+skills = ["evasion", "analysis"]
+
+[[quest]]
+id = "mal-report-and-iocs"
+title = "A Malware Report"
+track = "mal"
+kind = "quest"
+brief = "Write a full analysis report for one of your test samples with a summary, capabilities, indicators and detection guidance, then hand the indicators to the Watchtower and confirm they would catch a rerun."
+skills = ["reporting", "iocs"]
+
+[[quest]]
+id = "mal-family-study"
+title = "A Family Study"
+track = "mal"
+kind = "dungeon"
+brief = "Build a small lab family of related samples that share code, then analyze them as a set: what is shared, what changed, and a single rule set that covers the family. Present it as a threat profile."
+skills = ["families", "analysis"]
+
+# ---- Detection Engineering and SOC ----
+
+[[quest]]
+id = "detect-pipeline-as-code"
+title = "The Watchtower as Code"
+track = "detect"
+kind = "quest"
+brief = "Rebuild the Watchtower ingest, parsing and routing as versioned configuration in a repo, so a change is reviewed and can be rolled back. Deploy a change through the pipeline and then revert it cleanly."
+skills = ["siem", "infrastructure as code"]
+
+[[quest]]
+id = "detect-data-model"
+title = "A Common Data Model"
+track = "detect"
+kind = "drill"
+brief = "Map every log source in the Range to a shared field schema so a search for a username or host works the same across sources. Prove it with one query that spans three sources."
+skills = ["data model", "normalization"]
+
+[[quest]]
+id = "detect-mitre-coverage"
+title = "Mapping Coverage to ATT&CK"
+track = "detect"
+kind = "quest"
+brief = "Map your current detections onto the ATT&CK matrix, find the techniques you ran at earlier ranks but cannot see, and write one new detection to close the biggest gap. Show the coverage map before and after."
+skills = ["att&ck", "coverage"]
+
+[[quest]]
+id = "detect-sigma-pipeline"
+title = "Sigma to Your SIEM"
+track = "detect"
+kind = "drill"
+brief = "Write detections once as Sigma rules and convert them to your SIEM's query language in CI, so the rule source stays portable. Test the converted rule against a saved event that should match."
+skills = ["sigma", "pipeline"]
+
+[[quest]]
+id = "detect-process-ancestry"
+title = "Process Ancestry Detections"
+track = "detect"
+kind = "quest"
+brief = "Write detections based on parent and child process relationships for the suspicious chains you produced in the lab (an office app spawning a shell, a service spawning a script). Trigger each once and confirm the alert."
+skills = ["edr", "process tree"]
+
+[[quest]]
+id = "detect-command-line"
+title = "Command Line Detections"
+track = "detect"
+kind = "drill"
+brief = "Enable command line logging on your lab hosts and write detections for the encoded and living off the land command patterns you used earlier. Measure the noise each rule produces over a normal day."
+skills = ["logging", "detection"]
+
+[[quest]]
+id = "detect-threat-hunt"
+title = "A Structured Threat Hunt"
+track = "detect"
+kind = "quest"
+brief = "Run a hypothesis driven hunt in the Range (for example, unusual outbound beaconing), document the data you pulled and what you ruled out, and turn the result into either a detection or a tuning note."
+skills = ["threat hunting", "method"]
+
+[[quest]]
+id = "detect-enrichment"
+title = "Alert Enrichment"
+track = "detect"
+kind = "drill"
+brief = "Enrich Watchtower alerts automatically with asset owner, geolocation and reputation so a triager sees context, not just a raw event. Measure how much faster a test alert is to judge with enrichment on."
+skills = ["enrichment", "soc"]
+
+[[quest]]
+id = "detect-tuning-metrics"
+title = "Tuning by the Numbers"
+track = "detect"
+kind = "quest"
+brief = "Instrument your detections with true and false positive counts, then tune the three noisiest rules and show the alert volume drop without losing the real test detections. Keep the metrics on a dashboard."
+skills = ["tuning", "metrics"]
+
+[[quest]]
+id = "detect-ueba-baseline"
+title = "Baselines and Anomalies"
+track = "detect"
+kind = "quest"
+brief = "Build a baseline of normal logon times and hosts per user in your lab, then alert on a clear deviation you stage. Write down why a baseline alert needs a human to judge it rather than auto action."
+skills = ["baseline", "anomaly"]
+
+[[quest]]
+id = "detect-deception"
+title = "Deception as Detection"
+track = "detect"
+kind = "drill"
+brief = "Plant a honey account and a honey file in the Range that no legitimate user should ever touch, and alert on any access. Touch each once and confirm the alert fires with a clear, high confidence signal."
+skills = ["deception", "honeytokens"]
+
+[[quest]]
+id = "detect-soar-playbook"
+title = "An Automated Playbook"
+track = "detect"
+kind = "quest"
+brief = "Automate the triage of one alert type end to end (gather context, check the asset, open a case, notify), with a human approval before any containment. Run it against a staged alert and review what it did."
+skills = ["soar", "automation"]
+
+[[quest]]
+id = "detect-purple-exercise"
+title = "A Detection Validation Exercise"
+track = "detect"
+kind = "quest"
+brief = "Run a batch of atomic tests mapped to ATT&CK against the Range, record which fired a detection and which did not, and write a new rule for one visible gap. Rerun the test to confirm the gap is closed."
+skills = ["validation", "atomic tests"]
+
+[[quest]]
+id = "detect-case-study"
+title = "A Detection Program Review"
+track = "detect"
+kind = "dungeon"
+brief = "Review the whole Watchtower as a program: coverage, noise, response time and runbook quality. Produce a prioritized improvement plan and implement the top item, measuring the before and after."
+skills = ["program", "review"]
+
+# ---- Forensics and Incident Response ----
+
+[[quest]]
+id = "dfir-triage-collection"
+title = "Fast Triage Collection"
+track = "dfir"
+kind = "drill"
+brief = "Build a triage collector that grabs the volatile and high value artifacts from a lab host in order of volatility, with hashing and a log of every action. Time it against a live Range machine."
+skills = ["triage", "collection"]
+
+[[quest]]
+id = "dfir-memory-deep"
+title = "Memory Forensics in Depth"
+track = "dfir"
+kind = "quest"
+brief = "From a memory image of a lab host where you ran a known test tool, recover the processes, network connections and injected code, and reconstruct what ran. Check your findings against what you actually did."
+skills = ["memory", "volatility"]
+
+[[quest]]
+id = "dfir-timeline-engine"
+title = "A Super Timeline, Explained"
+track = "dfir"
+kind = "quest"
+brief = "Build a super timeline from a lab disk image, then reduce it to the handful of events that tell the story of the staged intrusion. Write the narrative that the timeline supports, citing each event."
+skills = ["timeline", "analysis"]
+
+[[quest]]
+id = "dfir-windows-artifacts"
+title = "Windows Execution Artifacts"
+track = "dfir"
+kind = "drill"
+brief = "On a lab Windows host, run a benign program and then recover the evidence it ran from prefetch, shimcache, amcache and the registry. Note which artifact survives a reboot and which does not."
+skills = ["windows", "artifacts"]
+
+[[quest]]
+id = "dfir-linux-artifacts"
+title = "Linux Intrusion Artifacts"
+track = "dfir"
+kind = "drill"
+brief = "On a lab Linux host, stage a simple intrusion you control, then find it from logs, shell history, cron, systemd units and file timestamps. Record which artifacts an attacker could have cleaned."
+skills = ["linux", "artifacts"]
+
+[[quest]]
+id = "dfir-browser-and-email"
+title = "Browser and Email Forensics"
+track = "dfir"
+kind = "quest"
+brief = "Recover the history of a staged phishing click on a lab machine from browser and email artifacts, and build the sequence from the lure to the download. Present it as a mini timeline."
+skills = ["browser", "email"]
+
+[[quest]]
+id = "dfir-log2timeline"
+title = "Automating the Timeline"
+track = "dfir"
+kind = "drill"
+brief = "Use a timeline framework to parse a lab image, then write a filter that keeps only the artifact types relevant to your case. Compare the filtered timeline with the raw one for signal."
+skills = ["plaso", "automation"]
+
+[[quest]]
+id = "dfir-network-forensics"
+title = "Network Forensics of a Case"
+track = "dfir"
+kind = "quest"
+brief = "Given the pcap and flow records from a staged Range incident, reconstruct the sessions, extract the transferred files, and tie the network view to the host artifacts. Note where the two views agree and differ."
+skills = ["network", "pcap"]
+
+[[quest]]
+id = "dfir-cloud-logs"
+title = "Cloud Incident Logs"
+track = "dfir"
+kind = "quest"
+brief = "In your cloud sandbox, stage a benign unauthorized action, then reconstruct it from the audit logs: who, what, from where and when. Write down which log you wish had been on beforehand."
+skills = ["cloud", "audit logs"]
+
+[[quest]]
+id = "dfir-ir-runbook"
+title = "Incident Response Runbooks"
+track = "dfir"
+kind = "drill"
+brief = "Write runbooks for three incident types (phishing, a compromised host, leaked credentials) with roles, steps and decision points. Dry run the phishing one against a staged case and refine it."
+skills = ["runbook", "process"]
+
+[[quest]]
+id = "dfir-containment-lab"
+title = "Containment Without Destroying Evidence"
+track = "dfir"
+kind = "quest"
+brief = "Practice isolating a lab host from the network while preserving memory and disk for analysis, then decide in writing when pulling the plug is right and when it destroys what you need. Test both on snapshots."
+skills = ["containment", "evidence"]
+
+[[quest]]
+id = "dfir-full-case"
+title = "A Full Investigation"
+track = "dfir"
+kind = "dungeon"
+brief = "Run a complete investigation of a multi host staged intrusion in the Range from first alert to final report, with a timeline, root cause, scope, and recommendations. Write it for a non technical reader and a technical appendix."
+skills = ["investigation", "reporting"]
+
+[[quest]]
+id = "dfir-public-image-case"
+title = "A Public Image Case"
+track = "dfir"
+kind = "quest"
+brief = "Work a published forensic challenge image end to end and compare your findings to the official solution, noting every artifact you missed and why. Fold the lesson into your Casebook method."
+skills = ["practice", "forensics"]
+
+# ---- Cloud and Container Security ----
+
+[[quest]]
+id = "cloud-iam-privesc"
+title = "IAM Privilege Escalation"
+track = "cloud"
+kind = "quest"
+brief = "In your cloud sandbox, create an over permissive role, show how it can be escalated to higher privilege through a chain of allowed actions, then rewrite the policy to least privilege and confirm the chain breaks."
+skills = ["iam", "privesc"]
+
+[[quest]]
+id = "cloud-policy-as-code"
+title = "Guardrails as Code"
+track = "cloud"
+kind = "quest"
+brief = "Write organization policies that prevent public storage buckets and open security groups in your sandbox, and prove each one blocks a deliberate attempt. Keep the policies in version control with tests."
+skills = ["policy", "guardrails"]
+
+[[quest]]
+id = "cloud-key-exposure"
+title = "Leaked Keys, Lived Through"
+track = "cloud"
+kind = "drill"
+brief = "Stage a leaked access key in your sandbox, detect the anomalous use from the audit log, and run the full rotation and revocation. Write the timeline of detection to containment."
+skills = ["credentials", "response"]
+
+[[quest]]
+id = "cloud-s3-attack-defend"
+title = "Storage, Attacked and Hardened"
+track = "cloud"
+kind = "drill"
+brief = "Make a sandbox bucket exposed in the three common ways, enumerate it as an outsider, then lock it down with block public access, policies and logging. Confirm the outside view is now empty."
+skills = ["storage", "exposure"]
+
+[[quest]]
+id = "cloud-serverless-security"
+title = "Serverless Security"
+track = "cloud"
+kind = "quest"
+brief = "Deploy a small serverless function with an injection flaw and an over broad role in your sandbox, exploit it to reach something it should not, then fix the input handling and the role. Retest both."
+skills = ["serverless", "iam"]
+
+[[quest]]
+id = "cloud-k8s-rbac-deep"
+title = "Kubernetes RBAC in Depth"
+track = "cloud"
+kind = "quest"
+brief = "In your local cluster, create a service account whose RBAC can be escalated to cluster admin through a permitted verb, demonstrate it, then tighten the roles and confirm the escalation path is gone."
+skills = ["kubernetes", "rbac"]
+
+[[quest]]
+id = "cloud-container-escape"
+title = "Container Escape in the Lab"
+track = "cloud"
+kind = "quest"
+brief = "Run a deliberately misconfigured container (privileged, host mounts) in your lab and escape to the host, then fix the configuration and confirm the escape fails. Add an admission rule that forbids the misconfiguration."
+skills = ["containers", "escape"]
+
+[[quest]]
+id = "cloud-network-policy"
+title = "Cluster Network Policy"
+track = "cloud"
+kind = "drill"
+brief = "Default deny pod to pod traffic in your local cluster and then allow only the paths your app needs. Confirm a test pod cannot reach a service it was not granted, and that the app still works."
+skills = ["kubernetes", "network policy"]
+
+[[quest]]
+id = "cloud-iac-scanning"
+title = "Scanning Infrastructure Code"
+track = "cloud"
+kind = "drill"
+brief = "Run a policy scanner over your Terraform in CI so a misconfiguration fails the plan before it is applied. Add a custom rule for a mistake the built in rules miss and prove it catches a planted case."
+skills = ["terraform", "scanning"]
+
+[[quest]]
+id = "cloud-detection"
+title = "Cloud Detections"
+track = "cloud"
+kind = "quest"
+brief = "Write detections over your sandbox audit logs for the attacks you ran this rank (role escalation, key misuse, public exposure), then re-run one attack and confirm it surfaces in the Watchtower."
+skills = ["detection", "cloud"]
+
+[[quest]]
+id = "cloud-landing-zone-mini"
+title = "A Minimal Landing Zone"
+track = "cloud"
+kind = "quest"
+brief = "Build a small secure baseline account structure in your sandbox with logging, guardrails and separated environments, all from code. Deploy a sample app into it and confirm the controls apply automatically."
+skills = ["landing zone", "baseline"]
+
+[[quest]]
+id = "cloud-assessment"
+title = "A Cloud Security Assessment"
+track = "cloud"
+kind = "dungeon"
+brief = "Assess your sandbox account against a cloud benchmark, rank the findings by risk, fix the top ones from code, and rescan to show them closed. Write it up with evidence for each fix."
+skills = ["assessment", "benchmark"]
+
+# ---- Threat Modeling, Risk and GRC ----
+
+[[quest]]
+id = "grc-threat-model-deep"
+title = "A Full Threat Model"
+track = "grc"
+kind = "quest"
+brief = "Threat model the whole Ledger 2 system with a data flow diagram, trust boundaries, and a ranked list of threats with the control for each. Trace three threats to the exact code or config that addresses them."
+skills = ["threat modeling", "stride"]
+
+[[quest]]
+id = "grc-attack-trees"
+title = "Attack Trees"
+track = "grc"
+kind = "drill"
+brief = "Build an attack tree for one high value goal against the Range (reach domain admin), with the cheapest path highlighted. Map each leaf to a detection or control you already have or need."
+skills = ["attack trees", "analysis"]
+
+[[quest]]
+id = "grc-risk-quantification"
+title = "Putting Numbers on Risk"
+track = "grc"
+kind = "quest"
+brief = "Take five risks from your register and estimate loss magnitude and frequency ranges for each, then rank them by expected loss. Write where your numbers are weak so the ranking is honest."
+skills = ["risk", "quantification"]
+
+[[quest]]
+id = "grc-control-mapping"
+title = "Mapping Controls to a Framework"
+track = "grc"
+kind = "drill"
+brief = "Map the controls you have built across the Range to a framework such as the CIS Controls or NIST CSF, and mark each as implemented, partial or missing with evidence. Pick one gap to close next."
+skills = ["frameworks", "mapping"]
+
+[[quest]]
+id = "grc-policy-set"
+title = "A Small Policy Set"
+track = "grc"
+kind = "quest"
+brief = "Write a coherent set of short policies for your lab organization (access, logging, incident response, acceptable use) that reference each other and match what you actually enforce. Review them for contradictions."
+skills = ["policy", "governance"]
+
+[[quest]]
+id = "grc-vuln-management-program"
+title = "A Vulnerability Management Program"
+track = "grc"
+kind = "quest"
+brief = "Define how vulnerabilities are found, rated, assigned and tracked to closure across the Range, with service level targets by severity. Run it for a cycle using your tracker tool and report the metrics."
+skills = ["vulnerability management", "process"]
+
+[[quest]]
+id = "grc-third-party-risk"
+title = "Third Party Risk"
+track = "grc"
+kind = "drill"
+brief = "Assess a sample vendor with a questionnaire and evidence review, rate the risk of integrating them, and write the conditions you would require. Base it on a real open source dependency you rely on."
+skills = ["third party", "assessment"]
+
+[[quest]]
+id = "grc-privacy-dpia"
+title = "A Privacy Impact Assessment"
+track = "grc"
+kind = "quest"
+brief = "Run a privacy impact assessment on the Ledger's data: what is collected, why, how long it is kept, and the risks to the person. Propose minimization changes and apply one to the app."
+skills = ["privacy", "dpia"]
+
+[[quest]]
+id = "grc-tabletop"
+title = "A Tabletop Exercise"
+track = "grc"
+kind = "drill"
+brief = "Run a tabletop for a ransomware scenario against your lab organization with roles and injects, capture where the plan broke down, and turn the findings into concrete improvements. Schedule the retest."
+skills = ["tabletop", "exercise"]
+
+[[quest]]
+id = "grc-metrics-dashboard"
+title = "A Security Metrics Dashboard"
+track = "grc"
+kind = "quest"
+brief = "Choose a handful of metrics that reflect real security posture across the Range (coverage, patch latency, mean time to detect) and build a dashboard. Write why each metric resists being gamed, or admit it cannot."
+skills = ["metrics", "reporting"]
+
+[[quest]]
+id = "grc-audit-readiness"
+title = "Audit Readiness"
+track = "grc"
+kind = "quest"
+brief = "Pick a control set and gather the evidence that would satisfy an auditor for ten controls across the Range, noting the gaps honestly. Produce an evidence index that maps control to proof."
+skills = ["audit", "evidence"]
+
+[[quest]]
+id = "grc-program-review"
+title = "A Security Program on One Page"
+track = "grc"
+kind = "dungeon"
+brief = "Pull your threat models, risk register, policies and metrics into a one page program summary with the current posture and a ranked roadmap of improvements. Defend the top three priorities with evidence."
+skills = ["program", "strategy"]
+
+# ---- Hardware, Embedded and OT ----
+
+[[quest]]
+id = "hw-uart-root"
+title = "A Serial Console You Own"
+track = "hw"
+kind = "quest"
+brief = "Find and connect to the serial console on a device you own, reach whatever interface it exposes, then write up what an exposed console means for the device and how a vendor should lock it down."
+skills = ["uart", "hardware"]
+
+[[quest]]
+id = "hw-spi-dump"
+title = "Dumping a Flash Chip"
+track = "hw"
+kind = "quest"
+brief = "Read the firmware off the SPI flash of a device you own with a programmer, verify the dump, and locate the filesystem inside it. Record the risk that an unencrypted flash chip poses."
+skills = ["spi", "firmware"]
+
+[[quest]]
+id = "hw-firmware-analysis"
+title = "Analyzing Extracted Firmware"
+track = "hw"
+kind = "quest"
+brief = "Unpack a firmware image from your own device, find hardcoded secrets, default credentials and the update mechanism, and write the fixes you would send the vendor. Confirm each finding in the extracted files."
+skills = ["firmware", "analysis"]
+
+[[quest]]
+id = "hw-jtag-debug"
+title = "Debugging Over JTAG"
+track = "hw"
+kind = "drill"
+brief = "Connect a debug probe to a development board you own over JTAG or SWD, halt the core, and read memory and registers. Note what debug access left enabled means for a shipped product."
+skills = ["jtag", "debugging"]
+
+[[quest]]
+id = "hw-secure-boot-embedded"
+title = "Embedded Secure Boot"
+track = "hw"
+kind = "quest"
+brief = "Implement a signed firmware update and a verified boot chain on a development board you own, then show that an unsigned image is refused. Document the key handling that makes it meaningful."
+skills = ["secure boot", "signing"]
+
+[[quest]]
+id = "hw-ble-lab"
+title = "Bluetooth Low Energy, Your Device"
+track = "hw"
+kind = "quest"
+brief = "Sniff and enumerate the BLE services of a device you own, find an unauthenticated characteristic that changes state, then redesign the pairing and authorization so the same action is refused."
+skills = ["ble", "wireless"]
+
+[[quest]]
+id = "hw-rf-replay"
+title = "An RF Replay, Legally"
+track = "hw"
+kind = "quest"
+brief = "With a device you own and the right to transmit, capture a simple control signal and understand its structure, then explain why a rolling code defeats a naive replay. Keep all testing inside your own setup and rules."
+skills = ["rf", "replay"]
+
+[[quest]]
+id = "hw-side-channel-intro"
+title = "A Power Side Channel"
+track = "hw"
+kind = "quest"
+brief = "On a microcontroller you own running a toy secret comparison, measure power traces and show the timing difference between a right and wrong byte. Fix it with a constant time comparison and show the signal flatten."
+skills = ["side channel", "power analysis"]
+
+[[quest]]
+id = "hw-ot-protocols"
+title = "Industrial Protocols in a Lab"
+track = "hw"
+kind = "quest"
+brief = "Stand up a simulated Modbus or similar OT device in software, read and write registers over the protocol, and write up why these protocols assume a trusted network and what that means for defense."
+skills = ["ot", "modbus"]
+
+[[quest]]
+id = "hw-ot-segmentation"
+title = "Segmenting an OT Lab"
+track = "hw"
+kind = "quest"
+brief = "Build a small lab with a simulated OT segment and an IT segment, enforce a one way or tightly filtered boundary between them, and confirm that IT side traffic cannot reach the OT device directly."
+skills = ["ot", "segmentation"]
+
+[[quest]]
+id = "hw-device-assessment"
+title = "An IoT Device Assessment"
+track = "hw"
+kind = "dungeon"
+brief = "Assess a cheap IoT device you own across hardware, firmware, network and app, writing each finding with its fix and rating. Where you can, apply a fix (new credentials, disabled debug) and retest."
+skills = ["iot", "assessment"]
+
+# ---- Adversary Emulation and Purple Teaming ----
+
+[[quest]]
+id = "red-rules-of-engagement"
+title = "Rules of Engagement"
+track = "red"
+kind = "drill"
+brief = "Write the rules of engagement for emulation on your own Range: scope, timing, safe words, what is out of bounds, and how findings are handled. This document gates every red quest that follows."
+skills = ["planning", "scope"]
+
+[[quest]]
+id = "red-c2-in-lab"
+title = "A Command and Control Lab"
+track = "red"
+kind = "quest"
+brief = "Stand up an open source command and control framework entirely inside the Range, with a single agent on one lab host under your control, so later quests have a safe harness. Keep it isolated from any real network."
+skills = ["c2", "lab"]
+
+[[quest]]
+id = "red-initial-access-sim"
+title = "Emulating Initial Access"
+track = "red"
+kind = "quest"
+brief = "Emulate a phishing to execution chain against a lab user you control, from a benign lure to an agent check in, then have the Watchtower catch each step. Fix the earliest gap in detection you find."
+skills = ["initial access", "emulation"]
+
+[[quest]]
+id = "red-discovery-mapping"
+title = "Discovery, Watched"
+track = "red"
+kind = "drill"
+brief = "From a foothold on the Range, run host and domain discovery while the blue side records what it sees. Compare your actions to their alerts and note the quiet steps that produced no signal."
+skills = ["discovery", "att&ck"]
+
+[[quest]]
+id = "red-credential-flows"
+title = "Credential Access, Emulated"
+track = "red"
+kind = "quest"
+brief = "Emulate the credential access techniques you learned in the IAM track against the lab domain, then work with the detection side to ensure each one raises an alert. Close the gaps that stay silent."
+skills = ["credential access", "purple"]
+
+[[quest]]
+id = "red-lateral-movement"
+title = "Lateral Movement in the Range"
+track = "red"
+kind = "quest"
+brief = "Move between lab hosts with the common remote execution methods, map the path, then build detections for each method and confirm a repeat of the move is caught. Record which method was quietest and why."
+skills = ["lateral movement", "detection"]
+
+[[quest]]
+id = "red-persistence-emulation"
+title = "Persistence, Both Sides"
+track = "red"
+kind = "quest"
+brief = "Install several persistence mechanisms on lab hosts, then hunt for each from the defender's chair and write a detection for the ones that were hard to find. Remove all of them when the exercise ends."
+skills = ["persistence", "hunting"]
+
+[[quest]]
+id = "red-exfil-simulation"
+title = "Simulated Exfiltration"
+track = "red"
+kind = "quest"
+brief = "Move a marked dummy file out of the Range over an unusual channel to a collector you control inside the lab, then build the detection that would have caught it. Confirm the detection fires on a rerun."
+skills = ["exfiltration", "detection"]
+
+[[quest]]
+id = "red-attack-mapping"
+title = "Mapping a Chain to ATT&CK"
+track = "red"
+kind = "drill"
+brief = "Take one full lab attack chain and map every step to ATT&CK techniques, with the evidence and the detection status for each. Turn the map into a heat map of your Range's coverage."
+skills = ["att&ck", "mapping"]
+
+[[quest]]
+id = "red-emulation-plan"
+title = "An Adversary Emulation Plan"
+track = "red"
+kind = "quest"
+brief = "Pick a documented threat actor's known techniques and write an emulation plan that reproduces their behavior at a high level against your Range, within your rules. Execute one phase and record the results."
+skills = ["emulation", "planning"]
+
+[[quest]]
+id = "red-purple-report"
+title = "A Purple Team Report"
+track = "red"
+kind = "quest"
+brief = "After an emulation run, write the joint report: what was attempted, what was detected, the gaps, and the fixes shipped. Rerun the attempts after the fixes and show the improved detection rate."
+skills = ["purple team", "reporting"]
+
+[[quest]]
+id = "red-full-emulation"
+title = "A Full Emulation Exercise"
+track = "red"
+kind = "dungeon"
+brief = "Run a multi stage emulation against the Range from initial access to objective, with the blue side defending live, then debrief with a timeline that pairs each attacker action to the defender's view. Fix the top three gaps."
+skills = ["emulation", "purple team"]
+# ---- Supplement: AI and ML security, email, OSINT, mobile, intel, smart contracts ----
+
+[[quest]]
+id = "c-ml-adversarial-example"
+title = "An Adversarial Example"
+track = "tool"
+kind = "quest"
+brief = "Train a small image classifier of your own, then craft an input that is almost unchanged to a human but misclassified by the model. Measure how large the change must be, and try one defense such as input preprocessing."
+skills = ["adversarial ml", "models"]
+
+[[quest]]
+id = "c-ml-pickle-risk"
+title = "Untrusted Model Files"
+track = "tool"
+kind = "drill"
+brief = "Show how a model saved in a format that executes code on load can run a command when you load it in a lab environment, then switch to a safe serialization format and confirm the code no longer runs."
+skills = ["ml supply chain", "deserialization"]
+
+[[quest]]
+id = "c-ml-pipeline-threat-model"
+title = "Threat Modeling an ML Pipeline"
+track = "appsec"
+kind = "quest"
+brief = "Threat model a small training and serving pipeline you build: data poisoning, model theft, and unsafe model loading. Write the controls for each and implement the most important one."
+skills = ["ml security", "threat modeling"]
+
+[[quest]]
+id = "c-ml-data-poisoning"
+title = "Data Poisoning, Observed"
+track = "appsec"
+kind = "quest"
+brief = "Poison a small fraction of the training data for a model you own so it misbehaves on a trigger, measure the effect, then add data validation and provenance checks that catch the poisoned batch."
+skills = ["ml security", "data integrity"]
+
+[[quest]]
+id = "c-llm-prompt-injection"
+title = "Prompt Injection in Your Own App"
+track = "web"
+kind = "quest"
+brief = "Add a small language model backed feature to the Ledger that reads user supplied text, then show how injected instructions in that text can redirect it or leak data. Mitigate with input and output handling and least privilege, and keep the attack as a test."
+skills = ["llm security", "injection"]
+
+[[quest]]
+id = "c-llm-tool-use-guardrails"
+title = "Guardrails on Model Tool Use"
+track = "web"
+kind = "quest"
+brief = "Give the Ledger's model feature the ability to call one internal action, then show how an injection could abuse it and constrain it with allowlists, confirmation and scoped permissions. Prove the abuse now fails."
+skills = ["llm security", "authorization"]
+
+[[quest]]
+id = "c-ml-endpoint-abuse-detect"
+title = "Detecting Model Endpoint Abuse"
+track = "detect"
+kind = "quest"
+brief = "Host a small model endpoint in the lab and build detections for abuse: rapid querying for extraction, and anomalous input patterns. Replay a staged extraction attempt and confirm it alerts."
+skills = ["ml security", "detection"]
+
+[[quest]]
+id = "c-ml-model-triage"
+title = "Inspecting a Model Artifact"
+track = "re"
+kind = "drill"
+brief = "Open a model file you saved in a safe inspector and read its structure, layers and any embedded metadata without loading it as code. Note what an unknown model file could hide."
+skills = ["ml security", "static analysis"]
+
+[[quest]]
+id = "c-email-spf-dkim-dmarc"
+title = "SPF, DKIM and DMARC"
+track = "net"
+kind = "quest"
+brief = "Set up a lab mail domain with SPF, DKIM and DMARC, send a message and read the authentication results, then spoof the domain from another lab host and show the message rejected or quarantined."
+skills = ["email", "authentication"]
+
+[[quest]]
+id = "c-email-headers-read"
+title = "Reading Email Headers"
+track = "net"
+kind = "drill"
+brief = "Walk the full headers of a message in your lab mail setup: the received chain, the authentication results, and the real sending host. Spot the signs of a spoofed message."
+skills = ["email", "headers"]
+
+[[quest]]
+id = "c-email-phishing-detect"
+title = "Detecting Spoofed Mail"
+track = "detect"
+kind = "drill"
+brief = "Write detections over your lab mail logs for authentication failures, lookalike domains and header anomalies. Send a staged spoof and confirm it surfaces as an alert."
+skills = ["email", "detection"]
+
+[[quest]]
+id = "c-osint-recon-pipeline"
+title = "An OSINT Recon Pipeline"
+track = "tool"
+kind = "quest"
+brief = "Build a tool that gathers the public footprint of a domain you own, certificates, subdomains and exposed services, under the scope guard so it only runs against assets you control. Produce a clean recon report."
+skills = ["osint", "recon"]
+
+[[quest]]
+id = "c-osint-exposure-review"
+title = "Your Own Public Exposure"
+track = "tool"
+kind = "drill"
+brief = "Review what is publicly discoverable about a project or domain you own, from leaked secrets in public code to exposed services, and reduce the worst exposure. Record what you closed."
+skills = ["osint", "exposure"]
+
+[[quest]]
+id = "c-red-footprinting"
+title = "Footprinting a Scoped Target"
+track = "red"
+kind = "quest"
+brief = "Run structured open source reconnaissance against your own in scope lab assets, building the target picture an attacker would assemble before touching anything. Keep every source and finding in your engagement notes."
+skills = ["osint", "methodology"]
+
+[[quest]]
+id = "c-web-js-secrets"
+title = "Secrets in Front End Code"
+track = "web"
+kind = "drill"
+brief = "Search the Ledger's front end JavaScript for leaked endpoints, keys and comments that help an attacker, then remove them and move anything sensitive server side. Add a check that fails the build on a leaked secret."
+skills = ["web", "secrets"]
+
+[[quest]]
+id = "c-mobile-app-static"
+title = "Analyzing Your Own Mobile App"
+track = "web"
+kind = "quest"
+brief = "Build a small mobile app, then statically analyze your own build: the manifest and permissions, hardcoded secrets, and insecure storage. Fix each finding and note why mobile exposes these so readily."
+skills = ["mobile", "static analysis"]
+
+[[quest]]
+id = "c-mobile-traffic"
+title = "Mobile App Traffic"
+track = "web"
+kind = "quest"
+brief = "Intercept the network traffic of your own mobile app in a lab, find data sent without protection or with weak device trust, then fix it with TLS and server side checks. Confirm the traffic is now safe."
+skills = ["mobile", "network"]
+
+[[quest]]
+id = "c-mobile-storage"
+title = "Mobile Secure Storage"
+track = "appsec"
+kind = "drill"
+brief = "Store a secret in your own mobile app the wrong way, show it is readable from the device in a lab, then move it to the platform's secure storage and confirm it is no longer trivially accessible."
+skills = ["mobile", "storage"]
+
+[[quest]]
+id = "c-mobile-re-intro"
+title = "Unpacking Your Own App Package"
+track = "re"
+kind = "drill"
+brief = "Take your own mobile app package apart into its resources and code, read the manifest and find the entry points, without yet reversing the logic. Note what a packaged app reveals at a glance."
+skills = ["mobile", "reversing"]
+
+[[quest]]
+id = "c-intel-pyramid-of-pain"
+title = "Indicators and the Pyramid of Pain"
+track = "detect"
+kind = "drill"
+brief = "Classify the indicators from one of your lab cases by how hard each is for an attacker to change, from hashes to behaviors, and decide which are worth detecting on. Write the reasoning."
+skills = ["threat intel", "indicators"]
+
+[[quest]]
+id = "c-intel-pivoting"
+title = "Pivoting on Indicators"
+track = "mal"
+kind = "quest"
+brief = "From the indicators of a benign lab sample, pivot to find related artifacts (shared strings, configuration, infrastructure markers) that tie samples together. Document the pivots as a method."
+skills = ["threat intel", "pivoting"]
+
+[[quest]]
+id = "c-contract-reentrancy"
+title = "A Vulnerable Smart Contract"
+track = "appsec"
+kind = "quest"
+brief = "Deploy a small contract with a reentrancy bug to a local blockchain test network, exploit it to drain funds in your lab, then fix it with the checks effects interactions pattern and a guard. Keep the exploit as a test."
+skills = ["smart contracts", "reentrancy"]
+
+[[quest]]
+id = "c-contract-access-control"
+title = "Smart Contract Access Control"
+track = "web"
+kind = "quest"
+brief = "Build a contract on a local test network with a missing access control on a privileged function, call it as an unauthorized account, then add the owner check and confirm the call is refused."
+skills = ["smart contracts", "authorization"]
+
+[[quest]]
+id = "c-blockchain-primitives"
+title = "Blockchain Primitives"
+track = "crypto"
+kind = "drill"
+brief = "Build a toy chain of blocks linked by hashes with a Merkle tree over the transactions, and show that changing one transaction breaks the chain. Write how signatures establish who sent what."
+skills = ["blockchain", "hashing"]
+
+[[quest]]
+id = "c-dfir-malware-case"
+title = "An Infection Investigation"
+track = "dfir"
+kind = "quest"
+brief = "Stage a benign infection on a lab host, then investigate it as a case: initial access, what ran, persistence and spread, tied to a timeline. Write the report and the detections that would have caught it."
+skills = ["investigation", "malware"]
+
+[[quest]]
+id = "c-dfir-usb-case"
+title = "A Removable Media Case"
+track = "dfir"
+kind = "drill"
+brief = "Stage a lab scenario where a file arrives on removable media and is opened, then reconstruct the sequence from the registry, event logs and file artifacts. Note which artifact proved the device was used."
+skills = ["forensics", "artifacts"]
+
+[[quest]]
+id = "c-grc-privacy-review"
+title = "A Privacy Review of the Ledger"
+track = "grc"
+kind = "quest"
+brief = "Map what personal data the Ledger collects, why, and how long it keeps it, then propose and apply one minimization change. Write the review in the form a privacy reviewer would expect."
+skills = ["privacy", "data"]
+
+[[quest]]
+id = "c-grc-security-awareness"
+title = "A Security Awareness Module"
+track = "grc"
+kind = "drill"
+brief = "Build a short, concrete awareness module for one real risk (phishing or passwords) aimed at non technical users, with a way to measure whether it changed behavior. Test it on a willing person."
+skills = ["awareness", "training"]
+
+[[quest]]
+id = "c-iam-oauth-hardening"
+title = "Hardening the Ledger's OAuth"
+track = "iam"
+kind = "quest"
+brief = "Review the Ledger's OAuth and OIDC configuration against current best practice (exact redirect matching, PKCE, short tokens, audience checks) and fix every gap. Add a test for each hardening."
+skills = ["oauth", "hardening"]
+
+[[quest]]
+id = "c-cloud-cost-anomaly"
+title = "Cost as a Security Signal"
+track = "cloud"
+kind = "drill"
+brief = "Set up a cost anomaly alert in your sandbox, then stage a benign spike (extra compute) and confirm the alert fires. Write why a sudden cost change can be the first sign of abuse."
+skills = ["cloud", "monitoring"]
+
+[[quest]]
+id = "c-cloud-waf"
+title = "A Cloud Web Firewall"
+track = "cloud"
+kind = "quest"
+brief = "Put a managed web firewall in front of the Ledger deployed in your sandbox, tune it to your app, and show it blocking a staged attack while letting normal traffic through. Measure the false positives."
+skills = ["cloud", "waf"]
+
+[[quest]]
+id = "c-hw-rf-survey"
+title = "Surveying the Radio Spectrum"
+track = "hw"
+kind = "drill"
+brief = "With a receive only setup you own, survey the radio activity around you and identify a few signals by band, strictly listening only. Note which of your own devices you can see."
+skills = ["rf", "survey"]
+# ---- Supplement 2: well known topics for completeness ----
+
+[[quest]]
+id = "c-hw-rfid-nfc"
+title = "Your Own Access Cards"
+track = "hw"
+kind = "quest"
+brief = "With a reader you own, read the data on an RFID or NFC card you own, understand its structure, and copy it to a blank you own. Write what this means for access control that trusts a card's number alone."
+skills = ["rfid", "nfc"]
+
+[[quest]]
+id = "c-tool-steganography"
+title = "Hidden in Plain Sight"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that hides data in the low bits of an image and another that detects the change statistically. Hide a marker, then catch it, and note how robust each side is."
+skills = ["steganography", "detection"]
+
+[[quest]]
+id = "c-net-deauth-pmf"
+title = "Wireless Denial and the Fix"
+track = "net"
+kind = "quest"
+brief = "On your own access point, show how an unprotected management frame lets a client be knocked off, then enable protected management frames and confirm the same attack no longer works."
+skills = ["wireless", "802.11"]
+
+[[quest]]
+id = "c-grc-linddun"
+title = "Privacy Threat Modeling"
+track = "grc"
+kind = "drill"
+brief = "Use a privacy focused threat modeling method on the Ledger to find where data is linkable, identifiable or retained too long, and write a control for each. Compare what it surfaces that a security threat model missed."
+skills = ["privacy", "threat modeling"]
+
+[[quest]]
+id = "c-re-shellcode-analysis"
+title = "Analyzing Shellcode"
+track = "re"
+kind = "drill"
+brief = "Take a piece of position independent shellcode you wrote, disassemble it, and work out what it does step by step, including how it finds the functions it calls. Confirm against what you built."
+skills = ["shellcode", "analysis"]
+
+[[quest]]
+id = "c-dfir-memory-strings"
+title = "Secrets Left in Memory"
+track = "dfir"
+kind = "drill"
+brief = "From a memory image of a lab host, carve strings and structures to recover a secret that a program held in memory, such as a passphrase you typed. Note how long such data lingers."
+skills = ["memory", "forensics"]
+
+[[quest]]
+id = "c-web-xxe-to-ssrf"
+title = "Chaining XML to the Network"
+track = "web"
+kind = "quest"
+brief = "In the vulnerable Ledger, chain an XML parsing flaw into a request to an internal lab service, then fix it by disabling external entities and restricting the parser. Keep both the attack and the fix as tests."
+skills = ["xxe", "ssrf"]
+
+[[quest]]
+id = "c-detect-living-off-land"
+title = "Detecting Living Off the Land"
+track = "detect"
+kind = "quest"
+brief = "Build detections for abuse of built in system tools (the ones you used in the red track), focused on unusual arguments and parent and child pairs rather than the tool itself. Replay the abuse and confirm the alert."
+skills = ["detection", "lolbins"]
+
+[[quest]]
+id = "c-found-immutable-infra"
+title = "Immutable Infrastructure"
+track = "found"
+kind = "quest"
+brief = "Rebuild one Range service as immutable: no in place changes, every update a fresh deploy from an image, and the running host read only where it can be. Show that a change made by hand is wiped on the next deploy."
+skills = ["immutable", "infrastructure"]
+
+[[quest]]
+id = "c-cloud-image-supply-chain"
+title = "The Container Image Supply Chain"
+track = "cloud"
+kind = "quest"
+brief = "Build a minimal, scanned and signed base image for the Ledger, pin it by digest, and show the deploy refusing an unsigned or unscanned image. Measure the attack surface you removed versus a fat base image."
+skills = ["containers", "supply chain"]
+
+[[quest]]
+id = "c-pwn-rop-intro"
+title = "Reusing Code with ROP"
+track = "pwn"
+kind = "quest"
+brief = "In a lab binary with a non executable stack, chain two or three existing gadgets to call a function of your choice, as a first taste of return oriented programming. Then show a mitigation that breaks the chain."
+skills = ["rop", "exploitation"]
+
+[[quest]]
+id = "c-iam-service-accounts"
+title = "Taming Service Accounts"
+track = "iam"
+kind = "drill"
+brief = "Inventory the service accounts in your lab domain, find the over privileged and stale ones, and apply managed passwords and least privilege. Confirm a cracked service password is now long and rotated."
+skills = ["service accounts", "hygiene"]
+
+[[quest]]
+id = "c-crypto-password-cracking-depth"
+title = "How Passwords Fall"
+track = "crypto"
+kind = "quest"
+brief = "Against hashes you generated yourself, compare dictionary, rule based and mask attacks and measure how algorithm choice and password length change the time to crack. Write the guidance that follows."
+skills = ["password cracking", "hashing"]
+
+[[quest]]
+id = "c-appsec-fuzz-harness"
+title = "A Fuzzing Harness for Your Code"
+track = "appsec"
+kind = "quest"
+brief = "Write a fuzzing harness for one untrusted input path in the Ledger and run it long enough to find a crash or confirm resilience. Fix any crash and add the input to the test corpus."
+skills = ["fuzzing", "harness"]
+
+# ---- Boss ----
+
+[[quest]]
+id = "c-boss-red-and-blue"
+title = "BOSS: Red and Blue"
+track = "red"
+kind = "boss"
+brief = "Plan and run a full engagement against your own Range with written scope: reach a lab objective through a chain you build with your own tools, while the Watchtower detects each step. Then switch chairs, investigate your own intrusion from the evidence, ship fixes with regression tests, and prove every step is now both prevented or detected and documented in a report."
+skills = ["everything from C-Rank"]

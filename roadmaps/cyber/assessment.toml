@@ -1,0 +1,1222 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+# Run `python3 system.py lint cyber` to see which gates still need questions.
+
+# ---- E gate ----
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which octal mode gives the owner read and write access and nobody else any access?"
+options = ["644", "600", "700", "640"]
+answer = 2
+explain = "6 is read plus write for the owner, and 0 for group and others."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which command lists every regular file with the SUID bit set?"
+options = ["find / -perm -2000 -type f", "ls -laR / | grep s", "find / -perm -4000 -type f", "chmod -R u+s /"]
+answer = 3
+explain = "4000 is the SUID bit; 2000 is SGID."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "A client sends SYN to an open TCP port. What does the server send back?"
+options = ["ACK", "SYN-ACK", "RST", "FIN"]
+answer = 2
+explain = "An open port answers SYN-ACK; a closed one answers RST."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "How many usable host addresses does an IPv4 /26 subnet have?"
+options = ["64", "30", "126", "62"]
+answer = 4
+explain = "A /26 has 64 addresses, minus the network and broadcast addresses."
+
+[[question]]
+track = "tool"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+import base64
+print(base64.b64encode(b"hi").decode())
+'''
+options = ["aGk=", "aGk", "hi==", "6869"]
+answer = 1
+explain = "Two bytes encode to three Base64 characters plus one padding character."
+
+[[question]]
+track = "tool"
+gate = "E"
+prompt = "In a Bash script, what does the -u in `set -euo pipefail` do?"
+options = ["Runs the script as the current user", "Unbuffers output", "Treats use of an unset variable as an error", "Ignores unknown commands"]
+answer = 3
+explain = "nounset makes expanding an unset variable an error instead of an empty string."
+
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "What stops one precomputed table from cracking the password hashes of many users at once?"
+options = ["A longer hash output", "A unique random salt per password", "Base64 encoding the hash", "Storing hashes in a separate table"]
+answer = 2
+explain = "A per password salt forces the attacker to attack each hash separately."
+
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "You flip one bit of the input to SHA-256. About how many of the 256 output bits change?"
+options = ["Exactly 1", "About 8", "About 128", "None"]
+answer = 3
+explain = "The avalanche effect flips about half of the output bits."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Which cookie flag stops page JavaScript from reading the cookie through `document.cookie`?"
+options = ["Secure", "SameSite=Lax", "Path=/", "HttpOnly"]
+answer = 4
+explain = "HttpOnly hides the cookie from scripts; Secure only restricts it to HTTPS."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "What is the correct fix for this login query?"
+code = '''
+query = "SELECT * FROM users WHERE name = '" + name + "'"
+'''
+options = ["Remove single quotes from name with a regex", "Use a parameterized query", "Limit name to 20 characters", "Hash name before building the query"]
+answer = 2
+explain = "Parameters keep data separate from SQL syntax; filtering is fragile."
+
+[[question]]
+track = "appsec"
+gate = "E"
+prompt = "Which of these should you use to store user passwords?"
+options = ["SHA-256", "AES-256-GCM", "Argon2id", "MD5 with a salt"]
+answer = 3
+explain = "Passwords need a slow, memory hard password hash, not a fast hash or encryption."
+
+[[question]]
+track = "appsec"
+gate = "E"
+prompt = "An API key was pushed to a shared repository and removed in the next commit. What must you do?"
+options = ["Nothing, it is gone from the latest commit", "Make the repository private", "Amend the last commit", "Revoke and rotate the key"]
+answer = 4
+explain = "The key stays in history and clones; only rotation makes it useless."
+
+[[question]]
+track = "detect"
+gate = "E"
+prompt = "Which Windows Security event ID records a failed logon?"
+options = ["4624", "4625", "4688", "7045"]
+answer = 2
+explain = "4624 is a successful logon, 4625 a failed one."
+
+[[question]]
+track = "detect"
+gate = "E"
+prompt = "In a 4624 logon event, what does logon type 10 mean?"
+options = ["Network logon", "Interactive logon at the console", "Remote interactive logon, such as RDP", "Service logon"]
+answer = 3
+explain = "Type 2 is console, 3 is network, 5 is service, 10 is remote interactive."
+
+[[question]]
+track = "dfir"
+gate = "E"
+prompt = "Why do you hash a disk image right after acquiring it?"
+options = ["To prove later that it has not changed", "To compress it", "To encrypt it", "To remove deleted files from it"]
+answer = 1
+explain = "A matching hash later shows the evidence is unchanged since acquisition."
+
+[[question]]
+track = "dfir"
+gate = "E"
+prompt = "On Linux, which timestamp changes when you `chmod` a file without touching its content?"
+options = ["mtime", "atime", "None of them", "ctime"]
+answer = 4
+explain = "ctime records inode changes such as permissions; mtime records content changes."
+
+[[question]]
+track = "grc"
+gate = "E"
+prompt = "Ransomware encrypts a company's files so nobody can use them. Which property is hit first?"
+options = ["Confidentiality", "Availability", "Non repudiation", "Authenticity"]
+answer = 2
+explain = "Data that cannot be used is an availability failure."
+
+[[question]]
+track = "grc"
+gate = "E"
+prompt = "In a CVSS v3.1 vector, what does `AV:N` mean?"
+options = ["Availability impact: none", "Authentication: none", "Attack vector: network", "No user interaction"]
+answer = 3
+explain = "AV is attack vector; N means exploitable over the network."
+
+# ---- D gate ----
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "Which sysctl setting limits ptrace so a process can only trace its own descendants?"
+options = ["kernel.kptr_restrict = 1", "kernel.yama.ptrace_scope = 1", "kernel.dmesg_restrict = 1", "kernel.randomize_va_space = 2"]
+answer = 2
+explain = "Yama ptrace_scope 1 restricts tracing to descendants."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = 'A SYSTEM service has the unquoted ImagePath C:\Program Files\My App\svc.exe. Which path does Windows try first?'
+options = ['C:\Program Files\My App\svc.exe', 'C:\Program Files\My.exe', 'C:\Program.exe', 'C:\Windows\svc.exe']
+answer = 3
+explain = "Unquoted paths are tried at each space, starting with the shortest prefix."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "In an nmap SYN scan, a port that sends no reply at all, even after retries, is reported as what?"
+options = ["closed", "open", "unfiltered", "filtered"]
+answer = 4
+explain = "Silence usually means a firewall dropped the probe."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "Which Zeek log tells you which hosts talked to which, with bytes and duration?"
+options = ["dns.log", "conn.log", "notice.log", "files.log"]
+answer = 2
+explain = "conn.log has one record per connection with endpoints, bytes and duration."
+
+[[question]]
+track = "tool"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import struct
+print(struct.unpack("<H", b"\x01\x02")[0])
+'''
+options = ["258", "513", "12", "1"]
+answer = 2
+explain = "Little endian: 0x0201 is 513."
+
+[[question]]
+track = "tool"
+gate = "D"
+prompt = "Why should a tool pass arguments to `subprocess` as a list rather than one shell string?"
+options = ["It runs faster", "It captures stderr automatically", "Input cannot inject shell syntax", "It enables timeouts"]
+answer = 3
+explain = "Without a shell, metacharacters in input are just argument text."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "Two messages are encrypted with AES-CTR under the same key and nonce. What does XOR of the two ciphertexts give you?"
+options = ["The key", "The nonce", "Nothing useful", "The XOR of the two plaintexts"]
+answer = 4
+explain = "The shared keystream cancels out, leaving the plaintexts XORed together."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "An API authenticates messages as SHA256(secret + message). Which attack does this allow?"
+options = ["Length extension", "Padding oracle", "Downgrade", "Key recovery by birthday attack"]
+answer = 1
+explain = "Merkle Damgard hashes let anyone append data and compute a valid tag; use HMAC."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which SameSite value blocks the cookie on a cross site POST form but still sends it on a top level GET navigation?"
+options = ["Strict", "None", "Lax", "Secure"]
+answer = 3
+explain = "Lax allows safe top level navigations; Strict blocks all cross site sends."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "An avatar import feature fetches whatever URL the user supplies, from the server. Which bug class is this?"
+options = ["CSRF", "SSRF", "XXE", "Stored XSS"]
+answer = 2
+explain = "The server makes requests on the attacker's behalf, possibly to internal services."
+
+[[question]]
+track = "appsec"
+gate = "D"
+prompt = "Which of these is a standard format for a software bill of materials?"
+options = ["SARIF", "OpenAPI", "HAR", "CycloneDX"]
+answer = 4
+explain = "CycloneDX and SPDX are SBOM formats; SARIF is for static analysis results."
+
+[[question]]
+track = "appsec"
+gate = "D"
+prompt = "Which Dockerfile instruction most reduces the impact of a compromised application?"
+options = ["EXPOSE 8080", "USER app", "WORKDIR /app", "LABEL version=1"]
+answer = 2
+explain = "Running as a non root user limits what code execution in the container can do."
+
+[[question]]
+track = "iam"
+gate = "D"
+prompt = "In Kerberos, what does the client receive in the AS-REP?"
+options = ["A service ticket", "An NTLM challenge", "A ticket granting ticket", "The user's password hash"]
+answer = 3
+explain = "The AS exchange yields a TGT; service tickets come from the TGS exchange."
+
+[[question]]
+track = "iam"
+gate = "D"
+prompt = "What is the default time step of TOTP as defined in RFC 6238?"
+options = ["30 seconds", "60 seconds", "10 seconds", "5 minutes"]
+answer = 1
+explain = "RFC 6238 recommends a 30 second step."
+
+[[question]]
+track = "re"
+gate = "D"
+prompt = "On Linux x86-64 (System V ABI), which register holds a function's first integer argument?"
+options = ["rcx", "rax", "rsi", "rdi"]
+answer = 4
+explain = "System V passes integers in rdi, rsi, rdx, rcx, r8, r9."
+
+[[question]]
+track = "re"
+gate = "D"
+prompt = "On Windows x64, which register holds a function's first integer argument?"
+options = ["rdi", "rcx", "rdx", "r8"]
+answer = 2
+explain = "The Microsoft x64 convention passes integers in rcx, rdx, r8, r9."
+
+[[question]]
+track = "pwn"
+gate = "D"
+prompt = "Which mitigation marks the stack as non executable?"
+options = ["Stack canary", "Full RELRO", "NX (DEP)", "PIE"]
+answer = 3
+explain = "NX marks data pages non executable; canaries detect overwrites; RELRO protects the GOT."
+
+[[question]]
+track = "pwn"
+gate = "D"
+prompt = "Which compiler warning flags a call like `printf(user_input)` with a non literal format string?"
+options = ["-Wformat-security", "-Wshadow", "-Wconversion", "-Wunused"]
+answer = 1
+explain = "-Wformat-security warns about format strings that are not literals."
+
+[[question]]
+track = "detect"
+gate = "D"
+prompt = "Which Sysmon event ID records process creation?"
+options = ["3", "11", "1", "22"]
+answer = 3
+explain = "Event 1 is process creation; 3 is network, 11 file create, 22 DNS."
+
+[[question]]
+track = "detect"
+gate = "D"
+prompt = "Which Windows event ID holds PowerShell script block logging content?"
+options = ["4624", "4104", "7045", "1102"]
+answer = 2
+explain = "Script block logging writes event 4104 in the PowerShell Operational log."
+
+[[question]]
+track = "dfir"
+gate = "D"
+prompt = "Which of these is the most volatile and should be collected first?"
+options = ["A disk image", "Archived backups", "Logs on a remote server", "Memory contents"]
+answer = 4
+explain = "RAM is lost at power off; disks and backups persist."
+
+[[question]]
+track = "dfir"
+gate = "D"
+prompt = "Which Volatility 3 plugin shows processes as a tree with their parents?"
+options = ["windows.pstree", "windows.netscan", "windows.filescan", "windows.svcscan"]
+answer = 1
+explain = "pstree shows parent child relationships; pslist is flat."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "What does AWS IMDSv2 require that IMDSv1 does not?"
+options = ["TLS", "A session token obtained with a PUT request", "An IAM user access key", "A VPC endpoint"]
+answer = 2
+explain = "The PUT for a token blocks most simple SSRF requests."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "A principal has Allow s3:* and an explicit Deny s3:DeleteObject. Can it delete objects?"
+options = ["Yes, the allow is broader", "Only with MFA", "Only in the same region", "No, an explicit deny always wins"]
+answer = 4
+explain = "In IAM evaluation an explicit deny overrides any allow."
+
+[[question]]
+track = "grc"
+gate = "D"
+prompt = "In STRIDE, an attacker logging in as another user is which threat?"
+options = ["Tampering", "Spoofing", "Repudiation", "Elevation of privilege"]
+answer = 2
+explain = "Spoofing is pretending to be someone else."
+
+[[question]]
+track = "grc"
+gate = "D"
+prompt = "What does an RPO describe?"
+options = ["The maximum time to restore service", "The cost of a recovery", "The maximum acceptable data loss, measured in time", "How often recovery is tested"]
+answer = 3
+explain = "RPO is acceptable data loss; RTO is acceptable downtime."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "Which three pins do you usually connect between a device's UART header and a USB serial adapter?"
+options = ["VCC, GND, CLK", "MOSI, MISO, SCK", "SDA, SCL, GND", "GND, TX, RX"]
+answer = 4
+explain = "Shared ground plus crossed TX and RX; leave VCC unconnected if the device is powered."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "One UART bit measures 8.68 microseconds on a logic analyzer. What is the baud rate?"
+options = ["9600", "38400", "115200", "57600"]
+answer = 3
+explain = "1 / 8.68 microseconds is about 115200 bits per second."
+
+# ---- C, B and A gates ----
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "On Linux, which sysctl hides kernel pointers from unprivileged readers of /proc and similar interfaces?"
+options = ["kptr_restrict", "randomize_va_space", "dmesg_restrict", "ptrace_scope"]
+answer = 1
+explain = "kptr_restrict controls exposure of kernel pointers; the others restrict dmesg, ASLR and ptrace."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "A WDAC policy is deployed in audit mode. What happens when a disallowed program runs?"
+options = ["It is blocked silently", "An event is logged but the program is allowed to run", "It is deleted", "The machine reboots"]
+answer = 2
+explain = "Audit mode logs what enforcement would block without blocking it, so you can build the allowlist first."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "An eBPF program attached to a kernel tracepoint executes:"
+options = ["In a dedicated user process", "In the kernel, after passing the verifier at load time", "In a hypervisor", "In firmware"]
+answer = 2
+explain = "eBPF runs in kernel context but is checked by the verifier before it is allowed to load."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "Which Windows feature uses virtualization based security to keep LSASS secrets out of reach of a compromised OS?"
+options = ["BitLocker", "AppLocker", "Credential Guard", "Windows Firewall"]
+answer = 3
+explain = "Credential Guard isolates LSA secrets in a VBS protected process."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "In a tiered administration model, a Tier 0 (domain controller) admin account should be permitted to log on to:"
+options = ["Any workstation", "Only Tier 0 systems", "Email and web only", "Any server"]
+answer = 2
+explain = "Tiering stops a Tier 0 credential from ever being exposed on lower tier, more exposed systems."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "Zero trust replaces trust based on network location with trust based on:"
+options = ["The firewall ruleset", "Verified identity and device posture", "A site to site VPN", "The subnet mask"]
+answer = 2
+explain = "Zero trust verifies identity and device on every access rather than trusting the internal network."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "A double tagging VLAN hopping attack is prevented by:"
+options = ["Disabling STP", "Setting the trunk native VLAN to an unused VLAN and not carrying it", "Static ARP entries", "Enabling DHCP"]
+answer = 2
+explain = "Double tagging abuses the native VLAN; moving it to an unused, untrunked VLAN removes the path."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "A JA3 fingerprint is computed from fields of the:"
+options = ["TCP three way handshake", "TLS ClientHello", "HTTP request headers", "DNS query"]
+answer = 2
+explain = "JA3 hashes selected ClientHello fields to fingerprint the TLS client."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "The most reliable signal of DNS tunneling is:"
+options = ["Use of port 53", "Long, high entropy query names and high query volume to one domain", "A low TTL", "A PTR lookup"]
+answer = 2
+explain = "Tunnels encode data in query names, producing long high entropy labels and heavy traffic to one zone."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "RA Guard on a switch port defends against:"
+options = ["Rogue DHCP servers", "Rogue IPv6 router advertisements", "ARP cache poisoning", "MAC flooding"]
+answer = 2
+explain = "RA Guard drops unexpected IPv6 Router Advertisements, blocking rogue router attacks."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "In a defensible network architecture, a choke point is:"
+options = ["A congested link to upgrade", "A controlled boundary that forces traffic through inspection", "A single point of failure", "A honeypot subnet"]
+answer = 2
+explain = "Choke points concentrate traffic where it can be inspected and controlled."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Micro segmentation most directly reduces:"
+options = ["Network latency", "The blast radius of a compromised host", "Bandwidth cost", "DNS load"]
+answer = 2
+explain = "By limiting east-west reach, a compromised host can touch far less of the network."
+
+[[question]]
+track = "tool"
+gate = "C"
+prompt = "Coverage guided fuzzing keeps an input when it:"
+options = ["Runs faster than the last", "Reaches a code path not seen before", "Is smaller than the seed", "Matches a signature"]
+answer = 2
+explain = "Coverage feedback retains inputs that exercise new code, steering the fuzzer deeper."
+
+[[question]]
+track = "tool"
+gate = "C"
+prompt = "A grammar based fuzzer beats a blind mutation fuzzer when:"
+options = ["The target has no parser", "Inputs must be structurally valid to reach deep logic", "Speed is all that matters", "There is no seed corpus available"]
+answer = 2
+explain = "Valid structure gets past strict parsers so the fuzzer can reach the logic behind them."
+
+[[question]]
+track = "tool"
+gate = "B"
+prompt = "The Unicorn engine lets you:"
+options = ["Disassemble statically", "Emulate CPU instructions so one function runs in isolation", "Attach to the kernel", "Sniff packets"]
+answer = 2
+explain = "Unicorn emulates instructions, so a single function can be driven and fuzzed without the whole program."
+
+[[question]]
+track = "tool"
+gate = "B"
+prompt = "A detection unit test usually works by:"
+options = ["Running the attack in production", "Replaying saved telemetry and asserting the expected alert fires", "Reading the rule for typos", "Scanning the live SIEM"]
+answer = 2
+explain = "Replaying known events against a rule and asserting the alert makes detections testable like code."
+
+[[question]]
+track = "tool"
+gate = "A"
+prompt = "The main benefit of a detection as code pipeline is:"
+options = ["Cheaper storage", "Version control, testing and rollback for detection content", "Faster disks", "Fewer log sources"]
+answer = 2
+explain = "Treating detections as code brings review, testing and safe rollback to rule changes."
+
+[[question]]
+track = "tool"
+gate = "A"
+prompt = "Continuous control validation means:"
+options = ["A yearly pen test", "Running safe emulation tests on a schedule to confirm controls still work", "Turning controls off", "A one time audit"]
+answer = 2
+explain = "Scheduled safe tests measure that controls and detections keep working, and alert on regressions."
+
+[[question]]
+track = "crypto"
+gate = "C"
+prompt = "A CBC padding oracle allows an attacker to:"
+options = ["Recover the key", "Decrypt ciphertext without the key by observing padding errors", "Forge any signature", "Reverse the hash"]
+answer = 2
+explain = "The oracle leaks whether padding is valid, which is enough to decrypt byte by byte."
+
+[[question]]
+track = "crypto"
+gate = "C"
+prompt = "ECB mode is unsafe because:"
+options = ["It leaks the key", "Identical plaintext blocks produce identical ciphertext, revealing patterns", "It has no IV field", "It is slow"]
+answer = 2
+explain = "ECB encrypts each block independently, so structure in the plaintext shows through."
+
+[[question]]
+track = "crypto"
+gate = "B"
+prompt = "Signing two different messages with the same ECDSA nonce lets an attacker recover:"
+options = ["The private key", "Only one message", "The public key", "Nothing"]
+answer = 1
+explain = "Shared nonces make the signature equations solvable for the private key."
+
+[[question]]
+track = "crypto"
+gate = "B"
+prompt = "A hybrid post quantum key exchange is designed so that security holds if:"
+options = ["Both algorithms are broken", "Either the classical or the PQ algorithm remains secure", "The key is small", "Entropy is low"]
+answer = 2
+explain = "Combining the shared secrets means breaking one algorithm is not enough."
+
+[[question]]
+track = "crypto"
+gate = "A"
+prompt = "A key management service improves security by:"
+options = ["Emailing keys to apps", "Letting applications request operations without ever holding the key", "Printing keys", "Storing keys in source"]
+answer = 2
+explain = "Apps call the KMS to sign or decrypt, so compromising an app does not reveal the key."
+
+[[question]]
+track = "crypto"
+gate = "A"
+prompt = "A name constraints extension on an intermediate CA certificate:"
+options = ["Speeds up the handshake", "Limits the names that CA is allowed to issue certificates for", "Disables revocation", "Enlarges the key"]
+answer = 2
+explain = "Name constraints bound an intermediate so it cannot issue for arbitrary domains."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Accepting a JWT with the header alg set to none means:"
+options = ["The token is encrypted", "The server skips signature verification and trusts the claims", "The token cannot expire", "Nothing changes"]
+answer = 2
+explain = "An alg:none token has no signature to check, so forged claims are accepted."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "An SSRF that reaches a cloud instance metadata endpoint can yield:"
+options = ["The page HTML", "Temporary credentials for the instance's role", "The server's TLS private key", "Only a 404"]
+answer = 2
+explain = "Metadata can return role credentials, turning SSRF into cloud access."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "HTTP request smuggling exploits:"
+options = ["A slow backend", "Two servers in a chain disagreeing on where a request ends", "A missing cookie", "A weak cipher suite"]
+answer = 2
+explain = "Conflicting length parsing lets one request be interpreted as two."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "A SAML signature wrapping attack succeeds by:"
+options = ["Cracking the signing key", "Adding an unsigned assertion the parser trusts while the signature validates a different element", "Replaying TLS", "Brute forcing the password"]
+answer = 2
+explain = "The verifier checks the signed element but the app reads an injected, unsigned one."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "In a multi tenant application, tenant isolation is most reliably enforced:"
+options = ["In the client code", "In a central authorization layer that checks the tenant on every data access", "By a WAF", "With CSS"]
+answer = 2
+explain = "Every data access must be scoped to the tenant centrally, or one tenant can reach another's data."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "A nonce based strict CSP mitigates XSS by:"
+options = ["Encrypting the response", "Only running scripts that carry the per response nonce", "Blocking all JavaScript forever", "Hiding stack traces"]
+answer = 2
+explain = "Injected scripts lack the server's nonce, so the browser refuses to run them."
+
+[[question]]
+track = "appsec"
+gate = "C"
+prompt = "Dependency confusion occurs when:"
+options = ["Two versions conflict", "A public package shadows an internally named private package at install time", "A lockfile is missing", "A test flakes"]
+answer = 2
+explain = "The resolver pulls the public package of the same name instead of the intended private one."
+
+[[question]]
+track = "appsec"
+gate = "C"
+prompt = "SLSA provenance lets a deployer verify that:"
+options = ["The code is bug free", "An artifact was produced by the expected build pipeline", "The license is valid", "The app is fast"]
+answer = 2
+explain = "Signed provenance ties an artifact to its build, so off-pipeline artifacts are rejected."
+
+[[question]]
+track = "appsec"
+gate = "B"
+prompt = "Running a parser inside a seccomp restricted worker limits:"
+options = ["Only its speed", "What a parser bug can do to the rest of the system", "Only memory use", "Only logging"]
+answer = 2
+explain = "A sandboxed worker contains a parser exploit so it cannot reach the wider app."
+
+[[question]]
+track = "appsec"
+gate = "B"
+prompt = "An authorization layer that fails closed means that on an error it:"
+options = ["Allows access", "Denies access", "Retries forever", "Only logs"]
+answer = 2
+explain = "Failing closed denies by default, so a bug does not silently grant access."
+
+[[question]]
+track = "appsec"
+gate = "A"
+prompt = "A secure framework eliminates a bug class by:"
+options = ["Documentation alone", "Making the unsafe pattern impossible or hard by construction", "Scanning after release", "Training only"]
+answer = 2
+explain = "If the safe path is the default and the unsafe one is hard, the class largely disappears."
+
+[[question]]
+track = "appsec"
+gate = "A"
+prompt = "The primary value of SAST in CI is:"
+options = ["Replacing unit tests", "Catching certain bug classes before code is merged", "Measuring coverage", "Formatting code"]
+answer = 2
+explain = "Static analysis on each change flags known patterns before they ship."
+
+[[question]]
+track = "iam"
+gate = "C"
+prompt = "Kerberoasting targets:"
+options = ["Domain controllers directly", "Service accounts whose ticket can be cracked offline for a weak password", "Local administrators", "The DNS server"]
+answer = 2
+explain = "Any user can request a service ticket and crack it offline for the service account password."
+
+[[question]]
+track = "iam"
+gate = "C"
+prompt = "An AS-REP roastable account is one that:"
+options = ["Has no password set", "Does not require Kerberos pre-authentication", "Is disabled", "Is a computer account"]
+answer = 2
+explain = "Without pre-auth, an attacker can request material encrypted with the account's key and crack it."
+
+[[question]]
+track = "iam"
+gate = "B"
+prompt = "After a golden ticket, the krbtgt account is rotated twice because:"
+options = ["One rotation is ignored", "Tickets may remain valid under the previous key until the second rotation", "It resets DNS", "It clears the ticket cache"]
+answer = 2
+explain = "krbtgt keeps the previous password; two rotations invalidate tickets forged with the old key."
+
+[[question]]
+track = "iam"
+gate = "B"
+prompt = "DCSync abuses which directory right?"
+options = ["SeDebugPrivilege", "Replicating Directory Changes", "Backup Operators", "Interactive logon"]
+answer = 2
+explain = "Replication rights let an attacker pull account secrets as if it were a domain controller."
+
+[[question]]
+track = "iam"
+gate = "A"
+prompt = "Just in time admin access reduces risk by:"
+options = ["Requiring longer passwords", "Removing standing privilege and granting it briefly with approval", "Disabling MFA", "Sharing accounts"]
+answer = 2
+explain = "Eliminating standing privilege shrinks the window in which a stolen credential is useful."
+
+[[question]]
+track = "iam"
+gate = "A"
+prompt = "A privileged access workstation exists to:"
+options = ["Browse the web", "Perform Tier 0 administration from a hardened, isolated device", "Run the mail client", "Host user VMs"]
+answer = 2
+explain = "A PAW keeps high privilege operations off general purpose, exposed machines."
+
+[[question]]
+track = "re"
+gate = "C"
+prompt = "Lifting a function to Ghidra's P-code gives you:"
+options = ["The original source", "An architecture independent intermediate representation of its semantics", "The symbol table", "The strings"]
+answer = 2
+explain = "P-code is Ghidra's IR, letting analysis work independently of the CPU architecture."
+
+[[question]]
+track = "re"
+gate = "C"
+prompt = "A binary section with entropy near 8 bits per byte usually indicates:"
+options = ["Plain ASCII text", "Packed or encrypted data", "Debug symbols", "A block of zeros"]
+answer = 2
+explain = "Maximal entropy is the hallmark of compressed or encrypted content."
+
+[[question]]
+track = "re"
+gate = "B"
+prompt = "A bytecode VM obfuscator is defeated primarily by:"
+options = ["Running strings", "Reversing the dispatch loop and handlers to recover the bytecode semantics", "Renaming functions", "Deleting the binary"]
+answer = 2
+explain = "Understanding the VM's dispatcher and handlers lets you interpret its custom bytecode."
+
+[[question]]
+track = "re"
+gate = "B"
+prompt = "Patch diffing locates a vulnerability by:"
+options = ["Reading comments", "Comparing a fixed and an unfixed build to find the changed code", "Fuzzing blindly", "Looking up symbols"]
+answer = 2
+explain = "The security relevant change stands out when you diff the two binaries."
+
+[[question]]
+track = "re"
+gate = "A"
+prompt = "The strongest proof that you understood a protocol by reversing is:"
+options = ["A blog writeup", "An interoperable reimplementation verified against the original", "A diagram", "A YARA rule"]
+answer = 2
+explain = "If your reimplementation talks to the real endpoint, your understanding is complete and correct."
+
+[[question]]
+track = "re"
+gate = "A"
+prompt = "Symbolic execution assists reversing by:"
+options = ["Speeding up disassembly", "Solving for inputs that reach a chosen path", "Renaming variables", "Unpacking automatically"]
+answer = 2
+explain = "A solver finds inputs that satisfy the constraints along a path to the target."
+
+[[question]]
+track = "pwn"
+gate = "C"
+prompt = "A return to libc attack specifically bypasses:"
+options = ["ASLR", "A non executable stack, by reusing existing library code", "Stack canaries", "Control flow integrity"]
+answer = 2
+explain = "With no executable stack, you jump to code that already exists, such as libc functions."
+
+[[question]]
+track = "pwn"
+gate = "C"
+prompt = "checksec reports Full RELRO on a binary. This hardens:"
+options = ["The stack", "The GOT, making it read only after relocation", "The heap metadata", "Only the PLT"]
+answer = 2
+explain = "Full RELRO maps the GOT read only, blocking GOT overwrite techniques."
+
+[[question]]
+track = "pwn"
+gate = "B"
+prompt = "A use after free becomes exploitable once the attacker can:"
+options = ["Read the manual", "Reclaim the freed allocation with data they control", "Add more RAM", "Disable ASLR"]
+answer = 2
+explain = "Controlling the memory that replaces the freed object lets the stale pointer be abused."
+
+[[question]]
+track = "pwn"
+gate = "B"
+prompt = "SMEP (Supervisor Mode Execution Prevention) stops:"
+options = ["User to kernel info leaks", "The kernel executing code located in user space pages", "Stack overflows", "Format string bugs"]
+answer = 2
+explain = "SMEP faults if the kernel tries to run user mapped code, defeating classic ret2user."
+
+[[question]]
+track = "pwn"
+gate = "A"
+prompt = "Exploit reliability engineering is chiefly about:"
+options = ["Code style", "Making an exploit succeed consistently despite ASLR and system noise", "Faster compilation", "Smaller payloads only"]
+answer = 2
+explain = "A weaponized exploit must work reliably across reboots and varying state."
+
+[[question]]
+track = "pwn"
+gate = "A"
+prompt = "A good defender's companion to an exploit writeup names:"
+options = ["Only the exploit steps", "The mitigation and detection that stop it earliest in the chain", "Marketing copy", "Nothing extra"]
+answer = 2
+explain = "The defensive value is knowing which control breaks the chain soonest."
+
+[[question]]
+track = "mal"
+gate = "C"
+prompt = "The non negotiable rule of a malware analysis lab is:"
+options = ["Fast internet access", "No live sample touches a network you care about", "Maximum RAM", "A dedicated GPU"]
+answer = 2
+explain = "Isolation first: a real sample must never reach a production or sensitive network."
+
+[[question]]
+track = "mal"
+gate = "C"
+prompt = "Configuration extraction pulls from a sample its:"
+options = ["Source code", "Embedded settings such as C2 address and keys", "Software license", "Application icon"]
+answer = 2
+explain = "A config extractor recovers and decrypts the sample's operational settings."
+
+[[question]]
+track = "mal"
+gate = "B"
+prompt = "In memory YARA scanning catches malware that is:"
+options = ["Never executed", "Packed on disk but unpacked in memory at runtime", "Signed by a CA", "Served over TLS"]
+answer = 2
+explain = "Scanning memory sees the decrypted code that on-disk scanning misses."
+
+[[question]]
+track = "mal"
+gate = "B"
+prompt = "Process injection on Windows is detected mainly from:"
+options = ["File hashes", "ETW or Sysmon telemetry of cross process memory operations", "Registry size", "CPU temperature"]
+answer = 2
+explain = "Cross process memory writes and remote thread creation show up in process telemetry."
+
+[[question]]
+track = "mal"
+gate = "A"
+prompt = "Infrastructure pivoting links related samples by:"
+options = ["File size", "Shared network infrastructure and configuration artifacts", "Compile time only", "The icon used"]
+answer = 2
+explain = "Reused C2 hosts, certificates and config patterns tie a family together."
+
+[[question]]
+track = "mal"
+gate = "A"
+prompt = "An automated detonation pipeline must guarantee above all else:"
+options = ["Speed", "Network isolation of the detonation environment", "A polished UI", "Cloud hosting"]
+answer = 2
+explain = "Automation scales analysis, but only if every detonation is safely contained."
+
+[[question]]
+track = "detect"
+gate = "C"
+prompt = "Mapping your detections to ATT&CK gives you:"
+options = ["Faster queries", "A view of which techniques you cover and where the gaps are", "Cheaper storage", "Fewer logs"]
+answer = 2
+explain = "The matrix turns scattered rules into a coverage picture that reveals gaps."
+
+[[question]]
+track = "detect"
+gate = "C"
+prompt = "A honey token is valuable as a detection because:"
+options = ["It blocks attacks", "Any access to it is high confidence malicious", "It encrypts data", "It speeds up triage"]
+answer = 2
+explain = "Nothing legitimate touches it, so a hit is an almost certain true positive."
+
+[[question]]
+track = "detect"
+gate = "B"
+prompt = "A streaming detection differs from a scheduled search in that it:"
+options = ["Uses more storage", "Alerts within seconds of the event rather than on an interval", "Needs no rules", "Runs on the endpoint"]
+answer = 2
+explain = "Streaming evaluates events as they arrive, cutting detection latency."
+
+[[question]]
+track = "detect"
+gate = "B"
+prompt = "Detecting lateral movement reliably requires correlating:"
+options = ["One host's logs", "Authentication and process events across multiple hosts", "Firewall logs only", "DNS only"]
+answer = 2
+explain = "Movement spans hosts, so the signal appears only when events are joined across them."
+
+[[question]]
+track = "detect"
+gate = "A"
+prompt = "Threat informed defense prioritizes detection work by:"
+options = ["Alphabetical order", "The techniques of the threats you actually face", "Rule age", "A vendor's list"]
+answer = 2
+explain = "Coverage is driven by relevant adversary behavior, not by whatever is easy."
+
+[[question]]
+track = "detect"
+gate = "A"
+prompt = "Alert quality is best measured by:"
+options = ["Total alert count", "Precision and the analyst workload per rule", "Storage consumed", "Number of rules deployed"]
+answer = 2
+explain = "A good rule is precise and cheap to triage, not merely numerous."
+
+[[question]]
+track = "dfir"
+gate = "C"
+prompt = "The order of volatility says to collect first:"
+options = ["Full disk images", "Memory and other volatile state before disk", "Last week's backups", "Archived logs"]
+answer = 2
+explain = "Volatile data vanishes on power loss, so it is captured before persistent storage."
+
+[[question]]
+track = "dfir"
+gate = "C"
+prompt = "On Windows, evidence that a program executed can be recovered from:"
+options = ["The file alone", "Prefetch, shimcache and amcache", "The recycle bin", "The desktop wallpaper"]
+answer = 2
+explain = "These execution artifacts record programs that ran even after the file is gone."
+
+[[question]]
+track = "dfir"
+gate = "B"
+prompt = "Timestomping that only alters a file's visible times can often be caught by comparing them to:"
+options = ["The file size", "The MFT $FILE_NAME timestamps versus $STANDARD_INFORMATION", "The extension", "The icon"]
+answer = 2
+explain = "Many tools change only $STANDARD_INFORMATION, leaving $FILE_NAME inconsistent."
+
+[[question]]
+track = "dfir"
+gate = "B"
+prompt = "Container forensics is difficult mainly because:"
+options = ["Containers have no CPU", "They are ephemeral, so evidence can vanish on restart", "They always use TLS", "They never produce logs"]
+answer = 2
+explain = "A restarted or removed container takes its filesystem and memory state with it."
+
+[[question]]
+track = "dfir"
+gate = "A"
+prompt = "Forensic readiness means having in place beforehand:"
+options = ["More tools to buy later", "The logging, retention and access needed to investigate expected incidents", "A bigger team", "A written policy only"]
+answer = 2
+explain = "Readiness is deciding what evidence you will need and ensuring it exists when an incident hits."
+
+[[question]]
+track = "dfir"
+gate = "A"
+prompt = "In cloud incident response, the primary evidence source is usually:"
+options = ["Disk images", "The provider's audit and control plane logs", "Physical memory", "Netflow only"]
+answer = 2
+explain = "Cloud actions are reconstructed chiefly from the audit log of API calls."
+
+[[question]]
+track = "cloud"
+gate = "C"
+prompt = "IMDSv2 mitigates SSRF to the metadata service by:"
+options = ["Encrypting metadata", "Requiring a session token obtained with a PUT request, which SSRF typically cannot send", "Disabling metadata entirely", "Switching it to TLS"]
+answer = 2
+explain = "The PUT based token handshake is hard for a simple SSRF to perform, blocking credential theft."
+
+[[question]]
+track = "cloud"
+gate = "C"
+prompt = "A container running as privileged can escape to the host because it:"
+options = ["Has no network", "Shares and can access host resources with full capabilities", "Uses less memory", "Has no filesystem"]
+answer = 2
+explain = "Privileged mode drops the isolation that normally confines the container."
+
+[[question]]
+track = "cloud"
+gate = "B"
+prompt = "In Kubernetes, a service account that can create pods or exec into them can often:"
+options = ["Do nothing useful", "Escalate to cluster admin via a privileged workload or mounted token", "Only read logs", "Change DNS only"]
+answer = 2
+explain = "Pod creation or exec can mount powerful tokens or run privileged containers to escalate."
+
+[[question]]
+track = "cloud"
+gate = "B"
+prompt = "A default deny NetworkPolicy in a namespace means:"
+options = ["All pods communicate freely", "Pods cannot communicate until a policy explicitly allows it", "Nodes reboot", "DNS is disabled"]
+answer = 2
+explain = "With default deny, only explicitly permitted pod to pod traffic flows."
+
+[[question]]
+track = "cloud"
+gate = "A"
+prompt = "A secure landing zone provides:"
+options = ["One large shared account", "A baselined multi account structure with guardrails, logging and identity, from code", "Free compute", "Only a VPN"]
+answer = 2
+explain = "The landing zone bakes in security controls so every workload inherits them."
+
+[[question]]
+track = "cloud"
+gate = "A"
+prompt = "Policy as code in the infrastructure pipeline stops a misconfiguration:"
+options = ["After an incident", "Before it is applied, at plan time", "At certificate renewal", "Never"]
+answer = 2
+explain = "Evaluating policy against the plan blocks insecure infrastructure before deployment."
+
+[[question]]
+track = "grc"
+gate = "C"
+prompt = "In an attack tree, the leaf nodes are most usefully mapped to:"
+options = ["Colors", "The detections or controls that address each attack path", "Costs only", "Owners only"]
+answer = 2
+explain = "Mapping leaves to controls turns the tree into a coverage and gap analysis."
+
+[[question]]
+track = "grc"
+gate = "C"
+prompt = "Quantifying a risk by expected loss uses:"
+options = ["A gut feeling", "Loss magnitude multiplied by frequency", "CVSS alone", "The asset count"]
+answer = 2
+explain = "Expected loss combines how bad an event is with how often it is expected."
+
+[[question]]
+track = "grc"
+gate = "B"
+prompt = "Compliance as code means a control's status is:"
+options = ["Self attested once a year", "Derived from live evidence collected automatically", "Kept in a spreadsheet", "Confirmed by email"]
+answer = 2
+explain = "Automated evidence makes a control's state reflect reality continuously."
+
+[[question]]
+track = "grc"
+gate = "B"
+prompt = "A system security plan primarily documents:"
+options = ["Marketing claims", "The system, its data, its controls and its residual risk", "The budget", "Staff names"]
+answer = 2
+explain = "The SSP describes what the system is, how it is protected and what risk remains."
+
+[[question]]
+track = "grc"
+gate = "A"
+prompt = "Implementing a security framework begins with:"
+options = ["Buying tools", "A gap assessment against the framework", "Hiring staff", "An external audit report"]
+answer = 2
+explain = "You first measure current state against the framework to know what to build."
+
+[[question]]
+track = "grc"
+gate = "A"
+prompt = "A business continuity RTO defines the:"
+options = ["Acceptable data loss", "Acceptable downtime before a service is recovered", "Cost of recovery", "Staff on call"]
+answer = 2
+explain = "RTO is the target time to restore; RPO is acceptable data loss."
+
+[[question]]
+track = "hw"
+gate = "C"
+prompt = "Reading an SPI flash chip with an external programmer yields:"
+options = ["The schematic", "The raw firmware image for analysis", "The CPU die", "Nothing unless powered on"]
+answer = 2
+explain = "Dumping the flash gives you the firmware to unpack and analyze offline."
+
+[[question]]
+track = "hw"
+gate = "C"
+prompt = "A power side channel on a byte by byte secret comparison leaks through:"
+options = ["Heat only", "Timing and power differences between correct and incorrect bytes", "Radio only", "Sound only"]
+answer = 2
+explain = "Data dependent power and timing reveal how far the comparison got before failing."
+
+[[question]]
+track = "hw"
+gate = "B"
+prompt = "Voltage glitching aims to:"
+options = ["Power the board", "Induce a fault that skips an instruction such as a security check", "Charge a battery", "Only reset the clock"]
+answer = 2
+explain = "A precise glitch can corrupt execution so a check is bypassed."
+
+[[question]]
+track = "hw"
+gate = "B"
+prompt = "A secure element protects a key by ensuring it:"
+options = ["Sits in plain flash", "Never leaves the chip, which exposes only operations", "Encrypts the filesystem", "Is behind a password"]
+answer = 2
+explain = "The key stays inside the element; software can request operations but not read the key."
+
+[[question]]
+track = "hw"
+gate = "A"
+prompt = "In OT incident response, the overriding priority is usually:"
+options = ["Forensic purity", "Safety and availability of the physical process", "Speed of disk imaging", "Immediate public disclosure"]
+answer = 2
+explain = "OT decisions put physical safety and keeping the process running first."
+
+[[question]]
+track = "hw"
+gate = "A"
+prompt = "Verified boot with your own enrolled signing key proves that:"
+options = ["The device is fast", "Only firmware signed by that key will run", "The key is public", "Nothing in particular"]
+answer = 2
+explain = "The chain of trust accepts only images signed by the enrolled key."
+
+[[question]]
+track = "red"
+gate = "C"
+prompt = "The document that must exist before any emulation activity is:"
+options = ["An invoice", "The rules of engagement defining scope and limits", "A resume", "A README"]
+answer = 2
+explain = "Rules of engagement set scope, timing and what is out of bounds; nothing runs without them."
+
+[[question]]
+track = "red"
+gate = "C"
+prompt = "Mapping an attack chain to ATT&CK is done mainly to:"
+options = ["Bill hours", "Measure detection coverage technique by technique", "Name the attacker", "Pick which tools to buy"]
+answer = 2
+explain = "The mapping shows which steps were seen and which slipped by, driving detection work."
+
+[[question]]
+track = "red"
+gate = "B"
+prompt = "In an assumed breach exercise, the focus is on:"
+options = ["Initial access", "Detection and response starting from a given foothold", "Phishing only", "Reconnaissance only"]
+answer = 2
+explain = "Assumed breach skips initial access to test how well you detect and respond after it."
+
+[[question]]
+track = "red"
+gate = "B"
+prompt = "The quietest lateral movement technique is judged by:"
+options = ["Its speed", "How little it shows in the defender's telemetry", "The number of hosts touched", "The tool's popularity"]
+answer = 2
+explain = "Stealth is measured by the footprint it leaves for the blue team, not by speed."
+
+[[question]]
+track = "red"
+gate = "A"
+prompt = "A purple team engagement's central deliverable is:"
+options = ["A trophy", "Measured detection gaps and the fixes that close them", "A scoreboard", "A demo only"]
+answer = 2
+explain = "Purple teaming exists to improve detection, so the gaps and their remediation are the output."
+
+[[question]]
+track = "red"
+gate = "A"
+prompt = "Emulating a named threat actor is grounded in:"
+options = ["Guesswork", "That actor's documented techniques", "Random tooling", "The newest CVE"]
+answer = 2
+explain = "Faithful emulation reproduces the actor's known, documented behavior."
+
+# ---- E and D gates for mal and red ----
+
+[[question]]
+track = "mal"
+gate = "E"
+prompt = "What must be true of the environment before you run any real malware sample?"
+options = ["It has fast internet", "It is isolated with no path to anything you value, and can be reverted", "It runs the latest antivirus", "It has lots of memory"]
+answer = 2
+explain = "Isolation and snapshots come first: a sample must never reach a network or data you care about."
+
+[[question]]
+track = "mal"
+gate = "E"
+prompt = "Why do you gather a sample's hashes, type and strings before running it?"
+options = ["To speed it up", "To form a static first impression safely, without executing it", "To delete it", "To sign it"]
+answer = 2
+explain = "Static triage tells you a lot at zero risk, before any dynamic analysis."
+
+[[question]]
+track = "mal"
+gate = "D"
+prompt = "Imported functions in a benign sample are useful because they:"
+options = ["Reveal the source code", "Hint at its capabilities, such as network, file or crypto use", "Contain the key", "Show the author"]
+answer = 2
+explain = "The import table suggests what the program can do before you run it."
+
+[[question]]
+track = "mal"
+gate = "D"
+prompt = "Pointing an analysis VM at a simulated network lets you:"
+options = ["Speed up the sample", "See where a sample tries to connect without it reaching the real internet", "Patch the sample", "Sign the sample"]
+answer = 2
+explain = "A fake network captures callback behavior while keeping the sample contained."
+
+[[question]]
+track = "red"
+gate = "E"
+prompt = "What must precede every engagement, even against your own lab?"
+options = ["A new tool", "A written scope and authorization note", "A faster computer", "A vulnerability scan"]
+answer = 2
+explain = "Scope and authorization define what is in bounds and when to stop; nothing runs without them."
+
+[[question]]
+track = "red"
+gate = "E"
+prompt = "The cyber kill chain is useful because it:"
+options = ["Lists every CVE", "Breaks an intrusion into phases you can map actions and defenses to", "Ranks antivirus products", "Encrypts traffic"]
+answer = 2
+explain = "Thinking in phases helps you plan attacks and place defenses along the chain."
+
+[[question]]
+track = "red"
+gate = "D"
+prompt = "Living off the land means an attacker:"
+options = ["Brings many custom tools", "Uses built in system tools to blend in with normal activity", "Works only offline", "Avoids all logging by default"]
+answer = 2
+explain = "Using normal system tools makes malicious activity harder to distinguish from legitimate use."
+
+[[question]]
+track = "red"
+gate = "D"
+prompt = "In a purple team exercise, the point of running a technique is to:"
+options = ["Score a win against the defenders", "See whether it is detected and improve the detection together", "Avoid the blue team", "Break production"]
+answer = 2
+explain = "Purple teaming pairs attack and defense so each tested technique improves coverage."

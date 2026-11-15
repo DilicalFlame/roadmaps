@@ -1,0 +1,695 @@
+# S-Rank: Forging the Arsenal
+# Build what others build on. Multi part raid campaigns, 1 boss. Boss last.
+# Each tool is tested against the attacks and defenses of the earlier ranks.
+# Everything runs inside your own range, apps, sandbox and devices.
+
+# ---- Systems Foundations: The Host Sensor ----
+
+[[quest]]
+id = "s-sensor-1-architecture"
+title = "The Host Sensor 1: Architecture"
+track = "found"
+kind = "raid"
+brief = "Design your own endpoint sensor: what it collects (process, file, network, auth), how it buffers and ships events, and how it stays within a resource budget. Build the agent skeleton and prove it runs on Linux and Windows range hosts with a measured footprint."
+skills = ["edr", "architecture"]
+
+[[quest]]
+id = "s-sensor-2-collection"
+title = "The Host Sensor 2: Collection"
+track = "found"
+kind = "raid"
+brief = "Implement deep collection with eBPF on Linux and ETW on Windows so the sensor sees process ancestry, image loads, and network connections. Validate the events against a known set of actions you perform on the hosts."
+skills = ["ebpf", "etw"]
+
+[[quest]]
+id = "s-sensor-3-detection"
+title = "The Host Sensor 3: On Host Detection"
+track = "found"
+kind = "raid"
+brief = "Add an on host detection engine that evaluates rules against the event stream in real time and raises alerts, with a rule format you design. Catch three of your earlier attacks at the host and measure the latency."
+skills = ["detection", "engine"]
+
+[[quest]]
+id = "s-sensor-4-response"
+title = "The Host Sensor 4: Response"
+track = "found"
+kind = "raid"
+brief = "Give the sensor safe response actions (isolate the host, kill a process, collect a triage package) gated by approval, and integrate them with the Watchtower. Run a contained response against a staged infection."
+skills = ["response", "edr"]
+
+[[quest]]
+id = "s-sensor-5-evasion-test"
+title = "The Host Sensor 5: Testing Against Evasion"
+track = "found"
+kind = "raid"
+brief = "Attack your own sensor the way an adversary would (blinding, tampering, evading its rules), then harden it against each and document the residual gaps honestly. Keep the evasions as regression tests."
+skills = ["evasion", "hardening"]
+
+# ---- Networks: The NSM Engine ----
+
+[[quest]]
+id = "s-nsm-1-capture"
+title = "The NSM Engine 1: Capture and Reassembly"
+track = "net"
+kind = "raid"
+brief = "Build the core of a network security monitor: high rate packet capture, flow tracking and TCP reassembly, with no drops at your range's traffic rate. Verify reassembled streams against known transfers."
+skills = ["nsm", "capture"]
+
+[[quest]]
+id = "s-nsm-2-protocol-parsers"
+title = "The NSM Engine 2: Protocol Analysis"
+track = "net"
+kind = "raid"
+brief = "Add protocol analyzers that extract the fields and files that matter for detection from the main protocols on your range, emitting structured logs. Validate the logs against captures you understand."
+skills = ["protocols", "parsing"]
+
+[[quest]]
+id = "s-nsm-3-detection"
+title = "The NSM Engine 3: Detection"
+track = "net"
+kind = "raid"
+brief = "Add a detection layer with signatures and behavioral logic over the structured events, and port your earlier network detections to it. Catch the network attacks from the lower ranks and measure false positives."
+skills = ["detection", "engine"]
+
+[[quest]]
+id = "s-nsm-4-fingerprinting"
+title = "The NSM Engine 4: Fingerprinting and Anomaly"
+track = "net"
+kind = "raid"
+brief = "Add client and server fingerprinting and a baseline anomaly layer that flags the never seen before, tested against staged activity. Measure what it finds that signatures miss and what it gets wrong."
+skills = ["fingerprinting", "anomaly"]
+
+[[quest]]
+id = "s-nsm-5-scale"
+title = "The NSM Engine 5: Scale and Integration"
+track = "net"
+kind = "raid"
+brief = "Make the engine handle the full enterprise range traffic with horizontal scaling and ship its output to the Watchtower. Run a full attack chain through it and show detection at network speed with the numbers to back it."
+skills = ["scale", "integration"]
+
+# ---- Scripting and Tooling: The Fuzzing Platform ----
+
+[[quest]]
+id = "s-fuzz-1-core"
+title = "The Fuzzing Platform 1: Core Engine"
+track = "tool"
+kind = "raid"
+brief = "Build a fuzzing engine with coverage feedback, a scheduler, corpus management and crash deduplication, able to drive a target you instrument. Reproduce your earlier parser bugs with it as a baseline."
+skills = ["fuzzing", "engine"]
+
+[[quest]]
+id = "s-fuzz-2-instrumentation"
+title = "The Fuzzing Platform 2: Instrumentation"
+track = "tool"
+kind = "raid"
+brief = "Add compile time and binary only instrumentation so the platform can fuzz both source and closed targets you own, with coverage from each. Compare the reach of the two modes on the same target."
+skills = ["instrumentation", "coverage"]
+
+[[quest]]
+id = "s-fuzz-3-structured"
+title = "The Fuzzing Platform 3: Structured Inputs"
+track = "tool"
+kind = "raid"
+brief = "Add grammar and structure aware mutation so the platform fuzzes complex formats and protocols past shallow parsers. Find a bug in a structured target that byte mutation could not reach."
+skills = ["grammars", "fuzzing"]
+
+[[quest]]
+id = "s-fuzz-4-triage"
+title = "The Fuzzing Platform 4: Triage and Minimization"
+track = "tool"
+kind = "raid"
+brief = "Add automatic crash triage, input minimization and exploitability hints so a campaign produces clean, ranked, reproducible bugs. Run it on a target and hand yourself a tidy bug list."
+skills = ["triage", "automation"]
+
+[[quest]]
+id = "s-fuzz-5-continuous"
+title = "The Fuzzing Platform 5: Continuous Fuzzing"
+track = "tool"
+kind = "raid"
+brief = "Make the platform run continuously in CI across your suite with persistent corpora, dashboards and a path from crash to tracked bug. Operate it for a period and report the bugs found and fixed."
+skills = ["continuous", "platform"]
+
+# ---- Cryptography: The Crypto Verifier ----
+
+[[quest]]
+id = "s-crypto-1-library"
+title = "The Crypto Toolkit 1: Primitives Done Right"
+track = "crypto"
+kind = "raid"
+brief = "Build a small cryptographic toolkit with correct, constant time implementations of a hash, an AEAD and a signature, with test vectors and a timing harness. The goal is correctness and discipline, not novelty."
+skills = ["crypto", "implementation"]
+
+[[quest]]
+id = "s-crypto-2-misuse-checker"
+title = "The Crypto Toolkit 2: A Misuse Checker"
+track = "crypto"
+kind = "raid"
+brief = "Build a static checker that finds cryptographic misuse (ECB, static IVs, home made MACs, weak randomness) in a language you use, and run it across your apps and open source checkouts. Confirm it catches planted cases."
+skills = ["static analysis", "crypto"]
+
+[[quest]]
+id = "s-crypto-3-protocol-model"
+title = "The Crypto Toolkit 3: Modeling a Protocol"
+track = "crypto"
+kind = "raid"
+brief = "Model a small protocol you designed in a formal analysis tool and check its security goals, then connect the model to your implementation and fix any gap the model reveals. Document what the proof does and does not cover."
+skills = ["formal methods", "protocols"]
+
+[[quest]]
+id = "s-crypto-4-cryptanalysis-suite"
+title = "The Crypto Toolkit 4: A Cryptanalysis Suite"
+track = "crypto"
+kind = "raid"
+brief = "Package your cryptanalysis techniques (oracle attacks, lattice nonce recovery, batch GCD, timing) into a reusable suite that runs against lab targets. Point it at a service with planted flaws and let it find them."
+skills = ["cryptanalysis", "suite"]
+
+[[quest]]
+id = "s-crypto-5-migration-engine"
+title = "The Crypto Toolkit 5: A Crypto Agility Engine"
+track = "crypto"
+kind = "raid"
+brief = "Build tooling that inventories cryptographic use across the range and drives a migration (for example to post quantum or stronger primitives) with verification at each step. Run a migration end to end in the lab."
+skills = ["agility", "migration"]
+
+# ---- Web: The DAST Engine ----
+
+[[quest]]
+id = "s-dast-1-crawler"
+title = "The DAST Engine 1: Crawler"
+track = "web"
+kind = "raid"
+brief = "Build a crawler that maps a modern web application including script driven navigation and authenticated areas, producing a complete request model. Validate the coverage against the Ledger's known surface."
+skills = ["dast", "crawling"]
+
+[[quest]]
+id = "s-dast-2-injection"
+title = "The DAST Engine 2: Injection Testing"
+track = "web"
+kind = "raid"
+brief = "Add active testing for the injection classes with safe payloads and reliable detection of success, tuned against false positives. Run it on the vulnerable and fixed Ledger and compare the results."
+skills = ["injection", "scanning"]
+
+[[quest]]
+id = "s-dast-3-authz"
+title = "The DAST Engine 3: Access Control Testing"
+track = "web"
+kind = "raid"
+brief = "Add authorization testing that compares what different roles can reach and flags broken object and function level access, which generic scanners miss. Catch the Ledger's planted authorization flaws."
+skills = ["authorization", "testing"]
+
+[[quest]]
+id = "s-dast-4-logic"
+title = "The DAST Engine 4: Stateful and Logic Testing"
+track = "web"
+kind = "raid"
+brief = "Add stateful sequences so the engine can test multi step flows and some business logic abuse, driven by annotations you provide. Show it catching a workflow bypass in the Ledger."
+skills = ["logic", "stateful"]
+
+[[quest]]
+id = "s-dast-5-ci"
+title = "The DAST Engine 5: In the Pipeline"
+track = "web"
+kind = "raid"
+brief = "Integrate the engine into CI with authenticated scans from the app's schema, baselines to suppress known issues, and a fail on new findings. Run it as a gate on the Ledger over several changes."
+skills = ["ci", "dast"]
+
+# ---- Secure Development: The SAST Engine ----
+
+[[quest]]
+id = "s-sast-1-frontend"
+title = "The SAST Engine 1: Parsing and IR"
+track = "appsec"
+kind = "raid"
+brief = "Build the front end of a static analyzer for a language you use: parse to an AST and lower to an intermediate representation with a control flow graph. Validate it on your own code."
+skills = ["static analysis", "ir"]
+
+[[quest]]
+id = "s-sast-2-dataflow"
+title = "The SAST Engine 2: Taint and Data Flow"
+track = "appsec"
+kind = "raid"
+brief = "Add data flow and taint tracking so the engine follows untrusted input to dangerous sinks across functions. Catch an injection in the Ledger and show the path it reports."
+skills = ["data flow", "taint"]
+
+[[quest]]
+id = "s-sast-3-rules"
+title = "The SAST Engine 3: A Rule Language"
+track = "appsec"
+kind = "raid"
+brief = "Design a rule language so others can express new checks without touching the engine, and write rules for your own recurring bug patterns. Prove a rule catches a planted case and stays quiet otherwise."
+skills = ["rules", "dsl"]
+
+[[quest]]
+id = "s-sast-4-precision"
+title = "The SAST Engine 4: Precision"
+track = "appsec"
+kind = "raid"
+brief = "Reduce false positives with better modeling (sanitizers, interprocedural context) and measure precision and recall on a labeled set of your code. Report the tradeoffs you chose and why."
+skills = ["precision", "analysis"]
+
+[[quest]]
+id = "s-sast-5-ci"
+title = "The SAST Engine 5: Developer Integration"
+track = "appsec"
+kind = "raid"
+brief = "Integrate the engine into the developer workflow: fast incremental scans, clear findings with fixes, and a review gate. Run it across the suite and show it catching issues before merge over several changes."
+skills = ["integration", "sast"]
+
+# ---- Identity: The Attack Path Engine ----
+
+[[quest]]
+id = "s-path-1-collection"
+title = "The Attack Path Engine 1: Collection"
+track = "iam"
+kind = "raid"
+brief = "Build a collector that gathers identities, permissions and sessions from your lab directory and cloud into a graph, safely and with minimal privilege. Validate the graph against the known lab forest."
+skills = ["active directory", "collection"]
+
+[[quest]]
+id = "s-path-2-graph"
+title = "The Attack Path Engine 2: The Graph Model"
+track = "iam"
+kind = "raid"
+brief = "Model identities, resources and the edges between them (rights, memberships, sessions) so attack paths become graph queries. Reproduce a known path in the lab as a query result."
+skills = ["graph", "modeling"]
+
+[[quest]]
+id = "s-path-3-pathfinding"
+title = "The Attack Path Engine 3: Pathfinding"
+track = "iam"
+kind = "raid"
+brief = "Add pathfinding that surfaces the shortest and most dangerous routes to high privilege, with the actions each edge requires. Find every path to tier 0 in the lab forest and rank them."
+skills = ["pathfinding", "analysis"]
+
+[[quest]]
+id = "s-path-4-remediation"
+title = "The Attack Path Engine 4: Remediation Guidance"
+track = "iam"
+kind = "raid"
+brief = "Make the engine recommend the single changes that cut the most paths, and simulate the effect of a fix before it is applied. Use it to drive the lab forest to no path to tier 0."
+skills = ["remediation", "identity"]
+
+# ---- Reverse Engineering: The Decompiler ----
+
+[[quest]]
+id = "s-dec-1-disassembler"
+title = "The Decompiler 1: Disassembly"
+track = "re"
+kind = "raid"
+brief = "Build a disassembler for one architecture with accurate instruction decoding and function and basic block recovery. Validate it against your own binaries and a trusted reference."
+skills = ["disassembly", "architecture"]
+
+[[quest]]
+id = "s-dec-2-lifting"
+title = "The Decompiler 2: Lifting to IR"
+track = "re"
+kind = "raid"
+brief = "Lift the disassembly into an intermediate representation that captures the semantics, so later analysis is architecture independent. Confirm the IR matches the behavior on test functions."
+skills = ["lifting", "ir"]
+
+[[quest]]
+id = "s-dec-3-dataflow"
+title = "The Decompiler 3: Data Flow and Types"
+track = "re"
+kind = "raid"
+brief = "Add data flow analysis and basic type recovery over the IR to turn it toward readable variables and expressions. Measure the improvement on your own stripped binaries."
+skills = ["data flow", "types"]
+
+[[quest]]
+id = "s-dec-4-controlflow"
+title = "The Decompiler 4: Control Flow Recovery"
+track = "re"
+kind = "raid"
+brief = "Recover high level control structures (loops, conditionals) from the graph so the output reads like source. Compare your decompiler's output with a reference on the same functions."
+skills = ["control flow", "decompilation"]
+
+[[quest]]
+id = "s-dec-5-output"
+title = "The Decompiler 5: Readable Output"
+track = "re"
+kind = "raid"
+brief = "Produce clean pseudo code with naming, comments and cross references, and let an analyst refine it interactively. Decompile a non trivial function of your own to readable, correct code."
+skills = ["output", "usability"]
+
+[[quest]]
+id = "s-dec-6-scripting"
+title = "The Decompiler 6: Automation"
+track = "re"
+kind = "raid"
+brief = "Expose a scripting interface so analyses run across many functions and binaries automatically, and write one that triages a batch of your samples. Report the time it saves over manual work."
+skills = ["scripting", "automation"]
+
+# ---- Binary Exploitation: The Exploitation Framework ----
+
+[[quest]]
+id = "s-exframe-1-primitives"
+title = "The Exploitation Framework 1: Primitives"
+track = "pwn"
+kind = "raid"
+brief = "Build a framework that abstracts the building blocks of exploitation (memory layout, leaks, reads, writes) so an exploit is expressed at a high level against a lab target. Reproduce an earlier exploit through it."
+skills = ["exploitation", "framework"]
+
+[[quest]]
+id = "s-exframe-2-rop"
+title = "The Exploitation Framework 2: Automatic Chaining"
+track = "pwn"
+kind = "raid"
+brief = "Add automatic gadget discovery and chain building so the framework assembles a return oriented payload for a goal you specify, against your own binaries. Verify the generated chains run."
+skills = ["rop", "automation"]
+
+[[quest]]
+id = "s-exframe-3-heap"
+title = "The Exploitation Framework 3: Heap Modeling"
+track = "pwn"
+kind = "raid"
+brief = "Model allocator state so the framework can plan heap grooming for a target, reading the allocator you support. Use it to make a flaky heap exploit reliable on a lab program."
+skills = ["heap", "modeling"]
+
+[[quest]]
+id = "s-exframe-4-symbolic"
+title = "The Exploitation Framework 4: Symbolic Assist"
+track = "pwn"
+kind = "raid"
+brief = "Integrate symbolic execution to find inputs that reach a bug and to solve constraints for a primitive, against lab targets. Show it finding a path a human would have spent hours on."
+skills = ["symbolic execution", "solving"]
+
+[[quest]]
+id = "s-exframe-5-defense"
+title = "The Exploitation Framework 5: The Defender's Output"
+track = "pwn"
+kind = "raid"
+brief = "Make the framework emit, for every exploit it builds, the mitigations and detections that would stop it, backed by tests. Run it on your lab targets and produce the paired attack and defense report."
+skills = ["defense", "exploitation"]
+
+# ---- Malware Analysis: The Analysis Sandbox ----
+
+[[quest]]
+id = "s-sandbox-1-isolation"
+title = "The Analysis Sandbox 1: Isolation"
+track = "mal"
+kind = "raid"
+brief = "Build an automated analysis sandbox with hard isolation, snapshots and a guaranteed no live network path, that detonates a submitted sample and resets cleanly. Prove the isolation holds under a test sample that tries to escape."
+skills = ["sandbox", "isolation"]
+
+[[quest]]
+id = "s-sandbox-2-instrumentation"
+title = "The Analysis Sandbox 2: Instrumentation"
+track = "mal"
+kind = "raid"
+brief = "Instrument the guest to capture process, file, registry, network and API behavior with minimal tells, and produce a structured behavior report. Validate it against your own test samples."
+skills = ["instrumentation", "behavior"]
+
+[[quest]]
+id = "s-sandbox-3-network"
+title = "The Analysis Sandbox 3: Simulated Network"
+track = "mal"
+kind = "raid"
+brief = "Add a simulated internet that answers DNS, HTTP and C2 so samples reveal their network behavior without reaching out. Show a lab sample's callbacks captured against the simulation."
+skills = ["network simulation", "sandbox"]
+
+[[quest]]
+id = "s-sandbox-4-extraction"
+title = "The Analysis Sandbox 4: Indicator Extraction"
+track = "mal"
+kind = "raid"
+brief = "Automatically extract indicators, configuration and signatures from a detonation and from memory, producing machine consumable output. Run a batch of your samples and check the extractions."
+skills = ["extraction", "indicators"]
+
+[[quest]]
+id = "s-sandbox-5-pipeline"
+title = "The Analysis Sandbox 5: The Pipeline"
+track = "mal"
+kind = "raid"
+brief = "Wire the sandbox into a submission to report pipeline that scales to a queue of samples and feeds detections to the Watchtower. Operate it on a batch and confirm the detections fire on reruns."
+skills = ["pipeline", "automation"]
+
+# ---- Detection: The SIEM ----
+
+[[quest]]
+id = "s-siem-1-ingest"
+title = "The SIEM 1: Ingestion"
+track = "detect"
+kind = "raid"
+brief = "Build the ingestion core of a SIEM: collectors, parsing to a common schema, and reliable buffered delivery at the range's event rate with no silent loss. Prove it against a known event volume."
+skills = ["siem", "ingestion"]
+
+[[quest]]
+id = "s-siem-2-storage"
+title = "The SIEM 2: Storage and Search"
+track = "detect"
+kind = "raid"
+brief = "Add storage with tiered retention and a query engine fast enough to hunt over a month of range data. Benchmark search latency and cost and tune the schema."
+skills = ["storage", "search"]
+
+[[quest]]
+id = "s-siem-3-rules"
+title = "The SIEM 3: The Detection Engine"
+track = "detect"
+kind = "raid"
+brief = "Build a detection engine with a rule language, scheduled and streaming evaluation, and correlation across sources. Port your detection content to it and catch a multi stage attack."
+skills = ["detection", "correlation"]
+
+[[quest]]
+id = "s-siem-4-alerting"
+title = "The SIEM 4: Alerting and Cases"
+track = "detect"
+kind = "raid"
+brief = "Add alert enrichment, deduplication, and case management so a triager works from context not noise. Run a batch of staged alerts through it and measure the triage time."
+skills = ["alerting", "cases"]
+
+[[quest]]
+id = "s-siem-5-content-tests"
+title = "The SIEM 5: Content Testing"
+track = "detect"
+kind = "raid"
+brief = "Build the framework that unit tests detections by replaying saved telemetry and asserting the alerts, and wire it into the content pipeline. Show a broken rule failing its test in CI."
+skills = ["testing", "detection"]
+
+[[quest]]
+id = "s-siem-6-scale"
+title = "The SIEM 6: Scale and Operations"
+track = "detect"
+kind = "raid"
+brief = "Make the SIEM operate at the enterprise range's scale with monitoring of its own pipeline and health, and run a full attack chain through it measuring time to detect at each stage. Report the numbers."
+skills = ["scale", "operations"]
+
+# ---- Forensics: The Forensic Framework ----
+
+[[quest]]
+id = "s-forensic-1-acquisition"
+title = "The Forensic Framework 1: Acquisition"
+track = "dfir"
+kind = "raid"
+brief = "Build acquisition for disk, memory and triage artifacts with verified integrity and a chain of custody log, across Linux and Windows range hosts. Validate the images against known data."
+skills = ["acquisition", "integrity"]
+
+[[quest]]
+id = "s-forensic-2-parsers"
+title = "The Forensic Framework 2: Artifact Parsers"
+track = "dfir"
+kind = "raid"
+brief = "Build parsers for the key operating system artifacts into a common timeline schema, covering the execution, persistence and access evidence you rely on. Validate against artifacts you generate."
+skills = ["artifacts", "parsing"]
+
+[[quest]]
+id = "s-forensic-3-timeline"
+title = "The Forensic Framework 3: Timelining"
+track = "dfir"
+kind = "raid"
+brief = "Build a timeline engine that merges artifacts across hosts and sources and lets an analyst filter to the story, with provenance on every entry. Reconstruct a staged intrusion with it."
+skills = ["timeline", "analysis"]
+
+[[quest]]
+id = "s-forensic-4-memory"
+title = "The Forensic Framework 4: Memory Analysis"
+track = "dfir"
+kind = "raid"
+brief = "Add memory analysis that recovers processes, injected code and network state and ties it into the timeline. Validate it against a host where you ran a known test tool."
+skills = ["memory", "forensics"]
+
+[[quest]]
+id = "s-forensic-5-collaboration"
+title = "The Forensic Framework 5: Scale and Collaboration"
+track = "dfir"
+kind = "raid"
+brief = "Make the framework handle a multi host case with several analysts, shared findings and a reproducible report. Run a full case through it end to end and produce the deliverable."
+skills = ["collaboration", "reporting"]
+
+# ---- Cloud: The Policy Engine ----
+
+[[quest]]
+id = "s-policy-1-model"
+title = "The Policy Engine 1: The Model"
+track = "cloud"
+kind = "raid"
+brief = "Build a model of your cloud sandbox's resources, identities and their effective permissions, collected safely. Validate the effective access it computes against reality on known cases."
+skills = ["cloud", "model"]
+
+[[quest]]
+id = "s-policy-2-evaluation"
+title = "The Policy Engine 2: Policy as Code"
+track = "cloud"
+kind = "raid"
+brief = "Add a policy language so guardrails are expressed as code and evaluated against the model, with clear pass and fail and the reason. Encode your guardrails and catch planted violations."
+skills = ["policy", "evaluation"]
+
+[[quest]]
+id = "s-policy-3-attackpaths"
+title = "The Policy Engine 3: Cloud Attack Paths"
+track = "cloud"
+kind = "raid"
+brief = "Add attack path analysis over the model so the engine finds privilege escalation and exposure chains in the sandbox. Reproduce a known escalation path as an engine finding."
+skills = ["attack paths", "cloud"]
+
+[[quest]]
+id = "s-policy-4-prevention"
+title = "The Policy Engine 4: Prevention in the Pipeline"
+track = "cloud"
+kind = "raid"
+brief = "Run the engine in the infrastructure pipeline so insecure changes fail before they are applied, with the smallest fix suggested. Show an insecure change blocked at plan time."
+skills = ["prevention", "iac"]
+
+[[quest]]
+id = "s-policy-5-posture"
+title = "The Policy Engine 5: Continuous Posture"
+track = "cloud"
+kind = "raid"
+brief = "Run the engine continuously against the live sandbox to track posture and drift, prioritizing by real risk, and feed findings to the Watchtower. Operate it and report the posture trend."
+skills = ["posture", "cloud"]
+
+# ---- GRC: The Compliance Engine ----
+
+[[quest]]
+id = "s-compliance-1-model"
+title = "The Compliance Engine 1: Controls as Data"
+track = "grc"
+kind = "raid"
+brief = "Model controls, their mapping to frameworks, and the evidence that satisfies them as structured data, so compliance becomes queryable. Encode one framework for the range."
+skills = ["compliance", "model"]
+
+[[quest]]
+id = "s-compliance-2-evidence"
+title = "The Compliance Engine 2: Automated Evidence"
+track = "grc"
+kind = "raid"
+brief = "Build automated collectors that gather live evidence for technical controls from the range and cloud, so a control's status reflects reality. Show a control going red when you break it."
+skills = ["evidence", "automation"]
+
+[[quest]]
+id = "s-compliance-3-crosswalk"
+title = "The Compliance Engine 3: Framework Crosswalk"
+track = "grc"
+kind = "raid"
+brief = "Add crosswalks so one piece of evidence satisfies controls across several frameworks, and show the coverage for two frameworks at once from the same data. Validate a mapping by hand."
+skills = ["frameworks", "crosswalk"]
+
+[[quest]]
+id = "s-compliance-4-reporting"
+title = "The Compliance Engine 4: Reporting and Audit"
+track = "grc"
+kind = "raid"
+brief = "Generate audit ready reports and a live posture dashboard from the engine, with drill down to the evidence for each control. Produce the package an assessor would accept for the range."
+skills = ["reporting", "audit"]
+
+# ---- Hardware: The Firmware Framework ----
+
+[[quest]]
+id = "s-firmware-1-extraction"
+title = "The Firmware Framework 1: Extraction"
+track = "hw"
+kind = "raid"
+brief = "Build tooling that extracts and identifies the components of firmware images from devices you own across formats and filesystems. Validate it against images you understand."
+skills = ["firmware", "extraction"]
+
+[[quest]]
+id = "s-firmware-2-analysis"
+title = "The Firmware Framework 2: Static Analysis"
+track = "hw"
+kind = "raid"
+brief = "Add static analysis that finds secrets, weak configuration and known bad components in extracted firmware, with a report. Confirm it catches the issues you planted in a test image."
+skills = ["firmware", "analysis"]
+
+[[quest]]
+id = "s-firmware-3-emulation"
+title = "The Firmware Framework 3: Emulation"
+track = "hw"
+kind = "raid"
+brief = "Add emulation so firmware from a device you own runs without the hardware, with stubbed peripherals, enough to analyze an input handler dynamically. Reach an interactive state on a real image."
+skills = ["emulation", "firmware"]
+
+[[quest]]
+id = "s-firmware-4-fuzzing"
+title = "The Firmware Framework 4: Fuzzing Emulated Firmware"
+track = "hw"
+kind = "raid"
+brief = "Fuzz an input handler in the emulated firmware with coverage feedback, find a crash, and tie it back to the firmware code. Keep the crashing input as a regression case."
+skills = ["fuzzing", "firmware"]
+
+# ---- Adversary Emulation: The Emulation Platform ----
+
+[[quest]]
+id = "s-emuplat-1-agent"
+title = "The Emulation Platform 1: The Agent"
+track = "red"
+kind = "raid"
+brief = "Build a contained emulation agent and server that run only inside the range over an encrypted channel, with tasking and logging, so every action is recorded. Prove the isolation and the audit trail."
+skills = ["emulation", "agent"]
+
+[[quest]]
+id = "s-emuplat-2-techniques"
+title = "The Emulation Platform 2: A Technique Library"
+track = "red"
+kind = "raid"
+brief = "Build a library of emulation techniques mapped to ATT&CK that run safely through the platform, each with a cleanup. Reproduce a known chain from the library against the range."
+skills = ["techniques", "att&ck"]
+
+[[quest]]
+id = "s-emuplat-3-plans"
+title = "The Emulation Platform 3: Plans and Scenarios"
+track = "red"
+kind = "raid"
+brief = "Let plans sequence techniques into full scenarios modeled on real actors, with decision points, run through the platform. Execute a multi stage plan against the range within your rules."
+skills = ["plans", "emulation"]
+
+[[quest]]
+id = "s-emuplat-4-measurement"
+title = "The Emulation Platform 4: Measuring Detection"
+track = "red"
+kind = "raid"
+brief = "Have the platform correlate each action with the defender's detections automatically, producing a coverage map per run. Run a plan and generate the map without manual bookkeeping."
+skills = ["measurement", "purple team"]
+
+[[quest]]
+id = "s-emuplat-5-continuous"
+title = "The Emulation Platform 5: Continuous Validation"
+track = "red"
+kind = "raid"
+brief = "Run a safe subset of plans on a schedule against the range so detection coverage is measured continuously and regressions alert. Operate it and show a staged detection regression being caught."
+skills = ["continuous", "validation"]
+# ---- Supplement: AI red team tool ----
+
+[[quest]]
+id = "s-ai-security-tool-1"
+title = "The AI Red Team Tool 1: Probes"
+track = "tool"
+kind = "raid"
+brief = "Build a tool that runs a growing library of safety and security probes (injection, leakage, harmful output, tool abuse) against a model endpoint you own and records which succeed. Baseline it against your own feature."
+skills = ["ai security", "tooling"]
+
+[[quest]]
+id = "s-ai-security-tool-2"
+title = "The AI Red Team Tool 2: Reporting and CI"
+track = "tool"
+kind = "raid"
+brief = "Make the AI red team tool produce a clear report and run in CI against your model features, failing the build on a regression in safety or security. Operate it across several changes and show it catching a regression."
+skills = ["ai security", "ci"]
+
+# ---- Boss ----
+
+[[quest]]
+id = "s-boss-forging-the-arsenal"
+title = "BOSS: Forging the Arsenal"
+track = "red"
+kind = "boss"
+brief = "Run the whole arsenal you built as one system against the range: your emulation platform drives an attack, your host sensor and NSM engine and SIEM detect it, your forensic framework reconstructs it, your fuzzing and exploitation frameworks prove and then fix a bug in a lab target, and your policy and compliance engines show the environment hardened. Deliver the integrated report: what each tool caught, built or proved, and where each still falls short, with the evidence."
+skills = ["everything from S-Rank"]

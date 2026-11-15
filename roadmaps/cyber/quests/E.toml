@@ -1,0 +1,1532 @@
+# E-Rank: The Lab Awakens
+# Absolute beginner. The lab, the shell, packets, hashes, logs and the web from the inside. Mostly drills.
+# List quests in the recommended order. Keep the boss block last.
+
+# ---- Systems Foundations: the lab ----
+
+[[quest]]
+id = "lab-hypervisor"
+title = "Your First Virtual Machine"
+track = "found"
+kind = "drill"
+brief = "Install a hypervisor (VirtualBox, VMware or KVM), create a Linux VM, take a snapshot, break something on purpose, and revert to the snapshot."
+skills = ["virtualization", "snapshots"]
+
+[[quest]]
+id = "lab-isolated-network"
+title = "An Isolated Lab Network"
+track = "found"
+kind = "drill"
+brief = "Create a host only or internal network with no route to the internet. Put two VMs on it and prove they can ping each other but cannot reach any outside address."
+skills = ["lab networking", "isolation"]
+
+[[quest]]
+id = "lab-rules-of-engagement"
+title = "Rules of Engagement"
+track = "found"
+kind = "drill"
+brief = "Write a one page `RULES.md` for your lab: the address ranges in scope, the machines you own, what is never touched, and how you reset a target. Every later attack quest stays inside it."
+skills = ["scope", "ethics"]
+
+[[quest]]
+id = "lab-notes-repo"
+title = "The Lab Notebook"
+track = "found"
+kind = "drill"
+brief = "Create a git repository for your lab notes with a folder per rank and a template for each quest: goal, steps, evidence, lessons. Commit your rules of engagement as the first entry."
+skills = ["git", "documentation"]
+
+[[quest]]
+id = "shell-navigation"
+title = "Moving Around the Shell"
+track = "found"
+kind = "drill"
+brief = "Using only `cd`, `ls -la`, `pwd`, `find` and `less`, locate every file under `/etc` modified in the last day and every file larger than 10 MB on the VM."
+skills = ["shell", "find"]
+
+[[quest]]
+id = "linux-fhs-tour"
+title = "The Filesystem Hierarchy"
+track = "found"
+kind = "drill"
+brief = "Write one line on what lives in each of `/etc`, `/var`, `/tmp`, `/home`, `/root`, `/proc`, `/dev`, `/usr/bin` and `/opt`, and name one file in each that matters to an attacker or defender."
+skills = ["filesystem", "linux"]
+
+[[quest]]
+id = "file-permissions-octal"
+title = "Permissions in Octal"
+track = "found"
+kind = "drill"
+brief = "Create files and directories with modes 600, 644, 700, 750 and 1777, verify each with `stat`, and explain why `/tmp` has the sticky bit and what breaks without it."
+skills = ["permissions", "chmod"]
+
+[[quest]]
+id = "users-and-groups"
+title = "Users and Groups"
+track = "found"
+kind = "drill"
+brief = "Add two users and a shared group, give the group a project directory nobody else can read, and show the relevant lines of `/etc/passwd`, `/etc/group` and `/etc/shadow`."
+skills = ["users", "groups"]
+
+[[quest]]
+id = "sudo-least-privilege"
+title = "Sudo With Least Privilege"
+track = "found"
+kind = "drill"
+brief = "Configure `sudoers` so one user may restart a single service and nothing else. Prove that `sudo -l` shows only that, and that a shell escape through it is not possible."
+skills = ["sudo", "least privilege"]
+
+[[quest]]
+id = "processes-and-signals"
+title = "Processes and Signals"
+track = "found"
+kind = "drill"
+brief = "Start a long running process, find it with `ps`, `pgrep` and `top`, send it SIGSTOP, SIGCONT, SIGTERM and SIGKILL, and record its parent, owner and open files with `lsof`."
+skills = ["processes", "signals"]
+
+[[quest]]
+id = "systemd-services"
+title = "Services Under systemd"
+track = "found"
+kind = "drill"
+brief = "Write a unit file for a small script, enable it at boot, read its logs with `journalctl -u`, and list every service enabled on the VM with a note on which ones it does not need."
+skills = ["systemd", "services"]
+
+[[quest]]
+id = "package-management"
+title = "Packages and Their Origins"
+track = "found"
+kind = "drill"
+brief = "Install, verify and remove a package with your distribution's manager, list where its files went, and show which repository and signing key it came from."
+skills = ["packages", "signing"]
+
+[[quest]]
+id = "ssh-key-login"
+title = "SSH With Keys"
+track = "found"
+kind = "drill"
+brief = "Generate an Ed25519 key pair, log in to a lab VM with it, then disable password authentication and root login and prove both are refused."
+skills = ["ssh", "keys"]
+
+[[quest]]
+id = "cron-audit"
+title = "Scheduled Jobs Audit"
+track = "found"
+kind = "drill"
+brief = "Find every scheduled job on the VM: user crontabs, `/etc/cron.*`, and systemd timers. Add one of your own and write which locations an attacker would use to persist."
+skills = ["cron", "persistence"]
+
+[[quest]]
+id = "path-order"
+title = "The PATH Order Trap"
+track = "found"
+kind = "drill"
+brief = "On your own VM, put a fake `ls` in a directory that comes first in a user's `PATH` and show it runs instead of the real one. Then explain why `.` must never be in `PATH`."
+skills = ["path", "hijacking"]
+
+[[quest]]
+id = "suid-hunt"
+title = "Find the SUID Binaries"
+track = "found"
+kind = "drill"
+brief = "List every SUID and SGID file on the VM with `find`, explain what SUID does, and mark which ones are standard and which ones you would remove on a server."
+skills = ["suid", "privilege"]
+
+[[quest]]
+id = "var-log-tour"
+title = "Where the Logs Live"
+track = "found"
+kind = "drill"
+brief = "Find the authentication, kernel, package and web server logs on your VM, trigger one event that lands in each (a failed `sudo`, a package install), and locate the line."
+skills = ["logs", "linux"]
+
+[[quest]]
+id = "journalctl-queries"
+title = "Querying the Journal"
+track = "found"
+kind = "drill"
+brief = "With `journalctl`, show every log line from the last boot with priority warning or worse, every SSH login of today, and the output as JSON for one unit."
+skills = ["journald", "queries"]
+
+[[quest]]
+id = "linux-net-commands"
+title = "Network From the Host"
+track = "found"
+kind = "drill"
+brief = "With `ip addr`, `ip route`, `ss -tulpn` and `resolvectl` (or `/etc/resolv.conf`), describe your VM's addresses, default gateway, DNS server and every listening port with its process."
+skills = ["ip", "ss"]
+
+[[quest]]
+id = "text-tools-on-logs"
+title = "grep, awk and sed on Logs"
+track = "found"
+kind = "drill"
+brief = "From an `auth.log`, print the ten source IPs with the most failed SSH logins, using one pipeline of `grep`, `awk`, `sort` and `uniq -c`."
+skills = ["grep", "awk"]
+
+[[quest]]
+id = "disks-and-mounts"
+title = "Disks and Mount Options"
+track = "found"
+kind = "drill"
+brief = "Add a virtual disk, partition, format and mount it, then remount it with `noexec,nosuid,nodev` and prove a script on it can no longer be executed."
+skills = ["mounts", "hardening"]
+
+[[quest]]
+id = "backup-restore-test"
+title = "A Backup You Have Restored"
+track = "found"
+kind = "drill"
+brief = "Back up a directory with `tar` or `restic`, delete the original, restore it on a different VM and compare hashes. A backup is only real once it has been restored."
+skills = ["backups", "integrity"]
+
+[[quest]]
+id = "patching-updates"
+title = "Patch Status"
+track = "found"
+kind = "drill"
+brief = "Enable automatic security updates on a Linux VM and list the pending updates and the last update time on a Windows VM. Note which installed packages have known CVEs."
+skills = ["patching", "updates"]
+
+[[quest]]
+id = "docker-first-container"
+title = "A First Container"
+track = "found"
+kind = "drill"
+brief = "Run a web server in Docker, publish a port, inspect the container's processes, users and mounts, and show what user the process runs as inside and outside the container."
+skills = ["docker", "containers"]
+
+[[quest]]
+id = "powershell-basics"
+title = "PowerShell Basics"
+track = "found"
+kind = "drill"
+brief = "On a Windows VM, use `Get-Process`, `Get-Service`, `Get-ChildItem`, `Get-NetTCPConnection` and `Where-Object` to list running services, listening ports and the largest files in a user profile."
+skills = ["powershell", "windows"]
+
+[[quest]]
+id = "windows-users-uac"
+title = "Windows Users and UAC"
+track = "found"
+kind = "drill"
+brief = "Create a standard user and an administrator, compare their tokens with `whoami /all`, and show the difference between an elevated and a non elevated administrator prompt."
+skills = ["windows", "uac"]
+
+[[quest]]
+id = "windows-services"
+title = "Windows Services"
+track = "found"
+kind = "drill"
+brief = "List services with `sc query` and `Get-Service`, find each one's binary path and account, and identify every service running as LocalSystem."
+skills = ["services", "windows"]
+
+[[quest]]
+id = "windows-registry-tour"
+title = "The Registry"
+track = "found"
+kind = "drill"
+brief = "Find the Run keys, the installed software list, the services key and the last logged on user in the registry, and export one key with `reg export`."
+skills = ["registry", "windows"]
+
+[[quest]]
+id = "windows-event-viewer"
+title = "Event Viewer"
+track = "found"
+kind = "drill"
+brief = "Generate a failed logon, a successful logon and a service install on your Windows VM and find events 4625, 4624 and 7045 in Event Viewer and with `Get-WinEvent`."
+skills = ["event logs", "windows"]
+
+[[quest]]
+id = "ntfs-acls"
+title = "NTFS ACLs"
+track = "found"
+kind = "drill"
+brief = "With `icacls`, give one user read only access to a folder, deny another, and explain the result when a user is in two groups with conflicting entries."
+skills = ["acl", "ntfs"]
+
+[[quest]]
+id = "windows-scheduled-tasks"
+title = "Scheduled Tasks"
+track = "found"
+kind = "drill"
+brief = "Create a scheduled task with `schtasks`, find it in Task Scheduler and in `C:\\Windows\\System32\\Tasks`, and list every task that runs as SYSTEM."
+skills = ["scheduled tasks", "persistence"]
+
+[[quest]]
+id = "sysinternals-tour"
+title = "Sysinternals Tour"
+track = "found"
+kind = "drill"
+brief = "Use Process Explorer to show a process tree and signatures, Autoruns to list everything that starts at boot, and TCPView to map connections to processes."
+skills = ["sysinternals", "triage"]
+
+[[quest]]
+id = "windows-firewall"
+title = "Windows Firewall"
+track = "found"
+kind = "drill"
+brief = "Block inbound SMB from everything but one lab address with `New-NetFirewallRule`, prove it from a second VM, and export the rule set."
+skills = ["firewall", "windows"]
+
+[[quest]]
+id = "lab-attack-box"
+title = "The Attack Box"
+track = "found"
+kind = "drill"
+brief = "Install a security distribution (Kali or Parrot) as a VM on the isolated network only. Update it, snapshot it, and list the ten tools you expect to use first."
+skills = ["attack box", "lab"]
+
+[[quest]]
+id = "lab-vulnerable-target"
+title = "A Deliberately Vulnerable Target"
+track = "found"
+kind = "drill"
+brief = "Deploy a deliberately vulnerable VM (Metasploitable 2 or a similar training image) on the isolated network, confirm it has no route out, and snapshot it clean."
+skills = ["targets", "isolation"]
+
+[[quest]]
+id = "linux-hardening-baseline"
+title = "Harden a Linux Server"
+track = "found"
+kind = "quest"
+brief = "Harden a fresh Linux VM: host firewall default deny, SSH keys only, unused services removed, automatic updates, sane `umask`. Write a script that checks and reports each item as pass or fail."
+skills = ["hardening", "baseline"]
+
+[[quest]]
+id = "windows-hardening-baseline"
+title = "Harden a Windows Workstation"
+track = "found"
+kind = "quest"
+brief = "Harden a Windows VM: standard user for daily work, firewall on all profiles, SMBv1 off, BitLocker or device encryption on, Defender on with tamper protection. A PowerShell script reports each setting."
+skills = ["hardening", "windows"]
+
+[[quest]]
+id = "lab-range-diagram"
+title = "The Range, Version One"
+track = "found"
+kind = "quest"
+brief = "Bring your attack box, a hardened Linux server, a Windows VM and the vulnerable target up on the isolated network. Draw the diagram with addresses, write a reset procedure, and commit both."
+skills = ["lab design", "documentation"]
+
+# ---- Networks ----
+
+[[quest]]
+id = "tcpip-layers"
+title = "Layers You Can See"
+track = "net"
+kind = "drill"
+brief = "Capture one web request and, for a single packet, name the Ethernet, IP, TCP and HTTP fields that belong to each layer and what each one is for."
+skills = ["tcp/ip", "layers"]
+
+[[quest]]
+id = "subnetting"
+title = "Subnetting by Hand"
+track = "net"
+kind = "drill"
+brief = "For ten CIDR blocks, compute network address, broadcast, usable range and host count by hand, then check your answers with `ipcalc`."
+skills = ["cidr", "subnets"]
+
+[[quest]]
+id = "wireshark-first-capture"
+title = "First Capture"
+track = "net"
+kind = "drill"
+brief = "Capture traffic while loading a page in your lab, then use display filters to show only DNS, only TCP SYN packets, and only traffic to one host."
+skills = ["wireshark", "filters"]
+
+[[quest]]
+id = "tcp-handshake"
+title = "The Three Way Handshake"
+track = "net"
+kind = "drill"
+brief = "Capture a TCP connection from SYN to FIN and annotate each packet's flags, sequence and acknowledgment numbers. Then capture a connection to a closed port and explain the RST."
+skills = ["tcp", "handshake"]
+
+[[quest]]
+id = "udp-vs-tcp"
+title = "UDP Versus TCP"
+track = "net"
+kind = "drill"
+brief = "Send a datagram and a stream with `nc -u` and `nc` between two lab VMs, capture both, and explain why a UDP scan is slower and less certain than a TCP scan."
+skills = ["udp", "tcp"]
+
+[[quest]]
+id = "arp-cache"
+title = "ARP and the Local Network"
+track = "net"
+kind = "drill"
+brief = "Show the ARP cache of two lab VMs, clear it, capture the ARP request and reply that refill it, and explain why ARP has no authentication."
+skills = ["arp", "layer 2"]
+
+[[quest]]
+id = "mac-and-oui"
+title = "MAC Addresses"
+track = "net"
+kind = "drill"
+brief = "Read the MAC addresses on your lab network, look up their vendor prefixes, and change one VM's MAC address to show it is not a trustworthy identity."
+skills = ["mac", "layer 2"]
+
+[[quest]]
+id = "icmp-traceroute"
+title = "Ping and Traceroute"
+track = "net"
+kind = "drill"
+brief = "Capture a `ping` and a `traceroute` and explain the ICMP types involved, how TTL makes traceroute work, and why some hops show stars."
+skills = ["icmp", "ttl"]
+
+[[quest]]
+id = "dns-with-dig"
+title = "DNS With dig"
+track = "net"
+kind = "drill"
+brief = "Use `dig` to query A, AAAA, MX, TXT, NS and CNAME records for a domain, follow a lookup with `+trace`, and capture the queries in Wireshark."
+skills = ["dns", "dig"]
+
+[[quest]]
+id = "dns-record-security"
+title = "What DNS Reveals"
+track = "net"
+kind = "drill"
+brief = "For a domain you own or a lab zone you run, list what SPF, DMARC, CAA and TXT records say about its mail and certificates, and what an attacker learns from each."
+skills = ["dns", "recon"]
+
+[[quest]]
+id = "dhcp-dora"
+title = "DHCP From Start to Lease"
+track = "net"
+kind = "drill"
+brief = "Release and renew a lab VM's lease while capturing, label the Discover, Offer, Request and Ack, and list every option the server handed out."
+skills = ["dhcp", "capture"]
+
+[[quest]]
+id = "http-by-netcat"
+title = "HTTP by Hand"
+track = "net"
+kind = "drill"
+brief = "Type a raw HTTP/1.1 GET request into `nc` against a lab web server, then a request with a wrong Host header, and compare both responses."
+skills = ["http", "netcat"]
+
+[[quest]]
+id = "cleartext-protocols"
+title = "Cleartext on the Wire"
+track = "net"
+kind = "drill"
+brief = "Log in to a lab FTP and Telnet service while capturing, recover the password with Follow TCP Stream, then do the same over SSH and show what is visible instead."
+skills = ["cleartext", "ssh"]
+
+[[quest]]
+id = "ports-and-services"
+title = "Well Known Ports"
+track = "net"
+kind = "drill"
+brief = "From memory, list the default ports of 25 common services (SSH, DNS, HTTP, SMB, RDP, LDAP, Kerberos and others), then check yourself against `/etc/services`."
+skills = ["ports", "services"]
+
+[[quest]]
+id = "tcpdump-and-bpf"
+title = "tcpdump and BPF Filters"
+track = "net"
+kind = "drill"
+brief = "Write `tcpdump` filters for: only SYN packets, only DNS over UDP, only traffic to one subnet excluding SSH. Save a capture to a file and open it in Wireshark."
+skills = ["tcpdump", "bpf"]
+
+[[quest]]
+id = "nmap-host-discovery"
+title = "Host Discovery"
+track = "net"
+kind = "drill"
+brief = "Against your isolated lab range only, run `nmap` host discovery with ICMP, ARP and TCP probes, capture each, and explain why the results differ."
+skills = ["nmap", "discovery"]
+
+[[quest]]
+id = "nmap-port-scan"
+title = "Port Scanning Your Lab"
+track = "net"
+kind = "drill"
+brief = "Scan your vulnerable target with a SYN scan and a connect scan, capture both, and explain open, closed and filtered from the packets you see."
+skills = ["nmap", "port scan"]
+
+[[quest]]
+id = "nmap-service-detection"
+title = "Service and Version Detection"
+track = "net"
+kind = "drill"
+brief = "Run `nmap -sV -sC` against your vulnerable target, list each service and version, and for three of them find a published CVE that applies."
+skills = ["nmap", "enumeration"]
+
+[[quest]]
+id = "banner-grabbing"
+title = "Banner Grabbing"
+track = "net"
+kind = "drill"
+brief = "Connect with `nc` to SSH, SMTP, FTP and HTTP on your lab target and record the banner each sends. Then change your own server's banner and show nmap's guess change."
+skills = ["banners", "fingerprinting"]
+
+[[quest]]
+id = "nat-and-home-router"
+title = "NAT and Your Router"
+track = "net"
+kind = "drill"
+brief = "Explain, with your own home network as the example, how NAT maps inside addresses to the outside one, and what a port forward exposes."
+skills = ["nat", "routing"]
+
+[[quest]]
+id = "ipv6-basics"
+title = "IPv6 Basics"
+track = "net"
+kind = "drill"
+brief = "Show the link local and global IPv6 addresses of a lab VM, ping a neighbor over IPv6, and check whether your host firewall rules cover IPv6 as well as IPv4."
+skills = ["ipv6", "firewall"]
+
+[[quest]]
+id = "ufw-first-rules"
+title = "A Host Firewall"
+track = "net"
+kind = "drill"
+brief = "With `ufw` or `firewalld`, allow SSH from one lab address and HTTP from the lab subnet, deny everything else inbound, and prove each rule with a scan from your attack box."
+skills = ["firewall", "rules"]
+
+[[quest]]
+id = "iptables-first-rules"
+title = "nftables or iptables by Hand"
+track = "net"
+kind = "drill"
+brief = "Write the same policy as the previous drill directly in `nftables` or `iptables`, with logging of dropped packets, and find the log lines after a scan."
+skills = ["nftables", "logging"]
+
+[[quest]]
+id = "tls-handshake-peek"
+title = "Peek at a TLS Handshake"
+track = "net"
+kind = "drill"
+brief = "Capture an HTTPS connection and find the ClientHello, the SNI, the chosen cipher suite and the point after which everything is encrypted."
+skills = ["tls", "capture"]
+
+[[quest]]
+id = "wifi-basics"
+title = "Wireless Basics"
+track = "net"
+kind = "drill"
+brief = "On your own Wi Fi, list the SSID, channel, band and security mode with your OS tools, and explain the difference between WPA2 Personal, WPA3 and WPA2 Enterprise."
+skills = ["wifi", "wpa"]
+
+[[quest]]
+id = "vpn-concept"
+title = "What a VPN Does"
+track = "net"
+kind = "drill"
+brief = "Set up WireGuard between two lab VMs, capture traffic outside and inside the tunnel, and write what the tunnel protects and what it does not."
+skills = ["vpn", "wireguard"]
+
+[[quest]]
+id = "proxy-concept"
+title = "Proxies"
+track = "net"
+kind = "drill"
+brief = "Route `curl` through an HTTP proxy and a SOCKS proxy in your lab, show the proxy's logs, and explain what each proxy can see."
+skills = ["proxy", "socks"]
+
+[[quest]]
+id = "lab-network-map"
+title = "Map Your Range"
+track = "net"
+kind = "quest"
+brief = "Scan your whole lab range, then produce a map: every host, every open port, every service and version, and one line of risk per service. Compare it with your diagram and explain every difference."
+skills = ["enumeration", "documentation"]
+
+[[quest]]
+id = "home-network-audit"
+title = "Audit Your Home Network"
+track = "net"
+kind = "quest"
+brief = "On your own home network, list every connected device, change any default credentials, disable WPS and UPnP if unused, update the router firmware, and write down what you changed."
+skills = ["home network", "hardening"]
+
+# ---- Scripting and Security Tooling ----
+
+[[quest]]
+id = "python-setup"
+title = "A Python Workbench"
+track = "tool"
+kind = "drill"
+brief = "Create a `kit` repository with a virtual environment, a `pyproject.toml`, a test runner and a linter. Every tool you write in this roadmap lives here."
+skills = ["python", "tooling"]
+
+[[quest]]
+id = "python-read-lines"
+title = "Reading Big Files"
+track = "tool"
+kind = "drill"
+brief = "Write a script that streams a multi gigabyte log line by line and counts lines, without loading it into memory. Measure its peak memory."
+skills = ["python", "files"]
+
+[[quest]]
+id = "regex-drills"
+title = "Regular Expressions"
+track = "tool"
+kind = "drill"
+brief = "Write and test patterns that match IPv4 addresses, email addresses, ISO timestamps, MD5 and SHA256 hashes, and AWS style access key IDs in a mixed text file."
+skills = ["regex", "parsing"]
+
+[[quest]]
+id = "python-log-parser"
+title = "Parse an Access Log"
+track = "tool"
+kind = "drill"
+brief = "Parse an Apache or nginx access log into records (IP, time, method, path, status, size, agent) and print the top paths returning 404."
+skills = ["parsing", "logs"]
+
+[[quest]]
+id = "python-argparse"
+title = "A Proper CLI"
+track = "tool"
+kind = "drill"
+brief = "Give your log parser a command line with `argparse`: input file, output format (table, CSV, JSON), a status filter, and a useful `--help`."
+skills = ["cli", "argparse"]
+
+[[quest]]
+id = "python-json-csv"
+title = "JSON and CSV Out"
+track = "tool"
+kind = "drill"
+brief = "Make your parser emit valid JSON Lines and CSV, then load each into a spreadsheet and into `jq` and answer one question with each."
+skills = ["json", "csv"]
+
+[[quest]]
+id = "encoding-converter"
+title = "Encoding Converter"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that converts between text, hex, Base64, URL encoding and binary, in both directions, with round trip tests."
+skills = ["encoding", "tests"]
+
+[[quest]]
+id = "cyberchef-recipes"
+title = "CyberChef Recipes"
+track = "tool"
+kind = "drill"
+brief = "Build CyberChef recipes that decode a Base64 then gzip blob, extract all URLs from a document, and XOR decode a string with a known key. Save each recipe."
+skills = ["cyberchef", "decoding"]
+
+[[quest]]
+id = "hash-files-tool"
+title = "Hash Every File"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that walks a directory and writes the SHA256 of every file to a manifest, then a second mode that verifies a directory against a manifest and reports changes."
+skills = ["hashlib", "integrity"]
+
+[[quest]]
+id = "magic-bytes"
+title = "File Type by Magic Bytes"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that identifies PNG, JPEG, PDF, ZIP, ELF and PE files by their first bytes, ignoring the extension, and flags files whose extension lies."
+skills = ["file formats", "magic bytes"]
+
+[[quest]]
+id = "strings-tool"
+title = "Your Own strings"
+track = "tool"
+kind = "drill"
+brief = "Write a `strings` clone that extracts printable ASCII and UTF-16LE runs of a minimum length from any binary, and compare its output to the real one."
+skills = ["binary", "strings"]
+
+[[quest]]
+id = "hexdump-tool"
+title = "Your Own Hexdump"
+track = "tool"
+kind = "drill"
+brief = "Write a hexdump with offsets, hex bytes and an ASCII column, matching `xxd` output exactly for a set of test files."
+skills = ["hex", "binary"]
+
+[[quest]]
+id = "xor-tool"
+title = "XOR Tool"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that XORs a file with a single byte or repeating key, and a mode that tries all 256 single byte keys and ranks the outputs by how much they look like English."
+skills = ["xor", "scoring"]
+
+[[quest]]
+id = "python-sockets"
+title = "Sockets in Python"
+track = "tool"
+kind = "drill"
+brief = "Write a TCP client and an echo server with `socket`, then a version that handles several clients at once. Test them between two lab VMs."
+skills = ["sockets", "networking"]
+
+[[quest]]
+id = "port-checker"
+title = "Is This Port Open"
+track = "tool"
+kind = "drill"
+brief = "Write a function that reports open, closed or filtered for one host and port with a timeout, and test each outcome against your lab firewall."
+skills = ["sockets", "timeouts"]
+
+[[quest]]
+id = "python-http-client"
+title = "HTTP From Code"
+track = "tool"
+kind = "drill"
+brief = "With `requests` or `httpx`, log in to a lab web app, keep the session cookie, fetch a protected page, and print every response header."
+skills = ["http", "sessions"]
+
+[[quest]]
+id = "dns-from-code"
+title = "DNS From Code"
+track = "tool"
+kind = "drill"
+brief = "Resolve a list of names to A, AAAA and MX records in code against your lab resolver, and output a table with failures reported cleanly."
+skills = ["dns", "automation"]
+
+[[quest]]
+id = "scapy-first-packet"
+title = "Crafting Packets"
+track = "tool"
+kind = "drill"
+brief = "With Scapy, build and send an ICMP echo, a TCP SYN and a DNS query to lab hosts, and print the parsed replies."
+skills = ["scapy", "packets"]
+
+[[quest]]
+id = "bash-ping-sweep"
+title = "A Bash Ping Sweep"
+track = "tool"
+kind = "drill"
+brief = "Write a safe Bash script (`set -euo pipefail`, quoted variables) that sweeps your lab subnet in parallel and lists live hosts. Refuse any range outside your rules of engagement."
+skills = ["bash", "scope"]
+
+[[quest]]
+id = "powershell-script"
+title = "A PowerShell Script"
+track = "tool"
+kind = "drill"
+brief = "Write a PowerShell script that lists local administrators, enabled services running as SYSTEM, and startup entries, and exports the result to CSV."
+skills = ["powershell", "inventory"]
+
+[[quest]]
+id = "python-subprocess"
+title = "Wrapping Other Tools"
+track = "tool"
+kind = "drill"
+brief = "Call `nmap` with XML output from Python, parse the XML, and print a table of hosts and open ports. Pass arguments as a list, never through a shell string."
+skills = ["subprocess", "xml"]
+
+[[quest]]
+id = "wordlist-builder"
+title = "Wordlist Builder"
+track = "tool"
+kind = "drill"
+brief = "Write a tool that builds a candidate password list from a few base words with common mutations (case, leetspeak, years, suffixes) and deduplicates it."
+skills = ["wordlists", "generators"]
+
+[[quest]]
+id = "scope-guard"
+title = "The Scope Guard"
+track = "tool"
+kind = "drill"
+brief = "Write a small library that loads your lab's allowed ranges from a config file and raises an error if a tool targets anything outside them. Use it in every network tool from now on."
+skills = ["scope", "safety"]
+
+[[quest]]
+id = "tool-tests"
+title = "Tests for Your Tools"
+track = "tool"
+kind = "drill"
+brief = "Add unit tests for your encoding converter, hash tool and parser, with sample inputs checked into the repo, and run them on every commit with a hook or CI."
+skills = ["testing", "ci"]
+
+[[quest]]
+id = "jq-drills"
+title = "jq Drills"
+track = "tool"
+kind = "drill"
+brief = "With `jq`, filter a JSON Lines log to failed events, group by user, count, and sort, in one expression. Repeat five different questions on the same data."
+skills = ["jq", "json"]
+
+[[quest]]
+id = "kit-port-scanner"
+title = "Kit: Port Scanner"
+track = "tool"
+kind = "quest"
+brief = "Write a concurrent TCP connect scanner with a port list, timeouts, rate limit and banner grab, guarded by your scope guard. Compare its results and speed with nmap on your lab."
+skills = ["scanner", "concurrency"]
+stretch = "Add a SYN scan mode with raw sockets."
+
+[[quest]]
+id = "kit-log-summarizer"
+title = "Kit: Log Summarizer"
+track = "tool"
+kind = "quest"
+brief = "Write a tool that reads auth, web and firewall logs, normalizes them into one record format, and prints a daily summary: top talkers, failed logins, unusual hours."
+skills = ["normalization", "reporting"]
+
+# ---- Cryptography ----
+
+[[quest]]
+id = "encoding-not-encryption"
+title = "Encoding Is Not Encryption"
+track = "crypto"
+kind = "drill"
+brief = "Take a string through Base64, hex and URL encoding and back, then write three sentences on why none of them provides confidentiality."
+skills = ["encoding", "confidentiality"]
+
+[[quest]]
+id = "caesar-cipher"
+title = "Caesar Cipher"
+track = "crypto"
+kind = "drill"
+brief = "Implement Caesar encryption and decryption, then break a ciphertext by trying all 25 shifts and picking the most English looking one automatically."
+skills = ["classical", "brute force"]
+
+[[quest]]
+id = "substitution-frequency"
+title = "Frequency Analysis"
+track = "crypto"
+kind = "drill"
+brief = "Count letter frequencies in a long substitution ciphertext and recover most of the key by matching against English frequencies, finishing by hand."
+skills = ["frequency analysis", "substitution"]
+
+[[quest]]
+id = "vigenere-cipher"
+title = "Vigenere Cipher"
+track = "crypto"
+kind = "drill"
+brief = "Implement Vigenere and explain why repeating the key leaks its length. Find the key length of a ciphertext with the index of coincidence."
+skills = ["vigenere", "key length"]
+
+[[quest]]
+id = "one-time-pad"
+title = "The One Time Pad"
+track = "crypto"
+kind = "drill"
+brief = "Encrypt two messages with the same pad, XOR the ciphertexts, and show how a guessed word in one reveals the other. Write why the pad must never be reused."
+skills = ["otp", "key reuse"]
+
+[[quest]]
+id = "hash-basics"
+title = "Hash Functions"
+track = "crypto"
+kind = "drill"
+brief = "Hash files and strings with `sha256sum`, change one bit and count how many output bits flip, and list the three properties a cryptographic hash must have."
+skills = ["hashing", "avalanche"]
+
+[[quest]]
+id = "md5-is-broken"
+title = "Why MD5 Is Retired"
+track = "crypto"
+kind = "drill"
+brief = "Download a published MD5 collision pair, verify the two files differ but share a hash, and write which uses of MD5 that breaks and which it does not."
+skills = ["collisions", "md5"]
+
+[[quest]]
+id = "password-hashing-why"
+title = "Why Passwords Need Slow Hashes"
+track = "crypto"
+kind = "drill"
+brief = "Time how many SHA256 and how many bcrypt hashes per second your machine computes, and turn the difference into time to try every 8 character lowercase password."
+skills = ["password hashing", "cost"]
+
+[[quest]]
+id = "salt-demo"
+title = "Salts"
+track = "crypto"
+kind = "drill"
+brief = "Hash the same password for two users with and without a salt, show what an attacker learns from the unsalted table, and why a precomputed table stops working."
+skills = ["salt", "rainbow tables"]
+
+[[quest]]
+id = "hash-cracking-intro"
+title = "Crack Your Own Hashes"
+track = "crypto"
+kind = "drill"
+brief = "Create five MD5 and five bcrypt hashes of passwords you chose, crack them with `john` or `hashcat` and a wordlist, and compare how far you get on each."
+skills = ["hashcat", "cracking"]
+
+[[quest]]
+id = "hmac-drill"
+title = "HMAC"
+track = "crypto"
+kind = "drill"
+brief = "Sign a message with HMAC SHA256, verify it, tamper with one byte and show verification fails. Explain why a plain hash of key plus message is not the same."
+skills = ["hmac", "integrity"]
+
+[[quest]]
+id = "openssl-symmetric"
+title = "Symmetric Encryption With OpenSSL"
+track = "crypto"
+kind = "drill"
+brief = "Encrypt and decrypt a file with AES 256 GCM using a key derived from a passphrase, then flip one ciphertext byte and show decryption is rejected."
+skills = ["aes", "openssl"]
+
+[[quest]]
+id = "symmetric-vs-asymmetric"
+title = "Symmetric Versus Asymmetric"
+track = "crypto"
+kind = "drill"
+brief = "Write a one page comparison with a worked example of each: shared key encryption, public key encryption, key exchange and signatures, and where each appears in HTTPS."
+skills = ["public key", "concepts"]
+
+[[quest]]
+id = "rsa-by-hand"
+title = "Toy RSA by Hand"
+track = "crypto"
+kind = "drill"
+brief = "With two small primes, compute an RSA key pair by hand, encrypt and decrypt a number, sign and verify one, and say why the key you made is insecure."
+skills = ["rsa", "math"]
+
+[[quest]]
+id = "gpg-sign-encrypt"
+title = "GPG Sign and Encrypt"
+track = "crypto"
+kind = "drill"
+brief = "Create a GPG key, sign a file, verify it on another VM, encrypt a file to a second key, and publish nothing you would not want to be permanent."
+skills = ["gpg", "signatures"]
+
+[[quest]]
+id = "ssh-host-keys"
+title = "SSH Host Keys"
+track = "crypto"
+kind = "drill"
+brief = "Find your VM's SSH host key fingerprints, verify one on first connection out of band, then regenerate the key and explain the warning your client shows."
+skills = ["ssh", "trust on first use"]
+
+[[quest]]
+id = "certificates-inspect"
+title = "Reading a Certificate"
+track = "crypto"
+kind = "drill"
+brief = "With `openssl x509 -text`, read a site's certificate and its chain: subject, SANs, issuer, validity, key type, key usage, and which root your system trusts it through."
+skills = ["x509", "pki"]
+
+[[quest]]
+id = "openssl-s-client"
+title = "openssl s_client"
+track = "crypto"
+kind = "drill"
+brief = "Use `openssl s_client` against a lab server to show the negotiated protocol version and cipher, the presented chain, and what happens with a wrong SNI."
+skills = ["tls", "openssl"]
+
+[[quest]]
+id = "randomness"
+title = "Randomness"
+track = "crypto"
+kind = "drill"
+brief = "Generate tokens with a non cryptographic generator seeded with the time and with the OS CSPRNG. Recover the first token's seed by brute force and explain the lesson."
+skills = ["csprng", "seeds"]
+
+[[quest]]
+id = "password-manager"
+title = "A Password Manager"
+track = "crypto"
+kind = "drill"
+brief = "Move your own accounts into a password manager with unique generated passwords and turn on MFA where offered. Write how the manager protects its vault."
+skills = ["passwords", "mfa"]
+
+[[quest]]
+id = "disk-encryption"
+title = "Encrypt a Disk"
+track = "crypto"
+kind = "drill"
+brief = "Create a LUKS encrypted volume on a lab VM, mount and unmount it, add and remove a key slot, and explain what it protects against and what it does not."
+skills = ["luks", "encryption at rest"]
+
+[[quest]]
+id = "classical-cipher-breaker"
+title = "Classical Cipher Breaker"
+track = "crypto"
+kind = "quest"
+brief = "Write a tool that detects whether a ciphertext is Caesar, Vigenere or monoalphabetic substitution and breaks it automatically, with a test set of twenty ciphertexts you generated."
+skills = ["cryptanalysis", "automation"]
+
+# ---- Web Application Security ----
+
+[[quest]]
+id = "http-request-anatomy"
+title = "Anatomy of a Request"
+track = "web"
+kind = "drill"
+brief = "In browser devtools, take one page load apart: method, path, query, headers, cookies, status, response headers, timing. Name every header you see and what it does."
+skills = ["http", "devtools"]
+
+[[quest]]
+id = "http-methods-status"
+title = "Methods and Status Codes"
+track = "web"
+kind = "drill"
+brief = "Use `curl -v` to send GET, POST, PUT, DELETE, HEAD and OPTIONS to a lab app and explain each status code you get back."
+skills = ["http", "curl"]
+
+[[quest]]
+id = "cookies-inspect"
+title = "Cookies"
+track = "web"
+kind = "drill"
+brief = "Log in to a lab app and inspect the session cookie: its value, domain, path, expiry and the `Secure`, `HttpOnly` and `SameSite` flags. Explain what each flag stops."
+skills = ["cookies", "sessions"]
+
+[[quest]]
+id = "url-encoding"
+title = "URL Encoding"
+track = "web"
+kind = "drill"
+brief = "Encode and decode query strings with spaces, quotes, ampersands and Unicode by hand and in code, and show how a missed encoding changes what the server receives."
+skills = ["encoding", "urls"]
+
+[[quest]]
+id = "same-origin-policy"
+title = "The Same Origin Policy"
+track = "web"
+kind = "drill"
+brief = "Serve two lab pages on different ports and show which reads between them the browser blocks and which it allows (images, forms, fetch). Write the rule in one sentence."
+skills = ["same origin", "browser"]
+
+[[quest]]
+id = "intercepting-proxy"
+title = "An Intercepting Proxy"
+track = "web"
+kind = "drill"
+brief = "Set up Burp Suite Community or OWASP ZAP with its CA in a lab browser profile, intercept a login, and change a request parameter before it reaches the server."
+skills = ["burp", "zap"]
+
+[[quest]]
+id = "repeater-drill"
+title = "Replaying Requests"
+track = "web"
+kind = "drill"
+brief = "Send a captured request to the proxy's repeater, change one parameter at a time, and record how the response changes. Note which inputs the server trusts."
+skills = ["repeater", "tampering"]
+
+[[quest]]
+id = "client-side-validation"
+title = "Client Side Checks Are Not Checks"
+track = "web"
+kind = "drill"
+brief = "On a lab app, bypass a JavaScript length limit and a disabled form field with your proxy, and show the server accepts the result."
+skills = ["validation", "trust boundary"]
+
+[[quest]]
+id = "ledger-app"
+title = "Build the Ledger"
+track = "web"
+kind = "quest"
+brief = "Build the Ledger: a small web app with registration, login, accounts and money transfers between users, backed by SQLite. Keep it simple and do not secure it yet; you will attack it next."
+skills = ["web app", "sqlite"]
+
+[[quest]]
+id = "juice-shop-deploy"
+title = "A Training Target"
+track = "web"
+kind = "drill"
+brief = "Run OWASP Juice Shop in a container on your isolated network, proxy your browser through Burp or ZAP, and map every page and API call you can find."
+skills = ["juice shop", "mapping"]
+
+[[quest]]
+id = "sqli-first"
+title = "SQL Injection in the Ledger"
+track = "web"
+kind = "drill"
+brief = "Build the Ledger's login query by string concatenation, log in as any user with a crafted password, and explain exactly how the query changed."
+skills = ["sql injection", "authentication"]
+
+[[quest]]
+id = "sqli-fix"
+title = "Parameterized Queries"
+track = "web"
+kind = "drill"
+brief = "Rewrite every Ledger query with parameters, prove the injection no longer works, and add a test that sends the attack string and expects a failed login."
+skills = ["parameterized queries", "regression test"]
+
+[[quest]]
+id = "xss-reflected"
+title = "Reflected XSS"
+track = "web"
+kind = "drill"
+brief = "Add a search page to the Ledger that echoes the query. Make a link that runs script in your own browser on it, then fix it with output escaping and add a test."
+skills = ["xss", "escaping"]
+
+[[quest]]
+id = "html-injection"
+title = "HTML Injection"
+track = "web"
+kind = "drill"
+brief = "Show how unescaped input in the Ledger can inject a fake login form even when script is blocked, and why the fix is the same contextual escaping."
+skills = ["injection", "escaping"]
+
+[[quest]]
+id = "idor-first"
+title = "Insecure Direct Object Reference"
+track = "web"
+kind = "drill"
+brief = "Make the Ledger show an account at `/account/<id>`, read another user's account by changing the number, then fix it with an ownership check and a test."
+skills = ["idor", "authorization"]
+
+[[quest]]
+id = "directory-listing"
+title = "Directory Listing and Backups"
+track = "web"
+kind = "drill"
+brief = "Enable directory listing on a lab web server, leave a `.bak` and a `.git` folder in the web root, find both from outside, then remove them and turn listing off."
+skills = ["misconfiguration", "exposure"]
+
+[[quest]]
+id = "robots-and-recon"
+title = "Passive Web Recon"
+track = "web"
+kind = "drill"
+brief = "On your own lab apps, collect what `robots.txt`, `sitemap.xml`, page source comments, JavaScript files and error pages reveal, and write each finding."
+skills = ["recon", "information disclosure"]
+
+[[quest]]
+id = "security-headers"
+title = "Security Headers"
+track = "web"
+kind = "drill"
+brief = "Add `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` and frame protection to the Ledger, and check each one in devtools."
+skills = ["headers", "hardening"]
+
+[[quest]]
+id = "verbose-errors"
+title = "Verbose Errors"
+track = "web"
+kind = "drill"
+brief = "Trigger a stack trace in the Ledger, list everything it reveals, then configure production error handling that logs the detail and shows the user a generic page."
+skills = ["errors", "information disclosure"]
+
+[[quest]]
+id = "open-redirect"
+title = "Open Redirect"
+track = "web"
+kind = "drill"
+brief = "Add a `next` parameter to the Ledger login, show it can send users anywhere after login, and fix it by allowing only relative paths on your own site."
+skills = ["redirects", "validation"]
+
+[[quest]]
+id = "sensitive-data-in-urls"
+title = "Secrets in URLs"
+track = "web"
+kind = "drill"
+brief = "Put a token in a Ledger URL, then find it in the server log, browser history and a `Referer` header to another lab site. Move it to a header or body."
+skills = ["leakage", "tokens"]
+
+[[quest]]
+id = "brute-force-login"
+title = "Brute Force Your Own Login"
+track = "web"
+kind = "drill"
+brief = "Run a small wordlist against the Ledger login from your attack box with Hydra or a script, then add rate limiting and lockout and show the same attack fail."
+skills = ["brute force", "rate limiting"]
+
+[[quest]]
+id = "file-upload-basics"
+title = "Unrestricted Upload"
+track = "web"
+kind = "drill"
+brief = "Add avatar upload to the Ledger, upload a script file that the server then executes, and fix it: allowlist types by content, rename files, store outside the web root."
+skills = ["upload", "validation"]
+
+[[quest]]
+id = "juice-shop-first-five"
+title = "Five Flags in a Training Target"
+track = "web"
+kind = "quest"
+brief = "Solve five Juice Shop challenges of the lowest difficulty using only your browser and proxy, and for each write the flaw, the request that proves it, and the fix."
+skills = ["juice shop", "write ups"]
+
+# ---- Secure Development ----
+
+[[quest]]
+id = "secure-password-storage"
+title = "Store Passwords Properly"
+track = "appsec"
+kind = "drill"
+brief = "Replace the Ledger's password storage with Argon2id or bcrypt, migrate existing users on next login, and test that no plain or fast hashed password remains."
+skills = ["password storage", "migration"]
+
+[[quest]]
+id = "input-validation-allowlist"
+title = "Validate With Allowlists"
+track = "appsec"
+kind = "drill"
+brief = "Add server side validation to every Ledger input with allowlists for type, length and format, and tests that send each invalid shape and expect a 400."
+skills = ["validation", "allowlists"]
+
+[[quest]]
+id = "secrets-in-code"
+title = "Secrets in Code"
+track = "appsec"
+kind = "drill"
+brief = "Run `gitleaks` over the Ledger and your kit, move every secret to environment variables or a local secret file outside git, and add the scan as a pre commit hook."
+skills = ["secrets", "gitleaks"]
+
+[[quest]]
+id = "git-history-secret"
+title = "A Secret in History"
+track = "appsec"
+kind = "drill"
+brief = "Commit a fake API key, remove it in a later commit, recover it from history, then rewrite history to purge it and write why the real fix is to rotate the key."
+skills = ["git", "rotation"]
+
+[[quest]]
+id = "dependency-audit"
+title = "Audit Your Dependencies"
+track = "appsec"
+kind = "drill"
+brief = "Run `pip-audit` or `npm audit` on the Ledger, read each advisory, upgrade what is affected, and pin versions with a lock file."
+skills = ["dependencies", "advisories"]
+
+[[quest]]
+id = "static-analysis-first"
+title = "First Static Analysis"
+track = "appsec"
+kind = "drill"
+brief = "Run Bandit or Semgrep on the Ledger, triage each finding as real or false positive with one line of reasoning, and fix the real ones."
+skills = ["sast", "triage"]
+
+[[quest]]
+id = "least-privilege-db"
+title = "A Least Privilege Database User"
+track = "appsec"
+kind = "drill"
+brief = "Move the Ledger to PostgreSQL with a database user that can only touch its own tables, and show a reintroduced injection can no longer drop a table."
+skills = ["least privilege", "databases"]
+
+[[quest]]
+id = "logging-without-secrets"
+title = "Log Without Leaking"
+track = "appsec"
+kind = "drill"
+brief = "Add structured logging to the Ledger for logins, transfers and errors, with a filter that removes passwords, tokens and card numbers, and a test that proves it."
+skills = ["logging", "redaction"]
+
+[[quest]]
+id = "review-checklist"
+title = "A Code Review Checklist"
+track = "appsec"
+kind = "drill"
+brief = "Write a one page security review checklist for web code (inputs, outputs, authn, authz, secrets, errors, logging) and review one Ledger change with it."
+skills = ["code review", "checklists"]
+
+[[quest]]
+id = "safe-defaults"
+title = "Safe Defaults"
+track = "appsec"
+kind = "drill"
+brief = "List every default in the Ledger's configuration (debug mode, cookie flags, CORS, admin account), make each one safe out of the box, and fail startup on an unsafe production config."
+skills = ["configuration", "defaults"]
+
+# ---- Detection ----
+
+[[quest]]
+id = "auth-log-failures"
+title = "Failed Logins in auth.log"
+track = "detect"
+kind = "drill"
+brief = "Generate failed and successful SSH logins on a lab VM and write searches that list failures per user and per source, and the first success after a run of failures."
+skills = ["auth logs", "searching"]
+
+[[quest]]
+id = "windows-logon-events"
+title = "Windows Logon Events"
+track = "detect"
+kind = "drill"
+brief = "Produce interactive, network and RDP logons on a Windows VM and filter 4624 and 4625 events by logon type with `Get-WinEvent`. Explain types 2, 3 and 10."
+skills = ["event logs", "logon types"]
+
+[[quest]]
+id = "timestamps-timezones"
+title = "Timestamps and Time Zones"
+track = "detect"
+kind = "drill"
+brief = "Collect the same event from Linux, Windows and a web server log, convert all to UTC, and show how a wrong time zone reorders the story. Turn on NTP everywhere in the lab."
+skills = ["time", "ntp"]
+
+[[quest]]
+id = "syslog-forwarding"
+title = "Forward Your Logs"
+track = "detect"
+kind = "drill"
+brief = "Forward syslog from two lab VMs to a third with `rsyslog`, and show a login on each appearing on the collector within seconds."
+skills = ["syslog", "collection"]
+
+[[quest]]
+id = "sysmon-install"
+title = "Install Sysmon"
+track = "detect"
+kind = "drill"
+brief = "Install Sysmon on your Windows VM with a community configuration, start a process and a network connection, and find events 1 and 3 for them."
+skills = ["sysmon", "telemetry"]
+
+[[quest]]
+id = "ssh-bruteforce-detect"
+title = "See a Brute Force"
+track = "detect"
+kind = "drill"
+brief = "Run a small password guessing attack from your attack box against your own SSH server and write the search that finds it, with the time window and the threshold you chose."
+skills = ["brute force", "thresholds"]
+
+[[quest]]
+id = "web-log-anomalies"
+title = "Attacks in Web Logs"
+track = "detect"
+kind = "drill"
+brief = "Replay your Ledger SQL injection and directory scan, then find both in the access log by their patterns, status codes and request rates."
+skills = ["web logs", "patterns"]
+
+[[quest]]
+id = "failed-login-alert"
+title = "Your First Alert"
+track = "detect"
+kind = "quest"
+brief = "Write a script that watches the collected logs and alerts (a desktop notification or a message to a local chat) on five failed logins followed by a success from one source. Test it with a replay."
+skills = ["alerting", "correlation"]
+
+# ---- Forensics ----
+
+[[quest]]
+id = "mac-times"
+title = "Timestamps on Files"
+track = "dfir"
+kind = "drill"
+brief = "Create, read, modify and rename a file and record its modified, accessed, changed and birth times after each step on Linux and on NTFS. Note which actions change which times."
+skills = ["timestamps", "filesystems"]
+
+[[quest]]
+id = "exif-metadata"
+title = "Metadata in Files"
+track = "dfir"
+kind = "drill"
+brief = "Extract metadata from your own photos and documents with `exiftool`: camera, GPS, author, software. Then strip it and verify nothing remains."
+skills = ["metadata", "exiftool"]
+
+[[quest]]
+id = "evidence-hashing"
+title = "Evidence Integrity"
+track = "dfir"
+kind = "drill"
+brief = "Image a small USB stick or virtual disk you own with `dd`, hash the source and the image, and fill in a chain of custody form for it."
+skills = ["imaging", "chain of custody"]
+
+[[quest]]
+id = "recover-deleted"
+title = "Recover Deleted Files"
+track = "dfir"
+kind = "drill"
+brief = "Put files on a disk image you own, delete them, and recover them with `photorec` or Sleuth Kit. Explain why recovery worked and when it would not."
+skills = ["recovery", "carving"]
+
+[[quest]]
+id = "browser-history"
+title = "Browser History"
+track = "dfir"
+kind = "drill"
+brief = "Copy your lab browser profile and query its history database with `sqlite3`: visited URLs with times converted to UTC, and downloads."
+skills = ["browser artifacts", "sqlite"]
+
+[[quest]]
+id = "incident-notes"
+title = "Incident Notes"
+track = "dfir"
+kind = "drill"
+brief = "Write a template for incident notes: timeline in UTC, evidence list with hashes, actions taken and by whom. Use it to record one event from your lab."
+skills = ["documentation", "timeline"]
+
+# ---- Threat Modeling, Risk and GRC ----
+
+[[quest]]
+id = "cia-triad"
+title = "Confidentiality, Integrity, Availability"
+track = "grc"
+kind = "drill"
+brief = "For ten real incidents you read about, say which of confidentiality, integrity and availability was hit, and which control would have helped most."
+skills = ["cia", "controls"]
+
+[[quest]]
+id = "risk-vocabulary"
+title = "Asset, Threat, Vulnerability, Risk"
+track = "grc"
+kind = "drill"
+brief = "Define asset, threat, vulnerability, risk, control and residual risk with one example each from your own home network."
+skills = ["risk", "vocabulary"]
+
+[[quest]]
+id = "threat-actors"
+title = "Who Attacks and Why"
+track = "grc"
+kind = "drill"
+brief = "Describe five kinds of threat actor (opportunistic criminals, organized crime, insiders, hacktivists, state actors) by motive, capability and typical targets."
+skills = ["threat actors", "motives"]
+
+[[quest]]
+id = "cve-cvss"
+title = "Reading a CVE"
+track = "grc"
+kind = "drill"
+brief = "Read three CVE entries end to end, decode their CVSS vectors metric by metric, and say which you would patch first on your own lab and why."
+skills = ["cve", "cvss"]
+
+[[quest]]
+id = "attack-framework-tour"
+title = "A Tour of ATT&CK"
+track = "grc"
+kind = "drill"
+brief = "Browse MITRE ATT&CK and, for five techniques, write the tactic, one real example, and one way to detect it. Map your E-Rank SQL injection and brute force onto it."
+skills = ["att&ck", "mapping"]
+
+[[quest]]
+id = "personal-threat-model"
+title = "Your Personal Threat Model"
+track = "grc"
+kind = "drill"
+brief = "Answer for yourself: what do I protect, from whom, how likely, how bad, and what will I do. Act on the top three answers."
+skills = ["threat modeling", "personal security"]
+
+[[quest]]
+id = "mfa-everywhere"
+title = "MFA on Your Accounts"
+track = "grc"
+kind = "drill"
+brief = "Turn on the strongest second factor each of your important accounts supports, store recovery codes offline, and rank SMS, TOTP, push and security keys by resistance to phishing."
+skills = ["mfa", "accounts"]
+
+[[quest]]
+id = "phishing-anatomy"
+title = "Anatomy of a Phish"
+track = "grc"
+kind = "drill"
+brief = "Take a phishing email you received, read its full headers and links without clicking, and list every sign that gave it away and what SPF, DKIM and DMARC said."
+skills = ["phishing", "email headers"]
+
+[[quest]]
+id = "home-asset-inventory"
+title = "Inventory What You Own"
+track = "grc"
+kind = "drill"
+brief = "List every device and important account you own with its owner, data, update status and backup status. This is the first asset inventory you will maintain."
+skills = ["assets", "inventory"]
+
+[[quest]]
+id = "law-and-ethics"
+title = "The Law and Your Lab"
+track = "grc"
+kind = "drill"
+brief = "Read the computer misuse law of your country and summarize what it forbids, then write why every quest in this roadmap stays on systems you own."
+skills = ["law", "ethics"]
+
+[[quest]]
+id = "acceptable-use-policy"
+title = "Read a Policy"
+track = "grc"
+kind = "drill"
+brief = "Read the acceptable use policy of your school or employer (or a public one) and list the security controls it implies and the ones it leaves out."
+skills = ["policy", "controls"]
+
+[[quest]]
+id = "security-news-habit"
+title = "A News Habit"
+track = "grc"
+kind = "drill"
+brief = "Subscribe to two vendor neutral security news sources and a CVE feed for software you run. For two weeks, write one line per item that affects you."
+skills = ["awareness", "vulnerability management"]
+
+# ---- Malware Analysis ----
+
+[[quest]]
+id = "mal-lab-rules"
+title = "The Malware Lab Rules"
+track = "mal"
+kind = "drill"
+brief = "Write the rules you will follow for every sample: an isolated VM with no path to anything you value, snapshots before and after, and never run a real sample anywhere else. Pin this note where you will see it. It gates every later malware quest."
+skills = ["safety", "isolation"]
+
+[[quest]]
+id = "mal-throwaway-vm"
+title = "A Throwaway Analysis VM"
+track = "mal"
+kind = "drill"
+brief = "Build an analysis VM you can snapshot and revert in seconds, with host only or no networking. Take a clean snapshot, make a change, and prove the revert puts it back exactly."
+skills = ["sandbox", "vm"]
+
+[[quest]]
+id = "mal-harmless-test-file"
+title = "A Harmless Test Sample"
+track = "mal"
+kind = "drill"
+brief = "Use the standard harmless antivirus test string and a benign program you write yourself to practice the whole workflow at zero risk. Confirm your tools react to the test file as expected."
+skills = ["testing", "workflow"]
+
+[[quest]]
+id = "mal-triage-before-running"
+title = "First Look Without Running"
+track = "mal"
+kind = "drill"
+brief = "For a benign sample, gather its hashes, real file type and strings, and write a one line guess of what it does, all before running it. This static first look is the habit every analysis starts with."
+skills = ["triage", "static"]
+
+[[quest]]
+id = "mal-where-programs-hide"
+title = "Where Programs Hide"
+track = "mal"
+kind = "drill"
+brief = "List the common autostart locations on your operating system (startup folders, services, scheduled tasks, run keys) with a tool, and add a benign entry so you can see it appear. These are where you will look for persistence later."
+skills = ["persistence", "autoruns"]
+
+[[quest]]
+id = "mal-watching-a-program-run"
+title = "Watching a Benign Program Run"
+track = "mal"
+kind = "drill"
+brief = "In the analysis VM, run a benign program you wrote while watching its file, process and network activity with simple monitoring tools, then write what you observed. Revert the snapshot when done."
+skills = ["dynamic", "observation"]
+
+# ---- Adversary Emulation and Purple Teaming ----
+
+[[quest]]
+id = "red-attacker-mindset"
+title = "Thinking Like an Attacker"
+track = "red"
+kind = "drill"
+brief = "Take something you built and list it the way an attacker would: its assets worth taking, its entry points, and what a win would look like. The output is a short written target view, no tools yet."
+skills = ["mindset", "methodology"]
+
+[[quest]]
+id = "red-kill-chain"
+title = "The Cyber Kill Chain"
+track = "red"
+kind = "drill"
+brief = "Learn the phases of an intrusion from first contact to objective, then read a public breach writeup and place each thing the attacker did into the right phase. Keep the mapping as a reference."
+skills = ["kill chain", "methodology"]
+
+[[quest]]
+id = "red-scope-and-authorization"
+title = "Scope and Authorization"
+track = "red"
+kind = "drill"
+brief = "Write a one page scope and authorization note for attacking your own lab: what is in bounds, what is not, and when you stop. This habit must precede every engagement you ever run."
+skills = ["scope", "ethics"]
+
+[[quest]]
+id = "red-recon-own-range"
+title = "Recon Your Own Range"
+track = "red"
+kind = "drill"
+brief = "From the attacker's chair, build a picture of your own lab: hostnames, reachable services and what is exposed where, recorded as notes. The goal is the target picture, not the scanning mechanics."
+skills = ["recon", "surface"]
+
+[[quest]]
+id = "red-attack-surface-map"
+title = "Your Range's Attack Surface"
+track = "red"
+kind = "drill"
+brief = "Draw the attack surface of your lab: every way in, ranked by how exposed each one is. Use it to decide where a real attacker would start and why."
+skills = ["attack surface", "mapping"]
+
+# ---- Boss ----
+
+[[quest]]
+id = "e-boss-first-gate"
+title = "BOSS: The First Gate"
+track = "found"
+kind = "boss"
+brief = "On your range, deploy the Ledger on a hardened Linux server with central logging. From the attack box, map the range, break in through SQL injection, and find the attack in the logs. Then fix the flaw, add regression tests, rerun the attack, and write a one page incident note with a UTC timeline."
+skills = ["everything from E-Rank"]
