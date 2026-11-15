@@ -2,7 +2,7 @@
 
 From your first packet capture to a segmented lab range with a domain, a SIEM and a forensic casebook: systems, networks, web, crypto, detection and investigation, each one built, broken and fixed in your own lab.
 
-All seven ranks are written: 1076 quests across sixteen tracks, with 142 assessment questions. `lint` is clean, and placement at D leaves well over 500 open quests.
+All seven ranks are written: 1213 quests across sixteen tracks, with 150 assessment questions. Every track runs from its first sensible rank to the frontier, modern domains (AI and ML security, email authentication, OSINT, mobile, threat intelligence, smart contracts, privacy engineering, DevSecOps) are woven through, `lint` is clean, and placement at D leaves well over 500 open quests.
 
 | File | What it is |
 |------|------------|
@@ -37,18 +37,18 @@ Everything happens in **your own environment**: your VMs, containers, isolated l
 
 ## Tracks
 
-Systems Foundations, Networks and Network Defense, Scripting and Security Tooling, Cryptography and Cryptanalysis, Web Application Security, Secure Development, Identity and Active Directory, Reverse Engineering, Binary Exploitation, Malware Analysis, Detection Engineering and SOC, Forensics and Incident Response, Cloud and Container Security, Threat Modeling, Risk and GRC, Hardware, Embedded and OT, Adversary Emulation and Purple Teaming. Malware Analysis and Adversary Emulation start at C; networking and some others start where they first make sense.
+Systems Foundations, Networks and Network Defense, Scripting and Security Tooling, Cryptography and Cryptanalysis, Web Application Security, Secure Development, Identity and Active Directory, Reverse Engineering, Binary Exploitation, Malware Analysis, Detection Engineering and SOC, Forensics and Incident Response, Cloud and Container Security, Threat Modeling, Risk and GRC, Hardware, Embedded and OT, Adversary Emulation and Purple Teaming. Every track now has a gentle first-contact rung, including Malware Analysis (which starts with lab isolation and safe handling) and Adversary Emulation (which starts with the attacker mindset, the kill chain, and scope and authorization) before either reaches hands-on work at C.
 
 ## The ranks
 
 | Rank | Theme | Quests |
 |------|-------|--------|
-| E | The Lab Awakens | 177 |
-| D | Know the Terrain | 238 |
-| C | Red and Blue | 208 |
-| B | Into the Internals | 178 |
-| A | Professional Engagements | 161 |
-| S | Forging the Arsenal | 80 |
+| E | The Lab Awakens | 188 |
+| D | Know the Terrain | 273 |
+| C | Red and Blue | 254 |
+| B | Into the Internals | 215 |
+| A | Professional Engagements | 167 |
+| S | Forging the Arsenal | 82 |
 | N | National Level | 34 |
 
 At S-Rank you stop using tools and start building them: your own host sensor, NSM engine, fuzzing platform, decompiler, SIEM, forensic framework and emulation platform, each one tested against the attacks and defenses of the earlier ranks. N-Rank is the frontier: coordinated disclosure, research, standards work, upstream contribution and teaching.
