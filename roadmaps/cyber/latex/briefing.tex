@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Cybersecurity roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,109 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Every system you will ever build or run has someone who would like to misuse it. Security is the
+craft of knowing how systems really work, how they fail, and how to notice and recover when they
+do. This roadmap trains all three sides of it: you build, you break what you built, and you
+detect and investigate what you broke, always in a lab that belongs to you.
 \end{pqWindow}
+
+\pqSection{The one rule}
+Everything in this roadmap happens in \textbf{your own environment}: your virtual machines, your
+containers, your isolated lab networks, your own devices and your own cloud sandbox account.
+Attacking what you built or run there is the point, and every attack quest ends in a fix and a
+regression test. Never point a tool at a system, network, account or service you do not own.
+Before your first scan, write down your lab's address ranges and keep every tool inside them.
+Know the computer misuse law of your country; it applies to you whatever your intent.
+
+\pqSection{Languages}
+Python is the main language for tooling: parsers, scanners, automation and the Kit. The reverse
+engineering and memory safety quests use C and x86-64 assembly, because that is what binaries are
+made of. Bash and PowerShell run your Linux and Windows machines. The language roadmaps in this
+series teach the languages themselves; here they are tools.
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Virtualization}: a hypervisor (VirtualBox, VMware or KVM with virt-manager) and
+        enough RAM for four to six small VMs at once. Keep clean snapshots of every target.
+  \item \textbf{Operating systems}: a Linux server distribution, a Windows client and a Windows
+        Server evaluation (or Samba AD) for the lab domain, and a security distribution such as
+        Kali or Parrot as the attack box. All of them live on an isolated network.
+  \item \textbf{Containers}: Docker and Docker Compose, later a local Kubernetes (kind or k3s).
+  \item \textbf{The wire}: Wireshark, {\ttfamily tcpdump}, {\ttfamily nmap}, {\ttfamily nc},
+        {\ttfamily dig}, Zeek and Suricata.
+  \item \textbf{Web}: Burp Suite Community or OWASP ZAP, {\ttfamily curl}, {\ttfamily ffuf}, and
+        training targets such as OWASP Juice Shop and DVWA, run only inside the lab.
+  \item \textbf{Crypto}: {\ttfamily openssl}, {\ttfamily gpg}, {\ttfamily age} or
+        {\ttfamily minisign}, {\ttfamily hashcat} or John the Ripper for your own hashes.
+  \item \textbf{Binaries}: GCC or Clang, GDB with pwndbg or GEF, Ghidra, {\ttfamily objdump},
+        {\ttfamily readelf}, and {\ttfamily pefile} or PE-bear.
+  \item \textbf{Defense}: a SIEM (Elastic or OpenSearch, Wazuh, or Splunk Free), Sysmon,
+        osquery, {\ttfamily auditd}, Sigma tooling and Atomic Red Team.
+  \item \textbf{Forensics}: The Sleuth Kit, Autopsy, Plaso, Volatility 3, KAPE or your own
+        collection scripts, Eric Zimmerman's tools and Chainsaw.
+  \item \textbf{Code}: Semgrep, CodeQL, Bandit, {\ttfamily gitleaks}, Trivy or Grype, Syft.
+  \item \textbf{Cloud}: one sandbox account with a budget alert, the provider's CLI, Terraform and
+        Checkov or tfsec.
+  \item \textbf{Hardware} (optional): an ESP32 or Arduino, a multimeter, a USB serial adapter, a
+        cheap logic analyzer and an SPI flash programmer, used only on boards you own.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item The OWASP Top Ten, Testing Guide, ASVS and Cheat Sheet Series, for the web and secure
+        development tracks.
+  \item MITRE ATT\&CK, for a shared language between attack and defense.
+  \item NIST SP 800-61 (incident handling), SP 800-63B (authentication), and the NIST
+        Cybersecurity Framework 2.0, for response, identity and governance.
+  \item \emph{Serious Cryptography} by Jean-Philippe Aumasson and the Cryptopals challenges,
+        for the crypto track.
+  \item \emph{The Practice of Network Security Monitoring} by Richard Bejtlich, for the network
+        and detection tracks.
+  \item \emph{The Art of Memory Forensics} and the Volatility documentation, for the forensics
+        track.
+  \item \emph{Practical Binary Analysis} by Dennis Andriesse, for reverse engineering.
+  \item The CIS Benchmarks and CIS Controls, for hardening and baselines.
+  \item Vendor and project documentation for every tool you run. It is usually more current than
+        any book.
 \end{itemize}
+
+\pqSection{Your lab}
+Every quest lives in one lab, and the things you build grow with you:
+
+\begin{itemize}
+  \item \textbf{The Range}: your virtual machines on an isolated network with no route out. It
+        starts with an attack box, a hardened server and a deliberately vulnerable target, and
+        grows into a segmented network with a domain, an IDS and a router firewall. It is built
+        from code, so one command resets it.
+  \item \textbf{The Ledger}: a small banking web app you write yourself. A vulnerable copy carries
+        every flaw you plant on purpose, and the real copy carries every fix.
+  \item \textbf{The attack kit}: one script per flaw that must succeed against the vulnerable
+        Ledger and fail against the fixed one. It runs in CI, so a regression fails the build.
+  \item \textbf{The Kit}: your own security tools in one tested repository: scanners, parsers,
+        crackers and report generators, all behind a scope guard that refuses targets outside
+        your lab.
+  \item \textbf{The Watchtower}: your SIEM and your detection rules, kept as code with tests.
+  \item \textbf{The Casebook}: your forensic notes and investigation reports, one per case.
+  \item \textbf{The Register}: your risk register, threat models and policies.
+\end{itemize}
+
+\pqSection{The path}
+Each rank repeats one loop across its tracks: \textbf{build} a system, \textbf{attack} it in your
+lab, \textbf{fix} it and add a regression test, \textbf{detect} the attack in your telemetry,
+\textbf{investigate} it as if you did not know what happened, and \textbf{write it down}. The
+same attack seen from all sides is how security knowledge sticks.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
