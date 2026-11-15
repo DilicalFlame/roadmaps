@@ -1,0 +1,1196 @@
+# Gate questions: two per (track, gate) where the track has quests at that rank.
+# The CLI shuffles options, so the correct option is always listed first here
+# (answer = 1) to make review easy.
+
+# ---------------------------------------------------------------- model
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "In struct darray { int *data; size_t size; size_t capacity; double growth; }, apply the deletion test to size. What happens?"
+options = ["You can no longer tell which slots hold valid elements, so size is Payload", "Nothing is lost because size can be recomputed from data, so it is an Accelerator", "Data stays intact but the growth policy changes, so it is a Controller", "size is an invariant, not a variable"]
+answer = 1
+explain = "The array slots past size are garbage; only size says which ones are elements."
+
+[[question]]
+track = "model"
+gate = "E"
+prompt = "vec_clear sets size to 0 and keeps the allocated buffer. Which CMDQ category is it?"
+options = ["Mutate", "Destroy", "Create", "Query"]
+answer = 1
+explain = "Destroy releases memory and resources; clear only changes the contents."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "A singly linked list stores head, tail and size. Which of them are Accelerators?"
+options = ["tail and size", "head and size", "only size", "head, tail and size"]
+answer = 1
+explain = "Both tail and size can be recomputed by walking from head; head itself is Payload."
+
+[[question]]
+track = "model"
+gate = "D"
+prompt = "A ring buffer queue and a linked list queue implement the same queue contract. In this model, where do their complexity trade-offs mainly come from?"
+options = ["Their accelerators and invariants", "The names of their CMDQ functions", "The ADT contract they share", "Whether they have a Destroy"]
+answer = 1
+explain = "Implementations of one ADT differ mainly in accelerators and invariants."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "Delete the height field from every node of an AVL tree. What remains?"
+options = ["A correct BST whose heights can be recomputed, so height is an Accelerator", "An invalid BST, so height is Payload", "A BST with a different ordering, so height is a Controller", "A tree that violates BST ordering"]
+answer = 1
+explain = "Heights are recomputable from the shape; only rebalancing gets slower without them."
+
+[[question]]
+track = "model"
+gate = "C"
+prompt = "An LRU cache is a doubly linked list of entries in recency order plus a hash map from key to list node. What is the hash map?"
+options = ["An Accelerator over the list", "The Payload", "A Controller", "An invariant"]
+answer = 1
+explain = "Delete the map and the list still holds every entry and the order; lookups just become O(n)."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "In a lazy segment tree with range add, what are the pending add tags under the deletion test?"
+options = ["Payload, because deleting them loses updates not yet applied below", "Accelerators, recomputable from the leaves", "Controllers, because they only change policy", "Not part of the schema"]
+answer = 1
+explain = "The leaves below a tagged node are stale; the tag is the only record of the update."
+
+[[question]]
+track = "model"
+gate = "B"
+prompt = "Which part of a skip list is its Payload?"
+options = ["The level 0 list with its elements", "The upper levels", "The promotion probability", "max_level"]
+answer = 1
+explain = "Upper levels are express lanes over level 0 and can be rebuilt from it."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "A mutant drops the update of max_end during a rotation in an interval tree, and every test still passes. What is the most likely gap?"
+options = ["check_invariants does not recompute max_end from the children", "The comparator is inconsistent", "Destroy leaks the rotated nodes", "The random seed is fixed"]
+answer = 1
+explain = "Every accelerator must be verified against the payload, or a missed update goes unseen."
+
+[[question]]
+track = "model"
+gate = "A"
+prompt = "Porting a structure to Rust, which CMDQ category does the language perform automatically through Drop?"
+options = ["Destroy", "Create", "Query", "Mutate"]
+answer = 1
+explain = "Drop frees owned resources when the owner goes out of scope."
+
+# ---------------------------------------------------------------- analysis
+
+[[question]]
+track = "analysis"
+gate = "E"
+prompt = "A dynamic array doubles its capacity when full. Over n pushes, what is the average number of element copies per push?"
+options = ["Bounded by a constant", "Theta(log n)", "Theta(sqrt n)", "Theta(n)"]
+answer = 1
+explain = "Copies total 1 + 2 + 4 + ... < 2n, so the amortized cost is O(1)."
+
+[[question]]
+track = "analysis"
+gate = "E"
+prompt = "How many iterations does this loop run, as a function of n?"
+code = '''
+for (long i = n; i > 1; i /= 2) work();
+'''
+options = ["Theta(log n)", "Theta(n)", "Theta(sqrt n)", "Theta(n log n)"]
+answer = 1
+explain = "i halves each step, so it reaches 1 after about log2 n steps."
+
+[[question]]
+track = "analysis"
+gate = "D"
+prompt = "What does T(n) = 2T(n/2) + n solve to?"
+options = ["Theta(n log n)", "Theta(n)", "Theta(n^2)", "Theta(log n)"]
+answer = 1
+explain = "Master theorem case 2: log2 levels of linear work."
+
+[[question]]
+track = "analysis"
+gate = "D"
+prompt = "For a queue built from two stacks, which statement about dequeue is true?"
+options = ["Amortized O(1), but a single dequeue can take O(n)", "Worst case O(1) for every dequeue", "Amortized O(log n)", "Always O(n)"]
+answer = 1
+explain = "Moving the input stack to the output stack is rare but linear."
+
+[[question]]
+track = "analysis"
+gate = "C"
+prompt = "What is the expected depth of a node in a BST built by inserting n distinct keys in random order?"
+options = ["About 2 ln n", "About n / 2", "About sqrt n", "Exactly floor(log2 n)"]
+answer = 1
+explain = "Indicator variables give 2 ln n + O(1), about 1.39 log2 n."
+
+[[question]]
+track = "analysis"
+gate = "C"
+prompt = "What is the minimum number of comparisons needed in the worst case to find both the minimum and the maximum of n values (n even)?"
+options = ["3n/2 - 2", "2n - 2", "n - 1", "n log2 n"]
+answer = 1
+explain = "Compare in pairs, then the smaller against the min and the larger against the max."
+
+[[question]]
+track = "analysis"
+gate = "B"
+prompt = "What is the expected number of levels of a skip list with promotion probability 1/2 holding n elements?"
+options = ["About log2 n", "About n / 2", "About sqrt n", "A constant"]
+answer = 1
+explain = "Each level keeps about half of the one below."
+
+[[question]]
+track = "analysis"
+gate = "B"
+prompt = "In the ideal cache model with block size B, how many block transfers does a lookup in a B-tree with nodes of B keys cost?"
+options = ["Theta(log_B n)", "Theta(log2 n)", "Theta(n / B)", "Theta(1)"]
+answer = 1
+explain = "Each level costs one transfer and there are log_B n levels."
+
+[[question]]
+track = "analysis"
+gate = "A"
+prompt = "By Brent's theorem, a computation with work W and span S runs on p processors with a greedy scheduler in time at most about:"
+options = ["W/p + S", "W/S", "W * p", "S * p"]
+answer = 1
+explain = "Greedy scheduling achieves T_p <= W/p + S."
+
+[[question]]
+track = "analysis"
+gate = "A"
+prompt = "What does the 3SUM conjecture state?"
+options = ["No algorithm solves 3SUM in O(n^(2 - e)) time for any e > 0", "3SUM is NP-complete", "3SUM needs Omega(n^3) time", "3SUM can be solved in O(n log n)"]
+answer = 1
+explain = "It is the base of conditional quadratic lower bounds in fine grained complexity."
+
+# ---------------------------------------------------------------- linear
+
+[[question]]
+track = "linear"
+gate = "E"
+prompt = "A dynamic array starts with capacity 1 and doubles when full. What is its capacity after 5 pushes?"
+options = ["8", "5", "6", "16"]
+answer = 1
+explain = "Capacity goes 1, 2, 4, 8 as the 2nd, 3rd and 5th pushes overflow."
+
+[[question]]
+track = "linear"
+gate = "E"
+prompt = "After push 1, push 2, push 3, pop, push 4, pop, pop on an empty stack, what is on top?"
+options = ["1", "2", "3", "4"]
+answer = 1
+explain = "Stack: [1,2,3] -> [1,2] -> [1,2,4] -> [1,2] -> [1]."
+
+[[question]]
+track = "linear"
+gate = "D"
+prompt = "A ring buffer has capacity 8 (index mask 7), head = 6 and count = 4. Which index does the next push_back write?"
+options = ["2", "10", "0", "7"]
+answer = 1
+explain = "(head + count) & 7 = 10 & 7 = 2."
+
+[[question]]
+track = "linear"
+gate = "D"
+prompt = "In a singly linked list with head and tail pointers, what does removing the last node cost?"
+options = ["O(n), because you must find its predecessor", "O(1), thanks to the tail pointer", "O(log n)", "O(1) amortized"]
+answer = 1
+explain = "tail does not give you the node before it; only a doubly linked list does."
+
+[[question]]
+track = "linear"
+gate = "C"
+prompt = "A gap buffer of size 10 holds abc, then a gap at [3, 7), then def. The cursor moves to position 1. How many characters move?"
+options = ["2", "4", "1", "6"]
+answer = 1
+explain = "b and c move from before the gap to after it."
+
+[[question]]
+track = "linear"
+gate = "C"
+prompt = "An unrolled linked list with node capacity B keeps every node except the last at least half full. What does this invariant guarantee?"
+options = ["At most about 2n/B nodes, so space and traversal stay efficient", "O(1) insert anywhere", "Elements are sorted", "No node ever splits"]
+answer = 1
+explain = "Without it, deletions could leave n nearly empty nodes."
+
+[[question]]
+track = "linear"
+gate = "B"
+prompt = "In a rope, what is the weight stored in an internal node?"
+options = ["The length of the text in its left subtree", "The length of the whole rope", "The height of the node", "The number of leaves below it"]
+answer = 1
+explain = "Index descent compares the target with the left length."
+
+[[question]]
+track = "linear"
+gate = "B"
+prompt = "What does inserting at an arbitrary index of a tiered vector with n elements cost?"
+options = ["O(sqrt n)", "O(1)", "O(log n)", "O(n)"]
+answer = 1
+explain = "Shift inside one ring of size sqrt n and rotate O(sqrt n) rings by one."
+
+[[question]]
+track = "linear"
+gate = "A"
+prompt = "Why does an RRB vector need size tables in some internal nodes?"
+options = ["After concatenation, children may not be full, so radix arithmetic cannot locate an index", "To speed up push at the tail", "To store the elements themselves", "To make nodes 32 wide"]
+answer = 1
+explain = "Relaxed nodes break the fixed radix layout; size tables restore index search."
+
+[[question]]
+track = "linear"
+gate = "A"
+prompt = "A finger tree measured by size supports access to index i in:"
+options = ["O(log min(i, n - i))", "O(1)", "O(sqrt n)", "O(n)"]
+answer = 1
+explain = "Access is logarithmic in the distance to the nearer end."
+
+# ---------------------------------------------------------------- sorting
+
+[[question]]
+track = "sorting"
+gate = "E"
+prompt = "lower_bound returns the first index whose value is not less than x. What does it return for x = 3 in [1, 3, 3, 5, 7]?"
+options = ["1", "2", "0", "3"]
+answer = 1
+explain = "Index 1 holds the first 3."
+
+[[question]]
+track = "sorting"
+gate = "E"
+prompt = "Which of these is stable as usually implemented?"
+options = ["Insertion sort", "Selection sort", "Heapsort", "Quicksort with Lomuto partition"]
+answer = 1
+explain = "Insertion sort only shifts strictly greater elements past the new one."
+
+[[question]]
+track = "sorting"
+gate = "D"
+prompt = "Quicksort always picks the first element as pivot. What is its running time on already sorted input of size n?"
+options = ["Theta(n^2)", "Theta(n log n)", "Theta(n)", "Theta(n log^2 n)"]
+answer = 1
+explain = "Every partition peels off one element."
+
+[[question]]
+track = "sorting"
+gate = "D"
+prompt = "LSD radix sort of 32 bit unsigned keys with 8 bit digits makes how many counting passes?"
+options = ["4", "8", "32", "256"]
+answer = 1
+explain = "32 bits / 8 bits per digit = 4 passes."
+
+[[question]]
+track = "sorting"
+gate = "C"
+prompt = "What does the median of medians pivot rule (groups of 5) guarantee for selection?"
+options = ["Worst case linear time", "Expected linear time only", "O(n log n) worst case", "Stability"]
+answer = 1
+explain = "The pivot discards a constant fraction, giving T(n) <= T(n/5) + T(7n/10) + O(n)."
+
+[[question]]
+track = "sorting"
+gate = "C"
+prompt = "External sort: 100 sorted runs of 1 GB each, merge fan in 100. How many merge passes are needed?"
+options = ["1", "2", "7", "100"]
+answer = 1
+explain = "All 100 runs fit in one 100 way merge."
+
+[[question]]
+track = "sorting"
+gate = "B"
+prompt = "In the 1 based Eytzinger layout of a sorted array, where are the children of index k?"
+options = ["2k and 2k + 1", "k + 1 and k + 2", "k / 2 and k / 2 + 1", "2k - 1 and 2k"]
+answer = 1
+explain = "It is the implicit binary heap layout of the search tree."
+
+[[question]]
+track = "sorting"
+gate = "B"
+prompt = "How does McIlroy's antiquicksort adversary build a killer input?"
+options = ["It decides element values lazily inside the comparator so every pivot ends up bad", "It sorts the input in reverse", "It uses many duplicate keys", "It reads the quicksort source code"]
+answer = 1
+explain = "Values stay unfixed until the comparator must commit, always against the pivot."
+
+[[question]]
+track = "sorting"
+gate = "A"
+prompt = "What is notable about funnelsort's cache complexity of O((n/B) log_{M/B}(n/B))?"
+options = ["It is optimal without knowing M or B", "It requires tuning to M and B", "It ignores the cache entirely", "It only holds for sorted input"]
+answer = 1
+explain = "Funnelsort is cache oblivious yet matches the external memory sorting bound."
+
+[[question]]
+track = "sorting"
+gate = "A"
+prompt = "In an in place parallel samplesort, what does the block permutation phase do?"
+options = ["Moves full blocks of classified elements into their bucket regions in place", "Sorts each bucket with insertion sort", "Picks splitters from a sample", "Merges sorted runs"]
+answer = 1
+explain = "Classification fills blocks; permutation swaps whole blocks into place without a second array."
+
+# ---------------------------------------------------------------- hashing
+
+[[question]]
+track = "hashing"
+gate = "E"
+prompt = "Strings are hashed by summing their character codes. Which pair always collides?"
+options = ["listen and silent", "cat and dog", "aa and b", "abc and abd"]
+answer = 1
+explain = "Anagrams have the same multiset of characters, so the same sum."
+
+[[question]]
+track = "hashing"
+gate = "E"
+prompt = "A table has 1024 buckets and indexes with h & 1023. Which bits of h decide the bucket?"
+options = ["The low 10 bits", "The high 10 bits", "All 64 bits", "The low 1023 bits"]
+answer = 1
+explain = "1023 is ten one bits; the mask keeps only the low ten."
+
+[[question]]
+track = "hashing"
+gate = "D"
+prompt = "A chained map resizes when count / bucket_count > max_load. With 16 buckets and max_load 0.75, which insert first triggers a resize?"
+options = ["The 13th", "The 12th", "The 16th", "The 17th"]
+answer = 1
+explain = "13 / 16 = 0.8125 > 0.75 while 12 / 16 = 0.75 is not greater."
+
+[[question]]
+track = "hashing"
+gate = "D"
+prompt = "Why must equal keys always produce equal hashes?"
+options = ["Otherwise a lookup can search the wrong bucket and miss a stored key", "To reduce memory", "To keep keys sorted", "So that resizing is never needed"]
+answer = 1
+explain = "The placement invariant puts each key in the bucket its hash selects."
+
+[[question]]
+track = "hashing"
+gate = "C"
+prompt = "In linear probing, why can a deletion not simply mark its slot empty?"
+options = ["Lookups stop at empty slots, so keys placed after it become unreachable", "Empty slots waste memory", "It would change the hash function", "It would break the load factor Controller"]
+answer = 1
+explain = "It breaks the invariant that every key is reachable from its home slot without crossing an empty slot."
+
+[[question]]
+track = "hashing"
+gate = "C"
+prompt = "What errors can a Bloom filter make on a membership query?"
+options = ["False positives only", "False negatives only", "Both", "Neither"]
+answer = 1
+explain = "Inserted keys always have all their bits set; other keys may collide."
+
+[[question]]
+track = "hashing"
+gate = "B"
+prompt = "In cuckoo hashing with two tables of single slots, how many slots does a lookup inspect at most?"
+options = ["2", "1", "log n", "The kick limit"]
+answer = 1
+explain = "Every key lives in one of its two candidate slots."
+
+[[question]]
+track = "hashing"
+gate = "B"
+prompt = "What is the approximate relative standard error of HyperLogLog with m registers?"
+options = ["1.04 / sqrt(m)", "1 / m", "1 / log2 m", "m / n"]
+answer = 1
+explain = "That is the classic HyperLogLog accuracy bound."
+
+[[question]]
+track = "hashing"
+gate = "A"
+prompt = "Why does an xor filter offer no Mutate?"
+options = ["It is built by peeling a hypergraph over the whole key set, and a new key may require solving it again", "XOR cannot be undone", "It stores no fingerprints", "Its false positive rate would become zero"]
+answer = 1
+explain = "Construction solves a system over all keys at once: a static C + Q + D structure."
+
+[[question]]
+track = "hashing"
+gate = "A"
+prompt = "In a HAMT node with a 32 bit bitmap and a compact child array, where is the child for bit b?"
+options = ["At index popcount(bitmap & ((1 << b) - 1))", "At index b", "At index popcount(bitmap)", "At index b mod popcount(bitmap)"]
+answer = 1
+explain = "Count the present children below bit b."
+
+# ---------------------------------------------------------------- trees
+
+[[question]]
+track = "trees"
+gate = "E"
+prompt = "A tree has root 4 with children 2 and 6; 2 has children 1 and 3; 6 has children 5 and 7. What is its preorder?"
+options = ["4 2 1 3 6 5 7", "1 2 3 4 5 6 7", "1 3 2 5 7 6 4", "4 2 6 1 3 5 7"]
+answer = 1
+explain = "Preorder visits a node, then its left subtree, then its right subtree."
+
+[[question]]
+track = "trees"
+gate = "E"
+prompt = "An is_bst check only compares each node with its direct children. Which tree does it wrongly accept?"
+options = ["Root 10, left child 5, and 5 has right child 12", "Root 10 with left child 5 and right child 15", "A single node", "Root 10 with right child 5"]
+answer = 1
+explain = "12 sits in the left subtree of 10; only a range passed down catches it."
+
+[[question]]
+track = "trees"
+gate = "D"
+prompt = "Keys 1, 2, 3, 4, 5 are inserted in order into an unbalanced BST. What is its height in edges?"
+options = ["4", "2", "3", "5"]
+answer = 1
+explain = "Each key becomes the right child of the previous one: a path."
+
+[[question]]
+track = "trees"
+gate = "D"
+prompt = "Removing a BST node with two children, which key usually replaces it?"
+options = ["The minimum of its right subtree", "Its left child", "The root", "The maximum of its right subtree"]
+answer = 1
+explain = "The in order successor keeps the ordering invariant."
+
+[[question]]
+track = "trees"
+gate = "C"
+prompt = "Insert 3, 2, 1 into an empty AVL tree. What happens?"
+options = ["One right rotation at 3, and 2 becomes the root", "A left-right double rotation, and 1 becomes the root", "No rotation", "A left rotation, and 3 stays the root"]
+answer = 1
+explain = "The left-left case is fixed by a single right rotation."
+
+[[question]]
+track = "trees"
+gate = "C"
+prompt = "Union-find with union by rank but no path compression: what is the worst case cost of find?"
+options = ["O(log n)", "O(1)", "O(n)", "O(alpha(n))"]
+answer = 1
+explain = "A tree of rank r has at least 2^r nodes, so ranks and heights stay below log2 n."
+
+[[question]]
+track = "trees"
+gate = "B"
+prompt = "In a red-black tree, the longest root to leaf path is at most how long compared with the shortest?"
+options = ["Twice as long", "The same length", "One longer", "log n times longer"]
+answer = 1
+explain = "Equal black height with no two reds in a row bounds the ratio by 2."
+
+[[question]]
+track = "trees"
+gate = "B"
+prompt = "In a B-tree of minimum degree t, how many keys does every non root node hold?"
+options = ["Between t - 1 and 2t - 1", "Between t and 2t", "Exactly t", "Between 1 and t"]
+answer = 1
+explain = "That is the fill invariant of the CLRS formulation."
+
+[[question]]
+track = "trees"
+gate = "A"
+prompt = "What do link, cut and path aggregate operations cost on a link-cut tree built on splay trees?"
+options = ["O(log n) amortized", "O(1) worst case", "O(sqrt n)", "O(n)"]
+answer = 1
+explain = "Access is O(log n) amortized by the heavy-light and splay arguments."
+
+[[question]]
+track = "trees"
+gate = "A"
+prompt = "Which node sizes does an adaptive radix tree use?"
+options = ["4, 16, 48 and 256", "2, 4, 8 and 16", "16 only", "32 and 64"]
+answer = 1
+explain = "ART grows nodes through those four types as the fan out rises."
+
+# ---------------------------------------------------------------- heaps
+
+[[question]]
+track = "heaps"
+gate = "E"
+prompt = "In a 0 based array heap, what is the parent index of index 9?"
+options = ["4", "3", "5", "8"]
+answer = 1
+explain = "parent(i) = (i - 1) / 2 = 4."
+
+[[question]]
+track = "heaps"
+gate = "E"
+prompt = "Is [1, 3, 2, 7, 4, 5] a valid 0 based min heap?"
+options = ["Yes", "No, because 3 > 2", "No, because 4 < 7", "No, because 5 is under 2"]
+answer = 1
+explain = "1 <= 3, 2; 3 <= 7, 4; 2 <= 5. Siblings need no order."
+
+[[question]]
+track = "heaps"
+gate = "D"
+prompt = "What does building a binary heap bottom up from n elements cost?"
+options = ["O(n)", "O(n log n)", "O(log n)", "O(n^2)"]
+answer = 1
+explain = "Most nodes are near the bottom and sift down only a little."
+
+[[question]]
+track = "heaps"
+gate = "D"
+prompt = "Pop the minimum from the min heap [1, 3, 2, 7, 4, 5]. What is the array afterwards?"
+options = ["[2, 3, 5, 7, 4]", "[2, 3, 4, 7, 5]", "[3, 2, 5, 7, 4]", "[2, 4, 3, 7, 5]"]
+answer = 1
+explain = "Move 5 to the root, swap with the smaller child 2, and stop."
+
+[[question]]
+track = "heaps"
+gate = "C"
+prompt = "Which invariant ties the position map of an indexed heap to its heap array?"
+options = ["pos[heap[i]] == i for every i", "heap[pos[i]] <= heap[i]", "pos is sorted", "pos[i] == heap[i]"]
+answer = 1
+explain = "The position map is an Accelerator that must mirror the heap array exactly."
+
+[[question]]
+track = "heaps"
+gate = "C"
+prompt = "What does merging two leftist heaps of total size n cost?"
+options = ["O(log n)", "O(1)", "O(n)", "O(sqrt n)"]
+answer = 1
+explain = "Merge walks right spines, whose length is logarithmic by the leftist property."
+
+[[question]]
+track = "heaps"
+gate = "B"
+prompt = "What is the amortized cost of decrease key in a Fibonacci heap?"
+options = ["O(1)", "O(log n)", "O(log log n)", "O(n)"]
+answer = 1
+explain = "Cascading cuts are paid for by marks in the potential."
+
+[[question]]
+track = "heaps"
+gate = "B"
+prompt = "A binomial heap holds 13 elements. Which tree orders does it contain?"
+options = ["0, 2 and 3", "1, 2 and 3", "0, 1 and 3", "13"]
+answer = 1
+explain = "13 is 1101 in binary: trees of sizes 1, 4 and 8."
+
+[[question]]
+track = "heaps"
+gate = "A"
+prompt = "What does a soft heap with error rate e guarantee?"
+options = ["At most e n keys are corrupted, in exchange for O(1) amortized operations except insert", "No key is ever corrupted", "All operations are O(log n) worst case", "Exactly e n keys are corrupted"]
+answer = 1
+explain = "Controlled corruption buys speed; insert costs O(log 1/e)."
+
+[[question]]
+track = "heaps"
+gate = "A"
+prompt = "What is the main practical advantage of a sequence heap over a binary heap for very large queues?"
+options = ["Cache efficiency from batching inserts and merging sorted sequences", "O(1) decrease key", "Less code", "Stability"]
+answer = 1
+explain = "It replaces random heap accesses with sequential merges."
+
+# ---------------------------------------------------------------- graphs
+
+[[question]]
+track = "graphs"
+gate = "E"
+prompt = "What property must the adjacency matrix of an undirected graph have?"
+options = ["It is symmetric", "It is upper triangular", "Its diagonal is all ones", "Every row sums to one"]
+answer = 1
+explain = "Edge (u, v) implies edge (v, u)."
+
+[[question]]
+track = "graphs"
+gate = "E"
+prompt = "How many bytes does an adjacency matrix with one byte per entry need for 100000 vertices?"
+options = ["10^10, about 10 GB", "10^5", "10^7", "2 * 10^5"]
+answer = 1
+explain = "n^2 = 10^10 entries."
+
+[[question]]
+track = "graphs"
+gate = "D"
+prompt = "What does BFS from a source compute on an unweighted graph?"
+options = ["Shortest paths measured in edges", "Shortest paths for any weights", "A minimum spanning tree", "A topological order"]
+answer = 1
+explain = "Vertices are discovered in order of distance."
+
+[[question]]
+track = "graphs"
+gate = "D"
+prompt = "Kahn's algorithm outputs fewer vertices than the graph has. What does that mean?"
+options = ["The graph has a directed cycle", "The graph is disconnected", "The graph has self loops only", "The graph is bipartite"]
+answer = 1
+explain = "Vertices on a cycle never reach in degree zero."
+
+[[question]]
+track = "graphs"
+gate = "C"
+prompt = "Why does Dijkstra fail with negative edge weights?"
+options = ["A settled vertex's distance can still decrease later", "The heap cannot store negative keys", "It loops forever", "It visits vertices twice"]
+answer = 1
+explain = "The settled set invariant assumes no later path can be shorter."
+
+[[question]]
+track = "graphs"
+gate = "C"
+prompt = "In Kruskal's algorithm, which edges are skipped?"
+options = ["Edges whose endpoints are already in the same union-find set", "Edges heavier than the average", "Edges into visited vertices", "Edges with a degree 1 endpoint"]
+answer = 1
+explain = "Such an edge would close a cycle."
+
+[[question]]
+track = "graphs"
+gate = "B"
+prompt = "After a maximum flow is found, how do you read off a minimum cut?"
+options = ["The vertices reachable from the source in the residual graph form one side", "Take every saturated edge", "Take the edges of the last augmenting path", "Take the edges out of the source"]
+answer = 1
+explain = "No residual path to the sink means every edge across that set is saturated."
+
+[[question]]
+track = "graphs"
+gate = "B"
+prompt = "What is the running time of Hopcroft-Karp?"
+options = ["O(E sqrt V)", "O(VE)", "O(E log V)", "O(V^3)"]
+answer = 1
+explain = "O(sqrt V) phases of shortest augmenting paths, each O(E)."
+
+[[question]]
+track = "graphs"
+gate = "A"
+prompt = "How does a contraction hierarchies query search?"
+options = ["Bidirectionally, relaxing only edges toward more important vertices", "With plain Dijkstra on the original graph", "With BFS on the shortcuts", "Only from the source"]
+answer = 1
+explain = "Shortcuts guarantee a shortest path that goes up and then down in the hierarchy."
+
+[[question]]
+track = "graphs"
+gate = "A"
+prompt = "What does Edmonds' blossom algorithm handle that bipartite augmenting path search cannot?"
+options = ["Odd cycles", "Weighted edges", "Directed edges", "Disconnected graphs"]
+answer = 1
+explain = "Odd cycles are contracted into blossoms."
+
+# ---------------------------------------------------------------- paradigms
+
+[[question]]
+track = "paradigms"
+gate = "E"
+prompt = "How many calls in total does fib(5) make, including itself?"
+code = '''
+int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+'''
+options = ["15", "9", "8", "31"]
+answer = 1
+explain = "calls(n) = 1 + calls(n-1) + calls(n-2): 1, 1, 3, 5, 9, 15."
+
+[[question]]
+track = "paradigms"
+gate = "E"
+prompt = "With coins {1, 3, 4}, greedy largest first makes change for 6. What happens?"
+options = ["Greedy uses 3 coins, but 2 is optimal", "Greedy uses 2 coins, which is optimal", "Greedy uses 3 coins, which is optimal", "Greedy fails to make 6"]
+answer = 1
+explain = "Greedy takes 4 + 1 + 1; optimal is 3 + 3."
+
+[[question]]
+track = "paradigms"
+gate = "D"
+prompt = "What is the length of the longest common subsequence of ABCBDAB and BDCABA?"
+options = ["4", "3", "5", "6"]
+answer = 1
+explain = "BCBA is one LCS of length 4."
+
+[[question]]
+track = "paradigms"
+gate = "D"
+prompt = "What is the Levenshtein distance between kitten and sitting?"
+options = ["3", "2", "4", "5"]
+answer = 1
+explain = "Substitute k with s, e with i, and insert g."
+
+[[question]]
+track = "paradigms"
+gate = "C"
+prompt = "What is the length of the longest strictly increasing subsequence of [3, 1, 4, 1, 5, 9, 2, 6]?"
+options = ["4", "3", "5", "6"]
+answer = 1
+explain = "For example 1, 4, 5, 9."
+
+[[question]]
+track = "paradigms"
+gate = "C"
+prompt = "What is the time complexity of the Held-Karp DP for TSP on n cities?"
+options = ["O(2^n n^2)", "O(n!)", "O(n^3)", "O(2^n)"]
+answer = 1
+explain = "2^n subsets times n endpoints times n transitions."
+
+[[question]]
+track = "paradigms"
+gate = "B"
+prompt = "What condition lets Knuth's optimization bring an interval DP from O(n^3) to O(n^2)?"
+options = ["opt[i][j-1] <= opt[i][j] <= opt[i+1][j]", "The cost is additive", "The DP table is symmetric", "All costs are positive"]
+answer = 1
+explain = "Monotone optimal split points bound the total search."
+
+[[question]]
+track = "paradigms"
+gate = "B"
+prompt = "Dancing links removes x with L[R[x]] = L[x] and R[L[x]] = R[x]. What makes restoring x possible?"
+options = ["x still holds its own L and R pointers", "A copy of the list is saved", "The column sizes", "A free list"]
+answer = 1
+explain = "Undoing the two writes in reverse order relinks x exactly."
+
+[[question]]
+track = "paradigms"
+gate = "A"
+prompt = "How does the slope trick represent a DP function?"
+options = ["As a convex piecewise linear function stored by its breakpoints, often in heaps", "As a full table over all values", "As a polynomial", "As a segment tree of minima"]
+answer = 1
+explain = "Shifting and adding convex functions only moves or adds breakpoints."
+
+[[question]]
+track = "paradigms"
+gate = "A"
+prompt = "How fast does SMAWK find all row minima of a totally monotone n by n matrix?"
+options = ["O(n)", "O(n log n)", "O(n^2)", "O(n sqrt n)"]
+answer = 1
+explain = "REDUCE prunes columns and recursion halves the rows."
+
+# ---------------------------------------------------------------- strings
+
+[[question]]
+track = "strings"
+gate = "E"
+prompt = "What does my_strlen(s) return?"
+code = '''
+char s[8] = "abc\0de";
+'''
+options = ["3", "6", "7", "8"]
+answer = 1
+explain = "strlen stops at the first zero byte."
+
+[[question]]
+track = "strings"
+gate = "E"
+prompt = "What is the worst case number of character comparisons of naive pattern search for a pattern of length m in a text of length n?"
+options = ["Theta(nm)", "Theta(n + m)", "Theta(n log m)", "Theta(m^2)"]
+answer = 1
+explain = "For example pattern aaab in text aaaa...a."
+
+[[question]]
+track = "strings"
+gate = "D"
+prompt = "What is the KMP prefix function of aabaaab?"
+options = ["[0, 1, 0, 1, 2, 2, 3]", "[0, 1, 0, 1, 2, 3, 4]", "[0, 0, 0, 1, 2, 2, 3]", "[0, 1, 2, 0, 1, 2, 3]"]
+answer = 1
+explain = "Longest proper border of each prefix."
+
+[[question]]
+track = "strings"
+gate = "D"
+prompt = "A trie forbids dead branches. What does that invariant say?"
+options = ["Every leaf node marks the end of a stored word", "Every node has 26 children", "The trie is balanced", "No word is a prefix of another"]
+answer = 1
+explain = "A non terminal leaf would be a branch leading to no word."
+
+[[question]]
+track = "strings"
+gate = "C"
+prompt = "What is the Z array of aaaaa, with z[0] defined as 0?"
+options = ["[0, 4, 3, 2, 1]", "[0, 1, 2, 3, 4]", "[5, 4, 3, 2, 1]", "[0, 1, 1, 1, 1]"]
+answer = 1
+explain = "z[i] is the longest common prefix of the string and its suffix at i."
+
+[[question]]
+track = "strings"
+gate = "C"
+prompt = "What is the suffix array of banana (0 based)?"
+options = ["[5, 3, 1, 0, 4, 2]", "[0, 1, 2, 3, 4, 5]", "[5, 4, 3, 2, 1, 0]", "[1, 3, 5, 0, 2, 4]"]
+answer = 1
+explain = "Sorted suffixes: a, ana, anana, banana, na, nana."
+
+[[question]]
+track = "strings"
+gate = "B"
+prompt = "What is the Burrows-Wheeler transform of banana$ (with $ smallest)?"
+options = ["annb$aa", "bnn$aaa", "nnbaaa$", "$banana"]
+answer = 1
+explain = "Last column of the sorted rotations $banana, a$banan, ana$ban, anana$b, banana$, na$bana, nana$ba."
+
+[[question]]
+track = "strings"
+gate = "B"
+prompt = "What is the running time of simulating a Thompson NFA of size m on a text of length n?"
+options = ["O(nm)", "O(2^m n)", "O(n + m)", "O(n^2)"]
+answer = 1
+explain = "At most m states are active per character."
+
+[[question]]
+track = "strings"
+gate = "A"
+prompt = "With O(1) rank, what does counting occurrences of a pattern of length m by FM index backward search cost?"
+options = ["O(m), independent of the text length", "O(m log n)", "O(n)", "O(m + occurrences)"]
+answer = 1
+explain = "One pair of rank queries per pattern character."
+
+[[question]]
+track = "strings"
+gate = "A"
+prompt = "Why can rANS compress closer to the entropy than Huffman coding?"
+options = ["It can spend a fractional number of bits per symbol", "It uses a larger alphabet", "It is adaptive by definition", "It never needs frequencies"]
+answer = 1
+explain = "Huffman rounds every code length to whole bits."
+
+# ---------------------------------------------------------------- range
+
+[[question]]
+track = "range"
+gate = "D"
+prompt = "Prefix sums are P[0] = 0 and P[i] = a[0] + ... + a[i-1]. What is the sum of a[l..r] inclusive?"
+options = ["P[r + 1] - P[l]", "P[r] - P[l]", "P[r] - P[l - 1]", "P[r + 1] - P[l + 1]"]
+answer = 1
+explain = "P[r + 1] covers a[0..r] and P[l] covers a[0..l-1]."
+
+[[question]]
+track = "range"
+gate = "D"
+prompt = "With square root blocks and a block sum Accelerator, what do point update and range sum cost?"
+options = ["O(1) update and O(sqrt n) query", "O(sqrt n) update and O(1) query", "O(log n) for both", "O(n) update and O(1) query"]
+answer = 1
+explain = "An update fixes one element and one block sum; a query touches O(sqrt n) blocks and edges."
+
+[[question]]
+track = "range"
+gate = "C"
+prompt = "In a Fenwick tree, what is i & -i for i = 12?"
+options = ["4", "8", "12", "2"]
+answer = 1
+explain = "12 is 1100 in binary; the lowest set bit is 4."
+
+[[question]]
+track = "range"
+gate = "C"
+prompt = "A sparse table answers range minimum in O(1) with two overlapping blocks. Why does the same trick fail for range sum?"
+options = ["Min is idempotent, but sum counts the overlap twice", "Sums overflow", "Sparse tables cannot store sums", "Sum is not associative"]
+answer = 1
+explain = "min(x, x) = x, but x + x is not x."
+
+[[question]]
+track = "range"
+gate = "B"
+prompt = "How many new nodes does one point update create in a persistent segment tree over n elements?"
+options = ["O(log n)", "O(1)", "O(n)", "O(sqrt n)"]
+answer = 1
+explain = "Path copying duplicates the root to leaf path."
+
+[[question]]
+track = "range"
+gate = "B"
+prompt = "What does a kth smallest in range query cost on a wavelet tree over an alphabet of size sigma?"
+options = ["O(log sigma)", "O(log n)", "O(k)", "O(sigma)"]
+answer = 1
+explain = "One rank pair per level, and there are log sigma levels."
+
+[[question]]
+track = "range"
+gate = "A"
+prompt = "For range chmin with segment tree beats, what does each node store besides the sum?"
+options = ["The maximum, the strict second maximum and the count of the maximum", "Only the maximum", "The minimum and maximum", "A lazy add tag only"]
+answer = 1
+explain = "A chmin above the second maximum touches only the maximum elements."
+
+[[question]]
+track = "range"
+gate = "A"
+prompt = "Why does Fischer-Heun RMQ compute Cartesian tree signatures of blocks?"
+options = ["Blocks with the same signature share one precomputed answer table", "To sort the blocks", "To compress the input", "To find the global minimum"]
+answer = 1
+explain = "RMQ answers depend only on the Cartesian tree shape, and there are few shapes per small block."
+
+# ---------------------------------------------------------------- math
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "What is gcd(48, 18)?"
+options = ["6", "3", "9", "18"]
+answer = 1
+explain = "48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0."
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "How many primes are below 100?"
+options = ["25", "21", "26", "30"]
+answer = 1
+explain = "pi(100) = 25."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "What is the inverse of 3 modulo 7?"
+options = ["5", "2", "3", "4"]
+answer = 1
+explain = "3 * 5 = 15 = 2 * 7 + 1."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "What is -7 % 3 in C?"
+options = ["-1", "2", "1", "-2"]
+answer = 1
+explain = "Integer division truncates toward zero, so the remainder takes the sign of the dividend."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "How many recursive multiplications of half size does Karatsuba make?"
+options = ["3, giving O(n^1.585)", "4, giving O(n^2)", "2, giving O(n log n)", "7, giving O(n^2.81)"]
+answer = 1
+explain = "(a + b)(c + d) - ac - bd recovers the middle term."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "How does Miller-Rabin differ from the Fermat test on Carmichael numbers?"
+options = ["Carmichael numbers fool Fermat for every coprime base, but not Miller-Rabin", "Both are fooled by every base", "Neither can test them", "Miller-Rabin needs their factorization"]
+answer = 1
+explain = "Miller-Rabin also checks square roots of 1, which Carmichael numbers fail."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "The NTT modulus 998244353 equals 119 * 2^23 + 1. What is the largest power of two transform length it supports?"
+options = ["2^23", "2^119", "2^32", "2^20"]
+answer = 1
+explain = "A root of unity of order 2^k exists only if 2^k divides p - 1."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "What are the time and space of baby step giant step for discrete log modulo a prime p?"
+options = ["O(sqrt p) time and space", "O(p) time, O(1) space", "O(log p) time", "O(sqrt p) time, O(1) space"]
+answer = 1
+explain = "The baby step table holds sqrt p entries."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "What does LLL lattice reduction guarantee?"
+options = ["In polynomial time, a reduced basis whose first vector is within an exponential factor of the shortest", "The exact shortest vector in polynomial time", "An orthogonal basis", "Integer factorization"]
+answer = 1
+explain = "LLL trades exactness for polynomial time with a 2^((n-1)/2) factor."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "In the quadratic sieve, the linear algebra step works over which field and looks for what?"
+options = ["GF(2), a dependency among exponent vectors mod 2", "The rationals, a basis of the factor base", "GF(p), an inverse matrix", "The reals, a least squares fit"]
+answer = 1
+explain = "A product of relations with all even exponents gives a square congruence."
+
+# ---------------------------------------------------------------- geometry
+
+[[question]]
+track = "geometry"
+gate = "C"
+prompt = "With a = (0, 0), b = (1, 0), c = (0, 1), what is the sign of cross(b - a, c - a) and what does it mean?"
+options = ["Positive: a, b, c turn counterclockwise", "Negative: they turn clockwise", "Zero: they are collinear", "Positive: they turn clockwise"]
+answer = 1
+explain = "1 * 1 - 0 * 0 = 1 > 0."
+
+[[question]]
+track = "geometry"
+gate = "C"
+prompt = "What is the running time of Andrew's monotone chain convex hull?"
+options = ["O(n log n), dominated by sorting", "O(nh)", "O(n)", "O(n^2)"]
+answer = 1
+explain = "After sorting, both chains are built in linear time."
+
+[[question]]
+track = "geometry"
+gate = "B"
+prompt = "Which property defines a Delaunay triangulation?"
+options = ["No input point lies strictly inside the circumcircle of any triangle", "All triangles are equilateral", "It minimizes total edge length", "Every triangle has an angle of at least 30 degrees"]
+answer = 1
+explain = "That is the empty circumcircle property."
+
+[[question]]
+track = "geometry"
+gate = "B"
+prompt = "Which invariant must an R-tree's bounding boxes keep?"
+options = ["Each entry's box encloses every rectangle in its subtree", "Boxes of siblings never overlap", "Boxes are squares", "Every box has the same area"]
+answer = 1
+explain = "The boxes are Accelerators for pruning and must cover the payload below."
+
+[[question]]
+track = "geometry"
+gate = "A"
+prompt = "In HNSW, what does the query parameter ef control?"
+options = ["The size of the candidate list, trading recall for speed", "The number of layers", "The vector dimension", "The maximum degree of each node"]
+answer = 1
+explain = "A larger ef explores more candidates."
+
+[[question]]
+track = "geometry"
+gate = "A"
+prompt = "What does the surface area heuristic minimize when choosing a BVH split?"
+options = ["Estimated traversal cost: child box surface area times primitive count", "The depth of the tree", "The number of empty nodes", "The total volume of all boxes"]
+answer = 1
+explain = "Hit probability is proportional to surface area."
+
+# ---------------------------------------------------------------- systems
+
+[[question]]
+track = "systems"
+gate = "E"
+prompt = "What happens when a program calls free twice on the same pointer?"
+options = ["Undefined behavior, which AddressSanitizer reports as a double free", "The second call is ignored", "The block is freed twice and reused safely", "A compile error"]
+answer = 1
+explain = "free on an already freed pointer is undefined behavior."
+
+[[question]]
+track = "systems"
+gate = "E"
+prompt = "On x86-64 Linux, what is sizeof(struct { char c; double d; int i; })?"
+options = ["24", "13", "16", "32"]
+answer = 1
+explain = "1 + 7 padding + 8 + 4 + 4 tail padding for alignment 8."
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "How does Destroy work for a structure whose nodes all live in one bump arena?"
+options = ["One arena reset or free releases everything", "Free each node in postorder", "Free nodes in insertion order", "It cannot be destroyed"]
+answer = 1
+explain = "Arenas trade individual frees for one bulk release."
+
+[[question]]
+track = "systems"
+gate = "D"
+prompt = "In a pool allocator with an intrusive free list, where is each free block's next pointer stored?"
+options = ["Inside the free block itself", "In a separate array", "In the block header of used blocks", "In a hash map"]
+answer = 1
+explain = "A free block holds no user data, so its bytes can store the link."
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "Why does linear probing usually take fewer cache misses per lookup than chaining?"
+options = ["The probe sequence is contiguous in one array", "It never collides", "It uses less memory per key in every case", "It sorts the keys"]
+answer = 1
+explain = "Chaining follows pointers to scattered nodes."
+
+[[question]]
+track = "systems"
+gate = "C"
+prompt = "A packed array stores 1000 integers of 5 bits each in 64 bit words. How many words does it need?"
+options = ["79", "1000", "157", "64"]
+answer = 1
+explain = "5000 bits / 64 = 78.1, rounded up to 79."
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "What does clock replacement in a buffer pool approximate?"
+options = ["LRU, using one reference bit per frame", "FIFO exactly", "Belady's optimal policy", "Random replacement"]
+answer = 1
+explain = "The hand gives referenced pages a second chance."
+
+[[question]]
+track = "systems"
+gate = "B"
+prompt = "About how many bits does Elias-Fano use for n sorted integers in [0, u)?"
+options = ["n (2 + log2(u / n))", "n log2 u", "u", "2n"]
+answer = 1
+explain = "Low bits stored plainly plus a unary coded high part of about 2n bits."
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "What do the per run Bloom filters of an LSM tree accelerate?"
+options = ["Point lookups, by skipping runs that cannot contain the key", "Range scans", "Compaction", "Writes"]
+answer = 1
+explain = "A negative answer avoids reading that run from disk."
+
+[[question]]
+track = "systems"
+gate = "A"
+prompt = "What is the write ahead logging rule?"
+options = ["The log record describing a change reaches disk before the changed page does", "Pages are written before the log", "The log is written only at checkpoints", "Every page write is followed by fsync of the log"]
+answer = 1
+explain = "Recovery needs the log to redo or undo any page it finds on disk."
+
+# ---------------------------------------------------------------- concurrent
+
+[[question]]
+track = "concurrent"
+gate = "B"
+prompt = "What is the ABA problem in a Treiber stack?"
+options = ["A CAS succeeds because head equals the old pointer, although that node was popped and reused in between", "Two threads push the same value", "The stack loses its size accelerator", "A thread waits forever on a lock"]
+answer = 1
+explain = "Pointer equality does not prove nothing changed; tags or safe reclamation fix it."
+
+[[question]]
+track = "concurrent"
+gate = "B"
+prompt = "In a lock-free single producer single consumer ring, how should the producer publish the new tail?"
+options = ["With a release store, read by the consumer with an acquire load", "With a relaxed store", "With a mutex", "With a plain store and volatile"]
+answer = 1
+explain = "Release and acquire make the written slot visible before the tail update."
+
+[[question]]
+track = "concurrent"
+gate = "A"
+prompt = "What is the main weakness of epoch based reclamation compared with hazard pointers?"
+options = ["One stalled thread can block all reclamation, so memory grows without bound", "It is slower on reads", "It cannot free nodes at all", "It needs double width CAS"]
+answer = 1
+explain = "The global epoch cannot advance past a thread stuck in a critical section."
+
+[[question]]
+track = "concurrent"
+gate = "A"
+prompt = "How are nodes ordered in a split ordered list hash map?"
+options = ["By the bit reversed hash, so buckets split without moving nodes", "By insertion time", "By key", "By hash modulo the table size"]
+answer = 1
+explain = "Recursive split ordering lets a new bucket point into the existing list."
+
+# ---------------------------------------------------------------- hard
+
+[[question]]
+track = "hard"
+gate = "C"
+prompt = "Which statement about 2-SAT and 3-SAT is true?"
+options = ["2-SAT is solvable in linear time with SCCs, 3-SAT is NP-complete", "Both are NP-complete", "Both are in P", "2-SAT is NP-complete, 3-SAT is in P"]
+answer = 1
+explain = "The implication graph decides 2-SAT."
+
+[[question]]
+track = "hard"
+gate = "C"
+prompt = "Taking both endpoints of a maximal matching gives a vertex cover within what factor of optimal?"
+options = ["2", "1.5", "log n", "1"]
+answer = 1
+explain = "Any cover needs one endpoint of each matched edge."
+
+[[question]]
+track = "hard"
+gate = "B"
+prompt = "With two watched literals per clause, when must a watch move?"
+options = ["When its watched literal becomes false", "When any literal becomes true", "On every decision", "Only on backtracking"]
+answer = 1
+explain = "Only a false watch can make the clause unit or conflicting."
+
+[[question]]
+track = "hard"
+gate = "B"
+prompt = "A bounded search tree decides vertex cover of size k in O(2^k n). What does it branch on?"
+options = ["An uncovered edge (u, v): u or v must be in the cover", "Every vertex: in or out", "The highest degree vertex only", "Random subsets of size k"]
+answer = 1
+explain = "Two branches, each reducing k by one."
+
+[[question]]
+track = "hard"
+gate = "A"
+prompt = "What is the approximation ratio of Christofides' algorithm for metric TSP?"
+options = ["1.5", "2", "1.25", "log n"]
+answer = 1
+explain = "MST plus a minimum perfect matching on odd degree vertices, then shortcutting."
+
+[[question]]
+track = "hard"
+gate = "A"
+prompt = "What characterizes the clause learned at the first UIP in CDCL?"
+options = ["It has exactly one literal from the current decision level, so it becomes unit after backjumping", "It contains only decision literals", "It is always a unit clause", "It contains every literal on the trail"]
+answer = 1
+explain = "The asserting literal forces propagation at the backjump level."

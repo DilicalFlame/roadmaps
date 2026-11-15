@@ -1,0 +1,874 @@
+# E-Rank: Awakening. Meet the model: memory, the deletion test, PCA, CMDQ,
+# invariants, and the first structures with x_check_invariants.
+
+[[quest]]
+id = "malloc-free-pair"
+title = "Malloc and Free, a Pair"
+track = "systems"
+kind = "drill"
+brief = "Allocate an array of n ints with `malloc`, fill it, print it and `free` it. Get a clean report from Valgrind or AddressSanitizer, then add one leak on purpose and read the report until you can point at the line it names."
+skills = ["malloc", "free", "leak reports"]
+
+[[quest]]
+id = "sanitizer-build"
+title = "The Sanitizer Build"
+track = "systems"
+kind = "drill"
+brief = "Write a Makefile with a default target built with `-Wall -Wextra -g` and a `san` target that adds `-fsanitize=address,undefined`. Every program in this roadmap is tested under `san` from now on."
+skills = ["make", "sanitizers", "warnings"]
+
+[[quest]]
+id = "stack-heap-diagram"
+title = "Stack and Heap Diagram"
+track = "systems"
+kind = "drill"
+brief = "For a program whose `main` holds a struct with a pointer to a heap array of 5 ints, draw every byte that lives on the stack and every block on the heap, with arrows. Mark which blocks a Destroy function would have to free."
+skills = ["memory model", "ownership"]
+
+[[quest]]
+id = "memory-bug-lab"
+title = "Memory Bug Lab"
+track = "systems"
+kind = "drill"
+brief = "Write three tiny programs with a use after free, a double free and an out of bounds write. Catch each one with AddressSanitizer, explain its report in one line, then fix it."
+skills = ["use after free", "double free", "bounds"]
+
+[[quest]]
+id = "ownership-comments"
+title = "Ownership in the Header"
+track = "systems"
+kind = "drill"
+brief = "Write `char *repeat(const char *s, int n)` returning a new heap string, and document in its header comment who owns the result and who frees it. Write a caller that respects the comment and passes Valgrind."
+skills = ["ownership", "header comments"]
+
+[[quest]]
+id = "struct-padding"
+title = "Struct Padding"
+track = "systems"
+kind = "drill"
+brief = "Print `sizeof` and `offsetof` for every field of a struct mixing `char`, `double`, `int` and a pointer. Reorder the fields to minimize padding and print the saving."
+skills = ["sizeof", "offsetof", "alignment"]
+
+[[quest]]
+id = "allocation-counter"
+title = "Allocation Counter"
+track = "systems"
+kind = "drill"
+brief = "Write `xmalloc`, `xrealloc` and `xfree` wrappers that count live blocks and bytes. Add `assert_no_leaks()` for the end of every test. Every structure in this roadmap allocates through them, so Destroy is checked by a number, not by faith."
+skills = ["test harness", "leak checking"]
+
+[[quest]]
+id = "seeded-prng"
+title = "A Seeded Random Generator"
+track = "math"
+kind = "drill"
+brief = "Implement xorshift64 or splitmix64 with an explicit state struct, `rng_next`, and `rng_range(lo, hi)` without modulo bias. Print the seed at the start of every randomized test so any failure can be replayed."
+skills = ["prng", "reproducible tests"]
+
+[[quest]]
+id = "deletion-test-first"
+title = "The Deletion Test, First Contact"
+track = "model"
+kind = "drill"
+brief = "For `struct rect { double x0, y0, x1, y1; double area; }` and `struct circle { double cx, cy, r; int fill_color; }`, ask of every field: what happens if I delete it? Label each Payload, Controller or Accelerator with one sentence of evidence."
+skills = ["deletion test", "PCA"]
+
+[[quest]]
+id = "cmdq-sort-the-names"
+title = "Sort the Names into CMDQ"
+track = "model"
+kind = "drill"
+brief = "Sort these into Create, Mutate, Destroy and Query: `vec_init`, `vec_from_array`, `vec_clone`, `vec_push`, `vec_pop`, `vec_get`, `vec_len`, `vec_find`, `vec_clear`, `vec_reserve`, `vec_sort`, `vec_free`. Justify the three you found hardest, especially why `vec_clear` is not Destroy."
+skills = ["CMDQ", "API design"]
+
+[[quest]]
+id = "fixed-array-ops"
+title = "Fixed Array Operations"
+track = "linear"
+kind = "drill"
+brief = "Keep an `int a[64]` and a count. Write insert at index, remove at index and find, each shifting elements as needed, and print the array after every call. Reject inserts when full."
+skills = ["arrays", "shifting"]
+
+[[quest]]
+id = "header-template"
+title = "The Structure Header Template"
+track = "model"
+kind = "drill"
+brief = "Write `x.h`, the template every structure in this roadmap starts from: a comment block listing Payload, Controller, Accelerator and Invariants, the struct split into those three sections, and prototypes grouped under Create, Mutate, Destroy and Query, ending with `x_check_invariants`."
+skills = ["templates", "PCA", "CMDQ"]
+
+[[quest]]
+id = "fixed-vector-build"
+title = "Build: Fixed Capacity Vector"
+track = "linear"
+kind = "quest"
+brief = "Build `fvec`, an int vector whose capacity is fixed at `fvec_init(cap)`, from your header template. Write its PCA and invariants (`0 <= size <= capacity`), implement CMDQ with `fvec_check_invariants`, and test every mutator, calling the check after each one and `assert_no_leaks()` at the end."
+skills = ["build quest", "CMDQ", "invariants"]
+
+[[quest]]
+id = "clear-is-not-destroy"
+title = "Clear Is Not Destroy"
+track = "systems"
+kind = "drill"
+brief = "Give your fixed capacity vector both `fvec_clear` (size to zero, memory kept) and `fvec_destroy` (memory released). Show with your allocation counter that clear keeps the block live and destroy brings the count back to zero."
+skills = ["Destroy", "clear"]
+
+[[quest]]
+id = "static-set-minimum"
+title = "Minimum Viable Structure: Static Set"
+track = "model"
+kind = "drill"
+brief = "Build `sset_build(const int *xs, int n)`, `sset_contains` and `sset_destroy` with no mutators at all: sort once in Create, binary search in Query. Explain in the header why only Create has to establish the invariants and nothing can ever break them afterwards."
+skills = ["C + Q + D", "static structures"]
+
+[[quest]]
+id = "count-the-steps"
+title = "Count the Steps"
+track = "analysis"
+kind = "drill"
+brief = "Instrument linear search with a comparison counter. Search for every element of an array of size n and for one missing value, then report best, worst and average comparisons for n = 10, 100 and 1000."
+skills = ["operation counting", "cases"]
+
+[[quest]]
+id = "loop-nest-zoo"
+title = "Loop Nest Zoo"
+track = "analysis"
+kind = "drill"
+brief = "Write eight loop nests: single, nested, triangular, halving, doubling, nested with a halving inner loop, two in sequence, and one bounded by the square root. Predict the big-O and iteration count of each, then verify by counting for n = 10, 1000 and 100000."
+skills = ["big-O", "loops"]
+
+[[quest]]
+id = "growth-ladder"
+title = "The Growth Ladder"
+track = "analysis"
+kind = "drill"
+brief = "Evaluate log n, sqrt n, n, n log n, n^2, n^3, 2^n and n! as doubles for n from 1 to 10^6 and print the first n where each overtakes the one below it. Write the order as a ladder you can recite."
+skills = ["growth rates"]
+
+[[quest]]
+id = "halving-and-bits"
+title = "Halving and Bits"
+track = "analysis"
+kind = "drill"
+brief = "Print how many times n can be halved before reaching 1 and how many bits n needs, for n up to 2^40. Relate both numbers to the worst case of binary search in one sentence."
+skills = ["logarithms", "bits"]
+
+[[quest]]
+id = "timer-harness"
+title = "Timer Harness"
+track = "analysis"
+kind = "drill"
+brief = "Write `bench.h` with a monotonic clock timer, a function that runs a callback k times and reports the median and minimum in nanoseconds, and a guard that stops the compiler from deleting the measured work. Every benchmark in this roadmap uses it."
+skills = ["benchmarking", "clock_gettime"]
+
+[[quest]]
+id = "classify-dynamic-array"
+title = "Classify the Dynamic Array"
+track = "model"
+kind = "drill"
+brief = "Classify every variable of `struct darray { int *data; size_t size; size_t capacity; double growth; }` with the deletion test, then write all its invariants as C boolean expressions. Explain why `size` is Payload here."
+skills = ["PCA", "invariants"]
+
+[[quest]]
+id = "realloc-safely"
+title = "Realloc Safely"
+track = "systems"
+kind = "drill"
+brief = "Write `int grow(int **p, size_t *cap)` that doubles the block with `realloc` without losing the old pointer on failure. Prove it by forcing a failure through your allocation wrapper and checking that the old data is still intact."
+skills = ["realloc", "failure paths"]
+
+[[quest]]
+id = "dynamic-array-build"
+title = "Build: Dynamic Array"
+track = "linear"
+kind = "quest"
+brief = "Build `darray` with `darray_init`, `darray_from_array`, `darray_push`, `darray_pop`, `darray_get`, `darray_set`, `darray_size`, `darray_destroy` and `darray_check_invariants`, with the PCA block in the header. Test with a randomized run of 100000 operations against a fixed large static array as the reference, checking invariants after every mutation."
+skills = ["build quest", "growth", "randomized tests"]
+
+[[quest]]
+id = "randomized-reference-test"
+title = "Randomized Reference Test Harness"
+track = "model"
+kind = "quest"
+brief = "Generalize the test from your dynamic array into a reusable harness: a table of operations with weights, a seeded random driver, the structure under test, a reference model, a compare step and a call to `x_check_invariants` after every mutation. On failure, print the seed and the shortest operation prefix that reproduces it."
+skills = ["differential testing", "test harness"]
+
+[[quest]]
+id = "break-the-push"
+title = "Break the Push"
+track = "model"
+kind = "drill"
+brief = "Write three buggy versions of `darray_push`: one that forgets to grow, one that increments size twice, one that grows without copying. Run each through your harness and record which invariant `darray_check_invariants` reports and after how many operations."
+skills = ["invariants", "fault injection"]
+
+[[quest]]
+id = "growth-factor-controller"
+title = "Turn the Growth Knob"
+track = "model"
+kind = "drill"
+brief = "Run your dynamic array with growth factors 2, 1.5 and 1.1 and with a constant +16 policy. Keep every test green and count reallocations and copied elements for one million pushes. Explain why the growth factor is a Controller and not Payload."
+skills = ["Controller", "growth policy"]
+
+[[quest]]
+id = "amortized-copies"
+title = "Amortized Copies"
+track = "analysis"
+kind = "drill"
+brief = "Count element copies done by your dynamic array over n pushes for doubling and for +16 growth, for n up to 10^7. Print copies divided by n and explain why one stays bounded and the other grows."
+skills = ["amortized cost", "geometric growth"]
+
+[[quest]]
+id = "darray-insert-remove"
+title = "Insert and Remove at Index"
+track = "linear"
+kind = "drill"
+brief = "Add `darray_insert_at` and `darray_remove_at` to your dynamic array, with bounds errors returned, not crashed. Extend your randomized test with both operations and keep invariants checked after each call."
+skills = ["Mutate", "shifting"]
+
+[[quest]]
+id = "shrink-policy"
+title = "Shrink Without Thrashing"
+track = "linear"
+kind = "drill"
+brief = "Add a shrink policy to your dynamic array: halve capacity when size drops below a quarter. Add the new invariant this creates to `darray_check_invariants` and write a test that alternates push and pop at the boundary without a single extra reallocation."
+skills = ["shrinking", "hysteresis"]
+
+[[quest]]
+id = "accelerator-cached-sum"
+title = "First Accelerator: Cached Sum"
+track = "model"
+kind = "drill"
+brief = "Add a `sum` field to your dynamic array, keep it current in every mutator and recompute it from the payload in `darray_check_invariants`. Measure the cost per push and the speedup of a sum query, and write both numbers in the header next to the field."
+skills = ["Accelerator", "accelerator tax"]
+
+[[quest]]
+id = "same-name-two-roles"
+title = "Same Name, Two Roles"
+track = "model"
+kind = "drill"
+brief = "Apply the deletion test to `size` in your dynamic array and in a linked list with `head` and `size`. Show in a short program that the list survives deleting `size` by recounting, while the array does not. Write the lesson in one sentence."
+skills = ["deletion test", "Payload vs Accelerator"]
+
+[[quest]]
+id = "clone-deep-copy"
+title = "Clone Is a Create"
+track = "model"
+kind = "drill"
+brief = "Add `darray_clone` to your dynamic array. Test that mutating the clone never changes the original, that both pass `darray_check_invariants`, and that destroying both leaves zero live allocations."
+skills = ["Create", "deep copy"]
+
+[[quest]]
+id = "generic-vector"
+title = "Generic Vector"
+track = "linear"
+kind = "drill"
+brief = "Write `gvec`, a dynamic array of any element type using `void *data` and `elem_size`, with push, get and destroy. Classify `elem_size` with the deletion test and defend your answer in the header."
+skills = ["void pointers", "generic C"]
+
+[[quest]]
+id = "stack-on-darray"
+title = "Stack on a Dynamic Array"
+track = "linear"
+kind = "drill"
+brief = "Implement the stack ADT (`stack_push`, `stack_pop`, `stack_peek`, `stack_empty`) on top of your dynamic array. Its `stack_check_invariants` delegates to the array and adds nothing. Explain why a stack needs no invariant of its own here."
+skills = ["stack", "ADT"]
+
+[[quest]]
+id = "balanced-brackets"
+title = "Balanced Brackets"
+track = "linear"
+kind = "drill"
+brief = "Use your stack to check `()[]{}` in a source file and report the line and column of the first mismatch or the first unclosed bracket. Ignore brackets inside string literals."
+skills = ["stack", "parsing"]
+
+[[quest]]
+id = "rpn-calculator"
+title = "RPN Calculator"
+track = "linear"
+kind = "quest"
+brief = "Evaluate reverse Polish expressions of integers with `+ - * / %` and `dup`, `swap`, `drop` on your stack. Report stack underflow and division by zero with the token position, and leave zero live allocations after every expression."
+skills = ["stack", "evaluation"]
+
+[[quest]]
+id = "reverse-and-rotate"
+title = "Reverse and Rotate"
+track = "linear"
+kind = "drill"
+brief = "Reverse an array in place, then rotate it by k positions using three reversals. Test rotation against a naive copy for every k from -2n to 2n."
+skills = ["in place", "rotation"]
+
+[[quest]]
+id = "matrix-row-major"
+title = "Row Major Matrix"
+track = "linear"
+kind = "drill"
+brief = "Build a matrix of doubles as one block with `rows` and `cols`. Write get, set, transpose and destroy, classify every field, and write the invariant linking the block length to `rows` and `cols`."
+skills = ["2D arrays", "row major"]
+
+[[quest]]
+id = "bitset-basic"
+title = "Bitset"
+track = "linear"
+kind = "drill"
+brief = "Build a bitset of n bits over `uint64_t` words with set, clear, test and count. Write its invariant about the unused high bits of the last word and check it after every mutation."
+skills = ["bits", "invariants"]
+
+[[quest]]
+id = "naive-queue"
+title = "Naive Queue"
+track = "linear"
+kind = "drill"
+brief = "Implement a queue ADT on your dynamic array where dequeue removes index 0 and shifts. Measure total time for n enqueues then n dequeues with your timer harness and plot it against n. Keep the numbers: a better schema comes at D-Rank."
+skills = ["queue", "measurement"]
+
+[[quest]]
+id = "dedupe-sorted"
+title = "Deduplicate a Sorted Array"
+track = "linear"
+kind = "drill"
+brief = "Remove duplicates from a sorted dynamic array in place with two indices and one pass, then shrink it. Verify against a reference built with a second array."
+skills = ["two pointers"]
+
+[[quest]]
+id = "sliding-window-sum"
+title = "Sliding Window Sum"
+track = "linear"
+kind = "drill"
+brief = "Find the window of length k with the largest sum in O(n). Test against the O(nk) version on random arrays, including negative values and k equal to n."
+skills = ["sliding window"]
+
+[[quest]]
+id = "merge-two-sorted"
+title = "Merge Two Sorted Arrays"
+track = "linear"
+kind = "drill"
+brief = "Merge two sorted dynamic arrays into a new one in one pass. Assert the result is sorted and its size is the sum of the inputs."
+skills = ["merging"]
+
+[[quest]]
+id = "linear-search"
+title = "Linear Search"
+track = "sorting"
+kind = "drill"
+brief = "Write `find_first`, `find_last` and `find_all` over an int array, the last returning a new dynamic array of indices. Test empty arrays and missing values."
+skills = ["searching"]
+
+[[quest]]
+id = "is-sorted-postcondition"
+title = "Is Sorted, the Postcondition"
+track = "sorting"
+kind = "drill"
+brief = "Write `is_sorted` and `is_permutation_of` (by counting). Every sort you write from now on is tested with both after every run, on empty, single, equal, sorted, reversed and random inputs."
+skills = ["postconditions", "testing sorts"]
+
+[[quest]]
+id = "binary-search-lower-bound"
+title = "Binary Search, Lower Bound"
+track = "sorting"
+kind = "drill"
+brief = "Write `lower_bound` returning the first index whose value is not less than x, with a half open range. Test it exhaustively against linear search for every x in a range around every array of size 0 to 12 with duplicates."
+skills = ["binary search", "half open ranges"]
+
+[[quest]]
+id = "binary-search-invariant"
+title = "Binary Search Loop Invariant"
+track = "analysis"
+kind = "drill"
+brief = "Write the loop invariant of your lower bound as a comment and as an `assert` that checks it each iteration in debug builds. Break the update on purpose and watch the assert fire."
+skills = ["loop invariants", "correctness"]
+
+[[quest]]
+id = "upper-bound-and-count"
+title = "Upper Bound and Count"
+track = "sorting"
+kind = "drill"
+brief = "Add `upper_bound` and use both bounds to count occurrences of x in O(log n). Verify against a linear count on random arrays with many duplicates."
+skills = ["binary search"]
+
+[[quest]]
+id = "selection-sort"
+title = "Selection Sort"
+track = "sorting"
+kind = "drill"
+brief = "Implement selection sort and count comparisons and swaps. Show that the swap count never exceeds n - 1."
+skills = ["elementary sorts"]
+
+[[quest]]
+id = "insertion-sort"
+title = "Insertion Sort"
+track = "sorting"
+kind = "drill"
+brief = "Implement insertion sort with shifting, not swapping. Count element moves on sorted, reversed and random inputs and relate the count to the number of inversions."
+skills = ["elementary sorts", "inversions"]
+
+[[quest]]
+id = "bubble-sort-early-exit"
+title = "Bubble Sort With Early Exit"
+track = "sorting"
+kind = "drill"
+brief = "Implement bubble sort that stops when a pass makes no swap and shrinks its range to the last swap position. Count passes on nearly sorted input."
+skills = ["elementary sorts"]
+
+[[quest]]
+id = "insertion-vs-selection"
+title = "Best, Worst and Average"
+track = "analysis"
+kind = "drill"
+brief = "Run your insertion and selection sorts on sorted, reversed and random arrays of size 1000 to 64000 and count comparisons. Fill a table with the best, worst and average case for each and explain why the two sorts react so differently to sorted input."
+skills = ["case analysis"]
+
+[[quest]]
+id = "stability-test"
+title = "Stability Test"
+track = "sorting"
+kind = "drill"
+brief = "Sort records of (key, original index) by key with each of your elementary sorts. Write a check that detects instability, and report which sorts are stable."
+skills = ["stability"]
+
+[[quest]]
+id = "comparator-controller"
+title = "The Comparator Is a Controller"
+track = "sorting"
+kind = "drill"
+brief = "Use libc `qsort` with comparators for ints, strings, and structs by two keys. Explain with the deletion test why a sorted structure's comparator is a Controller, and what invariant breaks if it changes while elements are stored."
+skills = ["qsort", "Controller"]
+
+[[quest]]
+id = "counting-sort"
+title = "Counting Sort"
+track = "sorting"
+kind = "drill"
+brief = "Sort an array of ints in [0, k) with counting sort, stably, using prefix sums of the counts. Compare its time with insertion sort for k = 256 and n = 10^6."
+skills = ["distribution sorts"]
+
+[[quest]]
+id = "sorted-set-build"
+title = "Build: Sorted Array Set"
+track = "sorting"
+kind = "quest"
+brief = "Build `sortedset`, a dynamic set of ints on a sorted array: insert and remove keep order, contains uses your lower bound. Write the PCA block, the invariant `data[i] < data[i+1]`, `sortedset_check_invariants`, and a randomized test against an unsorted reference."
+skills = ["build quest", "binary search"]
+
+[[quest]]
+id = "write-invariants-sorted-set"
+title = "Write Every Invariant"
+track = "model"
+kind = "drill"
+brief = "List every invariant of your sorted array set as a C boolean expression, including the ones about capacity and the empty set. Make `sortedset_check_invariants` report which one failed by name, not just return false."
+skills = ["invariants", "diagnostics"]
+
+[[quest]]
+id = "elementary-sort-bench"
+title = "Elementary Sort Benchmark"
+track = "sorting"
+kind = "drill"
+brief = "Benchmark selection, insertion, bubble and libc `qsort` with your timer harness for n from 1000 to 64000 on random input. Output CSV, plot it, and find the n where `qsort` first wins."
+skills = ["benchmarking", "sorting"]
+
+[[quest]]
+id = "three-bag-schemas"
+title = "One Bag, Three Schemas"
+track = "model"
+kind = "drill"
+brief = "Design three schemas for a bag of small ints: unsorted array, sorted array, and a counts array over [0, 100). For each write PCA, invariants, and the cost of add, contains and remove. This is the ADT lesson in miniature: same API, different schemas."
+skills = ["ADT", "schemas"]
+
+[[quest]]
+id = "space-accounting"
+title = "Space Accounting"
+track = "analysis"
+kind = "drill"
+brief = "Compute the exact bytes used by your dynamic array of n ints, including slack, and by n heap nodes each holding an int and a `next` pointer, including allocator headers measured with `malloc_usable_size`. Print bytes per element for both."
+skills = ["space cost", "overhead"]
+
+[[quest]]
+id = "factorial-and-fibonacci"
+title = "Factorial and Fibonacci"
+track = "paradigms"
+kind = "drill"
+brief = "Write recursive and iterative factorial and Fibonacci. Count the calls made by naive recursive Fibonacci for n up to 35 and fit the growth."
+skills = ["recursion"]
+
+[[quest]]
+id = "recursive-sum-max"
+title = "Recursive Sum and Max"
+track = "paradigms"
+kind = "drill"
+brief = "Compute the sum and the maximum of an array recursively by halving the range, printing the recursion depth. Show the depth is about log2 n."
+skills = ["recursion", "divide and conquer"]
+
+[[quest]]
+id = "call-tree-by-hand"
+title = "Call Tree by Hand"
+track = "paradigms"
+kind = "drill"
+brief = "Draw the full call tree of naive `fib(6)` and of your recursive binary search on 16 elements. Mark repeated subproblems in the first and explain why the second has none."
+skills = ["call trees"]
+
+[[quest]]
+id = "memoized-fibonacci"
+title = "Memoized Fibonacci"
+track = "paradigms"
+kind = "drill"
+brief = "Memoize recursive Fibonacci with an array that is allocated by the caller and freed after. Count calls again and compare with your naive count."
+skills = ["memoization"]
+
+[[quest]]
+id = "recursive-binary-search"
+title = "Recursive Binary Search"
+track = "paradigms"
+kind = "drill"
+brief = "Write a recursive version of your lower bound and test it against the iterative one on the same exhaustive cases."
+skills = ["recursion", "binary search"]
+
+[[quest]]
+id = "towers-of-hanoi"
+title = "Towers of Hanoi"
+track = "paradigms"
+kind = "drill"
+brief = "Solve Hanoi for n disks with three stacks built on your stack ADT, asserting after every move that no disk lies on a smaller one. Count moves and match 2^n - 1."
+skills = ["recursion", "invariants"]
+
+[[quest]]
+id = "subsets-and-permutations"
+title = "Subsets and Permutations"
+track = "paradigms"
+kind = "drill"
+brief = "Print every subset of a set of n distinct ints recursively, then every permutation by swapping. Count both outputs against 2^n and n!."
+skills = ["enumeration", "recursion"]
+
+[[quest]]
+id = "flood-fill"
+title = "Flood Fill"
+track = "paradigms"
+kind = "drill"
+brief = "Fill a connected region of a character grid read from a file, recursively. Then rewrite it with your stack instead of recursion and show the recursive one overflow on a 4000 by 4000 grid."
+skills = ["recursion", "explicit stack"]
+
+[[quest]]
+id = "grid-paths-memo"
+title = "Grid Paths"
+track = "paradigms"
+kind = "drill"
+brief = "Count right and down paths through a grid with blocked cells, first by plain recursion, then memoized. Report the call counts for a 16 by 16 grid."
+skills = ["memoization", "counting"]
+
+[[quest]]
+id = "greedy-coins"
+title = "Greedy Coins"
+track = "paradigms"
+kind = "drill"
+brief = "Make change greedily with coins {1, 5, 10, 25}. Then find, by brute force, the smallest amount where greedy fails for coins {1, 3, 4}."
+skills = ["greedy", "counterexamples"]
+
+[[quest]]
+id = "eight-queens"
+title = "Eight Queens"
+track = "paradigms"
+kind = "quest"
+brief = "Count all solutions of the n queens problem for n from 1 to 12 with backtracking, using three boolean arrays for columns and diagonals. Print one board for n = 8 and the time for n = 12."
+skills = ["backtracking", "pruning"]
+
+[[quest]]
+id = "c-strings-by-hand"
+title = "C Strings by Hand"
+track = "strings"
+kind = "drill"
+brief = "Write your own `strlen`, `strcmp`, `strncpy` that always terminates, and `strdup`. Test them against libc on random strings including the empty one."
+skills = ["C strings", "terminator"]
+
+[[quest]]
+id = "char-frequency"
+title = "Character Frequency"
+track = "strings"
+kind = "drill"
+brief = "Count byte frequencies of a file with an `int counts[256]` and print the top ten. Classify `counts` with the deletion test when the file is kept and when it is not."
+skills = ["counting", "deletion test"]
+
+[[quest]]
+id = "palindromes-and-anagrams"
+title = "Palindromes and Anagrams"
+track = "strings"
+kind = "drill"
+brief = "Check whether a string is a palindrome ignoring case and punctuation, and whether two strings are anagrams using a count table in O(n)."
+skills = ["two pointers", "counting"]
+
+[[quest]]
+id = "naive-pattern-search"
+title = "Naive Pattern Search"
+track = "strings"
+kind = "drill"
+brief = "Find every occurrence of a pattern in a text with the naive algorithm, counting character comparisons. Build an input that forces the worst case and print its count."
+skills = ["pattern matching", "worst case"]
+
+[[quest]]
+id = "string-buffer-build"
+title = "Build: String Buffer"
+track = "strings"
+kind = "quest"
+brief = "Build `sbuf`: append char, append string, `sbuf_appendf` with printf formatting, truncate, and destroy. Its PCA block and `sbuf_check_invariants` must cover `len < cap` and `buf[len] == 0`. Test with your randomized harness against a fixed large char array."
+skills = ["build quest", "strings"]
+
+[[quest]]
+id = "split-words"
+title = "Split Into Words"
+track = "strings"
+kind = "drill"
+brief = "Split a line into words, each a new heap string, stored in your generic vector. Write the Destroy that frees every word and then the vector, and prove it with your allocation counter."
+skills = ["ownership", "nested Destroy"]
+
+[[quest]]
+id = "run-length-encoding"
+title = "Run Length Encoding"
+track = "strings"
+kind = "drill"
+brief = "Encode and decode run length encoding into your string buffer. Test the round trip on random strings and report the expansion on text with no runs."
+skills = ["encoding", "round trip"]
+
+[[quest]]
+id = "word-count-sorted"
+title = "Sorted Word List"
+track = "strings"
+kind = "drill"
+brief = "Read every word of a book into your generic vector, sort it with `qsort` and `strcmp`, and print the 20 most frequent by scanning the sorted runs."
+skills = ["sorting strings"]
+
+[[quest]]
+id = "gcd-and-lcm"
+title = "GCD and LCM"
+track = "math"
+kind = "drill"
+brief = "Write Euclid's gcd iteratively and recursively and lcm without overflowing intermediate products. Count the steps for consecutive Fibonacci numbers."
+skills = ["gcd", "Euclid"]
+
+[[quest]]
+id = "trial-division"
+title = "Trial Division"
+track = "math"
+kind = "drill"
+brief = "Test primality and factor n by trial division up to sqrt n. Time it on the largest primes below 2^31 and 2^62."
+skills = ["primes", "factoring"]
+
+[[quest]]
+id = "sieve-of-eratosthenes"
+title = "Sieve of Eratosthenes"
+track = "math"
+kind = "drill"
+brief = "Sieve primes up to 10^8 on your bitset, odd numbers only. Count them and check the count against the known value of pi(10^8)."
+skills = ["sieve", "bitset"]
+
+[[quest]]
+id = "fast-power"
+title = "Fast Power"
+track = "math"
+kind = "drill"
+brief = "Compute a^n by repeated squaring, iteratively and recursively, and count multiplications against n - 1 for the naive loop."
+skills = ["exponentiation", "logarithmic steps"]
+
+[[quest]]
+id = "modular-basics"
+title = "Modular Basics"
+track = "math"
+kind = "drill"
+brief = "Write `mod` that always returns a value in [0, m) for negative inputs, plus `mulmod` for 64 bit operands using `__int128`. Test against a slow reference."
+skills = ["modular arithmetic"]
+
+[[quest]]
+id = "base-conversion"
+title = "Base Conversion"
+track = "math"
+kind = "drill"
+brief = "Convert 64 bit unsigned integers to and from any base from 2 to 36 into your string buffer. Round trip a million random values."
+skills = ["bases", "digits"]
+
+[[quest]]
+id = "overflow-checks"
+title = "Overflow Checks"
+track = "math"
+kind = "drill"
+brief = "Write checked add, subtract and multiply for `int64_t` with `__builtin_*_overflow` and again by hand. Test both on boundary values. Use the checked multiply in your dynamic array's capacity growth."
+skills = ["overflow", "safe arithmetic"]
+
+[[quest]]
+id = "tree-vocabulary"
+title = "Tree Vocabulary"
+track = "trees"
+kind = "drill"
+brief = "Draw a tree of 12 nodes and write for it: root, leaves, internal nodes, height, the depth of each node, every subtree size, and whether it is full, complete or perfect."
+skills = ["trees", "vocabulary"]
+
+[[quest]]
+id = "tree-by-hand"
+title = "A Tree by Hand"
+track = "trees"
+kind = "drill"
+brief = "Allocate seven binary tree nodes by hand and link them. Compute size and height recursively, then free the tree in postorder and show zero live allocations."
+skills = ["binary trees", "postorder Destroy"]
+
+[[quest]]
+id = "tree-traversals"
+title = "Three Traversals"
+track = "trees"
+kind = "drill"
+brief = "Print preorder, inorder and postorder of your hand built tree recursively, and preorder again with your stack instead of recursion."
+skills = ["traversals"]
+
+[[quest]]
+id = "level-order"
+title = "Level Order"
+track = "trees"
+kind = "drill"
+brief = "Print your tree level by level using your naive queue, one line per level."
+skills = ["breadth first", "queue"]
+
+[[quest]]
+id = "mirror-and-compare"
+title = "Mirror and Compare"
+track = "trees"
+kind = "drill"
+brief = "Write tree mirror, structural equality and count of leaves. Test that mirroring twice gives an equal tree."
+skills = ["recursion on trees"]
+
+[[quest]]
+id = "is-this-a-bst"
+title = "Is This a BST"
+track = "trees"
+kind = "drill"
+brief = "Write `is_bst` that passes down a valid key range, and a wrong version that only compares a node with its children. Build a tree that fools the wrong version. This check becomes the core of every BST `check_invariants` you write."
+skills = ["BST ordering", "invariants"]
+
+[[quest]]
+id = "classify-tree-node"
+title = "Classify a Tree Node"
+track = "trees"
+kind = "drill"
+brief = "Classify every field of `struct node { int key; struct node *left, *right, *parent; int size; int height; }` with the deletion test. Name the fields an `insert` must update and write the invariant tying each accelerator to the payload."
+skills = ["PCA", "accelerators"]
+
+[[quest]]
+id = "subtree-size-by-hand"
+title = "Subtree Sizes by Hand"
+track = "trees"
+kind = "drill"
+brief = "Store a size field in each node of your hand built tree, fill it in one postorder pass, and write a check that recomputes every size from the payload and compares."
+skills = ["augmentation", "recomputation"]
+
+[[quest]]
+id = "heap-index-math"
+title = "Heap Index Math"
+track = "heaps"
+kind = "drill"
+brief = "For a complete binary tree stored in an array from index 0, write parent, left and right. Print the tree shape of 15 elements and verify the formulas both ways for every index. Repeat for arrays starting at index 1."
+skills = ["implicit trees", "index math"]
+
+[[quest]]
+id = "is-heap"
+title = "Is It a Heap"
+track = "heaps"
+kind = "drill"
+brief = "Write `is_max_heap` over an array and test it on random arrays, sorted arrays and reversed arrays. This is the core of the heap `check_invariants` you build at D-Rank."
+skills = ["heap property"]
+
+[[quest]]
+id = "classify-binary-heap"
+title = "Classify the Binary Heap"
+track = "heaps"
+kind = "drill"
+brief = "Classify `struct heap { int *data; size_t size, capacity; int (*cmp)(int, int); }`. Explain why the heap has no Accelerator at all and what the comparator controls."
+skills = ["PCA", "Controller"]
+
+[[quest]]
+id = "top-k-naive"
+title = "Top K, the Naive Way"
+track = "heaps"
+kind = "drill"
+brief = "Find the k largest values of a stream with a sorted array of size k, inserting by shifting. Time it for k = 10 and k = 10000 on 10^7 values and keep the numbers for the heap version at D-Rank."
+skills = ["top k", "baseline"]
+
+[[quest]]
+id = "graph-vocabulary"
+title = "Graph Vocabulary"
+track = "graphs"
+kind = "drill"
+brief = "From an edge list of 10 vertices, draw the graph and write its degrees, a path, a cycle, its connected components and whether it is a tree, a DAG or bipartite."
+skills = ["graphs", "vocabulary"]
+
+[[quest]]
+id = "adjacency-matrix"
+title = "Adjacency Matrix"
+track = "graphs"
+kind = "drill"
+brief = "Store a graph as an n by n byte matrix with add edge, remove edge, has edge, degree and destroy. Write the symmetry invariant for undirected graphs into `check_invariants` and test it after every mutation."
+skills = ["adjacency matrix", "invariants"]
+
+[[quest]]
+id = "grid-neighbors"
+title = "A Grid Is a Graph"
+track = "graphs"
+kind = "drill"
+brief = "Treat a character maze as a graph without storing edges: write a function that yields the open neighbors of a cell. Count vertices and edges and compare with the bytes an adjacency matrix would need."
+skills = ["implicit graphs"]
+
+[[quest]]
+id = "edge-count-accelerator"
+title = "Edge Count Accelerator"
+track = "graphs"
+kind = "drill"
+brief = "Add an `edges` counter to your adjacency matrix, keep it current in every mutator and recompute it in `check_invariants`. Classify it and say what query it speeds up."
+skills = ["Accelerator"]
+
+[[quest]]
+id = "sum-of-chars-hash"
+title = "Sum of Characters Hash"
+track = "hashing"
+kind = "drill"
+brief = "Hash every word of a dictionary by summing its characters into 1024 buckets and print the bucket histogram. Find three anagram groups that collide and explain why."
+skills = ["hash functions", "collisions"]
+
+[[quest]]
+id = "djb2-and-fnv"
+title = "djb2 and FNV-1a"
+track = "hashing"
+kind = "drill"
+brief = "Implement djb2 and FNV-1a and repeat the bucket histogram with both. Compute the chi squared statistic of each histogram against a uniform one."
+skills = ["hash functions", "uniformity"]
+
+[[quest]]
+id = "direct-address-table"
+title = "Direct Address Table"
+track = "hashing"
+kind = "drill"
+brief = "Build a map from keys in [0, 1000) to ints as an array of values plus a presence bitset, with full CMDQ and `check_invariants`. Classify each field and explain why no hash function is needed."
+skills = ["direct addressing", "CMDQ"]
+
+[[quest]]
+id = "bucket-index-choice"
+title = "Modulo, Mask and Prime"
+track = "hashing"
+kind = "drill"
+brief = "Map hashes to buckets with modulo a prime and with a power of two mask. Feed both keys that are all multiples of 64 through a weak hash and show which choice collapses."
+skills = ["bucket index", "Controller"]
+
+[[quest]]
+id = "classify-unseen-structures"
+title = "Classify Structures You Have Not Built"
+track = "model"
+kind = "drill"
+brief = "Classify with the deletion test: ring buffer `head`, `tail`, `count`; stack `min_so_far`; hash table `bucket_count` and `max_load`; BST `root`; skip list `level`; matrix `rows`. Note which answers depend on what other fields exist."
+skills = ["deletion test", "context"]
+
+[[quest]]
+id = "name-the-broken-invariant"
+title = "Name the Broken Invariant"
+track = "model"
+kind = "drill"
+brief = "For each of six described bugs, name the invariant that breaks: a pop that forgets to decrement size, a sorted insert that appends, a heap push without sift up, a list remove that skips `tail`, a bitset clear that leaves high bits, a set insert that allows duplicates. Then reproduce two of them in your own code and catch them with `check_invariants`."
+skills = ["invariants", "debugging"]
+
+[[quest]]
+id = "boss-the-first-schema"
+title = "BOSS: The First Schema"
+track = "model"
+kind = "boss"
+brief = "Ship `libfirst`: your dynamic array, fixed vector, sorted array set, stack, string buffer and bitset, each with a full PCA and invariants block, CMDQ prototypes and `x_check_invariants`, all tested by your randomized reference harness under sanitizers with zero leaks. Use it to build a word frequency tool that reports the top words of a book via sorting and binary search, with a benchmark table of each structure's operations."
+skills = ["everything from E-Rank"]
