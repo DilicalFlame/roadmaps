@@ -1,3 +1,1295 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
 # Run `python3 system.py lint cv` to see which gates still need questions.
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "With A = [[2, 0], [0, 3]], what is A @ [1, 1]?"
+options = ["[1, 1]", "[2, 3]", "[5, 5]", "[6, 6]"]
+answer = 2
+explain = "Each row dots with [1, 1]: 2*1 + 0*1 = 2 and 0*1 + 3*1 = 3."
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "What is the dot product of (1, 2, 3) and (4, 5, 6)?"
+options = ["(4, 10, 18)", "21", "32", "0"]
+answer = 3
+explain = "1*4 + 2*5 + 3*6 = 32. The elementwise product is a different operation."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "Convolving a Gaussian of standard deviation s with another Gaussian of standard deviation s gives a Gaussian with standard deviation:"
+options = ["2s", "s / 2", "s squared", "s times the square root of 2"]
+answer = 4
+explain = "Variances add under convolution: s^2 + s^2 = 2 s^2."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "Which vector minimizes norm(A x) subject to norm(x) = 1?"
+options = ["The right singular vector of the smallest singular value", "The right singular vector of the largest singular value", "The first column of U", "The vector of all ones, normalized"]
+answer = 1
+explain = "The smallest singular value's right singular vector gives the minimum of norm(A x) on the unit sphere."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "Levenberg Marquardt with a very large damping factor behaves like:"
+options = ["Pure Gauss Newton", "Newton's method with the full Hessian", "Gradient descent with a small step", "A line search along the Gauss Newton direction"]
+answer = 3
+explain = "(J^T J + lambda I) dx = -J^T r tends to dx = -J^T r / lambda as lambda grows."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "For residuals r(x) with Jacobian J, the Gauss Newton step dx solves:"
+options = ["J dx = r", "J^T J dx = -J^T r", "J J^T dx = -r", "(J^T J + I) dx = J r"]
+answer = 2
+explain = "These are the normal equations of the linearized least squares problem."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "Marginalizing block b out of the information matrix [[Aaa, Aab], [Aba, Abb]] leaves which information on a?"
+options = ["Aaa", "Abb - Aba inv(Aaa) Aab", "Aaa + Aab inv(Abb) Aba", "Aaa - Aab inv(Abb) Aba"]
+answer = 4
+explain = "Marginalization in information form is the Schur complement of Abb."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "What is the dimension of SO(3) and of the tangent space of SE(3)?"
+options = ["3 and 6", "9 and 12", "4 and 7", "3 and 3"]
+answer = 1
+explain = "Rotations have 3 degrees of freedom, rigid motions 6."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "Graduated non convexity with a truncated least squares loss begins by optimizing:"
+options = ["The truncated loss directly from a random start", "A convex surrogate, then gradually restores the non convex loss", "An L1 loss, then switches to L2", "A random subset of measurements, as in RANSAC"]
+answer = 2
+explain = "GNC follows the minimizer from a convex relaxation as the control parameter makes the loss non convex again."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "In incremental smoothing with a Bayes tree, a new measurement on recent variables requires:"
+options = ["Refactoring the whole information matrix", "Nothing until the next batch step", "Recomputing every marginal covariance", "Re-eliminating only the affected cliques and their path to the root"]
+answer = 4
+explain = "Only the part of the tree touched by the new factor and its ancestors is re-eliminated."
+
+[[question]]
+track = "py"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+import numpy as np
+a = np.array([200, 100], dtype=np.uint8)
+print(a + a)
+'''
+options = ["[400 200]", "[255 200]", "[144 200]", "An OverflowError"]
+answer = 3
+explain = "uint8 arithmetic wraps modulo 256: 400 - 256 = 144."
+
+[[question]]
+track = "py"
+gate = "E"
+prompt = "img has shape (480, 640, 3). What is the shape of img[:, ::2]?"
+options = ["(480, 320, 3)", "(240, 640, 3)", "(240, 320, 3)", "(480, 640, 1)"]
+answer = 1
+explain = "The step slices the second axis (columns) only."
+
+[[question]]
+track = "py"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import numpy as np
+a = np.zeros((3, 4))
+b = a[:, 1]
+b[:] = 7
+print(a.sum())
+'''
+options = ["0.0", "7.0", "28.0", "21.0"]
+answer = 4
+explain = "Basic slicing returns a view, so column 1 of all 3 rows becomes 7."
+
+[[question]]
+track = "py"
+gate = "D"
+prompt = "What are the strides in bytes of a C order float32 array of shape (480, 640)?"
+options = ["(4, 1920)", "(2560, 4)", "(640, 1)", "(1920, 4)"]
+answer = 2
+explain = "A row is 640 * 4 = 2560 bytes and neighbors in a row are 4 bytes apart."
+
+[[question]]
+track = "py"
+gate = "C"
+prompt = "Which of these most typically causes a graph break under torch.compile?"
+options = ["A matrix multiply", "Using float16 tensors", "A Python if statement on a tensor's value", "Calling the function twice with the same shapes"]
+answer = 3
+explain = "Data dependent Python control flow cannot be traced into one graph."
+
+[[question]]
+track = "py"
+gate = "C"
+prompt = "Passing frames through multiprocessing.shared_memory instead of a multiprocessing.Queue avoids:"
+options = ["Pickling and copying the frame data", "The GIL inside each process", "Disk writes", "Video compression"]
+answer = 1
+explain = "A Queue pickles each object and copies it through a pipe; shared memory is mapped by both processes."
+
+[[question]]
+track = "py"
+gate = "B"
+prompt = "For a custom PyTorch op to work under torch.compile, what must you register besides the real kernel?"
+options = ["An ONNX symbolic function", "A fake (meta) implementation that computes output shapes and dtypes", "A CUDA graph", "A TorchScript wrapper"]
+answer = 2
+explain = "The compiler traces with fake tensors and needs the op's shape behavior without running it."
+
+[[question]]
+track = "py"
+gate = "B"
+prompt = "In a Numba CUDA kernel, what does cuda.grid(2) return?"
+options = ["The block index", "The grid dimensions", "The thread index within the block", "The absolute (x, y) index of the thread in the whole grid"]
+answer = 4
+explain = "It combines blockIdx, blockDim and threadIdx for each axis."
+
+[[question]]
+track = "py"
+gate = "A"
+prompt = "Your CUDA wheel imports fine on CI but fails on a user machine with \"driver version is insufficient for CUDA runtime version\". The cause:"
+options = ["The wheel was built against a newer CUDA runtime than the user's driver supports", "nvcc is missing on the user machine", "The wrong Python version is installed", "The GPU does not support float16"]
+answer = 1
+explain = "The runtime bundled in the wheel requires a minimum driver version."
+
+[[question]]
+track = "py"
+gate = "A"
+prompt = "Reproducing a paper, one run lands 1.5 points below the reported accuracy. What do you do first?"
+options = ["Tune hyperparameters on the test set", "Report that the paper does not reproduce", "Run several seeds to measure the variance before changing anything", "Switch to the authors' framework version"]
+answer = 3
+explain = "Without the seed variance you cannot tell a gap from noise."
+
+[[question]]
+track = "native"
+gate = "E"
+prompt = "cv::Mat b = a; b.setTo(0); What happens to a?"
+options = ["Nothing, b is a deep copy", "a becomes all zeros because both headers share the same data", "It does not compile", "a is released"]
+answer = 2
+explain = "Assignment copies the header and increments the reference count; use clone() for a deep copy."
+
+[[question]]
+track = "native"
+gate = "E"
+prompt = "What does the OpenCV type CV_8UC3 mean?"
+options = ["8 channels of 3 bit values", "8 bit signed, 3 channels", "3 bytes per channel, 8 channels", "8 bit unsigned values, 3 channels"]
+answer = 4
+explain = "Depth 8U, channel count 3, as in a BGR image."
+
+[[question]]
+track = "native"
+gate = "D"
+prompt = "Why can you not walk an ROI of a larger cv::Mat with one pointer from data over rows * cols * elemSize bytes?"
+options = ["Rows of the ROI are separated by step, which is larger than cols * elemSize", "ROIs are stored in column major order", "ROIs are copied lazily on first access", "ROIs always have padding inside each pixel"]
+answer = 1
+explain = "An ROI shares the parent's rows, so each row starts step bytes after the previous one."
+
+[[question]]
+track = "native"
+gate = "D"
+prompt = "Why is #pragma omp parallel for over output rows of a filter that reads input and writes a separate output image safe?"
+options = ["OpenMP locks each pixel automatically", "The input is copied per thread", "Each iteration writes disjoint output rows and only reads shared input", "Floating point adds are atomic"]
+answer = 3
+explain = "There are no write conflicts, only shared reads."
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "What does the u in _mm256_loadu_ps stand for?"
+options = ["Unsigned", "Unaligned: the address need not be 32 byte aligned", "Uncached", "Unrolled"]
+answer = 2
+explain = "_mm256_load_ps requires 32 byte alignment, loadu does not."
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "In a single producer single consumer ring buffer, which ordering does the producer need when it publishes the new write index?"
+options = ["Relaxed", "None, int stores are atomic", "Consume", "Release, paired with an acquire load in the consumer"]
+answer = 4
+explain = "Release ensures the frame data written before is visible to a consumer that acquires the index."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "Why do expression templates make c = a * 0.5f + b * 0.5f fast?"
+options = ["They evaluate the whole expression in one loop without temporary images", "They run on the GPU", "They use double precision", "They cache results between calls"]
+answer = 1
+explain = "Operators build a lightweight expression type that is evaluated once per pixel on assignment."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "When a shared library is compiled with -fvisibility=hidden, which symbols does it export?"
+options = ["All functions with external linkage", "Only inline functions", "Only symbols explicitly marked with default visibility", "None, it becomes a static library"]
+answer = 3
+explain = "Hidden is the default, and the public API is annotated to be exported."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "Why is compiling one translation unit with -mavx512f globally and dispatching at runtime risky?"
+options = ["AVX-512 is slower than SSE", "The compiler may emit AVX-512 instructions in code that runs before or outside the dispatch check", "It breaks the C++ ABI", "Runtime dispatch requires a JIT"]
+answer = 2
+explain = "Only the kernel functions should be built for AVX-512, isolated from generic code."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "A SCHED_FIFO camera thread on a real time kernel still shows 5 ms spikes when the heap grows. The best fix:"
+options = ["Raise the priority to the maximum", "Add more cores", "Switch to a release build", "Lock memory with mlockall and preallocate every buffer"]
+answer = 4
+explain = "Page faults and allocator work are unbounded; locked, preallocated memory removes them from the loop."
+
+[[question]]
+track = "gpu"
+gate = "D"
+prompt = "A CUDA kernel launched with <<<blocks, 256>>> over n = 1000 elements needs at least how many blocks?"
+options = ["3", "4", "1000", "256"]
+answer = 2
+explain = "ceil(1000 / 256) = 4, and the kernel must guard against indexes of 1000 or more."
+
+[[question]]
+track = "gpu"
+gate = "D"
+prompt = "Timing a GPU call with a wall clock right after it returns usually measures:"
+options = ["Only the kernel launch, because the call is asynchronous", "The full kernel time", "The copy time only", "Nothing, it raises an error"]
+answer = 1
+explain = "Synchronize or use CUDA events to time the work itself."
+
+[[question]]
+track = "gpu"
+gate = "C"
+prompt = "Global memory reads are coalesced when:"
+options = ["Each thread reads a random address", "Threads of a warp read consecutive addresses", "Every thread reads the same address from global memory", "Reads use double precision"]
+answer = 2
+explain = "Consecutive addresses in a warp combine into few memory transactions."
+
+[[question]]
+track = "gpu"
+gate = "C"
+prompt = "Why does a tiled convolution in shared memory beat a naive global memory kernel?"
+options = ["Shared memory is larger than global memory", "It avoids bounds checks", "Neighboring threads reuse pixels loaded once into fast on chip memory", "It uses tensor cores"]
+answer = 3
+explain = "Each input pixel is read from global memory once per tile instead of once per use."
+
+[[question]]
+track = "gpu"
+gate = "B"
+prompt = "Online softmax computes softmax in a single pass by:"
+options = ["Sorting the values first", "Approximating exp with a polynomial", "Ignoring the maximum", "Keeping a running maximum and rescaling the running sum when the maximum changes"]
+answer = 4
+explain = "This rescaling is what makes tiled attention possible without storing the full score row."
+
+[[question]]
+track = "gpu"
+gate = "B"
+prompt = "Lower occupancy can still be faster when:"
+options = ["Each thread uses more registers to hold data and increase instruction level parallelism", "The kernel has no memory accesses at all", "The block size is 1", "Warps diverge"]
+answer = 1
+explain = "Register tiling trades occupancy for reuse, as in fast GEMM kernels."
+
+[[question]]
+track = "gpu"
+gate = "A"
+prompt = "Flash attention's backward pass avoids storing the N by N attention matrix by:"
+options = ["Storing it in float8", "Recomputing attention scores per tile from Q, K and the saved softmax statistics", "Approximating gradients", "Using a smaller sequence length"]
+answer = 2
+explain = "Only the row maximum and normalizer are saved, the rest is recomputed."
+
+[[question]]
+track = "gpu"
+gate = "A"
+prompt = "A fused GEMM epilogue saves time mainly by:"
+options = ["Using more threads", "Skipping the multiply", "Applying bias, activation and quantization before the result leaves registers, avoiding extra round trips to memory", "Running in double precision"]
+answer = 3
+explain = "Separate kernels would write and reread the full output."
+
+[[question]]
+track = "image"
+gate = "E"
+prompt = "A normalized pixel value 0.5 raised to the power 2.2 is about what on a 0 to 255 scale?"
+options = ["56", "128", "200", "99"]
+answer = 1
+explain = "0.5^2.2 is about 0.22, and 0.22 * 255 is about 56."
+
+[[question]]
+track = "image"
+gate = "E"
+prompt = "In OpenCV, hue for 8 bit HSV images ranges over:"
+options = ["0 to 255", "0 to 359", "0 to 179", "0 to 100"]
+answer = 3
+explain = "The 0 to 360 degree hue is halved to fit in 8 bits."
+
+[[question]]
+track = "image"
+gate = "D"
+prompt = "Applying a 3x3 box filter twice equals a single:"
+options = ["3x3 box filter with double weight", "9x9 box filter", "Gaussian with sigma 3", "5x5 kernel shaped like a pyramid (tent)"]
+answer = 4
+explain = "The convolution of two boxes is a triangle in each dimension, of size 3 + 3 - 1 = 5."
+
+[[question]]
+track = "image"
+gate = "D"
+prompt = "Otsu's method picks the threshold that maximizes:"
+options = ["Between class variance", "Total variance", "Entropy of the image", "The number of edge pixels"]
+answer = 1
+explain = "Equivalently it minimizes within class variance."
+
+[[question]]
+track = "image"
+gate = "C"
+prompt = "SSIM compares local windows in terms of:"
+options = ["Mean squared error only", "Luminance, contrast and structure", "Edge orientation only", "Color hue and saturation"]
+answer = 2
+explain = "SSIM is the product of the three comparison terms."
+
+[[question]]
+track = "image"
+gate = "C"
+prompt = "Which step of baseline JPEG discards the most information?"
+options = ["Huffman coding", "Zigzag ordering", "Quantization of DCT coefficients", "The DCT itself"]
+answer = 3
+explain = "The DCT is invertible and entropy coding is lossless; quantization throws away precision."
+
+[[question]]
+track = "image"
+gate = "B"
+prompt = "BM3D's second stage uses the first stage's estimate to:"
+options = ["Detect edges", "Choose the noise level", "Pick the image size", "Drive Wiener shrinkage in the transform domain and better block matching"]
+answer = 4
+explain = "The basic estimate stands in for the clean signal's spectrum."
+
+[[question]]
+track = "image"
+gate = "B"
+prompt = "The dark channel prior assumes that in most haze free outdoor patches:"
+options = ["At least one color channel has some very dark pixels", "All channels are bright", "The sky covers the patch", "The image is grayscale"]
+answer = 1
+explain = "Haze lifts the dark channel, which lets the transmission be estimated."
+
+[[question]]
+track = "image"
+gate = "A"
+prompt = "In a learned image codec with a hyperprior, the hyperprior transmits:"
+options = ["The decoder weights", "Side information about the scale of the latent distribution", "A thumbnail of the image", "The motion vectors"]
+answer = 2
+explain = "It lets the entropy model adapt to each image, lowering the bitrate."
+
+[[question]]
+track = "image"
+gate = "A"
+prompt = "The PQ transfer function (SMPTE ST 2084) encodes:"
+options = ["Relative scene light like a camera gamma", "Only standard dynamic range", "Absolute display luminance up to 10000 nits", "Depth maps"]
+answer = 3
+explain = "PQ is display referred and absolute, unlike HLG."
+
+[[question]]
+track = "comp"
+gate = "C"
+prompt = "In an RGGB Bayer mosaic, what fraction of pixels measure green?"
+options = ["One quarter", "One third", "Three quarters", "One half"]
+answer = 4
+explain = "Two of every four pixels in the 2x2 tile are green."
+
+[[question]]
+track = "comp"
+gate = "C"
+prompt = "Debevec and Malik recover the response curve from a bracketed stack by assuming:"
+options = ["Scene radiance is constant across the exposures and exposure times are known", "The response is linear", "The camera is calibrated geometrically", "Every pixel is saturated in one frame"]
+answer = 1
+explain = "Each pixel then gives equations linking its values across exposures."
+
+[[question]]
+track = "comp"
+gate = "B"
+prompt = "Why apply a variance stabilizing transform such as Anscombe's before denoising raw data?"
+options = ["It removes the noise", "It makes Poisson Gaussian noise approximately Gaussian with constant variance", "It demosaics the image", "It converts to sRGB"]
+answer = 2
+explain = "Denoisers designed for white Gaussian noise then work, and the transform is inverted after."
+
+[[question]]
+track = "comp"
+gate = "B"
+prompt = "For a Lambertian surface under known distant lights, the minimum number of images to recover normal and albedo per pixel is:"
+options = ["1", "2", "3", "6"]
+answer = 3
+explain = "The scaled normal has 3 unknowns, one linear equation per image."
+
+[[question]]
+track = "comp"
+gate = "A"
+prompt = "Filtered backprojection filters each projection with:"
+options = ["A Gaussian", "A median filter", "Nothing", "A ramp filter in the frequency domain"]
+answer = 4
+explain = "The ramp undoes the blur of plain backprojection."
+
+[[question]]
+track = "comp"
+gate = "A"
+prompt = "Compressed sensing MRI samples k-space randomly rather than on a regular subgrid because:"
+options = ["Random aliasing is incoherent and noise like, which a sparsity prior can remove", "It is faster to acquire", "Regular sampling is not allowed", "It increases the resolution"]
+answer = 1
+explain = "Regular undersampling folds the image coherently into ghosts."
+
+[[question]]
+track = "feat"
+gate = "E"
+prompt = "Lowe's ratio test keeps a match when:"
+options = ["The best distance is below a fixed value", "The best distance divided by the second best is below a threshold", "The two descriptors are equal", "The second best match is in the same image"]
+answer = 2
+explain = "Ambiguous matches have a close second neighbor and are dropped."
+
+[[question]]
+track = "feat"
+gate = "E"
+prompt = "ORB descriptors are compared with which distance?"
+options = ["Euclidean", "Cosine", "Hamming", "Manhattan"]
+answer = 3
+explain = "ORB descriptors are binary strings."
+
+[[question]]
+track = "feat"
+gate = "D"
+prompt = "The Harris response det(M) - k trace(M)^2 is large and positive at:"
+options = ["Flat regions", "Straight edges", "Image borders only", "Corners"]
+answer = 4
+explain = "Both eigenvalues are large at corners; edges give negative values."
+
+[[question]]
+track = "feat"
+gate = "D"
+prompt = "How many RANSAC iterations N give probability p of drawing at least one all inlier sample of size s with inlier ratio w?"
+options = ["log(1 - p) / log(1 - w^s)", "s / w", "p * s / w", "log(p) / log(w)"]
+answer = 1
+explain = "(1 - w^s)^N is the chance that every sample contains an outlier."
+
+[[question]]
+track = "feat"
+gate = "C"
+prompt = "SIFT finds the characteristic scale of a keypoint by searching extrema in:"
+options = ["The Hough accumulator", "A difference of Gaussians scale space", "The color histogram", "The image gradient directions"]
+answer = 2
+explain = "Extrema over space and scale of the DoG approximate the scale normalized Laplacian."
+
+[[question]]
+track = "feat"
+gate = "C"
+prompt = "The minimum number of point correspondences to estimate a homography is:"
+options = ["2", "3", "4", "8"]
+answer = 3
+explain = "A homography has 8 degrees of freedom and each point gives 2 equations."
+
+[[question]]
+track = "feat"
+gate = "B"
+prompt = "SuperPoint is trained without manual keypoint labels by:"
+options = ["Copying SIFT detections", "Clustering descriptors", "Training on random noise", "Homographic adaptation of a detector pretrained on synthetic shapes"]
+answer = 4
+explain = "Detections aggregated over random warps become pseudo ground truth."
+
+[[question]]
+track = "feat"
+gate = "B"
+prompt = "NetVLAD aggregates local features by:"
+options = ["Summing residuals to learned cluster centers with soft assignment", "Averaging all features", "Keeping the strongest feature", "Counting visual words"]
+answer = 1
+explain = "It is a differentiable VLAD layer."
+
+[[question]]
+track = "feat"
+gate = "A"
+prompt = "Product quantization compresses a descriptor by:"
+options = ["Rounding to int8", "Splitting it into subvectors and quantizing each with its own codebook", "Keeping the top principal components", "Hashing it to one bit"]
+answer = 2
+explain = "The code is a tuple of centroid indexes, and distances use lookup tables."
+
+[[question]]
+track = "feat"
+gate = "A"
+prompt = "In hierarchical localization, global descriptors are used to:"
+options = ["Estimate the final pose", "Refine the camera intrinsics", "Retrieve candidate database images before local matching", "Compute the essential matrix"]
+answer = 3
+explain = "Retrieval narrows down which part of the map to match against."
+
+[[question]]
+track = "geom"
+gate = "E"
+prompt = "A pinhole camera with f = 500 px sees a point at (X, Y, Z) = (1, 0, 10) m. How far right of the principal point is its image?"
+options = ["5 px", "500 px", "5000 px", "50 px"]
+answer = 4
+explain = "x = f X / Z = 500 * 1 / 10 = 50."
+
+[[question]]
+track = "geom"
+gate = "E"
+prompt = "A valid rotation matrix R satisfies:"
+options = ["R^T R = I and det(R) = +1", "R = R^T", "det(R) = 0", "All entries are positive"]
+answer = 1
+explain = "Rotations are orthogonal with determinant one; -1 would be a reflection."
+
+[[question]]
+track = "geom"
+gate = "D"
+prompt = "A rectified stereo pair has f = 700 px and baseline 0.1 m. What depth does a disparity of 35 px correspond to?"
+options = ["0.5 m", "2 m", "3.5 m", "20 m"]
+answer = 2
+explain = "Z = f B / d = 700 * 0.1 / 35 = 2."
+
+[[question]]
+track = "geom"
+gate = "D"
+prompt = "In Zhang's calibration, each view of the planar board gives how many constraints on the intrinsics?"
+options = ["1", "4", "2", "8"]
+answer = 3
+explain = "The two columns of the homography must be orthonormal through K, which yields 2 equations."
+
+[[question]]
+track = "geom"
+gate = "C"
+prompt = "What is the rank of a fundamental matrix?"
+options = ["1", "3", "It varies", "2"]
+answer = 4
+explain = "All epipolar lines pass through the epipole, so F is singular."
+
+[[question]]
+track = "geom"
+gate = "C"
+prompt = "Decomposing an essential matrix yields how many candidate poses, and how is the right one chosen?"
+options = ["Four, keeping the one where triangulated points lie in front of both cameras", "One, it is unique", "Two, choosing the smaller rotation", "Eight, choosing the smallest reprojection error"]
+answer = 1
+explain = "The cheirality check removes three of the four."
+
+[[question]]
+track = "geom"
+gate = "B"
+prompt = "In bundle adjustment, the Schur complement trick eliminates:"
+options = ["The cameras, leaving a system in points", "The 3D points, leaving a reduced camera system", "The intrinsics", "The outliers"]
+answer = 2
+explain = "Points are many and their blocks are small, so they are cheap to eliminate."
+
+[[question]]
+track = "geom"
+gate = "B"
+prompt = "Monocular visual odometry cannot observe:"
+options = ["Rotation", "Translation direction", "Absolute scale", "Relative motion"]
+answer = 3
+explain = "Scaling the scene and the translation together leaves the images unchanged."
+
+[[question]]
+track = "geom"
+gate = "A"
+prompt = "IMU preintegration lets an optimizer:"
+options = ["Skip the IMU entirely", "Estimate the camera intrinsics", "Remove the gravity vector", "Relinearize without reintegrating raw samples, correcting for bias with Jacobians"]
+answer = 4
+explain = "The relative motion terms are independent of the initial state and corrected to first order for bias changes."
+
+[[question]]
+track = "geom"
+gate = "A"
+prompt = "Which directions are unobservable in visual inertial odometry?"
+options = ["Global position and yaw", "Roll and pitch", "Scale", "Velocity"]
+answer = 1
+explain = "Gravity makes roll and pitch observable; the 4 DoF of position and yaw stay unobservable."
+
+[[question]]
+track = "motion"
+gate = "D"
+prompt = "The optical flow constraint Ix u + Iy v + It = 0 gives per pixel:"
+options = ["Two equations for two unknowns", "One equation for two unknowns", "Two equations for one unknown", "One equation for one unknown"]
+answer = 2
+explain = "This is the aperture problem: only the flow along the gradient is determined."
+
+[[question]]
+track = "motion"
+gate = "D"
+prompt = "In a Kalman filter's prediction step the covariance becomes:"
+options = ["P - Q", "K P", "F P F^T + Q", "P unchanged"]
+answer = 3
+explain = "Propagation through the motion model adds the process noise."
+
+[[question]]
+track = "motion"
+gate = "C"
+prompt = "Lucas Kanade overcomes the aperture problem by assuming:"
+options = ["Constant brightness over the whole image", "Zero motion at edges", "A global affine motion", "Constant flow within a small window"]
+answer = 4
+explain = "The window gives many equations for the two unknowns."
+
+[[question]]
+track = "motion"
+gate = "C"
+prompt = "SORT associates detections with tracks using:"
+options = ["Kalman predicted boxes, an IoU cost and the Hungarian algorithm", "Appearance embeddings only", "Optical flow", "Nearest centroid without prediction"]
+answer = 1
+explain = "It is deliberately simple; appearance came later."
+
+[[question]]
+track = "motion"
+gate = "B"
+prompt = "ByteTrack's main change to SORT style tracking is:"
+options = ["A transformer detector", "A second association stage that also uses low score detections", "A larger Kalman state", "Removing the motion model"]
+answer = 2
+explain = "Low score boxes are often occluded objects that keep tracks alive."
+
+[[question]]
+track = "motion"
+gate = "B"
+prompt = "An event camera pixel emits an event when:"
+options = ["The frame clock ticks", "The pixel saturates", "Its log intensity changes by more than a contrast threshold", "The scene is still"]
+answer = 3
+explain = "Pixels report changes asynchronously, not frames."
+
+[[question]]
+track = "motion"
+gate = "A"
+prompt = "HOTA combines:"
+options = ["MOTA and IDF1", "Only identity switches", "Precision and frame rate", "Detection accuracy and association accuracy"]
+answer = 4
+explain = "It is the geometric mean of DetA and AssA, averaged over localization thresholds."
+
+[[question]]
+track = "motion"
+gate = "A"
+prompt = "Divided space time attention in a video transformer applies:"
+options = ["Temporal attention across frames at the same patch position, then spatial attention within each frame", "Only spatial attention", "Attention across all tokens of all frames at once", "Convolution in time, attention in space"]
+answer = 1
+explain = "Splitting the two keeps cost manageable."
+
+[[question]]
+track = "three"
+gate = "C"
+prompt = "Besides finding correspondences, what does each point to point ICP iteration compute?"
+options = ["A homography", "The closed form rigid transform by SVD (Kabsch)", "A new set of normals", "A depth map"]
+answer = 2
+explain = "Matched points are aligned in closed form, then matches are recomputed."
+
+[[question]]
+track = "three"
+gate = "C"
+prompt = "In TSDF fusion, each voxel stores:"
+options = ["A color only", "A count of points", "A truncated signed distance and a weight, updated as a running weighted average", "An occupancy bit"]
+answer = 3
+explain = "Averaging distances over frames smooths noise and produces a surface at the zero crossing."
+
+[[question]]
+track = "three"
+gate = "B"
+prompt = "Why does NeRF apply a positional encoding to its inputs?"
+options = ["To compress the scene", "To speed up rendering", "To reduce memory", "Because plain MLPs struggle to fit high frequency functions"]
+answer = 4
+explain = "The sinusoidal features let the network represent fine detail."
+
+[[question]]
+track = "three"
+gate = "B"
+prompt = "3D Gaussian splatting renders by:"
+options = ["Projecting Gaussians to 2D, sorting them by depth per tile and alpha blending front to back", "Ray marching through an MLP", "Rasterizing triangles", "Marching cubes"]
+answer = 1
+explain = "It is a rasterizer, which is why it is fast."
+
+[[question]]
+track = "three"
+gate = "A"
+prompt = "For an image pair, a pointmap based feed forward reconstruction model predicts:"
+options = ["Only a depth map for one image", "A 3D point per pixel for both images in the first camera's frame", "Camera intrinsics only", "A mesh"]
+answer = 2
+explain = "Poses and intrinsics are then recovered from the pointmaps."
+
+[[question]]
+track = "three"
+gate = "A"
+prompt = "In Gaussian splatting, the spherical harmonics coefficients of each Gaussian model:"
+options = ["Its shape", "Its opacity", "Its view dependent color", "Its position"]
+answer = 3
+explain = "Higher degrees capture shading that changes with viewing direction."
+
+[[question]]
+track = "ml"
+gate = "E"
+prompt = "You choose k by test accuracy and then report that test accuracy. What is wrong?"
+options = ["Nothing", "k must be odd", "Test accuracy should be computed twice", "The reported number is optimistically biased because the test set chose the model"]
+answer = 4
+explain = "Model selection belongs to the validation set."
+
+[[question]]
+track = "ml"
+gate = "E"
+prompt = "What is softmax([1, 1])?"
+options = ["[0.5, 0.5]", "[1, 1]", "[0.73, 0.27]", "[e, e]"]
+answer = 1
+explain = "Equal logits give equal probabilities."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "For y = relu(x), dL/dx equals:"
+options = ["dL/dy everywhere", "dL/dy where x > 0 and 0 elsewhere", "1 where x > 0", "x times dL/dy"]
+answer = 2
+explain = "The local derivative is 1 for positive inputs and 0 otherwise."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "He initialization sets the weight variance to:"
+options = ["1 / fan_in", "1", "2 / fan_in", "1 / (fan_in + fan_out)"]
+answer = 3
+explain = "The factor 2 compensates for ReLU zeroing half of the inputs."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "Temperature scaling a trained classifier changes:"
+options = ["Its accuracy", "Its parameters except the last layer", "The training data", "Its calibration, without changing the predicted class"]
+answer = 4
+explain = "Dividing all logits by one positive number keeps the argmax."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "Recipe B beats recipe A by 0.3 points on one seed each. The proper conclusion is:"
+options = ["You cannot tell yet; measure the variance across seeds", "B is better", "A is better", "The difference is significant because the test set is large"]
+answer = 1
+explain = "Seed to seed variance is often larger than 0.3 points."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "SimCLR's contrastive loss treats as negatives:"
+options = ["Images of other classes, using labels", "The other images in the batch and their augmentations", "Random noise images", "A memory bank of class prototypes"]
+answer = 2
+explain = "No labels are used; the batch supplies the negatives."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "The energy score used for out of distribution detection is computed from:"
+options = ["The softmax maximum", "The input pixel values", "The negative logsumexp of the logits", "The gradient norm"]
+answer = 3
+explain = "Lower energy means more in distribution."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "DP-SGD bounds each example's influence on the model by:"
+options = ["Using small batches", "Removing outliers", "Training for one epoch", "Clipping per example gradients and adding Gaussian noise"]
+answer = 4
+explain = "The noise is calibrated to the clipping norm."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "Ring all reduce of a buffer of size S over N GPUs sends about how much data per GPU?"
+options = ["2 (N - 1) / N times S", "N times S", "S / N", "S squared"]
+answer = 1
+explain = "A reduce scatter and an all gather each move (N - 1) / N of the buffer."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "A 3x3 convolution with stride 2 and padding 1 on a 32x32 input outputs:"
+options = ["32x32", "16x16", "15x15", "30x30"]
+answer = 2
+explain = "floor((32 + 2 - 3) / 2) + 1 = 16."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "How many parameters does a 3x3 convolution from 64 to 128 channels with bias have?"
+options = ["73728", "576", "73856", "8192"]
+answer = 3
+explain = "3 * 3 * 64 * 128 weights plus 128 biases."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "A residual block computes:"
+options = ["F(x)", "x * F(x)", "F(F(x))", "x + F(x)"]
+answer = 4
+explain = "The skip makes the identity easy to represent."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "A ViT on 224x224 images with 16x16 patches has how many patch tokens, not counting the class token?"
+options = ["196", "224", "256", "49"]
+answer = 1
+explain = "(224 / 16)^2 = 14^2 = 196."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "In a masked autoencoder with 75 percent masking, the encoder processes:"
+options = ["All patches, with masked ones zeroed", "Only the visible patches", "Only the masked patches", "A downsampled image"]
+answer = 2
+explain = "The light decoder handles mask tokens, which makes pretraining cheap."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "Why does Swin shift its windows in alternate layers?"
+options = ["To reduce parameters", "To add position information", "To connect neighboring windows so information crosses window borders", "To downsample"]
+answer = 3
+explain = "Without shifts, windows would never exchange information."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Register tokens added to a ViT fix:"
+options = ["Slow training", "Position embedding interpolation", "Overfitting", "High norm artifact tokens that appear in background patches of attention maps"]
+answer = 4
+explain = "The model gets spare tokens for global computation instead of repurposing patches."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Token merging speeds up a ViT by:"
+options = ["Combining similar tokens between layers to shorten the sequence", "Pruning attention heads", "Lowering the image resolution", "Quantizing the weights"]
+answer = 1
+explain = "It works without retraining at a small accuracy cost."
+
+[[question]]
+track = "det"
+gate = "D"
+prompt = "What is the IoU of boxes [0, 0, 2, 2] and [1, 1, 3, 3] in corner format?"
+options = ["1/4", "1/7", "1/2", "1/8"]
+answer = 2
+explain = "Intersection 1, union 4 + 4 - 1 = 7."
+
+[[question]]
+track = "det"
+gate = "D"
+prompt = "Greedy NMS removes a box when:"
+options = ["Its score is below the mean", "It is smaller than the others", "Its IoU with a higher scoring kept box exceeds the threshold", "It overlaps any other box"]
+answer = 3
+explain = "Boxes are visited in score order and suppress their overlapping neighbors."
+
+[[question]]
+track = "det"
+gate = "C"
+prompt = "Focal loss down weights:"
+options = ["Rare classes", "Large objects", "Hard examples", "Well classified easy examples"]
+answer = 4
+explain = "The factor (1 - p)^gamma shrinks the loss of confident predictions."
+
+[[question]]
+track = "det"
+gate = "C"
+prompt = "RoIAlign improves on RoIPool by:"
+options = ["Avoiding quantization of box coordinates and sampling features bilinearly", "Using larger pools", "Using max instead of average", "Removing the backbone"]
+answer = 1
+explain = "Quantization misaligns features, which hurts masks most."
+
+[[question]]
+track = "det"
+gate = "B"
+prompt = "Why does DETR not need NMS?"
+options = ["It uses very high thresholds", "Hungarian matching in the set loss assigns each object to exactly one query", "It predicts one box per image", "It uses anchors"]
+answer = 2
+explain = "Duplicates are penalized during training."
+
+[[question]]
+track = "det"
+gate = "B"
+prompt = "FCOS treats a feature map location as a positive sample when:"
+options = ["It matches an anchor with IoU above 0.5", "It is the box center pixel only", "It lies inside a ground truth box, within that level's size range", "It is chosen at random"]
+answer = 3
+explain = "Every location inside a box regresses distances to its four sides."
+
+[[question]]
+track = "det"
+gate = "A"
+prompt = "To lift multi camera image features into a bird's eye view grid you need:"
+options = ["Lidar points", "A semantic map", "Optical flow", "Each camera's intrinsics and extrinsics, plus a depth distribution or BEV queries"]
+answer = 4
+explain = "The geometry ties pixels to ground plane cells."
+
+[[question]]
+track = "det"
+gate = "A"
+prompt = "An open vocabulary detector classifies a region by:"
+options = ["Similarity between the region embedding and text embeddings of class names", "A fixed softmax over training classes", "Nearest neighbor in pixel space", "Its size"]
+answer = 1
+explain = "New classes are added by writing their names."
+
+[[question]]
+track = "gen"
+gate = "C"
+prompt = "The VAE reparameterization trick writes the latent sample as:"
+options = ["z = mu", "z = mu + sigma * eps with eps drawn from N(0, I)", "z = sigma * mu", "z drawn directly from N(mu, sigma) without a formula"]
+answer = 2
+explain = "It makes sampling differentiable with respect to mu and sigma."
+
+[[question]]
+track = "gen"
+gate = "C"
+prompt = "A DDPM denoising network is most commonly trained to predict:"
+options = ["The class label", "The next image in the sequence", "The noise added at step t", "The timestep"]
+answer = 3
+explain = "The loss is a mean squared error between true and predicted noise."
+
+[[question]]
+track = "gen"
+gate = "B"
+prompt = "Classifier free guidance with scale w computes the guided prediction as:"
+options = ["eps_cond only", "eps_uncond - eps_cond", "w times eps_uncond", "eps_uncond + w (eps_cond - eps_uncond)"]
+answer = 4
+explain = "It extrapolates from the unconditional toward the conditional prediction."
+
+[[question]]
+track = "gen"
+gate = "B"
+prompt = "The main advantage of latent diffusion over pixel diffusion is:"
+options = ["Diffusion runs in a much smaller latent space, which is far cheaper", "It needs no autoencoder", "It removes the need for noise", "It always gives higher FID"]
+answer = 1
+explain = "The autoencoder handles perceptual detail."
+
+[[question]]
+track = "gen"
+gate = "A"
+prompt = "Score distillation sampling optimizes a 3D representation by:"
+options = ["Training a 3D diffusion model", "Noising renders and using a pretrained 2D diffusion model's denoising direction as the gradient", "Matching to a mesh dataset", "Photogrammetry"]
+answer = 2
+explain = "The 2D model acts as a critic for each rendered view."
+
+[[question]]
+track = "gen"
+gate = "A"
+prompt = "Consistency models are designed to:"
+options = ["Classify images", "Make training faster", "Map any point on a noise trajectory directly to its clean sample, enabling one or few step sampling", "Improve calibration"]
+answer = 3
+explain = "Self consistency along the trajectory is the training signal."
+
+[[question]]
+track = "vlm"
+gate = "C"
+prompt = "CLIP zero shot classification picks the class whose:"
+options = ["Image prototype is nearest", "Name is shortest", "Token count is largest", "Prompt text embedding has the highest cosine similarity with the image embedding"]
+answer = 4
+explain = "Class names are turned into prompts and embedded with the text encoder."
+
+[[question]]
+track = "vlm"
+gate = "C"
+prompt = "CIDEr weights n-grams by:"
+options = ["TF-IDF computed over the reference captions", "Length only", "A language model's probability", "Word frequency in the image"]
+answer = 1
+explain = "Common n-grams count less than informative ones."
+
+[[question]]
+track = "vlm"
+gate = "B"
+prompt = "The pairwise sigmoid loss differs from the softmax contrastive loss in that:"
+options = ["It needs labels", "Each image text pair is an independent binary classification, with no normalization over the batch", "It only uses positive pairs", "It uses a margin"]
+answer = 2
+explain = "This decouples the loss from the batch size."
+
+[[question]]
+track = "vlm"
+gate = "B"
+prompt = "A LLaVA style VLM connects its vision encoder to the language model through:"
+options = ["Cross attention in every layer", "A shared tokenizer", "A projector that maps patch features into the language model's token embedding space", "OCR text"]
+answer = 3
+explain = "Visual tokens are fed to the LM like word embeddings."
+
+[[question]]
+track = "vlm"
+gate = "A"
+prompt = "A contamination check for a VLM benchmark looks for:"
+options = ["Bugs in the scorer", "Slow inference", "Prompt formatting errors", "Test images and questions, or near duplicates, in the training data"]
+answer = 4
+explain = "Contamination inflates scores without real capability."
+
+[[question]]
+track = "vlm"
+gate = "A"
+prompt = "Dynamic tiling for high resolution VLM inputs:"
+options = ["Splits the image into tiles encoded separately, plus a downsampled global view", "Upsamples the image", "Crops only the center", "Uses a larger patch size"]
+answer = 1
+explain = "It keeps the encoder at its native resolution."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "Box [10, 20, 30, 40] in (x, y, w, h) format is what in (x1, y1, x2, y2) format?"
+options = ["[10, 20, 30, 40]", "[10, 20, 40, 60]", "[-5, 0, 25, 40]", "[20, 40, 30, 40]"]
+answer = 2
+explain = "x2 = x + w = 40 and y2 = y + h = 60."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "Precision is:"
+options = ["TP / (TP + FN)", "(TP + TN) / total", "TP / (TP + FP)", "FP / (FP + TN)"]
+answer = 3
+explain = "Of everything predicted positive, the fraction that is right."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "A YOLO text label line stores a box as:"
+options = ["x1 y1 x2 y2 in pixels", "A polygon", "x y w h in pixels with the class name", "class cx cy w h, normalized by image size"]
+answer = 4
+explain = "Center and size are fractions of width and height."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Average precision for one class is the area under:"
+options = ["The precision recall curve", "The ROC curve", "The loss curve", "The confusion matrix"]
+answer = 1
+explain = "It summarizes precision over all recall levels."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "COCO mAP averages AP over:"
+options = ["Images only", "IoU thresholds from 0.5 to 0.95 in steps of 0.05, and over classes", "Only IoU 0.5", "Object sizes only"]
+answer = 2
+explain = "AP50 and AP75 are reported separately."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "Why split a dataset by patient, scene or camera instead of by image?"
+options = ["It is faster", "It balances classes", "Images from one group are correlated, so a random split leaks information into the test set", "Labels are cheaper"]
+answer = 3
+explain = "The test must contain unseen groups to measure generalization."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Confident learning flags a label as likely wrong when:"
+options = ["The image is blurry", "The annotator was fast", "The loss is zero", "Out of fold predictions confidently favor another class whose threshold is exceeded"]
+answer = 4
+explain = "Per class thresholds come from the average self confidence."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Domain randomization aims to:"
+options = ["Make the real world look like just one more variation of the training distribution", "Make synthetic images photorealistic", "Shuffle the labels", "Reduce dataset size"]
+answer = 1
+explain = "Wide variation forces invariance to nuisance factors."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "A public leaderboard with a hidden test set should guard against overfitting to it by:"
+options = ["Publishing the test labels", "Limiting submissions and reporting confidence intervals", "Allowing unlimited submissions", "Removing the hardest images"]
+answer = 2
+explain = "Repeated adaptive queries leak the test set."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "A power analysis for a human evaluation tells you:"
+options = ["Which model is better", "How fast raters work", "How many raters and items you need to detect an effect of a given size", "Which metric to use"]
+answer = 3
+explain = "It is done before running the study."
+
+[[question]]
+track = "deploy"
+gate = "D"
+prompt = "Why run warmup iterations before timing inference?"
+options = ["To cool the GPU", "To fill the dataset cache", "It is required by ONNX", "First runs include lazy initialization, allocation and kernel selection"]
+answer = 4
+explain = "Steady state latency is what users see after startup."
+
+[[question]]
+track = "deploy"
+gate = "D"
+prompt = "Exporting to ONNX with a dynamic batch axis means:"
+options = ["The model accepts any batch size at run time", "Batch size must be 1", "Batches are split automatically", "Weights change per batch"]
+answer = 1
+explain = "The axis is named instead of fixed."
+
+[[question]]
+track = "deploy"
+gate = "C"
+prompt = "Symmetric per tensor int8 quantization with scale s = max(abs(x)) / 127 maps x to:"
+options = ["round(x * 127)", "round(x / s) clamped to [-127, 127]", "floor(x)", "x / 255"]
+answer = 2
+explain = "Dequantization multiplies back by s."
+
+[[question]]
+track = "deploy"
+gate = "C"
+prompt = "Unstructured 50 percent magnitude pruning on a dense CPU runtime usually gives:"
+options = ["A 2x speedup", "A 4x speedup", "Little or no speedup, because dense kernels still compute the zeros", "A slowdown of 2x"]
+answer = 3
+explain = "Speedups need structured sparsity or sparse kernels."
+
+[[question]]
+track = "deploy"
+gate = "B"
+prompt = "INT8 entropy calibration chooses the clipping threshold that:"
+options = ["Covers the full range", "Uses the 50th percentile", "Maximizes accuracy on the test set", "Minimizes the KL divergence between the float and quantized distributions"]
+answer = 4
+explain = "Clipping rare outliers keeps resolution for common values."
+
+[[question]]
+track = "deploy"
+gate = "B"
+prompt = "When an op falls back from a phone GPU delegate to the CPU, the main cost is usually:"
+options = ["Data transfer and synchronization between delegate partitions", "Slower math on the CPU", "Recompiling the model", "Losing accuracy"]
+answer = 1
+explain = "Each partition boundary moves tensors between processors."
+
+[[question]]
+track = "deploy"
+gate = "A"
+prompt = "A staged model rollout to a device fleet should advance when:"
+options = ["A fixed time has passed", "Health metrics from the first cohort pass, with automatic rollback otherwise", "Every device is online", "The training loss improves"]
+answer = 2
+explain = "Gates on real metrics catch regressions before they spread."
+
+[[question]]
+track = "deploy"
+gate = "A"
+prompt = "For GPU inference serving with a p99 latency objective, a good autoscaling signal is:"
+options = ["CPU utilization", "Disk usage", "Queue depth or measured latency", "Number of models loaded"]
+answer = 3
+explain = "GPU services can saturate long before CPU usage rises."
+
+[[question]]
+track = "sys"
+gate = "E"
+prompt = "Uncompressed 1920x1080 RGB at 8 bits per channel and 30 fps is about:"
+options = ["6 MB per second", "62 MB per second", "1.9 GB per second", "187 MB per second"]
+answer = 4
+explain = "1920 * 1080 * 3 bytes is 6.2 MB, times 30."
+
+[[question]]
+track = "sys"
+gate = "E"
+prompt = "Rolling shutter skew appears because:"
+options = ["Sensor rows are exposed and read out at different times", "The lens is distorted", "The frame rate is too high", "Compression artifacts"]
+answer = 1
+explain = "A moving object shifts between the readout of the top and bottom rows."
+
+[[question]]
+track = "sys"
+gate = "D"
+prompt = "How many bytes per pixel does YUYV (YUV 4:2:2) use?"
+options = ["1", "2", "3", "4"]
+answer = 2
+explain = "Every two pixels share one U and one V, with their own Y each."
+
+[[question]]
+track = "sys"
+gate = "D"
+prompt = "Why lock exposure and white balance before measuring with a camera?"
+options = ["To increase the frame rate", "To reduce bandwidth", "Automatic control changes pixel values from frame to frame", "Drivers require it"]
+answer = 3
+explain = "Measurements must not drift because the camera adapted."
+
+[[question]]
+track = "sys"
+gate = "C"
+prompt = "To compute frame intervals from timestamps, use:"
+options = ["The wall clock", "The file modification time", "The system date", "A monotonic clock"]
+answer = 4
+explain = "Wall clock time can jump with NTP adjustments."
+
+[[question]]
+track = "sys"
+gate = "C"
+prompt = "A longer exposure to reduce noise costs what for moving objects?"
+options = ["Motion blur", "Color shift", "Lens distortion", "Lower resolution"]
+answer = 1
+explain = "The object moves during the exposure."
+
+[[question]]
+track = "sys"
+gate = "B"
+prompt = "Hardware triggering several cameras guarantees:"
+options = ["Identical images", "Exposures that start together within the trigger jitter", "Equal exposure settings", "Lower latency"]
+answer = 2
+explain = "Software triggering adds unpredictable delays per camera."
+
+[[question]]
+track = "sys"
+gate = "B"
+prompt = "Stages at 30 fps take exposure 10 ms, readout 15 ms, transfer 5 ms and inference 20 ms. Which is true?"
+options = ["The system cannot run at 30 fps", "Latency is 33 ms", "If pipelined it keeps up with 30 fps, but each result is about 50 ms old", "Latency equals the slowest stage"]
+answer = 3
+explain = "Throughput is set by the slowest stage, latency by the sum."
+
+[[question]]
+track = "sys"
+gate = "A"
+prompt = "PTP beats NTP for camera synchronization mainly because of:"
+options = ["Encryption", "A faster network", "Larger packets", "Hardware timestamping of packets at the network interface"]
+answer = 4
+explain = "Hardware timestamps remove software stack jitter."
+
+[[question]]
+track = "sys"
+gate = "A"
+prompt = "A safety case links:"
+options = ["Hazards to requirements to verification evidence", "Code to tests only", "Users to licenses", "Models to datasets only"]
+answer = 1
+explain = "It is a structured argument that the residual risk is acceptable."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "On the Hounsfield scale, water is:"
+options = ["-1000 HU", "0 HU", "1000 HU", "100 HU"]
+answer = 2
+explain = "Air is -1000 HU and dense bone is over 1000."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "NDVI is computed as:"
+options = ["Red / NIR", "NIR - Red", "(NIR - Red) / (NIR + Red)", "Green / (Red + Blue)"]
+answer = 3
+explain = "Healthy vegetation reflects strongly in near infrared and absorbs red."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "CTC loss lets you train a text recognizer without:"
+options = ["Images", "A vocabulary", "A GPU", "Aligning each character to a position in the image"]
+answer = 4
+explain = "It sums over all alignments, with a blank symbol."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "Face verification systems are usually reported as:"
+options = ["False non match rate at a fixed false match rate", "Top 1 accuracy", "mAP", "Mean IoU"]
+answer = 1
+explain = "Operating points are fixed by how many impostor matches are acceptable."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "Multiple instance learning on whole slide images trains with:"
+options = ["Pixel level masks", "Only slide level labels over bags of tiles", "Tile labels from pathologists", "No labels at all"]
+answer = 2
+explain = "The model learns which tiles drive the slide label."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "For camera trap models, generalization to new sites is tested by:"
+options = ["A random image split", "Holding out a random 10 percent of each species", "Holding out entire camera locations", "Testing on the training set"]
+answer = 3
+explain = "Backgrounds at one site leak into a random split."
