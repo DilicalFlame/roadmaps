@@ -1,11 +1,1499 @@
-# A-Rank: TODO theme
+# A-Rank: Field Hardened
 # Level of this rank: Professional depth. Dungeons and raids.
 # List quests in the recommended order. Keep the boss block last.
 
 [[quest]]
-id = "a-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "production-bootloader"
+title = "Production Bootloader"
+track = "bare-metal"
+kind = "raid"
+brief = "Grow your bootloader into a production one: UART and USB DFU transports, A/B slots with signature checks, a recovery mode, boot attempt counting, logs for the application and a full test suite on hardware."
+skills = ["bootloaders", "recovery", "dfu"]
+
+[[quest]]
+id = "safer-c-subset"
+title = "A Safer C Subset"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Adopt a written safer C subset for one codebase: bounds carrying buffer and string types, banned functions enforced in CI, and static analysis gating every merge."
+skills = ["coding standards", "memory safety"]
+
+[[quest]]
+id = "rust-in-c-firmware"
+title = "Rust Inside C Firmware"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Link a Rust module (your protocol parser) into C firmware through a C ABI, with shared CI, a fuzz target and no heap on either side."
+skills = ["ffi", "rust", "interop"]
+
+[[quest]]
+id = "cpp-register-abstraction"
+title = "Zero Cost Register Abstraction"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Build a C++ register access layer with templates and `constexpr` that rejects writing a read only field at compile time and generates the same code as hand written C."
+skills = ["c++", "templates", "zero cost"]
+
+[[quest]]
+id = "rust-port-of-logger"
+title = "Field Logger in Rust"
+track = "bare-metal"
+kind = "raid"
+brief = "Port your C-Rank field logger to Rust with an async executor at feature parity, and write up the differences in size, bugs found and development speed."
+skills = ["rust", "async", "porting"]
+
+[[quest]]
+id = "execute-in-place"
+title = "Execute in Place"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Run code directly from external QSPI flash in memory mapped mode, decide which functions stay in internal flash or RAM, and measure the cost of cache misses."
+skills = ["xip", "qspi", "code placement"]
+
+[[quest]]
+id = "loadable-modules"
+title = "Loadable Modules"
+track = "bare-metal"
+kind = "raid"
+brief = "Load position independent application modules from storage at runtime, relocate them against an exported symbol table and unload them safely."
+skills = ["dynamic loading", "relocation", "elf"]
+
+[[quest]]
+id = "numeric-error-analysis"
+title = "Numeric Error Analysis"
+track = "bare-metal"
+kind = "quest"
+brief = "Analyze the worst case numeric error of a fixed point filter chain end to end and prove it stays inside the product's accuracy budget."
+skills = ["numerics", "error analysis"]
+
+[[quest]]
+id = "fast-cold-boot"
+title = "Ten Millisecond Boot"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Get from power on to first useful output in under 10 ms, measuring and cutting every step from reset to application."
+skills = ["boot time", "startup"]
+
+[[quest]]
+id = "memory-partitioning"
+title = "Memory Partitioning"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Give each firmware component its own linker region and MPU permissions so no component can write another's memory."
+skills = ["partitioning", "mpu", "linker"]
+
+[[quest]]
+id = "instrumented-builds"
+title = "Instrumented Builds"
+track = "toolchain"
+kind = "dungeon"
+brief = "Trace every function entry and exit with `-finstrument-functions` into a ring buffer and decode it on the host into a call timeline."
+skills = ["instrumentation", "tracing"]
+
+[[quest]]
+id = "build-farm"
+title = "Firmware Build Farm"
+track = "toolchain"
+kind = "raid"
+brief = "Build reproducible firmware for many targets with remote caching, an artifact store keyed by build ID and signed releases, for a whole team."
+skills = ["ci", "caching", "infrastructure"]
+
+[[quest]]
+id = "tool-qualification"
+title = "Tool Qualification"
+track = "toolchain"
+kind = "dungeon"
+brief = "Qualify your compiler for a safety project: define use cases, run a validation suite, review the known bugs list and write the tool confidence report."
+skills = ["safety", "tool confidence"]
+
+[[quest]]
+id = "linker-script-generator"
+title = "Linker Script Generator"
+track = "toolchain"
+kind = "dungeon"
+brief = "Generate linker scripts and partition headers for several products from one memory layout description, with checks for overlap and alignment."
+skills = ["code generation", "partitions"]
+
+[[quest]]
+id = "picolibc"
+title = "Switching C Library"
+track = "toolchain"
+kind = "quest"
+brief = "Move your firmware to picolibc or another embedded C library, configure it, and compare size, stack and behavior differences."
+skills = ["libc", "picolibc"]
+
+[[quest]]
+id = "hermetic-build"
+title = "Hermetic Build"
+track = "toolchain"
+kind = "dungeon"
+brief = "Make your firmware build hermetic with Bazel or Nix: pinned toolchain, no host dependencies, identical outputs on any machine."
+skills = ["hermeticity", "bazel", "nix"]
+
+[[quest]]
+id = "delta-updates"
+title = "Delta Updates"
+track = "toolchain"
+kind = "raid"
+brief = "Generate binary deltas between firmware versions and apply them on the device in place with limited RAM, surviving power loss mid patch."
+skills = ["delta compression", "ota"]
+
+[[quest]]
+id = "static-stack-analyzer"
+title = "Static Stack Analyzer"
+track = "toolchain"
+kind = "dungeon"
+brief = "Write a tool that computes worst case stack depth from your ELF's disassembly, with annotations for function pointers and interrupts."
+skills = ["static analysis", "call graphs"]
+
+[[quest]]
+id = "faster-builds"
+title = "Faster Builds"
+track = "toolchain"
+kind = "quest"
+brief = "Make a slow firmware build five times faster with measured changes to dependency tracking, caching and parallelism."
+skills = ["build performance", "caching"]
+
+[[quest]]
+id = "cmsis-dap-probe"
+title = "Your Own Debug Probe"
+track = "debug"
+kind = "raid"
+brief = "Write CMSIS-DAP firmware for a microcontroller so it works as a debug probe with OpenOCD or pyOCD, including SWD at several speeds and a virtual serial port."
+skills = ["cmsis-dap", "swd", "usb"]
+
+[[quest]]
+id = "trace-to-perfetto"
+title = "Trace in Perfetto"
+track = "debug"
+kind = "dungeon"
+brief = "Export interrupts, task switches and your own events to the Perfetto or Chrome trace format and investigate a latency problem in the timeline."
+skills = ["tracing", "visualization"]
+
+[[quest]]
+id = "remote-lab"
+title = "Remote Lab"
+track = "debug"
+kind = "dungeon"
+brief = "Put a board on the network with power switching, serial and debug access, so anyone on your team can flash and debug it from their desk."
+skills = ["remote access", "lab automation"]
+
+[[quest]]
+id = "gdb-core-dumps"
+title = "GDB Core Dumps"
+track = "debug"
+kind = "dungeon"
+brief = "Produce ELF core files from device crash dumps that GDB opens with full registers, memory and RTOS thread awareness."
+skills = ["core dumps", "postmortem"]
+
+[[quest]]
+id = "fleet-diagnostics"
+title = "Fleet Diagnostics"
+track = "debug"
+kind = "dungeon"
+brief = "Collect heartbeats, metrics and reset reasons from a fleet of devices and detect a misbehaving firmware version automatically."
+skills = ["observability", "fleets"]
+
+[[quest]]
+id = "intermittent-triage"
+title = "Intermittent Failure Triage"
+track = "debug"
+kind = "dungeon"
+brief = "Reproduce a one in a hundred failure with an automated rig, collect statistics across runs and isolate its cause from the data."
+skills = ["statistics", "reproduction"]
+
+[[quest]]
+id = "energy-debugging"
+title = "Energy Debugging"
+track = "debug"
+kind = "dungeon"
+brief = "Correlate a high resolution current trace with firmware events so every spike in the profile names the code that caused it."
+skills = ["energy", "correlation"]
+
+[[quest]]
+id = "map-a-device-you-own"
+title = "Map a Device You Own"
+track = "debug"
+kind = "dungeon"
+brief = "Document an off the shelf device you own: identify its chips, map its test points and buses, and record its boot messages, without breaching anyone else's systems."
+skills = ["hardware analysis", "documentation"]
+
+[[quest]]
+id = "scope-automation"
+title = "Instrument Automation"
+track = "debug"
+kind = "dungeon"
+brief = "Drive your scope and power supply over SCPI from Python to measure rise times, current and timing automatically across a test matrix."
+skills = ["scpi", "automation"]
+
+[[quest]]
+id = "precision-timestamping"
+title = "Precision Timestamping"
+track = "peripherals"
+kind = "raid"
+brief = "Timestamp external events with 10 ns resolution and discipline the MCU clock to a GPS pulse per second signal, reporting the residual error."
+skills = ["timing", "gps pps", "disciplined clocks"]
+
+[[quest]]
+id = "high-speed-daq"
+title = "High Speed Data Acquisition"
+track = "peripherals"
+kind = "raid"
+brief = "Stream four channels at 1 MS/s each to a PC over USB high speed or Ethernet without losing a sample for an hour."
+skills = ["daq", "dma", "throughput"]
+
+[[quest]]
+id = "embedded-gui"
+title = "Embedded GUI"
+track = "peripherals"
+kind = "dungeon"
+brief = "Build a touch GUI with a graphics library on your LCD with double buffering, smooth scrolling and a measured frame budget."
+skills = ["gui", "graphics", "lvgl"]
+
+[[quest]]
+id = "audio-codec"
+title = "Audio Codec"
+track = "peripherals"
+kind = "dungeon"
+brief = "Bring up a full duplex audio codec over I2S and I2C, with sample rate switching, volume and gain control and no glitches."
+skills = ["audio", "codecs"]
+
+[[quest]]
+id = "sdmmc-4bit"
+title = "SDMMC 4 Bit"
+track = "peripherals"
+kind = "dungeon"
+brief = "Drive an SD card over the 4 bit SDMMC interface with DMA and reach several times your SPI throughput reliably."
+skills = ["sdmmc", "dma"]
+
+[[quest]]
+id = "portable-hal"
+title = "Portable HAL"
+track = "peripherals"
+kind = "raid"
+brief = "Write one consistent HAL for GPIO, UART, SPI, I2C, timers and ADC across two MCU families, with a shared test suite on both."
+skills = ["hal design", "portability"]
+
+[[quest]]
+id = "psram-heap"
+title = "External RAM Heap"
+track = "peripherals"
+kind = "dungeon"
+brief = "Add PSRAM over QSPI or OctoSPI, use it for large buffers and a heap, and measure throughput and latency against internal RAM."
+skills = ["psram", "memory"]
+
+[[quest]]
+id = "mcu-video-out"
+title = "Video From a Microcontroller"
+track = "peripherals"
+kind = "dungeon"
+brief = "Generate VGA or composite video from an MCU with timers and DMA, showing text and simple graphics."
+skills = ["video", "dma", "timing"]
+
+[[quest]]
+id = "runtime-clock-trim"
+title = "Runtime Clock Trimming"
+track = "peripherals"
+kind = "dungeon"
+brief = "Trim the internal RC oscillator at runtime against USB start of frame packets or the 32 kHz crystal, keeping UART and USB in spec across temperature."
+skills = ["trimming", "oscillators"]
+
+[[quest]]
+id = "characterize-a-peripheral"
+title = "Characterize a Peripheral"
+track = "peripherals"
+kind = "dungeon"
+brief = "Characterize one peripheral beyond the datasheet (ADC error over temperature, timer jitter or DAC settling) and publish the method and data."
+skills = ["characterization", "measurement"]
+
+[[quest]]
+id = "lock-free-mpmc"
+title = "Lock Free MPMC Queue"
+track = "interrupts"
+kind = "dungeon"
+brief = "Build a lock free multi producer multi consumer queue for a multicore MCU and check it with a model checker or exhaustive interleaving tests."
+skills = ["lock free", "model checking"]
+
+[[quest]]
+id = "latency-evidence"
+title = "Latency Evidence"
+track = "interrupts"
+kind = "dungeon"
+brief = "Produce a latency argument for a safety review: analysis plus measurement of the worst case for every interrupt, with the margin and assumptions written down."
+skills = ["latency", "safety evidence"]
+
+[[quest]]
+id = "tla-concurrency-model"
+title = "Model the Protocol"
+track = "interrupts"
+kind = "dungeon"
+brief = "Model your interrupt and task protocol in TLA+ or Promela, find a real bug the model reveals, and fix it in the code."
+skills = ["tla+", "model checking"]
+
+[[quest]]
+id = "smp-rtos"
+title = "SMP RTOS"
+track = "interrupts"
+kind = "dungeon"
+brief = "Run an RTOS in SMP mode on a dual core MCU, measure scaling on a parallel workload and fix the races it exposes."
+skills = ["smp", "multicore"]
+
+[[quest]]
+id = "deterministic-replay"
+title = "Deterministic Replay"
+track = "interrupts"
+kind = "raid"
+brief = "Record inputs and interrupt timing on the device and replay them deterministically in an emulator to reproduce field bugs."
+skills = ["replay", "emulation"]
+
+[[quest]]
+id = "fpga-interrupt-controller"
+title = "Your Own Interrupt Controller"
+track = "interrupts"
+kind = "dungeon"
+brief = "Design a vectored, prioritized interrupt controller for your soft core and support nesting in its firmware."
+skills = ["interrupt controllers", "hardware design"]
+
+[[quest]]
+id = "cbmc-ring-buffer"
+title = "Bounded Model Checking"
+track = "interrupts"
+kind = "dungeon"
+brief = "Verify your ring buffer and ISR handoff with CBMC under all interleavings up to a bound, including a deliberately planted bug it must find."
+skills = ["cbmc", "verification"]
+
+[[quest]]
+id = "priority-ceiling"
+title = "Priority Ceiling Protocol"
+track = "interrupts"
+kind = "dungeon"
+brief = "Implement the stack resource policy or priority ceiling protocol in your kernel and prove blocking is bounded by one critical section."
+skills = ["srp", "pcp", "real time"]
+
+[[quest]]
+id = "concurrency-audit"
+title = "Concurrency Audit"
+track = "interrupts"
+kind = "dungeon"
+brief = "Audit an open source firmware project for concurrency bugs between interrupts and tasks, and write up and patch what you find."
+skills = ["audits", "races"]
+
+[[quest]]
+id = "usb-composite-hs"
+title = "Composite USB Device"
+track = "buses"
+kind = "raid"
+brief = "Build a high speed composite USB device with CDC, mass storage and HID interfaces that works on Linux, Windows and macOS."
+skills = ["usb", "composite devices"]
+
+[[quest]]
+id = "ethernet-driver"
+title = "Ethernet Driver From Scratch"
+track = "buses"
+kind = "raid"
+brief = "Write a MAC and PHY driver with DMA descriptor rings and a lwIP network interface, then tune it to line rate."
+skills = ["ethernet", "dma", "networking"]
+
+[[quest]]
+id = "ptp-time-sync"
+title = "PTP Time Sync"
+track = "buses"
+kind = "raid"
+brief = "Synchronize two boards over Ethernet with IEEE 1588 PTP and hardware timestamps to below one microsecond, proving it on the scope."
+skills = ["ptp", "time sync"]
+
+[[quest]]
+id = "can-fd"
+title = "CAN FD"
+track = "buses"
+kind = "dungeon"
+brief = "Run CAN FD at 2 to 5 Mbit in the data phase with proper bit timing and transceiver delay compensation, and characterize the error rate."
+skills = ["can fd", "bit timing"]
+
+[[quest]]
+id = "uds-server"
+title = "UDS Diagnostic Server"
+track = "buses"
+kind = "raid"
+brief = "Implement a UDS server over ISO-TP with sessions, your own seed and key security access, data identifiers and reflashing through it."
+skills = ["uds", "diagnostics", "automotive"]
+
+[[quest]]
+id = "fieldbus-node"
+title = "Industrial Fieldbus Node"
+track = "buses"
+kind = "dungeon"
+brief = "Build an industrial fieldbus node such as EtherCAT with a slave controller chip, configured and tested from an open source master."
+skills = ["ethercat", "fieldbus"]
+
+[[quest]]
+id = "usb-audio-device"
+title = "USB Audio Device"
+track = "buses"
+kind = "dungeon"
+brief = "Make a USB Audio Class 2 device that streams stereo audio to and from the PC with clock feedback and no drift."
+skills = ["usb audio", "isochronous"]
+
+[[quest]]
+id = "spi-at-the-limit"
+title = "SPI at the Limit"
+track = "buses"
+kind = "dungeon"
+brief = "Push SPI with DMA to the fastest clock your board supports, fixing signal integrity and timing until a long transfer test passes clean."
+skills = ["spi", "signal integrity", "throughput"]
+
+[[quest]]
+id = "protocol-from-rfc"
+title = "Protocol From the RFC"
+track = "buses"
+kind = "dungeon"
+brief = "Implement CoAP or MQTT-SN on your device straight from the specification with a conformance test suite against a reference implementation."
+skills = ["specifications", "conformance"]
+
+[[quest]]
+id = "rs485-network"
+title = "RS-485 Sensor Network"
+track = "buses"
+kind = "dungeon"
+brief = "Build a multi drop RS-485 network of nodes with addressing, discovery and collision handling, scaled to 32 nodes with simulated ones."
+skills = ["networks", "rs-485", "discovery"]
+
+[[quest]]
+id = "usb-pd-source"
+title = "USB PD Source"
+track = "buses"
+kind = "dungeon"
+brief = "Build a USB Power Delivery source that advertises profiles, negotiates contracts and handles hard resets safely."
+skills = ["usb pd", "power"]
+
+[[quest]]
+id = "usb-fuzzer"
+title = "USB Device Fuzzing"
+track = "buses"
+kind = "dungeon"
+brief = "Fuzz your own USB device's descriptors and class requests from the host side and fix every crash you find."
+skills = ["fuzzing", "usb"]
+
+[[quest]]
+id = "network-throughput"
+title = "Network Throughput"
+track = "buses"
+kind = "dungeon"
+brief = "Tune your TCP/IP stack's buffers, zero copy paths and checksum offload to maximize throughput, with a report of each gain."
+skills = ["tcp", "performance"]
+
+[[quest]]
+id = "custom-riscv-instruction"
+title = "Custom RISC-V Instruction"
+track = "cpu"
+kind = "dungeon"
+brief = "Add a custom instruction to your soft core, expose it to C with `.insn` or intrinsics, and measure the speedup on a real kernel."
+skills = ["isa extensions", "risc-v"]
+
+[[quest]]
+id = "cycle-perfect-dsp"
+title = "Cycle Perfect DSP"
+track = "cpu"
+kind = "dungeon"
+brief = "Optimize a DSP workload on a high end Cortex-M with tightly coupled memory, caches and dual issue until it runs within 10 percent of the theoretical cycle count."
+skills = ["optimization", "caches", "tcm"]
+
+[[quest]]
+id = "trustzone-services"
+title = "TrustZone Services"
+track = "cpu"
+kind = "raid"
+brief = "Build a secure partition that offers key storage and signing to the non secure application through a defined API, as in the PSA model."
+skills = ["trustzone", "secure partitions"]
+
+[[quest]]
+id = "vector-extensions"
+title = "Vector Extensions"
+track = "cpu"
+kind = "dungeon"
+brief = "Vectorize a filter with Helium or the RISC-V vector extension and compare against scalar and DSP versions."
+skills = ["vectors", "simd"]
+
+[[quest]]
+id = "wcet-analysis"
+title = "WCET Analysis"
+track = "cpu"
+kind = "dungeon"
+brief = "Bound a task's worst case execution time with a static analysis tool and with measurement, and explain the gap between them."
+skills = ["wcet", "timing analysis"]
+
+[[quest]]
+id = "cortex-a-bare-metal"
+title = "Cortex-A Bare Metal"
+track = "cpu"
+kind = "raid"
+brief = "Boot a Cortex-A board bare metal: exception levels, MMU page tables, caches, the timer and a UART, with no OS."
+skills = ["cortex-a", "mmu", "exception levels"]
+
+[[quest]]
+id = "gic-interrupts"
+title = "GIC Interrupts"
+track = "cpu"
+kind = "dungeon"
+brief = "Configure the generic interrupt controller on your bare metal Cortex-A setup and handle timer and UART interrupts with priorities."
+skills = ["gic", "interrupts"]
+
+[[quest]]
+id = "cycle-model"
+title = "Cycle Model"
+track = "cpu"
+kind = "dungeon"
+brief = "Extend your emulator into a cycle approximate model of your core and validate it against cycle counts measured on hardware."
+skills = ["performance modeling", "emulation"]
+
+[[quest]]
+id = "isa-comparison"
+title = "ISA Comparison Study"
+track = "cpu"
+kind = "dungeon"
+brief = "Port one benchmark to AVR, Cortex-M0, Cortex-M4 and RV32 and analyze code density, cycles and energy per run."
+skills = ["benchmarking", "isa"]
+
+[[quest]]
+id = "software-lockstep"
+title = "Software Redundancy"
+track = "cpu"
+kind = "dungeon"
+brief = "Detect CPU and memory faults with redundant execution and comparison of critical computations, and measure coverage with injected faults."
+skills = ["redundancy", "safety"]
+
+[[quest]]
+id = "boot-rom-study"
+title = "Boot ROM Study"
+track = "cpu"
+kind = "dungeon"
+brief = "Document your chip's boot ROM behavior from the official material: boot modes, pins, images it accepts and secure boot hooks, verified by experiment."
+skills = ["boot rom", "boot modes"]
+
+[[quest]]
+id = "rtos-port"
+title = "Port an RTOS"
+track = "rtos"
+kind = "raid"
+brief = "Port FreeRTOS or Zephyr to a board or core it does not support, such as your soft core, and pass its own test suite."
+skills = ["porting", "kernels"]
+
+[[quest]]
+id = "zephyr-quality-driver"
+title = "Upstream Quality Zephyr Driver"
+track = "rtos"
+kind = "dungeon"
+brief = "Write a Zephyr driver with a binding, tests in twister, samples and documentation that meet the project's contribution guidelines."
+skills = ["zephyr", "upstream quality"]
+
+[[quest]]
+id = "mixed-criticality"
+title = "Mixed Criticality"
+track = "rtos"
+kind = "raid"
+brief = "Partition a microcontroller in time and space so a critical control task keeps its deadlines while a non critical task misbehaves."
+skills = ["partitioning", "mixed criticality"]
+
+[[quest]]
+id = "kernel-benchmark-suite"
+title = "Kernel Benchmark Suite"
+track = "rtos"
+kind = "dungeon"
+brief = "Write a portable benchmark suite for RTOS primitives and run it on three kernels on the same hardware."
+skills = ["benchmarking", "kernels"]
+
+[[quest]]
+id = "posix-on-rtos"
+title = "POSIX on an RTOS"
+track = "rtos"
+kind = "dungeon"
+brief = "Run an existing POSIX program on NuttX or Zephyr's POSIX layer with as few changes as possible and document each one."
+skills = ["posix", "portability"]
+
+[[quest]]
+id = "verify-kernel-code"
+title = "Verify Kernel Code"
+track = "rtos"
+kind = "dungeon"
+brief = "Prove properties of your kernel's queue or scheduler code with Frama-C WP or CBMC, such as no overflow and invariant preservation."
+skills = ["formal verification", "frama-c"]
+
+[[quest]]
+id = "trace-analysis-tool"
+title = "Trace Analysis Tool"
+track = "rtos"
+kind = "dungeon"
+brief = "Turn RTOS traces into response time distributions per task and flag deadline misses and their causes automatically."
+skills = ["trace analysis", "tooling"]
+
+[[quest]]
+id = "energy-aware-scheduling"
+title = "Energy Aware Scheduling"
+track = "rtos"
+kind = "dungeon"
+brief = "Integrate scheduling with power management so deadlines are met at minimum energy, measured across workloads."
+skills = ["energy", "scheduling"]
+
+[[quest]]
+id = "rust-executor-internals"
+title = "Inside a Rust Executor"
+track = "rtos"
+kind = "dungeon"
+brief = "Study the internals of an embedded Rust executor or RTIC, explain how tasks and priorities map to interrupts, and contribute a fix or feature."
+skills = ["rust", "executors"]
+
+[[quest]]
+id = "openamp-system"
+title = "OpenAMP System"
+track = "rtos"
+kind = "dungeon"
+brief = "Run Linux and an RTOS side by side on a heterogeneous SoC with OpenAMP, sharing a real time control job across the two."
+skills = ["openamp", "heterogeneous"]
+
+[[quest]]
+id = "deadline-monitoring"
+title = "Deadline and Flow Monitoring"
+track = "rtos"
+kind = "dungeon"
+brief = "Add deadline monitoring and program flow monitoring to your tasks, with a supervisor that reacts to violations."
+skills = ["monitoring", "safety"]
+
+[[quest]]
+id = "linux-versus-rtos"
+title = "Linux Versus RTOS"
+track = "rtos"
+kind = "dungeon"
+brief = "Implement the same control loop on PREEMPT_RT Linux and on an RTOS, and compare latency, jitter, power and effort."
+skills = ["real time", "comparison"]
+
+[[quest]]
+id = "firmware-platform"
+title = "Firmware Platform"
+track = "design"
+kind = "raid"
+brief = "Build a platform of BSP, services and application framework that two different products of yours ship on."
+skills = ["platforms", "reuse"]
+
+[[quest]]
+id = "legacy-migration"
+title = "Legacy Migration"
+track = "design"
+kind = "raid"
+brief = "Take a legacy superloop codebase (an open source one) and move it to a tested, layered architecture in small safe steps, with tests added first."
+skills = ["refactoring", "legacy code"]
+
+[[quest]]
+id = "safety-concept"
+title = "Safety Concept"
+track = "design"
+kind = "dungeon"
+brief = "Write a safety concept for a product from hazard analysis and FMEA down to safety mechanisms, then implement and test the mechanisms."
+skills = ["fmea", "safety mechanisms"]
+
+[[quest]]
+id = "ota-architecture"
+title = "OTA Architecture"
+track = "design"
+kind = "dungeon"
+brief = "Design the end to end update system for a fleet: device agent, server, staged rollouts, health metrics and automatic halt."
+skills = ["ota", "rollouts"]
+
+[[quest]]
+id = "device-observability"
+title = "Device Observability"
+track = "design"
+kind = "dungeon"
+brief = "Collect structured logs, metrics and traces from devices into a backend you run, with dashboards your team would use."
+skills = ["observability", "telemetry"]
+
+[[quest]]
+id = "factory-data"
+title = "Factory Data"
+track = "design"
+kind = "dungeon"
+brief = "Design factory data partitions for identity, calibration and keys, written once at manufacture and protected thereafter."
+skills = ["manufacturing", "provisioning"]
+
+[[quest]]
+id = "firmware-sdk"
+title = "Firmware SDK"
+track = "design"
+kind = "dungeon"
+brief = "Design an SDK third parties can build applications with: stable API, documentation, examples and versioning rules."
+skills = ["api design", "sdks"]
+
+[[quest]]
+id = "model-generated-code"
+title = "Model Generated Code"
+track = "design"
+kind = "dungeon"
+brief = "Generate a state machine's code from a model tool, compare it with your hand written one, and keep model and code in sync in CI."
+skills = ["model based design", "code generation"]
+
+[[quest]]
+id = "dual-mcu-system"
+title = "Dual MCU System"
+track = "design"
+kind = "dungeon"
+brief = "Split a product between a safety MCU and an application MCU with a defined protocol and failure handling on both sides."
+skills = ["system architecture", "redundancy"]
+
+[[quest]]
+id = "manufacturing-test-mode"
+title = "Manufacturing Test Mode"
+track = "design"
+kind = "dungeon"
+brief = "Add a manufacturing test mode and a station script that test, calibrate and record every board in under a minute."
+skills = ["manufacturing test", "calibration"]
+
+[[quest]]
+id = "foc"
+title = "Field Oriented Control"
+track = "control"
+kind = "raid"
+brief = "Drive a PMSM with field oriented control, from sensored to sensorless with an observer, with current loops at 20 kHz."
+skills = ["foc", "motor control", "observers"]
+
+[[quest]]
+id = "mpc-small"
+title = "Model Predictive Control"
+track = "control"
+kind = "dungeon"
+brief = "Run a small model predictive controller on an MCU for a thermal or motor plant and compare with PID."
+skills = ["mpc", "optimization"]
+
+[[quest]]
+id = "ekf-navigation"
+title = "EKF Navigation"
+track = "control"
+kind = "raid"
+brief = "Fuse IMU and GPS with an extended Kalman filter for position and attitude, validated against logged ground truth."
+skills = ["ekf", "navigation"]
+
+[[quest]]
+id = "flight-controller"
+title = "Flight Controller"
+track = "control"
+kind = "raid"
+brief = "Build the stabilization loops for a small multirotor you assembled, tuned on a tethered test rig before free flight."
+skills = ["flight control", "cascaded loops", "safety"]
+
+[[quest]]
+id = "effects-pedal"
+title = "Effects Pedal"
+track = "control"
+kind = "dungeon"
+brief = "Build a guitar effects pedal with three effects, presets and under 3 ms latency end to end."
+skills = ["audio", "products"]
+
+[[quest]]
+id = "adaptive-filter"
+title = "Adaptive Filter"
+track = "control"
+kind = "dungeon"
+brief = "Cancel noise or echo with an LMS or NLMS adaptive filter running in real time."
+skills = ["adaptive filters", "lms"]
+
+[[quest]]
+id = "tinyml-classifier"
+title = "TinyML Classifier"
+track = "control"
+kind = "dungeon"
+brief = "Train and quantize a keyword spotting or gesture classifier and run it on your MCU within a stated latency and RAM budget."
+skills = ["tinyml", "quantization"]
+
+[[quest]]
+id = "vibration-monitor"
+title = "Vibration Monitor"
+track = "control"
+kind = "dungeon"
+brief = "Detect motor faults from vibration with FFT features and an anomaly score computed on the device."
+skills = ["condition monitoring", "fft"]
+
+[[quest]]
+id = "chirp-sonar"
+title = "Chirp Sonar"
+track = "control"
+kind = "dungeon"
+brief = "Measure distance by cross correlating ultrasonic chirps, beating simple echo timing in accuracy and noise immunity."
+skills = ["correlation", "sonar"]
+
+[[quest]]
+id = "motion-planner"
+title = "Motion Planner"
+track = "control"
+kind = "raid"
+brief = "Interpret G-code with look ahead motion planning for a three axis stepper machine with jerk limited profiles."
+skills = ["motion planning", "g-code"]
+
+[[quest]]
+id = "ultra-low-power-device"
+title = "Ultra Low Power Device"
+track = "power"
+kind = "dungeon"
+brief = "Design a device with under 2 uA sleep current, several wake sources and a ten year battery life argument backed by measurement."
+skills = ["ultra low power", "design"]
+
+[[quest]]
+id = "battery-life-validation"
+title = "Battery Life Validation"
+track = "power"
+kind = "dungeon"
+brief = "Validate your battery life model with accelerated tests across temperature and report how far reality drifts."
+skills = ["validation", "batteries"]
+
+[[quest]]
+id = "intermittent-computing"
+title = "Batteryless Computing"
+track = "power"
+kind = "raid"
+brief = "Run a harvesting powered device that checkpoints state to non volatile memory and makes forward progress across frequent power losses."
+skills = ["intermittent computing", "checkpointing"]
+
+[[quest]]
+id = "usb-c-charging"
+title = "USB-C Charging"
+track = "power"
+kind = "dungeon"
+brief = "Charge a battery from USB-C with power path, PD negotiation and thermal regulation, characterized across inputs."
+skills = ["charging", "usb-c"]
+
+[[quest]]
+id = "digital-power-control"
+title = "Digital Power Control"
+track = "power"
+kind = "raid"
+brief = "Close the control loop of a buck converter in firmware with a high resolution timer and ADC, and measure its transient response."
+skills = ["digital power", "control loops"]
+
+[[quest]]
+id = "pdn-analysis"
+title = "PDN Analysis"
+track = "power"
+kind = "dungeon"
+brief = "Measure and simulate your board's power distribution network impedance and fix a resonance you find."
+skills = ["power integrity", "pdn"]
+
+[[quest]]
+id = "radio-energy-tuning"
+title = "Radio Energy Tuning"
+track = "power"
+kind = "dungeon"
+brief = "Tune a BLE or LoRa stack's settings for minimum energy per delivered message and chart the trade-offs."
+skills = ["radio", "energy"]
+
+[[quest]]
+id = "energy-benchmark"
+title = "Energy Benchmark"
+track = "power"
+kind = "dungeon"
+brief = "Run a standard style low power benchmark across three MCUs and explain the differences you measure."
+skills = ["benchmarking", "energy"]
+
+[[quest]]
+id = "high-speed-board"
+title = "High Speed Board"
+track = "pcb"
+kind = "raid"
+brief = "Design a board with USB high speed or DDR memory, with length tuning, impedance control and a clean bring up."
+skills = ["high speed", "length matching"]
+
+[[quest]]
+id = "emc-precompliance"
+title = "EMC Precompliance"
+track = "pcb"
+kind = "dungeon"
+brief = "Precompliance test your product for radiated and conducted emissions with a near field probe, a LISN and a spectrum analyzer, and fix it until it has margin."
+skills = ["emc", "emissions"]
+
+[[quest]]
+id = "bga-board"
+title = "BGA Board"
+track = "pcb"
+kind = "dungeon"
+brief = "Design a board with a BGA part, fan it out with the right via strategy, and have it assembled and inspected."
+skills = ["bga", "fanout"]
+
+[[quest]]
+id = "som-carrier"
+title = "SoM Carrier Board"
+track = "pcb"
+kind = "raid"
+brief = "Design a carrier board for a compute module with Ethernet, USB, power and debug, and bring Linux up on it."
+skills = ["carrier boards", "bring up"]
+
+[[quest]]
+id = "rf-chip-down"
+title = "Chip Down RF Design"
+track = "pcb"
+kind = "raid"
+brief = "Design a 2.4 GHz board with the radio chip down, a matching network and antenna, then tune and measure it."
+skills = ["rf design", "matching"]
+
+[[quest]]
+id = "production-test-station"
+title = "Production Test Station"
+track = "pcb"
+kind = "dungeon"
+brief = "Build a test station with fixture, scripts and a results database that tests a board in under a minute."
+skills = ["production test", "fixtures"]
+
+[[quest]]
+id = "flex-pcb"
+title = "Flex PCB"
+track = "pcb"
+kind = "dungeon"
+brief = "Design a flex or rigid flex circuit with the bend rules, stiffeners and materials it needs."
+skills = ["flex circuits", "mechanical"]
+
+[[quest]]
+id = "si-simulation"
+title = "Signal Integrity Simulation"
+track = "pcb"
+kind = "dungeon"
+brief = "Simulate a fast link with IBIS models and compare the predicted waveform with your measurement."
+skills = ["signal integrity", "ibis"]
+
+[[quest]]
+id = "volume-prep"
+title = "Ready for Volume"
+track = "pcb"
+kind = "dungeon"
+brief = "Prepare a design for a thousand units: panel, test plan, yield tracking and a second source for every part."
+skills = ["manufacturing", "supply chain"]
+
+[[quest]]
+id = "hardware-ci"
+title = "Hardware CI"
+track = "pcb"
+kind = "dungeon"
+brief = "Automate ERC, DRC, outputs and BOM checks for your boards with the CAD tool's scripting interface in CI."
+skills = ["automation", "kicad"]
+
+[[quest]]
+id = "pipelined-riscv-caches"
+title = "Pipelined Core With Caches"
+track = "fpga"
+kind = "raid"
+brief = "Grow your RISC-V core into a five stage pipeline with hazard handling, branch prediction and instruction and data caches that runs an RTOS."
+skills = ["cpu design", "caches", "pipelines"]
+
+[[quest]]
+id = "sdram-controller"
+title = "SDRAM Controller"
+track = "fpga"
+kind = "dungeon"
+brief = "Write an SDRAM controller in gateware with refresh, bank management and a memory test from your soft core."
+skills = ["sdram", "memory controllers"]
+
+[[quest]]
+id = "litex-soc"
+title = "LiteX SoC"
+track = "fpga"
+kind = "dungeon"
+brief = "Build an SoC with LiteX on your FPGA and boot Zephyr or Linux on it."
+skills = ["litex", "soc"]
+
+[[quest]]
+id = "ethernet-mac-fpga"
+title = "Ethernet MAC in Gateware"
+track = "fpga"
+kind = "raid"
+brief = "Implement a 10/100 Ethernet MAC with an RMII PHY and offload UDP replies in hardware."
+skills = ["ethernet", "gateware"]
+
+[[quest]]
+id = "sdr-receiver"
+title = "SDR Receiver"
+track = "fpga"
+kind = "raid"
+brief = "Build a receive chain in the FPGA with an NCO, mixer, CIC decimator and FIR, demodulating a signal from your own transmitter."
+skills = ["sdr", "dsp", "gateware"]
+
+[[quest]]
+id = "hls-comparison"
+title = "High Level Synthesis"
+track = "fpga"
+kind = "dungeon"
+brief = "Implement a kernel with high level synthesis and by hand in an HDL, and compare area, speed and effort."
+skills = ["hls", "tradeoffs"]
+
+[[quest]]
+id = "formal-cpu"
+title = "Formal CPU Verification"
+track = "fpga"
+kind = "dungeon"
+brief = "Verify your RISC-V core against the ISA with riscv-formal and fix every counterexample."
+skills = ["formal verification", "cpus"]
+
+[[quest]]
+id = "video-pipeline"
+title = "Video Pipeline"
+track = "fpga"
+kind = "raid"
+brief = "Process a camera stream in gateware with an edge detection filter and output it to a monitor in real time."
+skills = ["video processing", "pipelines"]
+
+[[quest]]
+id = "usb-gateware"
+title = "USB in Gateware"
+track = "fpga"
+kind = "dungeon"
+brief = "Implement a full speed USB device core in gateware that enumerates as a serial port."
+skills = ["usb", "gateware"]
+
+[[quest]]
+id = "timing-closure"
+title = "Timing Closure"
+track = "fpga"
+kind = "dungeon"
+brief = "Close timing on a large design at an aggressive frequency with floorplanning, retiming and pipelining, documenting each step."
+skills = ["timing closure", "optimization"]
+
+[[quest]]
+id = "yosys-pass"
+title = "Inside Yosys"
+track = "fpga"
+kind = "dungeon"
+brief = "Write a custom Yosys pass that reports or transforms something in your designs, and explain the passes your flow runs."
+skills = ["yosys", "synthesis"]
+
+[[quest]]
+id = "fpga-accelerator"
+title = "FPGA Accelerator"
+track = "fpga"
+kind = "dungeon"
+brief = "Offload CRC, AES or FFT from your MCU to the FPGA over a bus, and measure end to end speedup including transfers."
+skills = ["acceleration", "co-design"]
+
+[[quest]]
+id = "product-distro"
+title = "Product Distribution"
+track = "linux"
+kind = "raid"
+brief = "Build a product Linux distribution with Yocto: BSP layer, image variants, SDK, CVE checks and license manifests."
+skills = ["yocto", "distributions", "compliance"]
+
+[[quest]]
+id = "drm-display-driver"
+title = "DRM Display Driver"
+track = "linux"
+kind = "dungeon"
+brief = "Write a tiny DRM driver for your SPI display so standard Linux graphics stacks can use it."
+skills = ["drm", "kms", "displays"]
+
+[[quest]]
+id = "v4l2-camera"
+title = "V4L2 Camera Driver"
+track = "linux"
+kind = "raid"
+brief = "Write a V4L2 sensor driver and pipeline for a camera module and capture frames with standard tools."
+skills = ["v4l2", "media", "cameras"]
+
+[[quest]]
+id = "upstream-ready-driver"
+title = "Upstream Ready Driver"
+track = "linux"
+kind = "dungeon"
+brief = "Bring your driver to upstream quality: checkpatch clean, a dt-schema binding that validates, and documentation, ready to send."
+skills = ["upstreaming", "kernel style"]
+
+[[quest]]
+id = "verified-boot-linux"
+title = "Verified Boot for Linux"
+track = "linux"
+kind = "raid"
+brief = "Chain verified boot from a signed U-Boot FIT image to a dm-verity root filesystem, and show a modified file stops the boot."
+skills = ["verified boot", "dm-verity"]
+
+[[quest]]
+id = "linux-power-management"
+title = "Linux Power Management"
+track = "linux"
+kind = "dungeon"
+brief = "Add runtime PM and suspend and resume to your driver, and measure the board's power in each state."
+skills = ["power management", "kernel"]
+
+[[quest]]
+id = "realtime-linux-control"
+title = "Real Time Control on Linux"
+track = "linux"
+kind = "dungeon"
+brief = "Run a control loop on PREEMPT_RT with isolated CPUs and locked memory, holding a 1 kHz deadline under stress."
+skills = ["real time linux", "isolation"]
+
+[[quest]]
+id = "app-containers"
+title = "Application Containers"
+track = "linux"
+kind = "dungeon"
+brief = "Deploy and update applications as containers on your device with a minimal runtime and resource limits."
+skills = ["containers", "deployment"]
+
+[[quest]]
+id = "usb-gadget"
+title = "USB Gadget"
+track = "linux"
+kind = "dungeon"
+brief = "Make your board a composite USB gadget with network and serial functions through ConfigFS."
+skills = ["usb gadget", "configfs"]
+
+[[quest]]
+id = "field-crash-capture"
+title = "Field Crash Capture"
+track = "linux"
+kind = "dungeon"
+brief = "Capture kernel crashes in the field with pstore or ramoops and collect them after reboot."
+skills = ["pstore", "crashes"]
+
+[[quest]]
+id = "custom-board-linux"
+title = "Linux on Your Board"
+track = "linux"
+kind = "raid"
+brief = "Bring Linux up on your own carrier board: U-Boot board support, device tree and drivers for everything on it."
+skills = ["board bring up", "device tree"]
+
+[[quest]]
+id = "kiosk-ui"
+title = "Kiosk UI"
+track = "linux"
+kind = "dungeon"
+brief = "Boot straight into a graphical application in under five seconds on your board, with a watchdog restarting it if it hangs."
+skills = ["ui", "fast boot"]
+
+[[quest]]
+id = "matter-device"
+title = "Matter Device"
+track = "wireless"
+kind = "raid"
+brief = "Build a Matter device over Thread or Wi-Fi that commissions with a standard controller and controls a real output."
+skills = ["matter", "commissioning"]
+
+[[quest]]
+id = "ble-throughput"
+title = "BLE Throughput"
+track = "wireless"
+kind = "dungeon"
+brief = "Maximize BLE throughput with 2M PHY, data length extension and connection event tuning, and report the limits you hit."
+skills = ["ble", "throughput"]
+
+[[quest]]
+id = "ble-host-from-hci"
+title = "BLE Host From HCI"
+track = "wireless"
+kind = "raid"
+brief = "Implement parts of a BLE host on top of a controller's HCI: advertising, scanning, connection and a minimal L2CAP and ATT."
+skills = ["ble", "hci", "protocol stacks"]
+
+[[quest]]
+id = "lora-gateway"
+title = "LoRa Gateway"
+track = "wireless"
+kind = "dungeon"
+brief = "Build a LoRa gateway that forwards packets from your nodes to MQTT, with deduplication and link quality metrics."
+skills = ["lora", "gateways"]
+
+[[quest]]
+id = "rf-prescan"
+title = "RF Pre-scan"
+track = "wireless"
+kind = "dungeon"
+brief = "Add radio test modes to your firmware and pre scan emissions and output power with an SDR or spectrum analyzer against regulatory limits."
+skills = ["rf testing", "compliance"]
+
+[[quest]]
+id = "mesh-protocol"
+title = "Your Own Mesh Protocol"
+track = "wireless"
+kind = "raid"
+brief = "Design a mesh routing protocol over sub GHz radio, simulate it at scale and run it on ten nodes."
+skills = ["mesh", "routing", "simulation"]
+
+[[quest]]
+id = "staged-rollouts"
+title = "Staged Rollouts"
+track = "wireless"
+kind = "dungeon"
+brief = "Roll firmware out to twenty devices in stages with health metrics, automatic pause and rollback."
+skills = ["ota", "fleets"]
+
+[[quest]]
+id = "uwb-ranging"
+title = "UWB Ranging"
+track = "wireless"
+kind = "dungeon"
+brief = "Measure distance between two UWB modules with two way ranging and calibrate the antenna delay."
+skills = ["uwb", "ranging"]
+
+[[quest]]
+id = "rtk-gnss"
+title = "RTK GNSS"
+track = "wireless"
+kind = "dungeon"
+brief = "Get centimeter level positions with RTK GNSS and corrections from a base station you set up."
+skills = ["gnss", "rtk"]
+
+[[quest]]
+id = "battery-wifi"
+title = "Battery Wi-Fi Device"
+track = "wireless"
+kind = "dungeon"
+brief = "Build a battery powered Wi-Fi device with tuned DTIM or target wake time that reports for months."
+skills = ["wi-fi", "low power"]
+
+[[quest]]
+id = "radio-driver"
+title = "Radio Driver From Datasheet"
+track = "wireless"
+kind = "dungeon"
+brief = "Write a driver for a sub GHz transceiver from its register datasheet, with packet handling and RSSI."
+skills = ["radio drivers", "datasheets"]
+
+[[quest]]
+id = "hil-farm"
+title = "HIL Farm"
+track = "testing"
+kind = "raid"
+brief = "Run nightly regression across several device types with power switching, logs and a results dashboard."
+skills = ["hil", "infrastructure"]
+
+[[quest]]
+id = "digital-twin"
+title = "Digital Twin"
+track = "testing"
+kind = "dungeon"
+brief = "Simulate your product's physical plant (thermal, motor or fluid) and close the loop with the real firmware in tests."
+skills = ["simulation", "closed loop"]
+
+[[quest]]
+id = "fault-injection-tests"
+title = "Fault Injection Tests"
+track = "testing"
+kind = "dungeon"
+brief = "Inject bit flips, brownouts, bus errors and stuck sensors automatically and verify the device recovers every time."
+skills = ["fault injection", "robustness"]
+
+[[quest]]
+id = "frama-c-proof"
+title = "Prove No Runtime Errors"
+track = "testing"
+kind = "dungeon"
+brief = "Prove a module free of runtime errors with Frama-C's value analysis or WP, fixing what it reports."
+skills = ["frama-c", "proofs"]
+
+[[quest]]
+id = "verification-plan"
+title = "Verification Plan"
+track = "testing"
+kind = "dungeon"
+brief = "Write a verification plan for a safety relevant product with methods, coverage targets and evidence per requirement."
+skills = ["verification", "planning"]
+
+[[quest]]
+id = "mcdc-coverage"
+title = "MC/DC Coverage"
+track = "testing"
+kind = "dungeon"
+brief = "Reach modified condition and decision coverage on a safety module and fix the decisions that make it hard."
+skills = ["mcdc", "coverage"]
+
+[[quest]]
+id = "rehosted-fuzzing"
+title = "Rehosted Firmware Fuzzing"
+track = "testing"
+kind = "raid"
+brief = "Run your firmware in an emulator with peripheral models and fuzz its inputs end to end, fixing every crash."
+skills = ["fuzzing", "rehosting", "emulation"]
+
+[[quest]]
+id = "perf-regression-ci"
+title = "Performance Regression CI"
+track = "testing"
+kind = "dungeon"
+brief = "Track timing, stack and energy metrics on every commit and fail CI on regressions beyond a threshold."
+skills = ["performance", "ci"]
+
+[[quest]]
+id = "test-strategy"
+title = "Test Strategy"
+track = "testing"
+kind = "dungeon"
+brief = "Write a test strategy for a product that balances unit, integration, HIL and field testing with costs and owners."
+skills = ["strategy", "testing"]
+
+[[quest]]
+id = "secure-boot-chain"
+title = "Secure Boot Chain"
+track = "security"
+kind = "raid"
+brief = "Build a boot chain from immutable first stage to application with measured boot, keys in OTP, anti rollback and a recovery path."
+skills = ["secure boot", "measured boot"]
+
+[[quest]]
+id = "device-attestation"
+title = "Device Attestation"
+track = "security"
+kind = "dungeon"
+brief = "Have the device prove its identity and firmware measurements to your server with a signed attestation token."
+skills = ["attestation", "identity"]
+
+[[quest]]
+id = "mutual-tls"
+title = "Mutual TLS With Hardware Keys"
+track = "security"
+kind = "dungeon"
+brief = "Use mutual TLS with keys held in a secure element or TrustZone, including certificate rotation in the field."
+skills = ["mtls", "certificates"]
+
+[[quest]]
+id = "power-analysis-own-aes"
+title = "Power Analysis on Your Own AES"
+track = "security"
+kind = "raid"
+brief = "Recover the key from your own unprotected AES with correlation power analysis on your own hardware, then add masking and show the attack fails."
+skills = ["side channels", "cpa", "masking"]
+
+[[quest]]
+id = "functional-safety-case"
+title = "Functional Safety Case"
+track = "security"
+kind = "dungeon"
+brief = "Build a safety case for a small device in the style of IEC 61508: hazards, safety integrity target, requirements and evidence."
+skills = ["iec 61508", "safety cases"]
+
+[[quest]]
+id = "self-tests"
+title = "Runtime Self Tests"
+track = "security"
+kind = "dungeon"
+brief = "Implement startup and runtime self tests for RAM, flash, CPU registers and clocks, and measure their diagnostic coverage."
+skills = ["self tests", "diagnostics"]
+
+[[quest]]
+id = "authenticated-debug"
+title = "Authenticated Debug"
+track = "security"
+kind = "dungeon"
+brief = "Lock debug in production and reopen it only with a signed challenge response from your own tool."
+skills = ["debug authentication", "lifecycle"]
+
+[[quest]]
+id = "vulnerability-management"
+title = "Vulnerability Management"
+track = "security"
+kind = "dungeon"
+brief = "Monitor CVEs for your firmware's dependencies, triage them and ship a fix through your update path within a target time."
+skills = ["cve", "patching"]
+
+[[quest]]
+id = "regulatory-self-assessment"
+title = "Regulatory Self Assessment"
+track = "security"
+kind = "dungeon"
+brief = "Assess your product against an IoT security standard such as ETSI EN 303 645 or IEC 62443-4-2, with gaps and fixes."
+skills = ["standards", "compliance"]
+
+[[quest]]
+id = "own-product-pentest"
+title = "Pentest Your Own Product"
+track = "security"
+kind = "raid"
+brief = "Run a full security assessment of your B-Rank product in your lab, from hardware interfaces to the cloud you run, and fix every finding with tests."
+skills = ["penetration testing", "hardening"]
+
+[[quest]]
+id = "supply-chain-checks"
+title = "Hardware Supply Chain"
+track = "security"
+kind = "dungeon"
+brief = "Define how you source, verify and provision parts and keys at the factory so a counterfeit part or leaked key is caught."
+skills = ["supply chain", "provisioning"]
+
+[[quest]]
+id = "memory-safe-parser"
+title = "Memory Safe Parser"
+track = "security"
+kind = "dungeon"
+brief = "Rewrite your most exposed parser in Rust or with a verified C subset and fuzz both versions side by side."
+skills = ["memory safety", "parsers"]
+
+[[quest]]
+id = "low-noise-frontend"
+title = "Low Noise Front End"
+track = "electronics"
+kind = "dungeon"
+brief = "Measure microvolt signals from a strain gauge or similar sensor with a noise budget you calculated and then met on the bench."
+skills = ["low noise", "noise analysis"]
+
+[[quest]]
+id = "inverter-power-stage"
+title = "Three Phase Power Stage"
+track = "electronics"
+kind = "raid"
+brief = "Build a three phase inverter stage with gate drivers, current sensing, overcurrent protection and thermal design for your motor projects."
+skills = ["inverters", "power electronics", "protection"]
+
+[[quest]]
+id = "bench-power-supply"
+title = "Bench Power Supply"
+track = "electronics"
+kind = "raid"
+brief = "Build a programmable bench supply with constant voltage and current modes, MCU control and protection, characterized fully."
+skills = ["power supplies", "analog control"]
+
+[[quest]]
+id = "conducted-emissions"
+title = "Conducted Emissions"
+track = "electronics"
+kind = "dungeon"
+brief = "Build a LISN, measure the conducted emissions of your switching converter and fix them with filtering and layout."
+skills = ["emc", "filters"]
+
+[[quest]]
+id = "near-field-hunt"
+title = "Near Field Hunt"
+track = "electronics"
+kind = "dungeon"
+brief = "Find the radiated hot spots on your board with near field probes and fix the worst one, showing before and after spectra."
+skills = ["emissions", "near field"]
+
+[[quest]]
+id = "bms"
+title = "Battery Management System"
+track = "electronics"
+kind = "raid"
+brief = "Build a multi cell BMS with cell monitoring, balancing, protection and state of charge, tested at the limits safely."
+skills = ["bms", "batteries", "safety"]
+
+[[quest]]
+id = "arbitrary-waveform-generator"
+title = "Arbitrary Waveform Generator"
+track = "electronics"
+kind = "dungeon"
+brief = "Build an AWG with a fast DAC, reconstruction filter and output amplifier, and characterize its bandwidth and distortion."
+skills = ["dacs", "signal generation"]
+
+[[quest]]
+id = "worst-case-analysis"
+title = "Worst Case Analysis"
+track = "electronics"
+kind = "quest"
+brief = "Run a tolerance and Monte Carlo analysis of an analog front end and change parts until every unit meets spec."
+skills = ["tolerances", "monte carlo"]
+
+[[quest]]
+id = "electronic-load"
+title = "Electronic Load"
+track = "electronics"
+kind = "dungeon"
+brief = "Build an MCU controlled electronic load with constant current and power modes for testing your supplies and batteries."
+skills = ["electronic loads", "test equipment"]
+
+[[quest]]
+id = "a-boss-ready-for-market"
+title = "BOSS: Ready for Market"
+track = "security"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from A-Rank."
+brief = "Take your connected product to market readiness: a secure boot chain and attestation, a safety concept with self tests, EMC precompliance margin, a production test station, a run of at least twenty boards and staged OTA with fleet observability."
 skills = ["everything from A-Rank"]
