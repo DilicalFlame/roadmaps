@@ -1,3 +1,386 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
 # Run `python3 system.py lint cyber` to see which gates still need questions.
+
+# ---- E gate ----
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which octal mode gives the owner read and write access and nobody else any access?"
+options = ["644", "600", "700", "640"]
+answer = 2
+explain = "6 is read plus write for the owner, and 0 for group and others."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "Which command lists every regular file with the SUID bit set?"
+options = ["find / -perm -2000 -type f", "ls -laR / | grep s", "find / -perm -4000 -type f", "chmod -R u+s /"]
+answer = 3
+explain = "4000 is the SUID bit; 2000 is SGID."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "A client sends SYN to an open TCP port. What does the server send back?"
+options = ["ACK", "SYN-ACK", "RST", "FIN"]
+answer = 2
+explain = "An open port answers SYN-ACK; a closed one answers RST."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "How many usable host addresses does an IPv4 /26 subnet have?"
+options = ["64", "30", "126", "62"]
+answer = 4
+explain = "A /26 has 64 addresses, minus the network and broadcast addresses."
+
+[[question]]
+track = "tool"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+import base64
+print(base64.b64encode(b"hi").decode())
+'''
+options = ["aGk=", "aGk", "hi==", "6869"]
+answer = 1
+explain = "Two bytes encode to three Base64 characters plus one padding character."
+
+[[question]]
+track = "tool"
+gate = "E"
+prompt = "In a Bash script, what does the -u in `set -euo pipefail` do?"
+options = ["Runs the script as the current user", "Unbuffers output", "Treats use of an unset variable as an error", "Ignores unknown commands"]
+answer = 3
+explain = "nounset makes expanding an unset variable an error instead of an empty string."
+
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "What stops one precomputed table from cracking the password hashes of many users at once?"
+options = ["A longer hash output", "A unique random salt per password", "Base64 encoding the hash", "Storing hashes in a separate table"]
+answer = 2
+explain = "A per password salt forces the attacker to attack each hash separately."
+
+[[question]]
+track = "crypto"
+gate = "E"
+prompt = "You flip one bit of the input to SHA-256. About how many of the 256 output bits change?"
+options = ["Exactly 1", "About 8", "About 128", "None"]
+answer = 3
+explain = "The avalanche effect flips about half of the output bits."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Which cookie flag stops page JavaScript from reading the cookie through `document.cookie`?"
+options = ["Secure", "SameSite=Lax", "Path=/", "HttpOnly"]
+answer = 4
+explain = "HttpOnly hides the cookie from scripts; Secure only restricts it to HTTPS."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "What is the correct fix for this login query?"
+code = '''
+query = "SELECT * FROM users WHERE name = '" + name + "'"
+'''
+options = ["Remove single quotes from name with a regex", "Use a parameterized query", "Limit name to 20 characters", "Hash name before building the query"]
+answer = 2
+explain = "Parameters keep data separate from SQL syntax; filtering is fragile."
+
+[[question]]
+track = "appsec"
+gate = "E"
+prompt = "Which of these should you use to store user passwords?"
+options = ["SHA-256", "AES-256-GCM", "Argon2id", "MD5 with a salt"]
+answer = 3
+explain = "Passwords need a slow, memory hard password hash, not a fast hash or encryption."
+
+[[question]]
+track = "appsec"
+gate = "E"
+prompt = "An API key was pushed to a shared repository and removed in the next commit. What must you do?"
+options = ["Nothing, it is gone from the latest commit", "Make the repository private", "Amend the last commit", "Revoke and rotate the key"]
+answer = 4
+explain = "The key stays in history and clones; only rotation makes it useless."
+
+[[question]]
+track = "detect"
+gate = "E"
+prompt = "Which Windows Security event ID records a failed logon?"
+options = ["4624", "4625", "4688", "7045"]
+answer = 2
+explain = "4624 is a successful logon, 4625 a failed one."
+
+[[question]]
+track = "detect"
+gate = "E"
+prompt = "In a 4624 logon event, what does logon type 10 mean?"
+options = ["Network logon", "Interactive logon at the console", "Remote interactive logon, such as RDP", "Service logon"]
+answer = 3
+explain = "Type 2 is console, 3 is network, 5 is service, 10 is remote interactive."
+
+[[question]]
+track = "dfir"
+gate = "E"
+prompt = "Why do you hash a disk image right after acquiring it?"
+options = ["To prove later that it has not changed", "To compress it", "To encrypt it", "To remove deleted files from it"]
+answer = 1
+explain = "A matching hash later shows the evidence is unchanged since acquisition."
+
+[[question]]
+track = "dfir"
+gate = "E"
+prompt = "On Linux, which timestamp changes when you `chmod` a file without touching its content?"
+options = ["mtime", "atime", "None of them", "ctime"]
+answer = 4
+explain = "ctime records inode changes such as permissions; mtime records content changes."
+
+[[question]]
+track = "grc"
+gate = "E"
+prompt = "Ransomware encrypts a company's files so nobody can use them. Which property is hit first?"
+options = ["Confidentiality", "Availability", "Non repudiation", "Authenticity"]
+answer = 2
+explain = "Data that cannot be used is an availability failure."
+
+[[question]]
+track = "grc"
+gate = "E"
+prompt = "In a CVSS v3.1 vector, what does `AV:N` mean?"
+options = ["Availability impact: none", "Authentication: none", "Attack vector: network", "No user interaction"]
+answer = 3
+explain = "AV is attack vector; N means exploitable over the network."
+
+# ---- D gate ----
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "Which sysctl setting limits ptrace so a process can only trace its own descendants?"
+options = ["kernel.kptr_restrict = 1", "kernel.yama.ptrace_scope = 1", "kernel.dmesg_restrict = 1", "kernel.randomize_va_space = 2"]
+answer = 2
+explain = "Yama ptrace_scope 1 restricts tracing to descendants."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = 'A SYSTEM service has the unquoted ImagePath C:\Program Files\My App\svc.exe. Which path does Windows try first?'
+options = ['C:\Program Files\My App\svc.exe', 'C:\Program Files\My.exe', 'C:\Program.exe', 'C:\Windows\svc.exe']
+answer = 3
+explain = "Unquoted paths are tried at each space, starting with the shortest prefix."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "In an nmap SYN scan, a port that sends no reply at all, even after retries, is reported as what?"
+options = ["closed", "open", "unfiltered", "filtered"]
+answer = 4
+explain = "Silence usually means a firewall dropped the probe."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "Which Zeek log tells you which hosts talked to which, with bytes and duration?"
+options = ["dns.log", "conn.log", "notice.log", "files.log"]
+answer = 2
+explain = "conn.log has one record per connection with endpoints, bytes and duration."
+
+[[question]]
+track = "tool"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+import struct
+print(struct.unpack("<H", b"\x01\x02")[0])
+'''
+options = ["258", "513", "12", "1"]
+answer = 2
+explain = "Little endian: 0x0201 is 513."
+
+[[question]]
+track = "tool"
+gate = "D"
+prompt = "Why should a tool pass arguments to `subprocess` as a list rather than one shell string?"
+options = ["It runs faster", "It captures stderr automatically", "Input cannot inject shell syntax", "It enables timeouts"]
+answer = 3
+explain = "Without a shell, metacharacters in input are just argument text."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "Two messages are encrypted with AES-CTR under the same key and nonce. What does XOR of the two ciphertexts give you?"
+options = ["The key", "The nonce", "Nothing useful", "The XOR of the two plaintexts"]
+answer = 4
+explain = "The shared keystream cancels out, leaving the plaintexts XORed together."
+
+[[question]]
+track = "crypto"
+gate = "D"
+prompt = "An API authenticates messages as SHA256(secret + message). Which attack does this allow?"
+options = ["Length extension", "Padding oracle", "Downgrade", "Key recovery by birthday attack"]
+answer = 1
+explain = "Merkle Damgard hashes let anyone append data and compute a valid tag; use HMAC."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which SameSite value blocks the cookie on a cross site POST form but still sends it on a top level GET navigation?"
+options = ["Strict", "None", "Lax", "Secure"]
+answer = 3
+explain = "Lax allows safe top level navigations; Strict blocks all cross site sends."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "An avatar import feature fetches whatever URL the user supplies, from the server. Which bug class is this?"
+options = ["CSRF", "SSRF", "XXE", "Stored XSS"]
+answer = 2
+explain = "The server makes requests on the attacker's behalf, possibly to internal services."
+
+[[question]]
+track = "appsec"
+gate = "D"
+prompt = "Which of these is a standard format for a software bill of materials?"
+options = ["SARIF", "OpenAPI", "HAR", "CycloneDX"]
+answer = 4
+explain = "CycloneDX and SPDX are SBOM formats; SARIF is for static analysis results."
+
+[[question]]
+track = "appsec"
+gate = "D"
+prompt = "Which Dockerfile instruction most reduces the impact of a compromised application?"
+options = ["EXPOSE 8080", "USER app", "WORKDIR /app", "LABEL version=1"]
+answer = 2
+explain = "Running as a non root user limits what code execution in the container can do."
+
+[[question]]
+track = "iam"
+gate = "D"
+prompt = "In Kerberos, what does the client receive in the AS-REP?"
+options = ["A service ticket", "An NTLM challenge", "A ticket granting ticket", "The user's password hash"]
+answer = 3
+explain = "The AS exchange yields a TGT; service tickets come from the TGS exchange."
+
+[[question]]
+track = "iam"
+gate = "D"
+prompt = "What is the default time step of TOTP as defined in RFC 6238?"
+options = ["30 seconds", "60 seconds", "10 seconds", "5 minutes"]
+answer = 1
+explain = "RFC 6238 recommends a 30 second step."
+
+[[question]]
+track = "re"
+gate = "D"
+prompt = "On Linux x86-64 (System V ABI), which register holds a function's first integer argument?"
+options = ["rcx", "rax", "rsi", "rdi"]
+answer = 4
+explain = "System V passes integers in rdi, rsi, rdx, rcx, r8, r9."
+
+[[question]]
+track = "re"
+gate = "D"
+prompt = "On Windows x64, which register holds a function's first integer argument?"
+options = ["rdi", "rcx", "rdx", "r8"]
+answer = 2
+explain = "The Microsoft x64 convention passes integers in rcx, rdx, r8, r9."
+
+[[question]]
+track = "pwn"
+gate = "D"
+prompt = "Which mitigation marks the stack as non executable?"
+options = ["Stack canary", "Full RELRO", "NX (DEP)", "PIE"]
+answer = 3
+explain = "NX marks data pages non executable; canaries detect overwrites; RELRO protects the GOT."
+
+[[question]]
+track = "pwn"
+gate = "D"
+prompt = "Which compiler warning flags a call like `printf(user_input)` with a non literal format string?"
+options = ["-Wformat-security", "-Wshadow", "-Wconversion", "-Wunused"]
+answer = 1
+explain = "-Wformat-security warns about format strings that are not literals."
+
+[[question]]
+track = "detect"
+gate = "D"
+prompt = "Which Sysmon event ID records process creation?"
+options = ["3", "11", "1", "22"]
+answer = 3
+explain = "Event 1 is process creation; 3 is network, 11 file create, 22 DNS."
+
+[[question]]
+track = "detect"
+gate = "D"
+prompt = "Which Windows event ID holds PowerShell script block logging content?"
+options = ["4624", "4104", "7045", "1102"]
+answer = 2
+explain = "Script block logging writes event 4104 in the PowerShell Operational log."
+
+[[question]]
+track = "dfir"
+gate = "D"
+prompt = "Which of these is the most volatile and should be collected first?"
+options = ["A disk image", "Archived backups", "Logs on a remote server", "Memory contents"]
+answer = 4
+explain = "RAM is lost at power off; disks and backups persist."
+
+[[question]]
+track = "dfir"
+gate = "D"
+prompt = "Which Volatility 3 plugin shows processes as a tree with their parents?"
+options = ["windows.pstree", "windows.netscan", "windows.filescan", "windows.svcscan"]
+answer = 1
+explain = "pstree shows parent child relationships; pslist is flat."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "What does AWS IMDSv2 require that IMDSv1 does not?"
+options = ["TLS", "A session token obtained with a PUT request", "An IAM user access key", "A VPC endpoint"]
+answer = 2
+explain = "The PUT for a token blocks most simple SSRF requests."
+
+[[question]]
+track = "cloud"
+gate = "D"
+prompt = "A principal has Allow s3:* and an explicit Deny s3:DeleteObject. Can it delete objects?"
+options = ["Yes, the allow is broader", "Only with MFA", "Only in the same region", "No, an explicit deny always wins"]
+answer = 4
+explain = "In IAM evaluation an explicit deny overrides any allow."
+
+[[question]]
+track = "grc"
+gate = "D"
+prompt = "In STRIDE, an attacker logging in as another user is which threat?"
+options = ["Tampering", "Spoofing", "Repudiation", "Elevation of privilege"]
+answer = 2
+explain = "Spoofing is pretending to be someone else."
+
+[[question]]
+track = "grc"
+gate = "D"
+prompt = "What does an RPO describe?"
+options = ["The maximum time to restore service", "The cost of a recovery", "The maximum acceptable data loss, measured in time", "How often recovery is tested"]
+answer = 3
+explain = "RPO is acceptable data loss; RTO is acceptable downtime."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "Which three pins do you usually connect between a device's UART header and a USB serial adapter?"
+options = ["VCC, GND, CLK", "MOSI, MISO, SCK", "SDA, SCL, GND", "GND, TX, RX"]
+answer = 4
+explain = "Shared ground plus crossed TX and RX; leave VCC unconnected if the device is powered."
+
+[[question]]
+track = "hw"
+gate = "D"
+prompt = "One UART bit measures 8.68 microseconds on a logic analyzer. What is the baud rate?"
+options = ["9600", "38400", "115200", "57600"]
+answer = 3
+explain = "1 / 8.68 microseconds is about 115200 bits per second."
