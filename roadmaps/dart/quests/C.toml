@@ -1,11 +1,1451 @@
-# C-Rank: TODO theme
+# C-Rank: Futures and Gates
 # Level of this rank: Real structure and real tooling. Quests, some dungeons.
 # List quests in the recommended order. Keep the boss block last.
 
 [[quest]]
-id = "c-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "const-evaluation"
+title = "Constant Evaluation"
+track = "core"
+kind = "drill"
+brief = "Find which expressions are allowed in a `const` context (arithmetic, string interpolation of constants, `const` collections, ternaries) and which are not, and show canonicalization of `const` maps across libraries."
+skills = ["const", "canonicalization"]
+
+[[quest]]
+id = "late-final-patterns"
+title = "late Done Right"
+track = "core"
+kind = "drill"
+brief = "Review five uses of `late` in earlier quests, replace each one that hides a real nullability with a better design, and keep only those that are safe by construction."
+skills = ["late", "design"]
+
+[[quest]]
+id = "wildcard-variables"
+title = "Wildcards"
+track = "core"
+kind = "drill"
+brief = "Use `_` as a non binding wildcard in parameters, local variables and patterns, and show that two parameters can both be named `_` while reading `_` is an error."
+skills = ["wildcard variables", "patterns"]
+
+[[quest]]
+id = "dot-shorthands"
+title = "Dot Shorthands"
+track = "core"
+kind = "drill"
+brief = "Rewrite enum cases, static constants and named constructors in switch cases and arguments with dot shorthand syntax (`.red`, `.new()`) where the context type allows it, and find a case where it does not."
+skills = ["dot shorthands", "context type"]
+
+[[quest]]
+id = "digit-separators-literals"
+title = "Literal Details"
+track = "core"
+kind = "drill"
+brief = "Write numeric literals with digit separators, hex, exponents, and the int limits on native and on the web, and print what happens to `2^53 + 1` on each platform."
+skills = ["literals", "platform differences"]
+
+[[quest]]
+id = "identical-hash-perf"
+title = "Equality Contracts"
+track = "core"
+kind = "drill"
+brief = "Break the `==` and `hashCode` contract on purpose in three ways and show the bug each one causes in a `HashSet`, then fix them with `Object.hash`."
+skills = ["equality", "Object.hash"]
+
+[[quest]]
+id = "collection-package"
+title = "package:collection"
+track = "core"
+kind = "drill"
+brief = "Replace hand written helpers from earlier quests with `groupBy`, `ListEquality`, `DeepCollectionEquality`, `PriorityQueue`, `CanonicalizedMap` and the iterable extensions."
+skills = ["package:collection"]
+
+[[quest]]
+id = "typed-data"
+title = "typed_data"
+track = "core"
+kind = "quest"
+brief = "Parse a BMP header from bytes with `ByteData` and `Endian.little`, and invert the image pixels in a `Uint8List` view without copying."
+skills = ["ByteData", "Uint8List", "endianness"]
+
+[[quest]]
+id = "convert-codecs"
+title = "Codecs"
+track = "core"
+kind = "quest"
+brief = "Chain `utf8`, `base64`, `json` and `gzip` codecs with `fuse`, and write your own `Codec` for run length encoding with encoder and decoder."
+skills = ["Codec", "dart:convert"]
+
+[[quest]]
+id = "weak-references"
+title = "Expando and WeakReference"
+track = "core"
+kind = "drill"
+brief = "Attach metadata to objects you do not own with `Expando`, hold a cache with `WeakReference`, and observe a `Finalizer` callback after dropping references."
+skills = ["Expando", "WeakReference", "Finalizer"]
+
+[[quest]]
+id = "intl-formatting"
+title = "Numbers, Dates, Plurals"
+track = "core"
+kind = "drill"
+brief = "Format currency, dates and plurals for three locales with `package:intl`, including a right to left one, and parse a localized number back."
+skills = ["intl", "formatting"]
+
+[[quest]]
+id = "money-ledger-lib"
+title = "Ledger Library"
+track = "core"
+kind = "quest"
+brief = "A double entry bookkeeping library: accounts, transactions that must balance, decimal money without floating point error, reports per period, and a test suite with property style checks."
+skills = ["library design", "decimal arithmetic"]
+
+[[quest]]
+id = "sealed-state-machine"
+title = "State Machines with sealed"
+track = "types"
+kind = "quest"
+brief = "Model a vending machine as sealed states and sealed events, where `transition(state, event)` is one exhaustive switch over a record of both. Test every legal and illegal transition."
+skills = ["sealed", "record patterns"]
+
+[[quest]]
+id = "extension-types-ids"
+title = "Extension Types"
+track = "types"
+kind = "drill"
+brief = "Wrap `int` ids in zero cost extension types `UserId` and `OrderId` so mixing them is a compile error, and show that the wrapper disappears at runtime."
+skills = ["extension types", "zero cost"]
+
+[[quest]]
+id = "extension-types-json"
+title = "Typed JSON Views"
+track = "types"
+kind = "quest"
+brief = "Wrap a decoded JSON `Map<String, Object?>` in an extension type with typed getters, so you read fields with types but never copy the map."
+skills = ["extension types", "JSON"]
+
+[[quest]]
+id = "generic-variance-design"
+title = "Variance by Design"
+track = "types"
+kind = "drill"
+brief = "Design `Source<T>` and `Sink<T>` interfaces, mark parameters `covariant` where needed, and show where Dart's covariant generics accept a program that fails at runtime."
+skills = ["variance", "covariant"]
+
+[[quest]]
+id = "f-bounded-generics"
+title = "F-Bounded Generics"
+track = "types"
+kind = "drill"
+brief = "Write a fluent builder hierarchy with `T extends Builder<T>` so subclass methods return the subclass type, and explain the pattern in a doc comment."
+skills = ["F-bounded", "builders"]
+
+[[quest]]
+id = "pattern-guard-logic"
+title = "Guards and Logical Patterns"
+track = "types"
+kind = "quest"
+brief = "Write a poker hand classifier using list patterns, `&&` and `||` patterns, `when` guards and null check patterns, with an exhaustive result type."
+skills = ["patterns", "guards"]
+
+[[quest]]
+id = "callable-classes"
+title = "Callable Objects"
+track = "types"
+kind = "drill"
+brief = "Write validator classes with a `call` method, compose them into a pipeline, and pass instances where a function type is expected."
+skills = ["call", "function types"]
+
+[[quest]]
+id = "interfaces-vs-mixins"
+title = "Interface, Mixin, Base"
+track = "types"
+kind = "drill"
+brief = "Redesign a plugin API so that third parties can implement one type, mix in another and only extend a third, using `interface`, `mixin` and `base` modifiers. Document why."
+skills = ["class modifiers", "API design"]
+
+[[quest]]
+id = "type-erasure-reified"
+title = "Reified Generics"
+track = "types"
+kind = "drill"
+brief = "Show that `List<int>` knows its type argument at runtime, use `T` in an `is` check inside a generic function, and write a type safe heterogeneous container keyed by `Type`."
+skills = ["reified generics", "runtime types"]
+
+[[quest]]
+id = "enum-interfaces"
+title = "Enums with Interfaces"
+track = "types"
+kind = "drill"
+brief = "Make an enhanced enum implement `Comparable` and a custom interface, and mix a mixin into it. Use it as a map key and in sorted output."
+skills = ["enhanced enums", "mixins"]
+
+[[quest]]
+id = "expression-tree"
+title = "Expression Trees"
+track = "types"
+kind = "quest"
+brief = "Model arithmetic expressions as a sealed class hierarchy with `evaluate`, `simplify` and pretty printing as switches, plus derivatives for polynomials."
+skills = ["sealed", "symbolic computation"]
+
+[[quest]]
+id = "visitor-vs-switch"
+title = "Visitor or Switch"
+track = "types"
+kind = "quest"
+brief = "Implement the same two operations over a shape hierarchy with the visitor pattern and with sealed switches, and add a new shape and a new operation to each. Note what changed."
+skills = ["visitor", "expression problem"]
+
+[[quest]]
+id = "typed-event-system"
+title = "Typed Event System"
+track = "types"
+kind = "quest"
+brief = "An event bus where subscribers register by event type with `on<T>()`, events are sealed families, and handlers are type safe without casts in user code."
+skills = ["generics", "runtime types"]
+
+[[quest]]
+id = "immutable-collections-design"
+title = "Persistent Lists"
+track = "types"
+kind = "quest"
+brief = "A persistent immutable list with structural sharing, `add` and `removeAt` returning new lists, value equality and an `Iterable` interface. Compare with copying lists."
+skills = ["persistent data", "immutability"]
+
+[[quest]]
+id = "units-of-measure"
+title = "Units of Measure"
+track = "types"
+kind = "dungeon"
+brief = "A units library where length, time, mass and their products are distinct types built from extension types and generics, conversions are explicit, and adding meters to seconds does not compile."
+skills = ["type design", "extension types"]
+
+[[quest]]
+id = "trie-autocomplete"
+title = "Trie"
+track = "dsa"
+kind = "quest"
+brief = "Build a trie from a word list, offer autocomplete with ranked suggestions by frequency, and compare memory and speed with a sorted list and binary search."
+skills = ["trie", "autocomplete"]
+
+[[quest]]
+id = "dijkstra"
+title = "Dijkstra"
+track = "dsa"
+kind = "quest"
+brief = "Find shortest routes in a weighted city graph loaded from CSV with Dijkstra on a priority queue, printing the path and total distance."
+skills = ["Dijkstra", "priority queue"]
+
+[[quest]]
+id = "a-star-grid"
+title = "A* on a Grid"
+track = "dsa"
+kind = "drill"
+brief = "Add A* with a Manhattan heuristic to your maze solver, and count expanded nodes compared to BFS on the same mazes."
+skills = ["A*", "heuristics"]
+
+[[quest]]
+id = "topological-sort"
+title = "Topological Sort"
+track = "dsa"
+kind = "drill"
+brief = "Order package builds from a dependency graph with Kahn's algorithm, and report a cycle with the packages involved."
+skills = ["topological sort", "cycles"]
+
+[[quest]]
+id = "union-find"
+title = "Union Find"
+track = "dsa"
+kind = "quest"
+brief = "Implement disjoint sets with path compression and union by rank, and use them to count islands and to build a Kruskal minimum spanning tree."
+skills = ["union find", "MST"]
+
+[[quest]]
+id = "avl-tree"
+title = "Balanced Tree"
+track = "dsa"
+kind = "quest"
+brief = "Implement an AVL or red black tree as a `SortedMap` like class with range queries, and test that it stays balanced under random inserts and deletes."
+skills = ["balanced trees", "rotations"]
+
+[[quest]]
+id = "dp-classics"
+title = "Dynamic Programming Classics"
+track = "dsa"
+kind = "quest"
+brief = "Solve knapsack, longest common subsequence and edit distance bottom up, and print the reconstructed solution, not only its value."
+skills = ["dynamic programming"]
+
+[[quest]]
+id = "diff-tool"
+title = "A Diff Tool"
+track = "dsa"
+kind = "quest"
+brief = "Compare two text files line by line with an LCS or Myers diff and print a unified diff with context lines that `patch` accepts."
+skills = ["diff", "LCS"]
+
+[[quest]]
+id = "bit-manipulation"
+title = "Bits"
+track = "dsa"
+kind = "drill"
+brief = "Implement a bitset on `Uint32List`, popcount, and subset enumeration with bit masks, and note how bitwise operators differ when compiled to JavaScript."
+skills = ["bitwise", "bitsets"]
+
+[[quest]]
+id = "string-search-kmp"
+title = "String Search"
+track = "dsa"
+kind = "drill"
+brief = "Implement KMP and Rabin Karp, test them against `indexOf` on random strings, and benchmark on a large text."
+skills = ["KMP", "rolling hash"]
+
+[[quest]]
+id = "recursive-descent-json"
+title = "A JSON Parser"
+track = "dsa"
+kind = "quest"
+brief = "Write a recursive descent JSON parser with line and column error messages, and pass a conformance test set of valid and invalid documents."
+skills = ["parsing", "recursive descent"]
+
+[[quest]]
+id = "tokenizer-lexer"
+title = "A Lexer"
+track = "dsa"
+kind = "drill"
+brief = "Write a lexer for a small expression language with numbers, identifiers, strings, operators and comments, producing tokens with positions."
+skills = ["lexing", "tokens"]
+
+[[quest]]
+id = "calc-interpreter"
+title = "Calculator Language"
+track = "dsa"
+kind = "quest"
+brief = "Grow the lexer into a Pratt parser and tree walking interpreter with variables, functions and a REPL, with tests for precedence and errors."
+skills = ["Pratt parsing", "interpreters"]
+
+[[quest]]
+id = "sudoku-solver"
+title = "Sudoku Solver"
+track = "dsa"
+kind = "quest"
+brief = "Solve sudoku with backtracking and constraint propagation, count search nodes, and solve a hard puzzle in under a second."
+skills = ["backtracking", "constraints"]
+
+[[quest]]
+id = "bloom-filter"
+title = "Bloom Filter"
+track = "dsa"
+kind = "quest"
+brief = "Implement a Bloom filter with tunable size and hash count, measure its false positive rate against the formula, and use it to skip disk lookups."
+skills = ["Bloom filter", "probability"]
+
+[[quest]]
+id = "huffman-coding"
+title = "Huffman Coding"
+track = "dsa"
+kind = "quest"
+brief = "Compress and decompress files with Huffman coding, writing the tree and bits to a binary format, and report the compression ratio on several inputs."
+skills = ["Huffman", "bit IO"]
+
+[[quest]]
+id = "algorithms-visualizer"
+title = "Algorithm Visualizer"
+track = "dsa"
+kind = "dungeon"
+brief = "A Flutter app that animates sorting, pathfinding and tree algorithms step by step from generator functions, with speed control and pause."
+skills = ["generators", "visualization"]
+
+[[quest]]
+id = "zones-basics"
+title = "Zones"
+track = "async"
+kind = "drill"
+brief = "Run code in a zone with `runZonedGuarded` that catches uncaught async errors, and use zone values to carry a request id into nested async calls."
+skills = ["zones", "error zones"]
+
+[[quest]]
+id = "stream-transformer-custom"
+title = "Custom StreamTransformer"
+track = "async"
+kind = "quest"
+brief = "Write `StreamTransformer`s for throttle, buffer by count and distinct until changed with `StreamTransformer.fromHandlers` and with `bind`, and test them."
+skills = ["StreamTransformer"]
+
+[[quest]]
+id = "stream-pause-backpressure"
+title = "Pause and Backpressure"
+track = "async"
+kind = "drill"
+brief = "Show what happens when a slow listener consumes a fast `StreamController`, then honor `onPause` and `onResume` to stop producing while paused."
+skills = ["backpressure", "pause"]
+
+[[quest]]
+id = "async-package"
+title = "package:async"
+track = "async"
+kind = "drill"
+brief = "Use `StreamGroup`, `StreamQueue`, `CancelableOperation`, `AsyncMemoizer` and `Result` from `package:async` to clean up code from earlier quests."
+skills = ["package:async"]
+
+[[quest]]
+id = "isolate-ports"
+title = "SendPort and ReceivePort"
+track = "async"
+kind = "quest"
+brief = "Spawn a long lived worker isolate with `Isolate.spawn`, set up two way communication with ports, and shut it down cleanly."
+skills = ["isolates", "ports"]
+
+[[quest]]
+id = "isolate-pool"
+title = "Isolate Pool"
+track = "async"
+kind = "quest"
+brief = "A pool of N worker isolates that accepts jobs, balances them, returns results as futures, propagates errors, and closes all workers on shutdown."
+skills = ["isolate pool", "load balancing"]
+
+[[quest]]
+id = "isolate-transfer"
+title = "What Crosses a Port"
+track = "async"
+kind = "drill"
+brief = "Send closures, records, typed data and a `TransferableTypedData` between isolates, measure the copy cost of a large list, and find what cannot be sent."
+skills = ["isolate messages", "TransferableTypedData"]
+
+[[quest]]
+id = "cancellation-token"
+title = "Cancellation"
+track = "async"
+kind = "quest"
+brief = "Design a cancellation token that stops a chain of async steps and an HTTP request, and show why a `Future` itself cannot be cancelled."
+skills = ["cancellation"]
+
+[[quest]]
+id = "async-mutex"
+title = "Async Locks"
+track = "async"
+kind = "quest"
+brief = "Show a race between two async functions updating a file on disk, then fix it with an async mutex you write, and test the fix."
+skills = ["async races", "mutex"]
+
+[[quest]]
+id = "rx-style-operators"
+title = "Rx Style Operators"
+track = "async"
+kind = "quest"
+brief = "Implement `switchMap`, `combineLatest`, `merge` and `scan` as stream extensions, test them with `fake_async`, and compare with `package:rxdart`."
+skills = ["stream operators", "reactive"]
+
+[[quest]]
+id = "event-loop-starvation"
+title = "Starving the Loop"
+track = "async"
+kind = "drill"
+brief = "Write a microtask loop that starves timers and IO, observe it, and fix it by yielding with `Future.delayed(Duration.zero)` or by moving work off isolate."
+skills = ["event loop", "starvation"]
+
+[[quest]]
+id = "crawler-concurrent"
+title = "Web Crawler"
+track = "async"
+kind = "quest"
+brief = "A polite crawler of your own local site: bounded concurrency, per host rate limits, `robots.txt`, deduplication, depth limit and a sitemap output."
+skills = ["concurrency", "rate limiting"]
+
+[[quest]]
+id = "async-generators-pipeline"
+title = "Async Pipeline"
+track = "async"
+kind = "quest"
+brief = "Process a folder of images through read, resize in isolates, and write stages connected by streams, with a bounded queue between stages and progress output."
+skills = ["pipelines", "isolates"]
+
+[[quest]]
+id = "stream-sink-design"
+title = "Sinks and EventSinks"
+track = "async"
+kind = "drill"
+brief = "Write a `StreamConsumer` that batches writes to a file, and a chunked conversion sink for a custom codec that works with `startChunkedConversion`."
+skills = ["sinks", "chunked conversion"]
+
+[[quest]]
+id = "job-scheduler"
+title = "Job Scheduler"
+track = "async"
+kind = "dungeon"
+brief = "A cron like scheduler library: parse cron expressions, schedule jobs with timers, persist runs, retry failures with backoff, and expose a status stream. Fully tested with fake time."
+skills = ["scheduling", "timers", "fake time"]
+
+[[quest]]
+id = "pub-workspaces"
+title = "Pub Workspaces"
+track = "tooling"
+kind = "quest"
+brief = "Turn a repo with three packages into a pub workspace with a root `pubspec.yaml`, one shared resolution, and `dart analyze` and `dart test` run from the root."
+skills = ["pub workspaces", "monorepo"]
+
+[[quest]]
+id = "melos-or-scripts"
+title = "Monorepo Scripts"
+track = "tooling"
+kind = "drill"
+brief = "Add tasks that run format, analyze and test in every package of the workspace, with filtering by changed packages, using a script or `melos`."
+skills = ["monorepo", "automation"]
+
+[[quest]]
+id = "publish-package"
+title = "Publish to pub.dev"
+track = "tooling"
+kind = "quest"
+brief = "Publish a small, genuinely useful package with a verified publisher or your account, full docs, an example, and automated publishing from CI on tags."
+skills = ["publishing", "automated publishing"]
+
+[[quest]]
+id = "api-versioning-semver"
+title = "Breaking Changes"
+track = "tooling"
+kind = "drill"
+brief = "List which changes to a published Dart API are breaking (adding a method to an interface, a required parameter, a class modifier), and release a major version with a migration guide."
+skills = ["semver", "API evolution"]
+
+[[quest]]
+id = "deprecation-flow"
+title = "Deprecating an API"
+track = "tooling"
+kind = "quest"
+brief = "Deprecate a function with `@Deprecated`, add a `dart fix` data file that rewrites callers to the new API, and test the fix with `dart fix --apply`."
+skills = ["@Deprecated", "data driven fixes"]
+
+[[quest]]
+id = "devtools-memory"
+title = "Finding a Leak"
+track = "tooling"
+kind = "drill"
+brief = "Write a program that leaks listeners into a global list, find the leak with DevTools memory snapshots and diffing, and fix it."
+skills = ["DevTools", "memory leaks"]
+
+[[quest]]
+id = "flutter-flavors"
+title = "Flavors and Defines"
+track = "tooling"
+kind = "drill"
+brief = "Configure dev and prod builds with `--dart-define-from-file`, read values with `String.fromEnvironment`, and show different app names and API URLs per flavor."
+skills = ["dart-define", "flavors"]
+
+[[quest]]
+id = "conditional-imports"
+title = "Conditional Imports"
+track = "tooling"
+kind = "quest"
+brief = "Write a package with one API and separate implementations for `dart:io` and the web using conditional imports on `dart.library.io` and `dart.library.js_interop`."
+skills = ["conditional imports", "platforms"]
+
+[[quest]]
+id = "dartdoc-site"
+title = "A Documentation Site"
+track = "tooling"
+kind = "drill"
+brief = "Write library level docs, categories and runnable examples for your published package, and fix every warning from `dart doc`."
+skills = ["dartdoc", "documentation"]
+
+[[quest]]
+id = "dependency-audit"
+title = "Dependency Audit"
+track = "tooling"
+kind = "drill"
+brief = "Audit an app's dependency tree with `dart pub deps`, remove one heavy transitive dependency, check licenses, and set up automated update pull requests."
+skills = ["dependencies", "licenses"]
+
+[[quest]]
+id = "dart-mcp-tooling"
+title = "Agents and the Dart MCP Server"
+track = "tooling"
+kind = "drill"
+brief = "Connect a coding assistant to the Dart and Flutter MCP server, let it run analysis and tests on a project, and list which tasks it did well and which you had to fix."
+skills = ["MCP", "AI tooling"]
+
+[[quest]]
+id = "starter-template"
+title = "Your Project Template"
+track = "tooling"
+kind = "quest"
+brief = "A template repository for new Dart packages: strict analysis options, CI with coverage, release automation, issue templates and a contributing guide."
+skills = ["templates", "CI"]
+
+[[quest]]
+id = "golden-tests"
+title = "Golden Tests"
+track = "testing"
+kind = "quest"
+brief = "Write golden tests for three widgets in light and dark themes, update them on purpose, and make them stable across machines by loading real fonts."
+skills = ["golden tests", "matchesGoldenFile"]
+
+[[quest]]
+id = "integration-test"
+title = "Integration Tests"
+track = "testing"
+kind = "quest"
+brief = "Write an `integration_test` that signs in, creates a note and finds it in search on a real device or desktop target, and run it in CI on Linux."
+skills = ["integration_test"]
+
+[[quest]]
+id = "widget-test-async"
+title = "Async Widget Tests"
+track = "testing"
+kind = "drill"
+brief = "Test a screen that loads data with a fake repository: assert the spinner, then `pumpAndSettle`, then the list, then the error state. Avoid real timers."
+skills = ["widget tests", "pumpAndSettle"]
+
+[[quest]]
+id = "property-based-tests"
+title = "Property Based Tests"
+track = "testing"
+kind = "quest"
+brief = "Write a tiny property testing helper with random generators and shrinking, and use it to find a bug in your persistent list or JSON parser."
+skills = ["property testing", "shrinking"]
+
+[[quest]]
+id = "http-mock-client"
+title = "MockClient"
+track = "testing"
+kind = "drill"
+brief = "Test an API client with `MockClient` from `package:http/testing.dart`, covering success, 404, malformed JSON and timeout."
+skills = ["MockClient", "HTTP tests"]
+
+[[quest]]
+id = "shelf-handler-tests"
+title = "Testing a Server"
+track = "testing"
+kind = "drill"
+brief = "Test your shelf API both by calling the handler in memory and by starting it on a random port, and compare speed and coverage."
+skills = ["server tests"]
+
+[[quest]]
+id = "coverage-gates"
+title = "Coverage Gates"
+track = "testing"
+kind = "quest"
+brief = "Merge coverage from unit and widget tests, exclude generated code, publish an HTML report from CI, and fail the build below a threshold."
+skills = ["coverage", "CI"]
+
+[[quest]]
+id = "benchmark-harness"
+title = "Benchmarks"
+track = "testing"
+kind = "drill"
+brief = "Benchmark two JSON parsers with `benchmark_harness`, run in AOT and JIT, and report means with variance instead of single numbers."
+skills = ["benchmarking", "AOT vs JIT"]
+
+[[quest]]
+id = "test-flakiness"
+title = "Flaky Test Hunt"
+track = "testing"
+kind = "quest"
+brief = "Write five tests that are flaky for different reasons (time, order, shared state, real network, async leaks), make each fail reliably with a seed or loop, then fix them."
+skills = ["flakiness", "test isolation"]
+
+[[quest]]
+id = "contract-tests"
+title = "Contract Tests"
+track = "testing"
+kind = "drill"
+brief = "Write one shared test suite that both the in memory and the SQLite note repository must pass, so fakes never drift from the real thing."
+skills = ["contract tests", "fakes"]
+
+[[quest]]
+id = "accessibility-tests"
+title = "Accessibility Checks"
+track = "testing"
+kind = "drill"
+brief = "Add `meetsGuideline` checks for tap target size, contrast and labels to your widget tests, and fix what they find in the notes app."
+skills = ["accessibility", "guidelines"]
+
+[[quest]]
+id = "mutation-testing"
+title = "Mutation Testing"
+track = "testing"
+kind = "quest"
+brief = "Write a small mutation tool that flips operators and constants in a library file, runs the tests on each mutant, and reports survivors. Kill the survivors."
+skills = ["mutation testing", "test quality"]
+
+[[quest]]
+id = "tui-framework-mini"
+title = "Terminal UI"
+track = "cli"
+kind = "quest"
+brief = "A terminal UI with raw mode stdin (`echoMode` and `lineMode` off), arrow key navigation, a scrolling list, and a redraw that only writes changed lines."
+skills = ["raw mode", "TUI"]
+
+[[quest]]
+id = "grep-clone"
+title = "A grep"
+track = "cli"
+kind = "quest"
+brief = "A recursive grep with regex, ignore files, binary detection, colored matches, context lines and parallel search across isolates, faster than a naive version."
+skills = ["search", "isolates"]
+
+[[quest]]
+id = "archive-zip"
+title = "Archives"
+track = "cli"
+kind = "quest"
+brief = "Create and extract zip and tar.gz archives with `package:archive`, preserving paths and permissions, and refuse entries that escape the target folder."
+skills = ["archives", "zip slip"]
+
+[[quest]]
+id = "cli-completion"
+title = "Shell Completion"
+track = "cli"
+kind = "drill"
+brief = "Generate bash and zsh completion scripts for your `CommandRunner` tool, including option values and subcommands."
+skills = ["completion", "shells"]
+
+[[quest]]
+id = "cross-compile-exe"
+title = "Releasing Binaries"
+track = "cli"
+kind = "quest"
+brief = "Build native executables for Linux, macOS and Windows in CI (cross compiling for Linux where the SDK supports it), attach them to a release, and print the version with `--version`."
+skills = ["release", "dart compile exe"]
+
+[[quest]]
+id = "stdin-pipes"
+title = "Pipes and Filters"
+track = "cli"
+kind = "drill"
+brief = "Make a tool that reads from stdin when no files are given, writes to stdout, handles a broken pipe quietly, and composes with `sort` and `head`."
+skills = ["pipes", "Unix filters"]
+
+[[quest]]
+id = "file-sync-tool"
+title = "Folder Sync"
+track = "cli"
+kind = "quest"
+brief = "A one way folder sync that compares size, mtime and hashes, copies only changes, deletes extras on request, and has a dry run mode with a summary."
+skills = ["file IO", "hashing", "crypto package"]
+
+[[quest]]
+id = "process-pipeline"
+title = "Process Pipelines"
+track = "cli"
+kind = "drill"
+brief = "Connect two processes stdout to stdin from Dart, like `cat file | sort`, and handle either side failing."
+skills = ["Process", "pipes"]
+
+[[quest]]
+id = "logging-package"
+title = "Structured Logging"
+track = "cli"
+kind = "drill"
+brief = "Use `package:logging` with hierarchical loggers, levels set by flags, and a JSON lines output mode for machines next to a pretty mode for humans."
+skills = ["logging", "JSON lines"]
+
+[[quest]]
+id = "markdown-site-gen"
+title = "Static Site Generator"
+track = "cli"
+kind = "dungeon"
+brief = "A static site generator: Markdown with front matter to HTML through templates, a watch mode with live reload server, tag pages, an RSS feed and incremental rebuilds."
+skills = ["templating", "file watching", "incremental builds"]
+
+[[quest]]
+id = "http-download-manager"
+title = "Download Manager"
+track = "cli"
+kind = "quest"
+brief = "Download files with resume via `Range` requests, parallel chunks, checksum verification, a progress display per file and a queue saved across runs."
+skills = ["HTTP ranges", "resume"]
+
+[[quest]]
+id = "secure-temp-files"
+title = "Safe File Handling"
+track = "cli"
+kind = "drill"
+brief = "Write files atomically by writing to a temp file and renaming, lock a file with `RandomAccessFile.lock`, and show what goes wrong without each."
+skills = ["atomic writes", "file locks"]
+
+[[quest]]
+id = "js-interop-basics"
+title = "dart:js_interop"
+track = "web"
+kind = "drill"
+brief = "Call a browser API that `package:web` does not wrap and a small JavaScript library from Dart with `@JS` external declarations and `JSPromise.toDart`."
+skills = ["js_interop", "@JS"]
+
+[[quest]]
+id = "js-interop-types"
+title = "JS Types"
+track = "web"
+kind = "drill"
+brief = "Convert between Dart and JS values with `toJS`, `toDart`, `JSArray`, `JSObject` and `jsify`, and show which conversions copy and which do not."
+skills = ["JS types", "conversions"]
+
+[[quest]]
+id = "extension-type-js-wrapper"
+title = "Wrapping a JS Library"
+track = "web"
+kind = "quest"
+brief = "Wrap a JavaScript charting library in a typed Dart API built from extension types on `JSObject`, with no `dynamic` in the public API."
+skills = ["extension types", "interop design"]
+
+[[quest]]
+id = "export-dart-to-js"
+title = "Dart Called from JS"
+track = "web"
+kind = "drill"
+brief = "Export Dart functions to JavaScript with `toJS` and a global object, call them from a plain script tag, and pass callbacks both ways."
+skills = ["exporting", "callbacks"]
+
+[[quest]]
+id = "dart-compile-wasm"
+title = "Dart to Wasm"
+track = "web"
+kind = "quest"
+brief = "Compile your web app with `dart compile wasm`, serve it with the needed headers, and compare size, startup and a benchmark with the JS build."
+skills = ["dart2wasm", "WasmGC"]
+
+[[quest]]
+id = "web-components-dart"
+title = "Custom Elements"
+track = "web"
+kind = "drill"
+brief = "Define a custom HTML element in Dart with a shadow root and attributes, and use it in plain HTML."
+skills = ["custom elements", "shadow DOM"]
+
+[[quest]]
+id = "service-worker-pwa"
+title = "Offline Web App"
+track = "web"
+kind = "quest"
+brief = "Make your Dart web app installable and offline capable with a manifest and a service worker that caches assets and API responses."
+skills = ["PWA", "service worker"]
+
+[[quest]]
+id = "jaspr-or-ssr"
+title = "Server Rendered Dart"
+track = "web"
+kind = "quest"
+brief = "Build a small site with a Dart web framework that renders HTML on the server and hydrates on the client (such as Jaspr), with a shared component and a client side counter."
+skills = ["SSR", "hydration"]
+
+[[quest]]
+id = "flutter-web-build"
+title = "Flutter on the Web"
+track = "web"
+kind = "drill"
+brief = "Build a Flutter app for the web with the JS and the Wasm renderers, compare load time and size, and fix one layout that only breaks in a browser."
+skills = ["Flutter web", "renderers"]
+
+[[quest]]
+id = "url-strategy-seo"
+title = "URLs on the Web"
+track = "web"
+kind = "drill"
+brief = "Switch a Flutter web app to path URLs, configure the server to rewrite routes to `index.html`, and make browser back and forward work with go_router."
+skills = ["URL strategy", "routing"]
+
+[[quest]]
+id = "websocket-browser"
+title = "WebSockets in the Browser"
+track = "web"
+kind = "quest"
+brief = "Open a WebSocket from a Dart web page with `package:web_socket_channel`, reconnect with backoff, and show connection state in the page."
+skills = ["WebSocket", "reconnect"]
+
+[[quest]]
+id = "web-game-loop"
+title = "Browser Game"
+track = "web"
+kind = "dungeon"
+brief = "An original arcade game on a canvas in Dart: a fixed timestep loop, sprites, keyboard and touch input, sound through Web Audio, and high scores in IndexedDB."
+skills = ["game loop", "Web Audio", "IndexedDB"]
+
+[[quest]]
+id = "web-perf-budget"
+title = "Web Size Budget"
+track = "web"
+kind = "drill"
+brief = "Inspect what makes your compiled JS large with `--dump-info` and deferred loading with `deferred as`, and cut the initial download by a third."
+skills = ["deferred loading", "code size"]
+
+[[quest]]
+id = "websocket-server"
+title = "WebSocket Server"
+track = "server"
+kind = "drill"
+brief = "Add a WebSocket endpoint to a shelf server with `shelf_web_socket` that broadcasts messages to every connected client and drops dead connections."
+skills = ["WebSocket", "broadcast"]
+
+[[quest]]
+id = "chat-server"
+title = "Chat Server"
+track = "server"
+kind = "quest"
+brief = "A multi room chat over WebSockets with nicknames, history in SQLite, typing indicators and a rate limit per client, with a CLI client to test it."
+skills = ["WebSocket", "rooms", "rate limiting"]
+
+[[quest]]
+id = "postgres-dart"
+title = "Postgres from Dart"
+track = "server"
+kind = "drill"
+brief = "Connect to Postgres in a container with `package:postgres`, run parameterized queries and a transaction, and map rows to typed models."
+skills = ["Postgres", "transactions"]
+
+[[quest]]
+id = "migrations-runner"
+title = "Migrations"
+track = "server"
+kind = "quest"
+brief = "Write a migration runner that applies numbered SQL files in a transaction, records versions in a table, and refuses to run when files change after applying."
+skills = ["migrations", "schema"]
+
+[[quest]]
+id = "password-hashing"
+title = "Passwords Done Right"
+track = "server"
+kind = "drill"
+brief = "Store user passwords with a slow salted hash (argon2 or bcrypt package), verify in constant time, and add a rehash on login when parameters change."
+skills = ["password hashing", "auth"]
+
+[[quest]]
+id = "jwt-sessions"
+title = "Sessions and Tokens"
+track = "server"
+kind = "quest"
+brief = "Add sign up, sign in and sign out to your API with short lived signed access tokens and rotating refresh tokens stored server side, and test token expiry."
+skills = ["authentication", "JWT", "refresh tokens"]
+
+[[quest]]
+id = "dart-frog-or-framework"
+title = "A Dart Backend Framework"
+track = "server"
+kind = "drill"
+brief = "Rebuild the notes API in a Dart backend framework (Dart Frog, Serverpod or another), and write one page comparing it with plain shelf."
+skills = ["frameworks", "comparison"]
+
+[[quest]]
+id = "openapi-docs"
+title = "API Documentation"
+track = "server"
+kind = "quest"
+brief = "Write an OpenAPI description for your notes API, serve it with a docs page, and generate a typed Dart client from it."
+skills = ["OpenAPI", "client generation"]
+
+[[quest]]
+id = "docker-dart-server"
+title = "Containerize a Server"
+track = "server"
+kind = "drill"
+brief = "Build a multi stage Dockerfile that compiles your server with `dart compile exe` into a minimal runtime image, and compare its size with a full SDK image."
+skills = ["Docker", "AOT"]
+
+[[quest]]
+id = "graceful-shutdown"
+title = "Graceful Shutdown"
+track = "server"
+kind = "drill"
+brief = "Stop your server on SIGTERM by refusing new connections, finishing in flight requests with a deadline, and closing the database pool."
+skills = ["shutdown", "signals"]
+
+[[quest]]
+id = "tcp-sockets"
+title = "Raw TCP"
+track = "server"
+kind = "quest"
+brief = "Write a TCP echo server and client with `ServerSocket` and `Socket`, then a line based protocol with framing that survives partial reads."
+skills = ["sockets", "framing"]
+
+[[quest]]
+id = "redis-cache-layer"
+title = "Caching Layer"
+track = "server"
+kind = "quest"
+brief = "Put a Redis cache in front of a slow Postgres query in your API, with cache aside, TTLs, invalidation on writes and a hit rate metric."
+skills = ["Redis", "caching"]
+
+[[quest]]
+id = "file-upload-server"
+title = "File Uploads"
+track = "server"
+kind = "quest"
+brief = "Accept multipart uploads with a size limit and content type checks, stream them to disk without buffering in memory, and serve them back with ranges."
+skills = ["multipart", "streaming"]
+
+[[quest]]
+id = "server-load-test"
+title = "Load Testing"
+track = "server"
+kind = "quest"
+brief = "Write a load generator in Dart with isolates, measure latency percentiles of your API, find the bottleneck, and use multiple isolates with `shared: true` on the server."
+skills = ["load testing", "percentiles", "multi isolate servers"]
+
+[[quest]]
+id = "server-security-local"
+title = "Break Your Own API"
+track = "server"
+kind = "quest"
+brief = "Attack your own local notes API: SQL injection, broken object level authorization, mass assignment and missing rate limits. Fix each and add a regression test."
+skills = ["API security", "regression tests"]
+
+[[quest]]
+id = "implicit-explicit-animation"
+title = "Explicit Animations"
+track = "flutter"
+kind = "quest"
+brief = "Drive a loading spinner, a shake and a staggered list entrance with `AnimationController`, `Tween`, `CurvedAnimation` and `AnimatedBuilder`, and dispose correctly."
+skills = ["AnimationController", "Tween"]
+
+[[quest]]
+id = "custom-painter"
+title = "CustomPainter"
+track = "flutter"
+kind = "quest"
+brief = "Draw a line chart with axes, labels and a gradient fill using `CustomPainter`, repainting only when data changes."
+skills = ["CustomPainter", "Canvas"]
+
+[[quest]]
+id = "gestures-advanced"
+title = "Drag, Pinch, Swipe"
+track = "flutter"
+kind = "quest"
+brief = "Build a photo viewer with pinch zoom and pan with `InteractiveViewer`, a swipe to dismiss gesture, and a draggable card that snaps back with a spring."
+skills = ["gestures", "physics"]
+
+[[quest]]
+id = "build-context-deep"
+title = "BuildContext"
+track = "flutter"
+kind = "drill"
+brief = "Cause and fix the classic context mistakes: `Scaffold.of` above the scaffold, using a context after an `await` without checking `mounted`, and `Theme.of` in `initState`."
+skills = ["BuildContext", "mounted"]
+
+[[quest]]
+id = "widget-lifecycle"
+title = "State Lifecycle"
+track = "flutter"
+kind = "drill"
+brief = "Log every `State` lifecycle method (`initState`, `didChangeDependencies`, `didUpdateWidget`, `deactivate`, `dispose`) and trigger each one on purpose."
+skills = ["lifecycle"]
+
+[[quest]]
+id = "rebuild-optimization"
+title = "Fewer Rebuilds"
+track = "flutter"
+kind = "drill"
+brief = "Find unnecessary rebuilds with the DevTools rebuild counts, then cut them with `const` widgets, smaller widgets and `ValueListenableBuilder`."
+skills = ["rebuilds", "const widgets"]
+
+[[quest]]
+id = "material3-components"
+title = "Material 3"
+track = "flutter"
+kind = "drill"
+brief = "Build a settings screen with Material 3 components: `NavigationBar`, `SegmentedButton`, `SearchAnchor`, `Badge` and cards, all styled from the theme."
+skills = ["Material 3", "components"]
+
+[[quest]]
+id = "cupertino-adaptive"
+title = "Adaptive Widgets"
+track = "flutter"
+kind = "drill"
+brief = "Make one screen use Cupertino style dialogs, switches and navigation on iOS and macOS, and Material elsewhere, from one widget tree."
+skills = ["Cupertino", "adaptive"]
+
+[[quest]]
+id = "focus-keyboard"
+title = "Focus and Keyboard"
+track = "flutter"
+kind = "drill"
+brief = "Make a desktop app fully keyboard driven with `Shortcuts`, `Actions`, `FocusTraversalGroup` and visible focus, and test it without a mouse."
+skills = ["focus", "shortcuts"]
+
+[[quest]]
+id = "custom-scroll-physics"
+title = "Scrolling in Depth"
+track = "flutter"
+kind = "drill"
+brief = "Build a horizontally snapping carousel with `PageView`, a `ScrollController` that hides the app bar on scroll down, and infinite loading at the end of a list."
+skills = ["scrolling", "ScrollController"]
+
+[[quest]]
+id = "drawing-app"
+title = "Drawing App"
+track = "flutter"
+kind = "quest"
+brief = "A drawing app with brushes, colors, undo and redo, zoom and pan, and export to PNG, with strokes smoothed and rendered efficiently."
+skills = ["CustomPainter", "undo", "gestures"]
+
+[[quest]]
+id = "flutter-game-loop"
+title = "A Game in Flutter"
+track = "flutter"
+kind = "quest"
+brief = "An original falling objects catch game in Flutter with a `Ticker` driven loop, sprite sheets, collision detection, sound and a pause menu."
+skills = ["Ticker", "game loop"]
+
+[[quest]]
+id = "fragment-shaders"
+title = "Fragment Shaders"
+track = "flutter"
+kind = "drill"
+brief = "Load a GLSL fragment shader with `FragmentProgram` and animate it as a background, passing time and size as uniforms."
+skills = ["shaders", "FragmentProgram"]
+
+[[quest]]
+id = "desktop-multiwindow-ui"
+title = "Desktop App"
+track = "flutter"
+kind = "quest"
+brief = "A desktop markdown editor with a resizable split view, menus, a file open dialog, recent files, and keyboard shortcuts per platform convention."
+skills = ["desktop", "menus", "file dialogs"]
+
+[[quest]]
+id = "chart-library-widget"
+title = "Chart Widgets"
+track = "flutter"
+kind = "dungeon"
+brief = "A small chart package with line, bar and pie charts as widgets, animated transitions between data sets, tooltips on hover and tap, themes, and golden tests."
+skills = ["CustomPainter", "animation", "package design"]
+
+[[quest]]
+id = "riverpod-basics"
+title = "Riverpod"
+track = "apps"
+kind = "drill"
+brief = "Rebuild the cart with Riverpod providers: a notifier provider, a derived provider for the total, and a future provider for the product list."
+skills = ["Riverpod", "providers"]
+
+[[quest]]
+id = "bloc-basics"
+title = "Bloc"
+track = "apps"
+kind = "drill"
+brief = "Rebuild the cart with `flutter_bloc`: sealed events and states, a `Bloc` with handlers, and `BlocBuilder` and `BlocListener` in the UI. Test the bloc alone."
+skills = ["Bloc", "events and states"]
+
+[[quest]]
+id = "state-mgmt-comparison"
+title = "Choosing State Management"
+track = "apps"
+kind = "quest"
+brief = "Build the same small feature with `ChangeNotifier`, Riverpod and Bloc, then write a one page comparison of boilerplate, testability and rebuild control."
+skills = ["state management", "trade offs"]
+
+[[quest]]
+id = "dependency-injection"
+title = "Dependency Injection"
+track = "apps"
+kind = "drill"
+brief = "Wire repositories, services and clients in one composition root at app start, and replace them with fakes in tests without a service locator in widgets."
+skills = ["dependency injection", "composition root"]
+
+[[quest]]
+id = "json-codegen-models"
+title = "Generated Models"
+track = "apps"
+kind = "drill"
+brief = "Generate JSON serialization for your app models with `json_serializable`, handle renamed and missing fields, and compare the result with your hand written code."
+skills = ["json_serializable", "build_runner"]
+
+[[quest]]
+id = "dio-interceptors"
+title = "HTTP Interceptors"
+track = "apps"
+kind = "quest"
+brief = "Add an HTTP client layer with interceptors for auth headers, token refresh on 401 with request replay, logging and retries."
+skills = ["interceptors", "token refresh"]
+
+[[quest]]
+id = "nested-navigation"
+title = "Nested Navigation"
+track = "apps"
+kind = "quest"
+brief = "Build a bottom navigation app where each tab keeps its own navigation stack, using `StatefulShellRoute` in go_router, with deep links into a tab."
+skills = ["nested navigation", "go_router"]
+
+[[quest]]
+id = "auth-flow-app"
+title = "Auth Flow"
+track = "apps"
+kind = "quest"
+brief = "Add sign in to an app against your own server: secure token storage, redirects for signed out users, session restore on start, and sign out that clears all state."
+skills = ["auth", "secure storage", "redirects"]
+
+[[quest]]
+id = "localization-arb"
+title = "Localization"
+track = "apps"
+kind = "quest"
+brief = "Localize an app into two languages with ARB files and `gen-l10n`, including plurals, a date format and a right to left layout check."
+skills = ["l10n", "ARB"]
+
+[[quest]]
+id = "semantics-a11y"
+title = "Accessible Apps"
+track = "apps"
+kind = "drill"
+brief = "Make the notes app usable with a screen reader: labels, `Semantics` for custom widgets, focus order and large text scale without overflow."
+skills = ["accessibility", "Semantics"]
+
+[[quest]]
+id = "push-notifications-local"
+title = "Local Notifications"
+track = "apps"
+kind = "drill"
+brief = "Schedule local notifications for reminders, open the right screen when one is tapped, and handle the permission flow on each platform."
+skills = ["notifications", "permissions"]
+
+[[quest]]
+id = "feature-first-structure"
+title = "Feature First Structure"
+track = "apps"
+kind = "drill"
+brief = "Reorganize a growing app into feature folders with data, domain and presentation layers, and enforce the import rules between them with a script or lint."
+skills = ["architecture", "layers"]
+
+[[quest]]
+id = "recipe-app"
+title = "Recipe App"
+track = "apps"
+kind = "dungeon"
+brief = "A recipe app against your own API: browse and search, favorites offline, a shopping list built from recipes, images cached, auth, localization and tests at every layer."
+skills = ["architecture", "offline", "testing"]
+
+[[quest]]
+id = "release-build-android"
+title = "Release Builds"
+track = "apps"
+kind = "drill"
+brief = "Produce signed release builds for Android and one desktop platform, with app icons, a version from pubspec, and obfuscation with split debug info kept for symbolication."
+skills = ["release", "obfuscation"]
+
+[[quest]]
+id = "ffi-hello"
+title = "dart:ffi Hello"
+track = "native"
+kind = "drill"
+brief = "Compile a tiny C library with an `add` function, open it with `DynamicLibrary.open`, look it up with `lookupFunction`, and call it from Dart."
+skills = ["dart:ffi", "DynamicLibrary"]
+
+[[quest]]
+id = "ffi-strings-memory"
+title = "Strings and Memory"
+track = "native"
+kind = "drill"
+brief = "Pass Dart strings to C as `Pointer<Utf8>` with `package:ffi`, receive a C string back, and free everything with `calloc` and an `Arena`."
+skills = ["Pointer", "allocation"]
+
+[[quest]]
+id = "ffi-structs"
+title = "Structs Across FFI"
+track = "native"
+kind = "drill"
+brief = "Mirror a C struct with a Dart `Struct` subclass, pass it by pointer and by value, and read an array of structs filled by C."
+skills = ["Struct", "arrays"]
+
+[[quest]]
+id = "ffi-callbacks"
+title = "Callbacks from C"
+track = "native"
+kind = "quest"
+brief = "Pass a Dart function to C as a callback with `Pointer.fromFunction` and with `NativeCallable.listener` for calls from another thread."
+skills = ["callbacks", "NativeCallable"]
+
+[[quest]]
+id = "ffigen-library"
+title = "ffigen"
+track = "native"
+kind = "quest"
+brief = "Generate bindings for a real C library (such as zlib or SQLite) with `ffigen`, wrap them in an idiomatic Dart API, and test it."
+skills = ["ffigen", "bindings"]
+
+[[quest]]
+id = "native-finalizer"
+title = "Native Finalizers"
+track = "native"
+kind = "drill"
+brief = "Wrap a native handle in a Dart class that frees it with a `NativeFinalizer`, and also with an explicit `close` that detaches the finalizer."
+skills = ["NativeFinalizer", "resource management"]
+
+[[quest]]
+id = "platform-channels"
+title = "Platform Channels"
+track = "native"
+kind = "quest"
+brief = "Call native code on Android or iOS from Flutter through a `MethodChannel`, return a value, and stream native events through an `EventChannel`."
+skills = ["MethodChannel", "EventChannel"]
+
+[[quest]]
+id = "pigeon-typed-channels"
+title = "Pigeon"
+track = "native"
+kind = "quest"
+brief = "Replace the method channel with typed bindings generated by `pigeon`, including an async host API and a Flutter API called from native."
+skills = ["pigeon", "typed channels"]
+
+[[quest]]
+id = "native-assets-hook"
+title = "Build Hooks"
+track = "native"
+kind = "quest"
+brief = "Bundle a C library with a Dart package through a build hook in `hook/build.dart` that compiles it, so `dart run` and `flutter run` find it with `@Native` annotations and no manual setup."
+skills = ["build hooks", "native assets", "@Native"]
+
+[[quest]]
+id = "ffi-image-filter"
+title = "Native Image Filter"
+track = "native"
+kind = "quest"
+brief = "Apply a blur to an image in C through FFI on a shared buffer without copying, compare the speed with pure Dart, and run it from a Flutter app in an isolate."
+skills = ["FFI performance", "buffers"]
+
+[[quest]]
+id = "build-runner-basics"
+title = "build_runner"
+track = "meta"
+kind = "drill"
+brief = "Run `build_runner build` and `watch` on a project with `json_serializable`, read the generated part files, and resolve a conflicting outputs error."
+skills = ["build_runner", "part files"]
+
+[[quest]]
+id = "freezed-models"
+title = "Generated Data Classes"
+track = "meta"
+kind = "drill"
+brief = "Generate immutable unions with `freezed`, then write the same class by hand with records and sealed classes, and decide which you prefer for your app."
+skills = ["freezed", "code generation"]
+
+[[quest]]
+id = "source-gen-first"
+title = "Your First Generator"
+track = "meta"
+kind = "quest"
+brief = "Write a `source_gen` generator that reads a `@ToStringable()` annotation and generates a `toString` extension for the class, with tests on generated output."
+skills = ["source_gen", "annotations"]
+
+[[quest]]
+id = "code-builder-emit"
+title = "code_builder"
+track = "meta"
+kind = "drill"
+brief = "Generate a Dart class with fields, a constructor and methods with `code_builder`, format it with `dart_style`, and write it to a file."
+skills = ["code_builder", "dart_style"]
+
+[[quest]]
+id = "analyzer-parse-file"
+title = "Parse Dart with the Analyzer"
+track = "meta"
+kind = "drill"
+brief = "Parse a Dart file with `parseString` from `package:analyzer`, walk the AST with a `RecursiveAstVisitor`, and list every class, method and its line count."
+skills = ["analyzer", "AST", "visitors"]
+
+[[quest]]
+id = "analyzer-resolved"
+title = "Resolved AST"
+track = "meta"
+kind = "quest"
+brief = "Use an `AnalysisContextCollection` to get resolved units of a project and print the static type of every variable declared with `var`."
+skills = ["element model", "static types"]
+
+[[quest]]
+id = "codemod-script"
+title = "A Codemod"
+track = "meta"
+kind = "quest"
+brief = "Write a tool that rewrites every `print` call in a project into a logger call using analyzer source ranges, keeping formatting, with a dry run diff."
+skills = ["codemods", "source edits"]
+
+[[quest]]
+id = "metrics-tool"
+title = "Code Metrics"
+track = "meta"
+kind = "quest"
+brief = "Report cyclomatic complexity, nesting depth, file length and public API size per library from the AST, and fail CI over chosen thresholds."
+skills = ["metrics", "AST analysis"]
+
+[[quest]]
+id = "route-generator"
+title = "Route Generator"
+track = "meta"
+kind = "dungeon"
+brief = "A builder that scans annotated screen widgets and generates a typed router with parameters, so navigation calls are checked at compile time. Include an example app and tests."
+skills = ["source_gen", "routing", "builders"]
+
+[[quest]]
+id = "jit-vs-aot"
+title = "JIT versus AOT"
+track = "internals"
+kind = "drill"
+brief = "Run one benchmark with `dart run` (JIT), as an AOT executable and as a kernel snapshot, and explain the startup and peak speed differences you measure."
+skills = ["JIT", "AOT", "snapshots"]
+
+[[quest]]
+id = "kernel-dill"
+title = "Meet Kernel"
+track = "internals"
+kind = "drill"
+brief = "Compile a small program to a `.dill` kernel file with `dart compile kernel`, dump it to text with the SDK's kernel dump tool, and find your functions in it."
+skills = ["kernel", "dill"]
+
+[[quest]]
+id = "vm-service-explore"
+title = "The VM Service"
+track = "internals"
+kind = "quest"
+brief = "Run a program with `--observe`, connect to the VM service with `package:vm_service`, list isolates, read a variable and pause on a breakpoint from your own script."
+skills = ["vm_service", "debugging protocol"]
+
+[[quest]]
+id = "gc-observation"
+title = "Watching the GC"
+track = "internals"
+kind = "drill"
+brief = "Allocate many short lived and some long lived objects, watch new space and old space collections in DevTools, and explain the generational hypothesis with your numbers."
+skills = ["garbage collection", "generations"]
+
+[[quest]]
+id = "object-sizes"
+title = "How Big Is an Object"
+track = "internals"
+kind = "drill"
+brief = "Estimate the memory of a `List<int>`, an `Int32List`, a `Map`, a record and a small object with the memory view, and explain boxing of doubles and integers."
+skills = ["memory layout", "boxing"]
+
+[[quest]]
+id = "tree-shaking-observe"
+title = "Tree Shaking"
+track = "internals"
+kind = "drill"
+brief = "Show that unused classes vanish from an AOT build and from dart2js output, and that reflection style code (`Type` maps, mirrors) defeats it."
+skills = ["tree shaking", "code size"]
+
+[[quest]]
+id = "hot-reload-limits"
+title = "Hot Reload Limits"
+track = "internals"
+kind = "drill"
+brief = "Find six changes that hot reload cannot apply (changing a class to an enum, initializers of globals, generic type parameters) and explain each from how reload works."
+skills = ["hot reload", "VM"]
+
+[[quest]]
+id = "bytecode-vm-lox"
+title = "A Bytecode VM"
+track = "internals"
+kind = "dungeon"
+brief = "Compile your calculator language to a compact bytecode and run it on a stack VM written in Dart, with a disassembler and a benchmark against the tree walker."
+skills = ["bytecode", "virtual machines"]
+
+[[quest]]
+id = "dart-sdk-source-tour"
+title = "Reading the SDK"
+track = "internals"
+kind = "quest"
+brief = "Check out the Dart SDK, build the VM following its docs, find where `List.add` and `Future.then` are implemented, and write a guided map of the folders."
+skills = ["SDK source", "building the VM"]
+
+[[quest]]
+id = "c-boss-hunter-network"
+title = "BOSS: Hunter Network"
+track = "server"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from C-Rank."
+brief = "A full product built from C-Rank skills: a Postgres backed Dart API with auth, WebSockets for live raid parties, and an isolate based job runner; a Flutter app on mobile, desktop and web with Riverpod or Bloc, go_router, localization and offline cache; a generated client and models from one shared package; a native image thumbnailer through FFI; golden, widget, integration and contract tests; and CI that builds, tests, and publishes containers and release binaries."
 skills = ["everything from C-Rank"]
