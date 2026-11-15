@@ -1,0 +1,1311 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+
+[[question]]
+track = "electronics"
+gate = "E"
+prompt = "An LED with a 2.0 V forward voltage runs from a 3.3 V pin at 10 mA. Which series resistor do you need?"
+options = ["130 Ohm", "330 Ohm", "13 Ohm", "1.3 kOhm"]
+answer = 1
+explain = "(3.3 V - 2.0 V) / 10 mA = 130 Ohm."
+
+[[question]]
+track = "electronics"
+gate = "E"
+prompt = "A divider has 20 kOhm on top and 10 kOhm on the bottom, fed from 5 V and unloaded. What is the output voltage?"
+options = ["About 3.33 V", "About 1.67 V", "2.5 V", "About 0.5 V"]
+answer = 2
+explain = "Vout = 5 V x 10k / (20k + 10k) = 1.67 V."
+
+[[question]]
+track = "electronics"
+gate = "D"
+prompt = "What is the cutoff frequency of an RC low pass with 10 kOhm and 100 nF?"
+options = ["About 1.59 kHz", "About 10 Hz", "About 159 Hz", "About 1 kHz"]
+answer = 3
+explain = "f = 1 / (2 pi R C) = 1 / (2 pi x 1 ms), about 159 Hz."
+
+[[question]]
+track = "electronics"
+gate = "D"
+prompt = "Why does a relay coil driven by a transistor need a diode across it?"
+options = ["To stop current flowing through the coil in the wrong direction while it is on", "To lower the coil's pull in current", "To protect the coil from ESD on the GPIO pin", "To clamp the voltage spike the coil produces when the transistor turns off"]
+answer = 4
+explain = "A collapsing inductor current produces a large reverse spike, the flyback diode gives it a safe path."
+
+[[question]]
+track = "electronics"
+gate = "C"
+prompt = "An LDO makes 3.3 V from 5 V for a 200 mA load. How much power does it dissipate?"
+options = ["About 0.34 W", "About 0.66 W", "About 1.0 W", "Almost none, LDOs are efficient"]
+answer = 1
+explain = "P = (5 V - 3.3 V) x 0.2 A = 0.34 W, all turned into heat."
+
+[[question]]
+track = "electronics"
+gate = "C"
+prompt = "An ideal buck converter makes 3.3 V from 12 V. What is its duty cycle?"
+options = ["About 73 percent", "About 50 percent", "About 3.6 percent", "About 27 percent"]
+answer = 4
+explain = "For an ideal buck, D = Vout / Vin = 3.3 / 12, about 0.275."
+
+[[question]]
+track = "electronics"
+gate = "B"
+prompt = "An op amp follower oscillates when it drives a long cable. What is the usual fix?"
+options = ["A larger capacitor directly on the op amp output", "A higher supply voltage", "A small series resistor between the op amp output and the capacitive load", "Removing the feedback connection"]
+answer = 3
+explain = "An isolation resistor decouples the load capacitance from the feedback loop and restores phase margin."
+
+[[question]]
+track = "electronics"
+gate = "B"
+prompt = "What is dead time in a half bridge gate drive for?"
+options = ["Making sure both switches are never on at the same time", "Giving the bootstrap capacitor time to discharge", "Reducing the PWM frequency to save power", "Letting the load current fall to zero each cycle"]
+answer = 1
+explain = "Both switches on at once short the supply (shoot through), dead time keeps one off before the other turns on."
+
+[[question]]
+track = "electronics"
+gate = "A"
+prompt = "What does a LISN do in a conducted emissions test?"
+options = ["Filters all noise so the device can be powered safely", "Generates the interference the device must withstand", "Measures radiated fields from the cable", "Presents a defined impedance on the power lines and couples their noise to the analyzer"]
+answer = 4
+explain = "The line impedance stabilization network makes conducted emissions measurements repeatable."
+
+[[question]]
+track = "electronics"
+gate = "A"
+prompt = "The thermal noise voltage of a resistor doubles when you..."
+options = ["Double its resistance", "Double the voltage across it", "Quadruple its resistance", "Halve its temperature in kelvin"]
+answer = 3
+explain = "Johnson noise is sqrt(4kTRB), so it scales with the square root of R."
+
+[[question]]
+track = "bare-metal"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+uint32_t x = 1u << 31;
+printf("%08lX\n", (unsigned long)x);
+'''
+options = ["80000000", "00000001", "7FFFFFFF", "40000000"]
+answer = 1
+explain = "Bit 31 set is 0x80000000."
+
+[[question]]
+track = "bare-metal"
+gate = "E"
+prompt = "Which statement clears bit 3 of reg and leaves the other bits alone?"
+options = ["reg |= (1u << 3);", "reg &= (1u << 3);", "reg &= ~(1u << 3);", "reg ^= ~(1u << 3);"]
+answer = 3
+explain = "AND with the inverted mask clears exactly that bit."
+
+[[question]]
+track = "bare-metal"
+gate = "D"
+prompt = "Why is a pointer to a peripheral register declared volatile?"
+options = ["So the variable is placed in flash", "So access becomes atomic", "So the compiler performs every read and write exactly as written", "So the register is cached for speed"]
+answer = 3
+explain = "volatile forbids the compiler from removing, merging or reordering those accesses against other volatile ones."
+
+[[question]]
+track = "bare-metal"
+gate = "D"
+prompt = "What is 0.5 in Q15 format?"
+options = ["0x4000", "0x8000", "0x7FFF", "0x0800"]
+answer = 1
+explain = "Q15 scales by 2^15, so 0.5 is 16384, which is 0x4000."
+
+[[question]]
+track = "bare-metal"
+gate = "C"
+prompt = "What does startup code do with the .data section before main?"
+options = ["Zeroes it in RAM", "Copies its initial values from flash to their RAM addresses", "Leaves it in flash and runs from there", "Copies it from RAM to flash"]
+answer = 2
+explain = ".data has a load address in flash and a run address in RAM, startup copies it. .bss is the one that gets zeroed."
+
+[[question]]
+track = "bare-metal"
+gate = "C"
+prompt = "In a linker script, what does `> RAM AT > FLASH` on an output section mean?"
+options = ["The section is copied from RAM to flash at shutdown", "The section is placed in flash and mirrored in RAM by hardware", "The linker chooses whichever region has room", "The section runs at RAM addresses but is stored in flash"]
+answer = 4
+explain = "The first region is the virtual (run) address, AT gives the load address."
+
+[[question]]
+track = "bare-metal"
+gate = "B"
+prompt = "What do the first two words of a Cortex-M application's vector table hold?"
+options = ["The reset handler and the NMI handler", "The image length and its CRC", "The initial stack pointer and the reset handler address", "The entry point and the end of flash"]
+answer = 3
+explain = "A bootloader loads MSP from word 0 and jumps to word 1."
+
+[[question]]
+track = "bare-metal"
+gate = "B"
+prompt = "What is the portable way to read a uint32_t from a byte buffer at any offset?"
+options = ["Cast the buffer to `uint32_t *` and dereference it", "Use a union of `uint8_t[4]` and `uint32_t` with an unaligned pointer", "Copy it with memcpy into a uint32_t (or assemble it from bytes)", "Declare the buffer volatile and cast it"]
+answer = 3
+explain = "The cast breaks strict aliasing and may fault on alignment, memcpy is defined and compiles to a load where safe."
+
+[[question]]
+track = "bare-metal"
+gate = "A"
+prompt = "Which code must not run from the same external flash it is executing in place from?"
+options = ["The routine that erases or programs that flash", "Any function longer than one cache line", "Functions that use floating point", "Interrupt handlers of low priority"]
+answer = 1
+explain = "While the flash is busy erasing or programming it cannot serve instruction fetches, so that code must run from RAM."
+
+[[question]]
+track = "bare-metal"
+gate = "A"
+prompt = "On an ARMv7-M MPU, a region's base address must be..."
+options = ["Aligned to 4 bytes", "Inside SRAM", "Aligned to the region's size", "The start of a flash page"]
+answer = 3
+explain = "ARMv7-M regions are power of two sized and naturally aligned (ARMv8-M relaxes this to 32 bytes)."
+
+[[question]]
+track = "toolchain"
+gate = "E"
+prompt = "Which section holds global variables that start at zero?"
+options = [".data", ".text", ".bss", ".rodata"]
+answer = 3
+explain = ".bss takes no space in the image, startup code zeroes it in RAM."
+
+[[question]]
+track = "toolchain"
+gate = "E"
+prompt = "`size` reports text 1200, data 100, bss 400. How many bytes of flash does the image need?"
+options = ["1300", "1200", "1700", "500"]
+answer = 1
+explain = "Flash holds text plus the initial values of data. bss costs only RAM."
+
+[[question]]
+track = "toolchain"
+gate = "D"
+prompt = "What does linking with `--gc-sections` after compiling with `-ffunction-sections` do?"
+options = ["Garbage collects the heap at run time", "Compresses sections to save flash", "Removes functions and data that nothing references", "Sorts sections by size"]
+answer = 3
+explain = "Each function gets its own section, so the linker can drop the unreferenced ones."
+
+[[question]]
+track = "toolchain"
+gate = "D"
+prompt = "In an Intel HEX file, what does record type 01 mean?"
+options = ["Data", "Extended linear address", "End of file", "Start linear address"]
+answer = 3
+explain = "00 is data, 01 end of file, 04 extended linear address, 05 start linear address."
+
+[[question]]
+track = "toolchain"
+gate = "C"
+prompt = "Why is the vector table wrapped in KEEP() in a linker script?"
+options = ["So it is placed at address zero", "So --gc-sections does not discard it, since no code references it", "So it is kept in RAM after boot", "So it is not stripped from the ELF symbol table"]
+answer = 2
+explain = "The hardware reads the vector table, not your code, so garbage collection would otherwise remove it."
+
+[[question]]
+track = "toolchain"
+gate = "C"
+prompt = "Under LTO, a handler referenced only from an assembly vector table vanishes. What fixes it?"
+options = ["Compiling it with -O0", "Declaring it static", "Marking the handler with `__attribute__((used))`", "Moving it into a header"]
+answer = 3
+explain = "LTO cannot see references from assembly, `used` tells it the symbol must stay."
+
+[[question]]
+track = "toolchain"
+gate = "B"
+prompt = "Which compiler flags decide which multilib variant of libc your link picks?"
+options = ["Optimization flags such as -O2 and -Os", "Warning flags such as -Wall", "The order of object files on the command line", "Architecture and ABI flags such as -mcpu, -mthumb, -mfpu and -mfloat-abi"]
+answer = 4
+explain = "GCC maps the target and float ABI flags to a multilib directory."
+
+[[question]]
+track = "toolchain"
+gate = "B"
+prompt = "With `-Wl,--wrap=malloc`, what do calls to malloc resolve to?"
+options = ["__real_malloc, which forwards to __wrap_malloc", "The original malloc, plus a trace hook", "__wrap_malloc, which can reach the original as __real_malloc", "A link error unless malloc is weak"]
+answer = 3
+explain = "The linker redirects undefined references to __wrap_ and maps __real_ to the original symbol."
+
+[[question]]
+track = "toolchain"
+gate = "A"
+prompt = "Which environment variable is the common convention for fixing timestamps in reproducible builds?"
+options = ["SOURCE_DATE_EPOCH", "BUILD_TIMESTAMP", "TZ", "REPRODUCIBLE"]
+answer = 1
+explain = "Tools that honor SOURCE_DATE_EPOCH use it instead of the current time."
+
+[[question]]
+track = "toolchain"
+gate = "A"
+prompt = "Why can a bsdiff style patch not simply be applied in place over the old image?"
+options = ["Flash cannot be written twice", "Later parts of the patch read old data that earlier writes have already overwritten", "Patches only work on compressed images", "The CRC would no longer match"]
+answer = 2
+explain = "In place patching needs an ordering or backup scheme so source regions are not destroyed before they are read."
+
+[[question]]
+track = "debug"
+gate = "E"
+prompt = "Which GDB command shows four 32 bit words in hex at address 0x20000000?"
+options = ["print 0x20000000", "info mem 0x20000000", "x/4s 0x20000000", "x/4xw 0x20000000"]
+answer = 4
+explain = "x/FMT takes count, format (x for hex) and unit size (w for word)."
+
+[[question]]
+track = "debug"
+gate = "E"
+prompt = "How fast should a logic analyzer sample to capture a 1 MHz SPI clock reliably?"
+options = ["Exactly 1 MHz", "500 kHz, thanks to Nyquist", "Sample rate does not matter for digital signals", "Several times faster, 4 MHz or more"]
+answer = 4
+explain = "You need several samples per bit period to see edges and their timing."
+
+[[question]]
+track = "debug"
+gate = "D"
+prompt = "Why use a x10 probe instead of x1 for most scope work?"
+options = ["It loads the circuit less and gives much more bandwidth", "It makes the signal ten times bigger on screen", "It removes the need for a ground connection", "It is required for measuring DC"]
+answer = 1
+explain = "A x10 probe presents about 10 MOhm and low capacitance, x1 probes are slow and load the circuit."
+
+[[question]]
+track = "debug"
+gate = "D"
+prompt = "In a Cortex-M exception frame without FPU state, at which byte offset from the stacked SP is the faulting PC?"
+options = ["20", "28", "0", "24"]
+answer = 4
+explain = "The frame is R0, R1, R2, R3, R12, LR, PC, xPSR, so PC is the seventh word."
+
+[[question]]
+track = "debug"
+gate = "C"
+prompt = "Which register holds the address of a precise bus fault when BFARVALID is set?"
+options = ["MMFAR", "VTOR", "CCR", "BFAR"]
+answer = 4
+explain = "The BusFault Address Register, flagged valid by BFARVALID in CFSR."
+
+[[question]]
+track = "debug"
+gate = "C"
+prompt = "How does RTT get log data off the target?"
+options = ["It sends data over the UART pins of the debug connector", "The probe reads a RAM control block and ring buffers through debug access while the core runs", "It uses SWO with a fixed baud rate", "It halts the core for every message"]
+answer = 2
+explain = "RTT only writes RAM on the target, the probe polls it in the background."
+
+[[question]]
+track = "debug"
+gate = "B"
+prompt = "What does ETM trace give you that ITM does not?"
+options = ["printf style messages from the firmware", "Data watchpoints", "A record of the instructions the core executed, without code changes", "Power measurements"]
+answer = 3
+explain = "ETM traces program flow, ITM only carries what software or DWT writes to it."
+
+[[question]]
+track = "debug"
+gate = "B"
+prompt = "Where should a series termination resistor sit on a fast point to point line?"
+options = ["Close to the receiver", "In the middle of the trace", "Close to the driver", "Between the line and ground"]
+answer = 3
+explain = "Source termination matches the driver to the line, so it must be at the source."
+
+[[question]]
+track = "debug"
+gate = "A"
+prompt = "What does the SCPI command `*IDN?` return?"
+options = ["The last measurement value", "The list of supported commands", "The instrument's IP address", "The instrument's identification string"]
+answer = 4
+explain = "*IDN? is the standard identification query."
+
+[[question]]
+track = "debug"
+gate = "A"
+prompt = "For RTOS aware GDB to show threads from a core dump, what must the dump contain?"
+options = ["Only the registers of the faulting task", "The flash image of the bootloader", "The kernel's task control blocks and each task's stack memory", "The UART log before the crash"]
+answer = 3
+explain = "Thread awareness walks the kernel's task lists and unwinds each saved stack."
+
+[[question]]
+track = "peripherals"
+gate = "E"
+prompt = "A 3.3 V pin outputs PWM at 25 percent duty. What does a multimeter on DC show?"
+options = ["About 2.48 V", "3.3 V", "About 1.65 V", "About 0.83 V"]
+answer = 4
+explain = "The average is duty times the high level, 0.25 x 3.3 V."
+
+[[question]]
+track = "peripherals"
+gate = "E"
+prompt = "A 12 bit ADC with a 3.3 V reference reads 2048. What is the input voltage?"
+options = ["About 1.65 V", "About 2.05 V", "About 0.8 V", "3.3 V"]
+answer = 1
+explain = "2048 is half of 4096 counts, so half the reference."
+
+[[question]]
+track = "peripherals"
+gate = "D"
+prompt = "A timer clocked at 72 MHz has a prescaler that divides by 72 and an auto reload of 999. How often does it update?"
+options = ["1 MHz", "1 kHz", "72 kHz", "100 Hz"]
+answer = 2
+explain = "72 MHz / 72 = 1 MHz, divided by 1000 counts gives 1 kHz."
+
+[[question]]
+track = "peripherals"
+gate = "D"
+prompt = "An open drain output is set high and nothing else is connected. What is on the pin?"
+options = ["A strong 3.3 V", "Nothing defined, it floats", "0 V", "A weak internal pull up always"]
+answer = 2
+explain = "Open drain can only pull low, a high level needs a pull up."
+
+[[question]]
+track = "peripherals"
+gate = "C"
+prompt = "With UART reception into a circular DMA buffer, how do you find the end of a variable length packet?"
+options = ["Wait for the DMA transfer complete interrupt", "Poll the RX not empty flag", "Use the UART idle line interrupt", "Use a larger buffer"]
+answer = 3
+explain = "The line goes idle after a frame, the idle interrupt tells you to check the DMA position."
+
+[[question]]
+track = "peripherals"
+gate = "C"
+prompt = "What are the half transfer and transfer complete interrupts of a circular DMA used for?"
+options = ["Processing one half of the buffer while the other half fills", "Detecting DMA errors", "Restarting the DMA after each block", "Switching between two peripherals"]
+answer = 1
+explain = "That is double buffering with one circular buffer."
+
+[[question]]
+track = "peripherals"
+gate = "B"
+prompt = "Two time interleaved ADCs have an offset mismatch. Where does the main spur appear?"
+options = ["At half the combined sample rate", "At the input frequency doubled", "At DC only", "At a quarter of the sample rate"]
+answer = 1
+explain = "Offset mismatch alternates every sample, which is a tone at fs/2."
+
+[[question]]
+track = "peripherals"
+gate = "B"
+prompt = "An ADC has a DNL of -1 LSB at one code. What does that mean?"
+options = ["The ADC is perfectly linear there", "That code appears twice as often", "That code never appears in the output", "The output is off by one count everywhere"]
+answer = 3
+explain = "A code width of zero is a missing code."
+
+[[question]]
+track = "peripherals"
+gate = "A"
+prompt = "How often do USB full speed start of frame packets arrive, which makes them usable for trimming an RC oscillator?"
+options = ["Every 125 us", "Every 10 ms", "Every second", "Every 1 ms"]
+answer = 4
+explain = "Full speed SOFs come every millisecond from the host's accurate clock."
+
+[[question]]
+track = "peripherals"
+gate = "A"
+prompt = "What does disciplining an oscillator to a GPS pulse per second signal correct?"
+options = ["Its long term frequency error and drift", "Its short term phase noise", "The latency of the input capture interrupt", "The supply voltage dependence of the ADC"]
+answer = 1
+explain = "PPS is very stable over seconds and longer, so it steers the average frequency."
+
+[[question]]
+track = "interrupts"
+gate = "E"
+prompt = "An ISR sets a flag that main polls in a loop. At -O2 main never sees the flag. Why?"
+options = ["Interrupts are disabled at -O2", "The flag is in flash", "The ISR is too long", "The flag is not volatile, so the compiler reads it once and loops forever"]
+answer = 4
+explain = "Without volatile the compiler assumes nothing else changes the variable inside the loop."
+
+[[question]]
+track = "interrupts"
+gate = "E"
+prompt = "One button press makes your edge interrupt fire seven times. What causes this?"
+options = ["Contact bounce", "Interrupt priority is too low", "The pull up is too strong", "The interrupt flag is cleared too early"]
+answer = 1
+explain = "Mechanical contacts make and break several times before settling."
+
+[[question]]
+track = "interrupts"
+gate = "D"
+prompt = "You forget to clear a peripheral's interrupt flag in its handler. What happens?"
+options = ["The interrupt is lost and never fires again", "The core takes a HardFault", "Nothing, the hardware clears it on exit", "The handler runs again immediately after it returns, starving the main loop"]
+answer = 4
+explain = "The pending condition is still set, so the interrupt re-enters right away."
+
+[[question]]
+track = "interrupts"
+gate = "D"
+prompt = "A 64 bit tick counter is incremented in an interrupt on a 32 bit core. What can main see without protection?"
+options = ["Always the correct value", "A torn value made of an old half and a new half", "A HardFault", "Only zero"]
+answer = 2
+explain = "The read takes two instructions, an interrupt between them changes the other half."
+
+[[question]]
+track = "interrupts"
+gate = "C"
+prompt = "On Cortex-M, what does setting BASEPRI to priority level 4 mask?"
+options = ["Interrupts with priority values 0 to 4", "Only the interrupt with priority 4", "Interrupts with priority values 4 and numerically above, leaving 0 to 3 running", "All interrupts including faults"]
+answer = 3
+explain = "BASEPRI masks equal and lower urgency (higher numbers), more urgent interrupts still run."
+
+[[question]]
+track = "interrupts"
+gate = "C"
+prompt = "STREX writes 1 to its status register. What should your code do?"
+options = ["Nothing, the store succeeded", "Disable interrupts and give up", "Trigger a fault", "Retry from the LDREX, because the exclusive access failed"]
+answer = 4
+explain = "0 means the store happened, 1 means exclusivity was lost and the sequence must be repeated."
+
+[[question]]
+track = "interrupts"
+gate = "B"
+prompt = "In a ring buffer shared between two cores, what ordering must the producer use when publishing an item?"
+options = ["Write the item, then store the head index with release ordering", "Store the head index first, then write the item", "Write both with relaxed ordering", "Disable interrupts on the consumer core"]
+answer = 1
+explain = "Release on the index and acquire on the consumer's load ensure the data is visible before the index."
+
+[[question]]
+track = "interrupts"
+gate = "B"
+prompt = "In FreeRTOS, what may an interrupt above configMAX_SYSCALL_INTERRUPT_PRIORITY call?"
+options = ["Only FromISR API functions", "No RTOS API functions at all, not even FromISR ones", "Any API function", "Only queue functions"]
+answer = 2
+explain = "Those interrupts are never masked by the kernel, so they cannot touch kernel state."
+
+[[question]]
+track = "interrupts"
+gate = "A"
+prompt = "Under the priority ceiling protocol, what is a resource's ceiling?"
+options = ["The highest priority of any task that uses the resource", "The lowest priority of any task that uses it", "The priority of the task that created it", "The maximum priority of the system"]
+answer = 1
+explain = "Locking raises the holder to that ceiling, which bounds blocking."
+
+[[question]]
+track = "interrupts"
+gate = "A"
+prompt = "A model checker finds no violation in your TLA+ model. What do you know?"
+options = ["The C code is proven correct", "The property holds for any number of tasks", "The model has no deadlocks only if it terminates", "The property holds for every behavior of the model within its bounds, not that the code is correct"]
+answer = 4
+explain = "Model checking covers the model, and only up to the sizes you chose."
+
+[[question]]
+track = "buses"
+gate = "E"
+prompt = "On a UART link, the PC adapter's TX wire connects to which pin of your board?"
+options = ["TX", "GND", "RX", "RTS"]
+answer = 3
+explain = "One side's transmit is the other side's receive."
+
+[[question]]
+track = "buses"
+gate = "E"
+prompt = "At 115200 baud with 8N1 framing, how many bytes per second can a UART carry at most?"
+options = ["14400", "115200", "11520", "12800"]
+answer = 3
+explain = "Each byte costs 10 bits on the wire: start, 8 data, stop."
+
+[[question]]
+track = "buses"
+gate = "D"
+prompt = "A sensor has the 7 bit I2C address 0x76. What is the first byte on the wire for a write?"
+options = ["0x76", "0xED", "0xEC", "0x3B"]
+answer = 3
+explain = "The address is shifted left one bit with R/W = 0 in bit 0."
+
+[[question]]
+track = "buses"
+gate = "D"
+prompt = "What does SPI mode 0 mean?"
+options = ["Clock idles high and data is sampled on the falling edge", "Clock idles low and data is sampled on the falling edge", "Clock idles low and data is sampled on the rising edge", "Chip select is active high"]
+answer = 3
+explain = "Mode 0 is CPOL = 0, CPHA = 0."
+
+[[question]]
+track = "buses"
+gate = "C"
+prompt = "A correctly terminated CAN bus is powered off. What do you measure between CANH and CANL?"
+options = ["About 120 Ohm", "About 240 Ohm", "Open circuit", "About 60 Ohm"]
+answer = 4
+explain = "Two 120 Ohm terminators in parallel."
+
+[[question]]
+track = "buses"
+gate = "C"
+prompt = "What does COBS encoding guarantee?"
+options = ["The data is protected against bit errors", "The data is compressed", "Every byte is printable ASCII", "The encoded data contains no zero bytes, so zero can mark frame boundaries"]
+answer = 4
+explain = "Consistent overhead byte stuffing removes zeros with at most one extra byte per 254."
+
+[[question]]
+track = "buses"
+gate = "B"
+prompt = "What is usually the first request a host sends to a newly attached USB device?"
+options = ["SET_CONFIGURATION", "GET_DESCRIPTOR for the device descriptor", "SET_ADDRESS", "GET_STATUS"]
+answer = 2
+explain = "The host reads the device descriptor (often just the first bytes) to learn the control endpoint size."
+
+[[question]]
+track = "buses"
+gate = "B"
+prompt = "After receiving an ISO-TP First Frame, what must the receiver send before Consecutive Frames arrive?"
+options = ["A Single Frame acknowledgment", "A Flow Control frame", "Another First Frame", "Nothing, the sender continues immediately"]
+answer = 2
+explain = "Flow control tells the sender block size and separation time."
+
+[[question]]
+track = "buses"
+gate = "A"
+prompt = "With PTP timestamps t1 (master send), t2 (slave receive), t3 (slave send) and t4 (master receive), what is the slave's offset assuming symmetric delay?"
+options = ["((t2 - t1) + (t4 - t3)) / 2", "(t4 - t1) / 2", "((t2 - t1) - (t4 - t3)) / 2", "t2 - t1"]
+answer = 3
+explain = "Subtracting the two one way measurements cancels the path delay."
+
+[[question]]
+track = "buses"
+gate = "A"
+prompt = "Which bit of a CAN FD frame switches to the faster data phase bitrate?"
+options = ["ESI", "FDF", "RTR", "BRS"]
+answer = 4
+explain = "Bit Rate Switch; FDF marks an FD frame and ESI the error state."
+
+[[question]]
+track = "cpu"
+gate = "E"
+prompt = "A little endian core stores 0x12345678 at address 0x20000000. Which byte is at 0x20000000?"
+options = ["0x12", "0x34", "0x78", "0x56"]
+answer = 3
+explain = "Little endian stores the least significant byte at the lowest address."
+
+[[question]]
+track = "cpu"
+gate = "E"
+prompt = "After a BL instruction on ARM, where is the return address?"
+options = ["SP (R13)", "PC (R15)", "R0", "LR (R14)"]
+answer = 4
+explain = "Branch with link writes the return address to the link register."
+
+[[question]]
+track = "cpu"
+gate = "D"
+prompt = "Under the AAPCS, where does the fifth integer argument of a function go?"
+options = ["In R4", "On the stack", "In R12", "In LR"]
+answer = 2
+explain = "R0 to R3 carry the first four, the rest go on the stack."
+
+[[question]]
+track = "cpu"
+gate = "D"
+prompt = "Which registers must a function preserve under the AAPCS?"
+options = ["R4 to R11 and SP", "R0 to R3", "R12 and LR only", "Only R0"]
+answer = 1
+explain = "R0 to R3 and R12 are caller saved scratch registers."
+
+[[question]]
+track = "cpu"
+gate = "C"
+prompt = "An interrupt handler sees EXC_RETURN = 0xFFFFFFFD. Where will it return?"
+options = ["To thread mode using the main stack", "To thread mode using the process stack", "To handler mode using the main stack", "To the reset handler"]
+answer = 2
+explain = "0xFFFFFFF9 is thread with MSP, 0xFFFFFFF1 handler with MSP, 0xFFFFFFFD thread with PSP."
+
+[[question]]
+track = "cpu"
+gate = "C"
+prompt = "On RISC-V, what does a set most significant bit in mcause mean?"
+options = ["The trap was an interrupt", "The trap was an illegal instruction", "The trap came from user mode", "Interrupts are disabled"]
+answer = 1
+explain = "The interrupt bit distinguishes interrupts from synchronous exceptions."
+
+[[question]]
+track = "cpu"
+gate = "B"
+prompt = "The CPU just wrote a buffer that DMA will read, on a core with a write back data cache. What must you do first?"
+options = ["Invalidate the cache lines covering the buffer", "Disable interrupts", "Clean the cache lines covering the buffer", "Nothing, DMA sees the cache"]
+answer = 3
+explain = "Cleaning writes dirty lines to memory. Invalidate is for buffers DMA writes and the CPU then reads."
+
+[[question]]
+track = "cpu"
+gate = "B"
+prompt = "What does this RV32I instruction do?"
+code = '''
+addi x0, x0, 5
+'''
+options = ["Sets x0 to 5", "Nothing, x0 always reads as zero", "Raises an illegal instruction exception", "Adds 5 to the program counter"]
+answer = 2
+explain = "Writes to x0 are discarded, so this is a no operation."
+
+[[question]]
+track = "cpu"
+gate = "A"
+prompt = "Which instruction must sit at the entry of a TrustZone-M non secure callable veneer?"
+options = ["SG", "SVC", "BXNS", "BLXNS"]
+answer = 1
+explain = "Secure Gateway marks a valid entry point from the non secure world."
+
+[[question]]
+track = "cpu"
+gate = "A"
+prompt = "At which exception level does a Cortex-A Linux kernel normally run?"
+options = ["EL0", "EL1", "EL2", "EL3"]
+answer = 2
+explain = "EL0 is user space, EL2 the hypervisor and EL3 secure monitor firmware."
+
+[[question]]
+track = "control"
+gate = "E"
+prompt = "A moving average of 8 samples sees a sudden step. After how many new samples does its output reach the new value?"
+options = ["1", "4", "It never fully gets there", "8"]
+answer = 4
+explain = "The window must fill entirely with new samples."
+
+[[question]]
+track = "control"
+gate = "E"
+prompt = "Why add hysteresis to a threshold?"
+options = ["To make the response faster", "To remove offset from the sensor", "To save power in the ADC", "To stop the output toggling rapidly when the signal hovers near the threshold"]
+answer = 4
+explain = "Separate on and off levels ignore small noise around one level."
+
+[[question]]
+track = "control"
+gate = "D"
+prompt = "Which PID term removes a constant steady state error?"
+options = ["The integral term", "The proportional term", "The derivative term", "None of them"]
+answer = 1
+explain = "The integral keeps growing while any error remains."
+
+[[question]]
+track = "control"
+gate = "D"
+prompt = "What is the median of the samples 3, 4, 100, 5, 4?"
+options = ["5", "4", "23.2", "100"]
+answer = 2
+explain = "Sorted: 3, 4, 4, 5, 100. The spike is ignored."
+
+[[question]]
+track = "control"
+gate = "C"
+prompt = "You sample at 1 kHz with no anti alias filter. A 900 Hz tone appears at which frequency?"
+options = ["900 Hz", "450 Hz", "100 Hz", "1.9 kHz"]
+answer = 3
+explain = "It folds around fs/2: 1000 - 900 = 100 Hz."
+
+[[question]]
+track = "control"
+gate = "C"
+prompt = "When does integral windup happen?"
+options = ["When the derivative gain is too high", "When the sample rate is too fast", "When the actuator is saturated and the integrator keeps accumulating error", "When the setpoint is constant"]
+answer = 3
+explain = "The stored integral then causes large overshoot once the error reverses."
+
+[[question]]
+track = "control"
+gate = "B"
+prompt = "In a complementary filter for tilt, how is the gyroscope's contribution treated?"
+options = ["Low pass filtered, trusted for the long term", "High pass filtered, trusted for fast changes", "Ignored when the accelerometer is valid", "Averaged with equal weight to the accelerometer"]
+answer = 2
+explain = "Gyros drift slowly but respond fast, accelerometers are noisy but stable long term."
+
+[[question]]
+track = "control"
+gate = "B"
+prompt = "In a Kalman filter, the measurement noise R is set very large. What happens?"
+options = ["The gain shrinks and the filter trusts its prediction more than the measurements", "The gain grows and the filter follows measurements closely", "The filter becomes unstable", "The state estimate is reset each step"]
+answer = 1
+explain = "Kalman gain weighs measurement trust against prediction uncertainty."
+
+[[question]]
+track = "control"
+gate = "A"
+prompt = "In field oriented control, what does the q axis current mainly control?"
+options = ["Flux", "Bus voltage", "Speed directly", "Torque"]
+answer = 4
+explain = "The q axis is in quadrature to the rotor flux, so it produces torque. The d axis controls flux."
+
+[[question]]
+track = "control"
+gate = "A"
+prompt = "Post training int8 quantization cuts a float32 model's weight memory by about..."
+options = ["Two times", "Eight times", "Nothing, only speed improves", "Four times"]
+answer = 4
+explain = "Each weight goes from 4 bytes to 1 byte."
+
+[[question]]
+track = "fpga"
+gate = "E"
+prompt = "When is the output of a two input XOR gate high?"
+options = ["When both inputs are high", "When both inputs are low", "When at least one input is high", "When the inputs differ"]
+answer = 4
+explain = "XOR is exclusive OR."
+
+[[question]]
+track = "fpga"
+gate = "E"
+prompt = "Which single gate type can build any logic function?"
+options = ["XOR", "NAND", "AND", "OR"]
+answer = 2
+explain = "NAND (and NOR) are functionally complete."
+
+[[question]]
+track = "fpga"
+gate = "D"
+prompt = "What does this do on each rising clock edge?"
+code = '''
+always @(posedge clk) begin
+  a <= b;
+  b <= a;
+end
+'''
+options = ["Swaps a and b", "Copies b into both a and b", "Copies a into both a and b", "Nothing, it is a combinational loop"]
+answer = 1
+explain = "Non-blocking assignments read all right hand sides before any update."
+
+[[question]]
+track = "fpga"
+gate = "D"
+prompt = "What is a two flip flop synchronizer on an asynchronous input for?"
+options = ["Reducing the chance that metastability reaches your logic", "Debouncing a button", "Dividing the clock by two", "Detecting rising edges"]
+answer = 1
+explain = "The second stage gives the first time to resolve."
+
+[[question]]
+track = "fpga"
+gate = "C"
+prompt = "A synchronous FIFO uses pointers with one extra bit. When is it full?"
+options = ["When both pointers are equal", "When the write pointer is all ones", "When the pointers match in the lower bits and differ in the extra bit", "When the read pointer is zero"]
+answer = 3
+explain = "Equal pointers means empty, the extra bit tells full apart from empty."
+
+[[question]]
+track = "fpga"
+gate = "C"
+prompt = "Why can you not pass a multi bit binary counter across clock domains with a two flop synchronizer per bit?"
+options = ["Synchronizers only work on clocks", "It uses too many flip flops", "Binary counters cannot be synthesized", "Bits may be captured from different counts, giving a value that never existed"]
+answer = 4
+explain = "Several bits change at once, each synchronizer may resolve differently."
+
+[[question]]
+track = "fpga"
+gate = "B"
+prompt = "Why are async FIFO pointers passed across clock domains in Gray code?"
+options = ["Gray code uses fewer bits", "Gray code is faster to compare", "Gray code avoids the need for synchronizers", "Only one bit changes per increment, so a sampled value is either the old or the new count"]
+answer = 4
+explain = "With one changing bit, a mis-timed sample is off by at most one step."
+
+[[question]]
+track = "fpga"
+gate = "B"
+prompt = "In a classic five stage pipeline with forwarding, an instruction uses the result of the load just before it. What happens?"
+options = ["No stall, forwarding covers it", "The result is wrong without a compiler fix", "A two cycle flush", "One stall cycle is still needed"]
+answer = 4
+explain = "Load data is only available after the memory stage, one cycle too late."
+
+[[question]]
+track = "fpga"
+gate = "A"
+prompt = "SDRAM with 8192 rows must refresh every row within 64 ms. About how often is an auto refresh command needed?"
+options = ["Every 64 us", "Every 780 ns", "Every 7.8 us", "Every 7.8 ms"]
+answer = 3
+explain = "64 ms / 8192 = 7.8 us."
+
+[[question]]
+track = "fpga"
+gate = "A"
+prompt = "A path fails setup timing. Which change helps?"
+options = ["Adding a pipeline register in the middle of the logic", "Adding delay buffers to the path", "Raising the clock frequency", "Removing the clock constraint"]
+answer = 1
+explain = "Splitting the logic shortens each path. Delay buffers fix hold violations, not setup."
+
+[[question]]
+track = "rtos"
+gate = "D"
+prompt = "Which FreeRTOS call keeps a periodic task from drifting?"
+options = ["vTaskDelayUntil (xTaskDelayUntil)", "vTaskDelay", "vTaskSuspend", "taskYIELD"]
+answer = 1
+explain = "Delay until wakes at absolute times, delay counts from whenever it is called."
+
+[[question]]
+track = "rtos"
+gate = "D"
+prompt = "The highest priority task in a preemptive RTOS never blocks. What happens to lower priority tasks?"
+options = ["They share the CPU by time slicing", "The RTOS lowers its priority automatically", "They never run", "They run in the idle task"]
+answer = 3
+explain = "Strict priority scheduling always picks the highest ready task."
+
+[[question]]
+track = "rtos"
+gate = "C"
+prompt = "Which primitive bounds priority inversion when tasks share a resource?"
+options = ["A binary semaphore", "A queue of length one", "A counting semaphore", "A mutex with priority inheritance"]
+answer = 4
+explain = "The holder temporarily runs at the waiter's priority so medium tasks cannot preempt it."
+
+[[question]]
+track = "rtos"
+gate = "C"
+prompt = "What is the pxHigherPriorityTaskWoken argument of a FreeRTOS FromISR call for?"
+options = ["Waking the idle task", "Reporting that the queue was full", "Telling the ISR to request a context switch on exit because a higher priority task became ready", "Raising the ISR's priority"]
+answer = 3
+explain = "You pass it to portYIELD_FROM_ISR at the end of the handler."
+
+[[question]]
+track = "rtos"
+gate = "B"
+prompt = "What is the Liu and Layland utilization bound for two tasks under rate monotonic scheduling?"
+options = ["100 percent", "About 69.3 percent", "50 percent", "About 82.8 percent"]
+answer = 4
+explain = "n(2^(1/n) - 1) for n = 2. 69.3 percent is the limit as n grows."
+
+[[question]]
+track = "rtos"
+gate = "B"
+prompt = "When is a set of independent preemptive periodic tasks with deadlines equal to periods schedulable under EDF?"
+options = ["When total utilization is at most 69 percent", "When total utilization is at most 100 percent", "Only when periods are harmonic", "Only with fewer than ten tasks"]
+answer = 2
+explain = "EDF is optimal on one processor for this task model."
+
+[[question]]
+track = "rtos"
+gate = "A"
+prompt = "What does ARINC 653 style time partitioning guarantee a partition?"
+options = ["Its fixed time windows in every major frame, whatever other partitions do", "The highest priority whenever it is ready", "Unlimited CPU while it has work", "Exclusive use of all peripherals"]
+answer = 1
+explain = "A static schedule of windows isolates partitions in time."
+
+[[question]]
+track = "rtos"
+gate = "A"
+prompt = "What does Frama-C's WP plugin prove about a function?"
+options = ["That it meets its ACSL contract for every input satisfying the preconditions", "That it has no warnings under -Wall", "That its tests reach full coverage", "That it runs within its deadline"]
+answer = 1
+explain = "WP generates proof obligations from annotations and discharges them with solvers."
+
+[[question]]
+track = "design"
+gate = "D"
+prompt = "In a table driven state machine, what does adding a new event mostly involve?"
+options = ["Rewriting the main loop", "Adding a new task", "Adding entries to the transition table", "Changing every state's switch statement"]
+answer = 3
+explain = "The behavior lives in data, the engine stays the same."
+
+[[question]]
+track = "design"
+gate = "D"
+prompt = "All pin choices live in one board.h. What does that buy you?"
+options = ["Porting to another board means changing only that file", "Faster GPIO access", "Smaller binaries", "Automatic pin conflict detection by the compiler"]
+answer = 1
+explain = "Drivers and application refer to names, not pins."
+
+[[question]]
+track = "design"
+gate = "C"
+prompt = "In a hierarchical state machine, where does an event go that the current state does not handle?"
+options = ["It is dropped silently", "To the initial state", "To every sibling state", "To its parent state"]
+answer = 4
+explain = "Superstates hold behavior shared by their substates."
+
+[[question]]
+track = "design"
+gate = "C"
+prompt = "How do active objects communicate?"
+options = ["Only by posting asynchronous events to each other's queues", "By calling each other's functions directly", "Through shared global variables protected by mutexes", "Through interrupts"]
+answer = 1
+explain = "No shared state means no locks between active objects."
+
+[[question]]
+track = "design"
+gate = "B"
+prompt = "What is the main benefit of injecting a driver interface into a module at startup?"
+options = ["Tests can pass a fake without changing the module", "The binary gets smaller", "Interrupt latency drops", "The compiler can inline everything"]
+answer = 1
+explain = "The module depends on an interface, not a concrete driver."
+
+[[question]]
+track = "design"
+gate = "B"
+prompt = "In a ports and adapters architecture, which code may include the vendor HAL headers?"
+options = ["The application core", "Every module", "Only the adapters", "Only the tests"]
+answer = 3
+explain = "The core stays hardware free and talks through ports."
+
+[[question]]
+track = "design"
+gate = "A"
+prompt = "What does an FMEA record for each failure mode?"
+options = ["Only the part number that fails", "Its effects, severity, likelihood and detectability", "The test that reproduces it", "The firmware version that introduced it"]
+answer = 2
+explain = "These drive risk ranking and the safety mechanisms you add."
+
+[[question]]
+track = "design"
+gate = "A"
+prompt = "Why roll out firmware updates in stages?"
+options = ["To limit the damage of a bad release and catch it from health metrics before the whole fleet has it", "To save server bandwidth only", "Because devices cannot download at the same time", "To make rollback unnecessary"]
+answer = 1
+explain = "Staging bounds the blast radius."
+
+[[question]]
+track = "power"
+gate = "D"
+prompt = "A node draws 10 mA for 20 ms every 10 s and 5 uA otherwise. What is its average current, roughly?"
+options = ["About 25 uA", "About 5 uA", "About 2 mA", "About 10 mA"]
+answer = 1
+explain = "10 mA x 0.002 = 20 uA, plus about 5 uA of sleep."
+
+[[question]]
+track = "power"
+gate = "D"
+prompt = "A 220 mAh coin cell supplies an average of 25 uA. About how long does it last?"
+options = ["About one week", "About one month", "About one year", "About ten years"]
+answer = 3
+explain = "220 mAh / 0.025 mA = 8800 hours."
+
+[[question]]
+track = "power"
+gate = "C"
+prompt = "What does the WFI instruction do?"
+options = ["Waits for a fixed number of cycles", "Disables all interrupts", "Puts the core to sleep until an interrupt arrives", "Resets the chip into low power mode"]
+answer = 3
+explain = "Wait For Interrupt stops the core clock until an interrupt is pending."
+
+[[question]]
+track = "power"
+gate = "C"
+prompt = "Why do floating digital inputs raise sleep current?"
+options = ["They leak current into the ADC", "They charge the decoupling capacitors", "The input buffer sits between levels and both of its transistors partly conduct", "They keep the debugger awake"]
+answer = 3
+explain = "Setting unused pins to analog disconnects the digital input buffer."
+
+[[question]]
+track = "power"
+gate = "B"
+prompt = "A 10 kOhm pull up on a line held low during sleep at 3.3 V wastes how much current?"
+options = ["33 uA", "330 uA", "3.3 mA", "3.3 uA"]
+answer = 2
+explain = "3.3 V / 10 kOhm = 0.33 mA."
+
+[[question]]
+track = "power"
+gate = "B"
+prompt = "When does running at a higher clock to finish sooner save energy?"
+options = ["Always", "When baseline power while awake is large compared with the extra power of the faster clock", "Never", "Only when the battery is nearly empty"]
+answer = 2
+explain = "Race to sleep wins if fixed awake costs dominate."
+
+[[question]]
+track = "power"
+gate = "A"
+prompt = "A batteryless device checkpoints state to non volatile memory. What must a checkpoint be?"
+options = ["As large as possible", "Written on every instruction", "Atomic, so a power loss during it leaves the previous checkpoint valid", "Stored in RAM"]
+answer = 3
+explain = "Double buffering with a validity marker keeps one good copy."
+
+[[question]]
+track = "power"
+gate = "A"
+prompt = "In digitally controlled power conversion, when should the ADC sample the current?"
+options = ["Synchronized to the PWM, away from switching edges", "At random times to average noise", "Only when the converter is off", "Right at each switching edge"]
+answer = 1
+explain = "Sampling at a fixed quiet point in the cycle avoids switching noise."
+
+[[question]]
+track = "pcb"
+gate = "D"
+prompt = "Which fabrication output describes the holes to drill?"
+options = ["The copper Gerber", "The silkscreen Gerber", "The Excellon drill file", "The pick and place file"]
+answer = 3
+explain = "Gerbers describe layers, Excellon files describe drills."
+
+[[question]]
+track = "pcb"
+gate = "D"
+prompt = "What does a schematic electrical rules check catch?"
+options = ["Problems such as unconnected pins and outputs tied together", "Traces that are too close", "Missing footprints in the layout", "Wrong part prices"]
+answer = 1
+explain = "ERC checks connectivity and pin types, DRC checks the layout."
+
+[[question]]
+track = "pcb"
+gate = "C"
+prompt = "Where should a decoupling capacitor go?"
+options = ["Anywhere on the same net", "Near the connector", "As close as possible to its power pin, with a short loop to ground", "Under the regulator"]
+answer = 3
+explain = "Loop inductance decides how well it supplies fast current."
+
+[[question]]
+track = "pcb"
+gate = "C"
+prompt = "You change from 1 oz to 2 oz copper for the same current and temperature rise. What can you do with the trace width?"
+options = ["Double it", "Keep it the same", "Quarter it", "Roughly halve it"]
+answer = 4
+explain = "Twice the thickness gives the same cross section at half the width."
+
+[[question]]
+track = "pcb"
+gate = "B"
+prompt = "Where does the return current of a fast signal flow on a board with a ground plane?"
+options = ["Along the shortest straight path to the ground pin", "Through the nearest via only", "In the plane directly under the trace", "Evenly across the whole plane"]
+answer = 3
+explain = "At high frequency the return path minimizes loop inductance."
+
+[[question]]
+track = "pcb"
+gate = "B"
+prompt = "USB 2.0 data lines are routed as a differential pair of which impedance?"
+options = ["90 Ohm", "50 Ohm", "100 Ohm", "120 Ohm"]
+answer = 1
+explain = "USB specifies 90 Ohm differential."
+
+[[question]]
+track = "pcb"
+gate = "A"
+prompt = "Why is a slot in the ground plane under a fast signal bad for EMC?"
+options = ["The return current detours around it, making a large loop that radiates", "It lowers the trace impedance", "It reduces copper for heat sinking", "It blocks DC current"]
+answer = 1
+explain = "Loop area drives radiated emissions."
+
+[[question]]
+track = "pcb"
+gate = "A"
+prompt = "What must be done to a via placed in a BGA pad?"
+options = ["Leave it open for outgassing", "Tent it with solder mask", "Fill and plate it over so solder does not wick into it", "Make it larger than the pad"]
+answer = 3
+explain = "Open vias in pads steal solder and cause voids."
+
+[[question]]
+track = "linux"
+gate = "D"
+prompt = "Which libgpiod tool drives a GPIO line to a value?"
+options = ["gpioget", "gpiomon", "gpiodetect", "gpioset"]
+answer = 4
+explain = "gpioget reads, gpiomon waits for edges, gpiodetect lists chips."
+
+[[question]]
+track = "linux"
+gate = "D"
+prompt = "You copy a program built for x86 onto an ARM board and run it. What do you get?"
+options = ["It runs slowly through emulation", "Segmentation fault after start", "It runs normally", "Exec format error"]
+answer = 4
+explain = "The kernel refuses an ELF for another architecture."
+
+[[question]]
+track = "linux"
+gate = "C"
+prompt = "What is a device tree node's compatible property used for?"
+options = ["Setting the node's register address", "Matching the node to a kernel driver", "Choosing the boot order", "Naming the node in sysfs"]
+answer = 2
+explain = "Drivers declare the compatible strings they handle."
+
+[[question]]
+track = "linux"
+gate = "C"
+prompt = "Where do printk messages from your kernel module appear?"
+options = ["On the module's stdout", "In /var/log/module.log only", "In the kernel log, read with dmesg", "Nowhere unless a debugger is attached"]
+answer = 3
+explain = "printk writes to the kernel ring buffer."
+
+[[question]]
+track = "linux"
+gate = "B"
+prompt = "What happens to resources a driver allocated with devm_ functions?"
+options = ["They are released automatically when the driver detaches", "They are never released", "They must be freed in the remove callback by hand", "They are released at the next reboot"]
+answer = 1
+explain = "Managed resources tie their lifetime to the device binding."
+
+[[question]]
+track = "linux"
+gate = "B"
+prompt = "In an overlayfs root, where do writes go?"
+options = ["To the lower directory", "To the upper directory", "Nowhere, writes fail", "To RAM only, always"]
+answer = 2
+explain = "The lower layer stays read only, the upper takes changes (it may be on tmpfs or flash)."
+
+[[question]]
+track = "linux"
+gate = "A"
+prompt = "What does dm-verity check, and when?"
+options = ["The whole partition's checksum at boot only", "File permissions at mount time", "Each block against a hash tree with a trusted root hash, when the block is read", "Kernel modules when loaded"]
+answer = 3
+explain = "Verification happens on access, so boot stays fast and tampering is still caught."
+
+[[question]]
+track = "linux"
+gate = "A"
+prompt = "What does PREEMPT_RT do to most interrupt handlers?"
+options = ["Disables them during real time tasks", "Runs them in kernel threads that can be prioritized and preempted", "Moves them to user space", "Runs them with all interrupts masked"]
+answer = 2
+explain = "Forced threading lets real time tasks outrank interrupt work."
+
+[[question]]
+track = "wireless"
+gate = "D"
+prompt = "What does MQTT QoS 1 promise?"
+options = ["At most once delivery", "Exactly once delivery", "At least once delivery, so duplicates are possible", "Delivery in under one second"]
+answer = 3
+explain = "QoS 1 retries until acknowledged."
+
+[[question]]
+track = "wireless"
+gate = "D"
+prompt = "How many primary advertising channels does Bluetooth Low Energy use?"
+options = ["1", "3", "37", "40"]
+answer = 2
+explain = "Channels 37, 38 and 39."
+
+[[question]]
+track = "wireless"
+gate = "C"
+prompt = "What must a BLE central do before a peripheral may send notifications on a characteristic?"
+options = ["Write 0x0001 to its Client Characteristic Configuration Descriptor", "Read the characteristic once", "Pair with the peripheral", "Lower the connection interval"]
+answer = 1
+explain = "Notifications are enabled per client through the CCCD."
+
+[[question]]
+track = "wireless"
+gate = "C"
+prompt = "What happens when you raise the LoRa spreading factor?"
+options = ["Range and data rate both grow", "Range grows but airtime grows and data rate falls", "Airtime shrinks", "Nothing changes except power use"]
+answer = 2
+explain = "Each step roughly doubles the symbol time."
+
+[[question]]
+track = "wireless"
+gate = "B"
+prompt = "What does a LoRaWAN device get from OTAA that ABP does not provide?"
+options = ["Higher data rates", "Fresh session keys and a device address from a join exchange", "Encryption of payloads", "A connection to more gateways"]
+answer = 2
+explain = "ABP has keys fixed at manufacture, OTAA derives them at join."
+
+[[question]]
+track = "wireless"
+gate = "B"
+prompt = "A 1 percent duty cycle limit allows how much transmit time per hour?"
+options = ["36 seconds", "6 seconds", "1 minute", "36 milliseconds"]
+answer = 1
+explain = "3600 s x 0.01 = 36 s."
+
+[[question]]
+track = "wireless"
+gate = "A"
+prompt = "During Matter commissioning, what is the setup passcode from the QR code used for?"
+options = ["Encrypting all later traffic forever", "Joining the Wi-Fi network", "Establishing the PASE session", "Signing firmware updates"]
+answer = 3
+explain = "PASE is passcode authenticated, then operational credentials are installed for CASE."
+
+[[question]]
+track = "wireless"
+gate = "A"
+prompt = "In UWB time of flight ranging, 1 ns of timing error is about how much distance error?"
+options = ["3 cm", "3 m", "30 m", "30 cm"]
+answer = 4
+explain = "Light travels about 30 cm per nanosecond."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "What is the main reason to run firmware unit tests on the PC?"
+options = ["The PC compiler finds more bugs than the cross compiler", "Hardware tests are not allowed in CI", "It makes the firmware smaller", "Fast, repeatable feedback without needing the hardware"]
+answer = 4
+explain = "Hardware independent logic can be tested in seconds on every change."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "A test double is a small working GPIO that remembers pin states and lets tests drive inputs. What kind of double is it?"
+options = ["A mock", "A fake", "A stub", "A spy"]
+answer = 2
+explain = "A fake is a lightweight working implementation."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "What does a mock check that a stub does not?"
+options = ["That the return values are correct", "That the expected calls happened with the expected arguments", "That the code compiles", "That memory is not leaked"]
+answer = 2
+explain = "Stubs only supply answers, mocks verify interactions."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "Which bug class does UBSan catch that ASan does not?"
+options = ["Buffer overflows on the heap", "Use after free", "Memory leaks", "Signed integer overflow and oversized shifts"]
+answer = 4
+explain = "ASan covers memory errors, UBSan covers undefined arithmetic and conversions."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What does mutation testing measure?"
+options = ["Code coverage", "How well your tests detect small deliberate changes to the code", "How often tests fail randomly", "The speed of the test suite"]
+answer = 2
+explain = "Surviving mutants show logic that no test checks."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What does a hardware in the loop rig simulate?"
+options = ["The microcontroller itself", "The compiler", "The device's environment, such as sensors and loads, while real firmware runs on real hardware", "The user interface only"]
+answer = 3
+explain = "The device under test is real, its surroundings are simulated."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What is the minimum number of tests for MC/DC coverage of `if (a && b)`?"
+options = ["2", "3", "4", "1"]
+answer = 2
+explain = "TT, FT and TF show each condition independently changes the outcome."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What is the main difficulty in fuzzing firmware rehosted in an emulator?"
+options = ["Generating random inputs", "Compiling the firmware", "Modeling peripherals well enough for the firmware to reach deep code", "Running the emulator fast enough to boot"]
+answer = 3
+explain = "Without good peripheral models the firmware stalls in init loops."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "Why should the watchdog not be fed from a periodic timer interrupt?"
+options = ["The interrupt keeps running when tasks hang, so the watchdog never catches the failure", "Interrupts cannot access the watchdog", "It uses too much power", "It makes the watchdog reset too often"]
+answer = 1
+explain = "Feeding must prove the system is making progress, not just that interrupts fire."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "What does a brownout reset protect against?"
+options = ["Overvoltage on the supply", "Static discharge on pins", "Firmware tampering", "Running code or writing flash while the supply is too low to do so reliably"]
+answer = 4
+explain = "It holds the chip in reset below a safe threshold."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "Why does comparing a PIN with memcmp leak it to an attacker who can time replies?"
+options = ["memcmp stores the PIN in a register", "memcmp is not available on microcontrollers", "It compares from the last byte backwards", "It returns early at the first wrong byte, so time reveals how much was right"]
+answer = 4
+explain = "Use a constant time comparison over all bytes."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "What must a device store to verify Ed25519 signed firmware images?"
+options = ["The private key", "A shared secret with the build server", "Nothing, the signature contains everything", "The public key, or a hash of it it can check against"]
+answer = 4
+explain = "The private key stays with the signer, the device only verifies."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "An old firmware image is still validly signed. What stops someone installing it?"
+options = ["The signature check alone", "A monotonic security version counter in protected storage that images must meet or exceed", "A CRC in the header", "Encrypting the image"]
+answer = 2
+explain = "Anti rollback needs state the attacker cannot reset."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "In a first order correlation power analysis on AES-128, what is usually modeled for each key byte guess?"
+options = ["The time taken by the whole encryption", "The number of rounds", "The Hamming weight of the first round S-box output", "The parity of the ciphertext"]
+answer = 3
+explain = "Masking breaks the link between this intermediate value and power."

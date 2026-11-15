@@ -1,0 +1,1771 @@
+# B-Rank: Silicon Depths
+# Level of this rank: Internals and projects of days. Quests and dungeons, some drills, a few raids.
+# List quests in the recommended order. Keep the boss block last.
+
+[[quest]]
+id = "vector-table-relocation"
+title = "Vector Table Relocation"
+track = "bare-metal"
+kind = "drill"
+brief = "Link an application at a flash offset, relocate the vector table with VTOR and show its interrupts still fire."
+skills = ["vtor", "linking"]
+
+[[quest]]
+id = "uart-bootloader"
+title = "UART Bootloader"
+track = "bare-metal"
+kind = "dungeon"
+brief = "Write a bootloader in its own flash region that receives an image over UART with your COBS protocol, verifies its CRC, programs it and jumps to it with a clean stack and peripheral state, plus a host tool to drive it."
+skills = ["bootloaders", "flash", "jump to application"]
+
+[[quest]]
+id = "ab-slot-layout"
+title = "A and B Slots"
+track = "bare-metal"
+kind = "quest"
+brief = "Split flash into two application slots with image headers and teach your bootloader to boot the newest valid one and fall back to the other."
+skills = ["flash layout", "fallback"]
+
+[[quest]]
+id = "position-independent-firmware"
+title = "Position Independent Firmware"
+track = "bare-metal"
+kind = "drill"
+brief = "Build an application with position independent code, run it from either slot unchanged, and measure the size and speed cost."
+skills = ["pic", "relocation"]
+
+[[quest]]
+id = "tlsf-allocator"
+title = "Real Time Allocator"
+track = "bare-metal"
+kind = "quest"
+brief = "Implement a constant time two level segregated fit allocator on a static arena, with fragmentation statistics and host tests against a reference."
+skills = ["allocators", "real time"]
+
+[[quest]]
+id = "protothreads"
+title = "Stackless Coroutines"
+track = "bare-metal"
+kind = "quest"
+brief = "Implement protothread style coroutines with local continuations and rewrite your protocol parser as one."
+skills = ["coroutines", "cooperative"]
+
+[[quest]]
+id = "own-printf"
+title = "Your Own printf"
+track = "bare-metal"
+kind = "quest"
+brief = "Implement a small `printf` with integers, hex, strings, padding and fixed point, tested against the C library on the host, in under 1.5 KB."
+skills = ["formatting", "code size"]
+
+[[quest]]
+id = "ub-in-firmware"
+title = "Undefined Behavior in Firmware"
+track = "bare-metal"
+kind = "drill"
+brief = "Find strict aliasing, oversized shifts and signed overflow in your workspace with flags and sanitizers, and fix each with defined code."
+skills = ["undefined behavior", "aliasing"]
+
+[[quest]]
+id = "gcc-attributes"
+title = "Compiler Attributes"
+track = "bare-metal"
+kind = "drill"
+brief = "Use `section`, `aligned`, `used`, `naked`, `noinline` and `always_inline` where each is the right tool in your code, and document why."
+skills = ["attributes", "gcc"]
+
+[[quest]]
+id = "rust-sensor-driver"
+title = "Rust Sensor Driver"
+track = "bare-metal"
+kind = "quest"
+brief = "Write a `no_std` driver crate for your sensor on top of the embedded-hal traits, with host tests using mock I2C."
+skills = ["rust", "embedded-hal"]
+
+[[quest]]
+id = "rust-async-firmware"
+title = "Async Rust Firmware"
+track = "bare-metal"
+kind = "quest"
+brief = "Rebuild your weather station in async Rust with an embedded executor such as Embassy, and compare RAM, flash and code structure with the RTOS version."
+skills = ["rust", "async"]
+
+[[quest]]
+id = "micropython-native-module"
+title = "MicroPython Native Module"
+track = "bare-metal"
+kind = "quest"
+brief = "Write a native C module for MicroPython that exposes one of your drivers, and drive the hardware from the Python REPL."
+skills = ["micropython", "bindings"]
+
+[[quest]]
+id = "crosstool-toolchain"
+title = "Build Your Own Cross Toolchain"
+track = "toolchain"
+kind = "quest"
+brief = "Build an `arm-none-eabi` or `riscv32` GCC toolchain with crosstool-NG and use it to build your firmware bit identically twice."
+skills = ["gcc", "crosstool-ng"]
+
+[[quest]]
+id = "multilib"
+title = "Multilib"
+track = "toolchain"
+kind = "drill"
+brief = "List your toolchain's multilib variants, find which `libc` your build links, and break the link on purpose with a mismatched float ABI."
+skills = ["multilib", "abi"]
+
+[[quest]]
+id = "meson-or-bazel-cross"
+title = "Another Build System"
+track = "toolchain"
+kind = "quest"
+brief = "Port your firmware build to Meson with a cross file or to Bazel with a platform, keeping host tests and all boards working."
+skills = ["meson", "bazel"]
+
+[[quest]]
+id = "riscv-linker-relaxation"
+title = "Linker Relaxation"
+track = "toolchain"
+kind = "drill"
+brief = "Compare RISC-V binaries with and without linker relaxation and explain what the global pointer buys."
+skills = ["risc-v", "linker relaxation"]
+
+[[quest]]
+id = "linker-section-tables"
+title = "Linker Built Tables"
+track = "toolchain"
+kind = "quest"
+brief = "Let modules register shell commands and init functions in a linker section that the core walks at boot, with no central list."
+skills = ["linker sections", "registration"]
+
+[[quest]]
+id = "code-size-diet"
+title = "Code Size Diet"
+track = "toolchain"
+kind = "quest"
+brief = "Cut your largest firmware by 30 percent without removing features, documenting the gain of each technique."
+skills = ["code size", "optimization"]
+
+[[quest]]
+id = "size-profiling-tools"
+title = "Size Profiling Tools"
+track = "toolchain"
+kind = "drill"
+brief = "Profile flash and RAM with a size analysis tool such as bloaty or puncover and explain the top entries down to their sources."
+skills = ["size analysis", "tooling"]
+
+[[quest]]
+id = "hardware-ci-runner"
+title = "Hardware in CI"
+track = "toolchain"
+kind = "quest"
+brief = "Attach a board to a self hosted CI runner that flashes every commit and runs your on target test suite."
+skills = ["ci", "hardware testing"]
+
+[[quest]]
+id = "reduce-a-test-case"
+title = "Reduce a Test Case"
+track = "toolchain"
+kind = "drill"
+brief = "Investigate a surprising piece of generated code and reduce the input with creduce or by hand to the smallest file that shows it."
+skills = ["compilers", "reduction"]
+
+[[quest]]
+id = "sbom-and-licenses"
+title = "SBOM and Licenses"
+track = "toolchain"
+kind = "quest"
+brief = "Generate a software bill of materials and license report for your firmware and fail CI on an unapproved license."
+skills = ["sbom", "licensing"]
+
+[[quest]]
+id = "release-pipeline"
+title = "Release Pipeline"
+track = "toolchain"
+kind = "quest"
+brief = "Produce versioned release artifacts from a tag: binaries, archived ELF and map, changelog and checksums, all reproducible."
+skills = ["releases", "ci"]
+
+[[quest]]
+id = "symbol-wrapping"
+title = "Symbol Wrapping"
+track = "toolchain"
+kind = "drill"
+brief = "Use `--wrap` to intercept `malloc` and a driver call for tracing and testing without touching the sources."
+skills = ["linker", "interposition"]
+
+[[quest]]
+id = "instruction-trace"
+title = "Instruction Trace"
+track = "debug"
+kind = "quest"
+brief = "Capture an instruction trace with ETM or the micro trace buffer and reconstruct the path that led to a fault."
+skills = ["etm", "trace"]
+
+[[quest]]
+id = "gdb-stub-on-target"
+title = "GDB Stub on the Target"
+track = "debug"
+kind = "dungeon"
+brief = "Implement the GDB remote serial protocol over UART in a debug monitor on the MCU itself, supporting registers, memory, breakpoints and continue."
+skills = ["gdb rsp", "debug monitors"]
+
+[[quest]]
+id = "crash-symbolizer"
+title = "Crash Symbolizer"
+track = "debug"
+kind = "quest"
+brief = "Write a host tool that takes a crash dump and the matching ELF and prints a symbolized backtrace with source lines and local variables where possible."
+skills = ["symbolization", "dwarf"]
+
+[[quest]]
+id = "unwinding"
+title = "Stack Unwinding"
+track = "debug"
+kind = "drill"
+brief = "Unwind a Cortex-M stack with and without frame pointers and with unwind tables, and compare reliability and cost."
+skills = ["unwinding", "frame pointers"]
+
+[[quest]]
+id = "sampling-profiler"
+title = "Sampling Profiler"
+track = "debug"
+kind = "quest"
+brief = "Sample the PC from a timer interrupt, stream samples over RTT and turn them into a per function profile on the PC."
+skills = ["profiling", "sampling"]
+
+[[quest]]
+id = "signal-integrity"
+title = "Signal Integrity"
+track = "debug"
+kind = "drill"
+brief = "Measure ringing and overshoot on a 20 MHz SPI clock over a long wire and fix it with series termination, showing before and after."
+skills = ["signal integrity", "termination"]
+
+[[quest]]
+id = "crash-upload-service"
+title = "Crash Upload Service"
+track = "debug"
+kind = "quest"
+brief = "Upload crash dumps from a connected device to a small server you run that symbolizes and groups them by signature."
+skills = ["crash reporting", "fleets"]
+
+[[quest]]
+id = "boundary-scan"
+title = "Boundary Scan"
+track = "debug"
+kind = "drill"
+brief = "Use JTAG boundary scan to drive and read pins on your board and find a solder fault without running firmware."
+skills = ["jtag", "boundary scan"]
+
+[[quest]]
+id = "brownout-hunt"
+title = "Hunting Supply Dips"
+track = "debug"
+kind = "drill"
+brief = "Find the cause of random resets by triggering the scope on a dip in the supply rail, then fix the supply."
+skills = ["power integrity", "troubleshooting"]
+
+[[quest]]
+id = "pio-logic-analyzer"
+title = "Build a Logic Analyzer"
+track = "debug"
+kind = "dungeon"
+brief = "Turn a microcontroller with programmable IO or fast DMA into a logic analyzer that streams to sigrok or your own viewer at 10 MHz or more."
+skills = ["instruments", "pio", "usb"]
+
+[[quest]]
+id = "swd-on-the-wire"
+title = "SWD on the Wire"
+track = "debug"
+kind = "drill"
+brief = "Capture the SWD traffic between your probe and target with a logic analyzer and decode a memory read by hand."
+skills = ["swd", "protocols"]
+
+[[quest]]
+id = "pio-protocol"
+title = "Programmable IO"
+track = "peripherals"
+kind = "quest"
+brief = "Implement a custom serial protocol in programmable IO state machines (or an equivalent timer and DMA trick) with zero CPU per bit."
+skills = ["pio", "protocols"]
+
+[[quest]]
+id = "interleaved-adc"
+title = "Interleaved ADCs"
+track = "peripherals"
+kind = "quest"
+brief = "Double your sample rate by interleaving two ADCs and show the spurs caused by their offset and gain mismatch."
+skills = ["adc", "interleaving"]
+
+[[quest]]
+id = "adc-linearity"
+title = "ADC Linearity"
+track = "peripherals"
+kind = "drill"
+brief = "Measure your ADC's INL and DNL with a slow precise ramp or histogram method and compare with the datasheet."
+skills = ["adc", "linearity"]
+
+[[quest]]
+id = "sigma-delta-adc"
+title = "24 bit ADC"
+track = "peripherals"
+kind = "quest"
+brief = "Drive an external 24 bit sigma delta ADC over SPI, choose its filter and data rate, and measure the real noise free resolution."
+skills = ["sigma delta", "precision"]
+
+[[quest]]
+id = "camera-capture"
+title = "Camera Capture"
+track = "peripherals"
+kind = "dungeon"
+brief = "Capture frames from a camera module through the parallel camera interface into RAM and stream them to the PC over USB."
+skills = ["dcmi", "dma", "imaging"]
+
+[[quest]]
+id = "parallel-lcd"
+title = "Parallel LCD and Graphics"
+track = "peripherals"
+kind = "dungeon"
+brief = "Drive a parallel LCD through the external memory controller with a framebuffer, DMA blits and partial refresh at 30 frames per second."
+skills = ["fmc", "graphics"]
+
+[[quest]]
+id = "external-sdram"
+title = "External SDRAM"
+track = "peripherals"
+kind = "quest"
+brief = "Configure external SDRAM timings from its datasheet and pass a walking ones and address line memory test."
+skills = ["sdram", "memory controllers"]
+
+[[quest]]
+id = "infrared-remote"
+title = "Infrared Remote"
+track = "peripherals"
+kind = "quest"
+brief = "Decode an IR remote's protocol with input capture and DMA and transmit codes on a 38 kHz carrier from a timer."
+skills = ["infrared", "modulation"]
+
+[[quest]]
+id = "dma-linked-lists"
+title = "DMA Linked Lists"
+track = "peripherals"
+kind = "drill"
+brief = "Chain DMA transfers with linked descriptors to gather a packet from three buffers without the CPU."
+skills = ["dma", "scatter gather"]
+
+[[quest]]
+id = "center-aligned-pwm"
+title = "Center Aligned PWM"
+track = "peripherals"
+kind = "drill"
+brief = "Generate three phase center aligned PWM and trigger an ADC sample exactly in the middle of the low side on time."
+skills = ["pwm", "adc synchronization"]
+
+[[quest]]
+id = "touchscreen"
+title = "Touchscreen"
+track = "peripherals"
+kind = "quest"
+brief = "Drive a resistive or capacitive touch panel controller with calibration and a drawing demo on your display."
+skills = ["touch", "calibration"]
+
+[[quest]]
+id = "pdm-microphone"
+title = "PDM Microphone"
+track = "peripherals"
+kind = "quest"
+brief = "Capture a PDM microphone with SPI or a dedicated interface and decimate it to 16 kHz PCM with a CIC and FIR."
+skills = ["pdm", "decimation"]
+
+[[quest]]
+id = "errata-workaround"
+title = "Errata Workaround"
+track = "peripherals"
+kind = "drill"
+brief = "Find an erratum in your chip's errata sheet that touches a peripheral you use, reproduce it and implement the documented workaround."
+skills = ["errata", "robustness"]
+
+[[quest]]
+id = "digital-multimeter"
+title = "Digital Multimeter"
+track = "peripherals"
+kind = "dungeon"
+brief = "Build a multimeter with autoranging voltage, current, resistance and continuity on a display, calibrated against your bench meter."
+skills = ["instruments", "analog", "calibration"]
+
+[[quest]]
+id = "spsc-multicore"
+title = "Ring Buffer Across Cores"
+track = "interrupts"
+kind = "quest"
+brief = "Make your single producer single consumer ring buffer correct between two cores with the right memory ordering, and stress it for a day."
+skills = ["memory ordering", "multicore"]
+
+[[quest]]
+id = "dual-core-messaging"
+title = "Dual Core Messaging"
+track = "interrupts"
+kind = "quest"
+brief = "Pass messages between the two cores of a dual core MCU with its mailbox or FIFO and hardware spinlocks."
+skills = ["multicore", "mailboxes"]
+
+[[quest]]
+id = "priority-design"
+title = "Interrupt Priority Design"
+track = "interrupts"
+kind = "drill"
+brief = "Assign priorities to every interrupt in a complex design and write the rationale, with the worst case latency of each."
+skills = ["priorities", "design"]
+
+[[quest]]
+id = "zero-latency-interrupts"
+title = "Zero Latency Interrupts"
+track = "interrupts"
+kind = "quest"
+brief = "Run an interrupt above the RTOS's maximum syscall priority and prove with measurements that the kernel never delays it."
+skills = ["rtos", "latency"]
+
+[[quest]]
+id = "jitter-histogram"
+title = "Jitter Histogram"
+track = "interrupts"
+kind = "drill"
+brief = "Measure an interrupt's entry jitter over a million events and attribute its tail to wait states, caches and other interrupts."
+skills = ["jitter", "measurement"]
+
+[[quest]]
+id = "seqlock"
+title = "Seqlock"
+track = "interrupts"
+kind = "quest"
+brief = "Share a multi word sensor snapshot between an interrupt and readers with a sequence lock and test for torn reads under stress."
+skills = ["seqlock", "consistency"]
+
+[[quest]]
+id = "multicore-reordering"
+title = "Reordering Between Cores"
+track = "interrupts"
+kind = "drill"
+brief = "Show a store reordering bug between two cores, or prove it cannot happen on yours from the architecture manual, and place the barriers."
+skills = ["memory model", "barriers"]
+
+[[quest]]
+id = "run-to-completion-kernel"
+title = "Run to Completion Kernel"
+track = "interrupts"
+kind = "dungeon"
+brief = "Build a preemptive run to completion scheduler that uses the interrupt controller for priorities, with one shared stack, and port two applications to it."
+skills = ["scheduling", "nvic", "srp"]
+
+[[quest]]
+id = "isr-stack-depth"
+title = "Interrupt Stack Depth"
+track = "interrupts"
+kind = "drill"
+brief = "Compute the worst case main stack depth with all interrupts nested and confirm it with stack painting under a burst test."
+skills = ["stack analysis", "nesting"]
+
+[[quest]]
+id = "backpressure-pipeline"
+title = "Pipeline With Backpressure"
+track = "interrupts"
+kind = "quest"
+brief = "Chain DMA, an interrupt and a task into a data pipeline that slows its producer when the consumer falls behind instead of dropping data."
+skills = ["backpressure", "pipelines"]
+
+[[quest]]
+id = "faults-in-isrs"
+title = "Faults Inside Handlers"
+track = "interrupts"
+kind = "drill"
+brief = "Fault inside an interrupt handler, trace the escalation and make your crash report show both the handler and what it interrupted."
+skills = ["faults", "nesting"]
+
+[[quest]]
+id = "usb-device-from-scratch"
+title = "USB Device From Scratch"
+track = "buses"
+kind = "raid"
+brief = "Write a USB full speed device stack with no library: enumeration, descriptors, control transfers, then a CDC class that your PC recognizes."
+skills = ["usb", "enumeration", "descriptors"]
+
+[[quest]]
+id = "usb-mass-storage"
+title = "USB Mass Storage"
+track = "buses"
+kind = "quest"
+brief = "Expose your SD card as a USB mass storage device that the PC can mount, with safe handover between USB and your logger."
+skills = ["usb msc", "storage"]
+
+[[quest]]
+id = "usb-host-keyboard"
+title = "USB Host"
+track = "buses"
+kind = "quest"
+brief = "Read a USB keyboard with the MCU acting as USB host and type into your command shell."
+skills = ["usb host", "hid"]
+
+[[quest]]
+id = "canopen-node"
+title = "CANopen Node"
+track = "buses"
+kind = "quest"
+brief = "Implement a minimal CANopen node with NMT states, heartbeat, an SDO server and two PDOs, tested with a PC tool."
+skills = ["canopen", "industrial"]
+
+[[quest]]
+id = "can-sniffer"
+title = "CAN Sniffer"
+track = "buses"
+kind = "quest"
+brief = "Build a CAN logger that timestamps frames, logs them to SD in a standard text format and streams them to a PC tool."
+skills = ["can", "logging"]
+
+[[quest]]
+id = "iso-tp"
+title = "ISO-TP Transport"
+track = "buses"
+kind = "quest"
+brief = "Implement ISO-TP segmentation and reassembly over CAN with flow control and timeouts."
+skills = ["iso-tp", "transport"]
+
+[[quest]]
+id = "can-bit-timing"
+title = "CAN Bit Timing"
+track = "buses"
+kind = "drill"
+brief = "Compute bit timing segments for three bitrates and sample points from your clock, and verify the sample point on the scope."
+skills = ["can", "bit timing"]
+
+[[quest]]
+id = "udp-telemetry"
+title = "UDP Telemetry"
+track = "buses"
+kind = "quest"
+brief = "Stream high rate sensor data over UDP with lwIP and measure throughput and loss."
+skills = ["udp", "lwip"]
+
+[[quest]]
+id = "tcp-command-server"
+title = "TCP Command Server"
+track = "buses"
+kind = "quest"
+brief = "Serve your command protocol over TCP with lwIP, handling several clients and broken connections."
+skills = ["tcp", "lwip"]
+
+[[quest]]
+id = "modbus-gateway"
+title = "Modbus Gateway"
+track = "buses"
+kind = "dungeon"
+brief = "Bridge Modbus TCP clients to Modbus RTU devices on RS-485 with request queueing and timeouts."
+skills = ["modbus", "gateways"]
+
+[[quest]]
+id = "littlefs-on-nor"
+title = "Power Safe Filesystem"
+track = "buses"
+kind = "quest"
+brief = "Run littlefs on SPI NOR flash and prove it survives a thousand random power cuts during writes."
+skills = ["littlefs", "power loss"]
+
+[[quest]]
+id = "i2c-multi-controller"
+title = "I2C Arbitration"
+track = "buses"
+kind = "drill"
+brief = "Run two controllers on one I2C bus and demonstrate arbitration loss and clock stretching on the logic analyzer."
+skills = ["i2c", "arbitration"]
+
+[[quest]]
+id = "usb-pd-sink"
+title = "USB Power Delivery Sink"
+track = "buses"
+kind = "quest"
+brief = "Negotiate 9 V or 12 V from a USB-C charger with a PD controller and fall back cleanly when it is not offered."
+skills = ["usb pd", "power"]
+
+[[quest]]
+id = "protocol-versioning"
+title = "Protocol Versioning"
+track = "buses"
+kind = "drill"
+brief = "Design how your binary protocol handles new fields, old hosts and unknown commands, and test both directions."
+skills = ["protocols", "compatibility"]
+
+[[quest]]
+id = "lin-bus"
+title = "LIN Bus"
+track = "buses"
+kind = "quest"
+brief = "Implement a LIN commander and responder with break detection, checksum and a schedule table."
+skills = ["lin", "automotive"]
+
+[[quest]]
+id = "usb-multi-bridge"
+title = "USB Multi Protocol Bridge"
+track = "buses"
+kind = "dungeon"
+brief = "Build a USB device that bridges to UART, SPI and I2C at once with a Python library to drive it."
+skills = ["usb", "bridges", "host libraries"]
+
+[[quest]]
+id = "thumb-emulator"
+title = "Cortex-M Emulator"
+track = "cpu"
+kind = "raid"
+brief = "Write an ARMv6-M instruction set emulator with exceptions, SysTick and a UART that runs your own firmware binaries unmodified."
+skills = ["emulation", "isa", "exceptions"]
+
+[[quest]]
+id = "rv32i-emulator"
+title = "RV32I Emulator"
+track = "cpu"
+kind = "quest"
+brief = "Write an RV32I emulator with machine mode traps that runs C programs compiled with your toolchain and passes the official ISA tests."
+skills = ["risc-v", "emulation"]
+
+[[quest]]
+id = "cache-coherency-dma"
+title = "Caches and DMA"
+track = "cpu"
+kind = "quest"
+brief = "On a core with a data cache, reproduce a DMA coherency bug and fix it with cache maintenance or a non cacheable region."
+skills = ["caches", "dma", "coherency"]
+
+[[quest]]
+id = "unprivileged-tasks"
+title = "Unprivileged Code"
+track = "cpu"
+kind = "quest"
+brief = "Run application code unprivileged with MPU regions, reaching hardware only through SVC calls."
+skills = ["privilege", "mpu"]
+
+[[quest]]
+id = "trustzone-m-intro"
+title = "TrustZone-M Introduction"
+track = "cpu"
+kind = "quest"
+brief = "On a core with TrustZone-M, split a project into secure and non secure images with a non secure callable veneer."
+skills = ["trustzone", "security"]
+
+[[quest]]
+id = "pipeline-hazards"
+title = "Pipeline Hazards"
+track = "cpu"
+kind = "drill"
+brief = "Measure load use stalls and branch penalties on your core and reorder a loop to remove them."
+skills = ["pipelines", "performance"]
+
+[[quest]]
+id = "asm-fir-kernel"
+title = "Hand Written FIR Kernel"
+track = "cpu"
+kind = "quest"
+brief = "Write a FIR inner loop in assembly with SIMD multiply accumulate that beats the compiler and the DSP library on your core."
+skills = ["assembly", "dsp"]
+
+[[quest]]
+id = "aapcs-structs"
+title = "Structs Across the ABI"
+track = "cpu"
+kind = "drill"
+brief = "Show how structs are passed and returned, how variadic functions get their arguments and how 64 bit values align under the ABI."
+skills = ["abi", "structs"]
+
+[[quest]]
+id = "riscv-pmp"
+title = "RISC-V PMP"
+track = "cpu"
+kind = "quest"
+brief = "Run user mode code on RISC-V with PMP regions and handle its faults and ecalls in machine mode."
+skills = ["risc-v", "pmp"]
+
+[[quest]]
+id = "fault-escalation"
+title = "Fault Escalation"
+track = "cpu"
+kind = "drill"
+brief = "Enable the configurable fault handlers and show which faults escalate to HardFault and when."
+skills = ["faults", "escalation"]
+
+[[quest]]
+id = "multicore-boot"
+title = "Starting the Second Core"
+track = "cpu"
+kind = "quest"
+brief = "Start the second core of a dual core chip with its own stack and vector table and run a task on it."
+skills = ["multicore", "startup"]
+
+[[quest]]
+id = "compressed-instructions"
+title = "Compressed Instructions"
+track = "cpu"
+kind = "drill"
+brief = "Compare code size and speed of RV32I and RV32IC builds, and read how compressed instructions are encoded."
+skills = ["risc-v", "rvc"]
+
+[[quest]]
+id = "mini-rtos"
+title = "Mini RTOS"
+track = "rtos"
+kind = "dungeon"
+brief = "Write a small preemptive kernel with priorities, round robin, sleep, semaphores and queues, and run your weather station on it."
+skills = ["kernels", "context switching"]
+
+[[quest]]
+id = "freertos-port-reading"
+title = "Reading the Port"
+track = "rtos"
+kind = "quest"
+brief = "Annotate FreeRTOS's Cortex-M port line by line: PendSV, SVC start, tick handling and critical sections."
+skills = ["freertos", "ports"]
+
+[[quest]]
+id = "kernel-latency-comparison"
+title = "Kernel Latency Comparison"
+track = "rtos"
+kind = "quest"
+brief = "Measure context switch time and interrupt to task latency on FreeRTOS and Zephyr on the same board with the same method."
+skills = ["benchmarking", "latency"]
+
+[[quest]]
+id = "zephyr-driver"
+title = "Zephyr Driver"
+track = "rtos"
+kind = "quest"
+brief = "Write an out of tree Zephyr driver for your sensor with a devicetree binding, Kconfig options and the sensor API."
+skills = ["zephyr", "drivers"]
+
+[[quest]]
+id = "zephyr-custom-board"
+title = "Zephyr Board Definition"
+track = "rtos"
+kind = "quest"
+brief = "Write a Zephyr board definition for your own PCB so samples build for it by name."
+skills = ["zephyr", "boards"]
+
+[[quest]]
+id = "zephyr-footprint"
+title = "Zephyr Footprint"
+track = "rtos"
+kind = "drill"
+brief = "Shrink a Zephyr application's flash and RAM with Kconfig and the footprint reports, recording each change."
+skills = ["kconfig", "footprint"]
+
+[[quest]]
+id = "response-time-tool"
+title = "Response Time Analysis"
+track = "rtos"
+kind = "quest"
+brief = "Write a tool that computes worst case response times for fixed priority tasks with blocking, and compare it with your measured traces."
+skills = ["rta", "schedulability"]
+
+[[quest]]
+id = "edf-scheduler"
+title = "EDF Scheduler"
+track = "rtos"
+kind = "quest"
+brief = "Add earliest deadline first scheduling to your mini kernel and compare its overload behavior with rate monotonic."
+skills = ["edf", "scheduling"]
+
+[[quest]]
+id = "lock-costs"
+title = "The Cost of Locks"
+track = "rtos"
+kind = "drill"
+brief = "Measure the cost of a mutex, a semaphore, a critical section and a lock free path on your RTOS and pick one per use."
+skills = ["synchronization", "costs"]
+
+[[quest]]
+id = "rtos-aware-gdb"
+title = "RTOS Aware Debugging"
+track = "rtos"
+kind = "quest"
+brief = "Write a GDB Python extension that lists your RTOS's tasks with state, priority and stack use, and switches to a task's context."
+skills = ["gdb", "rtos"]
+
+[[quest]]
+id = "nuttx-tour"
+title = "NuttX Tour"
+track = "rtos"
+kind = "drill"
+brief = "Build a NuttX application for your board and compare its POSIX style API with FreeRTOS and Zephyr."
+skills = ["nuttx", "posix"]
+
+[[quest]]
+id = "isolated-tasks"
+title = "Isolated Tasks"
+track = "rtos"
+kind = "quest"
+brief = "Isolate an untrusted task with FreeRTOS-MPU or Zephyr userspace and show its bad write faults without harming others."
+skills = ["isolation", "mpu"]
+
+[[quest]]
+id = "periodic-jitter"
+title = "Periodic Task Jitter"
+track = "rtos"
+kind = "drill"
+brief = "Measure a periodic task's start jitter as load increases and explain the distribution."
+skills = ["jitter", "load"]
+
+[[quest]]
+id = "pubsub-bus"
+title = "Publish and Subscribe Bus"
+track = "rtos"
+kind = "quest"
+brief = "Build a typed publish and subscribe bus between tasks with static subscriptions and zero copy for large messages."
+skills = ["messaging", "decoupling"]
+
+[[quest]]
+id = "product-architecture"
+title = "Product Architecture"
+track = "design"
+kind = "dungeon"
+brief = "Write requirements, an architecture document and interface specs for a product of your choice, then implement the skeleton with every interface stubbed and tested."
+skills = ["requirements", "architecture"]
+
+[[quest]]
+id = "dependency-injection"
+title = "Dependency Injection in C"
+track = "design"
+kind = "quest"
+brief = "Wire drivers into application modules at startup through injected interfaces, so the same modules run on hardware and in tests."
+skills = ["dependency injection", "testability"]
+
+[[quest]]
+id = "init-order"
+title = "Init Order Resolution"
+track = "design"
+kind = "quest"
+brief = "Let components declare dependencies and have the framework start and stop them in a valid order, failing on cycles."
+skills = ["components", "dependencies"]
+
+[[quest]]
+id = "schema-protocol"
+title = "Schema Driven Protocol"
+track = "design"
+kind = "quest"
+brief = "Define your command and telemetry protocol in a schema such as protobuf with nanopb, generating C for the device and Python for the host."
+skills = ["serialization", "code generation"]
+
+[[quest]]
+id = "versioning-policy"
+title = "Versioning Policy"
+track = "design"
+kind = "drill"
+brief = "Write a versioning policy for firmware, protocol and configuration, and add the checks that enforce it."
+skills = ["versioning", "compatibility"]
+
+[[quest]]
+id = "power-state-manager"
+title = "Power State Manager"
+track = "design"
+kind = "quest"
+brief = "Centralize power modes so drivers vote on the deepest allowed sleep and the system picks it automatically."
+skills = ["power management", "architecture"]
+
+[[quest]]
+id = "fault-manager"
+title = "Fault Manager"
+track = "design"
+kind = "quest"
+brief = "Build a fault manager with codes, counters, debouncing of faults and a persistent log readable over the shell."
+skills = ["diagnostics", "faults"]
+
+[[quest]]
+id = "firmware-review"
+title = "Firmware Code Review"
+track = "design"
+kind = "drill"
+brief = "Write a review checklist for firmware and use it to review a module from an open source firmware project, filing what you find."
+skills = ["code review", "quality"]
+
+[[quest]]
+id = "pc-simulator"
+title = "Firmware on the Desktop"
+track = "design"
+kind = "dungeon"
+brief = "Apply ports and adapters until your application runs unchanged as a desktop simulator with a simple GUI standing in for the hardware."
+skills = ["hexagonal architecture", "simulation"]
+
+[[quest]]
+id = "product-variants"
+title = "Product Variants"
+track = "design"
+kind = "quest"
+brief = "Build three product variants from one codebase with a Kconfig style configuration and no `#ifdef` outside the config layer."
+skills = ["configuration", "variants"]
+
+[[quest]]
+id = "docs-as-code"
+title = "Architecture Docs as Code"
+track = "design"
+kind = "drill"
+brief = "Keep architecture diagrams and decision records in the repo, generated in CI, and write the first three decision records."
+skills = ["documentation", "adr"]
+
+[[quest]]
+id = "time-triggered-scheduler"
+title = "Time Triggered Scheduler"
+track = "design"
+kind = "quest"
+brief = "Run tasks from a static schedule table in a time triggered cooperative scheduler and prove no slot overruns under worst case input."
+skills = ["time triggered", "determinism"]
+
+[[quest]]
+id = "pid-autotune"
+title = "PID Autotune"
+track = "control"
+kind = "quest"
+brief = "Implement relay autotuning and compute PID gains from the measured oscillation on your heater or motor."
+skills = ["autotuning", "pid"]
+
+[[quest]]
+id = "kalman-1d"
+title = "Kalman Filter"
+track = "control"
+kind = "quest"
+brief = "Track position and velocity from a noisy distance sensor with a Kalman filter, tuning the noise matrices from data."
+skills = ["kalman", "estimation"]
+
+[[quest]]
+id = "ahrs"
+title = "Orientation From a 9 Axis IMU"
+track = "control"
+kind = "dungeon"
+brief = "Estimate orientation as a quaternion from gyro, accelerometer and magnetometer with a Madgwick or Mahony filter and render it live on the PC."
+skills = ["ahrs", "quaternions", "sensor fusion"]
+
+[[quest]]
+id = "bldc-six-step"
+title = "BLDC Six Step Drive"
+track = "control"
+kind = "dungeon"
+brief = "Spin a brushless motor with six step commutation from hall sensors, with current limiting and a speed loop."
+skills = ["bldc", "commutation"]
+
+[[quest]]
+id = "line-follower"
+title = "Line Following Robot"
+track = "control"
+kind = "dungeon"
+brief = "Build a robot that follows a taped line with a sensor array and PID steering, completing a lap of curves at speed."
+skills = ["robotics", "pid"]
+
+[[quest]]
+id = "balancing-robot"
+title = "Balancing Robot"
+track = "control"
+kind = "raid"
+brief = "Build a two wheeled robot that balances with sensor fusion and a cascaded control loop and can be driven over BLE."
+skills = ["balancing", "cascaded control", "robotics"]
+
+[[quest]]
+id = "state-space-model"
+title = "State Space Model"
+track = "control"
+kind = "drill"
+brief = "Model a DC motor in state space, simulate it in Python and compare the model's step response with your measured one."
+skills = ["state space", "modeling"]
+
+[[quest]]
+id = "discretization"
+title = "Discretization Methods"
+track = "control"
+kind = "drill"
+brief = "Discretize a continuous controller with forward Euler, backward Euler and Tustin and compare the results at low sample rates."
+skills = ["discretization", "digital control"]
+
+[[quest]]
+id = "feedforward"
+title = "Feedforward"
+track = "control"
+kind = "quest"
+brief = "Add feedforward to your motor speed loop and show the reduced tracking error on a ramp."
+skills = ["feedforward", "tracking"]
+
+[[quest]]
+id = "audio-effects"
+title = "Real Time Audio Effects"
+track = "control"
+kind = "quest"
+brief = "Process audio from I2S in to I2S out with an echo and a three band equalizer, under 5 ms latency."
+skills = ["audio", "real time dsp"]
+
+[[quest]]
+id = "coefficient-quantization"
+title = "Coefficient Quantization"
+track = "control"
+kind = "drill"
+brief = "Quantize filter coefficients to Q15 and Q31 and plot how the response and pole positions move."
+skills = ["quantization", "filters"]
+
+[[quest]]
+id = "imu-calibration"
+title = "IMU Calibration"
+track = "control"
+kind = "quest"
+brief = "Calibrate magnetometer hard and soft iron and accelerometer offsets and scale, and show the corrected readings on a sphere plot."
+skills = ["calibration", "imu"]
+
+[[quest]]
+id = "power-budget-model"
+title = "Power Budget Model"
+track = "power"
+kind = "quest"
+brief = "Model your product's energy per state and per event in a script, then verify each line against measurement within 10 percent."
+skills = ["power budgets", "modeling"]
+
+[[quest]]
+id = "solar-harvesting"
+title = "Solar Harvesting Node"
+track = "power"
+kind = "dungeon"
+brief = "Run a sensor node from a small solar cell and supercapacitor through a harvester IC, surviving a week of indoor light."
+skills = ["energy harvesting", "supercapacitors"]
+
+[[quest]]
+id = "leakage-hunt"
+title = "Leakage Hunt"
+track = "power"
+kind = "drill"
+brief = "Find every microamp on a board that sleeps higher than the datasheet promises, from pull ups to regulators, and document each."
+skills = ["leakage", "troubleshooting"]
+
+[[quest]]
+id = "fuel-gauge"
+title = "Fuel Gauge"
+track = "power"
+kind = "quest"
+brief = "Track battery state of charge with a fuel gauge IC or coulomb counting and compare its estimate with a full discharge."
+skills = ["fuel gauges", "batteries"]
+
+[[quest]]
+id = "regulator-iq"
+title = "Regulator Quiescent Current"
+track = "power"
+kind = "drill"
+brief = "Compare quiescent current and light load efficiency of three regulators and pick one for a 10 uA design."
+skills = ["regulators", "quiescent current"]
+
+[[quest]]
+id = "dvfs"
+title = "Clock Scaling by Load"
+track = "power"
+kind = "quest"
+brief = "Change the core clock with the workload and measure energy per task to find whether racing to sleep wins."
+skills = ["dvfs", "energy"]
+
+[[quest]]
+id = "ble-beacon-microamps"
+title = "Microamp Beacon"
+track = "power"
+kind = "quest"
+brief = "Get a BLE beacon below 10 uA average with a profile that shows where every remaining microamp goes."
+skills = ["ble", "low power"]
+
+[[quest]]
+id = "power-sequencing"
+title = "Power Sequencing"
+track = "power"
+kind = "drill"
+brief = "Read a chip's power sequencing requirements and implement them with regulator enables and a supervisor, verified on the scope."
+skills = ["sequencing", "supervisors"]
+
+[[quest]]
+id = "four-layer-board"
+title = "Four Layer Board"
+track = "pcb"
+kind = "dungeon"
+brief = "Design a four layer board with a documented stackup, solid planes and your MCU, regulator and a fast interface."
+skills = ["stackups", "planes", "layout"]
+
+[[quest]]
+id = "usb-differential-pair"
+title = "USB Differential Pair"
+track = "pcb"
+kind = "quest"
+brief = "Route USB data lines as a differential pair at the right impedance with length matching and no stubs, and pass an eye check if you can borrow the gear."
+skills = ["differential pairs", "usb"]
+
+[[quest]]
+id = "controlled-impedance"
+title = "Controlled Impedance"
+track = "pcb"
+kind = "drill"
+brief = "Compute trace geometry for 50 Ohm single ended and 90 Ohm differential on your fab's stackup and order with impedance control."
+skills = ["impedance", "stackups"]
+
+[[quest]]
+id = "power-supply-board"
+title = "Power Supply Board"
+track = "pcb"
+kind = "dungeon"
+brief = "Design a power board with input protection, a buck, an LDO, a battery charger and power path, and characterize it fully."
+skills = ["power design", "characterization"]
+
+[[quest]]
+id = "dfm-review"
+title = "DFM Review"
+track = "pcb"
+kind = "drill"
+brief = "Run your board through a fab's DFM check and fix silkscreen, paste apertures and annular ring issues it flags."
+skills = ["dfm", "manufacturing"]
+
+[[quest]]
+id = "test-points-fixture"
+title = "Test Points and Fixture"
+track = "pcb"
+kind = "quest"
+brief = "Add test points for every rail and bus and build a simple pogo pin fixture that contacts them."
+skills = ["testability", "fixtures"]
+
+[[quest]]
+id = "thermal-pads"
+title = "Thermal Pads and Vias"
+track = "pcb"
+kind = "drill"
+brief = "Design thermal vias and copper for a QFN pad and a hot regulator, and verify temperatures with a thermocouple."
+skills = ["thermal design", "vias"]
+
+[[quest]]
+id = "panelization"
+title = "Panelization"
+track = "pcb"
+kind = "drill"
+brief = "Panelize your board with rails, fiducials and breakaway tabs for assembly."
+skills = ["panels", "manufacturing"]
+
+[[quest]]
+id = "rf-module-integration"
+title = "RF Module Integration"
+track = "pcb"
+kind = "quest"
+brief = "Integrate a pre certified radio module with the antenna keep out and ground clearance its guide requires, and verify range."
+skills = ["rf modules", "layout"]
+
+[[quest]]
+id = "mixed-signal-layout"
+title = "Mixed Signal Layout"
+track = "pcb"
+kind = "quest"
+brief = "Lay out analog and digital sections on one ground with careful partitioning and measure the ADC noise against your earlier board."
+skills = ["mixed signal", "partitioning"]
+
+[[quest]]
+id = "hierarchical-schematics"
+title = "Hierarchical Schematics"
+track = "pcb"
+kind = "drill"
+brief = "Restructure a schematic into hierarchical sheets with reusable blocks for power, MCU and connectors."
+skills = ["schematics", "reuse"]
+
+[[quest]]
+id = "revision-b"
+title = "Revision B"
+track = "pcb"
+kind = "dungeon"
+brief = "Take your first board to revision B, closing every bring up issue and re verifying each one on the new boards."
+skills = ["revisions", "verification"]
+
+[[quest]]
+id = "riscv-soft-core"
+title = "RISC-V Soft Core"
+track = "fpga"
+kind = "raid"
+brief = "Build an RV32I CPU in Verilog, first single cycle then pipelined, that runs C programs from block RAM and passes the ISA tests in simulation."
+skills = ["cpu design", "risc-v", "pipelines"]
+
+[[quest]]
+id = "wishbone-soc"
+title = "Wishbone SoC"
+track = "fpga"
+kind = "quest"
+brief = "Connect your CPU or a soft core to GPIO, UART and timer peripherals over a Wishbone bus with a memory map and a C header for it."
+skills = ["wishbone", "soc"]
+
+[[quest]]
+id = "spi-flash-reader"
+title = "Reading SPI Flash"
+track = "fpga"
+kind = "quest"
+brief = "Read data from the configuration SPI flash at runtime and display an image or play a sound stored after the bitstream."
+skills = ["spi flash", "storage"]
+
+[[quest]]
+id = "fpga-fir"
+title = "FIR in Hardware"
+track = "fpga"
+kind = "quest"
+brief = "Implement a pipelined fixed point FIR filter on the DSP blocks and compare its throughput with your MCU version."
+skills = ["dsp", "pipelining"]
+
+[[quest]]
+id = "fpga-logic-analyzer"
+title = "FPGA Logic Analyzer"
+track = "fpga"
+kind = "dungeon"
+brief = "Build a logic analyzer in the FPGA with triggers, block RAM capture and upload to sigrok or your own viewer."
+skills = ["instruments", "triggers", "bram"]
+
+[[quest]]
+id = "i2c-controller-verilog"
+title = "I2C Controller in Verilog"
+track = "fpga"
+kind = "quest"
+brief = "Write an I2C controller with clock stretching support and read a sensor from logic alone."
+skills = ["i2c", "verilog"]
+
+[[quest]]
+id = "async-fifo"
+title = "Async FIFO"
+track = "fpga"
+kind = "quest"
+brief = "Build an asynchronous FIFO with Gray code pointers, verify it formally and with randomized simulation at unrelated clocks."
+skills = ["cdc", "gray codes", "formal"]
+
+[[quest]]
+id = "timing-constraints"
+title = "Timing Constraints"
+track = "fpga"
+kind = "drill"
+brief = "Write constraints for clocks, inputs, outputs, false paths and multicycle paths, and show their effect in the timing report."
+skills = ["constraints", "sdc"]
+
+[[quest]]
+id = "resource-tradeoffs"
+title = "Resource Trade-offs"
+track = "fpga"
+kind = "drill"
+brief = "Implement one function using LUTs, block RAM and DSP blocks in turn and table area, speed and power."
+skills = ["resources", "tradeoffs"]
+
+[[quest]]
+id = "constrained-random"
+title = "Constrained Random Verification"
+track = "fpga"
+kind = "quest"
+brief = "Verify your UART or FIFO with constrained random stimulus, a scoreboard and functional coverage in cocotb."
+skills = ["verification", "coverage"]
+
+[[quest]]
+id = "mcu-fpga-bridge"
+title = "MCU to FPGA Bridge"
+track = "fpga"
+kind = "quest"
+brief = "Connect your MCU to an FPGA register file over SPI and control FPGA peripherals from firmware."
+skills = ["interfaces", "register maps"]
+
+[[quest]]
+id = "text-mode-display"
+title = "Text Mode Display"
+track = "fpga"
+kind = "dungeon"
+brief = "Build a text mode video controller with a font ROM and character RAM written over UART, turning a monitor into a terminal."
+skills = ["video", "fonts"]
+
+[[quest]]
+id = "read-vhdl"
+title = "Reading VHDL"
+track = "fpga"
+kind = "drill"
+brief = "Read a small VHDL module, simulate it with GHDL and port it to Verilog with a shared testbench."
+skills = ["vhdl", "porting"]
+
+[[quest]]
+id = "modern-hdl"
+title = "A Modern HDL"
+track = "fpga"
+kind = "quest"
+brief = "Implement your UART in Amaranth, SpinalHDL or Chisel and compare the code and generated Verilog with yours."
+skills = ["hdl", "generators"]
+
+[[quest]]
+id = "platform-driver"
+title = "Platform Driver"
+track = "linux"
+kind = "quest"
+brief = "Write a platform driver bound through a device tree compatible string, using managed resources in probe."
+skills = ["platform drivers", "devm"]
+
+[[quest]]
+id = "i2c-iio-driver"
+title = "I2C IIO Driver"
+track = "linux"
+kind = "dungeon"
+brief = "Write a kernel I2C driver for your sensor that exposes channels through IIO, with scale attributes and a device tree binding."
+skills = ["iio", "i2c", "kernel drivers"]
+
+[[quest]]
+id = "threaded-irq-driver"
+title = "Threaded IRQ Driver"
+track = "linux"
+kind = "quest"
+brief = "Handle a GPIO interrupt in a kernel driver with a threaded handler and report events to userspace through poll."
+skills = ["interrupts", "kernel"]
+
+[[quest]]
+id = "kernel-tracing"
+title = "Kernel Tracing"
+track = "linux"
+kind = "drill"
+brief = "Debug your driver with dynamic debug and ftrace's function graph tracer, and find where its probe spends time."
+skills = ["ftrace", "dynamic debug"]
+
+[[quest]]
+id = "kernel-debugger"
+title = "Kernel Debugger"
+track = "linux"
+kind = "quest"
+brief = "Debug a kernel module with kgdb over serial or with JTAG and break inside its probe function."
+skills = ["kgdb", "debugging"]
+
+[[quest]]
+id = "buildroot-package"
+title = "Buildroot Package"
+track = "linux"
+kind = "quest"
+brief = "Add your application as a Buildroot package in an external tree with its own defconfig."
+skills = ["buildroot", "packaging"]
+
+[[quest]]
+id = "yocto-first-image"
+title = "First Yocto Image"
+track = "linux"
+kind = "dungeon"
+brief = "Build a minimal Yocto image for your board with your own layer, a recipe for your application and a custom image recipe."
+skills = ["yocto", "bitbake", "layers"]
+
+[[quest]]
+id = "u-boot-scripts"
+title = "U-Boot Scripts"
+track = "linux"
+kind = "drill"
+brief = "Write a U-Boot boot script that tries a primary kernel, falls back to a secondary and counts boot attempts."
+skills = ["u-boot", "fallback"]
+
+[[quest]]
+id = "fast-boot"
+title = "Fast Boot"
+track = "linux"
+kind = "quest"
+brief = "Cut your board's boot to application from power on below two seconds, with a log of every saving."
+skills = ["boot time", "optimization"]
+
+[[quest]]
+id = "read-only-rootfs"
+title = "Read Only Root"
+track = "linux"
+kind = "quest"
+brief = "Make the root filesystem read only with an overlay for writable data, and survive pulling the power during writes."
+skills = ["rootfs", "robustness"]
+
+[[quest]]
+id = "ab-rootfs-updates"
+title = "A/B Root Updates"
+track = "linux"
+kind = "dungeon"
+brief = "Add A/B root filesystem updates with an update framework such as RAUC or SWUpdate, including automatic rollback on a failed boot."
+skills = ["updates", "rollback"]
+
+[[quest]]
+id = "kernel-config-trim"
+title = "Trim the Kernel"
+track = "linux"
+kind = "drill"
+brief = "Trim your kernel configuration to what your board needs and measure size and boot time saved."
+skills = ["kconfig", "size"]
+
+[[quest]]
+id = "preempt-rt"
+title = "PREEMPT_RT"
+track = "linux"
+kind = "quest"
+brief = "Build a PREEMPT_RT kernel, run cyclictest under load and compare worst case latency with the stock kernel."
+skills = ["real time linux", "latency"]
+
+[[quest]]
+id = "rpmsg-amp"
+title = "Linux and MCU Cores"
+track = "linux"
+kind = "quest"
+brief = "On a SoC with an application core and an MCU core, load MCU firmware with remoteproc and exchange messages over rpmsg."
+skills = ["remoteproc", "rpmsg", "amp"]
+
+[[quest]]
+id = "ble-companion-app"
+title = "BLE Companion App"
+track = "wireless"
+kind = "quest"
+brief = "Write a central app on PC or phone that pairs, bonds and configures your device over a custom BLE service."
+skills = ["ble", "pairing"]
+
+[[quest]]
+id = "ble-dfu"
+title = "BLE Firmware Update"
+track = "wireless"
+kind = "dungeon"
+brief = "Update firmware over BLE with your own transfer protocol into the inactive slot and a verified swap."
+skills = ["ble", "ota"]
+
+[[quest]]
+id = "wifi-ota"
+title = "Wi-Fi OTA"
+track = "wireless"
+kind = "dungeon"
+brief = "Update firmware over HTTPS from your own server with resume, verification and automatic rollback on a failed boot."
+skills = ["ota", "https", "rollback"]
+
+[[quest]]
+id = "thread-network"
+title = "Thread Network"
+track = "wireless"
+kind = "dungeon"
+brief = "Build a Thread network of three nodes with OpenThread and a border router, exchanging CoAP messages with your PC."
+skills = ["thread", "802.15.4", "coap"]
+
+[[quest]]
+id = "lorawan-node"
+title = "LoRaWAN Node"
+track = "wireless"
+kind = "quest"
+brief = "Join a LoRaWAN network server you run with OTAA and send uplinks that respect duty cycle limits."
+skills = ["lorawan", "networks"]
+
+[[quest]]
+id = "cellular-modem"
+title = "Cellular Modem"
+track = "wireless"
+kind = "quest"
+brief = "Drive an LTE-M or NB-IoT modem with AT commands, send data and use power saving mode."
+skills = ["cellular", "at commands"]
+
+[[quest]]
+id = "antenna-tuning"
+title = "Antenna Tuning"
+track = "wireless"
+kind = "drill"
+brief = "Measure an antenna's return loss with a small vector network analyzer and improve it with a matching network."
+skills = ["antennas", "vna"]
+
+[[quest]]
+id = "coexistence"
+title = "Radio Coexistence"
+track = "wireless"
+kind = "drill"
+brief = "Measure Wi-Fi throughput with and without BLE activity on a combo chip and tune the coexistence settings."
+skills = ["coexistence", "throughput"]
+
+[[quest]]
+id = "fleet-provisioning"
+title = "Fleet Provisioning"
+track = "wireless"
+kind = "quest"
+brief = "Give each device a unique identity and certificate at manufacture with a provisioning script and a device registry."
+skills = ["identity", "provisioning"]
+
+[[quest]]
+id = "ble-mesh"
+title = "BLE Mesh"
+track = "wireless"
+kind = "quest"
+brief = "Build a BLE mesh of lights and switches with provisioning and group addressing."
+skills = ["ble mesh", "networking"]
+
+[[quest]]
+id = "duty-cycle-rules"
+title = "Duty Cycle Rules"
+track = "wireless"
+kind = "drill"
+brief = "Compute the transmit limits your LoRa or sub GHz device must respect in your region and enforce them in firmware."
+skills = ["regulations", "duty cycle"]
+
+[[quest]]
+id = "sdr-own-signal"
+title = "See Your Own Signal"
+track = "wireless"
+kind = "drill"
+brief = "Watch your own device's transmissions with an SDR receiver and identify bursts, channels and modulation."
+skills = ["sdr", "spectrum"]
+
+[[quest]]
+id = "hil-rig"
+title = "Hardware in the Loop Rig"
+track = "testing"
+kind = "dungeon"
+brief = "Build a rig where a second board simulates sensors and checks actuator outputs while pytest drives scenarios against your device."
+skills = ["hil", "automation", "pytest"]
+
+[[quest]]
+id = "mutation-testing"
+title = "Mutation Testing"
+track = "testing"
+kind = "quest"
+brief = "Run mutation testing on your host tests and kill the surviving mutants that matter."
+skills = ["mutation testing", "test quality"]
+
+[[quest]]
+id = "renode-peripheral-model"
+title = "Peripheral Model"
+track = "testing"
+kind = "quest"
+brief = "Write a Renode model of your sensor so your full firmware runs in simulation with realistic readings."
+skills = ["renode", "modeling"]
+
+[[quest]]
+id = "contract-tests"
+title = "Contract Tests"
+track = "testing"
+kind = "quest"
+brief = "Run the same driver contract tests against your fake and against real hardware, so the fake cannot drift."
+skills = ["contract tests", "fakes"]
+
+[[quest]]
+id = "misra-check"
+title = "MISRA Check"
+track = "testing"
+kind = "drill"
+brief = "Run a MISRA C checker over one module, fix one category of findings and write deviations for the rest."
+skills = ["misra", "coding standards"]
+
+[[quest]]
+id = "protocol-integration-tests"
+title = "Protocol Integration Tests"
+track = "testing"
+kind = "quest"
+brief = "Test your device's protocol from pytest over serial with fixtures that flash, reset and capture logs."
+skills = ["integration tests", "pytest"]
+
+[[quest]]
+id = "flaky-tests"
+title = "Flaky Test Hunt"
+track = "testing"
+kind = "drill"
+brief = "Find the cause of a flaky hardware test and make it deterministic without widening every timeout."
+skills = ["flakiness", "determinism"]
+
+[[quest]]
+id = "soak-test"
+title = "Soak Test"
+track = "testing"
+kind = "quest"
+brief = "Run your device for 72 hours under scripted load, collecting resets, memory high water marks and timing metrics."
+skills = ["soak testing", "metrics"]
+
+[[quest]]
+id = "golden-output-tests"
+title = "Golden Output Tests"
+track = "testing"
+kind = "drill"
+brief = "Compare firmware output in QEMU against golden files in CI and review diffs when behavior changes on purpose."
+skills = ["golden tests", "regression"]
+
+[[quest]]
+id = "requirements-trace"
+title = "Requirements Traceability"
+track = "testing"
+kind = "drill"
+brief = "Tag tests with requirement IDs and generate a report of covered and uncovered requirements."
+skills = ["traceability", "requirements"]
+
+[[quest]]
+id = "signed-updates"
+title = "Signed Firmware Updates"
+track = "security"
+kind = "dungeon"
+brief = "Make your bootloader verify an Ed25519 or ECDSA signature before running any image, with signing in the release pipeline and keys kept off the build machine."
+skills = ["signatures", "secure boot", "key management"]
+
+[[quest]]
+id = "mcuboot"
+title = "MCUboot"
+track = "security"
+kind = "quest"
+brief = "Integrate MCUboot with signed images, swap based upgrades and confirmation, and test a rollback after a bad image."
+skills = ["mcuboot", "upgrades"]
+
+[[quest]]
+id = "crypto-benchmarks"
+title = "Crypto Benchmarks"
+track = "security"
+kind = "drill"
+brief = "Benchmark AES, SHA-256 and ECDSA in software and on your chip's accelerators, measuring time, code size and stack."
+skills = ["cryptography", "benchmarking"]
+
+[[quest]]
+id = "anti-rollback"
+title = "Anti-rollback"
+track = "security"
+kind = "quest"
+brief = "Stop downgrades to old vulnerable firmware with a monotonic security counter in OTP or protected flash."
+skills = ["anti-rollback", "counters"]
+
+[[quest]]
+id = "encrypted-storage"
+title = "Encrypted Storage"
+track = "security"
+kind = "quest"
+brief = "Encrypt secrets in flash with authenticated encryption and a device unique key, and show a raw dump reveals nothing."
+skills = ["aead", "key derivation"]
+
+[[quest]]
+id = "glitch-your-own-board"
+title = "Glitch Your Own Board"
+track = "security"
+kind = "dungeon"
+brief = "In your own lab, bypass a password check on your own MCU with a voltage glitch, then harden the code with redundant checks and random delays and show the attack stops working."
+skills = ["fault injection", "hardening"]
+
+[[quest]]
+id = "timing-attack-own-pin"
+title = "Timing Attack on Your PIN"
+track = "security"
+kind = "quest"
+brief = "Recover a PIN from your own device's naive comparison by timing UART replies, then fix it with a constant time compare and a regression test."
+skills = ["side channels", "constant time"]
+
+[[quest]]
+id = "secure-element"
+title = "Secure Element"
+track = "security"
+kind = "quest"
+brief = "Store a device key in a secure element and sign challenges with it, so the private key never exists in MCU flash."
+skills = ["secure elements", "keys"]
+
+[[quest]]
+id = "production-lockdown"
+title = "Production Lockdown"
+track = "security"
+kind = "quest"
+brief = "Define the production configuration: debug locked, bootloader protected and provisioning steps, and verify each on a test board."
+skills = ["provisioning", "debug lock"]
+
+[[quest]]
+id = "memory-hardening"
+title = "Memory Hardening"
+track = "security"
+kind = "drill"
+brief = "Enable stack protectors, non executable RAM and guard regions, and measure the overhead of each."
+skills = ["hardening", "mpu"]
+
+[[quest]]
+id = "safe-states"
+title = "Safe States"
+track = "security"
+kind = "drill"
+brief = "Define the safe state of every actuator output during reset, faults and boot, and verify pins stay safe with the scope."
+skills = ["safe states", "functional safety"]
+
+[[quest]]
+id = "fuzz-device-protocol"
+title = "Fuzz the Device"
+track = "security"
+kind = "quest"
+brief = "Fuzz your device's binary protocol from the host over UART, find a crash, fix it and keep the input as a regression test."
+skills = ["fuzzing", "robustness"]
+
+[[quest]]
+id = "half-bridge-driver"
+title = "Half Bridge Gate Driver"
+track = "electronics"
+kind = "quest"
+brief = "Drive a MOSFET half bridge with a bootstrap gate driver, measure switching edges and dead time, and keep shoot through out."
+skills = ["gate drivers", "power stages"]
+
+[[quest]]
+id = "buck-from-scratch"
+title = "Design a Buck Converter"
+track = "electronics"
+kind = "dungeon"
+brief = "Design a buck converter around a controller IC: choose the inductor and capacitors, lay out the hot loop, then measure efficiency, ripple and load step response."
+skills = ["switching converters", "layout"]
+
+[[quest]]
+id = "soft-start-inrush"
+title = "Inrush and Soft Start"
+track = "electronics"
+kind = "quest"
+brief = "Limit inrush current into a large capacitor bank with a load switch or soft start, and capture the current with and without it."
+skills = ["inrush", "load switches"]
+
+[[quest]]
+id = "op-amp-stability"
+title = "Op Amp Stability"
+track = "electronics"
+kind = "drill"
+brief = "Make an op amp oscillate by driving a capacitive load, then fix it with an isolation resistor, showing both on the scope."
+skills = ["stability", "op amps"]
+
+[[quest]]
+id = "precision-reference"
+title = "Precision Measurement"
+track = "electronics"
+kind = "quest"
+brief = "Measure a voltage to 0.1 percent with an external reference and a calibrated front end, including drift over temperature."
+skills = ["references", "precision"]
+
+[[quest]]
+id = "isolated-interface"
+title = "Isolated Interface"
+track = "electronics"
+kind = "quest"
+brief = "Isolate an RS-485 or USB link with a digital isolator and isolated supply, and verify isolation and signal timing."
+skills = ["isolation", "safety"]
+
+[[quest]]
+id = "transient-protection"
+title = "Transient Protection"
+track = "electronics"
+kind = "drill"
+brief = "Size TVS diodes and series elements for supply transients on paper and in SPICE, then compare with a datasheet application note."
+skills = ["transients", "protection"]
+
+[[quest]]
+id = "class-d-amplifier"
+title = "Class D Amplifier"
+track = "electronics"
+kind = "dungeon"
+brief = "Drive a speaker from MCU PWM through a half bridge and LC output filter, and measure distortion and efficiency."
+skills = ["class d", "audio", "power"]
+
+[[quest]]
+id = "current-loop"
+title = "4 to 20 mA Loop"
+track = "electronics"
+kind = "quest"
+brief = "Build a 4 to 20 mA transmitter and receiver pair and read a sensor over 50 meters of cable."
+skills = ["current loops", "industrial"]
+
+[[quest]]
+id = "coupling-and-shielding"
+title = "Coupling and Shielding"
+track = "electronics"
+kind = "drill"
+brief = "Demonstrate capacitive and inductive coupling between two wires and reduce it with twisting, spacing and shielding."
+skills = ["crosstalk", "shielding"]
+
+[[quest]]
+id = "thermocouple-frontend"
+title = "Thermocouple Front End"
+track = "electronics"
+kind = "quest"
+brief = "Measure temperature with a thermocouple, amplifier and cold junction compensation, accurate to 1 degree against a reference."
+skills = ["thermocouples", "compensation"]
+
+[[quest]]
+id = "errata-sheet"
+title = "Read the Errata"
+track = "electronics"
+kind = "drill"
+brief = "Read your MCU's errata sheet end to end and list which items affect your past projects and what you will do about them."
+skills = ["errata", "datasheets"]
+
+[[quest]]
+id = "b-boss-connected-product"
+title = "BOSS: The Connected Product"
+track = "design"
+kind = "boss"
+brief = "Ship a complete connected device: your own four layer board, firmware on an RTOS with a documented architecture, BLE or Wi-Fi with signed over the air updates and rollback, a measured power budget, a fault manager and a hardware in the loop test suite in CI."
+skills = ["everything from B-Rank"]
