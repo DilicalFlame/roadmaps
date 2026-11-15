@@ -1,11 +1,879 @@
-# E-Rank: TODO theme
-# Level of this rank: Absolute beginner. Tools, first programs, core vocabulary. Mostly drills.
+# E-Rank: First Packet
+# Meet the network from the outside: addresses, ports, layers, tools, captures,
+# a lab of network namespaces and the first TCP and UDP programs. Mostly drills.
 # List quests in the recommended order. Keep the boss block last.
+# --- Vocabulary and addresses ---
 
 [[quest]]
-id = "e-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "layers-map"
+title = "The Layers on One Page"
+track = "found"
+kind = "drill"
+brief = "Draw the five layer model (physical, link, network, transport, application) and place 20 terms you have heard (Ethernet, Wi-Fi, IP, TCP, UDP, HTTP, DNS, TLS, ARP, MAC, port, router, switch, ...) into it with a one line reason each. Keep the page; later quests refer back to it."
+skills = ["layered model", "vocabulary"]
+
+[[quest]]
+id = "own-addresses"
+title = "Your Own Addresses"
+track = "found"
+kind = "drill"
+brief = "List every interface on your machine with `ip addr` (or `ipconfig /all`) and write down its IPv4 and IPv6 addresses, MAC, MTU and state. Explain every line of the output in a short note."
+skills = ["interfaces", "ip addr"]
+
+[[quest]]
+id = "dotted-quad"
+title = "Dotted Quad by Hand"
+track = "found"
+kind = "drill"
+brief = "Convert ten IPv4 addresses between dotted decimal, binary and a 32 bit integer on paper, then write a tiny program that converts both ways and agrees with your answers."
+skills = ["IPv4 addresses", "binary"]
+
+[[quest]]
+id = "subnet-drill"
+title = "Subnetting Drill"
+track = "found"
+kind = "drill"
+brief = "For 15 CIDR prefixes from /8 to /31, compute network address, broadcast, first and last host and host count on paper, then check every answer with `ipcalc` or Python's `ipaddress`."
+skills = ["CIDR", "subnet masks"]
+
+[[quest]]
+id = "subnet-calc"
+title = "Subnet Calculator"
+track = "found"
+kind = "quest"
+brief = "Write a CLI `subnet 192.168.10.77/26` that prints network, broadcast, mask, wildcard, host range and host count, splits a prefix into N equal subnets, and rejects invalid input with a clear error. Test it against your drill answers."
+skills = ["CIDR", "input validation"]
+
+[[quest]]
+id = "ipv6-shapes"
+title = "IPv6 Address Shapes"
+track = "found"
+kind = "drill"
+brief = "Expand and compress 15 IPv6 addresses by the RFC 5952 rules and classify each as loopback, link local, unique local, global, multicast or IPv4 mapped. Check your answers with a short program."
+skills = ["IPv6", "RFC 5952"]
+
+[[quest]]
+id = "special-ranges"
+title = "Special Address Ranges"
+track = "found"
+kind = "drill"
+brief = "Write `classify(addr)` that knows the private, loopback, link local, CGNAT, multicast and documentation ranges of IPv4 and IPv6, with one test per range."
+skills = ["address ranges"]
+
+[[quest]]
+id = "who-listens"
+title = "Who Is Listening"
+track = "found"
+kind = "drill"
+brief = "List every listening socket on your machine with `ss -tulpn` (or `netstat -ano`, `lsof -i`), name the process behind each and say whether it accepts connections from other machines."
+skills = ["ss", "ports"]
+
+[[quest]]
+id = "well-known-ports"
+title = "Well Known Ports"
+track = "found"
+kind = "drill"
+brief = "Learn 20 well known ports from `/etc/services` and the IANA registry, then write a flash card quiz program that asks port to service and service to port."
+skills = ["ports", "IANA"]
+# --- Looking at traffic ---
+
+[[quest]]
+id = "ping-ttl"
+title = "Ping and TTL"
+track = "found"
+kind = "drill"
+brief = "Ping localhost, your gateway and a public host that allows it. Record RTT, loss and the TTL of the replies and estimate from the TTL how many hops away each host is."
+skills = ["ping", "ICMP", "TTL"]
+
+[[quest]]
+id = "traceroute-read"
+title = "Read a Traceroute"
+track = "found"
+kind = "drill"
+brief = "Run `traceroute`, `tracert` or `mtr` to two destinations and annotate every hop: RTT jumps, missing replies, private addresses. Explain how expiring TTLs make the tool work."
+skills = ["traceroute"]
+
+[[quest]]
+id = "first-capture"
+title = "First Capture"
+track = "found"
+kind = "drill"
+brief = "Serve a folder with `python3 -m http.server`, fetch a page from it and capture the exchange in Wireshark. Mark the TCP handshake, the request, the response and the close."
+skills = ["Wireshark", "TCP handshake"]
+
+[[quest]]
+id = "tcpdump-filters"
+title = "tcpdump Filters"
+track = "found"
+kind = "drill"
+brief = "Write capture filters for 12 cases (one host, one port, only SYN packets, only DNS, ICMP except echo, ...) and prove each one on traffic you generate yourself."
+skills = ["tcpdump", "BPF filters"]
+
+[[quest]]
+id = "display-filters"
+title = "Wireshark Display Filters"
+track = "perf"
+kind = "drill"
+brief = "Write 12 display filters (retransmissions, HTTP 404 responses, DNS NXDOMAIN, TCP zero window, one conversation, ...) and save them as filter buttons in a Wireshark profile of your own."
+skills = ["display filters"]
+
+[[quest]]
+id = "arp-table"
+title = "MAC Addresses and the ARP Table"
+track = "found"
+kind = "drill"
+brief = "Inspect `ip neigh`, flush it, ping a neighbor and capture the ARP request and reply. Explain every field of both packets."
+skills = ["ARP", "MAC addresses"]
+
+[[quest]]
+id = "wireshark-stats"
+title = "Wireshark Statistics"
+track = "perf"
+kind = "drill"
+brief = "Use Conversations, Endpoints, Protocol Hierarchy and I/O Graphs on a ten minute capture of your own machine and describe the traffic in five sentences."
+skills = ["Wireshark statistics"]
+# --- The lab: network namespaces ---
+
+[[quest]]
+id = "netns-two"
+title = "Your First Network Namespace"
+track = "found"
+kind = "drill"
+brief = "Create two network namespaces joined by a veth pair with `ip netns` and `ip link`, assign addresses and ping across. Save the commands as `lab/two-hosts.sh` with a matching teardown."
+skills = ["network namespaces", "veth"]
+
+[[quest]]
+id = "netns-bridge"
+title = "Three Hosts on a Bridge"
+track = "found"
+kind = "drill"
+brief = "Extend your lab to three namespaces on a Linux bridge, all able to ping each other, and show the bridge's MAC table with `bridge fdb`."
+skills = ["Linux bridge", "lab scripting"]
+
+[[quest]]
+id = "bridge-learning"
+title = "Watch a Bridge Learn"
+track = "link"
+kind = "drill"
+brief = "In the bridge lab, flush the forwarding database, ping between hosts and watch entries appear with `bridge monitor fdb`. Explain flooding before learning."
+skills = ["MAC learning", "flooding"]
+
+[[quest]]
+id = "netns-router"
+title = "A Router Namespace"
+track = "found"
+kind = "drill"
+brief = "Put two subnets on either side of a router namespace with IP forwarding on, give each host a default route and trace the path between them."
+skills = ["IP forwarding", "default route"]
+
+[[quest]]
+id = "netns-nat"
+title = "NAT Out of the Lab"
+track = "found"
+kind = "drill"
+brief = "Give the lab internet access through your host with an nftables masquerade rule, and capture on both sides to show the address translation."
+skills = ["NAT", "masquerade"]
+
+[[quest]]
+id = "route-table-read"
+title = "Read the Routing Table"
+track = "route"
+kind = "drill"
+brief = "Explain every line of `ip route` and `ip -6 route` on your machine and in your router namespace, then predict the route for five destinations and check with `ip route get`."
+skills = ["routing table"]
+
+[[quest]]
+id = "lpm-by-hand"
+title = "Longest Prefix Match by Hand"
+track = "route"
+kind = "drill"
+brief = "Given a ten entry table with overlapping prefixes, pick the next hop for 15 addresses on paper. Load the same routes into a lab namespace and check every answer with `ip route get`."
+skills = ["longest prefix match"]
+
+[[quest]]
+id = "static-two-routers"
+title = "Static Routes, Two Routers"
+track = "route"
+kind = "drill"
+brief = "Build a lab with two routers and three subnets where every host reaches every other with static routes only. Remove one route and find the break with traceroute."
+skills = ["static routing"]
+
+[[quest]]
+id = "routing-loop"
+title = "Make a Routing Loop"
+track = "route"
+kind = "drill"
+brief = "Point two lab routers at each other for one prefix, watch the TTL run out in a capture, and fix the loop."
+skills = ["routing loops", "TTL"]
+
+[[quest]]
+id = "nic-inspect"
+title = "Inspect Your NIC"
+track = "link"
+kind = "drill"
+brief = "Read link speed, duplex, offloads and error counters with `ethtool` and `ip -s link` for your real interface and a veth, and explain what each counter would mean if it grew."
+skills = ["ethtool", "NIC counters"]
+
+[[quest]]
+id = "mtu-probe"
+title = "Find the MTU"
+track = "link"
+kind = "drill"
+brief = "Lower the MTU on one side of a lab veth pair and use `ping -M do -s` to find the largest packet that passes. Explain what happens to bigger packets with and without the do not fragment bit."
+skills = ["MTU", "path MTU"]
+# --- Names ---
+
+[[quest]]
+id = "dig-basics"
+title = "dig Basics"
+track = "dns"
+kind = "drill"
+brief = "Query A, AAAA, MX, TXT, NS and CNAME records with `dig` and explain every section of the output, including the flags line."
+skills = ["dig", "record types"]
+
+[[quest]]
+id = "dig-trace"
+title = "Follow the Delegation"
+track = "dns"
+kind = "drill"
+brief = "Run `dig +trace` for a name and explain each step from the root servers to the authoritative answer."
+skills = ["delegation", "root servers"]
+
+[[quest]]
+id = "resolver-order"
+title = "The Hosts File and Resolver Order"
+track = "dns"
+kind = "drill"
+brief = "Override a name in `/etc/hosts`, find which tools honor it and which bypass it, and explain `nsswitch.conf` and `resolv.conf` (or the systemd-resolved setup) on your system."
+skills = ["resolver configuration"]
+
+[[quest]]
+id = "dns-capture"
+title = "DNS in a Capture"
+track = "dns"
+kind = "drill"
+brief = "Capture a lookup and find the transaction ID, flags, question and answer sections in Wireshark. Repeat for a name that does not exist and compare."
+skills = ["DNS message"]
+
+[[quest]]
+id = "ttl-countdown"
+title = "TTLs and Caching"
+track = "dns"
+kind = "drill"
+brief = "Query a record twice through your system resolver and watch the TTL count down. Explain who is caching, and flush that cache."
+skills = ["TTL", "caching"]
+
+[[quest]]
+id = "reverse-names"
+title = "Reverse Lookups"
+track = "dns"
+kind = "drill"
+brief = "Look up PTR records for a few addresses, then write a function that builds the `in-addr.arpa` and `ip6.arpa` names for any address."
+skills = ["PTR", "reverse DNS"]
+
+[[quest]]
+id = "lab-dnsmasq"
+title = "A Local Zone with dnsmasq"
+track = "dns"
+kind = "drill"
+brief = "Serve a `lab.test` zone from dnsmasq in your lab so every namespace resolves the others by name."
+skills = ["dnsmasq", "local zone"]
+
+[[quest]]
+id = "dhcp-dora"
+title = "Watch DHCP"
+track = "dns"
+kind = "drill"
+brief = "Hand out leases from dnsmasq in your lab, request one from a client namespace with `dhclient` or `udhcpc`, and capture the discover, offer, request and acknowledge."
+skills = ["DHCP"]
+# --- TCP and IP from the outside ---
+
+[[quest]]
+id = "handshake-diagram"
+title = "The Three Way Handshake"
+track = "stack"
+kind = "drill"
+brief = "Capture a TCP connection open and close between two lab hosts and draw the sequence diagram with every sequence and acknowledgment number, relative and absolute."
+skills = ["TCP handshake", "sequence numbers"]
+
+[[quest]]
+id = "rst-vs-drop"
+title = "Refused Versus Dropped"
+track = "stack"
+kind = "drill"
+brief = "Connect to a closed port and to a port behind an nftables drop rule. Capture both, explain RST versus silence, and show how each one surfaces in the client."
+skills = ["RST", "firewall drop"]
+
+[[quest]]
+id = "tcp-states"
+title = "TCP States in ss"
+track = "stack"
+kind = "drill"
+brief = "Make connections reach ESTABLISHED, FIN_WAIT_2, CLOSE_WAIT and TIME_WAIT and catch each in `ss -tan`. Explain which side's action causes each state."
+skills = ["TCP states"]
+
+[[quest]]
+id = "icmp-zoo"
+title = "ICMP Message Zoo"
+track = "stack"
+kind = "drill"
+brief = "Trigger echo reply, port unreachable, host unreachable, time exceeded and fragmentation needed in your lab and capture one of each."
+skills = ["ICMP"]
+
+[[quest]]
+id = "ip-fragments"
+title = "IP Fragmentation"
+track = "stack"
+kind = "drill"
+brief = "Send a 4000 byte UDP datagram over a 1500 byte MTU link and capture the fragments. Explain identification, fragment offset and the more fragments flag for each."
+skills = ["fragmentation"]
+# --- Bytes ---
+
+[[quest]]
+id = "hexdump"
+title = "Your Own Hexdump"
+track = "wire"
+kind = "drill"
+brief = "Write `hexd` that prints offset, hex bytes and ASCII like `xxd`, with a byte range option. You will use it on every binary format in this roadmap."
+skills = ["hex", "bytes"]
+
+[[quest]]
+id = "byte-order"
+title = "Byte Order Up Close"
+track = "wire"
+kind = "drill"
+brief = "Print the bytes of 16 and 32 bit integers in memory before and after `htons` and `htonl`, and explain network byte order. Forget one `htons` in a server on purpose and find the wrong port in `ss`."
+skills = ["endianness", "htons"]
+
+[[quest]]
+id = "tcp-flags-bits"
+title = "Bit Fields and Flags"
+track = "wire"
+kind = "drill"
+brief = "Write functions that read and set the TCP flags byte by name (SYN, ACK, FIN, RST, PSH, URG) and print a flags byte as `[S.]` the way tcpdump does, tested on every combination in a capture."
+skills = ["bit masks"]
+
+[[quest]]
+id = "hand-decode"
+title = "Decode a Packet by Hand"
+track = "wire"
+kind = "drill"
+brief = "Take a 60 byte hex dump of an ICMP echo from your capture and decode every field of Ethernet, IPv4 and ICMP on paper before checking in Wireshark."
+skills = ["header layout"]
+
+[[quest]]
+id = "pcap-header"
+title = "Read a pcap File Header"
+track = "wire"
+kind = "drill"
+brief = "Parse the 24 byte global header of a pcap file you captured and print magic, version, snap length and link type. Detect and handle a byte swapped file."
+skills = ["pcap format"]
+
+[[quest]]
+id = "pcap-records"
+title = "Walk pcap Records"
+track = "wire"
+kind = "drill"
+brief = "Extend your reader to walk every record header and print timestamp and captured length. The count must match Wireshark."
+skills = ["pcap", "record parsing"]
+
+[[quest]]
+id = "decode-ethernet"
+title = "Decode Ethernet"
+track = "wire"
+kind = "drill"
+brief = "For every record, decode the destination and source MAC and the EtherType, naming IPv4, IPv6, ARP and VLAN."
+skills = ["Ethernet header"]
+
+[[quest]]
+id = "decode-ipv4"
+title = "Decode IPv4"
+track = "wire"
+kind = "drill"
+brief = "Decode version, header length, total length, TTL, protocol and addresses for every IPv4 packet in your capture, and print the options length when there are options."
+skills = ["IPv4 header"]
+
+[[quest]]
+id = "decode-ports"
+title = "Decode Ports and Flags"
+track = "wire"
+kind = "drill"
+brief = "Decode UDP and TCP ports and TCP flags and print one summary line per packet in the style of `tcpdump -n`."
+skills = ["TCP header", "UDP header"]
+
+[[quest]]
+id = "internet-checksum"
+title = "The Internet Checksum"
+track = "wire"
+kind = "drill"
+brief = "Implement the RFC 1071 one's complement checksum and verify every IPv4 header checksum in your capture. Flip one byte and watch it fail."
+skills = ["checksum", "RFC 1071"]
+
+[[quest]]
+id = "text-vs-binary"
+title = "Text Versus Binary"
+track = "wire"
+kind = "drill"
+brief = "Encode the same record (id, name, temperature, flags) as a text line and as packed binary with explicit sizes and byte order. Compare sizes and the code needed to parse each."
+skills = ["serialization"]
+
+[[quest]]
+id = "base64"
+title = "Base64"
+track = "wire"
+kind = "drill"
+brief = "Implement Base64 encoding and decoding with padding, test against the RFC 4648 vectors, and find two places it appears in HTTP or email."
+skills = ["Base64", "RFC 4648"]
+# --- First sockets ---
+
+[[quest]]
+id = "netcat-talk"
+title = "Netcat Conversations"
+track = "sock"
+kind = "drill"
+brief = "Use `nc` to make a TCP listener and a client talk across two lab namespaces, then do the same over UDP. Capture both and compare what goes on the wire."
+skills = ["netcat", "TCP versus UDP"]
+
+[[quest]]
+id = "resolve-tool"
+title = "getaddrinfo"
+track = "sock"
+kind = "drill"
+brief = "Write `resolve <host> <service>` that calls `getaddrinfo` and prints every result's family, socket type, protocol and address, then frees the list. Try localhost, an IPv6 only name and a name that does not exist."
+skills = ["getaddrinfo", "address families"]
+
+[[quest]]
+id = "first-client"
+title = "First TCP Client"
+track = "sock"
+kind = "drill"
+brief = "Write a TCP client in C that connects to a host and port, sends one line from its arguments and prints everything it receives until the server closes. Test it against `nc -l`."
+skills = ["socket", "connect", "read loop"]
+
+[[quest]]
+id = "first-server"
+title = "First TCP Server"
+track = "sock"
+kind = "drill"
+brief = "Write a TCP server that listens on a port, accepts one client, prints what it sends and replies `OK`. Run the server in one lab namespace and your client in another."
+skills = ["bind", "listen", "accept"]
+
+[[quest]]
+id = "echo-server"
+title = "Echo Server"
+track = "sock"
+kind = "drill"
+brief = "Turn the server into an echo server that serves clients one after another forever and survives a client that disconnects in the middle of a line."
+skills = ["accept loop", "EOF"]
+
+[[quest]]
+id = "check-returns"
+title = "Check Every Return"
+track = "sock"
+kind = "drill"
+brief = "Make every socket call in your client and server check its result and print `strerror(errno)` with context. Trigger `ECONNREFUSED`, `EHOSTUNREACH` and `ETIMEDOUT` in your lab and read each message."
+skills = ["errno", "error handling"]
+
+[[quest]]
+id = "reuseaddr"
+title = "Address Already in Use"
+track = "sock"
+kind = "drill"
+brief = "Reproduce `EADDRINUSE` by restarting your server right after a connection, find the TIME_WAIT socket with `ss`, and fix the restart with `SO_REUSEADDR`. Write down why this is safe."
+skills = ["SO_REUSEADDR", "TIME_WAIT"]
+
+[[quest]]
+id = "no-boundaries"
+title = "TCP Has No Messages"
+track = "sock"
+kind = "drill"
+brief = "Make a server that reads with a 4 byte buffer and prints each chunk, then send it lines of many sizes, quickly and slowly. Show that TCP delivers a byte stream, not messages."
+skills = ["stream semantics"]
+
+[[quest]]
+id = "udp-pair"
+title = "UDP Send and Receive"
+track = "sock"
+kind = "drill"
+brief = "Write a UDP sender and receiver with `sendto` and `recvfrom` that print the peer address of every datagram, then run two senders at once."
+skills = ["UDP", "sendto", "recvfrom"]
+
+[[quest]]
+id = "udp-echo"
+title = "UDP Echo Under Loss"
+track = "sock"
+kind = "drill"
+brief = "Build a UDP echo server and a client that sends ten numbered datagrams and reports which replies came back. Add `netem loss 20%` to the lab link and watch the report change."
+skills = ["UDP", "datagram loss"]
+
+[[quest]]
+id = "dual-stack"
+title = "IPv4 and IPv6 Together"
+track = "sock"
+kind = "drill"
+brief = "Make your echo client and server work over both families by looping over `getaddrinfo` results, and test with `::1`, `127.0.0.1` and lab IPv6 addresses."
+skills = ["IPv6 sockets", "dual stack"]
+
+[[quest]]
+id = "peer-names"
+title = "Who Is Calling"
+track = "sock"
+kind = "drill"
+brief = "Log every client's address and port with `getpeername` and the local address it reached with `getsockname`. Connect from two lab namespaces and compare."
+skills = ["getpeername", "getsockname"]
+
+[[quest]]
+id = "half-close"
+title = "Half Close"
+track = "sock"
+kind = "drill"
+brief = "Write a client that sends a file, calls `shutdown(SHUT_WR)` and keeps reading. The server counts bytes until EOF and replies with the total."
+skills = ["shutdown", "half close"]
+
+[[quest]]
+id = "sigpipe"
+title = "SIGPIPE"
+track = "sock"
+kind = "drill"
+brief = "Write to a socket whose peer has closed and watch the process die. Fix it with `MSG_NOSIGNAL` or by ignoring `SIGPIPE`, and handle `EPIPE` properly."
+skills = ["SIGPIPE", "EPIPE"]
+
+[[quest]]
+id = "timeouts"
+title = "Do Not Wait Forever"
+track = "sock"
+kind = "drill"
+brief = "Give your client a connect timeout and a read timeout and test both against a lab host that silently drops packets with nftables."
+skills = ["timeouts", "SO_RCVTIMEO"]
+
+[[quest]]
+id = "unix-socket"
+title = "Unix Domain Socket"
+track = "sock"
+kind = "drill"
+brief = "Serve your echo protocol over a Unix domain socket path, remove a stale socket file on start, and compare the setup with TCP."
+skills = ["AF_UNIX"]
+
+[[quest]]
+id = "port-checker"
+title = "Port Checker for Your Lab"
+track = "sock"
+kind = "drill"
+brief = "Write a TCP connect checker that reports which of a list of ports are open on a host in your own lab, with a timeout per port. Point it only at namespaces you created."
+skills = ["connect", "timeouts"]
+
+[[quest]]
+id = "other-language"
+title = "Same Echo, Another Language"
+track = "sock"
+kind = "quest"
+brief = "Port your echo client and server to Python, Go or Rust and make each version interoperate with the C version in both directions."
+skills = ["interoperability", "sockets"]
+
+[[quest]]
+id = "daytime-time"
+title = "Daytime and Time Services"
+track = "sock"
+kind = "quest"
+brief = "Implement the daytime (RFC 867) and time (RFC 868) protocols as servers and clients over TCP and UDP, and test your clients against your servers."
+skills = ["RFC 867", "RFC 868"]
+# --- More than one client ---
+
+[[quest]]
+id = "blocking-hurts"
+title = "Blocking Hurts"
+track = "io"
+kind = "drill"
+brief = "Show that your blocking echo server cannot serve a second client while the first stays connected, then fix it naively with `fork` per connection."
+skills = ["blocking I/O", "fork"]
+
+[[quest]]
+id = "reap-children"
+title = "Reap Your Children"
+track = "io"
+kind = "drill"
+brief = "Leave zombies behind with the forking server and find them with `ps`, then reap them with a `SIGCHLD` handler and `waitpid`."
+skills = ["SIGCHLD", "zombies"]
+
+[[quest]]
+id = "thread-per-conn"
+title = "Thread per Connection"
+track = "io"
+kind = "drill"
+brief = "Give the echo server one thread per connection and measure how many idle connections it holds before memory or threads run out."
+skills = ["threads"]
+
+[[quest]]
+id = "first-select"
+title = "First select"
+track = "io"
+kind = "drill"
+brief = "Rewrite the echo server with `select` to serve many clients in one thread, removing clients cleanly when they disconnect."
+skills = ["select"]
+# --- Application protocols, spoken by hand ---
+
+[[quest]]
+id = "http-by-hand"
+title = "HTTP by Hand"
+track = "app"
+kind = "drill"
+brief = "Type an HTTP/1.1 GET into `nc` against a server you run and explain each line of the response. Then ask for `Connection: close` and see who closes first."
+skills = ["HTTP/1.1", "request format"]
+
+[[quest]]
+id = "curl-verbose"
+title = "curl -v"
+track = "app"
+kind = "drill"
+brief = "Fetch a page, a redirect and a 404 from your own server with `curl -v` and `--trace-ascii`, and map every printed line to the protocol."
+skills = ["curl", "HTTP"]
+
+[[quest]]
+id = "status-codes"
+title = "Status Codes"
+track = "app"
+kind = "drill"
+brief = "Write a table of 25 status codes with when to use each, and a tiny server that returns any code named in the path so you can test clients against it."
+skills = ["status codes"]
+
+[[quest]]
+id = "headers-matter"
+title = "Headers That Matter"
+track = "app"
+kind = "drill"
+brief = "Explain Host, Content-Length, Content-Type, Connection, Transfer-Encoding, Cache-Control, Location and User-Agent with an example of each from your own captures."
+skills = ["HTTP headers"]
+
+[[quest]]
+id = "url-parser"
+title = "Parse URLs"
+track = "app"
+kind = "drill"
+brief = "Write a URL parser for scheme, user info, host, port, path, query and fragment that handles IPv6 literals and percent encoding, tested on 30 cases."
+skills = ["URLs", "RFC 3986"]
+
+[[quest]]
+id = "fetch-client"
+title = "Tiny HTTP Client"
+track = "app"
+kind = "quest"
+brief = "Write `fetch URL` over plain sockets: send a GET, parse the status line and headers, and save a `Content-Length` body to a file."
+skills = ["HTTP client", "parsing"]
+
+[[quest]]
+id = "static-server"
+title = "Static File Server"
+track = "app"
+kind = "quest"
+brief = "Write a blocking HTTP/1.0 server that serves files from a folder with correct Content-Length and Content-Type, a 404 for missing files, and no way to escape the folder with `..`."
+skills = ["HTTP server", "path safety"]
+
+[[quest]]
+id = "smtp-by-hand"
+title = "SMTP by Hand"
+track = "app"
+kind = "drill"
+brief = "Run a local mail sink in your lab (smtp4dev, MailHog or aiosmtpd) and send a mail by typing SMTP commands into `nc`. Explain every reply code."
+skills = ["SMTP"]
+
+[[quest]]
+id = "ftp-two-channels"
+title = "FTP Has Two Connections"
+track = "app"
+kind = "drill"
+brief = "List a directory on a local FTP server in active and in passive mode and capture both. Point out the control connection and the data connections."
+skills = ["FTP", "active and passive"]
+
+[[quest]]
+id = "telnet-vs-ssh"
+title = "Telnet and SSH on the Wire"
+track = "app"
+kind = "drill"
+brief = "Log into a lab namespace over telnet and over SSH, capture both, and show the password in the first and nothing readable in the second."
+skills = ["plaintext protocols", "SSH"]
+
+[[quest]]
+id = "websocket-peek"
+title = "A WebSocket in the Browser"
+track = "app"
+kind = "drill"
+brief = "Connect to a local WebSocket echo server from the browser console, send messages, and find the upgrade request and the frames in Wireshark."
+skills = ["WebSocket", "upgrade"]
+
+[[quest]]
+id = "ntp-peek"
+title = "Ask an NTP Server"
+track = "app"
+kind = "drill"
+brief = "Query an NTP server with `chronyc` or `ntpdate -q` and capture the exchange. Find the four timestamps in the packet and say what each one means."
+skills = ["NTP"]
+
+[[quest]]
+id = "redis-by-hand"
+title = "Talk to Redis by Hand"
+track = "app"
+kind = "drill"
+brief = "Run Redis in your lab and send commands with `nc` in the RESP format. Explain simple strings, bulk strings, arrays and errors from what comes back."
+skills = ["RESP"]
+
+[[quest]]
+id = "line-protocol"
+title = "Design a Line Protocol"
+track = "app"
+kind = "quest"
+brief = "Design a text protocol for a chat with NICK, MSG and QUIT commands. Write a one page spec with examples and error replies before writing any code."
+skills = ["protocol design"]
+
+[[quest]]
+id = "relay-v0"
+title = "Relay v0: Two Person Chat"
+track = "sock"
+kind = "quest"
+brief = "Build `relay`, a TCP chat server that forwards lines between two clients using your line protocol, with blocking calls and `select`. You will grow this program for several ranks."
+skills = ["relay", "select"]
+# --- Link coding, security, performance, testing ---
+
+[[quest]]
+id = "mac-format"
+title = "MAC Address Bits"
+track = "link"
+kind = "drill"
+brief = "Parse and format MAC addresses in three notations and report the multicast bit and the locally administered bit. Check your real NIC and your veths."
+skills = ["MAC addresses"]
+
+[[quest]]
+id = "crc32"
+title = "CRC-32"
+track = "link"
+kind = "drill"
+brief = "Implement the Ethernet CRC-32 bit by bit and with a lookup table, verify against known vectors, and check both agree on random data."
+skills = ["CRC", "polynomial"]
+
+[[quest]]
+id = "parity-errors"
+title = "Parity Versus CRC"
+track = "link"
+kind = "drill"
+brief = "Add even parity to bytes, flip random bits, and measure how many errors parity catches compared with your CRC-32."
+skills = ["error detection"]
+
+[[quest]]
+id = "hamming"
+title = "Hamming(7,4)"
+track = "link"
+kind = "drill"
+brief = "Encode nibbles with Hamming(7,4), flip one bit and correct it, then show that a two bit error is corrected to the wrong value."
+skills = ["error correction", "Hamming code"]
+
+[[quest]]
+id = "wifi-scan"
+title = "Scan Your Wi-Fi"
+track = "link"
+kind = "drill"
+brief = "List nearby networks with `iw dev <if> scan` or your OS tool, and explain channel, frequency, signal strength in dBm and the security mode of your own network."
+skills = ["Wi-Fi", "channels"]
+
+[[quest]]
+id = "s-client"
+title = "openssl s_client"
+track = "sec"
+kind = "drill"
+brief = "Connect to a TLS server you run locally with `openssl s_client` and read the certificate chain, the protocol version and the cipher suite."
+skills = ["TLS", "openssl"]
+
+[[quest]]
+id = "self-signed"
+title = "A Self Signed Certificate"
+track = "sec"
+kind = "drill"
+brief = "Generate a key and a self signed certificate, serve HTTPS with it locally, and make curl trust it with `--cacert` instead of `-k`."
+skills = ["certificates"]
+
+[[quest]]
+id = "read-cert"
+title = "Read a Certificate"
+track = "sec"
+kind = "drill"
+brief = "Decode a certificate with `openssl x509 -text` and explain subject, issuer, validity, subject alternative names, key usage and the signature."
+skills = ["X.509"]
+
+[[quest]]
+id = "host-firewall"
+title = "A Host Firewall"
+track = "sec"
+kind = "drill"
+brief = "Write an nftables rule set for a lab namespace that allows SSH and HTTP in, lets established traffic back, and drops everything else. Prove every rule with nc."
+skills = ["nftables", "stateful filtering"]
+
+[[quest]]
+id = "iperf-lab"
+title = "iperf3 in the Lab"
+track = "perf"
+kind = "drill"
+brief = "Measure TCP and UDP throughput between two lab namespaces with `iperf3`, then cap the link with `tc` and measure again."
+skills = ["iperf3", "throughput"]
+
+[[quest]]
+id = "latency-vs-bandwidth"
+title = "Latency Versus Bandwidth"
+track = "perf"
+kind = "drill"
+brief = "Add 50 ms of delay with netem and time a 1 KB and a 10 MB download. Explain which one the delay dominates and why."
+skills = ["latency", "bandwidth"]
+
+[[quest]]
+id = "curl-timing"
+title = "Time a Request"
+track = "perf"
+kind = "drill"
+brief = "Print DNS, connect, TLS, first byte and total time with `curl -w` for your local server and a remote one, and explain each phase."
+skills = ["latency breakdown"]
+
+[[quest]]
+id = "bdp"
+title = "Bandwidth Delay Product"
+track = "perf"
+kind = "drill"
+brief = "Compute the bandwidth delay product of five links (LAN, Wi-Fi, cross country, satellite, 10G datacenter) and explain why it sizes TCP windows."
+skills = ["BDP"]
+
+[[quest]]
+id = "netem-impair"
+title = "Impair a Link"
+track = "test"
+kind = "drill"
+brief = "Add delay, jitter, loss, duplication and reordering to a lab veth with `tc qdisc netem` and observe each with ping and your UDP echo client."
+skills = ["netem"]
+
+[[quest]]
+id = "echo-test-script"
+title = "Script a Test for the Echo Server"
+track = "test"
+kind = "drill"
+brief = "Write a test script that starts your echo server in a namespace, sends ten lines from another, and fails if any reply differs."
+skills = ["integration testing"]
+
+[[quest]]
+id = "parser-unit"
+title = "Test Without a Network"
+track = "test"
+kind = "drill"
+brief = "Split your line parsing from the socket code and unit test it with byte strings, including lines split across several reads."
+skills = ["unit tests", "separation"]
+
+[[quest]]
+id = "rude-clients"
+title = "Rude Clients"
+track = "test"
+kind = "drill"
+brief = "Write a misbehaving client that connects and never sends, sends half a line, or closes immediately, and fix whatever it breaks in your echo server."
+skills = ["robustness"]
+# --- Boss ---
+
+[[quest]]
+id = "e-boss-lab-bulletin"
+title = "BOSS: The Lab Bulletin Board"
+track = "sock"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from E-Rank."
+brief = "Script a lab of three hosts behind a router with names served by dnsmasq. Run a TCP bulletin board server you wrote (POST, LIST, READ, QUIT over your own line protocol) on one host, a UDP heartbeat on every host, and clients on the others. Hand in the lab script, the code, an integration test and an annotated capture of one full session."
 skills = ["everything from E-Rank"]
