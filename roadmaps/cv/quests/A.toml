@@ -1,11 +1,1909 @@
-# A-Rank: TODO theme
-# Level of this rank: Professional depth. Dungeons and raids.
+# A-Rank: True Sight
+# Professional depth: production SLAM, neural rendering, foundation model fine
+# tuning, real time multi camera systems, TensorRT and mobile pipelines, imaging
+# that ships, and training at scale. Dungeons and raids.
 # List quests in the recommended order. Keep the boss block last.
 
+# --- Estimation for professionals ---
+
 [[quest]]
-id = "a-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "continuous-time"
+title = "Continuous Time Trajectories"
+track = "math"
+kind = "dungeon"
+brief = "Represent a trajectory as a B-spline on SE(3), fit it to camera and IMU measurements with rolling shutter, and compare with a discrete time estimate on a fast motion sequence."
+skills = ["continuous-time estimation", "b-splines"]
+
+[[quest]]
+id = "incremental-smoothing"
+title = "Incremental Smoothing"
+track = "math"
+kind = "raid"
+brief = "Implement incremental smoothing with a Bayes tree and fluid relinearization, and show it matches batch solutions on a long pose graph at a fraction of the cost per step."
+skills = ["isam2", "bayes tree"]
+
+[[quest]]
+id = "certifiable"
+title = "Certifiably Correct"
+track = "math"
+kind = "dungeon"
+brief = "Solve pose graph or rotation averaging problems with a semidefinite relaxation and a low rank solver, and certify global optimality or detect when it fails."
+skills = ["sdp relaxation", "certifiable estimation"]
+
+[[quest]]
+id = "gnc"
+title = "Graduated Non Convexity"
+track = "math"
+kind = "dungeon"
+brief = "Implement graduated non convexity with a truncated least squares loss, and solve registration and pose graph problems with 80 percent outliers without an initial guess."
+skills = ["gnc", "robust estimation"]
+
+[[quest]]
+id = "diff-optim"
+title = "Differentiable Optimization"
+track = "math"
+kind = "dungeon"
+brief = "Write a Levenberg Marquardt layer in PyTorch that backpropagates through the solution by implicit differentiation, and train a network that predicts its weights for pose refinement."
+skills = ["implicit differentiation", "learned optimization"]
+
+[[quest]]
+id = "pnp-admm"
+title = "Plug and Play Priors"
+track = "math"
+kind = "dungeon"
+brief = "Solve deblurring, inpainting and super resolution with ADMM where a pretrained denoiser replaces the proximal step, and compare with TV and with dedicated networks."
+skills = ["admm", "plug-and-play priors"]
+
+[[quest]]
+id = "pcg-ba"
+title = "Iterative Solvers for Large Problems"
+track = "math"
+kind = "dungeon"
+brief = "Solve bundle adjustment normal equations with preconditioned conjugate gradients and block Jacobi preconditioning, and compare with direct Schur solves on the largest public problems."
+skills = ["conjugate gradients", "preconditioning"]
+
+[[quest]]
+id = "gp-regression"
+title = "Gaussian Processes"
+track = "math"
+kind = "dungeon"
+brief = "Use Gaussian process regression for a terrain height map or a continuous trajectory prior, with sparse inducing points for scale, and report calibrated uncertainty."
+skills = ["gaussian processes", "sparse approximation"]
+
+# --- Python for production research ---
+
+[[quest]]
+id = "gpu-wheels"
+title = "Ship GPU Wheels"
+track = "py"
+kind = "dungeon"
+brief = "Ship a pip installable library with CUDA kernels, built for several CUDA and Python versions in CI, with a CPU fallback and import time checks."
+skills = ["packaging", "cuda wheels"]
+
+[[quest]]
+id = "jax-geometry"
+title = "A Differentiable Geometry Library"
+track = "py"
+kind = "dungeon"
+brief = "Write a JAX library of Lie groups, camera models and robust losses with tests on gradients, and solve a bundle adjustment problem with it end to end."
+skills = ["jax", "differentiable geometry"]
+
+[[quest]]
+id = "research-to-service"
+title = "Research Code to Service"
+track = "py"
+kind = "dungeon"
+brief = "Turn a messy research repository into a tested, typed, configurable package with a stable inference API, without changing its reported numbers."
+skills = ["refactoring", "productionization"]
+
+[[quest]]
+id = "thousand-fps"
+title = "A Thousand Frames per Second"
+track = "py"
+kind = "dungeon"
+brief = "Build a Python service that processes an aggregate 1000 fps across many streams, with the hot paths in compiled code and the orchestration in Python, and profile where every millisecond goes."
+skills = ["performance", "concurrency"]
+
+[[quest]]
+id = "torch-library"
+title = "A Library for PyTorch"
+track = "py"
+kind = "dungeon"
+brief = "Design a PyTorch library of vision ops with custom kernels, `torch.compile` compatibility, typed APIs, versioned docs and backward compatibility tests."
+skills = ["library design", "pytorch"]
+
+[[quest]]
+id = "reproduce-paper"
+title = "Reproduce a Paper"
+track = "py"
+kind = "raid"
+brief = "Reproduce a recent vision paper end to end from the text alone, match its main table within its stated variance or document why you cannot, and publish the code and a report."
+skills = ["reproduction", "research engineering"]
+
+# --- Native code in production ---
+
+[[quest]]
+id = "pixcore-1-0"
+title = "pixcore 1.0"
+track = "native"
+kind = "raid"
+brief = "Release `pixcore` 1.0 with a stable ABI, documentation, packages for three platforms, Python and Rust bindings, fuzzing in CI and a benchmark suite against OpenCV."
+skills = ["release engineering", "library design"]
+
+[[quest]]
+id = "cpu-dispatch"
+title = "Runtime CPU Dispatch"
+track = "native"
+kind = "dungeon"
+brief = "Build `pixcore` kernels for SSE4, AVX2, AVX-512 and NEON and select the best at runtime, with tests that every path gives identical results."
+skills = ["simd dispatch", "portability"]
+
+[[quest]]
+id = "opencv-hal"
+title = "Accelerate OpenCV"
+track = "native"
+kind = "dungeon"
+brief = "Implement an accelerated backend for a few OpenCV functions through its hardware abstraction layer, and show the speedup inside unmodified OpenCV programs."
+skills = ["opencv hal", "acceleration"]
+
+[[quest]]
+id = "rust-service"
+title = "A Rust Vision Service"
+track = "native"
+kind = "dungeon"
+brief = "Build a production Rust service that ingests video, runs inference with GPU compute through wgpu or an ONNX runtime, and exposes metrics, with zero copy between stages."
+skills = ["rust", "services"]
+
+[[quest]]
+id = "gpu-abstraction"
+title = "One Kernel, Three Backends"
+track = "native"
+kind = "dungeon"
+brief = "Write a thin abstraction that runs the same image kernels on CUDA, Vulkan and Metal from C++, and keep all three in CI."
+skills = ["gpu abstraction", "portability"]
+
+[[quest]]
+id = "dsp-npu"
+title = "A DSP or NPU SDK"
+track = "native"
+kind = "dungeon"
+brief = "Port a filter pipeline to a vendor DSP or NPU SDK on a phone or board, and compare speed and power with the CPU and GPU."
+skills = ["dsp", "heterogeneous computing"]
+
+[[quest]]
+id = "realtime-linux"
+title = "Deterministic Latency"
+track = "native"
+kind = "dungeon"
+brief = "Run your pipeline on a real time Linux kernel with isolated cores, locked memory and thread priorities, and plot worst case latency before and after."
+skills = ["real-time linux", "determinism"]
+
+[[quest]]
+id = "harden-decoder"
+title = "Harden a Decoder"
+track = "native"
+kind = "dungeon"
+brief = "Harden your image decoders against hostile input: bounds on every allocation, fuzzing for days, coverage tracking and a written threat model."
+skills = ["security hardening", "fuzzing"]
+
+[[quest]]
+id = "bindings-everywhere"
+title = "Bindings Everywhere"
+track = "native"
+kind = "dungeon"
+brief = "Expose `pixcore` to Python, Rust, JavaScript through WebAssembly and C#, generated from one interface description, with the same test suite run in each."
+skills = ["ffi", "code generation"]
+
+[[quest]]
+id = "fixed-point"
+title = "No Floating Point"
+track = "native"
+kind = "dungeon"
+brief = "Rewrite a resize, a blur and a color conversion in fixed point for a device without an FPU, and bound the error against the float versions."
+skills = ["fixed-point", "embedded"]
+
+[[quest]]
+id = "vslam-cpp"
+title = "vslam in C++"
+track = "native"
+kind = "raid"
+brief = "Port `vslam` to C++ as a real time system with tracking, mapping and loop closing threads, matching the Python accuracy at 10x the speed."
+skills = ["real-time slam", "multithreading"]
+
+[[quest]]
+id = "ci-matrix"
+title = "A CI Matrix That Matters"
+track = "native"
+kind = "dungeon"
+brief = "Run `pixcore` CI on Linux, Windows and macOS, x86 and ARM, with GPU runners, nightly fuzzing and sanitizer builds, and a dashboard of results over time."
+skills = ["continuous integration", "cross-platform"]
+
+# --- GPU at professional depth ---
+
+[[quest]]
+id = "cukern-library"
+title = "cukern 1.0"
+track = "gpu"
+kind = "raid"
+brief = "Turn `cukern` into a library: convolution, attention, resize, NMS and color kernels with PyTorch bindings, autotuning, tests against references and a benchmark suite."
+skills = ["kernel library", "autotuning"]
+
+[[quest]]
+id = "flash-attention-bwd"
+title = "Attention, Backward"
+track = "gpu"
+kind = "dungeon"
+brief = "Implement the backward pass of your tiled attention with recomputation, verify gradients, and train a ViT with it."
+skills = ["flash attention", "backward pass"]
+
+[[quest]]
+id = "cutlass-epilogue"
+title = "GEMM With Fused Epilogues"
+track = "gpu"
+kind = "dungeon"
+brief = "Use CUTLASS or CuTe to build a GEMM with a fused bias, activation and quantization epilogue, and compare with separate kernels."
+skills = ["cutlass", "epilogue fusion"]
+
+[[quest]]
+id = "gpu-topk-nms"
+title = "Detector Post Processing"
+track = "gpu"
+kind = "dungeon"
+brief = "Implement top k selection, box decoding and batched NMS on the GPU for thousands of boxes per image, and remove the CPU from your detector's post processing."
+skills = ["gpu sorting", "nms"]
+
+[[quest]]
+id = "splat-cuda"
+title = "A Splat Rasterizer in CUDA"
+track = "gpu"
+kind = "raid"
+brief = "Write the forward and backward passes of a tile based Gaussian splat rasterizer in CUDA with sorting by key, and train `splat` scenes with it."
+skills = ["differentiable rasterization", "cuda"]
+
+[[quest]]
+id = "gpu-ba"
+title = "Bundle Adjustment on the GPU"
+track = "gpu"
+kind = "dungeon"
+brief = "Implement Jacobian evaluation and preconditioned conjugate gradients for bundle adjustment on the GPU, and compare with your CPU solver on large problems."
+skills = ["gpu optimization", "bundle adjustment"]
+
+[[quest]]
+id = "voxel-hashing"
+title = "Voxel Hashing"
+track = "gpu"
+kind = "dungeon"
+brief = "Implement a GPU spatial hash of TSDF voxel blocks with allocation, integration and raycasting, and map a large room in real time."
+skills = ["voxel hashing", "gpu data structures"]
+
+[[quest]]
+id = "low-precision-gemm"
+title = "Low Precision Kernels"
+track = "gpu"
+kind = "dungeon"
+brief = "Write int8 and FP8 matrix multiply kernels with scaling, and measure accuracy and speed inside a quantized ViT."
+skills = ["int8", "fp8"]
+
+[[quest]]
+id = "model-parallel"
+title = "Split the Model"
+track = "gpu"
+kind = "dungeon"
+brief = "Implement tensor parallel attention and MLP layers for a ViT across GPUs with your own collectives, and verify outputs against the unsplit model."
+skills = ["tensor parallelism", "collectives"]
+
+[[quest]]
+id = "fusion-compiler"
+title = "A Fusion Compiler"
+track = "gpu"
+kind = "raid"
+brief = "Write a small compiler that takes a graph of elementwise and reduction ops, fuses them and emits Triton or CUDA code, and beat eager PyTorch on a preprocessing graph."
+skills = ["compilers", "code generation"]
+
+[[quest]]
+id = "nvenc-pipeline"
+title = "Encode on the GPU"
+track = "gpu"
+kind = "dungeon"
+brief = "Feed processed frames from CUDA straight to the hardware encoder without host copies, and stream four 4K outputs while inference runs."
+skills = ["hardware encoding", "zero-copy"]
+
+[[quest]]
+id = "webgpu-engine"
+title = "A WebGPU Inference Engine"
+track = "gpu"
+kind = "raid"
+brief = "Write an inference engine in WebGPU for a CNN and a small ViT with your own WGSL kernels, matching ONNX Runtime outputs and competing on speed."
+skills = ["webgpu", "inference engines"]
+
+[[quest]]
+id = "metal-graph"
+title = "Metal Pipelines"
+track = "gpu"
+kind = "dungeon"
+brief = "Build a camera to inference pipeline on Apple silicon with Metal compute and Metal Performance Shaders, profiled with the GPU tools."
+skills = ["metal", "apple silicon"]
+
+[[quest]]
+id = "continuous-profiling"
+title = "Performance Regressions"
+track = "gpu"
+kind = "dungeon"
+brief = "Set up continuous benchmarking of your kernels and models on fixed GPUs, with alerts on regressions and a bisect tool."
+skills = ["benchmarking infrastructure", "regression detection"]
+
+# --- Restoration and imaging ---
+
+[[quest]]
+id = "learned-denoise"
+title = "Learned Denoising"
+track = "image"
+kind = "dungeon"
+brief = "Train a blind denoiser on real noisy and clean pairs from a public benchmark, and compare with BM3D on real phone noise you captured."
+skills = ["learned denoising", "real noise"]
+
+[[quest]]
+id = "restoration-transformer"
+title = "A Restoration Transformer"
+track = "image"
+kind = "dungeon"
+brief = "Train an efficient restoration transformer for deblurring or deraining, and compare quality and speed with a CNN baseline."
+skills = ["image restoration", "transformers"]
+
+[[quest]]
+id = "learned-codec"
+title = "Learned Image Compression"
+track = "image"
+kind = "raid"
+brief = "Train a learned image codec with a hyperprior entropy model, plot rate against distortion against JPEG, WebP and AVIF, and write a real bitstream."
+skills = ["learned compression", "entropy models"]
+
+[[quest]]
+id = "modern-codecs"
+title = "Modern Codecs"
+track = "image"
+kind = "dungeon"
+brief = "Study AVIF and JPEG XL by encoding a test set across settings, implement one of their tools (such as a modular predictor or a film grain synthesis step), and report rate distortion curves."
+skills = ["image codecs", "rate-distortion"]
+
+[[quest]]
+id = "iqa"
+title = "Learn Image Quality"
+track = "image"
+kind = "dungeon"
+brief = "Train a no reference image quality model on a public mean opinion score dataset, and report correlation with human scores on held out images."
+skills = ["image quality assessment"]
+
+[[quest]]
+id = "mobile-filters"
+title = "Real Time on a Phone"
+track = "image"
+kind = "dungeon"
+brief = "Port your guided filter, bilateral grid and local Laplacian to a mobile GPU, and run them on 4K preview frames at 30 fps."
+skills = ["mobile gpu", "edge-aware filtering"]
+
+[[quest]]
+id = "hdr-display"
+title = "HDR Video"
+track = "image"
+kind = "dungeon"
+brief = "Build a pipeline that grades and encodes HDR video with PQ and HLG transfer functions and wide gamut primaries, verified on an HDR display or with scopes."
+skills = ["hdr video", "color management"]
+
+[[quest]]
+id = "forensics"
+title = "Image Forensics"
+track = "image"
+kind = "dungeon"
+brief = "Detect splicing, resampling and copy move in images you manipulate yourself with noise residual, JPEG grid and learned methods, and report localization F1."
+skills = ["image forensics", "manipulation detection"]
+
+[[quest]]
+id = "video-denoise"
+title = "Video Denoising"
+track = "image"
+kind = "dungeon"
+brief = "Denoise video with motion compensated temporal filtering and a learned recurrent model, and compare flicker and detail retention."
+skills = ["video denoising", "temporal consistency"]
+
+[[quest]]
+id = "gigapixel"
+title = "Gigapixel Service"
+track = "image"
+kind = "dungeon"
+brief = "Build a service that ingests gigapixel images, builds tiled pyramids, runs filters per tile on demand and serves a deep zoom viewer."
+skills = ["tiled pyramids", "scalability"]
+
+# --- Imaging systems ---
+
+[[quest]]
+id = "rawlab-isp"
+title = "rawlab 1.0"
+track = "comp"
+kind = "raid"
+brief = "Complete `rawlab` as a tunable ISP: raw denoising, high quality demosaicing, color calibration, local tone mapping, sharpening and lens corrections, scored against the camera's own output by Delta E and a preference test."
+skills = ["isp", "image pipeline"]
+
+[[quest]]
+id = "learned-isp"
+title = "A Learned ISP"
+track = "comp"
+kind = "dungeon"
+brief = "Train a network that maps raw images to the camera's rendered output on a public raw to RGB dataset, and compare with `rawlab`."
+skills = ["learned isp", "raw-to-rgb"]
+
+[[quest]]
+id = "night-mode"
+title = "Night Mode"
+track = "comp"
+kind = "raid"
+brief = "Build a night mode that aligns a handheld raw burst, merges it, denoises with a learned model and tone maps for a pleasing night look, tested on 50 scenes you shot."
+skills = ["low light", "burst processing"]
+
+[[quest]]
+id = "hdr-video-capture"
+title = "HDR Video Capture"
+track = "comp"
+kind = "dungeon"
+brief = "Capture video with alternating exposures, align them with flow, and merge to HDR without ghosting on moving subjects."
+skills = ["hdr video", "deghosting"]
+
+[[quest]]
+id = "portrait-mode"
+title = "Portrait Mode"
+track = "comp"
+kind = "dungeon"
+brief = "Render synthetic shallow depth of field from one photo with person segmentation, monocular depth and a physically motivated bokeh renderer, handling hair edges."
+skills = ["synthetic bokeh", "matting"]
+
+[[quest]]
+id = "nlos"
+title = "Around the Corner"
+track = "comp"
+kind = "dungeon"
+brief = "Simulate non line of sight transient measurements of a hidden scene and reconstruct it with backprojection and a confocal method."
+skills = ["nlos imaging", "transient imaging"]
+
+[[quest]]
+id = "optics-design"
+title = "Design the Optics"
+track = "comp"
+kind = "raid"
+brief = "Optimize a lens or diffractive element jointly with a reconstruction network through a differentiable optics simulator, and show it beats a conventional design for a task."
+skills = ["end-to-end optics", "differentiable simulation"]
+
+[[quest]]
+id = "polarization"
+title = "Polarization"
+track = "comp"
+kind = "dungeon"
+brief = "Capture or use a polarization dataset, separate diffuse and specular reflection, remove window reflections and estimate surface normals."
+skills = ["polarization imaging", "reflection separation"]
+
+[[quest]]
+id = "hyperspectral"
+title = "Hyperspectral"
+track = "comp"
+kind = "dungeon"
+brief = "Reconstruct hyperspectral cubes from RGB images or a coded aperture simulation, and evaluate spectral angle error on a public dataset."
+skills = ["hyperspectral imaging", "spectral reconstruction"]
+
+[[quest]]
+id = "ct-recon"
+title = "Tomography"
+track = "comp"
+kind = "dungeon"
+brief = "Implement filtered backprojection and an iterative reconstruction with a TV prior for parallel and fan beam CT, and compare at sparse view counts."
+skills = ["computed tomography", "iterative reconstruction"]
+
+[[quest]]
+id = "mri-recon"
+title = "Compressed Sensing MRI"
+track = "comp"
+kind = "dungeon"
+brief = "Reconstruct undersampled MRI from k-space with a sparsity prior and with an unrolled network on a public dataset, reporting SSIM by acceleration factor."
+skills = ["mri reconstruction", "unrolled networks"]
+
+[[quest]]
+id = "microscopy-deconv"
+title = "3D Microscopy Deconvolution"
+track = "comp"
+kind = "dungeon"
+brief = "Deconvolve 3D fluorescence stacks with a measured or modeled PSF on the GPU, and validate on beads or a simulated sample."
+skills = ["3d deconvolution", "microscopy"]
+
+# --- Matching and localization at scale ---
+
+[[quest]]
+id = "visual-localization"
+title = "Visual Localization"
+track = "feat"
+kind = "raid"
+brief = "Localize query photos against an SfM map with global retrieval, local matching and PnP, and report recall at fixed position and angle thresholds on a public benchmark."
+skills = ["visual localization", "hierarchical localization"]
+
+[[quest]]
+id = "pq-retrieval"
+title = "Ten Million Images"
+track = "feat"
+kind = "dungeon"
+brief = "Index ten million image descriptors with product quantization and an inverted file, and keep recall high at under 10 ms per query on one machine."
+skills = ["product quantization", "large-scale retrieval"]
+
+[[quest]]
+id = "matching-service"
+title = "A Matching Service"
+track = "feat"
+kind = "dungeon"
+brief = "Serve feature extraction and matching on the GPU behind an API with batching and caching, used by `sfmlite` and your localization."
+skills = ["services", "gpu matching"]
+
+[[quest]]
+id = "long-term"
+title = "Across Seasons"
+track = "feat"
+kind = "dungeon"
+brief = "Evaluate and improve localization across day, night and seasons with a learned matcher and retrieval fine tuned on your own repeated captures."
+skills = ["long-term localization", "appearance change"]
+
+[[quest]]
+id = "distill-matcher"
+title = "A Small Matcher"
+track = "feat"
+kind = "dungeon"
+brief = "Distill a large learned matcher into one that runs on a phone at 30 fps, and measure the pose accuracy you lose."
+skills = ["distillation", "mobile matching"]
+
+[[quest]]
+id = "semantic-correspondence"
+title = "Semantic Correspondence"
+track = "feat"
+kind = "dungeon"
+brief = "Find corresponding parts across different instances of a category with features from a self supervised foundation model, and evaluate PCK on a benchmark."
+skills = ["semantic correspondence", "foundation features"]
+
+[[quest]]
+id = "map-compression"
+title = "Compress the Map"
+track = "feat"
+kind = "dungeon"
+brief = "Compress an SfM map for localization by selecting points, quantizing descriptors and pruning images, and plot localization recall against map size."
+skills = ["map compression", "localization"]
+
+[[quest]]
+id = "gigapixel-pano"
+title = "Gigapixel Panoramas"
+track = "feat"
+kind = "raid"
+brief = "Capture and stitch a gigapixel panorama from hundreds of telephoto shots, with global alignment, exposure correction and out of core blending into a tiled viewer."
+skills = ["gigapixel stitching", "out-of-core"]
+
+[[quest]]
+id = "photogrammetry"
+title = "Aerial Photogrammetry"
+track = "feat"
+kind = "dungeon"
+brief = "Produce a georeferenced orthophoto and surface model from a public drone survey with ground control points, and report accuracy at check points."
+skills = ["photogrammetry", "georeferencing"]
+
+[[quest]]
+id = "matching-challenge"
+title = "Enter a Matching Challenge"
+track = "feat"
+kind = "dungeon"
+brief = "Build a full pipeline for a public image matching challenge, tune it on the training scenes and submit, documenting every component's contribution."
+skills = ["competitions", "pipeline tuning"]
+
+# --- SLAM and reconstruction systems ---
+
+[[quest]]
+id = "vslam-full"
+title = "vslam, Complete"
+track = "geom"
+kind = "raid"
+brief = "Complete `vslam` with local mapping, keyframe culling, loop closing with global bundle adjustment, relocalization and map saving, and benchmark it on three public datasets."
+skills = ["slam", "mapping"]
+
+[[quest]]
+id = "vio-opt"
+title = "Optimization Based VIO"
+track = "geom"
+kind = "raid"
+brief = "Build sliding window visual inertial odometry with IMU preintegration and marginalization, initialize it robustly, and beat your filter based VIO on accuracy."
+skills = ["vio", "sliding window optimization"]
+
+[[quest]]
+id = "multi-session"
+title = "Merge Maps"
+track = "geom"
+kind = "dungeon"
+brief = "Merge maps from several sessions of the same place by place recognition and pose graph alignment, and localize in the merged map."
+skills = ["multi-session slam", "map merging"]
+
+[[quest]]
+id = "rs-vio"
+title = "Rolling Shutter VIO"
+track = "geom"
+kind = "dungeon"
+brief = "Add rolling shutter modeling to your VIO with a phone camera and IMU, and show accuracy gains on fast handheld motion."
+skills = ["rolling shutter", "vio"]
+
+[[quest]]
+id = "sfm-scale"
+title = "SfM at Ten Thousand Images"
+track = "geom"
+kind = "raid"
+brief = "Scale `sfmlite` to ten thousand images with retrieval based pair selection, parallel matching, hierarchical reconstruction and distributed bundle adjustment."
+skills = ["large-scale sfm", "parallelism"]
+
+[[quest]]
+id = "learned-sfm"
+title = "SfM With Learned Priors"
+track = "geom"
+kind = "dungeon"
+brief = "Use learned matchers and a feed forward pointmap model to initialize `sfmlite` on scenes where classical SfM fails, and evaluate pose accuracy."
+skills = ["learned sfm", "priors"]
+
+[[quest]]
+id = "calibration-station"
+title = "A Calibration Station"
+track = "geom"
+kind = "dungeon"
+brief = "Build a calibration station for multi camera rigs with a robot or turntable moving targets, automatic quality gates and reports per unit."
+skills = ["calibration automation", "manufacturing"]
+
+[[quest]]
+id = "online-calib"
+title = "Calibrate While Running"
+track = "geom"
+kind = "dungeon"
+brief = "Estimate camera extrinsics and intrinsics online during normal operation and detect when a rig has been bumped, on recorded and live data."
+skills = ["online calibration", "change detection"]
+
+[[quest]]
+id = "lvi-fusion"
+title = "Lidar Visual Inertial Fusion"
+track = "geom"
+kind = "raid"
+brief = "Fuse lidar, camera and IMU in one estimator with lidar features, visual features and preintegration, and evaluate on a public multisensor dataset."
+skills = ["sensor fusion", "lidar slam"]
+
+[[quest]]
+id = "neural-slam"
+title = "Neural Implicit SLAM"
+track = "geom"
+kind = "dungeon"
+brief = "Build a SLAM system that tracks the camera against and maps with a neural implicit or Gaussian representation from RGB-D input."
+skills = ["neural slam", "implicit mapping"]
+
+[[quest]]
+id = "object-slam"
+title = "Object Level SLAM"
+track = "geom"
+kind = "dungeon"
+brief = "Add detected objects as landmarks with shape priors to `vslam`, and show better relocalization and a semantic map."
+skills = ["semantic slam", "object landmarks"]
+
+[[quest]]
+id = "shared-anchors"
+title = "Shared AR Anchors"
+track = "geom"
+kind = "dungeon"
+brief = "Let two phones share AR anchors by localizing against a common map, and measure the alignment error between their virtual objects."
+skills = ["shared ar", "relocalization"]
+
+[[quest]]
+id = "event-vo"
+title = "Event Based Odometry"
+track = "geom"
+kind = "dungeon"
+brief = "Estimate camera motion from an event camera with feature tracks on events and IMU, and compare with frame based VIO in fast motion and low light."
+skills = ["event-based odometry"]
+
+[[quest]]
+id = "gnss-vio"
+title = "GNSS Meets VIO"
+track = "geom"
+kind = "dungeon"
+brief = "Fuse GNSS pseudoranges or positions with your VIO outdoors, handle outages and multipath, and report global accuracy over a long walk."
+skills = ["gnss", "global fusion"]
+
+# --- Video at professional depth ---
+
+[[quest]]
+id = "trackr-1-0"
+title = "trackr 1.0"
+track = "motion"
+kind = "raid"
+brief = "Release `trackr` 1.0: real time multi object tracking with re-identification and camera motion compensation, configurable per domain and benchmarked on three public benchmarks."
+skills = ["multi-object tracking", "release"]
+
+[[quest]]
+id = "query-tracker"
+title = "End to End Tracking"
+track = "motion"
+kind = "dungeon"
+brief = "Implement a query based tracker that detects and tracks in one transformer, and compare it with tracking by detection on crowded scenes."
+skills = ["end-to-end tracking", "transformers"]
+
+[[quest]]
+id = "sot-transformer"
+title = "Single Object Tracking"
+track = "motion"
+kind = "dungeon"
+brief = "Train a transformer single object tracker with a joint template and search region backbone, and evaluate success AUC on a public benchmark."
+skills = ["visual object tracking", "siamese"]
+
+[[quest]]
+id = "video-vit"
+title = "Video Transformers"
+track = "motion"
+kind = "dungeon"
+brief = "Train a video transformer with divided space time attention on an action dataset, and compare compute and accuracy with your 3D CNN."
+skills = ["video transformers", "spatiotemporal attention"]
+
+[[quest]]
+id = "video-panoptic"
+title = "Video Panoptic Segmentation"
+track = "motion"
+kind = "dungeon"
+brief = "Segment and track every object and region in video with temporally consistent ids, and report video panoptic quality."
+skills = ["video segmentation", "temporal consistency"]
+
+[[quest]]
+id = "mot-3d"
+title = "3D Multi Object Tracking"
+track = "motion"
+kind = "dungeon"
+brief = "Track objects in 3D from lidar or camera detections with a 3D Kalman filter and association, and report AMOTA on a driving benchmark."
+skills = ["3d tracking", "autonomous driving"]
+
+[[quest]]
+id = "train-point-tracker"
+title = "Train a Point Tracker"
+track = "motion"
+kind = "raid"
+brief = "Train a long range point tracker on synthetic data you render with occlusions, and evaluate on real point tracking benchmarks."
+skills = ["point tracking", "synthetic training"]
+
+[[quest]]
+id = "temporal-grounding"
+title = "Find the Moment"
+track = "motion"
+kind = "dungeon"
+brief = "Localize the moment in a long video that a sentence describes, with a model over frame and text features, and report recall at IoU thresholds."
+skills = ["temporal grounding", "video-language"]
+
+[[quest]]
+id = "learned-interp"
+title = "Learned Frame Interpolation"
+track = "motion"
+kind = "dungeon"
+brief = "Train a frame interpolation network with flow and synthesis, and compare with your classical interpolation on large motion."
+skills = ["frame interpolation", "learned synthesis"]
+
+[[quest]]
+id = "stab-production"
+title = "Production Stabilization"
+track = "motion"
+kind = "dungeon"
+brief = "Stabilize phone video with gyroscope data, rolling shutter correction and a horizon lock, at real time on device."
+skills = ["stabilization", "gyroscopes"]
+
+[[quest]]
+id = "crowd-flow"
+title = "Crowds"
+track = "motion"
+kind = "dungeon"
+brief = "Estimate crowd density and flow in public crowd video with density maps and optical flow, and report counting error and flow consistency."
+skills = ["crowd counting", "flow"]
+
+[[quest]]
+id = "neural-video-codec"
+title = "Learned Video Compression"
+track = "motion"
+kind = "raid"
+brief = "Train a learned video codec with motion compensation in feature space and a conditional entropy model, and compare rate distortion with H.265."
+skills = ["learned video coding", "entropy models"]
+
+# --- Neural rendering and 3D at depth ---
+
+[[quest]]
+id = "splat-full"
+title = "splat, Part 2"
+track = "three"
+kind = "raid"
+brief = "Train `splat` scenes with your own rasterizer: adaptive densification and pruning, spherical harmonics color, exposure compensation and anti aliasing, matching reference PSNR on public scenes."
+skills = ["gaussian splatting", "optimization"]
+
+[[quest]]
+id = "splat-viewer"
+title = "A Splat Viewer"
+track = "three"
+kind = "dungeon"
+brief = "Write a real time web viewer for Gaussian splats with WebGL or WebGPU sorting and blending, streaming large scenes progressively."
+skills = ["real-time rendering", "webgpu"]
+
+[[quest]]
+id = "splat-compress"
+title = "Compress the Splats"
+track = "three"
+kind = "dungeon"
+brief = "Compress splat scenes with pruning, quantization and codebooks, and plot quality against megabytes."
+skills = ["compression", "gaussian splatting"]
+
+[[quest]]
+id = "dynamic-scenes"
+title = "Scenes That Move"
+track = "three"
+kind = "dungeon"
+brief = "Reconstruct a dynamic scene from multi view or monocular video with a deformation field or time varying Gaussians, and render novel views over time."
+skills = ["4d reconstruction", "deformation fields"]
+
+[[quest]]
+id = "unbounded"
+title = "Unbounded Scenes"
+track = "three"
+kind = "dungeon"
+brief = "Handle unbounded outdoor captures with scene contraction, anti aliasing and appearance embeddings, and compare with your bounded NeRF."
+skills = ["unbounded scenes", "anti-aliasing"]
+
+[[quest]]
+id = "feedforward-recon"
+title = "Feed Forward Reconstruction"
+track = "three"
+kind = "raid"
+brief = "Run, evaluate and fine tune a feed forward pointmap reconstruction model on your captures, and compare pose and depth accuracy with `sfmlite`."
+skills = ["feed-forward 3d", "pointmaps"]
+
+[[quest]]
+id = "splat-surfaces"
+title = "Surfaces From Splats"
+track = "three"
+kind = "dungeon"
+brief = "Extract accurate meshes from Gaussian or planar Gaussian scenes with depth and normal regularization, and score them with chamfer distance."
+skills = ["surface reconstruction", "regularization"]
+
+[[quest]]
+id = "inverse-rendering"
+title = "Materials and Light"
+track = "three"
+kind = "dungeon"
+brief = "Estimate geometry, materials and lighting of an object from multi view photos with a differentiable renderer, and relight it."
+skills = ["inverse rendering", "relighting"]
+
+[[quest]]
+id = "body-model"
+title = "Fit a Body Model"
+track = "three"
+kind = "dungeon"
+brief = "Fit a parametric human body model to images and keypoints with optimization and a regression network, and evaluate on a 3D pose benchmark."
+skills = ["human body models", "mesh fitting"]
+
+[[quest]]
+id = "scene-completion"
+title = "Complete the Scene"
+track = "three"
+kind = "dungeon"
+brief = "Predict complete semantic occupancy from a single depth or RGB view on an indoor benchmark, and report IoU for visible and occluded regions."
+skills = ["scene completion", "occupancy"]
+
+[[quest]]
+id = "lidar-mapping"
+title = "City Scale Lidar Mapping"
+track = "three"
+kind = "dungeon"
+brief = "Build a large lidar map from a public driving dataset with scan to map registration and loop closure, and export a clean point cloud map."
+skills = ["lidar mapping", "loop closure"]
+
+[[quest]]
+id = "bev-occupancy"
+title = "Bird's Eye View Occupancy"
+track = "three"
+kind = "raid"
+brief = "Predict 3D occupancy around a vehicle from multiple cameras with a lift to bird's eye view model, and report IoU on a driving benchmark."
+skills = ["bev perception", "occupancy"]
+
+[[quest]]
+id = "surfel-mapping"
+title = "Real Time Surfels"
+track = "three"
+kind = "dungeon"
+brief = "Build real time surfel based dense mapping with deformation on loop closure from RGB-D input."
+skills = ["surfels", "dense mapping"]
+
+[[quest]]
+id = "cloud-compression"
+title = "Point Cloud Compression"
+track = "three"
+kind = "dungeon"
+brief = "Compress dense point clouds with octrees and an entropy coder, and compare with a standard point cloud codec on rate and distortion."
+skills = ["point cloud compression", "octrees"]
+
+[[quest]]
+id = "feature-fields"
+title = "Feature Fields"
+track = "three"
+kind = "dungeon"
+brief = "Distill 2D foundation model features into a 3D radiance or splat field, and query it with text or clicks to select objects in 3D."
+skills = ["feature distillation", "3d semantics"]
+
+[[quest]]
+id = "metric-depth"
+title = "Metric Depth"
+track = "three"
+kind = "raid"
+brief = "Train a monocular metric depth model with camera intrinsics conditioning on mixed datasets, and evaluate zero shot on unseen datasets."
+skills = ["metric depth", "generalization"]
+
+# --- Learning systems ---
+
+[[quest]]
+id = "gradlet-1-0"
+title = "gradlet 1.0"
+track = "ml"
+kind = "raid"
+brief = "Finish `gradlet` with a lazy graph, operator fusion and your CUDA kernels, and train a small ViT on CIFAR to the same accuracy as PyTorch."
+skills = ["deep learning frameworks", "kernel fusion"]
+
+[[quest]]
+id = "ddp-scratch"
+title = "Data Parallel From Scratch"
+track = "ml"
+kind = "dungeon"
+brief = "Implement data parallel training with your own ring all reduce over sockets or NCCL, with gradient bucketing and overlap with backward."
+skills = ["distributed training", "all-reduce"]
+
+[[quest]]
+id = "loss-spikes"
+title = "Debug a Diverging Run"
+track = "ml"
+kind = "dungeon"
+brief = "Reproduce loss spikes in a large ViT run, diagnose them with logged statistics, and fix them with normalization, clipping or learning rate changes, documenting the causes."
+skills = ["training stability", "debugging"]
+
+[[quest]]
+id = "ssl-scale"
+title = "Self Supervision at Scale"
+track = "ml"
+kind = "raid"
+brief = "Pretrain a ViT with a modern self supervised method on millions of unlabeled images, and evaluate with linear probing, k nearest neighbors and fine tuning."
+skills = ["self-supervised learning", "scale"]
+
+[[quest]]
+id = "dp-training"
+title = "Private Training"
+track = "ml"
+kind = "dungeon"
+brief = "Train an image classifier with differential privacy at several privacy budgets, and report the accuracy cost of each."
+skills = ["differential privacy", "dp-sgd"]
+
+[[quest]]
+id = "federated"
+title = "Federated Learning"
+track = "ml"
+kind = "dungeon"
+brief = "Train a model across simulated devices with non identical data using federated averaging, and study the effect of client drift."
+skills = ["federated learning"]
+
+[[quest]]
+id = "model-merging"
+title = "Merge Models"
+track = "ml"
+kind = "dungeon"
+brief = "Average weights of models fine tuned with different recipes and merge task specific models, and measure when merging works."
+skills = ["model soups", "weight merging"]
+
+[[quest]]
+id = "data-pruning"
+title = "Less Data, Same Accuracy"
+track = "ml"
+kind = "dungeon"
+brief = "Rank training images by a difficulty or redundancy score, prune 30 and 50 percent, and compare accuracy with random pruning."
+skills = ["data pruning", "data selection"]
+
+[[quest]]
+id = "certified"
+title = "Certified Robustness"
+track = "ml"
+kind = "dungeon"
+brief = "Certify your classifier's robustness radius with randomized smoothing, and plot certified accuracy against radius."
+skills = ["certified robustness", "randomized smoothing"]
+
+[[quest]]
+id = "lineage"
+title = "Lineage"
+track = "ml"
+kind = "dungeon"
+brief = "Build a model registry where every model links to its data version, code, config and evaluation, with one command to retrain any of them."
+skills = ["mlops", "lineage"]
+
+# --- Backbones and foundation models ---
+
+[[quest]]
+id = "vit-imagenet"
+title = "ViT on ImageNet"
+track = "net"
+kind = "raid"
+brief = "Train a ViT-B on the full ImageNet-1k within a stated GPU budget to a target accuracy, with every recipe choice logged and ablated."
+skills = ["large-scale training", "vit"]
+
+[[quest]]
+id = "backbone-zoo"
+title = "A Backbone Library"
+track = "net"
+kind = "raid"
+brief = "Build a library of backbones with consistent feature pyramid outputs, pretrained weights you trained or converted, and benchmarks for accuracy, speed and memory."
+skills = ["model zoo", "api design"]
+
+[[quest]]
+id = "dense-finetune"
+title = "Dense Tasks on a Foundation Model"
+track = "net"
+kind = "dungeon"
+brief = "Fine tune a large self supervised backbone for depth and segmentation with frozen and partially frozen features, and compare with task specific models."
+skills = ["foundation models", "dense prediction"]
+
+[[quest]]
+id = "distill-mobile"
+title = "Distill a Foundation Model"
+track = "net"
+kind = "dungeon"
+brief = "Distill a large foundation model into a mobile backbone with feature distillation on unlabeled data, and evaluate transfer to three tasks."
+skills = ["distillation", "mobile backbones"]
+
+[[quest]]
+id = "moe"
+title = "Mixture of Experts"
+track = "net"
+kind = "dungeon"
+brief = "Train a vision transformer with mixture of experts layers and load balancing, and compare quality per compute with a dense model."
+skills = ["mixture of experts", "routing"]
+
+[[quest]]
+id = "state-space"
+title = "State Space Backbones"
+track = "net"
+kind = "dungeon"
+brief = "Implement a vision backbone based on selective state space layers with a 2D scan, and compare with a ViT on high resolution inputs."
+skills = ["state space models", "long sequences"]
+
+[[quest]]
+id = "token-merging"
+title = "Fewer Tokens"
+track = "net"
+kind = "dungeon"
+brief = "Speed up ViT inference and training with token merging or pruning, and plot accuracy against throughput."
+skills = ["token merging", "efficiency"]
+
+[[quest]]
+id = "native-resolution"
+title = "Any Aspect Ratio"
+track = "net"
+kind = "dungeon"
+brief = "Train a ViT on images at native resolution and aspect ratio with sequence packing, and evaluate at many resolutions."
+skills = ["sequence packing", "variable resolution"]
+
+[[quest]]
+id = "registers"
+title = "Attention Artifacts"
+track = "net"
+kind = "dungeon"
+brief = "Find high norm artifact tokens in a large ViT's attention maps, add register tokens, retrain, and show cleaner maps and dense task gains."
+skills = ["vision transformers", "artifacts"]
+
+[[quest]]
+id = "multitask"
+title = "Many Tasks, One Network"
+track = "net"
+kind = "dungeon"
+brief = "Train one network for segmentation, depth and normals with task balancing, and compare with single task networks."
+skills = ["multi-task learning", "loss balancing"]
+
+[[quest]]
+id = "mup"
+title = "Transfer Hyperparameters"
+track = "net"
+kind = "dungeon"
+brief = "Parametrize your ViT so that the learning rate tuned on a small width transfers to a large one, and verify it with a sweep."
+skills = ["mup", "hyperparameter transfer"]
+
+[[quest]]
+id = "backbone-eval"
+title = "Evaluate a Backbone"
+track = "net"
+kind = "dungeon"
+brief = "Build an evaluation suite that runs a backbone on classification, retrieval, detection, segmentation and depth transfer, with one table out."
+skills = ["evaluation suites", "transfer learning"]
+
+[[quest]]
+id = "throughput-dollar"
+title = "Images per Dollar"
+track = "net"
+kind = "dungeon"
+brief = "Maximize training throughput per dollar for a fixed model with data loading, precision, compilation and batch choices, documenting each gain."
+skills = ["training efficiency", "cost"]
+
+[[quest]]
+id = "low-precision"
+title = "Low Precision Training"
+track = "net"
+kind = "dungeon"
+brief = "Train in bfloat16 and FP8 with loss scaling and per tensor scaling, and identify layers that need higher precision."
+skills = ["fp8 training", "numerics"]
+
+[[quest]]
+id = "npu-aware"
+title = "Design for the NPU"
+track = "net"
+kind = "dungeon"
+brief = "Design a backbone for a specific phone NPU with a latency lookup table and hardware aware search, and beat a generic mobile backbone at equal latency."
+skills = ["hardware-aware design"]
+
+[[quest]]
+id = "video-pretrain"
+title = "Video Pretraining"
+track = "net"
+kind = "raid"
+brief = "Pretrain a video transformer with masked video modeling on unlabeled clips, and fine tune on two action recognition benchmarks."
+skills = ["videomae", "video pretraining"]
+
+# --- Detection and segmentation systems ---
+
+[[quest]]
+id = "detlab-1-0"
+title = "detlab 1.0"
+track = "det"
+kind = "raid"
+brief = "Release `detlab` 1.0 with configurable one stage, two stage and set prediction detectors, segmentation heads, and COCO results within reach of published numbers."
+skills = ["detection framework", "release"]
+
+[[quest]]
+id = "rt-detr"
+title = "Real Time Set Prediction"
+track = "det"
+kind = "dungeon"
+brief = "Build a real time set prediction detector with an efficient hybrid encoder, and plot its speed against accuracy next to your one stage models."
+skills = ["real-time detection", "detr"]
+
+[[quest]]
+id = "open-vocab-train"
+title = "Train an Open Vocabulary Detector"
+track = "det"
+kind = "raid"
+brief = "Train a detector that aligns region features with text embeddings on detection plus grounding data, and evaluate on novel categories."
+skills = ["open-vocabulary detection", "grounding"]
+
+[[quest]]
+id = "sam-finetune"
+title = "Adapt Promptable Segmentation"
+track = "det"
+kind = "dungeon"
+brief = "Fine tune a promptable segmentation model for a domain such as microscopy or aerial images with adapters, and report IoU with one click."
+skills = ["promptable segmentation", "domain adaptation"]
+
+[[quest]]
+id = "sam-video"
+title = "Segment Through Video"
+track = "det"
+kind = "dungeon"
+brief = "Build promptable video segmentation with a memory bank that follows objects through occlusion, and evaluate on a video segmentation benchmark."
+skills = ["video segmentation", "memory"]
+
+[[quest]]
+id = "whole-body"
+title = "Whole Body Pose"
+track = "det"
+kind = "dungeon"
+brief = "Estimate body, hand and face keypoints together, and evaluate per part AP on a whole body benchmark."
+skills = ["whole-body pose"]
+
+[[quest]]
+id = "pose-3d"
+title = "3D Human Pose"
+track = "det"
+kind = "dungeon"
+brief = "Lift 2D keypoint sequences to 3D with a temporal model, and report MPJPE on a 3D pose benchmark."
+skills = ["3d pose estimation", "lifting"]
+
+[[quest]]
+id = "multiview-pose"
+title = "Multi Camera Pose"
+track = "det"
+kind = "dungeon"
+brief = "Triangulate 3D human poses from your calibrated cameras with cross view association, and compare with monocular lifting."
+skills = ["multi-view pose", "triangulation"]
+
+[[quest]]
+id = "bev-detect"
+title = "Multi Camera 3D Detection"
+track = "det"
+kind = "raid"
+brief = "Train a multi camera 3D object detector with bird's eye view features on a driving benchmark, and report NDS and mAP."
+skills = ["3d detection", "bev"]
+
+[[quest]]
+id = "rt-instance"
+title = "Real Time Instance Segmentation"
+track = "det"
+kind = "dungeon"
+brief = "Build an instance segmentation model that runs at 30 fps on an edge GPU, and compare mask AP with Mask R-CNN."
+skills = ["real-time segmentation", "edge"]
+
+[[quest]]
+id = "hi-res-matting"
+title = "High Resolution Matting"
+track = "det"
+kind = "dungeon"
+brief = "Train a matting network that produces alpha mattes at 4K with a coarse to fine refiner, evaluated on a matting benchmark."
+skills = ["matting", "high resolution"]
+
+[[quest]]
+id = "joint-detect-track"
+title = "Detect and Track Together"
+track = "det"
+kind = "dungeon"
+brief = "Train a joint detection and embedding model that outputs boxes and identity features in one pass, and integrate it into `trackr`."
+skills = ["joint detection and tracking"]
+
+[[quest]]
+id = "amodal"
+title = "Behind the Occluder"
+track = "det"
+kind = "dungeon"
+brief = "Predict amodal masks that include occluded parts of objects, and evaluate on an amodal segmentation benchmark."
+skills = ["amodal segmentation"]
+
+[[quest]]
+id = "lvis"
+title = "A Thousand Classes"
+track = "det"
+kind = "dungeon"
+brief = "Train a detector on a long tailed large vocabulary benchmark, apply class balanced methods, and report AP for rare classes."
+skills = ["long-tailed detection"]
+
+[[quest]]
+id = "adverse-conditions"
+title = "Night and Weather"
+track = "det"
+kind = "dungeon"
+brief = "Measure detector failures at night, in rain and in fog on a public benchmark, and recover accuracy with targeted augmentation and adaptation."
+skills = ["robustness", "adverse conditions"]
+
+[[quest]]
+id = "semi-sup-det"
+title = "Teacher and Student"
+track = "det"
+kind = "dungeon"
+brief = "Train a detector with a mean teacher on 10 percent labeled data plus unlabeled images, and compare with the fully supervised model."
+skills = ["semi-supervised detection"]
+
+# --- Generation at depth ---
+
+[[quest]]
+id = "t2i-small"
+title = "A Text to Image Model"
+track = "gen"
+kind = "raid"
+brief = "Train a small text conditioned latent diffusion model from scratch on a few million public captioned images, with your own data filtering and evaluation."
+skills = ["text-to-image", "latent diffusion"]
+
+[[quest]]
+id = "consistency"
+title = "Few Step Generation"
+track = "gen"
+kind = "dungeon"
+brief = "Distill your diffusion model into a 1 to 4 step generator with consistency or adversarial distillation, and plot FID against steps."
+skills = ["distillation", "consistency models"]
+
+[[quest]]
+id = "personalize"
+title = "Personalize a Generator"
+track = "gen"
+kind = "dungeon"
+brief = "Teach a pretrained generator a new object you own from 10 photos with fine tuning and with LoRA, and measure identity and prompt fidelity."
+skills = ["personalization", "lora"]
+
+[[quest]]
+id = "instruct-edit"
+title = "Edit by Instruction"
+track = "gen"
+kind = "dungeon"
+brief = "Train an instruction based image editor on generated edit pairs, and evaluate faithfulness and preservation with automatic and human scores."
+skills = ["image editing", "instruction following"]
+
+[[quest]]
+id = "video-diffusion"
+title = "Video Generation"
+track = "gen"
+kind = "raid"
+brief = "Train a small video diffusion model with temporal layers on short clips, and evaluate temporal consistency and quality."
+skills = ["video diffusion", "temporal attention"]
+
+[[quest]]
+id = "text-to-3d"
+title = "Text to 3D"
+track = "gen"
+kind = "dungeon"
+brief = "Optimize a 3D representation from a pretrained 2D diffusion model with score distillation, and show the Janus problem and a mitigation."
+skills = ["score distillation", "3d generation"]
+
+[[quest]]
+id = "multiview-gen"
+title = "Novel Views From One Image"
+track = "gen"
+kind = "dungeon"
+brief = "Fine tune a diffusion model to generate consistent novel views from one image with camera conditioning, and reconstruct the object from them."
+skills = ["novel view synthesis", "multi-view diffusion"]
+
+[[quest]]
+id = "gen-eval-suite"
+title = "Evaluate Generators Properly"
+track = "gen"
+kind = "dungeon"
+brief = "Build an evaluation suite with FID, precision and recall, prompt alignment and a pairwise human study, and rank five generators with confidence intervals."
+skills = ["evaluation", "human studies"]
+
+[[quest]]
+id = "safety-filter"
+title = "Red Team Your Generator"
+track = "gen"
+kind = "dungeon"
+brief = "Build input and output safety filters for your own generator, red team it against a written policy, and track the violation rate over fixes."
+skills = ["safety", "red teaming"]
+
+[[quest]]
+id = "image-tokenizer"
+title = "An Image Tokenizer"
+track = "gen"
+kind = "dungeon"
+brief = "Train a discrete image tokenizer with perceptual and adversarial losses, and report reconstruction quality and codebook usage."
+skills = ["tokenizers", "vector quantization"]
+
+[[quest]]
+id = "ar-gen"
+title = "Autoregressive Images"
+track = "gen"
+kind = "raid"
+brief = "Train an autoregressive transformer over your image tokens with classifier free guidance, and compare with your diffusion model at equal compute."
+skills = ["autoregressive generation", "transformers"]
+
+[[quest]]
+id = "serve-diffusion"
+title = "Serve a Diffusion Model"
+track = "gen"
+kind = "dungeon"
+brief = "Serve a diffusion model with batching, step caching, compilation and quantization, and plot cost per image against latency."
+skills = ["serving", "optimization"]
+
+[[quest]]
+id = "diffusion-inverse"
+title = "Diffusion Priors for Inverse Problems"
+track = "gen"
+kind = "dungeon"
+brief = "Solve deblurring, inpainting and super resolution with a pretrained diffusion model as a prior via posterior sampling, and compare with plug and play."
+skills = ["inverse problems", "diffusion priors"]
+
+[[quest]]
+id = "robust-watermark"
+title = "Watermarks That Survive"
+track = "gen"
+kind = "dungeon"
+brief = "Train an encoder and decoder that embed a watermark in your generated images that survives crops, compression and regeneration attacks you run yourself."
+skills = ["watermarking", "robustness"]
+
+# --- Multimodal systems ---
+
+[[quest]]
+id = "vlm-train"
+title = "Train a Vision Language Model"
+track = "vlm"
+kind = "raid"
+brief = "Train a small vision language model through connector pretraining, supervised instruction tuning and evaluation on several benchmarks, with every stage ablated."
+skills = ["vision-language models", "training pipeline"]
+
+[[quest]]
+id = "hi-res-vlm"
+title = "High Resolution Inputs"
+track = "vlm"
+kind = "dungeon"
+brief = "Add dynamic tiling for high resolution and document images to your VLM, and measure gains on text heavy benchmarks."
+skills = ["high-resolution inputs", "tiling"]
+
+[[quest]]
+id = "video-vlm"
+title = "Video Understanding"
+track = "vlm"
+kind = "dungeon"
+brief = "Extend your VLM to video with frame sampling and token compression, and evaluate on a video question answering benchmark."
+skills = ["video-language models"]
+
+[[quest]]
+id = "vlm-boxes"
+title = "Point and Box Outputs"
+track = "vlm"
+kind = "dungeon"
+brief = "Train your VLM to output boxes and points as text, and evaluate grounding accuracy against a dedicated grounding model."
+skills = ["grounded generation", "localization"]
+
+[[quest]]
+id = "vlm-eval"
+title = "A VLM Evaluation Harness"
+track = "vlm"
+kind = "dungeon"
+brief = "Build an evaluation harness for ten multimodal benchmarks with consistent prompting, answer parsing, contamination checks and per category reports."
+skills = ["evaluation harness", "benchmarks"]
+
+[[quest]]
+id = "preference-tune"
+title = "Preference Tuning"
+track = "vlm"
+kind = "dungeon"
+brief = "Reduce hallucination in your VLM with preference optimization on pairs of faithful and hallucinated answers, and measure the change."
+skills = ["preference optimization", "hallucination"]
+
+[[quest]]
+id = "screen-agent"
+title = "Read the Screen"
+track = "vlm"
+kind = "dungeon"
+brief = "Build a screen understanding model that locates UI elements from instructions, and drive a sandboxed test app you own with it."
+skills = ["gui understanding", "agents"]
+
+[[quest]]
+id = "edge-vlm"
+title = "A VLM on a Phone"
+track = "vlm"
+kind = "dungeon"
+brief = "Quantize and run a small VLM on a phone or laptop, and report tokens per second, memory and accuracy loss."
+skills = ["on-device vlm", "quantization"]
+
+[[quest]]
+id = "data-filter-net"
+title = "Data Filtering Networks"
+track = "vlm"
+kind = "dungeon"
+brief = "Train a model that scores image text pairs for quality, filter a large pool with it, and show the effect on CLIP training."
+skills = ["data filtering", "dataset quality"]
+
+[[quest]]
+id = "doc-ai"
+title = "Document AI in Production"
+track = "vlm"
+kind = "raid"
+brief = "Build a document processing system for invoices and forms with layout, OCR free extraction, validation rules and a human review queue, measured on field accuracy."
+skills = ["document ai", "human-in-the-loop"]
+
+[[quest]]
+id = "multimodal-rag"
+title = "Multimodal Retrieval Augmented QA"
+track = "vlm"
+kind = "dungeon"
+brief = "Answer questions over a collection of documents with figures by retrieving pages with visual embeddings and reading them with a VLM."
+skills = ["multimodal rag", "retrieval"]
+
+[[quest]]
+id = "encoder-for-vlm"
+title = "A Better Vision Encoder"
+track = "vlm"
+kind = "dungeon"
+brief = "Improve the vision encoder of your VLM with higher resolution training or a mix of encoders, and measure the downstream effect."
+skills = ["vision encoders", "ablation"]
+
+[[quest]]
+id = "vla-sim"
+title = "Vision Language Action"
+track = "vlm"
+kind = "raid"
+brief = "Train a policy that maps camera images and instructions to actions in a robot simulator, and report task success on held out instructions."
+skills = ["embodied ai", "vision-language-action"]
+
+[[quest]]
+id = "charts"
+title = "Read the Chart"
+track = "vlm"
+kind = "dungeon"
+brief = "Fine tune a model to answer questions about charts and plots, and evaluate numeric accuracy on a chart reasoning benchmark."
+skills = ["chart understanding", "visual reasoning"]
+
+# --- Data platforms ---
+
+[[quest]]
+id = "eval-platform"
+title = "An Evaluation Platform"
+track = "data"
+kind = "raid"
+brief = "Build an evaluation platform with hidden test sets, submission APIs, leaderboards with confidence intervals and protection against overfitting to the test."
+skills = ["evaluation platforms", "leaderboards"]
+
+[[quest]]
+id = "annotation-ops"
+title = "Run an Annotation Team"
+track = "data"
+kind = "dungeon"
+brief = "Design the workflow for a paid annotation team: training, gold questions, QA sampling, feedback loops, fair pay and measured throughput and quality."
+skills = ["annotation operations", "quality control"]
+
+[[quest]]
+id = "synth-pipeline"
+title = "Synthetic Data at Scale"
+track = "data"
+kind = "raid"
+brief = "Build a synthetic data pipeline on a game engine or Blender farm that renders a million labeled images with sensor models, and validate it on real benchmarks."
+skills = ["synthetic data", "rendering at scale"]
+
+[[quest]]
+id = "auto-label"
+title = "Auto Labeling"
+track = "data"
+kind = "dungeon"
+brief = "Auto label a new dataset with open vocabulary detection and promptable segmentation, verify a sample by hand, and measure the label quality and cost saved."
+skills = ["auto-labeling", "foundation models"]
+
+[[quest]]
+id = "compliance"
+title = "Data Compliance"
+track = "data"
+kind = "dungeon"
+brief = "Set up consent records, license tracking, takedown handling and retention rules for a dataset, and audit an existing dataset against them."
+skills = ["data governance", "consent"]
+
+[[quest]]
+id = "audit-benchmark"
+title = "Audit a Benchmark"
+track = "data"
+kind = "dungeon"
+brief = "Audit a popular benchmark's test set for label errors and ambiguity with model disagreement and manual review, and show how model rankings change after cleaning."
+skills = ["benchmark audit", "label errors"]
+
+[[quest]]
+id = "mixtures"
+title = "Data Mixtures"
+track = "data"
+kind = "dungeon"
+brief = "Optimize the mixture of data sources for a model with small proxy runs, and verify the predicted gain at full scale."
+skills = ["data mixtures", "proxy models"]
+
+[[quest]]
+id = "drift-study"
+title = "A Year of Drift"
+track = "data"
+kind = "dungeon"
+brief = "Collect images from the same cameras over months, measure drift in inputs and model accuracy, and design a retraining trigger."
+skills = ["drift", "monitoring"]
+
+[[quest]]
+id = "human-eval"
+title = "Human Evaluation"
+track = "data"
+kind = "dungeon"
+brief = "Design and run a human evaluation with clear instructions, attention checks, inter rater statistics and a power analysis for the number of raters."
+skills = ["human evaluation", "experimental design"]
+
+[[quest]]
+id = "privacy-synth"
+title = "Private Faces"
+track = "data"
+kind = "dungeon"
+brief = "Replace faces in a dataset with synthetic identities, and measure both the privacy (re-identification rate) and the utility for detection."
+skills = ["privacy", "synthetic identities"]
+
+# --- Deployment at scale ---
+
+[[quest]]
+id = "edgebox-1-0"
+title = "edgebox 1.0"
+track = "deploy"
+kind = "raid"
+brief = "Release `edgebox` 1.0: multiple backends, multi stream pipelines, hot model reload, metrics and packaging for three hardware targets."
+skills = ["edge runtime", "release"]
+
+[[quest]]
+id = "mobile-feature"
+title = "A Mobile Camera Feature"
+track = "deploy"
+kind = "raid"
+brief = "Ship a camera feature in an iOS and an Android app with a shared C++ core, on device models, real time preview and crash free sessions measured over a beta group."
+skills = ["mobile", "shared core"]
+
+[[quest]]
+id = "autoscale"
+title = "Serve With SLOs"
+track = "deploy"
+kind = "dungeon"
+brief = "Run GPU inference serving with autoscaling on queue depth, batching, and service level objectives for latency, tested with replayed traffic."
+skills = ["autoscaling", "slos"]
+
+[[quest]]
+id = "graph-passes"
+title = "Your Own Graph Passes"
+track = "deploy"
+kind = "dungeon"
+brief = "Write graph optimization passes (fusion, layout change, constant folding) for your models in a compiler framework, and measure each pass."
+skills = ["ml compilers", "graph optimization"]
+
+[[quest]]
+id = "npu-port"
+title = "Port to an NPU"
+track = "deploy"
+kind = "dungeon"
+brief = "Port a detector to a vendor NPU toolchain, rewrite unsupported ops, quantize, and match the float model within 1 mAP."
+skills = ["npu", "model porting"]
+
+[[quest]]
+id = "web-app-prod"
+title = "A Production Web App"
+track = "deploy"
+kind = "dungeon"
+brief = "Ship an offline capable web app that runs segmentation with WebGPU and a WebAssembly fallback, with model caching and device capability detection."
+skills = ["webgpu", "progressive web apps"]
+
+[[quest]]
+id = "ota-models"
+title = "Over the Air Models"
+track = "deploy"
+kind = "dungeon"
+brief = "Ship model updates to edge devices with signing, staged rollout, health checks and automatic rollback."
+skills = ["ota updates", "release safety"]
+
+[[quest]]
+id = "mixed-precision-search"
+title = "Mixed Precision Search"
+track = "deploy"
+kind = "dungeon"
+brief = "Search per layer bit widths for a model under a latency budget on real hardware, and compare with uniform int8."
+skills = ["mixed precision", "quantization search"]
+
+[[quest]]
+id = "runtime-monitors"
+title = "Runtime Monitors"
+track = "deploy"
+kind = "dungeon"
+brief = "Add runtime monitors to a deployed model that flag out of distribution inputs and confidence drops, and test them on recorded shifts."
+skills = ["runtime monitoring", "ood"]
+
+[[quest]]
+id = "cost-model"
+title = "Cost per Million Images"
+track = "deploy"
+kind = "dungeon"
+brief = "Build a cost model for a vision API across CPU, GPU and accelerator instances, and cut the cost in half without breaking the latency target."
+skills = ["cost optimization", "capacity planning"]
+
+[[quest]]
+id = "fleet"
+title = "A Fleet of Devices"
+track = "deploy"
+kind = "dungeon"
+brief = "Manage 20 or more edge devices (real or emulated) with remote config, telemetry, logs and model versions in one dashboard."
+skills = ["fleet management", "telemetry"]
+
+[[quest]]
+id = "secure-serving"
+title = "Secure Your Service"
+track = "deploy"
+kind = "dungeon"
+brief = "Threat model your own inference service, test it for input attacks, model extraction and resource exhaustion in your lab, and fix what you find."
+skills = ["security", "threat modeling"]
+
+[[quest]]
+id = "mobile-ar"
+title = "Real Time AR on a Phone"
+track = "deploy"
+kind = "dungeon"
+brief = "Build a mobile AR effect with on device segmentation and depth, occlusion of virtual objects and a stable 30 fps."
+skills = ["mobile ar", "segmentation"]
+
+[[quest]]
+id = "shared-core"
+title = "One Core, Two Phones"
+track = "deploy"
+kind = "dungeon"
+brief = "Write a C++ vision core used from Swift and Kotlin apps with identical results, tested on both platforms in CI."
+skills = ["cross-platform", "swift and kotlin"]
+
+# --- Vision systems ---
+
+[[quest]]
+id = "capture-studio"
+title = "A Capture Studio"
+track = "sys"
+kind = "raid"
+brief = "Build a volumetric capture rig with eight or more synchronized cameras, calibrated together, recording to disk and reconstructing people in 3D."
+skills = ["volumetric capture", "multi-camera systems"]
+
+[[quest]]
+id = "robot-perception"
+title = "A Robot's Eyes"
+track = "sys"
+kind = "raid"
+brief = "Build the perception stack for a mobile robot in simulation and on hardware if you have it: localization, obstacle detection, semantic mapping and a ROS 2 interface."
+skills = ["robotics", "perception stack"]
+
+[[quest]]
+id = "isp-tuning"
+title = "Tune a Hardware ISP"
+track = "sys"
+kind = "dungeon"
+brief = "Tune a board camera's hardware ISP through libcamera tuning files: black level, lens shading, color and noise, measured against charts."
+skills = ["isp tuning", "libcamera"]
+
+[[quest]]
+id = "fusion-stack"
+title = "Camera, Lidar and Radar"
+track = "sys"
+kind = "dungeon"
+brief = "Fuse camera detections with lidar and radar from a public dataset into tracked objects with velocities, and report tracking metrics."
+skills = ["sensor fusion", "tracking"]
+
+[[quest]]
+id = "safety-case"
+title = "A Safety Case"
+track = "sys"
+kind = "dungeon"
+brief = "Write a safety case for a vision function: hazards, requirements, the evidence from your tests and datasets, and the residual risks."
+skills = ["safety engineering", "requirements"]
+
+[[quest]]
+id = "fpga-pipeline"
+title = "Vision on an FPGA"
+track = "sys"
+kind = "dungeon"
+brief = "Implement a streaming image pipeline (debayer, filter, threshold) with high level synthesis on an FPGA board or in simulation, and verify it against `pixkit`."
+skills = ["fpga", "high-level synthesis"]
+
+[[quest]]
+id = "drone-vision"
+title = "Perception for a Drone"
+track = "sys"
+kind = "dungeon"
+brief = "Build onboard perception for a drone in simulation: obstacle depth, landing pad detection and visual odometry under tight compute."
+skills = ["drones", "embedded perception"]
+
+[[quest]]
+id = "factory-calibration"
+title = "A Calibration Line"
+track = "sys"
+kind = "dungeon"
+brief = "Design and simulate a factory calibration line for a camera product with throughput, pass and fail criteria and traceable records."
+skills = ["manufacturing", "calibration"]
+
+[[quest]]
+id = "ptp-network"
+title = "A Synchronized Camera Network"
+track = "sys"
+kind = "dungeon"
+brief = "Synchronize cameras across several machines with PTP, verify the offset with an LED rig, and record a multi view dataset."
+skills = ["ptp", "distributed capture"]
+
+[[quest]]
+id = "field-month"
+title = "A Month in the Field"
+track = "sys"
+kind = "raid"
+brief = "Deploy a vision system at a real site you are allowed to use for a month, with remote monitoring, a failure log and a written post mortem."
+skills = ["field deployment", "reliability"]
+
+[[quest]]
+id = "sim-testing"
+title = "Test in Simulation"
+track = "sys"
+kind = "dungeon"
+brief = "Build scenario based tests for your perception stack in a simulator with ground truth, and run them on every change."
+skills = ["simulation testing", "scenarios"]
+
+[[quest]]
+id = "hil"
+title = "Hardware in the Loop"
+track = "sys"
+kind = "dungeon"
+brief = "Build a hardware in the loop rig that replays recorded camera data into your device and checks outputs against expected results."
+skills = ["hil testing", "regression"]
+
+# --- Applied vision at depth ---
+
+[[quest]]
+id = "medical-docs"
+title = "A Medical Model, Documented"
+track = "apps"
+kind = "raid"
+brief = "Develop a medical imaging model on a public dataset with the documentation a regulated product would need (intended use, risk analysis, verification, validation), stating plainly it is not for clinical use."
+skills = ["medical ai", "quality documentation"]
+
+[[quest]]
+id = "geo-foundation"
+title = "Geospatial Foundation Models"
+track = "apps"
+kind = "dungeon"
+brief = "Fine tune a geospatial foundation model for a mapping task, compare with training from scratch at several label budgets, and map a region."
+skills = ["geospatial ai", "foundation models"]
+
+[[quest]]
+id = "driving-perception"
+title = "A Driving Perception Stack"
+track = "apps"
+kind = "raid"
+brief = "Build a driving perception pipeline on a public dataset: lanes, objects, depth and tracking, with per scenario metrics and a failure catalog."
+skills = ["autonomous driving", "perception"]
+
+[[quest]]
+id = "line-inspection"
+title = "A Production Line"
+track = "apps"
+kind = "dungeon"
+brief = "Build an inspection station for parts you make or buy: lighting, triggering, defect detection, reject logic and a false reject rate below a target."
+skills = ["industrial inspection", "machine vision"]
+
+[[quest]]
+id = "agri-robot"
+title = "Weeds and Crops"
+track = "apps"
+kind = "dungeon"
+brief = "Build crop and weed segmentation for an agricultural robot from public field data, running in real time on an edge device."
+skills = ["agriculture", "edge inference"]
+
+[[quest]]
+id = "animal-reid"
+title = "Which Animal Is This"
+track = "apps"
+kind = "dungeon"
+brief = "Re-identify individual animals from public wildlife photo collections by their patterns, and report rank 1 accuracy on unseen sightings."
+skills = ["wildlife re-identification"]
+
+[[quest]]
+id = "assistive-nav"
+title = "Assistive Navigation"
+track = "apps"
+kind = "dungeon"
+brief = "Build an assistive navigation prototype that warns about obstacles and reads signs, and test it with users in a safe setting with their consent and feedback."
+skills = ["accessibility", "user testing"]
+
+[[quest]]
+id = "sports-3d"
+title = "3D Ball Tracking"
+track = "apps"
+kind = "dungeon"
+brief = "Track a ball in 3D from two or more calibrated cameras of your own games, fit physical trajectories and estimate speed and spin."
+skills = ["sports analytics", "3d tracking"]
+
+[[quest]]
+id = "checkout"
+title = "Recognize Products"
+track = "apps"
+kind = "dungeon"
+brief = "Build product recognition for a self checkout with few images per product, open set rejection and fast enrollment of new products."
+skills = ["retail", "open-set recognition"]
+
+[[quest]]
+id = "handwriting"
+title = "Old Handwriting"
+track = "apps"
+kind = "dungeon"
+brief = "Recognize handwritten historical documents from a public archive with a line recognizer and a language model, and report CER per era."
+skills = ["htr", "historical documents"]
+
+[[quest]]
+id = "video-forensics"
+title = "Deepfake Detection"
+track = "apps"
+kind = "dungeon"
+brief = "Evaluate face manipulation detectors on public benchmarks and on manipulations you make of yourself, and report generalization to unseen methods."
+skills = ["media forensics", "generalization"]
+
+[[quest]]
+id = "construction"
+title = "Plan Versus Built"
+track = "apps"
+kind = "dungeon"
+brief = "Compare a reconstruction of a building site with its design model, detect deviations and report progress per element."
+skills = ["construction", "scan-to-bim"]
+
+# --- Rank exam ---
+
+[[quest]]
+id = "a-boss-perception-stack"
+title = "BOSS: The Perception Stack"
+track = "sys"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from A-Rank."
+brief = "Build a real time perception stack on an edge GPU for a multi camera platform: calibration, visual inertial SLAM, 3D detection, segmentation and tracking, mapping, telemetry and a data engine, with a safety case and benchmark results for every module."
 skills = ["everything from A-Rank"]
