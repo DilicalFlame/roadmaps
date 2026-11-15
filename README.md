@@ -42,6 +42,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Non-Relational Databases: Documents, Keys, Graphs and Beyond | [roadmaps/nrdb](roadmaps/nrdb) | 889 quests, 13 tracks, 128 assessment questions |
 | Servers, Identity and Security: From Sockets to Zero Trust | [roadmaps/server](roadmaps/server) | 1737 quests, 20 tracks, 200 assessment questions |
 | The Go Programming Language | [roadmaps/go](roadmaps/go) | 897 quests, 14 tracks, 138 assessment questions |
+| Reactive Programming: Signals, Streams and UI Frameworks | [roadmaps/reactive](roadmaps/reactive) | 894 quests, 13 tracks, 128 assessment questions |
 
 ## Quick start
 
