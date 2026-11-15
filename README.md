@@ -2,7 +2,7 @@
 
 Project driven roadmaps that take you from knowing nothing about a field to operating at its frontier, presented as a pixel art leveling system.
 
-Every roadmap is a large catalog of quests (drills, projects, dungeons and boss fights) ordered on a logarithmic difficulty curve across seven hunter ranks. A short assessment figures out what you already know, clears those quests for you, and hands you the next **500 quests** that are actually worth your time.
+Every roadmap is a large catalog of quests (drills, projects, dungeons and boss fights) ordered on a logarithmic difficulty curve across seven hunter ranks. A short assessment figures out what you already know, clears those quests for you, and hands you **every quest still ahead of you**, nothing held back.
 
 ## Why
 
@@ -10,8 +10,8 @@ Good roadmaps must assume you know nothing. That is great for a beginner and pai
 
 So each roadmap here is built in two layers:
 
-1. **The catalog.** A complete, researched list of everything worth building in the field, from the first `hello world` to research level work. It is much larger than 500 items, so that no matter where you start, there are 500 meaningful quests ahead of you.
-2. **The System.** A small command line tool that assesses you with simple questions per skill track, places you at the right rank in each track, auto clears what you have already mastered (you still get the XP), and generates your personal quest log.
+1. **The catalog.** A complete, researched list of everything worth building in the field, from the first `hello world` to research level work. It is much larger than 500 items, so that no matter where you start, there are at least 500 meaningful quests ahead of you.
+2. **The System.** A small command line tool that assesses you with simple questions per skill track, places you at the right rank in each track, auto clears what you have already mastered (you still get the XP), and generates your personal quest log with everything that is left.
 
 ## The ranks
 
@@ -70,7 +70,15 @@ python3 system.py build c
 python3 system.py status c
 ```
 
-`assess` asks the questions and saves your profile, `quests` writes your personal 500 quest Markdown tasklist, `build` renders the PDF codex (one book per rank, a full codex and your personal hunter log) and `status` reads your checked boxes and prints your level, rank and XP. Run `python3 system.py --help` for every option.
+`assess` asks the questions and saves your profile, `quests` writes your personal Markdown tasklist (every open quest, no cap), `build` renders the PDF codex (one book per rank, a full codex and your personal hunter log) and `status` reads your checked boxes and prints your level, rank and XP. Run `python3 system.py --help` for every option.
+
+Everything, for every roadmap, in one go:
+
+```bash
+python3 system.py arsenal
+```
+
+It compiles all books in parallel (only the ones whose sources changed), asks per roadmap whether you want to take its assessment while they compile, and gathers every PDF and hunter log in `arsenal/` at the repository root, ignored by git. Open `arsenal/INDEX.md`.
 
 ## Repository layout
 
@@ -81,6 +89,7 @@ engine/        the Python engine behind system.py (catalog, assessment, renderer
 roadmaps/<id>/ one folder per field: catalog, assessment, LaTeX chapters, build script
 system.py      the command line entry point
 AGENTS.md      self contained instructions for AI agents (CLAUDE.md imports it)
+arsenal/       generated and ignored: every book and hunter log, gathered by `system.py arsenal`
 ```
 
 Each roadmap folder is self contained apart from the shared `assets/` and `engine/`. See [docs/AUTHORING.md](docs/AUTHORING.md) to add a new field, or start with `python3 system.py new <id> --title "..."`.
