@@ -529,8 +529,11 @@ def run(args) -> int:
     builder = Builder(args.jobs or latex.default_jobs(), args.rebuild, not args.no_pdf, compile_pdf)
     builder.submit([d for rm in rms for d in latex.plan(rm)] if builder.enabled else [])
     total, _f, _b, cached, _x = builder.totals()
-    print(clear + c(f"[SYSTEM] {_n(len(rms), 'roadmap')}, {_n(total, 'book')}: {cached} up to date, {total - cached} to compile "
-            f"on {args.jobs or latex.default_jobs()} workers.", "blue"))
+    if builder.enabled and compile_pdf:
+        print(clear + c(f"[SYSTEM] {_n(len(rms), 'roadmap')}, {_n(total, 'book')}: {cached} up to date, "
+                        f"{total - cached} to compile on {args.jobs or latex.default_jobs()} workers.", "blue"))
+    else:
+        print(clear + c(f"[SYSTEM] {_n(len(rms), 'roadmap')}, PDFs skipped.", "blue"))
 
     tally = HunterTally()
     interactive = sys.stdin.isatty() and not args.no_assess
