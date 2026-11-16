@@ -25,7 +25,7 @@ PDFs land in `build/` and your personal files (profile and hunter log) in `hunte
 
 ## What this roadmap is
 
-Testing is the craft of asking a program questions a machine can ask again forever, and of knowing what the answers prove. This roadmap covers it end to end in **2536 quests across 35 tracks**, the largest catalog in the series:
+Testing is the craft of asking a program questions a machine can ask again forever, and of knowing what the answers prove. This roadmap covers it end to end in **2539 quests across 35 tracks**, the largest catalog in the series:
 
 - **Thinking in tests**: foundations and test design techniques, unit testing craft, TDD, test doubles, BDD and acceptance testing, property based and generative testing, coverage and mutation, and exploratory testing.
 - **Frameworks by language**: Python, JavaScript and TypeScript, Java and Kotlin, C# and .NET, C and C++, Go, Rust, and a polyglot track for Ruby, PHP, Swift, Elixir, Haskell, Scala, Dart, shell, SQL and more.
