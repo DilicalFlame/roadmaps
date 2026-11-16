@@ -1,0 +1,1889 @@
+# B-Rank: Refinement
+# Level of this rank: internals and projects of days. Quests and dungeons, some drills, a few raids.
+# List quests in the recommended order. Keep the boss block last.
+
+# --- Software that others can trust ---------------------------------------------------
+
+[[quest]]
+id = "numkit-1-0"
+title = "numkit 1.0"
+track = "sci"
+kind = "dungeon"
+brief = "Release numkit 1.0: a stable public API, a deprecation policy, semantic versioning, a changelog, full documentation, wheels for three platforms and a test suite that includes convergence and statistical tests."
+skills = ["releases", "API stability"]
+
+[[quest]]
+id = "numcore-api-design"
+title = "A C++ API That Lasts"
+track = "sci"
+kind = "quest"
+brief = "Redesign numcore's public C++ interface around spans, explicit error reporting and value types, add a stable C API layer, and write tests that guard the ABI across a minor release."
+skills = ["API design", "ABI stability"]
+
+[[quest]]
+id = "modern-fortran-module"
+title = "Modern Fortran"
+track = "sci"
+kind = "quest"
+brief = "Write a heat solver as a Fortran 2008 module with derived types, assumed shape arrays and `pure` procedures, test it with a driver, and bind it to Python."
+skills = ["modern Fortran", "modules"]
+
+[[quest]]
+id = "legacy-code-modernization"
+title = "Modernize a Legacy Code"
+track = "sci"
+kind = "raid"
+brief = "Take a Fortran 77 package from Netlib, build a test harness that pins its outputs, wrap it for Python, then port it to modern C++ or Python routine by routine with the harness proving identical results at every step."
+skills = ["legacy modernization", "characterization tests"]
+
+[[quest]]
+id = "julia-package"
+title = "A Julia Package"
+track = "sci"
+kind = "quest"
+brief = "Turn your Julia numerics into a package with a project file, tests, documentation built with Documenter and CI, and make it generic over number types."
+skills = ["Julia packages", "Documenter"]
+
+[[quest]]
+id = "continuous-benchmarking"
+title = "Continuous Benchmarking"
+track = "sci"
+kind = "quest"
+brief = "Run benchkit in CI on every change, store results per commit, and fail the build when a tracked kernel slows down beyond its measured noise."
+skills = ["performance regression", "CI"]
+
+[[quest]]
+id = "workflow-pipeline"
+title = "A Simulation Pipeline"
+track = "sci"
+kind = "quest"
+brief = "Express mesh, solve, postprocess and figure steps as a Snakemake or similar workflow, so changing one parameter reruns only what depends on it."
+skills = ["workflow managers", "incremental builds"]
+
+[[quest]]
+id = "verification-and-validation-plan"
+title = "A V&V Plan"
+track = "sci"
+kind = "quest"
+brief = "Write a verification and validation plan for one of your simulations covering code verification, solution verification and validation against measured data, then carry out its first two parts."
+skills = ["verification", "validation"]
+
+[[quest]]
+id = "grid-convergence-index"
+title = "The Grid Convergence Index"
+track = "sci"
+kind = "quest"
+brief = "Estimate the discretization error of a simulation with no exact solution from three grids with Richardson extrapolation and the grid convergence index, and report it with the observed order."
+skills = ["solution verification", "GCI"]
+
+[[quest]]
+id = "numerical-testing-strategy"
+title = "A Testing Strategy"
+track = "sci"
+kind = "drill"
+brief = "Sort every test in your workspace into unit, convergence, regression, statistical and performance tests, find the gaps, and fill the most dangerous one."
+skills = ["test strategy", "coverage"]
+
+[[quest]]
+id = "plugin-registry"
+title = "Plugins for Methods"
+track = "sci"
+kind = "quest"
+brief = "Let new ODE methods, quadrature rules and preconditioners register with numkit through entry points, and ship one external plugin package that the main tests discover."
+skills = ["plugin architecture", "entry points"]
+
+[[quest]]
+id = "chunked-array-storage"
+title = "Chunked Array Storage"
+track = "sci"
+kind = "quest"
+brief = "Write simulation output as chunked, compressed Zarr arrays from several processes at once, and read a time series at one point without touching the rest."
+skills = ["Zarr", "chunking"]
+
+[[quest]]
+id = "executable-report"
+title = "An Executable Report"
+track = "sci"
+kind = "drill"
+brief = "Publish one earlier study as a Jupyter Book or Quarto site whose code runs at build time, so every number in the text comes from the current code."
+skills = ["literate computing", "reports"]
+
+[[quest]]
+id = "reproduce-a-paper"
+title = "Reproduce a Paper"
+track = "sci"
+kind = "dungeon"
+brief = "Pick a numerical methods paper with convergence tables, implement its method from the text alone, reproduce its tables and figures, and write down every detail the paper left out."
+skills = ["reproduction", "paper reading"]
+
+# --- Error, deeper ----------------------------------------------------------------
+
+[[quest]]
+id = "mixed-precision-refinement"
+title = "Mixed Precision Refinement"
+track = "fp"
+kind = "quest"
+brief = "Factor in float16 or float32 and refine in float64 with plain iterative refinement and with GMRES based refinement, and map which condition numbers each method can handle."
+skills = ["mixed precision", "GMRES-IR"]
+
+[[quest]]
+id = "reproducible-summation"
+title = "Order Independent Sums"
+track = "fp"
+kind = "quest"
+brief = "Implement a binned summation that gives the same bits in any order and with any number of threads or ranks, and compare its cost and accuracy with Kahan and pairwise sums."
+skills = ["reproducible arithmetic", "binning"]
+
+[[quest]]
+id = "rounding-error-analysis"
+title = "A Full Rounding Error Analysis"
+track = "fp"
+kind = "dungeon"
+brief = "Write the backward error analysis of your Cholesky solver in the standard model, then search for inputs that come close to the bound with an optimizer, and report how tight it is."
+skills = ["error analysis", "adversarial inputs"]
+
+[[quest]]
+id = "correctly-rounded-exp"
+title = "A Correctly Rounded Exponential"
+track = "fp"
+kind = "dungeon"
+brief = "Implement exp in double with range reduction, a minimax polynomial from your Remez code and a careful reconstruction. Test it exhaustively over float32 and on millions of doubles, and compare its ulp errors with the system math library."
+skills = ["elementary functions", "range reduction"]
+
+[[quest]]
+id = "arbitrary-precision-pi"
+title = "A Hundred Thousand Digits"
+track = "fp"
+kind = "dungeon"
+brief = "Write an arbitrary precision float with Karatsuba multiplication and Newton division, compute pi to a hundred thousand digits with the AGM, and check it against a published value."
+skills = ["multiprecision", "Karatsuba"]
+
+[[quest]]
+id = "fp-exceptions-in-cpp"
+title = "Floating Point Exceptions in C++"
+track = "fp"
+kind = "drill"
+brief = "Use `<cfenv>` to test and trap invalid, overflow and divide by zero in a numcore solver, and report every flag raised during a run."
+skills = ["fenv", "exception flags"]
+
+[[quest]]
+id = "alternative-number-formats"
+title = "Other Number Formats"
+track = "fp"
+kind = "quest"
+brief = "Emulate posits or a logarithmic number system in software, and compare their accuracy with float16 and bfloat16 on dot products, a linear solve and an ODE."
+skills = ["posits", "number formats"]
+
+[[quest]]
+id = "expression-rewriting"
+title = "Rewriting Expressions for Accuracy"
+track = "fp"
+kind = "quest"
+brief = "Sample the error of ten formulas over their input ranges with mpmath, find accurate rewrites with Herbie or by hand, and show each rewrite's error profile."
+skills = ["accuracy repair", "error sampling"]
+
+[[quest]]
+id = "shadow-precision"
+title = "Shadow Computation"
+track = "fp"
+kind = "quest"
+brief = "Run a long simulation alongside a shadow copy in double double or mpmath, and plot how the rounding error grows over time for a stable and a chaotic system."
+skills = ["shadow arithmetic", "error growth"]
+
+[[quest]]
+id = "cancellation-detector"
+title = "A Cancellation Detector"
+track = "fp"
+kind = "quest"
+brief = "Build a float wrapper that records every subtraction losing more than a chosen number of bits with its source line, and run it on three of your codes to find hidden cancellation."
+skills = ["instrumentation", "dynamic analysis"]
+
+# --- Mathematics behind the methods ---------------------------------------------------
+
+[[quest]]
+id = "coercivity-and-cea"
+title = "Coercivity and Cea's Lemma"
+track = "found"
+kind = "quest"
+brief = "Compute the continuity and coercivity constants of discrete bilinear forms from generalized eigenvalues, and check Cea's lemma against measured finite element errors."
+skills = ["Lax Milgram", "Cea's lemma"]
+
+[[quest]]
+id = "sturm-liouville"
+title = "Sturm Liouville Problems"
+track = "found"
+kind = "quest"
+brief = "Compute eigenvalues and eigenfunctions of regular Sturm Liouville problems with Chebyshev collocation, check orthogonality with the weight, and expand a function in them."
+skills = ["Sturm Liouville", "eigenfunction expansions"]
+
+[[quest]]
+id = "bernstein-ellipses"
+title = "Predicting Convergence from Singularities"
+track = "found"
+kind = "quest"
+brief = "Predict the Chebyshev interpolation rate of functions from the Bernstein ellipse of their nearest complex singularity, and confirm the predictions for five functions."
+skills = ["analyticity", "convergence prediction"]
+
+[[quest]]
+id = "tensor-calculus"
+title = "Tensors in Index Notation"
+track = "found"
+kind = "drill"
+brief = "Compute stress and strain tensors, their invariants and principal directions with einsum, and check the frame invariance of each invariant under random rotations."
+skills = ["tensors", "invariants"]
+
+[[quest]]
+id = "method-of-characteristics"
+title = "Characteristics"
+track = "found"
+kind = "quest"
+brief = "Solve nonlinear first order PDEs by the method of characteristics, predict when characteristics cross and a shock forms, and compare with your finite volume solutions."
+skills = ["characteristics", "shock formation"]
+
+[[quest]]
+id = "contour-integrals"
+title = "Contour Integrals"
+track = "found"
+kind = "quest"
+brief = "Compute high order derivatives by Cauchy's integral formula and count zeros inside a curve with the argument principle, both with the trapezoid rule on circles, and explain the fast convergence."
+skills = ["complex analysis", "trapezoid on circles"]
+
+[[quest]]
+id = "ito-and-stratonovich"
+title = "Ito and Stratonovich"
+track = "found"
+kind = "drill"
+brief = "Show numerically that the Ito and Stratonovich integrals of W dW differ, verify Ito's lemma on a function of Brownian motion, and convert an SDE between the two forms."
+skills = ["stochastic calculus", "Ito's lemma"]
+
+[[quest]]
+id = "concentration-inequalities"
+title = "Concentration Inequalities"
+track = "found"
+kind = "drill"
+brief = "Compare Chebyshev, Hoeffding and Bernstein bounds with the true tail probabilities of sample means, and decide which bound to use for a Monte Carlo stopping rule."
+skills = ["tail bounds", "Hoeffding"]
+
+# --- Dense linear algebra internals -------------------------------------------------
+
+[[quest]]
+id = "optimized-gemm"
+title = "A GEMM That Competes"
+track = "linalg"
+kind = "raid"
+brief = "Write a matrix multiply in C++ with packing, cache blocking for each level, a register blocked SIMD micro kernel and threads, and reach at least half of your optimized BLAS's speed on large matrices."
+skills = ["GEMM", "micro kernels"]
+
+[[quest]]
+id = "tsqr"
+title = "Tall Skinny QR"
+track = "linalg"
+kind = "dungeon"
+brief = "Implement communication avoiding TSQR as a reduction tree of small QR factorizations, run it with threads and with MPI, and compare stability and speed with Householder QR."
+skills = ["communication avoiding", "TSQR"]
+
+[[quest]]
+id = "randomized-svd"
+title = "Randomized SVD"
+track = "linalg"
+kind = "quest"
+brief = "Implement the randomized range finder with oversampling and power iterations, and compare its error with the optimal rank k error on matrices with fast and slow singular value decay."
+skills = ["randomized algorithms", "low rank"]
+
+[[quest]]
+id = "sketched-least-squares"
+title = "Sketching Least Squares"
+track = "linalg"
+kind = "quest"
+brief = "Solve huge overdetermined least squares problems with sketch and solve and with a sketched preconditioner for LSQR, and compare accuracy and time with QR."
+skills = ["sketching", "randomized preconditioning"]
+
+[[quest]]
+id = "divide-and-conquer-eigen"
+title = "Divide and Conquer Eigenvalues"
+track = "linalg"
+kind = "dungeon"
+brief = "Implement the divide and conquer algorithm for symmetric tridiagonal eigenproblems with a robust secular equation solver and deflation, and compare it with your QR algorithm."
+skills = ["divide and conquer", "secular equation"]
+
+[[quest]]
+id = "golub-kahan-svd"
+title = "The SVD the Way LAPACK Does It"
+track = "linalg"
+kind = "dungeon"
+brief = "Compute the SVD by Householder bidiagonalization followed by implicit shifted QR on the bidiagonal, and match LAPACK's singular values to high relative accuracy."
+skills = ["bidiagonalization", "implicit QR"]
+
+[[quest]]
+id = "francis-double-shift"
+title = "The Francis Double Shift"
+track = "linalg"
+kind = "dungeon"
+brief = "Implement the implicit double shift QR algorithm on real Hessenberg matrices with bulge chasing and deflation, and find complex eigenvalue pairs in real arithmetic."
+skills = ["bulge chasing", "real Schur form"]
+
+[[quest]]
+id = "tiled-cholesky-tasks"
+title = "Tiled Cholesky with Tasks"
+track = "linalg"
+kind = "quest"
+brief = "Split Cholesky into tile kernels and schedule them as OpenMP tasks with dependencies, and compare scaling with a fork join blocked version."
+skills = ["task parallelism", "DAG scheduling"]
+
+[[quest]]
+id = "rank-revealing-qr"
+title = "Rank Revealing QR"
+track = "linalg"
+kind = "quest"
+brief = "Implement QR with column pivoting, show how it reveals numerical rank compared with the SVD, and find the Kahan matrix where it fails."
+skills = ["column pivoting", "rank revealing"]
+
+[[quest]]
+id = "updating-factorizations"
+title = "Updating Factorizations"
+track = "linalg"
+kind = "quest"
+brief = "Implement rank one update and downdate of a Cholesky factor, and use them in a sliding window least squares fit that never refactors from scratch."
+skills = ["updates", "downdates"]
+
+[[quest]]
+id = "total-least-squares"
+title = "Total Least Squares"
+track = "linalg"
+kind = "quest"
+brief = "Fit lines and planes with errors in all variables by total least squares via the SVD, and compare bias with ordinary least squares as noise grows."
+skills = ["TLS", "errors in variables"]
+
+[[quest]]
+id = "eigenvalue-perturbation-bounds"
+title = "Eigenvalue Perturbation Bounds"
+track = "linalg"
+kind = "drill"
+brief = "Check Weyl's inequality for symmetric matrices and the Bauer Fike bound for non normal ones on random perturbations, and measure how tight each is."
+skills = ["Weyl", "Bauer Fike"]
+
+[[quest]]
+id = "low-rank-completion"
+title = "Matrix Completion"
+track = "linalg"
+kind = "quest"
+brief = "Recover a low rank matrix from a fraction of its entries with alternating least squares, and map recovery success against rank and sampling rate."
+skills = ["matrix completion", "alternating least squares"]
+
+[[quest]]
+id = "hierarchical-matrices"
+title = "Hierarchical Matrices"
+track = "linalg"
+kind = "dungeon"
+brief = "Compress a kernel matrix into a HODLR structure with low rank off diagonal blocks, implement fast matrix vector products and a direct solver, and plot error and cost against rank."
+skills = ["HODLR", "data sparse matrices"]
+
+[[quest]]
+id = "sylvester-and-lyapunov"
+title = "Sylvester and Lyapunov Equations"
+track = "linalg"
+kind = "quest"
+brief = "Solve Sylvester and Lyapunov matrix equations by Bartels Stewart, check against the Kronecker product formulation on small cases, and use one to compute a controllability Gramian."
+skills = ["matrix equations", "Kronecker products"]
+
+[[quest]]
+id = "tensor-decompositions"
+title = "Tensor Decompositions"
+track = "linalg"
+kind = "quest"
+brief = "Compute Tucker decompositions by HOSVD and CP decompositions by alternating least squares of a 3 way dataset, and compare compression against error."
+skills = ["HOSVD", "CP decomposition"]
+
+[[quest]]
+id = "autotuning-blocks"
+title = "Autotuning"
+track = "linalg"
+kind = "quest"
+brief = "Autotune the block sizes of your blocked LU and GEMM with a search over the parameter space on two machines, and show the best settings differ."
+skills = ["autotuning", "search"]
+
+# --- Multigrid and preconditioning ---------------------------------------------------
+
+[[quest]]
+id = "geometric-multigrid-2d"
+title = "Multigrid in 2D"
+track = "sparse"
+kind = "dungeon"
+brief = "Implement V and W cycles for 2D Poisson with Gauss Seidel smoothing and full weighting, and show convergence factors near 0.1 independent of grid size up to 4096x4096."
+skills = ["V cycle", "grid independence"]
+
+[[quest]]
+id = "full-multigrid"
+title = "Full Multigrid"
+track = "sparse"
+kind = "quest"
+brief = "Add full multigrid so one pass reaches discretization error, and show the total work is a small constant times the number of unknowns."
+skills = ["FMG", "optimal complexity"]
+
+[[quest]]
+id = "galerkin-coarse-operators"
+title = "Jumping Coefficients"
+track = "sparse"
+kind = "quest"
+brief = "Use Galerkin coarse operators and operator dependent interpolation for diffusion with coefficient jumps of 1e6, and show where your simple multigrid fails and the fix succeeds."
+skills = ["Galerkin coarsening", "robust interpolation"]
+
+[[quest]]
+id = "algebraic-multigrid"
+title = "Algebraic Multigrid"
+track = "sparse"
+kind = "raid"
+brief = "Implement smoothed aggregation algebraic multigrid from scratch, use it as a CG preconditioner on unstructured finite element matrices, and compare with PyAMG for setup cost and iterations."
+skills = ["AMG", "aggregation"]
+
+[[quest]]
+id = "multigrid-preconditioned-cg"
+title = "Multigrid as a Preconditioner"
+track = "sparse"
+kind = "quest"
+brief = "Use one V cycle as a preconditioner for CG, and show it is more robust than multigrid alone on problems with anisotropy and bad elements."
+skills = ["MG preconditioning", "robustness"]
+
+[[quest]]
+id = "minres-saddle-point"
+title = "MINRES for Saddle Points"
+track = "sparse"
+kind = "quest"
+brief = "Implement MINRES and solve symmetric indefinite saddle point systems from constrained least squares, comparing iterations and memory with GMRES."
+skills = ["MINRES", "indefinite systems"]
+
+[[quest]]
+id = "block-preconditioners"
+title = "Block Preconditioners"
+track = "sparse"
+kind = "dungeon"
+brief = "Precondition Stokes saddle point systems with block diagonal and block triangular preconditioners built from multigrid and the pressure mass matrix, and show iteration counts stay flat under refinement."
+skills = ["block preconditioning", "Schur complements"]
+
+[[quest]]
+id = "schwarz-methods"
+title = "Schwarz Domain Decomposition"
+track = "sparse"
+kind = "dungeon"
+brief = "Implement additive Schwarz with overlap as a preconditioner, add a coarse space, and show iteration counts grow with subdomains without it and stay bounded with it."
+skills = ["Schwarz", "coarse spaces"]
+
+[[quest]]
+id = "sparse-cholesky"
+title = "Sparse Cholesky"
+track = "sparse"
+kind = "dungeon"
+brief = "Implement sparse Cholesky with an elimination tree, symbolic factorization and a left looking numeric phase, and compare fill and time with a library on 2D and 3D meshes."
+skills = ["elimination tree", "symbolic factorization"]
+
+[[quest]]
+id = "nested-dissection"
+title = "Nested Dissection"
+track = "sparse"
+kind = "quest"
+brief = "Implement nested dissection ordering on structured grids, and compare factor fill and flops with minimum degree as the grid grows in 2D and 3D."
+skills = ["nested dissection", "separators"]
+
+[[quest]]
+id = "lobpcg"
+title = "LOBPCG"
+track = "sparse"
+kind = "quest"
+brief = "Implement LOBPCG for the lowest eigenpairs of large SPD problems with a multigrid preconditioner, and compare with Lanczos shift invert in time and memory."
+skills = ["block eigensolvers", "preconditioned eigensolvers"]
+
+[[quest]]
+id = "krylov-matrix-functions"
+title = "Krylov for exp(A)v"
+track = "sparse"
+kind = "quest"
+brief = "Approximate exp(tA)v for large sparse A with Arnoldi, stop on an a posteriori error estimate, and compare with `expm_multiply` on a diffusion problem."
+skills = ["matrix functions", "Krylov approximation"]
+
+[[quest]]
+id = "krylov-recycling"
+title = "Recycling Krylov Spaces"
+track = "sparse"
+kind = "quest"
+brief = "Solve a sequence of slowly changing systems with deflated CG that reuses approximate eigenvectors, and count the iterations saved over a time dependent simulation."
+skills = ["deflation", "recycling"]
+
+[[quest]]
+id = "sparse-format-zoo"
+title = "Sparse Formats and Performance"
+track = "sparse"
+kind = "quest"
+brief = "Implement ELL, BSR and SELL-C-sigma formats in C++, and benchmark their matrix vector products against CSR on twenty SuiteSparse matrices of different shapes."
+skills = ["sparse formats", "SpMV tuning"]
+
+[[quest]]
+id = "pipelined-cg"
+title = "Pipelined CG"
+track = "sparse"
+kind = "quest"
+brief = "Implement a pipelined CG that overlaps its global reductions with the matrix vector product, and compare its attainable accuracy and parallel speed with standard CG."
+skills = ["communication hiding", "pipelining"]
+
+[[quest]]
+id = "distributed-spmv"
+title = "Distributed Sparse Products"
+track = "sparse"
+kind = "quest"
+brief = "Distribute a CSR matrix across MPI ranks by rows, exchange only the needed ghost entries, and run distributed CG matching the serial iteration history."
+skills = ["distributed sparse", "ghost exchange"]
+
+[[quest]]
+id = "graph-partitioning"
+title = "Partitioning Meshes"
+track = "sparse"
+kind = "quest"
+brief = "Partition meshes with spectral bisection and with METIS, compare edge cut and balance, and measure the effect on your distributed CG."
+skills = ["graph partitioning", "load balance"]
+
+[[quest]]
+id = "sparsela-1-0"
+title = "sparsela 1.0"
+track = "sparse"
+kind = "dungeon"
+brief = "Release sparsela with a C++ core, Python bindings, CG, MINRES, GMRES, ILU, AMG and Schwarz preconditioners, a documented options system and a published comparison against SciPy and PyAMG."
+skills = ["solver libraries", "options systems"]
+
+# --- Approximation at scale ------------------------------------------------------------
+
+[[quest]]
+id = "chebfun-style-library"
+title = "Computing with Functions"
+track = "approx"
+kind = "raid"
+brief = "Build a library of adaptive Chebyshev function objects with arithmetic, composition, derivatives, integrals, roots by the colleague matrix and global extrema, each correct to near machine precision."
+skills = ["Chebyshev technology", "colleague matrix"]
+
+[[quest]]
+id = "sparse-grids"
+title = "Sparse Grids"
+track = "approx"
+kind = "dungeon"
+brief = "Build Smolyak sparse grid quadrature and interpolation with Clenshaw Curtis points, and compare with tensor grids and QMC in dimensions 2 to 10 on smooth functions."
+skills = ["Smolyak", "high dimensions"]
+
+[[quest]]
+id = "nonuniform-fft"
+title = "A Nonuniform FFT"
+track = "approx"
+kind = "quest"
+brief = "Implement a type 1 nonuniform FFT by spreading with a Gaussian kernel and deconvolving, and plot accuracy and speed against the direct sum."
+skills = ["NUFFT", "gridding"]
+
+[[quest]]
+id = "fast-poisson-by-transforms"
+title = "Real and Multidimensional Transforms"
+track = "approx"
+kind = "quest"
+brief = "Build DCT and DST from the FFT, solve 2D Poisson with Dirichlet and Neumann boundaries by sine and cosine transforms, and check against your sparse solver."
+skills = ["DCT", "fast Poisson solvers"]
+
+[[quest]]
+id = "aaa-rational-approximation"
+title = "The AAA Algorithm"
+track = "approx"
+kind = "quest"
+brief = "Implement the AAA rational approximation algorithm, locate poles of functions from samples, and compare its accuracy with polynomials on functions with nearby singularities."
+skills = ["AAA", "rational approximation"]
+
+[[quest]]
+id = "wavelet-transforms"
+title = "Wavelets"
+track = "approx"
+kind = "quest"
+brief = "Implement Haar and Daubechies wavelet transforms, compress signals with jumps by thresholding, and compare with Fourier compression at equal coefficient counts."
+skills = ["wavelets", "multiresolution"]
+
+[[quest]]
+id = "singular-quadrature"
+title = "Singular Integrals over Triangles"
+track = "approx"
+kind = "quest"
+brief = "Integrate 1/r singular kernels over triangles with a Duffy transformation and with singularity subtraction, and measure accuracy against analytic values."
+skills = ["singular quadrature", "Duffy transform"]
+
+[[quest]]
+id = "custom-gauss-rules"
+title = "Gauss Rules for Any Weight"
+track = "approx"
+kind = "quest"
+brief = "Compute Gauss rules for arbitrary weight functions from modified moments and from the discretized Stieltjes procedure, and show where the moment approach loses accuracy."
+skills = ["Stieltjes procedure", "moments"]
+
+[[quest]]
+id = "double-exponential-quadrature"
+title = "Double Exponential Quadrature"
+track = "approx"
+kind = "quest"
+brief = "Implement tanh sinh quadrature, integrate functions with endpoint singularities to near machine precision, and compare evaluations with adaptive Gauss Kronrod."
+skills = ["tanh sinh", "endpoint singularities"]
+
+[[quest]]
+id = "spherical-harmonics"
+title = "Functions on the Sphere"
+track = "approx"
+kind = "quest"
+brief = "Implement a spherical harmonic transform with Gauss Legendre in latitude and the FFT in longitude, and check exact recovery of band limited functions."
+skills = ["spherical harmonics", "transforms on the sphere"]
+
+[[quest]]
+id = "moving-least-squares"
+title = "Moving Least Squares"
+track = "approx"
+kind = "quest"
+brief = "Approximate scattered data with moving least squares, check polynomial reproduction, and measure convergence as the point cloud gets denser."
+skills = ["meshless approximation", "polynomial reproduction"]
+
+[[quest]]
+id = "tensor-train-cross"
+title = "Tensor Trains"
+track = "approx"
+kind = "dungeon"
+brief = "Approximate a smooth function on a 10 dimensional grid by TT cross approximation, integrate it, and compare cost and error with sparse grids."
+skills = ["tensor trains", "cross approximation"]
+
+[[quest]]
+id = "lebesgue-constants"
+title = "Lebesgue Constants"
+track = "approx"
+kind = "drill"
+brief = "Compute Lebesgue constants of equispaced, Chebyshev and random nodes up to degree 100, and relate their growth to the interpolation errors you measured earlier."
+skills = ["Lebesgue constant", "stability of interpolation"]
+
+[[quest]]
+id = "series-acceleration"
+title = "Accelerating Series"
+track = "approx"
+kind = "drill"
+brief = "Accelerate slowly converging and alternating series with Aitken, Richardson and the Wynn epsilon algorithm, and report digits gained per term."
+skills = ["sequence acceleration", "Wynn epsilon"]
+
+# --- Optimization at scale -----------------------------------------------------------
+
+[[quest]]
+id = "interior-point-lp"
+title = "Interior Point for LP"
+track = "opt"
+kind = "dungeon"
+brief = "Implement a primal dual interior point method with Mehrotra's predictor corrector for linear programs, and compare iterations and time with your simplex and HiGHS on Netlib problems."
+skills = ["interior point", "predictor corrector"]
+
+[[quest]]
+id = "interior-point-qp"
+title = "Interior Point for QP"
+track = "opt"
+kind = "quest"
+brief = "Extend your interior point solver to convex quadratic programs, and solve a portfolio and a support vector machine problem, checking against CVXPY."
+skills = ["convex QP", "KKT systems"]
+
+[[quest]]
+id = "sqp-from-scratch"
+title = "SQP from Scratch"
+track = "opt"
+kind = "dungeon"
+brief = "Implement sequential quadratic programming with a quasi Newton Hessian, a merit function line search and your QP solver, and solve ten constrained problems from a standard test set."
+skills = ["SQP", "merit functions"]
+
+[[quest]]
+id = "adjoint-pde-gradients"
+title = "Adjoint Gradients"
+track = "opt"
+kind = "dungeon"
+brief = "Compute the gradient of an objective with respect to a heat source field by the discrete adjoint method, verify it with a Taylor test, and use it to recover the source with L-BFGS."
+skills = ["adjoint method", "Taylor test"]
+
+[[quest]]
+id = "optimal-control-poisson"
+title = "Optimal Control of a PDE"
+track = "opt"
+kind = "quest"
+brief = "Solve a distributed optimal control problem for Poisson with Tikhonov cost by assembling and solving the full KKT system, and show mesh independent behavior."
+skills = ["PDE constrained optimization", "KKT"]
+
+[[quest]]
+id = "truss-optimization"
+title = "Truss Optimization"
+track = "opt"
+kind = "quest"
+brief = "Optimize the member areas of a truss for minimum weight under stress and displacement limits with LP and SQP, and compare the designs."
+skills = ["structural optimization", "design variables"]
+
+[[quest]]
+id = "stochastic-gradient-methods"
+title = "Stochastic Gradients"
+track = "opt"
+kind = "quest"
+brief = "Minimize a large regularized logistic regression with SGD, momentum and Adam, and plot convergence against batch size and step size schedule compared with L-BFGS."
+skills = ["SGD", "Adam"]
+
+[[quest]]
+id = "admm"
+title = "ADMM"
+track = "opt"
+kind = "quest"
+brief = "Solve LASSO and total variation denoising with ADMM, tune the penalty parameter, and compare convergence with your FISTA."
+skills = ["ADMM", "splitting"]
+
+[[quest]]
+id = "column-generation"
+title = "Column Generation"
+track = "opt"
+kind = "dungeon"
+brief = "Solve a cutting stock problem by column generation with a knapsack pricing problem, then round to an integer plan and compare with a direct MILP formulation."
+skills = ["column generation", "decomposition"]
+
+[[quest]]
+id = "mixed-integer-modeling"
+title = "Modeling Integer Programs"
+track = "opt"
+kind = "quest"
+brief = "Model a scheduling problem as a MILP in Pyomo or PuLP, solve it with HiGHS, and show how a tighter formulation cuts solve time."
+skills = ["MILP modeling", "formulation strength"]
+
+[[quest]]
+id = "bayesian-optimization"
+title = "Bayesian Optimization"
+track = "opt"
+kind = "quest"
+brief = "Optimize an expensive simulation with a Gaussian process surrogate and expected improvement, and compare evaluations to reach a target with Nelder Mead and random search."
+skills = ["Bayesian optimization", "acquisition functions"]
+
+[[quest]]
+id = "cma-es"
+title = "CMA-ES"
+track = "opt"
+kind = "quest"
+brief = "Implement CMA-ES, and compare it with differential evolution on rotated and ill conditioned test functions in 10 and 40 dimensions."
+skills = ["evolution strategies", "covariance adaptation"]
+
+[[quest]]
+id = "array-autodiff-library"
+title = "Autodiff for Arrays"
+track = "opt"
+kind = "raid"
+brief = "Build a reverse mode differentiation library on NumPy arrays with broadcasting, reductions, linear algebra and control flow, with Hessian vector products by forward over reverse, checked against JAX on a test suite."
+skills = ["array AD", "vector Jacobian products"]
+
+[[quest]]
+id = "sparse-jacobian-coloring"
+title = "Sparse Jacobians by Coloring"
+track = "opt"
+kind = "quest"
+brief = "Compute sparse Jacobians with as few evaluations as colors in a distance two coloring of the sparsity pattern, and use it in a Newton solver for a discretized PDE."
+skills = ["graph coloring", "sparse differentiation"]
+
+[[quest]]
+id = "pareto-fronts"
+title = "Pareto Fronts"
+track = "opt"
+kind = "quest"
+brief = "Trace the Pareto front of a two objective design problem by weighted sums, the epsilon constraint method and a small NSGA-II, and show where weighted sums miss points."
+skills = ["multiobjective", "Pareto optimality"]
+
+[[quest]]
+id = "semidefinite-relaxations"
+title = "Semidefinite Relaxations"
+track = "opt"
+kind = "quest"
+brief = "Solve the max cut SDP relaxation of random graphs with CVXPY, round with random hyperplanes, and compare cut values with the bound and with a local search."
+skills = ["SDP", "relaxation and rounding"]
+
+[[quest]]
+id = "sparse-nonlinear-least-squares"
+title = "Large Nonlinear Least Squares"
+track = "opt"
+kind = "quest"
+brief = "Solve a sparse nonlinear least squares problem with thousands of unknowns by Levenberg Marquardt with a sparse Jacobian and a CG inner solver."
+skills = ["sparse LM", "inexact Newton"]
+
+[[quest]]
+id = "performance-profiles"
+title = "Performance Profiles"
+track = "opt"
+kind = "quest"
+brief = "Run optkit and SciPy solvers on a test collection of fifty problems, and compare them with Dolan More performance and data profiles."
+skills = ["benchmarking optimizers", "performance profiles"]
+
+# --- ODEs, harder ---------------------------------------------------------------------
+
+[[quest]]
+id = "variable-order-bdf"
+title = "Variable Step, Variable Order BDF"
+track = "ode"
+kind = "dungeon"
+brief = "Implement a variable step, variable order BDF solver with error estimation, order selection and lazy Jacobian updates, and compare its work with CVODE on stiff test problems."
+skills = ["variable order", "Nordsieck or divided differences"]
+
+[[quest]]
+id = "radau5"
+title = "Radau IIA of Order Five"
+track = "ode"
+kind = "dungeon"
+brief = "Implement the three stage Radau IIA method with simplified Newton iterations and the complex eigenvalue transformation, and reproduce published step counts on stiff test problems."
+skills = ["implicit Runge Kutta", "simplified Newton"]
+
+[[quest]]
+id = "imex-runge-kutta"
+title = "IMEX Runge Kutta"
+track = "ode"
+kind = "quest"
+brief = "Implement additive IMEX Runge Kutta methods for advection diffusion reaction, treating diffusion implicitly, and compare with splitting at equal cost."
+skills = ["IMEX", "additive Runge Kutta"]
+
+[[quest]]
+id = "operator-splitting"
+title = "Operator Splitting"
+track = "ode"
+kind = "quest"
+brief = "Solve reaction diffusion with Lie and Strang splitting, confirm first and second order splitting errors, and show the order reduction from stiff boundary conditions."
+skills = ["Strang splitting", "order reduction"]
+
+[[quest]]
+id = "exponential-integrators"
+title = "Exponential Integrators"
+track = "ode"
+kind = "quest"
+brief = "Solve the Kuramoto Sivashinsky equation with ETDRK4 and stable phi function evaluation, and compare accuracy per cost with IMEX schemes."
+skills = ["ETDRK4", "phi functions"]
+
+[[quest]]
+id = "dae-index-reduction"
+title = "The Pendulum as a DAE"
+track = "ode"
+kind = "quest"
+brief = "Write the pendulum in Cartesian coordinates as an index three DAE, reduce its index, and compare drift off the constraint with Baumgarte stabilization and projection."
+skills = ["index reduction", "constraint drift"]
+
+[[quest]]
+id = "ode-adjoint-sensitivities"
+title = "Adjoint Sensitivities for ODEs"
+track = "ode"
+kind = "dungeon"
+brief = "Compute gradients of an objective with respect to a hundred ODE parameters by the adjoint method with checkpointing, and show its cost stays flat where forward sensitivities grow."
+skills = ["ODE adjoints", "checkpointing"]
+
+[[quest]]
+id = "pseudo-arclength-continuation"
+title = "Numerical Continuation"
+track = "ode"
+kind = "dungeon"
+brief = "Trace branches of equilibria with pseudo arclength continuation, detect folds and Hopf bifurcations, and draw the bifurcation diagram of the Brusselator."
+skills = ["continuation", "bifurcation detection"]
+
+[[quest]]
+id = "periodic-orbits"
+title = "Periodic Orbits"
+track = "ode"
+kind = "quest"
+brief = "Find periodic orbits by multiple shooting with the period as an unknown, and judge their stability from Floquet multipliers."
+skills = ["multiple shooting", "Floquet theory"]
+
+[[quest]]
+id = "lie-group-integrators"
+title = "Integrators on Rotations"
+track = "ode"
+kind = "quest"
+brief = "Integrate rotation matrices with a Runge Kutta Munthe Kaas method and with RK4, and show one keeps orthogonality to rounding error while the other drifts."
+skills = ["Lie group methods", "geometric integration"]
+
+[[quest]]
+id = "parareal"
+title = "Parallel in Time"
+track = "ode"
+kind = "quest"
+brief = "Implement Parareal with a coarse and a fine solver, measure the iterations to convergence on diffusive and oscillatory problems, and model the achievable speedup."
+skills = ["Parareal", "time parallelism"]
+
+[[quest]]
+id = "nonsmooth-dynamics"
+title = "Friction and Switches"
+track = "ode"
+kind = "quest"
+brief = "Simulate a block with Coulomb friction and a switching circuit with robust event handling, and handle sliding modes without chattering."
+skills = ["hybrid systems", "sliding modes"]
+
+[[quest]]
+id = "odekit-cpp-core"
+title = "odekit in C++"
+track = "ode"
+kind = "dungeon"
+brief = "Port odekit's adaptive Runge Kutta and BDF solvers to C++ templated on the state type, bind them to Python with callbacks that do not dominate run time, and benchmark against the Python version."
+skills = ["templated solvers", "callback overhead"]
+
+[[quest]]
+id = "spectral-deferred-correction"
+title = "Spectral Deferred Correction"
+track = "ode"
+kind = "quest"
+brief = "Build high order solutions from repeated Euler sweeps on Gauss Lobatto nodes, and show each sweep raises the order by one up to the collocation limit."
+skills = ["SDC", "collocation"]
+
+[[quest]]
+id = "multirate-methods"
+title = "Multirate Integration"
+track = "ode"
+kind = "quest"
+brief = "Integrate a system with fast and slow parts using a multirate method that takes small steps only on the fast part, and compare accuracy and cost with single rate methods."
+skills = ["multirate", "time scale separation"]
+
+[[quest]]
+id = "stiff-test-set-references"
+title = "Reference Solutions"
+track = "ode"
+kind = "drill"
+brief = "Reproduce reference solutions of two problems from a published stiff test set to ten digits with your solvers and tight tolerances, and document how you know they are right."
+skills = ["reference solutions", "test sets"]
+
+# --- Flow and waves --------------------------------------------------------------------
+
+[[quest]]
+id = "mms-verification-suite"
+title = "A Verification Suite"
+track = "pde"
+kind = "quest"
+brief = "Verify every operator and boundary type of fdlab with manufactured solutions in a CI suite that reports observed orders, then plant five bugs and show the suite catches each."
+skills = ["code verification", "bug seeding"]
+
+[[quest]]
+id = "riemann-solvers-euler"
+title = "Riemann Solvers for Gas Dynamics"
+track = "pde"
+kind = "dungeon"
+brief = "Implement the exact Riemann solver for the 1D Euler equations and the HLL, HLLC and Roe approximate solvers, and compare them on Sod, Lax and Shu Osher problems."
+skills = ["Euler equations", "approximate Riemann solvers"]
+
+[[quest]]
+id = "euler-2d"
+title = "Compressible Flow in 2D"
+track = "pde"
+kind = "raid"
+brief = "Build a 2D compressible Euler solver with HLLC fluxes, MUSCL reconstruction and SSP time stepping, and reproduce the double Mach reflection and a Kelvin Helmholtz instability at several resolutions."
+skills = ["2D gas dynamics", "benchmark problems"]
+
+[[quest]]
+id = "weno-schemes"
+title = "WENO"
+track = "pde"
+kind = "quest"
+brief = "Implement fifth order WENO reconstruction, show fifth order convergence on smooth data and sharp oscillation free shocks, and compare with your limited MUSCL."
+skills = ["WENO", "high order shock capturing"]
+
+[[quest]]
+id = "projection-method-cavity"
+title = "The Lid Driven Cavity"
+track = "pde"
+kind = "dungeon"
+brief = "Solve 2D incompressible Navier Stokes with a projection method on a staggered grid, and match published lid driven cavity velocity profiles at Reynolds numbers 100, 1000 and 5000."
+skills = ["projection method", "staggered grids"]
+
+[[quest]]
+id = "vorticity-streamfunction"
+title = "Vorticity and Streamfunction"
+track = "pde"
+kind = "quest"
+brief = "Solve the same cavity in vorticity streamfunction form, compare with your projection solver, and explain the boundary vorticity treatment."
+skills = ["vorticity formulation", "wall vorticity"]
+
+[[quest]]
+id = "fast-pressure-solvers"
+title = "Fast Pressure Solves"
+track = "pde"
+kind = "quest"
+brief = "Replace the pressure solve in your projection method with a transform based solver and with multigrid, and compare cost per step as the grid grows."
+skills = ["pressure Poisson", "fast solvers"]
+
+[[quest]]
+id = "level-set-method"
+title = "Level Sets"
+track = "pde"
+kind = "quest"
+brief = "Advect an interface with a level set function, reinitialize it to a signed distance, and measure area loss in Zalesak's disk test."
+skills = ["level sets", "reinitialization"]
+
+[[quest]]
+id = "volume-of-fluid"
+title = "Volume of Fluid"
+track = "pde"
+kind = "quest"
+brief = "Advect volume fractions with a geometric VOF scheme with interface reconstruction, and compare mass conservation and sharpness with your level set."
+skills = ["VOF", "interface reconstruction"]
+
+[[quest]]
+id = "amr-1d"
+title = "Adaptive Mesh Refinement in 1D"
+track = "pde"
+kind = "quest"
+brief = "Add block structured refinement with a gradient indicator and subcycling in time to 1D advection, and show the error matches a uniform fine grid at a fraction of the cost."
+skills = ["AMR", "subcycling"]
+
+[[quest]]
+id = "quadtree-amr"
+title = "Quadtree AMR"
+track = "pde"
+kind = "dungeon"
+brief = "Implement 2D quadtree adaptive refinement with 2:1 balance and conservative flux correction at coarse fine faces, and run advection and Poisson problems on it."
+skills = ["quadtrees", "conservative refinement"]
+
+[[quest]]
+id = "immersed-boundary"
+title = "The Immersed Boundary Method"
+track = "pde"
+kind = "quest"
+brief = "Couple an elastic membrane to your 2D fluid solver with the immersed boundary method, and check volume conservation as the membrane relaxes to a circle."
+skills = ["immersed boundary", "fluid structure"]
+
+[[quest]]
+id = "perfectly-matched-layers"
+title = "Perfectly Matched Layers"
+track = "pde"
+kind = "quest"
+brief = "Add a perfectly matched layer to your 2D wave solver, and measure the reflection coefficient against layer thickness and damping profile."
+skills = ["PML", "absorbing boundaries"]
+
+[[quest]]
+id = "helmholtz-pollution"
+title = "High Frequency Helmholtz"
+track = "pde"
+kind = "quest"
+brief = "Solve the Helmholtz equation at increasing wavenumbers with fixed points per wavelength, show the pollution error grows, and measure how iterative solvers struggle."
+skills = ["Helmholtz", "pollution effect"]
+
+[[quest]]
+id = "maxwell-fdtd"
+title = "Electromagnetics with FDTD"
+track = "pde"
+kind = "dungeon"
+brief = "Solve 2D Maxwell equations with the Yee scheme and a PML, simulate a waveguide and a dielectric scatterer, and verify the numerical dispersion relation."
+skills = ["FDTD", "Yee grid"]
+
+[[quest]]
+id = "seismic-waves"
+title = "Seismic Waves"
+track = "pde"
+kind = "quest"
+brief = "Simulate 2D acoustic waves in a layered medium with a point source and receivers, and identify direct, reflected and refracted arrivals in the synthetic seismograms."
+skills = ["wave propagation", "heterogeneous media"]
+
+[[quest]]
+id = "porous-media-flow"
+title = "Flow through Rock"
+track = "pde"
+kind = "quest"
+brief = "Solve Darcy flow through a heterogeneous permeability field with a two point flux finite volume scheme, then transport a tracer through it and measure breakthrough curves."
+skills = ["Darcy flow", "harmonic averaging"]
+
+[[quest]]
+id = "rayleigh-benard"
+title = "Convection Onset"
+track = "pde"
+kind = "quest"
+brief = "Couple temperature to your incompressible solver with the Boussinesq approximation, and locate the critical Rayleigh number for convection onset against linear theory."
+skills = ["Boussinesq", "multiphysics coupling"]
+
+[[quest]]
+id = "curvilinear-grids"
+title = "Curvilinear Grids"
+track = "pde"
+kind = "quest"
+brief = "Solve on a body fitted curvilinear grid with metric terms, and show free stream preservation holds only when metrics are discretized consistently."
+skills = ["metric terms", "free stream preservation"]
+
+[[quest]]
+id = "well-balanced-shallow-water"
+title = "Well Balanced Shallow Water"
+track = "pde"
+kind = "quest"
+brief = "Make a 2D shallow water scheme that keeps a lake at rest over bumpy terrain exactly still, handles wetting and drying with positivity, and simulates a wave running up a beach."
+skills = ["well balanced schemes", "positivity"]
+
+[[quest]]
+id = "flowsim-start"
+title = "Start flowsim"
+track = "pde"
+kind = "dungeon"
+brief = "Package your incompressible solver as `flowsim` with configuration files, restartable checkpoints, VTK output and a validation suite covering the cavity, a channel and convection onset."
+skills = ["CFD software", "validation suites"]
+
+[[quest]]
+id = "kelvin-helmholtz-convergence"
+title = "When Simulations Do Not Converge"
+track = "pde"
+kind = "drill"
+brief = "Run a Kelvin Helmholtz instability at four resolutions, show the fine scale structure never converges pointwise, and find statistics that do."
+skills = ["statistical convergence", "instabilities"]
+
+# --- Finite elements, deeper ---------------------------------------------------------
+
+[[quest]]
+id = "higher-order-triangles"
+title = "Higher Order Triangles"
+track = "fem"
+kind = "quest"
+brief = "Add P2 and P3 elements on triangles and isoparametric curved boundary elements to femto, and show the order is lost on curved domains without them."
+skills = ["higher order elements", "isoparametric"]
+
+[[quest]]
+id = "residual-error-estimator"
+title = "A Posteriori Error Estimates"
+track = "fem"
+kind = "quest"
+brief = "Implement a residual based error estimator for Poisson, and report its effectivity index on problems with known solutions."
+skills = ["a posteriori estimates", "effectivity"]
+
+[[quest]]
+id = "adaptive-fem-loop"
+title = "Adaptive Refinement"
+track = "fem"
+kind = "dungeon"
+brief = "Build the solve, estimate, mark, refine loop with Dorfler marking and newest vertex bisection, and recover the optimal convergence rate on the L shaped domain."
+skills = ["adaptivity", "Dorfler marking"]
+
+[[quest]]
+id = "linear-elasticity"
+title = "Linear Elasticity"
+track = "fem"
+kind = "dungeon"
+brief = "Add vector valued elements and plane strain elasticity to femto, compare a cantilever with beam theory, and show volumetric locking as Poisson's ratio approaches one half."
+skills = ["elasticity", "locking"]
+
+[[quest]]
+id = "stokes-taylor-hood"
+title = "Stokes Flow"
+track = "fem"
+kind = "dungeon"
+brief = "Solve Stokes flow with Taylor Hood elements, show the pressure checkerboard of equal order P1 elements, and compute discrete inf sup constants for both pairs."
+skills = ["mixed methods", "inf sup"]
+
+[[quest]]
+id = "mixed-poisson"
+title = "Mixed Poisson"
+track = "fem"
+kind = "quest"
+brief = "Solve Poisson in mixed form with Raviart Thomas and piecewise constant elements, and show local mass conservation that the standard method lacks."
+skills = ["Raviart Thomas", "H(div)"]
+
+[[quest]]
+id = "dg-advection"
+title = "Discontinuous Galerkin for Advection"
+track = "fem"
+kind = "quest"
+brief = "Implement a 1D discontinuous Galerkin method for advection with upwind fluxes and SSP Runge Kutta, and confirm order p + 1 for p up to 4."
+skills = ["DG", "numerical fluxes"]
+
+[[quest]]
+id = "dg-interior-penalty"
+title = "Interior Penalty DG"
+track = "fem"
+kind = "quest"
+brief = "Solve Poisson with the symmetric interior penalty DG method in 2D, and show what happens when the penalty parameter is too small."
+skills = ["SIPG", "penalty parameters"]
+
+[[quest]]
+id = "nonlinear-fem"
+title = "Nonlinear Finite Elements"
+track = "fem"
+kind = "quest"
+brief = "Solve the minimal surface equation with Newton's method in femto, assembling the Jacobian, and show quadratic convergence and the need for continuation on hard boundary data."
+skills = ["nonlinear FEM", "Newton assembly"]
+
+[[quest]]
+id = "supg-stabilization"
+title = "Stabilized Methods"
+track = "fem"
+kind = "quest"
+brief = "Add SUPG stabilization to advection dominated diffusion, and compare with Galerkin and upwinded finite differences on a boundary layer problem."
+skills = ["SUPG", "stabilization"]
+
+[[quest]]
+id = "hyperelasticity"
+title = "Large Deformations"
+track = "fem"
+kind = "dungeon"
+brief = "Solve neo Hookean hyperelasticity with Newton's method and load stepping, and verify against an analytic large deformation solution and a commercial style benchmark."
+skills = ["hyperelasticity", "load stepping"]
+
+[[quest]]
+id = "fem-3d"
+title = "Finite Elements in 3D"
+track = "fem"
+kind = "dungeon"
+brief = "Extend femto to tetrahedral meshes, solve Poisson with a million unknowns using your AMG preconditioned CG, and report time spent in each phase."
+skills = ["3D FEM", "scalable solves"]
+
+[[quest]]
+id = "topology-optimization"
+title = "Topology Optimization"
+track = "fem"
+kind = "dungeon"
+brief = "Minimize the compliance of a cantilever with the SIMP method on your elasticity code, with a sensitivity filter and an optimality criteria update, and show mesh dependence without the filter."
+skills = ["topology optimization", "SIMP"]
+
+[[quest]]
+id = "spectral-elements-1d"
+title = "Spectral Elements"
+track = "fem"
+kind = "quest"
+brief = "Implement nodal spectral elements on Gauss Lobatto Legendre points in 1D, and compare h refinement with p refinement in cost per digit."
+skills = ["spectral elements", "p refinement"]
+
+[[quest]]
+id = "boundary-elements"
+title = "Boundary Elements"
+track = "fem"
+kind = "dungeon"
+brief = "Solve 2D exterior Laplace problems with a collocation boundary element method using your singular quadrature, and compare with known potential flow solutions."
+skills = ["BEM", "integral equations"]
+
+[[quest]]
+id = "fem-wave-newmark"
+title = "Waves with Finite Elements"
+track = "fem"
+kind = "quest"
+brief = "Solve the wave equation with finite elements and Newmark time stepping, check energy conservation, and compare consistent and lumped mass dispersion."
+skills = ["Newmark", "mass lumping"]
+
+[[quest]]
+id = "isogeometric-analysis"
+title = "Isogeometric Analysis"
+track = "fem"
+kind = "quest"
+brief = "Solve Poisson with B spline bases from your C-Rank code on exactly represented curved geometry, and compare accuracy per unknown with Lagrange elements."
+skills = ["IGA", "smooth bases"]
+
+[[quest]]
+id = "hp-refinement"
+title = "hp Refinement"
+track = "fem"
+kind = "quest"
+brief = "Use geometric meshes toward a corner singularity with rising polynomial degree, and show exponential convergence in the number of unknowns."
+skills = ["hp FEM", "geometric meshes"]
+
+[[quest]]
+id = "aubin-nitsche"
+title = "Why L2 Gains an Order"
+track = "fem"
+kind = "drill"
+brief = "Verify numerically that the L2 error converges one order faster than the energy error on convex domains, and show the gain shrinks on the L shaped domain as the duality argument predicts."
+skills = ["Aubin Nitsche", "duality"]
+
+# --- Stochastic methods, deeper ---------------------------------------------------------
+
+[[quest]]
+id = "hamiltonian-monte-carlo"
+title = "Hamiltonian Monte Carlo"
+track = "stoch"
+kind = "dungeon"
+brief = "Implement HMC with leapfrog and step size adaptation, and compare effective samples per gradient with random walk Metropolis on a 100 dimensional Gaussian and Neal's funnel."
+skills = ["HMC", "leapfrog"]
+
+[[quest]]
+id = "adaptive-metropolis"
+title = "Adaptive Metropolis"
+track = "stoch"
+kind = "quest"
+brief = "Implement adaptive Metropolis that learns the proposal covariance from the chain, and show it beats a fixed proposal on a correlated 20 dimensional target."
+skills = ["adaptive MCMC", "proposal learning"]
+
+[[quest]]
+id = "parallel-tempering"
+title = "Parallel Tempering"
+track = "stoch"
+kind = "quest"
+brief = "Sample a strongly multimodal target with replica exchange, tune the temperature ladder for even swap rates, and compare mode coverage with a single chain."
+skills = ["replica exchange", "multimodality"]
+
+[[quest]]
+id = "wang-landau"
+title = "Wang Landau"
+track = "stoch"
+kind = "quest"
+brief = "Estimate the density of states of the 2D Ising model with Wang Landau sampling, and compute the heat capacity at every temperature from one run."
+skills = ["flat histogram", "density of states"]
+
+[[quest]]
+id = "cluster-algorithms"
+title = "Cluster Algorithms"
+track = "stoch"
+kind = "quest"
+brief = "Implement the Wolff cluster algorithm for the Ising model, and measure autocorrelation times at the critical point against Metropolis to estimate dynamic exponents."
+skills = ["Wolff algorithm", "critical slowing down"]
+
+[[quest]]
+id = "multilevel-monte-carlo"
+title = "Multilevel Monte Carlo"
+track = "stoch"
+kind = "dungeon"
+brief = "Implement multilevel Monte Carlo for an SDE expectation with optimal sample allocation, and show its cost scales near epsilon^-2 where plain Monte Carlo is epsilon^-3."
+skills = ["MLMC", "complexity"]
+
+[[quest]]
+id = "rare-event-splitting"
+title = "Rare Events by Splitting"
+track = "stoch"
+kind = "quest"
+brief = "Estimate a failure probability near 1e-7 with subset simulation, and compare its cost and variance with importance sampling and plain Monte Carlo."
+skills = ["subset simulation", "rare events"]
+
+[[quest]]
+id = "smc-samplers"
+title = "Sequential Monte Carlo Samplers"
+track = "stoch"
+kind = "quest"
+brief = "Sample a posterior with an SMC sampler that tempers from prior to posterior with MCMC moves, and estimate the model evidence along the way."
+skills = ["SMC", "tempering"]
+
+[[quest]]
+id = "stiff-sdes"
+title = "Stiff SDEs"
+track = "stoch"
+kind = "quest"
+brief = "Show the mean square instability of Euler Maruyama on a stiff linear SDE, and fix it with drift implicit and split step methods."
+skills = ["mean square stability", "implicit SDE solvers"]
+
+[[quest]]
+id = "fokker-planck"
+title = "Fokker Planck versus Paths"
+track = "stoch"
+kind = "quest"
+brief = "Solve the Fokker Planck equation of a 1D SDE with finite volumes, and compare the density with histograms from SDE simulation at several times."
+skills = ["Fokker Planck", "density evolution"]
+
+[[quest]]
+id = "stochastic-heat-equation"
+title = "A Stochastic PDE"
+track = "stoch"
+kind = "quest"
+brief = "Solve the stochastic heat equation with space time white noise by finite differences, and measure strong and weak convergence orders in space and time."
+skills = ["SPDE", "white noise"]
+
+[[quest]]
+id = "lattice-rules"
+title = "Lattice Rules"
+track = "stoch"
+kind = "quest"
+brief = "Construct rank one lattice rules by the component by component method, periodize integrands, and compare with Sobol points on smooth problems in 10 dimensions."
+skills = ["lattice rules", "CBC construction"]
+
+[[quest]]
+id = "cross-entropy-importance"
+title = "Adaptive Importance Sampling"
+track = "stoch"
+kind = "quest"
+brief = "Learn an importance sampling density with the cross entropy method for a rare event in 20 dimensions, and compare variance with a hand picked shift."
+skills = ["cross entropy method", "adaptive IS"]
+
+[[quest]]
+id = "neutron-criticality"
+title = "Criticality by Monte Carlo"
+track = "stoch"
+kind = "dungeon"
+brief = "Estimate the multiplication factor of a bare sphere of fissile material with Monte Carlo power iteration in one energy group, check source convergence with Shannon entropy, and compare with diffusion theory."
+skills = ["k eigenvalue", "source convergence"]
+
+[[quest]]
+id = "diffusion-monte-carlo"
+title = "Diffusion Monte Carlo"
+track = "stoch"
+kind = "quest"
+brief = "Estimate the ground state energy of the harmonic oscillator and the hydrogen atom with diffusion Monte Carlo, and analyze time step and population bias."
+skills = ["quantum Monte Carlo", "branching"]
+
+[[quest]]
+id = "variational-monte-carlo"
+title = "Variational Monte Carlo"
+track = "stoch"
+kind = "quest"
+brief = "Optimize a trial wavefunction for the helium atom with variational Monte Carlo, and compare the energy with the exact value and with your diffusion Monte Carlo."
+skills = ["VMC", "trial wavefunctions"]
+
+[[quest]]
+id = "tau-leaping"
+title = "Tau Leaping"
+track = "stoch"
+kind = "quest"
+brief = "Accelerate your Gillespie simulations with tau leaping, measure accuracy and speed against exact SSA, and handle species that would go negative."
+skills = ["tau leaping", "approximate SSA"]
+
+[[quest]]
+id = "monte-carlo-on-gpu"
+title = "A Billion Samples on the GPU"
+track = "stoch"
+kind = "quest"
+brief = "Run a Monte Carlo integral and an SDE ensemble on the GPU with a counter based generator, reach a billion samples, and match your CPU results statistically."
+skills = ["GPU Monte Carlo", "counter based RNG"]
+
+# --- Particles at scale ---------------------------------------------------------------
+
+[[quest]]
+id = "ewald-summation"
+title = "Ewald Summation"
+track = "particle"
+kind = "dungeon"
+brief = "Compute Coulomb energies and forces in a periodic box with Ewald summation, choose the splitting parameter and cutoffs from error estimates, and verify against a brute force lattice sum and the Madelung constant."
+skills = ["Ewald", "long range forces"]
+
+[[quest]]
+id = "particle-mesh-ewald"
+title = "Particle Mesh Ewald"
+track = "particle"
+kind = "dungeon"
+brief = "Replace the reciprocal space sum with smooth particle mesh Ewald using B spline charge assignment and the FFT, and show n log n scaling at matched accuracy."
+skills = ["PME", "charge assignment"]
+
+[[quest]]
+id = "fast-multipole-2d"
+title = "The Fast Multipole Method"
+track = "particle"
+kind = "raid"
+brief = "Implement the 2D fast multipole method with complex multipole and local expansions on an adaptive quadtree, and show linear scaling and controllable accuracy against Barnes Hut and direct sums."
+skills = ["FMM", "multipole expansions"]
+
+[[quest]]
+id = "nose-hoover-chains"
+title = "Nose Hoover Chains"
+track = "particle"
+kind = "quest"
+brief = "Implement Nose Hoover and Nose Hoover chain thermostats, show the single thermostat fails to sample a harmonic oscillator correctly and the chain succeeds."
+skills = ["extended systems", "ergodicity"]
+
+[[quest]]
+id = "barostats"
+title = "Constant Pressure"
+track = "particle"
+kind = "quest"
+brief = "Add a barostat to mdsim, run at constant pressure and temperature, and check the volume fluctuations against the compressibility from your equation of state."
+skills = ["NPT", "barostats"]
+
+[[quest]]
+id = "polymer-chains"
+title = "Polymer Chains"
+track = "particle"
+kind = "quest"
+brief = "Simulate bead spring polymers with FENE bonds in good solvent, and measure how the radius of gyration scales with chain length against the Flory exponent."
+skills = ["polymers", "scaling laws"]
+
+[[quest]]
+id = "rigid-water"
+title = "Water"
+track = "particle"
+kind = "dungeon"
+brief = "Simulate rigid three site water with SETTLE constraints and your PME, and compare density, radial distribution functions and diffusion with published values for the model."
+skills = ["rigid molecules", "water models"]
+
+[[quest]]
+id = "monte-carlo-molecular"
+title = "Molecular Monte Carlo"
+track = "particle"
+kind = "quest"
+brief = "Sample the Lennard Jones fluid with Metropolis Monte Carlo at constant temperature and pressure, and match its equation of state with your MD."
+skills = ["NVT and NPT Monte Carlo", "ensemble equivalence"]
+
+[[quest]]
+id = "umbrella-sampling"
+title = "Free Energies"
+track = "particle"
+kind = "dungeon"
+brief = "Compute the free energy profile along a reaction coordinate with umbrella sampling and WHAM, and validate on a model where the answer is known."
+skills = ["free energy", "WHAM"]
+
+[[quest]]
+id = "sph-dam-break"
+title = "SPH Dam Break"
+track = "particle"
+kind = "dungeon"
+brief = "Simulate a 2D dam break with weakly compressible SPH and boundary particles, and compare the front position over time with experimental data."
+skills = ["weakly compressible SPH", "free surfaces"]
+
+[[quest]]
+id = "rotating-drum"
+title = "A Rotating Drum"
+track = "particle"
+kind = "quest"
+brief = "Simulate grains with rotational degrees of freedom in a rotating drum, and map the flow regimes from slumping to centrifuging against rotation speed."
+skills = ["DEM with rotation", "granular flow"]
+
+[[quest]]
+id = "multiple-time-stepping"
+title = "Multiple Time Steps"
+track = "particle"
+kind = "quest"
+brief = "Split fast bonded and slow nonbonded forces with r-RESPA, measure the speedup, and show the resonance instability when the outer step is too large."
+skills = ["RESPA", "resonances"]
+
+[[quest]]
+id = "brownian-dynamics-hydrodynamics"
+title = "Brownian Dynamics with Hydrodynamics"
+track = "particle"
+kind = "quest"
+brief = "Simulate colloids with Brownian dynamics and the Rotne Prager mobility tensor using its Cholesky factor for the noise, and compare sedimentation with and without hydrodynamics."
+skills = ["Brownian dynamics", "mobility tensors"]
+
+[[quest]]
+id = "dissipative-particle-dynamics"
+title = "Dissipative Particle Dynamics"
+track = "particle"
+kind = "quest"
+brief = "Implement DPD with pairwise conservative, dissipative and random forces, and measure the viscosity of the fluid with a reverse Poiseuille flow."
+skills = ["DPD", "momentum conserving thermostats"]
+
+[[quest]]
+id = "multiphase-lattice-boltzmann"
+title = "Multiphase Lattice Boltzmann"
+track = "particle"
+kind = "dungeon"
+brief = "Add a Shan Chen interaction to your lattice Boltzmann code, form droplets, and check the Laplace law relating pressure jump and radius."
+skills = ["multiphase LBM", "surface tension"]
+
+[[quest]]
+id = "vortex-methods"
+title = "Vortex Particles"
+track = "particle"
+kind = "quest"
+brief = "Simulate 2D inviscid flow with vortex blobs, roll up a vortex sheet, and use your Barnes Hut tree to reach a hundred thousand particles."
+skills = ["vortex methods", "Biot Savart"]
+
+[[quest]]
+id = "landau-damping"
+title = "Landau Damping"
+track = "particle"
+kind = "dungeon"
+brief = "Extend your particle in cell code to 2D with an FFT field solver, and measure the Landau damping rate against linear theory and its dependence on particle count."
+skills = ["2D PIC", "kinetic plasma"]
+
+[[quest]]
+id = "event-driven-hard-spheres"
+title = "Event Driven Hard Spheres"
+track = "particle"
+kind = "quest"
+brief = "Simulate hard spheres with an event driven algorithm and a collision priority queue, and trace the equation of state against the Carnahan Starling formula."
+skills = ["event driven MD", "priority queues"]
+
+# --- Inference at scale ----------------------------------------------------------------
+
+[[quest]]
+id = "bayesian-inverse-pde"
+title = "Bayesian Inversion of a Field"
+track = "inverse"
+kind = "dungeon"
+brief = "Infer a spatially varying conductivity from noisy temperature data with a Gaussian random field prior and MCMC, and report posterior mean and pointwise variance against the truth."
+skills = ["infinite dimensional inference", "random field priors"]
+
+[[quest]]
+id = "pcn-sampler"
+title = "Samplers That Survive Refinement"
+track = "inverse"
+kind = "quest"
+brief = "Implement the preconditioned Crank Nicolson sampler, and show its acceptance rate stays steady as the discretization is refined while random walk Metropolis collapses."
+skills = ["pCN", "dimension independence"]
+
+[[quest]]
+id = "ensemble-kalman-filter"
+title = "The Ensemble Kalman Filter"
+track = "inverse"
+kind = "dungeon"
+brief = "Assimilate observations into the Lorenz 96 model with a stochastic EnKF, add localization and inflation, and map filter error against ensemble size and observation density."
+skills = ["EnKF", "localization"]
+
+[[quest]]
+id = "four-d-var"
+title = "4D-Var"
+track = "inverse"
+kind = "dungeon"
+brief = "Implement strong constraint 4D-Var for Lorenz 96 with an adjoint model and L-BFGS, verify the gradient with a Taylor test, and compare analysis errors with your EnKF."
+skills = ["variational assimilation", "adjoint models"]
+
+[[quest]]
+id = "polynomial-chaos"
+title = "Polynomial Chaos"
+track = "inverse"
+kind = "quest"
+brief = "Build non intrusive polynomial chaos expansions by regression and by quadrature for a model with uncertain inputs, and read mean, variance and Sobol indices from the coefficients."
+skills = ["PCE", "surrogate based UQ"]
+
+[[quest]]
+id = "stochastic-galerkin"
+title = "Stochastic Galerkin"
+track = "inverse"
+kind = "quest"
+brief = "Solve an ODE with an uncertain parameter by intrusive stochastic Galerkin projection, and compare cost and accuracy with non intrusive collocation."
+skills = ["intrusive UQ", "Galerkin projection"]
+
+[[quest]]
+id = "multifidelity-estimation"
+title = "Multifidelity Estimation"
+track = "inverse"
+kind = "quest"
+brief = "Combine a cheap coarse model and an expensive fine model in a multifidelity Monte Carlo estimator, and show the variance reduction at fixed cost."
+skills = ["multifidelity", "control variates"]
+
+[[quest]]
+id = "active-subspaces"
+title = "Active Subspaces"
+track = "inverse"
+kind = "quest"
+brief = "Find the active subspace of a 20 parameter model from sampled gradients, and build a surrogate on the top directions that matches the full model."
+skills = ["dimension reduction", "gradient sampling"]
+
+[[quest]]
+id = "calibration-with-discrepancy"
+title = "Calibration with Model Discrepancy"
+track = "inverse"
+kind = "dungeon"
+brief = "Calibrate a deliberately imperfect model to data with a Gaussian process discrepancy term in the Kennedy O'Hagan framework, and show the bias in parameters when the discrepancy is ignored."
+skills = ["model discrepancy", "calibration"]
+
+[[quest]]
+id = "full-waveform-inversion"
+title = "Full Waveform Inversion"
+track = "inverse"
+kind = "dungeon"
+brief = "Recover a 2D velocity model from synthetic seismograms by adjoint based full waveform inversion, and show cycle skipping from a poor start and its cure by frequency continuation."
+skills = ["FWI", "frequency continuation"]
+
+[[quest]]
+id = "reduced-order-models"
+title = "Reduced Order Models"
+track = "inverse"
+kind = "quest"
+brief = "Build a POD Galerkin reduced model of a parametrized heat problem from snapshots, and report speedup and error across the parameter range including extrapolation."
+skills = ["POD", "Galerkin ROM"]
+
+[[quest]]
+id = "dynamic-mode-decomposition"
+title = "Dynamic Mode Decomposition"
+track = "inverse"
+kind = "quest"
+brief = "Extract the dominant modes and frequencies of the cylinder wake from your lattice Boltzmann snapshots with DMD, and forecast the flow from them."
+skills = ["DMD", "data driven modes"]
+
+[[quest]]
+id = "sparse-model-discovery"
+title = "Discovering Equations"
+track = "inverse"
+kind = "quest"
+brief = "Recover the Lorenz equations from noisy trajectories with sparse regression over a library of candidate terms, and find the noise level where it breaks."
+skills = ["SINDy", "sparse regression"]
+
+[[quest]]
+id = "experimental-design"
+title = "Where to Put the Sensors"
+track = "inverse"
+kind = "quest"
+brief = "Choose sensor locations for a linear inverse problem by greedy D optimal design, and compare posterior uncertainty with random and uniform placement."
+skills = ["optimal design", "information gain"]
+
+[[quest]]
+id = "approximate-bayesian-computation"
+title = "Approximate Bayesian Computation"
+track = "inverse"
+kind = "quest"
+brief = "Infer parameters of a stochastic model with no likelihood by ABC rejection and ABC SMC, and compare the posteriors with exact ones on a case where the likelihood is known."
+skills = ["ABC", "likelihood free inference"]
+
+[[quest]]
+id = "bayesian-evidence"
+title = "Comparing Models by Evidence"
+track = "inverse"
+kind = "quest"
+brief = "Compute marginal likelihoods of competing models by thermodynamic integration and nested sampling, and check them on a conjugate model with a closed form evidence."
+skills = ["model evidence", "nested sampling"]
+
+[[quest]]
+id = "gp-emulators"
+title = "Emulating a Simulator"
+track = "inverse"
+kind = "quest"
+brief = "Train a Gaussian process emulator of an expensive simulation from a space filling design, propagate input uncertainty through it, and compare with direct Monte Carlo on the simulator."
+skills = ["emulators", "space filling designs"]
+
+[[quest]]
+id = "uq-study-river"
+title = "An Uncertainty Study"
+track = "inverse"
+kind = "dungeon"
+brief = "Run a full uncertainty study on your C-Rank river model: elicit input distributions, propagate them with PCE and MLMC, rank inputs by Sobol indices, and write a report a decision maker could use."
+skills = ["UQ workflow", "communication of uncertainty"]
+
+# --- Parallel computing in practice --------------------------------------------------
+
+[[quest]]
+id = "mpi-2d-decomposition"
+title = "2D Domain Decomposition"
+track = "hpc"
+kind = "dungeon"
+brief = "Decompose a 2D grid over a Cartesian MPI topology, exchange halos with derived datatypes and non blocking calls overlapped with interior work, and run strong and weak scaling to hundreds of cores."
+skills = ["Cartesian topologies", "overlap"]
+
+[[quest]]
+id = "parallel-io"
+title = "Parallel I/O"
+track = "hpc"
+kind = "quest"
+brief = "Write a distributed field to one file with MPI-IO and with parallel HDF5, and compare bandwidth with one file per rank as the rank count grows."
+skills = ["MPI-IO", "parallel HDF5"]
+
+[[quest]]
+id = "hybrid-mpi-openmp"
+title = "Hybrid MPI and OpenMP"
+track = "hpc"
+kind = "quest"
+brief = "Run your 2D solver with MPI between nodes and OpenMP inside, compare rank and thread splits on one node, and pin them correctly."
+skills = ["hybrid parallelism", "placement"]
+
+[[quest]]
+id = "cuda-shared-memory"
+title = "Shared Memory Tiling"
+track = "hpc"
+kind = "quest"
+brief = "Write tiled GEMM and stencil kernels in CUDA with shared memory and coalesced loads, and show each optimization's effect in Nsight Compute."
+skills = ["shared memory", "coalescing"]
+
+[[quest]]
+id = "cuda-reductions-and-scans"
+title = "Reductions and Scans on the GPU"
+track = "hpc"
+kind = "quest"
+brief = "Implement a reduction and an inclusive scan in CUDA with warp shuffles, reach most of the memory bandwidth, and compare with CUB."
+skills = ["warp primitives", "parallel scan"]
+
+[[quest]]
+id = "gpu-krylov"
+title = "Krylov Solvers on the GPU"
+track = "hpc"
+kind = "quest"
+brief = "Run preconditioned CG on the GPU with cuSPARSE or CuPy sparse matrices, keep all vectors on the device, and compare time to solution with your CPU solver."
+skills = ["GPU sparse", "device resident solvers"]
+
+[[quest]]
+id = "gpu-profiling"
+title = "GPU Profiling"
+track = "hpc"
+kind = "drill"
+brief = "Profile a GPU solver with Nsight Systems for the timeline and Nsight Compute for one kernel, and fix the largest gap you find."
+skills = ["Nsight", "occupancy"]
+
+[[quest]]
+id = "multi-gpu-stencil"
+title = "Many GPUs"
+track = "hpc"
+kind = "dungeon"
+brief = "Run your 2D stencil on several GPUs with CUDA aware MPI, overlap halo exchange with interior computation, and measure scaling across GPUs and nodes."
+skills = ["multi GPU", "CUDA aware MPI"]
+
+[[quest]]
+id = "performance-portability"
+title = "Performance Portability"
+track = "hpc"
+kind = "dungeon"
+brief = "Port a stencil and a sparse kernel to Kokkos or SYCL, run them on CPU and GPU backends from one source, and compare with your hand written OpenMP and CUDA versions."
+skills = ["Kokkos", "portability"]
+
+[[quest]]
+id = "simd-intrinsics"
+title = "Intrinsics"
+track = "hpc"
+kind = "quest"
+brief = "Hand vectorize a kernel the compiler will not vectorize with AVX2 or NEON intrinsics, and compare it with the auto vectorized and scalar versions."
+skills = ["intrinsics", "vector registers"]
+
+[[quest]]
+id = "cache-oblivious"
+title = "Cache Oblivious Algorithms"
+track = "hpc"
+kind = "quest"
+brief = "Implement recursive cache oblivious matrix transpose and multiply, and compare them with your tuned blocked versions on two machines with different caches."
+skills = ["cache oblivious", "recursion"]
+
+[[quest]]
+id = "dynamic-load-balancing"
+title = "Dynamic Load Balancing"
+track = "hpc"
+kind = "quest"
+brief = "Balance an N body simulation with clustered particles across MPI ranks with space filling curve partitioning that adapts over time, and compare with a static split."
+skills = ["load balancing", "space filling curves"]
+
+[[quest]]
+id = "checkpoint-restart"
+title = "Checkpoint and Restart"
+track = "hpc"
+kind = "quest"
+brief = "Add parallel checkpointing to your MPI solver, kill runs at random points, restart them on a different rank count, and show the results match an uninterrupted run."
+skills = ["resilience", "checkpointing"]
+
+[[quest]]
+id = "performance-models"
+title = "Performance Models"
+track = "hpc"
+kind = "quest"
+brief = "Build an analytic model of your 2D solver's time per step from bandwidth, latency and flop rates, and compare its predicted scaling with measurements."
+skills = ["performance modeling", "prediction"]
+
+[[quest]]
+id = "task-runtimes"
+title = "Task Based Runtimes"
+track = "hpc"
+kind = "quest"
+brief = "Express a multi phase solver as a task graph in a task runtime such as Taskflow or HPX, and compare its utilization with a bulk synchronous version."
+skills = ["task graphs", "asynchrony"]
+
+[[quest]]
+id = "containers-on-clusters"
+title = "Containers on Clusters"
+track = "hpc"
+kind = "quest"
+brief = "Package your MPI code in an Apptainer image that uses the host MPI and interconnect, and show its scaling matches a native build."
+skills = ["Apptainer", "portable deployment"]
+
+[[quest]]
+id = "tensor-core-precision"
+title = "Tensor Cores"
+track = "hpc"
+kind = "quest"
+brief = "Solve dense systems with half precision tensor core GEMMs and refinement in double, and compare speed and accuracy with a double precision GPU solve."
+skills = ["tensor cores", "mixed precision"]
+
+[[quest]]
+id = "mpi-debugging"
+title = "Debugging MPI"
+track = "hpc"
+kind = "drill"
+brief = "Create a deadlock and a mismatched collective in an MPI code, find each with a parallel debugger or correctness checker, and add a test that would have caught it."
+skills = ["MPI correctness", "deadlocks"]
+
+[[quest]]
+id = "energy-to-solution"
+title = "Energy to Solution"
+track = "hpc"
+kind = "drill"
+brief = "Measure energy per solve on CPU and GPU with hardware counters, and compare energy to solution with time to solution for three solvers."
+skills = ["energy measurement", "efficiency metrics"]
+
+[[quest]]
+id = "spack-environments"
+title = "Building the Stack"
+track = "hpc"
+kind = "quest"
+brief = "Build MPI, HDF5 and PETSc with Spack in a reproducible environment, and link your codes against it on two machines."
+skills = ["Spack", "dependency stacks"]
+
+[[quest]]
+id = "petsc-first"
+title = "PETSc"
+track = "hpc"
+kind = "dungeon"
+brief = "Solve your 2D Poisson and a nonlinear PDE in parallel with PETSc DMDA, KSP and SNES, switch solvers and preconditioners from the command line, and compare with sparsela."
+skills = ["PETSc", "runtime solver options"]
+
+# --- Boss --------------------------------------------------------------------------
+
+[[quest]]
+id = "b-boss-heat-shield"
+title = "BOSS: The Heat Shield"
+track = "fem"
+kind = "boss"
+brief = "Design a reentry heat shield: solve nonlinear transient heat conduction with adaptive finite elements in femto, preconditioned by your AMG in parallel with MPI, and verified by manufactured solutions and the grid convergence index. Calibrate the material model from noisy test data with HMC, optimize the thickness profile with adjoint gradients and SQP under a temperature limit, and propagate material uncertainty to the final design with polynomial chaos. Ship it as a pipeline that rebuilds the whole design report."
+skills = ["everything from B-Rank"]

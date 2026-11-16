@@ -1,0 +1,109 @@
+% Computational methods roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Every simulation, every fitted model and every engineering design rests on computed numbers that
+are never exact. Computational methods is the craft of computing them anyway: choosing algorithms
+that converge, stay stable and scale, proving how wrong the answer can be, and making it fast on
+real machines. This roadmap starts at a single rounding error and ends at the research frontier:
+you write the solvers yourself before you trust anyone else's, and you prove every claim with a
+convergence plot, an error bar or a scaling curve.
+\end{pqWindow}
+
+\pqSection{The one rule}
+A number without an error estimate is not a result. Every quest that produces a number also
+produces evidence that it is right: an exact solution, a manufactured solution, an observed order
+of convergence, a confidence interval or a comparison with an independent code. Simulations that
+inform real decisions about people, health or safety are labeled as studies, state their
+assumptions and limits, and never overstate what the model can say.
+
+\pqSection{Languages}
+\textbf{Python} with NumPy, SciPy and Matplotlib carries E-Rank to C-Rank, where the focus is the
+mathematics. \textbf{C++} takes over the kernels and libraries from C-Rank on, bound back to Python
+with pybind11. Parallel code uses \textbf{OpenMP}, \textbf{MPI} and \textbf{CUDA}, with Kokkos or
+SYCL for portability. You will read and call \textbf{Fortran}, because LAPACK and many codes the
+field runs on are written in it. \textbf{Julia} is accepted for any quest that does not name a
+language.
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{A computer} with Linux, macOS or Windows with WSL2, 16 GB of RAM or more, Python
+        3.11 or newer, a C++20 compiler, gfortran, CMake, Git and an MPI implementation.
+  \item \textbf{Libraries}: NumPy, SciPy, SymPy, Matplotlib, pandas, h5py, Numba, mpmath, JAX,
+        pybind11, Eigen, an optimized BLAS and LAPACK, and later PETSc, SUNDIALS, Gmsh and a
+        finite element library such as FEniCSx or scikit-fem, each installed when a quest asks.
+  \item \textbf{A GPU}: an NVIDIA or AMD card for GPU quests from C-Rank on, or cloud GPUs by the
+        hour.
+  \item \textbf{A cluster}: from B-Rank on, access to a university, national or cloud cluster
+        with a batch scheduler. A local Slurm container is enough to learn the tools.
+  \item \textbf{ParaView} for 2D and 3D results.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{Numerical Linear Algebra} by Trefethen and Bau, and \emph{Matrix Computations} by
+        Golub and Van Loan.
+  \item \emph{Accuracy and Stability of Numerical Algorithms} by Higham: the reference for error.
+  \item \emph{Approximation Theory and Approximation Practice} by Trefethen.
+  \item \emph{Solving Ordinary Differential Equations} I and II by Hairer, N{\o}rsett and Wanner.
+  \item \emph{Finite Volume Methods for Hyperbolic Problems} by LeVeque, and \emph{Finite Difference
+        Methods for Ordinary and Partial Differential Equations} by the same author.
+  \item \emph{The Mathematical Theory of Finite Element Methods} by Brenner and Scott.
+  \item \emph{Numerical Optimization} by Nocedal and Wright.
+  \item \emph{Monte Carlo Statistical Methods} by Robert and Casella, and \emph{Understanding
+        Molecular Simulation} by Frenkel and Smit.
+  \item \emph{Iterative Methods for Sparse Linear Systems} by Saad, free online, and \emph{A
+        Multigrid Tutorial} by Briggs, Henson and McCormick.
+  \item \emph{Introduction to High Performance Computing for Scientists and Engineers} by Hager
+        and Wellein.
+\end{itemize}
+
+\pqSection{Programs that grow}
+Most quests extend something you built earlier. These are the long lived projects:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+{\ttfamily numkit} & Your Python numerics library: roots, quadrature, interpolation, and 1.0 at B-Rank.\\
+{\ttfamily numcore} & The same in C++: templates, BLAS, OpenMP, Python bindings, a stable C API.\\
+{\ttfamily convkit}, {\ttfamily benchkit} & Convergence studies with observed orders; benchmarks across commits.\\
+{\ttfamily densela}, {\ttfamily sparsela} & Dense and sparse linear algebra, grown into a solver framework.\\
+{\ttfamily odekit} & Time integrators from Euler to a full ODE and DAE suite with adjoints.\\
+{\ttfamily fdlab}, {\ttfamily flowsim} & Finite differences and volumes; your CFD code from cavity to cluster.\\
+{\ttfamily femto} & Your finite element library from hat functions to a distributed framework.\\
+{\ttfamily mcarlo}, {\ttfamily mdsim} & Samplers and Monte Carlo estimators; your molecular dynamics engine.\\
+{\ttfamily optkit} & Root finders and optimizers, grown into a modeling layer.\\
+{\ttfamily assim} & Filters, inversion and uncertainty quantification, grown into a UQ toolkit.
+\end{tabular}
+
+\pqSection{Your workspace}
+Keep everything in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/comp-methods/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+{\ttfamily projects/} holds one folder per long lived program, {\ttfamily studies/} holds the
+configs and scripts of each numerical experiment, {\ttfamily runs/} holds outputs outside git, and
+{\ttfamily reports/} keeps the convergence plots, tables and write ups that prove each quest.
+
+\pqSection{How to prove a solver works}
+Test pieces on cases with exact answers. Then refine the grid, the step or the sample size by
+factors of two and check that the error falls at the rate the theory predicts; a wrong slope is a
+bug until proven otherwise. Then compare with an independent code on a case without an exact
+answer. Only then measure speed, and measure it on the problem sizes that matter.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

@@ -1,0 +1,20 @@
+# One study per folder: a config, the script that runs it, and a README that
+# says which quest it answers. Outputs go to runs/<date>-<study>/.
+name = "heat-convergence"
+quest = "heat-convergence"
+
+[problem]
+equation = "heat"
+diffusivity = 1.0
+length = 1.0
+final_time = 0.1
+exact = "exp(-pi^2 t) sin(pi x)"
+
+[discretization]
+scheme = "ftcs"
+points = [16, 32, 64, 128, 256, 512]
+dt_over_dx2 = 0.4         # below the stability limit of 1/2, so dt shrinks like dx^2
+
+[report]
+norms = ["max", "l2"]
+expected_order = 2         # O(dt + dx^2) with dt proportional to dx^2

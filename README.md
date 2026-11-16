@@ -51,6 +51,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Computer Network Programming: Sockets, Protocols and Packets | [roadmaps/netprog](roadmaps/netprog) | 1049 quests, 16 tracks, 152 assessment questions |
 | Computer Vision: Pixels, Geometry and Learned Perception | [roadmaps/cv](roadmaps/cv) | 1306 quests, 19 tracks, 160 assessment questions |
 | Software Testing: Think, Build and Break with Tests | [roadmaps/testing](roadmaps/testing) | 2539 quests, 35 tracks, 316 assessment questions |
+| Computational Methods: Numerics, Simulation and Scientific Computing | [roadmaps/comp-methods](roadmaps/comp-methods) | 1133 quests, 14 tracks, 134 assessment questions |
 
 ## Quick start
 
