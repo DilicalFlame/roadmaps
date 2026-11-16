@@ -320,6 +320,7 @@ class HunterTally:
     new: int = 0
     regenerated: int = 0
     refreshed: int = 0
+    restored: int = 0
     kept: int = 0
     skipped: int = 0
 
@@ -336,42 +337,65 @@ def _choose(prompt: str, keys: str, default: str) -> str:
         print(c(f"    Type one of: {', '.join(keys)}, or press Enter.", "dim"))
 
 
-def hunter_phase(rms: list[Roadmap], builder: Builder, interactive: bool, tally: HunterTally) -> None:
-    asking = interactive
-    if asking:
-        total, finished, _built, cached, _failed = builder.totals()
-        print()
-        print(window("HUNTER LOGS", [
-            f"{len(rms)} gates. For each one, choose whether to face its assessment now.",
-            f"Meanwhile {total - cached} books compile in the background ({cached} already up to date).",
-            "",
-            f"{c('y', 'blue')}      answer the questions     {c('d', 'blue')}  declare your ranks instead",
-            f"{c('Enter', 'blue')}  skip, or keep a log      {c('q', 'blue')}  no more questions at all",
-            "An existing log is only regenerated if you say so. Checked boxes always survive.",
-            "Ctrl+C during a deck abandons that deck and moves on to the build.",
-        ]))
-    for n, rm in enumerate(rms, 1):
+def hunter_phase(rms: list[Roadmap], builder: Builder, interactive: bool, tally: HunterTally,
+                 regenerate: set[str] = frozenset()) -> None:
+    """Settle every hunter log, asking only where a decision is really needed.
+
+    Without --regenerate, only gates with no log and no saved profile are asked
+    about. A log that went missing but still has its profile is rebuilt from it
+    silently, and existing logs are kept (refreshed if the catalog changed).
+    With --regenerate ids, only those gates are asked about, and nothing else.
+    """
+    states = []
+    for rm in rms:
         log = default_log(rm)
         if pull_log(rm, log):
             print(c(f"[SYSTEM] {rm.id}: picked up the newer log from {log_copy(rm).relative_to(model.ROOT)}", "dim"))
         ppath = profile_path(rm)
         profile = Profile.load(ppath) if ppath.is_file() else None
-        summary = summarize_log(rm, log)
+        states.append((rm, log, ppath, profile, summarize_log(rm, log)))
+
+    if regenerate:
+        ask_ids = [rm.id for rm, *_ in states if rm.id in regenerate]
+    else:
+        ask_ids = [rm.id for rm, _log, _p, profile, summary in states if summary is None and profile is None]
+    asking = interactive and bool(ask_ids)
+    if asking:
+        total, _finished, _built, cached, _failed = builder.totals()
+        head = (f"Retaking the assessment of {', '.join(ask_ids)}."
+                if regenerate else
+                f"{len(ask_ids)} of {len(rms)} gates have no hunter log yet. Every other log is kept.")
+        busy = [f"Meanwhile {total - cached} books compile in the background ({cached} already up to date)."] if total - cached else []
+        print()
+        print(window("HUNTER LOGS", [
+            head,
+            *busy,
+            "",
+            f"{c('y', 'blue')}      answer the questions     {c('d', 'blue')}  declare your ranks instead",
+            f"{c('Enter', 'blue')}  skip this gate           {c('q', 'blue')}  no more questions at all",
+            "Checked boxes always survive. Ctrl+C during a deck abandons that deck.",
+        ]))
+    elif interactive and not regenerate:
+        print(c("[SYSTEM] No questions needed: every gate is assessed. To retake one: python3 system.py arsenal --regenerate <id>", "dim"))
+
+    n = 0
+    for rm, log, ppath, profile, summary in states:
         mode = ""
-        if asking:
+        if asking and rm.id in ask_ids:
+            n += 1
             print()
-            print(c(f" [{n:>2}/{len(rms)}] ", "dim") + c(rm.title, "bold"))
+            print(c(f" [{n}/{len(ask_ids)}] ", "dim") + c(rm.title, "bold"))
             if summary:
                 print(c(f"         hunter log: level {summary.level} · {rank_label(summary.rank)} · "
                         f"{summary.by_hand} cleared by hand · {summary.open} open", "dim"))
-                question = "         Regenerate it? [y/d/Enter keeps/q] "
+                question = "         Retake it? [y/d/Enter keeps/q] "
             else:
                 print(c(f"         no hunter log yet · {len(rm.tracks)} tracks · up to {_question_budget(rm)} questions", "dim"))
                 question = "         Face this gate? [y/d/Enter skips/q] "
             pick = _choose(c(question, "blue"), "ydnq", "n")
             if pick == "q":
                 asking = False
-                print(c("         No more questions. Remaining logs are kept as they are.", "dim"))
+                print(c("         No more questions.", "dim"))
             elif pick in "yd":
                 mode = pick
         if mode:
@@ -393,6 +417,9 @@ def hunter_phase(rms: list[Roadmap], builder: Builder, interactive: bool, tally:
                     tally.new += 1
                 print(c(f"[SYSTEM] {rm.id}: hunter log written, {len(sel.cleared)} cleared by assessment, "
                         f"{len(sel.issued)} open quests, none held back.", "green"))
+            elif summary is None:
+                tally.restored += 1
+                print(c(f"[SYSTEM] {rm.id}: hunter log was missing, rebuilt from the saved profile.", "green"))
             elif changed:
                 tally.refreshed += 1
             else:
@@ -492,13 +519,23 @@ def _index(rows: list[str]) -> str:
 def run(args) -> int:
     started = time.monotonic()
     ids = model.available()
-    if args.only:
-        wanted = [s.strip() for s in args.only.split(",") if s.strip()]
+    def parse(spec: str | None) -> list[str] | None:
+        wanted = [s.strip() for s in (spec or "").split(",") if s.strip()]
         unknown = [w for w in wanted if w not in ids]
         if unknown:
             print(c(f"[SYSTEM] Unknown roadmap(s): {', '.join(unknown)}. Available: {', '.join(ids)}", "red"))
-            return 2
-        ids = wanted
+            return None
+        return wanted
+
+    only, regen = parse(args.only), parse(args.regenerate)
+    if only is None or regen is None:
+        return 2
+    if regen and (args.no_assess or not sys.stdin.isatty()):
+        print(c("[SYSTEM] --regenerate asks questions, so it needs an interactive terminal and no --no-assess.", "red"))
+        return 2
+    if only:
+        ids = only + [r for r in regen if r not in only]
+    regenerate = set(regen)
 
     tty = sys.stdout.isatty()
     clear = "\r\033[2K" if tty else ""  # wipe the transient "Reading" line before real output
@@ -538,7 +575,7 @@ def run(args) -> int:
     tally = HunterTally()
     interactive = sys.stdin.isatty() and not args.no_assess
     try:
-        hunter_phase(rms, builder, interactive, tally)
+        hunter_phase(rms, builder, interactive, tally, regenerate)
         if builder.totals()[0]:
             print()
             Board(builder).run()
@@ -563,7 +600,7 @@ def run(args) -> int:
     lines = [
         f"{total} books: {c(str(built), 'green')} compiled, {cached} already up to date, "
         + c(f"{failed} failed", "red" if failed else "dim"),
-        f"Hunter logs: {tally.new} new, {tally.regenerated} regenerated, {tally.refreshed} refreshed, "
+        f"Hunter logs: {tally.new} new, {tally.regenerated} regenerated, {tally.restored} restored, {tally.refreshed} refreshed, "
         f"{tally.kept} kept, {tally.skipped} skipped",
         f"Time: {_clock(time.monotonic() - started)}",
         "",

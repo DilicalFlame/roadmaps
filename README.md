@@ -78,7 +78,7 @@ Everything, for every roadmap, in one go:
 python3 system.py arsenal
 ```
 
-It compiles all books in parallel (only the ones whose sources changed), asks per roadmap whether you want to take its assessment while they compile, and gathers every PDF and hunter log in `arsenal/` at the repository root, ignored by git. Open `arsenal/INDEX.md`.
+It compiles all books in parallel (only the ones whose sources changed), asks whether you want to take the assessment of each roadmap that has no hunter log yet while they compile (`--regenerate <id>` retakes one later), and gathers every PDF and hunter log in `arsenal/` at the repository root, ignored by git. Open `arsenal/INDEX.md`.
 
 ## Repository layout
 
