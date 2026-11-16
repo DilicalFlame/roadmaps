@@ -49,6 +49,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Embedded Systems: Microcontrollers, Firmware and Real Time | [roadmaps/embedded](roadmaps/embedded) | 1062 quests, 18 tracks, 162 assessment questions |
 | Data Structures and Algorithms | [roadmaps/dsa](roadmaps/dsa) | 990 quests, 16 tracks, 144 assessment questions |
 | Computer Network Programming: Sockets, Protocols and Packets | [roadmaps/netprog](roadmaps/netprog) | 1049 quests, 16 tracks, 152 assessment questions |
+| Computer Vision: Pixels, Geometry and Learned Perception | [roadmaps/cv](roadmaps/cv) | 1306 quests, 19 tracks, 160 assessment questions |
 
 ## Quick start
 
