@@ -317,6 +317,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--rebuild", action="store_true", help="recompile every PDF, ignoring the cache")
     s.add_argument("--no-pdf", action="store_true", help="skip PDFs: only hunter logs, catalogs and the index")
     s.add_argument("--no-assess", action="store_true", help="never ask questions; existing logs are refreshed and kept")
+    s.add_argument("--regenerate", metavar="IDS", help="retake the assessment of these roadmaps (comma separated); "
+                   "without it only roadmaps with no hunter log are asked about")
     s.set_defaults(fn=cmd_arsenal)
 
     args = p.parse_args(argv)

@@ -60,7 +60,7 @@ Check boxes as you clear quests. `python3 system.py status <id>` reads the log a
 python3 system.py arsenal
 ```
 
-One command for the whole repository. It refreshes every `CATALOG.md`, compiles every codex and rank book in parallel, walks the roadmaps one by one asking whether you want to face each assessment (Enter skips; an existing log is only regenerated if you say so), and gathers the result in `arsenal/` at the repository root, ignored by git:
+One command for the whole repository. It refreshes every `CATALOG.md`, compiles every codex and rank book in parallel, asks whether you want to face the assessment of each roadmap that has no hunter log yet (Enter skips), and gathers the result in `arsenal/` at the repository root, ignored by git:
 
 ```
 arsenal/
@@ -72,7 +72,13 @@ arsenal/
 
 Books compile in the background while you answer questions, and a live board follows the rest. A book is only recompiled when something it is made from changed (its quests, the roadmap's chapters, the shared theme), so the second run takes seconds. The per roadmap `build/` and `hunter/` folders stay where they are and remain the source; you may check boxes in `arsenal/hunter/<id>.md` too, the newer copy wins and is synced back by `arsenal`, `status` and `quests`.
 
-Options: `--only c,rust`, `--jobs N`, `--rebuild` (ignore the cache), `--no-pdf` (logs and index only), `--no-assess` (never ask; existing logs are refreshed).
+Running it again only asks about roadmaps that still have no log; existing logs are kept (and refreshed if the catalog changed), and a log you deleted is rebuilt from its saved profile without questions. To retake one assessment on purpose:
+
+```bash
+python3 system.py arsenal --regenerate c
+```
+
+Options: `--regenerate c,rust` (retake these, ask nothing else), `--only c,rust`, `--jobs N`, `--rebuild` (ignore the cache), `--no-pdf` (logs and index only), `--no-assess` (never ask; existing logs are refreshed).
 
 ## Rules of the hunter
 
