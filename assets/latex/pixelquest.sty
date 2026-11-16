@@ -32,6 +32,7 @@
 \RequirePackage{refcount}
 \RequirePackage{enumitem}
 \RequirePackage{array}
+\RequirePackage{longtable}
 \RequirePackage{calc}
 \RequirePackage{needspace}
 \RequirePackage{xstring}
@@ -391,6 +392,16 @@
 
 % Tables
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash\leavevmode}p{#1}}
+% Long tables (track lists) start at the left margin and may span pages.
+\setlength\LTleft{0pt}\setlength\LTright{\fill}\setlength\LTpre{2pt}\setlength\LTpost{2pt}
+
+% \pqIfFitsPage{content}{then}{else}: typeset content in a trial box; when it fits
+% in one page of text, use content followed by then, otherwise use else. Hunter
+% log covers use it to move a long track list off the cover.
+\newsavebox\pq@fitbox
+\newcommand\pqIfFitsPage[3]{%
+  \setbox\pq@fitbox=\vbox{\hsize=\textwidth \linewidth=\textwidth #1}%
+  \ifdim\dimexpr\ht\pq@fitbox+\dp\pq@fitbox\relax>\textheight\relax #3\else #1#2\fi}
 \renewcommand\arraystretch{1.25}
 
 \endinput

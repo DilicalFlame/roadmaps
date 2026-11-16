@@ -139,7 +139,8 @@ def _track_table(rm: Roadmap) -> str:
         n = sum(1 for q in rm.quests if q.track == t.id)
         rows.append(rf"{{\pqLabel\color{{pqAccent}}{tex(t.stat)}}} & {{\pqSemi {tex(t.name)}}} & {n} & {{\small {tex(t.summary)}}} \\")
     head = r"{\pqLabel\color{pqDim}STAT} & {\pqLabel\color{pqDim}TRACK} & {\pqLabel\color{pqDim}QUESTS} & {\pqLabel\color{pqDim}TRAINS} \\"
-    return r"\begin{tabular}{@{}L{11mm}L{44mm}L{15mm}L{95mm}@{}}" + head + "".join(rows) + r"\end{tabular}"
+    # a long table, so roadmaps with many tracks continue on the next page with the header repeated
+    return r"\begin{longtable}{@{}L{11mm}L{44mm}L{15mm}L{95mm}@{}}" + head + r"\endhead " + "".join(rows) + r"\end{longtable}"
 
 
 def _quest(rm: Roadmap, q: Quest, level: int, checked: bool = False) -> str:
@@ -226,6 +227,12 @@ def _cover(rm: Roadmap, kicker: str, window_lines: list[str], sprite: str = "por
             r"\clearpage",
         ]
     )
+
+
+def _strip_clearpage(cover: str) -> str:
+    """A cover without its final page break, so LaTeX can measure it in a box."""
+    assert cover.endswith(r"\clearpage")
+    return cover[: -len(r"\clearpage")]
 
 
 def _chapters(rm: Roadmap) -> str:
@@ -318,11 +325,23 @@ def hunter_tex(rm: Roadmap, profile: Profile, done_ids: set[str], theme: str, co
         rf"{{\pqLabel\color{{pqDim}}XP}}\enspace {xp} / {rm.total_xp}\pqSep{{\pqLabel\color{{pqDim}}CLEARED}}\enspace {len(cleared)} / {len(rm.quests)}"
         rf"\pqSep{{\pqLabel\color{{pqDim}}OPEN}}\enspace {len(sel.issued)}",
         r"\par\vspace{6pt}",
-        r"\begin{tabular}{@{}L{9mm}L{56mm}L{16mm}L{50mm}L{24mm}@{}}",
-        *stats,
-        r"\end{tabular}",
     ]
-    cover = _cover(rm, "HUNTER LOG", window, sprite_px=2.4, compact=True)
+    cols = r"{@{}L{9mm}L{56mm}L{16mm}L{50mm}L{24mm}@{}}"
+    with_stats = _cover(rm, "HUNTER LOG", window + [r"\begin{tabular}" + cols, *stats, r"\end{tabular}"],
+                        sprite_px=2.4, compact=True)
+    # Many tracks or a long title do not fit on the cover. LaTeX measures the cover
+    # with every track in its window; if it is taller than a page, the cover keeps
+    # the summary and the tracks get their own pages in a long table.
+    without = _cover(rm, "HUNTER LOG", window + [rf"{{\small All {len(rm.tracks)} tracks are listed on the next page.}}"],
+                     sprite_px=2.4, compact=True)
+    track_pages = "\n".join([
+        r"\pqUseAccent{pqSys}\renewcommand\pqRunningRank{STATUS}",
+        r"\pqSection{Tracks}",
+        r"\begin{longtable}" + cols, *stats, r"\end{longtable}",
+        r"\clearpage",
+    ])
+    cover = (r"\pqIfFitsPage{" + _strip_clearpage(with_stats) + r"}{\clearpage}{"
+             + without + "\n" + track_pages + "}")
     body = [_preamble(rm, theme, f"{rm.title}: Hunter Log"), cover]
     visible = {q.id for q in sel.visible}
     for r in RANKS:
