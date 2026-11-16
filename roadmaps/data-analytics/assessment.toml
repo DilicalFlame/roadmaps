@@ -705,3 +705,467 @@ prompt = "What does Twyman's law say?"
 options = ["Any p below 0.05 is real", "Large samples always find effects", "Metrics regress to the mean", "Any figure that looks interesting or different is usually wrong"]
 answer = 4
 explain = "Surprising results deserve extra scrutiny for bugs."
+
+[[question]]
+track = "causal"
+gate = "D"
+prompt = "Ice cream sales and drownings rise and fall together. What is the most likely explanation?"
+options = ["Ice cream causes drowning", "Drowning causes ice cream sales", "Hot weather drives both", "A coincidence that happens to repeat"]
+answer = 3
+explain = "Warm weather is a confounder of both series."
+
+[[question]]
+track = "causal"
+gate = "D"
+prompt = "Every department admits women at a higher rate than men, yet overall men are admitted at a higher rate. What explains this?"
+options = ["A calculation error", "Men had better grades", "Women applied more often to departments with low admission rates", "Random noise"]
+answer = 3
+explain = "This is Simpson's paradox from aggregating over departments."
+
+[[question]]
+track = "causal"
+gate = "C"
+prompt = "In the DAG X -> Z <- Y, X and Y are independent. What happens if you control for Z?"
+options = ["You open a path and can create a spurious association between X and Y", "Nothing changes", "You block the causal effect of X on Y", "X and Y stay independent"]
+answer = 1
+explain = "Z is a collider; conditioning on it induces dependence."
+
+[[question]]
+track = "causal"
+gate = "C"
+prompt = "Which key assumption does difference in differences rely on?"
+options = ["Treatment is randomized", "The groups have equal means before treatment", "There are no time trends", "Without treatment, the treated and control groups would have followed parallel trends"]
+answer = 4
+explain = "The control group's change stands in for the treated group's counterfactual change."
+
+[[question]]
+track = "causal"
+gate = "B"
+prompt = "Besides being relevant, what must an instrument Z for a treatment D satisfy?"
+options = ["Z must be correlated with the outcome's error", "Z affects the outcome only through D and is as good as randomly assigned", "Z must be binary", "Z must have no effect on D"]
+answer = 2
+explain = "These are the exclusion and independence conditions."
+
+[[question]]
+track = "causal"
+gate = "B"
+prompt = "In a sharp regression discontinuity design, to whom does the estimated effect apply?"
+options = ["The whole population", "Treated units far above the cutoff", "Units at the cutoff of the running variable", "A random sample of units"]
+answer = 3
+explain = "RDD identifies a local effect at the threshold."
+
+[[question]]
+track = "causal"
+gate = "A"
+prompt = "Why does double machine learning use cross fitting?"
+options = ["To speed up training", "To avoid the overfitting bias of fitting nuisance models and estimating the effect on the same data", "To tune hyperparameters", "To create instruments"]
+answer = 2
+explain = "Nuisance predictions for each fold come from models trained on the other folds."
+
+[[question]]
+track = "causal"
+gate = "A"
+prompt = "With staggered treatment timing and effects that change over time, why is two way fixed effects DiD problematic?"
+options = ["It cannot include time fixed effects", "It requires a single treatment date", "It uses already treated units as controls, which can give negative weights and biased estimates", "It ignores unit fixed effects"]
+answer = 3
+explain = "The Goodman-Bacon decomposition shows the forbidden comparisons."
+
+[[question]]
+track = "timeseries"
+gate = "E"
+prompt = "Why do analysts often compare a month with the same month last year instead of the previous month?"
+options = ["It removes seasonal patterns that would distort a month to month comparison", "It uses more data", "Last month's data is never complete", "It always shows growth"]
+answer = 1
+explain = "Year over year compares like with like across the seasonal cycle."
+
+[[question]]
+track = "timeseries"
+gate = "E"
+prompt = "What does a 12 month moving average of monthly sales do?"
+options = ["Predicts next year exactly", "Removes the trend", "Smooths out seasonality and noise to show the trend", "Doubles the seasonal peaks"]
+answer = 3
+explain = "Averaging over a full year cancels the seasonal pattern."
+
+[[question]]
+track = "timeseries"
+gate = "D"
+prompt = "Why must a forecast be evaluated on a period after the training period instead of on random rows?"
+options = ["Random splits are slower", "Random splits leak future information into training and overstate accuracy", "Time series cannot be split", "Test sets must be small"]
+answer = 2
+explain = "Validation must respect time order."
+
+[[question]]
+track = "timeseries"
+gate = "D"
+prompt = "For monthly data with strong seasonality, what does the seasonal naive method forecast for next March?"
+options = ["The average of all months", "Last month's value", "Zero growth from the trend", "The value of last March"]
+answer = 4
+explain = "Seasonal naive repeats the value from one season ago."
+
+[[question]]
+track = "timeseries"
+gate = "C"
+prompt = "The ACF of a stationary series cuts off after lag 1 while its PACF decays gradually. Which model is suggested?"
+options = ["AR(1)", "MA(1)", "White noise", "A random walk"]
+answer = 2
+explain = "An MA(q) process has an ACF that cuts off after lag q."
+
+[[question]]
+track = "timeseries"
+gate = "C"
+prompt = "Why can MAPE mislead when evaluating demand forecasts?"
+options = ["It explodes or is undefined when actual values are near zero and penalizes over and under forecasts asymmetrically", "It is scale dependent", "It ignores large errors", "It cannot be averaged"]
+answer = 1
+explain = "Scaled errors such as MASE avoid these problems."
+
+[[question]]
+track = "timeseries"
+gate = "B"
+prompt = "What does the Kalman filter compute for a linear Gaussian state space model?"
+options = ["The maximum likelihood parameters directly", "The spectral density", "The optimal estimate of the hidden state and its variance at each time, given the observations so far", "Forecasts without uncertainty"]
+answer = 3
+explain = "It recursively combines predictions with new observations."
+
+[[question]]
+track = "timeseries"
+gate = "B"
+prompt = "Two nonstationary series are cointegrated. What does that mean?"
+options = ["Both are stationary", "One Granger causes the other", "Their correlation is 1", "A linear combination of them is stationary"]
+answer = 4
+explain = "They share a common stochastic trend."
+
+[[question]]
+track = "timeseries"
+gate = "A"
+prompt = "Which score evaluates a full probabilistic forecast against the realized value?"
+options = ["MAPE", "R squared", "CRPS", "MASE"]
+answer = 3
+explain = "The continuous ranked probability score compares the whole predictive distribution with the outcome."
+
+[[question]]
+track = "timeseries"
+gate = "A"
+prompt = "What is nowcasting?"
+options = ["Estimating the current or recent value of a slowly published indicator from faster, higher frequency data", "Forecasting next year", "Smoothing past data", "Forecasting without any data"]
+answer = 1
+explain = "For example, estimating this quarter's GDP from weekly indicators."
+
+[[question]]
+track = "multivariate"
+gate = "E"
+prompt = "A bubble chart encodes four variables with x, y, size and color. What is a common problem?"
+options = ["It cannot show four variables", "Readers judge area and color far less precisely than position", "The bubbles must be sorted", "Color cannot encode numbers"]
+answer = 2
+explain = "Position is the most precisely perceived encoding."
+
+[[question]]
+track = "multivariate"
+gate = "E"
+prompt = "A scatter plot shows points rising from left to right in a tight band. What does this suggest?"
+options = ["A strong positive relationship", "No relationship", "A strong negative relationship", "A proven causal effect"]
+answer = 1
+explain = "The direction and tightness describe sign and strength, not causation."
+
+[[question]]
+track = "multivariate"
+gate = "D"
+prompt = "Why standardize variables measured in different units before PCA?"
+options = ["PCA requires normal data", "Otherwise variables with large numeric variance dominate the components", "To remove outliers", "Standardizing is never needed"]
+answer = 2
+explain = "PCA on the correlation matrix treats variables equally."
+
+[[question]]
+track = "multivariate"
+gate = "D"
+prompt = "What does Mahalanobis distance account for that Euclidean distance does not?"
+options = ["Missing values", "Categorical variables", "The variances and correlations between the variables", "Outliers in one variable only"]
+answer = 3
+explain = "It measures distance in units of the covariance structure."
+
+[[question]]
+track = "multivariate"
+gate = "C"
+prompt = "In PCA, what is the proportion of variance explained by a component?"
+options = ["Its loading divided by the sum of loadings", "The square of its first loading", "Its eigenvalue divided by the sum of all eigenvalues", "One over the number of variables"]
+answer = 3
+explain = "Eigenvalues of the covariance matrix are the component variances."
+
+[[question]]
+track = "multivariate"
+gate = "C"
+prompt = "Two clusters are far apart in a t-SNE plot. What can you conclude?"
+options = ["They are far apart in the original space by the same ratio", "They have different variances", "One of them is an outlier group", "Little about their distance; t-SNE preserves local neighborhoods, not global distances"]
+answer = 4
+explain = "Distances between t-SNE clusters carry little meaning."
+
+[[question]]
+track = "multivariate"
+gate = "B"
+prompt = "What does ICA look for that PCA does not?"
+options = ["Orthogonal directions of maximum variance", "Statistically independent, non Gaussian source signals", "Clusters", "Sparse loadings only"]
+answer = 2
+explain = "ICA unmixes signals by maximizing independence."
+
+[[question]]
+track = "multivariate"
+gate = "B"
+prompt = "Which constraint defines non-negative matrix factorization?"
+options = ["The factors are orthogonal", "The factors are sparse", "Both factor matrices are non-negative, so the data is a sum of additive parts", "Every row sums to one"]
+answer = 3
+explain = "Non-negativity gives parts based representations."
+
+[[question]]
+track = "multivariate"
+gate = "A"
+prompt = "By the Johnson-Lindenstrauss lemma, how must the target dimension k grow for random projections to preserve pairwise distances within 1 plus or minus epsilon?"
+options = ["Linearly with the original dimension", "Logarithmically with the number of points, independent of the original dimension", "Exponentially with 1/epsilon", "Distances are never preserved"]
+answer = 2
+explain = "k of order log(n) / epsilon^2 suffices."
+
+[[question]]
+track = "multivariate"
+gate = "A"
+prompt = "What does persistent homology summarize?"
+options = ["The variance of each feature", "The eigenvalues of the data", "Topological features such as components, loops and voids that persist across scales", "Cluster labels"]
+answer = 3
+explain = "Persistence diagrams record when features appear and disappear."
+
+[[question]]
+track = "survey"
+gate = "E"
+prompt = "\"Don't you agree that the new park is a waste of money?\" What is wrong with this question?"
+options = ["It is too short", "It is leading and pushes respondents toward one answer", "It is double barreled", "It has no answer scale"]
+answer = 2
+explain = "Neutral wording would not suggest an answer."
+
+[[question]]
+track = "survey"
+gate = "E"
+prompt = "\"How satisfied are you with the price and quality of our product?\" What is the problem?"
+options = ["It is leading", "It is too long", "It is double barreled: it asks about two things at once", "It needs a yes or no answer"]
+answer = 3
+explain = "Split it into one question about price and one about quality."
+
+[[question]]
+track = "survey"
+gate = "D"
+prompt = "A simple random sample of 1,000 gives a margin of error near 3 points. About what sample size gives near 1.5 points?"
+options = ["2,000", "4,000", "1,500", "10,000"]
+answer = 2
+explain = "The margin shrinks with the square root of n, so halving it needs four times the sample."
+
+[[question]]
+track = "survey"
+gate = "D"
+prompt = "How does stratified sampling with proportional allocation usually compare with simple random sampling of the same size?"
+options = ["It is less precise", "It is always identical", "It is equally or more precise, especially when strata differ on the outcome", "Its precision is undefined"]
+answer = 3
+explain = "Stratification removes the between strata component of variance."
+
+[[question]]
+track = "survey"
+gate = "C"
+prompt = "What does raking adjust?"
+options = ["Badly worded questions", "Survey weights, so that weighted totals match several population margins at once", "Nonresponse to single items", "The order of questions"]
+answer = 2
+explain = "Raking is iterative proportional fitting of weights."
+
+[[question]]
+track = "survey"
+gate = "C"
+prompt = "A survey with 1,000 respondents has a design effect of 2. What is its effective sample size?"
+options = ["2,000", "1,000", "500", "998"]
+answer = 3
+explain = "The effective sample size is n divided by the design effect."
+
+[[question]]
+track = "survey"
+gate = "B"
+prompt = "In a two parameter logistic IRT model, what do the two item parameters describe?"
+options = ["Item difficulty and discrimination", "The mean and variance of the responses", "Reliability and validity", "Guessing and slipping"]
+answer = 1
+explain = "The 2PL model has a location and a slope per item."
+
+[[question]]
+track = "survey"
+gate = "B"
+prompt = "What does MRP combine to estimate opinion in small areas?"
+options = ["Raking and imputation", "Random sampling within each area", "Regression discontinuity and propensity scores", "A multilevel model of responses with poststratification to known population cells"]
+answer = 4
+explain = "The model predicts every cell, and the census weights them."
+
+[[question]]
+track = "survey"
+gate = "A"
+prompt = "What does a Fay-Herriot model do in small area estimation?"
+options = ["Removes the need for survey weights", "Combines direct area estimates with a model on area level covariates, shrinking the noisy estimates", "Samples more people in small areas", "Rakes the weights to small area totals"]
+answer = 2
+explain = "It is an area level model with empirical Bayes shrinkage."
+
+[[question]]
+track = "survey"
+gate = "A"
+prompt = "Which errors does the total survey error framework include?"
+options = ["Sampling error only", "Only nonresponse bias", "Coverage, sampling, nonresponse, measurement and processing errors", "Only questionnaire wording"]
+answer = 3
+explain = "It accounts for every source of error from frame to final estimate."
+
+[[question]]
+track = "ml"
+gate = "E"
+prompt = "A model that predicts house prices uses the final sale price as a feature. What is the problem?"
+options = ["It has too many features", "It leaks the label, so it looks perfect but is useless for new houses", "Prices are not numeric", "It needs scaling"]
+answer = 2
+explain = "A feature must be available at prediction time."
+
+[[question]]
+track = "ml"
+gate = "E"
+prompt = "Why hold back test data that the model never sees during training?"
+options = ["To estimate how well the model will work on new data", "To make training faster", "Because models cannot use all the data", "To balance the classes"]
+answer = 1
+explain = "Accuracy on training data overstates real performance."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "A classifier is 99% accurate on data where 99% of cases are negative. What should you conclude?"
+options = ["It is excellent", "It is overfitting", "Nothing yet: predicting all negatives also scores 99%, so look at precision, recall and a baseline", "It is underfitting"]
+answer = 3
+explain = "Accuracy is misleading under heavy class imbalance."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "A classifier has precision 0.9 and recall 0.3. What does it do?"
+options = ["It finds most positives but raises many false alarms", "It is random", "It flags every case as positive", "When it flags a case it is usually right, but it misses most positives"]
+answer = 4
+explain = "Precision is correctness of flags, recall is coverage of positives."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "Why should scaling and imputation be fitted inside the cross validation folds, for example within a Pipeline?"
+options = ["It is faster", "Fitting them on all the data leaks information from the validation folds into training", "Scalers need the labels", "It is only a style preference"]
+answer = 2
+explain = "Every learned step must see only the training fold."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "A calibration curve shows that predictions of 0.8 correspond to an observed event rate of 0.6. What is the model?"
+options = ["Overconfident at high probabilities", "Well calibrated", "Underconfident", "Perfectly discriminating"]
+answer = 1
+explain = "Its high probabilities are too high; recalibrate with isotonic or Platt scaling."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "For a single prediction, what do the SHAP values of all features sum to?"
+options = ["One", "Zero", "The prediction minus the average prediction", "The prediction itself"]
+answer = 3
+explain = "SHAP values are additive around the base value."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "Why is random k-fold cross validation wrong when predicting next month's churn from monthly snapshots?"
+options = ["It uses too few folds", "Churn is imbalanced", "It needs stratification", "It trains on the future to predict the past, leaking temporal information"]
+answer = 4
+explain = "Validation folds must come after the training period."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "The population stability index of a key feature rises from 0.02 to 0.35 in production. What does it indicate?"
+options = ["Better accuracy", "A large shift in the feature's distribution that may degrade the model", "Label leakage", "Overfitting during training"]
+answer = 2
+explain = "A PSI above about 0.25 is usually treated as a major shift."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "What does a feature store guarantee that ad hoc feature queries often do not?"
+options = ["Faster models", "Automatic feature selection", "Higher accuracy", "Point in time correct features that are consistent between training and serving"]
+answer = 4
+explain = "It prevents leakage and training serving skew."
+
+[[question]]
+track = "clustering"
+gate = "E"
+prompt = "You split customers into low, medium and high spenders by thirds. What is true?"
+options = ["The groups are natural clusters", "Each group has the same number of customers, but the boundaries may not follow natural gaps", "Every group has the same total spend", "The high spenders are outliers"]
+answer = 2
+explain = "Quantile buckets fix group sizes, not natural structure."
+
+[[question]]
+track = "clustering"
+gate = "E"
+prompt = "When you group points by eye on a scatter plot, what are you mostly relying on?"
+options = ["Distance: points close together look like one group", "Color only", "The order of the rows", "The axis labels"]
+answer = 1
+explain = "Proximity is the basis of most clustering."
+
+[[question]]
+track = "clustering"
+gate = "D"
+prompt = "You cluster customers on income in dollars and age in years with k-means, without scaling. What happens?"
+options = ["Age dominates the clusters", "Income dominates the distances, so the clusters split mostly on income", "k-means scales the data automatically", "Nothing changes"]
+answer = 2
+explain = "Variables with larger numeric ranges dominate Euclidean distance."
+
+[[question]]
+track = "clustering"
+gate = "D"
+prompt = "What do the letters of RFM segmentation stand for?"
+options = ["Revenue, frequency, margin", "Retention, funnel, marketing", "Recency, frequency, monetary value", "Rank, frequency, mean"]
+answer = 3
+explain = "RFM scores how recently, how often and how much customers buy."
+
+[[question]]
+track = "clustering"
+gate = "C"
+prompt = "Which algorithm finds clusters of arbitrary shape and labels sparse points as noise?"
+options = ["k-means", "A Gaussian mixture", "Ward hierarchical clustering", "DBSCAN"]
+answer = 4
+explain = "DBSCAN grows clusters from dense regions."
+
+[[question]]
+track = "clustering"
+gate = "C"
+prompt = "What does a silhouette value near 0 mean for a point?"
+options = ["It is perfectly clustered", "It lies between two clusters", "It is in the wrong cluster", "It is certainly an outlier"]
+answer = 2
+explain = "Its distances to its own and the nearest other cluster are similar."
+
+[[question]]
+track = "clustering"
+gate = "B"
+prompt = "What advantage does HDBSCAN have over DBSCAN?"
+options = ["It needs the number of clusters", "It handles clusters of varying density without one global eps", "It always runs in linear time", "It never labels noise"]
+answer = 2
+explain = "It builds a hierarchy over densities and keeps the most persistent clusters."
+
+[[question]]
+track = "clustering"
+gate = "B"
+prompt = "How does an isolation forest score anomalies?"
+options = ["By distance to cluster centers", "By reconstruction error", "By kernel density", "Points isolated by fewer random splits score as more anomalous"]
+answer = 4
+explain = "Short average path lengths in random trees mean easy to isolate."
+
+[[question]]
+track = "clustering"
+gate = "A"
+prompt = "Customer segments change every monthly refresh. Why is that a problem, and what helps?"
+options = ["Teams cannot act on unstable labels; match new clusters to old ones and track migrations", "It is not a problem", "It means the data is wrong", "Use more clusters"]
+answer = 1
+explain = "Stable identities and migration reports make segments usable."
+
+[[question]]
+track = "clustering"
+gate = "A"
+prompt = "An anomaly system flags 1,000 cases a day but analysts can review only 50. Which metric matters most?"
+options = ["Recall at all thresholds", "Silhouette score", "The total number of anomalies", "Precision among the top 50 flagged cases"]
+answer = 4
+explain = "Precision at k matches the review budget."
