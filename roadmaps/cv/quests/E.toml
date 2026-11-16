@@ -1,0 +1,992 @@
+# E-Rank: First Light
+# Images as arrays of numbers: pixels, channels, color, formats, the first camera
+# frames, Python and C++ toolchains, and the math vision is written in. Mostly drills.
+# List quests in the recommended order. Keep the boss block last.
+
+# --- Workbench ---
+
+[[quest]]
+id = "env-setup"
+title = "A Clean Workbench"
+track = "py"
+kind = "drill"
+brief = "Create a virtual environment with NumPy, OpenCV, Pillow, Matplotlib and Jupyter pinned in a lock file, plus a script that prints every library version. A fresh clone must reproduce it with one command."
+skills = ["virtual environments", "dependency pinning"]
+
+[[quest]]
+id = "first-image-load"
+title = "Hello, Pixels"
+track = "py"
+kind = "drill"
+brief = "Load a photo with OpenCV and with Pillow, print shape, dtype, min and max for both, and explain why the channel order differs."
+skills = ["image loading", "BGR vs RGB"]
+
+[[quest]]
+id = "show-and-save"
+title = "Show It, Save It"
+track = "py"
+kind = "drill"
+brief = "Display an image with Matplotlib and with an OpenCV window, then save it as PNG and as JPEG at three quality levels and tabulate the file sizes."
+skills = ["image display", "encoding"]
+
+[[quest]]
+id = "array-as-image"
+title = "Paint With Arrays"
+track = "py"
+kind = "drill"
+brief = "Create 256x256 images from nothing: a horizontal gradient, a checkerboard and a centered disk, using only NumPy array expressions, no loops."
+skills = ["numpy arrays", "vectorization"]
+
+[[quest]]
+id = "slicing-crops"
+title = "Crops and Views"
+track = "py"
+kind = "drill"
+brief = "Crop, flip and rotate by 90 degrees using only slicing, then prove with `np.shares_memory` which results are views and which are copies."
+skills = ["slicing", "views vs copies"]
+
+[[quest]]
+id = "dtype-traps"
+title = "Overflow at 255"
+track = "py"
+kind = "drill"
+brief = "Add two uint8 images naively and correctly, show the wraparound bug, and write `to_float` and `to_uint8` helpers with rounding and clipping that every later quest reuses."
+skills = ["dtypes", "saturation"]
+
+[[quest]]
+id = "pixkit-start"
+title = "Start pixkit"
+track = "py"
+kind = "drill"
+brief = "Create `pixkit`, your own Python image library: a package with `io`, `color` and `ops` modules, pytest tests, and the helpers you wrote so far. Every Python image quest from now on lands here."
+skills = ["packaging", "testing"]
+
+# --- Pixels and formats ---
+
+[[quest]]
+id = "pixel-grid"
+title = "What a Pixel Is"
+track = "image"
+kind = "drill"
+brief = "Zoom into a photo with nearest neighbor until single pixels show, then write a half page note on why a pixel is a sample, not a little square, with your zoom as the figure."
+skills = ["sampling", "pixels"]
+
+[[quest]]
+id = "ppm-writer"
+title = "Write a PPM by Hand"
+track = "image"
+kind = "drill"
+brief = "Write binary and ASCII PPM and PGM readers and writers in pure Python for `pixkit.io`, and round trip a photo through them byte for byte."
+skills = ["file formats", "netpbm"]
+
+[[quest]]
+id = "bit-depth"
+title = "Fewer Bits"
+track = "image"
+kind = "drill"
+brief = "Quantize a grayscale image to 1, 2, 4 and 8 bits per pixel, show the contouring, and plot mean squared error against bit depth."
+skills = ["quantization", "bit depth"]
+
+[[quest]]
+id = "histogram-plot"
+title = "Count the Values"
+track = "image"
+kind = "drill"
+brief = "Compute a 256 bin histogram with NumPy and plot it next to the image for a dark, a bright and a low contrast photo, with one line explaining each shape."
+skills = ["histograms"]
+
+[[quest]]
+id = "brightness-contrast"
+title = "Brightness and Contrast"
+track = "image"
+kind = "drill"
+brief = "Implement `adjust(img, gain, bias)` with saturation and show its effect on the histogram for five settings."
+skills = ["point operations"]
+
+[[quest]]
+id = "gamma"
+title = "Gamma Is Not Brightness"
+track = "image"
+kind = "drill"
+brief = "Apply gamma 0.5, 1 and 2.2 to a gray ramp, plot the transfer curves, and explain why a linear ramp looks wrong on screen."
+skills = ["gamma", "transfer curves"]
+
+[[quest]]
+id = "invert-threshold"
+title = "Negative and Threshold"
+track = "image"
+kind = "drill"
+brief = "Implement negative, binary threshold and inverted threshold as one line each, and threshold a scanned page so the text is black on white."
+skills = ["thresholding"]
+
+[[quest]]
+id = "broadcasting-drill"
+title = "Broadcast a Tint"
+track = "py"
+kind = "drill"
+brief = "Multiply an RGB image by a per channel gain vector, subtract a per row mean and normalize per pixel, each in one broadcast expression with the shapes written in comments."
+skills = ["broadcasting", "shapes"]
+
+[[quest]]
+id = "png-jpeg"
+title = "Lossless and Lossy"
+track = "image"
+kind = "drill"
+brief = "Save a screenshot and a photo as PNG and JPEG, compute the per pixel error map of each JPEG, and point out where the 8x8 block artifacts appear."
+skills = ["compression", "artifacts"]
+
+[[quest]]
+id = "alpha-blend"
+title = "Alpha Compositing"
+track = "image"
+kind = "drill"
+brief = "Implement the over operator for RGBA images with straight alpha, place a logo with a soft edge on a photo, and verify against Pillow's `alpha_composite`."
+skills = ["alpha", "compositing"]
+
+[[quest]]
+id = "resize-methods"
+title = "Resize Four Ways"
+track = "image"
+kind = "drill"
+brief = "Upscale a small image 8x with nearest, bilinear, bicubic and Lanczos in OpenCV, crop the same detail from each, and describe the artifacts."
+skills = ["interpolation", "resizing"]
+
+[[quest]]
+id = "exif-orientation"
+title = "The Sideways Photo"
+track = "image"
+kind = "drill"
+brief = "Read the EXIF orientation tag of phone photos and apply it, so a folder of mixed portrait and landscape pictures all display upright."
+skills = ["exif", "metadata"]
+
+[[quest]]
+id = "plot-grid"
+title = "Contact Sheet"
+track = "py"
+kind = "drill"
+brief = "Write `pixkit.show_grid` that lays out N images with titles, mixed grayscale and color, consistent value ranges and an optional colorbar, saved to a file."
+skills = ["matplotlib", "visualization"]
+
+[[quest]]
+id = "timing-loops"
+title = "Loops vs Vectors"
+track = "py"
+kind = "drill"
+brief = "Invert an image with a Python double loop, with a NumPy expression and with `cv2.bitwise_not`, time each with `timeit`, and report the speedups."
+skills = ["performance", "timeit"]
+
+# --- Color ---
+
+[[quest]]
+id = "rgb-channels"
+title = "Split the Channels"
+track = "image"
+kind = "drill"
+brief = "Split a photo into R, G and B, show each as grayscale and as tinted color, and find an object that nearly vanishes in one channel."
+skills = ["color channels"]
+
+[[quest]]
+id = "grayscale-weights"
+title = "Gray Is a Choice"
+track = "image"
+kind = "drill"
+brief = "Convert to gray with the plain mean, the Rec. 601 weights and the Rec. 709 weights, and build a colored test card where the three differ visibly."
+skills = ["luminance", "grayscale"]
+
+[[quest]]
+id = "hsv-space"
+title = "Hue, Saturation, Value"
+track = "image"
+kind = "drill"
+brief = "Convert RGB to HSV with your own vectorized function, check it against OpenCV within one level, and explain why OpenCV scales hue to 0 to 179."
+skills = ["color spaces", "hsv"]
+
+[[quest]]
+id = "color-mask"
+title = "Pick a Color"
+track = "image"
+kind = "drill"
+brief = "Segment a brightly colored object with an HSV range mask, show the mask and the cut out, and handle red hue wrapping around zero."
+skills = ["color segmentation", "masks"]
+
+[[quest]]
+id = "srgb-linear"
+title = "Linear Light"
+track = "image"
+kind = "drill"
+brief = "Implement the sRGB to linear transfer and its inverse, average two colors in both spaces, and show why blending in sRGB darkens the edges."
+skills = ["sRGB", "linear light"]
+
+[[quest]]
+id = "white-balance-gray"
+title = "Gray World"
+track = "image"
+kind = "drill"
+brief = "Implement gray world white balance and apply it to photos taken under tungsten light and in shade, with before and after side by side."
+skills = ["white balance"]
+
+[[quest]]
+id = "palette-quantize"
+title = "A Palette of Eight"
+track = "image"
+kind = "drill"
+brief = "Reduce a photo to 8 colors with a fixed palette and with its most frequent colors, then add Floyd Steinberg dithering and compare the three."
+skills = ["color quantization", "dithering"]
+
+[[quest]]
+id = "photo-filters"
+title = "Filter Pack"
+track = "image"
+kind = "quest"
+brief = "Add a filter pack to `pixkit`: sepia, vignette, warm and cool tints, posterize and a duotone, each a pure function with a golden image test and a command line tool that applies any of them to a folder."
+skills = ["point operations", "golden tests"]
+
+# --- Drawing and plane geometry ---
+
+[[quest]]
+id = "draw-primitives"
+title = "Draw on Frames"
+track = "image"
+kind = "drill"
+brief = "Draw lines, rectangles, circles, polylines and antialiased text with OpenCV, then write your own Bresenham line into `pixkit` and compare pixel for pixel."
+skills = ["drawing", "rasterization"]
+
+[[quest]]
+id = "coordinates"
+title = "Rows, Columns, x and y"
+track = "math"
+kind = "drill"
+brief = "Write a one page cheat sheet with code showing image coordinates as (row, col) against (x, y), pixel centers at integers or halves, and the y axis pointing down."
+skills = ["coordinate systems"]
+
+[[quest]]
+id = "vectors-2d"
+title = "Vectors in the Plane"
+track = "math"
+kind = "drill"
+brief = "Implement 2D add, scale, dot, length, angle and perpendicular, and use them to test whether a point lies left or right of a line."
+skills = ["vectors", "dot product"]
+
+[[quest]]
+id = "matrices-2d"
+title = "Matrices That Move Points"
+track = "math"
+kind = "drill"
+brief = "Build 2x2 rotation, scale and shear matrices, apply them to the corners of a square, and plot each result over the original."
+skills = ["matrices", "linear maps"]
+
+[[quest]]
+id = "homogeneous-2d"
+title = "One Extra Coordinate"
+track = "math"
+kind = "drill"
+brief = "Represent translation as a 3x3 matrix in homogeneous coordinates, compose a rotation about a point as a product of three matrices, and verify it on a square."
+skills = ["homogeneous coordinates"]
+
+[[quest]]
+id = "warp-affine"
+title = "Rotate an Image"
+track = "image"
+kind = "drill"
+brief = "Rotate an image about its center by any angle with `cv2.warpAffine`, size the output so nothing is cropped, and fill the corners with a border mode of your choice."
+skills = ["affine warps"]
+
+[[quest]]
+id = "flip-transpose"
+title = "Mirrors"
+track = "image"
+kind = "drill"
+brief = "Implement horizontal flip, vertical flip, transpose and quarter turns as index arithmetic in `pixkit`, with property tests that four quarter turns return the input."
+skills = ["index arithmetic", "property tests"]
+
+# --- Python habits ---
+
+[[quest]]
+id = "fancy-indexing"
+title = "Masks and Fancy Indexing"
+track = "py"
+kind = "drill"
+brief = "Recolor every pixel brighter than a threshold with a boolean mask, gather pixels at a list of coordinates with fancy indexing, and replace a color lookup loop with a lookup table index."
+skills = ["boolean masks", "lookup tables"]
+
+[[quest]]
+id = "stack-mosaic"
+title = "Tile a Mosaic"
+track = "py"
+kind = "drill"
+brief = "Build a 4x4 mosaic from 16 images of different sizes with `np.stack`, `np.concatenate` and padding, and split it back into the 16 tiles exactly."
+skills = ["stacking", "padding"]
+
+[[quest]]
+id = "pillow-ops"
+title = "Pillow's Toolbox"
+track = "py"
+kind = "drill"
+brief = "Redo crop, resize, rotate, autocontrast and text drawing with Pillow's `Image`, `ImageOps` and `ImageDraw`, and write a converter between Pillow images and NumPy arrays for `pixkit`."
+skills = ["pillow", "conversions"]
+
+[[quest]]
+id = "formats-imageio"
+title = "Beyond 8 Bits"
+track = "py"
+kind = "drill"
+brief = "Read and write a 16 bit TIFF, an animated GIF and a multi page TIFF with `imageio` or `tifffile`, preserving dtype, and print each file's metadata."
+skills = ["16 bit images", "tiff"]
+
+[[quest]]
+id = "pathlib-batch"
+title = "A Folder at a Time"
+track = "py"
+kind = "drill"
+brief = "Process every image in a folder tree with `pathlib`, mirror the folder structure in the output, skip files already done, and log failures without stopping."
+skills = ["batch processing", "pathlib"]
+
+[[quest]]
+id = "numeric-tests"
+title = "Testing Numbers"
+track = "py"
+kind = "drill"
+brief = "Write pytest tests for three `pixkit` functions with `np.testing.assert_allclose`, a tolerance you can justify, and a tiny hand computed expected image for each."
+skills = ["testing", "tolerances"]
+
+[[quest]]
+id = "read-matlab"
+title = "Read Research Code"
+track = "py"
+kind = "drill"
+brief = "Load a `.mat` file with SciPy and translate a 15 line MATLAB or Octave image snippet to NumPy, handling 1 based indexing and column major order, with matching output."
+skills = ["matlab", "porting"]
+
+[[quest]]
+id = "batch-tool"
+title = "pixkit on the Command Line"
+track = "py"
+kind = "quest"
+brief = "Give `pixkit` a command line tool with subcommands for resize, convert, filter and contact sheet over folders, run in parallel with a process pool, with progress output and a dry run flag."
+skills = ["cli", "multiprocessing"]
+
+[[quest]]
+id = "env-gpu-check"
+title = "Which Device"
+track = "py"
+kind = "drill"
+brief = "Write a script that reports CPU cores, RAM, GPU name, driver, CUDA or Metal availability and the PyTorch build, and make every later training script log it at start."
+skills = ["hardware", "environment"]
+
+# --- Cameras and video ---
+
+[[quest]]
+id = "webcam-capture"
+title = "Open the Eye"
+track = "sys"
+kind = "drill"
+brief = "Capture frames from a webcam with OpenCV, show them live with the frame rate printed on the image, and quit cleanly on a key press."
+skills = ["video capture"]
+
+[[quest]]
+id = "camera-properties"
+title = "Ask the Camera"
+track = "sys"
+kind = "drill"
+brief = "List every property your webcam reports (resolution, fps, exposure, focus, pixel format), try to set each, and record which settings it really honors."
+skills = ["camera properties"]
+
+[[quest]]
+id = "record-video"
+title = "Record a Clip"
+track = "sys"
+kind = "drill"
+brief = "Record ten seconds of webcam video to MP4 with a chosen codec, read it back, and check the frame count and duration match what you asked for."
+skills = ["video writing", "codecs"]
+
+[[quest]]
+id = "video-frames"
+title = "Video to Frames and Back"
+track = "sys"
+kind = "drill"
+brief = "Split a video into numbered PNG frames and rebuild it with FFmpeg at the original frame rate, then check both videos have the same frame count."
+skills = ["ffmpeg", "frames"]
+
+[[quest]]
+id = "exposure-triangle"
+title = "Exposure Triangle"
+track = "sys"
+kind = "drill"
+brief = "Photograph a static scene with a phone or camera while varying exposure time, ISO and aperture one at a time, and make a contact sheet labeled with each setting read from EXIF."
+skills = ["exposure", "metadata"]
+
+[[quest]]
+id = "sensor-noise"
+title = "Look at Noise"
+track = "sys"
+kind = "drill"
+brief = "Capture 50 frames of a static scene, compute the per pixel mean and standard deviation, and plot that the noise grows with brightness."
+skills = ["sensor noise", "statistics"]
+
+[[quest]]
+id = "frame-timestamps"
+title = "When Was This Frame"
+track = "sys"
+kind = "drill"
+brief = "Log capture timestamps for 1000 webcam frames, plot the interval histogram, and report the real frame rate and its jitter."
+skills = ["timing", "frame rate"]
+
+[[quest]]
+id = "rolling-shutter"
+title = "Rolling Shutter"
+track = "sys"
+kind = "drill"
+brief = "Film a fast spinning fan or a passing car with a phone and explain the skewed shapes with a sketch of how sensor rows are read out."
+skills = ["rolling shutter"]
+
+[[quest]]
+id = "lens-basics"
+title = "Field of View"
+track = "sys"
+kind = "drill"
+brief = "Photograph the same scene at several zoom settings, measure the field of view against a ruler at a known distance, and tabulate it per zoom."
+skills = ["field of view", "lenses"]
+
+[[quest]]
+id = "motion-alarm"
+title = "Motion Alarm"
+track = "sys"
+kind = "quest"
+brief = "Build a webcam program that saves a snapshot when consecutive frames differ by more than a threshold, ignoring sensor noise, with a cooldown and a log file."
+skills = ["frame differencing", "thresholds"]
+
+[[quest]]
+id = "timelapse"
+title = "Timelapse Station"
+track = "sys"
+kind = "quest"
+brief = "Write a script that takes a frame every N seconds for hours, survives the camera being unplugged and replugged, and assembles the frames into a video with a timestamp burned in."
+skills = ["robust capture", "ffmpeg"]
+
+# --- Native code first steps ---
+
+[[quest]]
+id = "cpp-toolchain"
+title = "A C++ Toolchain"
+track = "native"
+kind = "drill"
+brief = "Install a compiler, CMake and OpenCV, then build a hello world that links OpenCV and prints its version, from a clean build directory with one command."
+skills = ["cmake", "toolchain"]
+
+[[quest]]
+id = "cpp-imread"
+title = "Load in C++"
+track = "native"
+kind = "drill"
+brief = "Load, show and save an image with `cv::imread` and `cv::imwrite`, and print rows, cols, channels, type and step for color and grayscale versions."
+skills = ["cv::Mat"]
+
+[[quest]]
+id = "mat-semantics"
+title = "Who Owns the Pixels"
+track = "native"
+kind = "drill"
+brief = "Show with code that `cv::Mat` copies share data, `clone` and `copyTo` do not, and that writing into an ROI changes its parent."
+skills = ["reference counting", "ROI"]
+
+[[quest]]
+id = "pixel-loops-cpp"
+title = "Walk the Pixels"
+track = "native"
+kind = "drill"
+brief = "Invert an image in C++ three ways: `at<>`, row pointers and `forEach`, time them in a release build, and explain the difference."
+skills = ["pixel access", "performance"]
+
+[[quest]]
+id = "cmake-structure"
+title = "Structure a C++ Project"
+track = "native"
+kind = "drill"
+brief = "Lay out `pixcore`, your C++ vision library: a library target, an app, tests with a test framework, and CMake presets for debug and release."
+skills = ["cmake", "project layout"]
+
+[[quest]]
+id = "ppm-cpp"
+title = "PPM in C++"
+track = "native"
+kind = "drill"
+brief = "Write a dependency free PPM reader and writer in `pixcore` with your own small image struct, and round trip the files `pixkit` wrote."
+skills = ["file formats", "structs"]
+
+[[quest]]
+id = "cpp-webcam"
+title = "Webcam in C++"
+track = "native"
+kind = "drill"
+brief = "Capture from a webcam with `cv::VideoCapture`, draw the fps, and record to a file, matching your Python capture program feature for feature."
+skills = ["video capture"]
+
+[[quest]]
+id = "debug-build"
+title = "Debug and Release"
+track = "native"
+kind = "drill"
+brief = "Build the same program in debug and release, inspect a `cv::Mat` in a debugger, and turn on AddressSanitizer to catch a deliberate out of bounds pixel write."
+skills = ["debugging", "sanitizers"]
+
+[[quest]]
+id = "rust-image"
+title = "Pixels in Rust"
+track = "native"
+kind = "drill"
+brief = "Create a Cargo project with the `image` crate that loads a photo, converts it to grayscale, inverts it and saves it, with one unit test."
+skills = ["rust", "image crate"]
+
+[[quest]]
+id = "rust-ppm"
+title = "PPM in Rust"
+track = "native"
+kind = "drill"
+brief = "Write a PPM reader and writer in Rust over `std::io` with proper error types, and round trip the same files as your Python and C++ versions."
+skills = ["rust", "error handling"]
+
+# --- Linear algebra and calculus ---
+
+[[quest]]
+id = "numpy-linalg"
+title = "Linear Algebra in NumPy"
+track = "math"
+kind = "drill"
+brief = "Solve a 3x3 system, invert a matrix, compute a determinant and check `A @ inv(A)` against identity, and explain why you call `solve` instead of `inv`."
+skills = ["linear systems"]
+
+[[quest]]
+id = "dot-and-projection"
+title = "Projections"
+track = "math"
+kind = "drill"
+brief = "Project points onto a line through the origin with a dot product and with a projection matrix, and show the residuals are orthogonal to the line."
+skills = ["projection", "orthogonality"]
+
+[[quest]]
+id = "cross-product"
+title = "The Cross Product"
+track = "math"
+kind = "drill"
+brief = "Implement the 3D cross product and its skew symmetric matrix form, verify `skew(a) @ b == cross(a, b)`, and compute the normal of a triangle with it."
+skills = ["cross product", "normals"]
+
+[[quest]]
+id = "eigen-intro"
+title = "Eigenvectors of a Cloud"
+track = "math"
+kind = "drill"
+brief = "Generate a stretched 2D Gaussian point cloud, compute its covariance and eigenvectors, and draw the axes scaled by the eigenvalues over the points."
+skills = ["eigenvectors", "covariance"]
+
+[[quest]]
+id = "derivatives-numeric"
+title = "Finite Differences"
+track = "math"
+kind = "drill"
+brief = "Differentiate a sampled sine with forward, backward and central differences, and plot the error of each against step size on log axes."
+skills = ["numerical derivatives"]
+
+[[quest]]
+id = "image-gradient-intro"
+title = "Slopes in an Image"
+track = "math"
+kind = "drill"
+brief = "Compute x and y differences of a grayscale image with array slicing, show them as signed images, and find the strongest edges by magnitude."
+skills = ["gradients"]
+
+[[quest]]
+id = "least-squares-line"
+title = "Fit a Line"
+track = "math"
+kind = "drill"
+brief = "Fit a line to noisy 2D points by least squares with the normal equations and with `lstsq`, then add one outlier and show how far the line moves."
+skills = ["least squares", "outliers"]
+
+# --- Probability and statistics ---
+
+[[quest]]
+id = "mean-variance"
+title = "Means and Spread"
+track = "math"
+kind = "drill"
+brief = "Compute mean, variance, median and percentiles of pixel values per channel, and show why the median survives salt and pepper noise when the mean does not."
+skills = ["statistics", "robustness"]
+
+[[quest]]
+id = "gaussian-noise"
+title = "Gaussian Noise"
+track = "math"
+kind = "drill"
+brief = "Add Gaussian noise of several sigmas to an image, compute PSNR for each, and plot PSNR against sigma next to the formula's prediction."
+skills = ["noise models", "psnr"]
+
+[[quest]]
+id = "random-seeds"
+title = "Reproducible Randomness"
+track = "math"
+kind = "drill"
+brief = "Use NumPy's `Generator` with explicit seeds to produce the same noise twice, and show the global seed pitfall when a library also draws numbers."
+skills = ["random numbers", "seeds"]
+
+[[quest]]
+id = "bayes-drill"
+title = "Bayes on a Detector"
+track = "math"
+kind = "drill"
+brief = "Given a detector's sensitivity, specificity and a base rate, compute the probability that an alarm is real, and verify it by simulating a million cases."
+skills = ["bayes rule", "base rates"]
+
+# --- Points worth finding ---
+
+[[quest]]
+id = "edges-by-eye"
+title = "Where Are the Edges"
+track = "feat"
+kind = "drill"
+brief = "Mark by hand the edges in three small images, compare your marks with gradient magnitude above a threshold, and explain each disagreement."
+skills = ["edges", "perception"]
+
+[[quest]]
+id = "corners-intuition"
+title = "Corners Are Special"
+track = "feat"
+kind = "drill"
+brief = "Shift a patch from a flat region, an edge and a corner in every direction, plot the sum of squared differences as a surface for each, and explain the three shapes."
+skills = ["corners", "patch similarity"]
+
+[[quest]]
+id = "template-match"
+title = "Find the Template"
+track = "feat"
+kind = "drill"
+brief = "Find a cropped template in its source image with `cv2.matchTemplate` using SSD and normalized cross correlation, and show where SSD fails after a brightness change."
+skills = ["template matching", "ncc"]
+
+[[quest]]
+id = "harris-opencv"
+title = "Harris Corners"
+track = "feat"
+kind = "drill"
+brief = "Run OpenCV's Harris detector on a checkerboard and on a photo, draw the 100 strongest corners, and show what the `k` parameter changes."
+skills = ["harris corners"]
+
+[[quest]]
+id = "orb-opencv"
+title = "First Keypoints"
+track = "feat"
+kind = "drill"
+brief = "Detect ORB keypoints in two photos of the same object, draw them with scale and orientation, and count how many survive a 30 degree rotation."
+skills = ["keypoints", "orb"]
+
+[[quest]]
+id = "match-brute"
+title = "Match Two Photos"
+track = "feat"
+kind = "drill"
+brief = "Match ORB descriptors between two photos by brute force with Hamming distance, draw the 50 best matches, and count how many are visibly wrong."
+skills = ["descriptor matching"]
+
+[[quest]]
+id = "ratio-test"
+title = "The Ratio Test"
+track = "feat"
+kind = "drill"
+brief = "Add the nearest neighbor ratio test to your matcher and plot the number of matches and the fraction judged correct by eye against the threshold."
+skills = ["ratio test"]
+
+[[quest]]
+id = "contours-drill"
+title = "Trace Outlines"
+track = "feat"
+kind = "drill"
+brief = "Find contours of shapes in a thresholded image, compute area, perimeter, bounding box and centroid for each, and label them on the image."
+skills = ["contours", "shape measures"]
+
+[[quest]]
+id = "hough-lines-drill"
+title = "Straight Lines"
+track = "feat"
+kind = "drill"
+brief = "Detect lines in a photo of a building or a road with Canny and the Hough transform, and draw them over the image with their angles."
+skills = ["hough transform"]
+
+[[quest]]
+id = "coin-counter"
+title = "Count the Coins"
+track = "feat"
+kind = "quest"
+brief = "Count coins or bolts on a plain background with thresholding, morphology and connected components, report each object's area, and hit the right count on ten photos you shot under different lights."
+skills = ["connected components", "counting"]
+
+# --- One camera, as geometry ---
+
+[[quest]]
+id = "pinhole-box"
+title = "A Pinhole Camera"
+track = "geom"
+kind = "drill"
+brief = "Build a pinhole camera from a box or simulate one in code, and explain with a drawing why the image is upside down and why a smaller hole is sharper but darker."
+skills = ["pinhole model"]
+
+[[quest]]
+id = "project-points"
+title = "Project a Cube"
+track = "geom"
+kind = "drill"
+brief = "Project the corners of a 3D cube through a pinhole camera with focal length f in plain NumPy, draw the wireframe, and move the camera to see the perspective change."
+skills = ["perspective projection"]
+
+[[quest]]
+id = "vanishing-points"
+title = "Vanishing Points"
+track = "geom"
+kind = "drill"
+brief = "Mark parallel lines on a photo of a corridor or rails, intersect them in homogeneous coordinates with cross products, and draw the vanishing points and the horizon."
+skills = ["vanishing points", "projective geometry"]
+
+[[quest]]
+id = "focal-from-fov"
+title = "Focal Length in Pixels"
+track = "geom"
+kind = "drill"
+brief = "Compute the focal length in pixels from sensor width, image width and lens focal length in millimeters, and check it against the field of view you measured."
+skills = ["intrinsics", "focal length"]
+
+[[quest]]
+id = "intrinsics-matrix"
+title = "The Intrinsic Matrix"
+track = "geom"
+kind = "drill"
+brief = "Write the intrinsic matrix K for your webcam from a guessed focal length and the image center, project 3D points with it, and back project pixels to rays."
+skills = ["intrinsics", "rays"]
+
+[[quest]]
+id = "distortion-look"
+title = "Bent Lines"
+track = "geom"
+kind = "drill"
+brief = "Photograph a grid or a door frame with a wide angle lens, point out the barrel distortion, and undistort it in OpenCV with coefficients you tune by eye."
+skills = ["lens distortion"]
+
+[[quest]]
+id = "rotation-3d"
+title = "Rotations in 3D"
+track = "geom"
+kind = "drill"
+brief = "Build rotation matrices about x, y and z, compose them in two orders to show they do not commute, and check `R.T @ R == I` and `det(R) == 1`."
+skills = ["rotations", "so3"]
+
+[[quest]]
+id = "world-to-camera"
+title = "World to Camera"
+track = "geom"
+kind = "drill"
+brief = "Place a camera with a rotation and translation, transform world points into camera coordinates, project them, and draw what the camera sees from several poses."
+skills = ["extrinsics", "transforms"]
+
+# --- Learning, first contact ---
+
+[[quest]]
+id = "nearest-centroid"
+title = "Fit, Not Program"
+track = "ml"
+kind = "drill"
+brief = "Classify a small handwritten digit set with a nearest centroid classifier in NumPy and report accuracy on a held out set."
+skills = ["classification", "train test split"]
+
+[[quest]]
+id = "knn-digits"
+title = "Nearest Neighbors"
+track = "ml"
+kind = "drill"
+brief = "Implement k nearest neighbors with vectorized distances, classify the digit set, and plot accuracy against k."
+skills = ["knn", "distances"]
+
+[[quest]]
+id = "confusion-matrix"
+title = "Where It Fails"
+track = "ml"
+kind = "drill"
+brief = "Compute a confusion matrix for your digit classifier by hand, show it as a heatmap, and display the ten most confused examples."
+skills = ["confusion matrix", "error analysis"]
+
+[[quest]]
+id = "split-discipline"
+title = "Three Splits"
+track = "ml"
+kind = "drill"
+brief = "Split a dataset into train, validation and test, choose k on validation only, report test accuracy once, and write down why peeking at test is cheating."
+skills = ["validation", "overfitting"]
+
+[[quest]]
+id = "features-vs-pixels"
+title = "Features Beat Pixels"
+track = "ml"
+kind = "drill"
+brief = "Classify a tiny two class image set from raw pixels and from color histograms with the same classifier, and explain the gap."
+skills = ["features", "representation"]
+
+[[quest]]
+id = "perceptron"
+title = "A Line Between Classes"
+track = "ml"
+kind = "drill"
+brief = "Train a perceptron on two features of a toy dataset, plot the decision boundary after each epoch, and stop when it converges."
+skills = ["perceptron", "decision boundary"]
+
+[[quest]]
+id = "gradient-descent-drill"
+title = "Rolling Downhill"
+track = "ml"
+kind = "drill"
+brief = "Minimize a 2D quadratic bowl with gradient descent at four learning rates, plot the paths on a contour map, and show one diverging."
+skills = ["gradient descent", "learning rate"]
+
+[[quest]]
+id = "logistic-regression"
+title = "Logistic Regression"
+track = "ml"
+kind = "drill"
+brief = "Implement logistic regression with gradient descent in NumPy on a two class image feature set, and plot the loss curve and the final boundary."
+skills = ["logistic regression"]
+
+[[quest]]
+id = "softmax-drill"
+title = "Softmax and Cross Entropy"
+track = "ml"
+kind = "drill"
+brief = "Implement a numerically stable softmax and cross entropy, test them on huge logits, and check the gradient with finite differences."
+skills = ["softmax", "numerical stability"]
+
+[[quest]]
+id = "sklearn-tour"
+title = "A Tour of scikit-learn"
+track = "ml"
+kind = "drill"
+brief = "Classify the digit set with logistic regression, an SVM and a random forest in scikit-learn behind one pipeline API, and tabulate accuracy and training time."
+skills = ["scikit-learn", "baselines"]
+
+[[quest]]
+id = "pca-images"
+title = "Principal Components"
+track = "ml"
+kind = "drill"
+brief = "Run PCA on a small set of aligned grayscale images, show the mean and the top eigenimages, and reconstruct one image from 5, 20 and 50 components."
+skills = ["pca", "dimensionality reduction"]
+
+[[quest]]
+id = "kmeans-colors"
+title = "k-Means in Color"
+track = "ml"
+kind = "drill"
+brief = "Implement k-means in NumPy and cluster the pixel colors of a photo, recoloring each pixel with its cluster center for k of 2, 4, 8 and 16."
+skills = ["k-means", "clustering"]
+
+[[quest]]
+id = "pytorch-tensors"
+title = "Tensors"
+track = "ml"
+kind = "drill"
+brief = "Repeat five of your NumPy array drills in PyTorch, move a tensor to a GPU if you have one, and use autograd to differentiate `sum(x ** 2)`."
+skills = ["pytorch", "autograd"]
+
+[[quest]]
+id = "first-mlp"
+title = "Your First Network"
+track = "ml"
+kind = "quest"
+brief = "Train a two layer network in PyTorch on the digit set, plot training and validation loss per epoch, and beat your k nearest neighbors accuracy."
+skills = ["mlp", "training loop"]
+
+# --- Data ---
+
+[[quest]]
+id = "folder-dataset"
+title = "A Folder Is a Dataset"
+track = "data"
+kind = "drill"
+brief = "Organize 200 of your own photos into class folders, write a script that lists files and labels into a CSV, and report the class counts."
+skills = ["dataset layout"]
+
+[[quest]]
+id = "dataset-split-file"
+title = "Fixed Splits"
+track = "data"
+kind = "drill"
+brief = "Write a deterministic train, validation and test split for your folder dataset, stored as a file so every experiment uses the same split."
+skills = ["splits", "reproducibility"]
+
+[[quest]]
+id = "image-checks"
+title = "Find the Broken Files"
+track = "data"
+kind = "drill"
+brief = "Scan a folder of images for unreadable files, wrong extensions, grayscale among color, tiny images and exact duplicates by hash, and print a report."
+skills = ["data cleaning"]
+
+[[quest]]
+id = "bbox-formats"
+title = "Four Box Formats"
+track = "data"
+kind = "drill"
+brief = "Write converters between corner, corner plus size, center plus size and normalized box formats, with round trip tests."
+skills = ["bounding boxes", "formats"]
+
+[[quest]]
+id = "draw-boxes"
+title = "See the Labels"
+track = "data"
+kind = "drill"
+brief = "Draw labeled boxes from a CSV on their images with class colors and names, and make a contact sheet to inspect a whole dataset at a glance."
+skills = ["visualization", "labels"]
+
+[[quest]]
+id = "iou-drill"
+title = "Intersection over Union"
+track = "data"
+kind = "drill"
+brief = "Implement IoU for two boxes and vectorized for N by M boxes, test touching, nested and empty boxes, and start `evalkit`, your metrics library, with it."
+skills = ["iou", "metrics"]
+
+[[quest]]
+id = "accuracy-precision"
+title = "Precision and Recall"
+track = "data"
+kind = "drill"
+brief = "Compute accuracy, precision, recall and F1 for a binary classifier by hand, and construct a case where accuracy is 95 percent and the classifier is useless."
+skills = ["precision", "recall"]
+
+[[quest]]
+id = "license-check"
+title = "Who Owns This Image"
+track = "data"
+kind = "drill"
+brief = "Read the licenses and terms of three public image datasets and write down what you may and may not do with each, including commercial use and redistribution."
+skills = ["licensing", "ethics"]
+
+[[quest]]
+id = "label-by-hand"
+title = "Label 100 Images"
+track = "data"
+kind = "drill"
+brief = "Label 100 images with boxes in an open source annotation tool, export to two formats, and time yourself to estimate the cost of labeling 10000."
+skills = ["annotation", "cost"]
+
+[[quest]]
+id = "augment-basics"
+title = "Flips and Crops"
+track = "data"
+kind = "drill"
+brief = "Implement random flip, random crop and color jitter for an image and its boxes together, and show 16 augmented samples with the boxes still correct."
+skills = ["augmentation", "box transforms"]
+
+# --- Rank exam ---
+
+[[quest]]
+id = "e-boss-photo-booth"
+title = "BOSS: The Photo Booth"
+track = "sys"
+kind = "boss"
+brief = "Build a webcam photo booth in Python with a matching C++ capture core: live preview with fps, filters from `pixkit`, a motion triggered snapshot, an object counting mode, contact sheet export and a test suite. Add a page explaining every transform with its math."
+skills = ["everything from E-Rank"]

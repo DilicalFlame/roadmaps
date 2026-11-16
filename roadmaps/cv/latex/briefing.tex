@@ -1,0 +1,106 @@
+% Computer vision roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+A camera hands you a grid of numbers. Computer vision is the craft of turning those numbers into
+geometry, motion, objects, words and decisions, and of building the cameras, kernels, models and
+systems that do it in real time. This roadmap starts at a single pixel and ends at the research
+frontier: you write the filters, the solvers, the detectors and the generators yourself before
+you trust anyone else's, and you prove every claim with a measurement.
+\end{pqWindow}
+
+\pqSection{The one rule}
+Point cameras only at people who agreed to it, and only at places where you are allowed to
+record. Faces, plates, homes and medical images are personal data: blur what you do not need,
+keep datasets private unless their licenses and consent allow sharing, and read every dataset's
+terms before you train on it. Adversarial attacks, model extraction and fuzzing target only
+models, services and devices you own, always followed by the fix and a regression test.
+
+\pqSection{Languages}
+\textbf{Python} with NumPy, OpenCV, PyTorch and JAX is the working language of the field and of
+most quests. \textbf{C++} with OpenCV and Eigen, and \textbf{Rust}, carry the real time and
+library work in {\ttfamily pixcore}. GPUs are programmed in \textbf{CUDA} and \textbf{Triton},
+with \textbf{WGSL}, \textbf{Metal} or \textbf{Vulkan} shaders and \textbf{Halide} where the brief
+says so. Phones use \textbf{Swift} and \textbf{Kotlin}, browsers \textbf{JavaScript} with WebGPU.
+You will read \textbf{MATLAB} and \textbf{Julia} research code and port it.
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{A computer} with Linux, macOS or Windows with WSL2, 16 GB of RAM or more, and
+        Python 3.11 or newer, a C++20 compiler, CMake, Rust and Git.
+  \item \textbf{A GPU}: an NVIDIA card with 8 GB or more for CUDA quests from D-Rank on. Without
+        one, rent cloud GPUs by the hour; B-Rank and A-Rank training quests state their budget.
+  \item \textbf{Cameras}: a webcam, a phone that saves raw files, a second webcam for stereo, and
+        later (each listed in its quest) a depth camera, a board camera, an IMU and a microcontroller.
+  \item \textbf{Printed targets}: a checkerboard or ChArUco board on a flat rigid backing, ArUco
+        markers, a color checker chart and a slanted edge target.
+  \item \textbf{Libraries}: OpenCV with contrib, scikit-image, SciPy, PyTorch, torchvision, timm,
+        Kornia, Open3D, FFmpeg, GStreamer, ONNX Runtime, and a visual logger such as Rerun.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{Computer Vision: Algorithms and Applications} by Szeliski, free online: the map.
+  \item \emph{Multiple View Geometry in Computer Vision} by Hartley and Zisserman: cameras as math.
+  \item \emph{Digital Image Processing} by Gonzalez and Woods, and \emph{Foundations of Computer
+        Vision} by Torralba, Isola and Freeman.
+  \item \emph{Deep Learning} by Goodfellow, Bengio and Courville, and \emph{Dive into Deep
+        Learning}, free online, for the learning tracks.
+  \item \emph{State Estimation for Robotics} by Barfoot and \emph{Probabilistic Robotics} by
+        Thrun, Burgard and Fox for SLAM and filtering.
+  \item \emph{Programming Massively Parallel Processors} by Hwu, Kirk and El Hajj for GPUs.
+  \item The papers themselves, read in the order the quests cite them, with their code.
+\end{itemize}
+
+\pqSection{Programs that grow}
+Most quests extend something you built earlier. These are the long lived projects:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+{\ttfamily pixkit} & Your Python image library: formats, color, filters, features, and 1.0 at B-Rank.\\
+{\ttfamily pixcore}, {\ttfamily -rs} & The same in C++ and Rust: SIMD, threads, bindings, a stable ABI.\\
+{\ttfamily cukern} & Your GPU kernels: blur, scan, histogram, GEMM, attention, rasterization.\\
+{\ttfamily gradlet} & An autograd engine from scalars to a GPU backend that trains a ViT.\\
+{\ttfamily forge} & Your PyTorch training harness: configs, tracking, distributed, resume.\\
+{\ttfamily datakit}, {\ttfamily tagger} & Dataset formats, shards and loaders; your annotation tool.\\
+{\ttfamily evalkit} & Metrics from IoU to COCO mAP, HOTA and FID, with confidence intervals.\\
+{\ttfamily camrig}, {\ttfamily rawlab} & Capture and calibration tooling; a raw to final pixel ISP.\\
+{\ttfamily stitch}, {\ttfamily sfmlite} & A panorama stitcher; a structure from motion pipeline.\\
+{\ttfamily vslam}, {\ttfamily trackr} & Visual odometry grown into SLAM; a multi object tracker.\\
+{\ttfamily detlab}, {\ttfamily diffkit} & Your detection and segmentation codebase; your diffusion models.\\
+{\ttfamily splat}, {\ttfamily seeker} & A Gaussian splat renderer and trainer; image and text search.\\
+{\ttfamily edgebox} & Your inference app over ONNX Runtime, OpenCV DNN and TensorRT.
+\end{tabular}
+
+\pqSection{Your workspace}
+Keep everything in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/cv/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+{\ttfamily projects/} holds one folder per long lived program, {\ttfamily data/} holds manifests
+and licenses but never large files, {\ttfamily runs/} holds experiment outputs outside git, and
+{\ttfamily reports/} keeps the figures and numbers that prove each quest.
+
+\pqSection{How to read a paper}
+Read the abstract, the figures and the main table first, then the method, then the experiments
+and the appendix. Write down every number you intend to reproduce and every detail the text
+leaves out. Run the official code when there is some, then your own version, and compare on the
+same data before you change anything.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
