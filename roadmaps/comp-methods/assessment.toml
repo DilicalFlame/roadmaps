@@ -1,3 +1,1123 @@
-# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
-# where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint comp-methods` to see which gates still need questions.
+# Assessment bank for Computational Methods. Two questions per (track, gate)
+# for every gate E, D, C, B, A where the track has quests.
+# answer is the 1 based index of the right option; the CLI shuffles the options.
+
+# --- found -----------------------------------------------------------------
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "What is the degree 3 Taylor polynomial of sin(x) about x = 0?"
+options = ["x - x^3/3", "1 - x^2/2", "x + x^3/6", "x - x^3/6"]
+answer = 4
+explain = "sin x = x - x^3/3! + x^5/5! - ..., and 3! = 6."
+
+[[question]]
+track = "found"
+gate = "E"
+prompt = "What is the determinant of the matrix [[1, 2], [3, 4]]?"
+options = ["-2", "2", "10", "-10"]
+answer = 1
+explain = "1*4 - 2*3 = -2."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "What is always true of a real symmetric matrix?"
+options = ["Its eigenvalues come in complex conjugate pairs", "Its eigenvalues are real and it has an orthonormal basis of eigenvectors", "All its eigenvalues are positive", "It has at least one zero eigenvalue"]
+answer = 2
+explain = "This is the spectral theorem; positivity needs positive definiteness."
+
+[[question]]
+track = "found"
+gate = "D"
+prompt = "Which of these PDEs is parabolic?"
+options = ["u_xx + u_yy = 0", "u_tt = u_xx + u_yy", "u_t = u_xx", "u_tt = u_xx"]
+answer = 3
+explain = "The heat equation is parabolic; the wave equations are hyperbolic and Laplace is elliptic."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "How do the Fourier coefficients of a smooth (infinitely differentiable) periodic function decay?"
+options = ["Like 1/k", "Like 1/k^2", "They do not decay", "Faster than any power of 1/k"]
+answer = 4
+explain = "Each derivative buys another power of 1/k, so smooth periodic functions have super algebraic decay."
+
+[[question]]
+track = "found"
+gate = "C"
+prompt = "Scaling x by L and t by L^2/D in u_t = D u_xx gives which equation?"
+options = ["u_t = u_xx", "u_t = D u_xx", "u_t = L^2 u_xx", "u_t = u_xx / D"]
+answer = 1
+explain = "With the diffusive time scale every parameter cancels."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "Chebyshev interpolants of an analytic function converge like rho^-n. What sets rho?"
+options = ["The Lipschitz constant of the function", "The largest Bernstein ellipse inside which the function is analytic", "The number of interpolation nodes", "The maximum of the function on [-1, 1]"]
+answer = 2
+explain = "rho is the sum of the semi axes of the largest Bernstein ellipse free of singularities."
+
+[[question]]
+track = "found"
+gate = "B"
+prompt = "For Brownian motion W, what is the Ito integral of W dW from 0 to T?"
+options = ["(W(T)^2 + T)/2", "0", "(W(T)^2 - T)/2", "W(T)^2/2"]
+answer = 3
+explain = "Ito's lemma on W^2 gives d(W^2) = 2W dW + dt; the Stratonovich integral would be W(T)^2/2."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "By the Lax equivalence theorem, a consistent linear scheme for a well posed linear problem converges if and only if it is what?"
+options = ["Conservative", "Monotone", "Implicit", "Stable"]
+answer = 4
+explain = "Consistency plus stability is equivalent to convergence."
+
+[[question]]
+track = "found"
+gate = "A"
+prompt = "A symmetric n x n matrix with independent standard normal entries is scaled by 1/sqrt(n). Where do its eigenvalues lie as n grows?"
+options = ["On [-2, 2], following the semicircle law", "On [-1, 1], uniformly", "On [0, 4], following Marchenko Pastur", "Spread over the whole real line"]
+answer = 1
+explain = "Wigner's semicircle law for unit variance off diagonal entries has support [-2, 2]."
+
+# --- fp --------------------------------------------------------------------
+
+[[question]]
+track = "fp"
+gate = "E"
+prompt = "What does this Python code print?"
+code = '''
+print(0.1 + 0.2 == 0.3)
+'''
+options = ["It raises an exception", "False", "True", "0.30000000000000004"]
+answer = 2
+explain = "0.1 + 0.2 rounds to 0.30000000000000004, which is not the double nearest 0.3."
+
+[[question]]
+track = "fp"
+gate = "E"
+prompt = "What is the gap between 1.0 and the next larger IEEE 754 double?"
+options = ["2^-23", "2^-64", "2^-52", "2^-53"]
+answer = 3
+explain = "A double has 52 stored fraction bits, so the spacing at 1 is 2^-52."
+
+[[question]]
+track = "fp"
+gate = "D"
+prompt = "When is computing a variance as mean(x^2) - mean(x)^2 most dangerous?"
+options = ["When the data are integers", "When n is small", "When the data are negative", "When the mean is large compared with the spread"]
+answer = 4
+explain = "Two large nearly equal numbers are subtracted, so cancellation destroys the digits of the variance."
+
+[[question]]
+track = "fp"
+gate = "D"
+prompt = "What is the relative condition number of f(x) = log(x)?"
+options = ["1/|log x|", "|x|", "1/|x|", "|log x|"]
+answer = 1
+explain = "|x f'(x)/f(x)| = |x (1/x)/log x| = 1/|log x|, which blows up near x = 1."
+
+[[question]]
+track = "fp"
+gate = "C"
+prompt = "What does this code print?"
+code = '''
+import numpy as np
+x = np.float16(2048) + np.float16(1)
+print(float(x))
+'''
+options = ["inf", "2048.0", "2049.0", "2050.0"]
+answer = 2
+explain = "float16 has an 11 bit significand, so the spacing at 2048 is 2 and 2049 ties to even, giving 2048."
+
+[[question]]
+track = "fp"
+gate = "C"
+prompt = "Why can -ffast-math silently break Kahan summation?"
+options = ["It flushes subnormals to zero", "It converts doubles to floats", "It lets the compiler treat floating point addition as associative and simplify the compensation to zero", "It disables FMA instructions"]
+answer = 3
+explain = "Algebraically (t - s) - y is zero, and fast math licenses that rewrite."
+
+[[question]]
+track = "fp"
+gate = "B"
+prompt = "LU is computed in single precision and iterative refinement uses double precision residuals. Roughly when does it reach double precision accuracy?"
+options = ["Whenever the condition number is below 1e16", "Only for symmetric matrices", "Only if the residual is also computed in single precision", "When the condition number times single precision unit roundoff is well below 1"]
+answer = 4
+explain = "The low precision factorization must still be a contraction, which needs kappa times u_single well below 1."
+
+[[question]]
+track = "fp"
+gate = "B"
+prompt = "The error free transformation TwoSum(a, b) returns s = fl(a + b) and e. What holds?"
+options = ["a + b = s + e exactly", "e is always zero", "s + e equals fl(a + b)", "e is only an estimate of the rounding error"]
+answer = 1
+explain = "In round to nearest without overflow the rounding error of an addition is itself a float, and TwoSum computes it exactly."
+
+[[question]]
+track = "fp"
+gate = "A"
+prompt = "What does Ziv's strategy for correctly rounded functions do?"
+options = ["Looks up every output in a table", "Evaluates with increasing precision until the rounding of the result is certain", "Always rounds half to even", "Uses interval arithmetic once at fixed precision"]
+answer = 2
+explain = "Most inputs round correctly at slightly extra precision; rare hard cases trigger slower, more precise steps."
+
+[[question]]
+track = "fp"
+gate = "A"
+prompt = "How is summation made bitwise reproducible across different numbers of MPI ranks?"
+options = ["By Kahan summation on each rank", "By setting the rounding mode to round toward zero", "By accumulating into bins aligned to fixed exponent boundaries so the result does not depend on order", "By sorting values by magnitude on each rank"]
+answer = 3
+explain = "Binned summation makes partial sums exact within each bin, so any order gives the same bits."
+
+# --- sci -------------------------------------------------------------------
+
+[[question]]
+track = "sci"
+gate = "E"
+prompt = "What does this code print?"
+code = '''
+import numpy as np
+a = np.arange(6).reshape(2, 3)
+print(a.shape, a[1, 2])
+'''
+options = ["(3, 2) 5", "(2, 3) 4", "(3, 2) 4", "(2, 3) 5"]
+answer = 4
+explain = "arange(6) reshaped to 2 rows of 3; row 1, column 2 holds 5."
+
+[[question]]
+track = "sci"
+gate = "E"
+prompt = "What does this code print?"
+code = '''
+import numpy as np
+a = np.zeros(3)
+b = a[0:2]
+b[0] = 7
+print(a[0])
+'''
+options = ["7.0", "0.0", "[7. 0.]", "It raises an exception"]
+answer = 1
+explain = "Basic slicing returns a view, so writing through b changes a."
+
+[[question]]
+track = "sci"
+gate = "D"
+prompt = "What is the shape of np.ones((3, 1)) + np.ones((1, 4))?"
+options = ["It raises a ValueError", "(3, 4)", "(3, 1)", "(1, 4)"]
+answer = 2
+explain = "Size one dimensions broadcast against each other."
+
+[[question]]
+track = "sci"
+gate = "D"
+prompt = "Which CMake command declares a library target?"
+options = ["target_link_libraries", "find_package", "add_library", "add_executable"]
+answer = 3
+explain = "add_library creates the target; target_link_libraries links targets together."
+
+[[question]]
+track = "sci"
+gate = "C"
+prompt = "Which pybind11 parameter type always copies a NumPy array passed from Python?"
+options = ["py::array_t<double>", "py::buffer", "Eigen::Ref<const Eigen::VectorXd>", "std::vector<double>"]
+answer = 4
+explain = "STL containers are converted element by element; the others can view a compatible array without copying."
+
+[[question]]
+track = "sci"
+gate = "C"
+prompt = "How does Fortran lay out a 2D array A(m, n) in memory?"
+options = ["Column major: A(1,1), A(2,1), ... then A(1,2)", "Row major: A(1,1), A(1,2), ...", "As an array of pointers to rows", "In 8 by 8 tiles"]
+answer = 1
+explain = "Fortran arrays are column major, the opposite of C and NumPy's default."
+
+[[question]]
+track = "sci"
+gate = "B"
+prompt = "What does the grid convergence index use solutions on three grids for?"
+options = ["To measure parallel efficiency", "To estimate the observed order and the discretization error", "To remove rounding error", "To prove the code is bug free"]
+answer = 2
+explain = "Richardson extrapolation over three grids gives an observed order and an error band."
+
+[[question]]
+track = "sci"
+gate = "B"
+prompt = "Under semantic versioning, a release that removes a public function must bump which number?"
+options = ["The patch version", "None of them", "The major version", "The minor version"]
+answer = 3
+explain = "Breaking changes require a major version bump."
+
+[[question]]
+track = "sci"
+gate = "A"
+prompt = "What does releasing the GIL inside a long running C++ kernel called from Python allow?"
+options = ["The kernel to use SIMD instructions", "Zero copy array passing", "Automatic parallelization of the kernel", "Other Python threads to run while the kernel works"]
+answer = 4
+explain = "Without the GIL held, other threads can execute Python code concurrently."
+
+[[question]]
+track = "sci"
+gate = "A"
+prompt = "A sum differs by a few ulps between x86 and ARM builds of the same code. What is the most likely cause?"
+options = ["Different operation order or FMA contraction", "Different IEEE 754 double formats", "A hardware fault", "Uninitialized memory"]
+answer = 1
+explain = "Both use IEEE doubles; compilers reassociate or contract to FMA differently per target."
+
+# --- linalg ----------------------------------------------------------------
+
+[[question]]
+track = "linalg"
+gate = "E"
+prompt = "Solve Ux = b with U = [[2, 1], [0, 4]] and b = [5, 8] by back substitution. What is x?"
+options = ["[1, 2]", "[1.5, 2]", "[2, 1.5]", "[2.5, 2]"]
+answer = 2
+explain = "x2 = 8/4 = 2, then x1 = (5 - 1*2)/2 = 1.5."
+
+[[question]]
+track = "linalg"
+gate = "E"
+prompt = "Which is the better way to solve Ax = b in NumPy?"
+options = ["Cramer's rule with numpy.linalg.det", "They are all equally fast and accurate", "numpy.linalg.solve(A, b)", "numpy.linalg.inv(A) @ b"]
+answer = 3
+explain = "solve uses one LU factorization; forming the inverse costs more and is less accurate."
+
+[[question]]
+track = "linalg"
+gate = "D"
+prompt = "Why does Gaussian elimination without pivoting fail on [[0, 1], [1, 1]]?"
+options = ["The matrix is singular", "The matrix is not symmetric", "The matrix is ill conditioned", "The first pivot is zero"]
+answer = 4
+explain = "The matrix is nonsingular and well conditioned; a row swap fixes it."
+
+[[question]]
+track = "linalg"
+gate = "D"
+prompt = "About how many flops does LU factorization of a dense n x n matrix take?"
+options = ["2n^3/3", "n^2", "n^3/3", "2n^3"]
+answer = 1
+explain = "LU costs 2n^3/3; Cholesky costs half of that, n^3/3."
+
+[[question]]
+track = "linalg"
+gate = "C"
+prompt = "Solving least squares through the normal equations A^T A x = A^T b squares which quantity?"
+options = ["The number of unknowns", "The condition number", "The residual", "The rank"]
+answer = 2
+explain = "cond(A^T A) = cond(A)^2, which is why QR is preferred."
+
+[[question]]
+track = "linalg"
+gate = "C"
+prompt = "How does the loss of orthogonality of classical Gram Schmidt compare with Householder QR?"
+options = ["Householder is worse", "Both are exactly orthogonal", "It can grow like kappa^2 times eps while Householder stays near eps", "Both stay near eps"]
+answer = 3
+explain = "CGS loses orthogonality like eps kappa^2, MGS like eps kappa, Householder stays at eps."
+
+[[question]]
+track = "linalg"
+gate = "B"
+prompt = "In a high performance GEMM, why are blocks of A and B packed into contiguous buffers?"
+options = ["To reduce the flop count", "To improve rounding accuracy", "To enable Strassen's algorithm", "So the micro kernel streams unit stride data and avoids cache and TLB conflicts"]
+answer = 4
+explain = "Packing is about memory access patterns, not arithmetic."
+
+[[question]]
+track = "linalg"
+gate = "B"
+prompt = "A randomized SVD targets rank k with a little oversampling. Its expected 2 norm error is close to what?"
+options = ["sigma_(k+1) times a modest factor", "sigma_1", "Zero", "sigma_k squared"]
+answer = 1
+explain = "The optimal rank k error is sigma_(k+1), and randomized methods get within a small factor of it."
+
+[[question]]
+track = "linalg"
+gate = "A"
+prompt = "Which data layout does ScaLAPACK use for dense matrices?"
+options = ["Random assignment of entries", "2D block cyclic", "1D row blocks", "Full copies on every process"]
+answer = 2
+explain = "Block cyclic layouts balance load as the active part of the matrix shrinks."
+
+[[question]]
+track = "linalg"
+gate = "A"
+prompt = "How does CALU choose pivots for a panel?"
+options = ["It does not pivot", "By randomly permuting rows", "With tournament pivoting: a reduction tree of small LU factorizations of panel blocks", "With complete pivoting"]
+answer = 3
+explain = "Tournament pivoting needs only log(P) messages per panel."
+
+# --- sparse ----------------------------------------------------------------
+
+[[question]]
+track = "sparse"
+gate = "D"
+prompt = "What does the CSR format store?"
+options = ["Values with a row and column index for every entry", "A dense array with zero rows skipped", "Only the diagonals", "Values, column indices and row pointers"]
+answer = 4
+explain = "Row pointers replace the per entry row indices of COO."
+
+[[question]]
+track = "sparse"
+gate = "D"
+prompt = "Jacobi iteration converges for every starting guess exactly when what holds?"
+options = ["The spectral radius of the iteration matrix is below 1", "A is nonsingular", "A is symmetric", "The first residual is smaller than b"]
+answer = 1
+explain = "Stationary iterations converge for all starts if and only if the spectral radius is below one."
+
+[[question]]
+track = "sparse"
+gate = "C"
+prompt = "For CG on an SPD matrix, the number of iterations to reduce the error by a fixed factor grows like what?"
+options = ["log(kappa)", "sqrt(kappa)", "kappa", "kappa^2"]
+answer = 2
+explain = "The CG bound involves (sqrt(kappa) - 1)/(sqrt(kappa) + 1)."
+
+[[question]]
+track = "sparse"
+gate = "C"
+prompt = "How does the memory of GMRES without restarts grow?"
+options = ["Quadratically with the matrix size", "Logarithmically", "Linearly with the number of iterations", "It stays constant"]
+answer = 3
+explain = "It stores one Krylov basis vector per iteration, which is why restarts exist."
+
+[[question]]
+track = "sparse"
+gate = "B"
+prompt = "What is true of the convergence factor of a well designed multigrid V cycle for Poisson?"
+options = ["It grows like h^-2", "It approaches 1 as h goes to 0", "It depends on the right hand side", "It is bounded independently of the mesh size"]
+answer = 4
+explain = "Mesh independent convergence is what makes multigrid optimal."
+
+[[question]]
+track = "sparse"
+gate = "B"
+prompt = "Without a coarse space, how do one level additive Schwarz iteration counts behave?"
+options = ["They grow with the number of subdomains", "They depend only on the overlap", "They depend only on polynomial degree", "They stay constant"]
+answer = 1
+explain = "Information travels one subdomain per iteration; a coarse space provides global communication."
+
+[[question]]
+track = "sparse"
+gate = "A"
+prompt = "What do s step Krylov methods reduce?"
+options = ["The condition number", "The number of global synchronizations, by about a factor of s", "The flop count by s", "Memory use by s"]
+answer = 2
+explain = "They compute s basis vectors at once, then orthogonalize together, at some cost in stability."
+
+[[question]]
+track = "sparse"
+gate = "A"
+prompt = "Why does standard AMG fail on H(curl) systems from edge elements?"
+options = ["The matrix is dense", "Edge elements are always high order", "It does not capture the large near null space of discrete gradients", "The matrix is nonsymmetric"]
+answer = 3
+explain = "Gradients form a huge near kernel; auxiliary space methods treat it separately."
+
+# --- approx ----------------------------------------------------------------
+
+[[question]]
+track = "approx"
+gate = "E"
+prompt = "How does the error of the composite trapezoid rule scale with the step h for a smooth integrand?"
+options = ["O(h)", "O(h^4)", "O(h^3)", "O(h^2)"]
+answer = 4
+explain = "Simpson's rule is O(h^4); the trapezoid rule is second order."
+
+[[question]]
+track = "approx"
+gate = "E"
+prompt = "In double precision, roughly which h minimizes the total error of (f(x + h) - f(x))/h?"
+options = ["1e-8", "1e-16", "1e-1", "1e-4"]
+answer = 1
+explain = "Truncation O(h) balances rounding O(eps/h) near sqrt(eps), about 1e-8."
+
+[[question]]
+track = "approx"
+gate = "D"
+prompt = "An n point Gauss Legendre rule integrates polynomials exactly up to which degree?"
+options = ["n - 1", "2n - 1", "n", "2n"]
+answer = 2
+explain = "n nodes and n weights give 2n free parameters."
+
+[[question]]
+track = "approx"
+gate = "D"
+prompt = "What happens when 1/(1 + 25x^2) is interpolated at more and more equispaced points on [-1, 1]?"
+options = ["It converges like 1/n", "It is exact once n >= 3", "The interpolant diverges near the ends", "It converges geometrically"]
+answer = 3
+explain = "This is Runge's phenomenon; Chebyshev points fix it."
+
+[[question]]
+track = "approx"
+gate = "C"
+prompt = "Why does the complex step derivative Im(f(x + ih))/h reach machine precision?"
+options = ["It is fourth order accurate", "It uses a large h", "It uses extended precision internally", "It involves no subtraction of nearly equal numbers"]
+answer = 4
+explain = "Without cancellation, h can be tiny so the O(h^2) truncation error vanishes."
+
+[[question]]
+track = "approx"
+gate = "C"
+prompt = "To compute the linear convolution of two length N signals with the FFT, how long must the padded transforms be?"
+options = ["At least 2N - 1", "N", "N/2", "N^2"]
+answer = 1
+explain = "Shorter transforms give circular wrap around."
+
+[[question]]
+track = "approx"
+gate = "B"
+prompt = "Why do Smolyak sparse grids beat tensor product grids in d dimensions for smooth functions?"
+options = ["They are exact for all polynomials", "Their point count grows like n (log n)^(d-1) instead of n^d", "They use random points", "They need no smoothness"]
+answer = 2
+explain = "Sparse grids drop the tensor terms that contribute least for functions with bounded mixed derivatives."
+
+[[question]]
+track = "approx"
+gate = "B"
+prompt = "How does the Lebesgue constant of Chebyshev points grow with n?"
+options = ["Linearly", "Like n^2", "Logarithmically", "Exponentially"]
+answer = 3
+explain = "Equispaced points grow exponentially; Chebyshev points like (2/pi) log n."
+
+[[question]]
+track = "approx"
+gate = "A"
+prompt = "What does a type 1 nonuniform FFT compute?"
+options = ["Values at nonuniform points from uniform coefficients", "Nonuniform points to nonuniform frequencies", "A real cosine transform", "Fourier coefficients on a uniform frequency grid from sources at nonuniform points"]
+answer = 4
+explain = "Type 2 is the reverse direction, type 3 is nonuniform to nonuniform."
+
+[[question]]
+track = "approx"
+gate = "A"
+prompt = "What is quadrature by expansion (QBX) used for?"
+options = ["Evaluating layer potentials accurately near or on the boundary", "Integrating in high dimensions", "Computing Gauss nodes", "Accelerating the FFT"]
+answer = 1
+explain = "QBX evaluates a local expansion centered off the surface to handle near singular integrals."
+
+# --- opt -------------------------------------------------------------------
+
+[[question]]
+track = "opt"
+gate = "E"
+prompt = "About how many bisection steps shrink the bracket [0, 1] below 1e-6?"
+options = ["1000000", "20", "6", "1000"]
+answer = 2
+explain = "2^-20 is about 9.5e-7."
+
+[[question]]
+track = "opt"
+gate = "E"
+prompt = "Newton's method on f(x) = x^2 - 2 starts at x0 = 1. What is x1?"
+options = ["1.4142", "0.5", "1.5", "2"]
+answer = 3
+explain = "x1 = 1 - (1 - 2)/(2*1) = 1.5."
+
+[[question]]
+track = "opt"
+gate = "D"
+prompt = "At a root of multiplicity two, Newton's method converges linearly. What is the error ratio per step?"
+options = ["1/4", "0", "2", "1/2"]
+answer = 4
+explain = "For multiplicity m the ratio is (m - 1)/m."
+
+[[question]]
+track = "opt"
+gate = "D"
+prompt = "What does the Armijo condition require of a step a along a descent direction p?"
+options = ["f(x + a p) <= f(x) + c a grad f(x)^T p", "|grad f(x + a p)| <= c |grad f(x)|", "a <= 1", "f decreases by a fixed constant"]
+answer = 1
+explain = "Sufficient decrease proportional to the predicted decrease; the second option is a curvature condition."
+
+[[question]]
+track = "opt"
+gate = "C"
+prompt = "When does the BFGS update keep the inverse Hessian approximation positive definite?"
+options = ["Only with an exact line search", "When the curvature condition s^T y > 0 holds", "Only for Newton steps", "Only when f is quadratic"]
+answer = 2
+explain = "A Wolfe line search guarantees s^T y > 0."
+
+[[question]]
+track = "opt"
+gate = "C"
+prompt = "What does reverse mode automatic differentiation cost for the gradient of f: R^n -> R?"
+options = ["n^2 evaluations of f", "One evaluation per output squared", "A small constant times one evaluation of f, independent of n", "n evaluations of f"]
+answer = 3
+explain = "Reverse mode costs scale with outputs, forward mode with inputs."
+
+[[question]]
+track = "opt"
+gate = "B"
+prompt = "In a primal dual interior point method for LP, how is the central path parameterized?"
+options = ["By the step length", "By the number of active constraints", "By the simplex pivot sequence", "By the barrier parameter mu, with x_i s_i = mu for all i"]
+answer = 4
+explain = "As mu goes to 0 the central path approaches an optimal solution."
+
+[[question]]
+track = "opt"
+gate = "B"
+prompt = "The discrete adjoint method gives the gradient of J(u(p)) with respect to m parameters at what cost?"
+options = ["About one extra linear solve with the transposed Jacobian", "m forward solves", "m^2 solves", "One nonlinear solve per parameter"]
+answer = 1
+explain = "The adjoint solve is independent of the number of parameters."
+
+[[question]]
+track = "opt"
+gate = "A"
+prompt = "In reduced space Newton CG for PDE constrained optimization, what do second order adjoints provide?"
+options = ["Constraint Jacobians", "Hessian vector products", "The full dense Hessian", "Only gradients"]
+answer = 2
+explain = "Each CG iteration needs one Hessian vector product, costing two extra PDE solves."
+
+[[question]]
+track = "opt"
+gate = "A"
+prompt = "What does Benders decomposition add to the master problem of a two stage stochastic program?"
+options = ["Integer constraints", "Penalty terms", "Optimality and feasibility cuts built from subproblem duals", "New columns from a pricing problem"]
+answer = 3
+explain = "Column generation adds columns; Benders adds cuts."
+
+# --- ode -------------------------------------------------------------------
+
+[[question]]
+track = "ode"
+gate = "E"
+prompt = "Forward Euler on y' = -10y is stable only for step sizes h below what?"
+options = ["0.1", "2", "10", "0.2"]
+answer = 4
+explain = "Stability needs |1 - 10h| <= 1, so h <= 0.2."
+
+[[question]]
+track = "ode"
+gate = "E"
+prompt = "What is the global order of accuracy of the classic Runge Kutta method RK4?"
+options = ["4", "2", "5", "1"]
+answer = 1
+explain = "Its local error is O(h^5) and its global error O(h^4)."
+
+[[question]]
+track = "ode"
+gate = "D"
+prompt = "Backward Euler applied to y' = lambda y gives which update?"
+options = ["y_(n+1) = y_n exp(h lambda)", "y_(n+1) = y_n / (1 - h lambda)", "y_(n+1) = (1 + h lambda) y_n", "y_(n+1) = y_n (1 + h lambda/2)/(1 - h lambda/2)"]
+answer = 2
+explain = "Solving y_(n+1) = y_n + h lambda y_(n+1) gives the first form; the third is the trapezoidal rule."
+
+[[question]]
+track = "ode"
+gate = "D"
+prompt = "What happens to the energy of a harmonic oscillator integrated with velocity Verlet over very long times?"
+options = ["Energy decays to zero", "Energy is conserved exactly", "The energy error stays bounded", "Energy grows linearly"]
+answer = 3
+explain = "Symplectic methods conserve a nearby modified energy, so the error oscillates without drift."
+
+[[question]]
+track = "ode"
+gate = "C"
+prompt = "What is the highest order of an A-stable linear multistep method?"
+options = ["4", "6", "1", "2"]
+answer = 4
+explain = "This is Dahlquist's second barrier; the trapezoidal rule attains it."
+
+[[question]]
+track = "ode"
+gate = "C"
+prompt = "Which solve_ivp methods suit a stiff problem?"
+options = ["Radau or BDF", "RK45", "RK23", "DOP853"]
+answer = 1
+explain = "The others are explicit and must take tiny steps on stiff problems."
+
+[[question]]
+track = "ode"
+gate = "B"
+prompt = "What is the global order of the splitting error of Strang splitting?"
+options = ["3", "2", "1", "4"]
+answer = 2
+explain = "Lie splitting is first order; the symmetric Strang composition is second order."
+
+[[question]]
+track = "ode"
+gate = "B"
+prompt = "Pseudo arclength continuation can follow a solution branch around which feature where natural parameter continuation fails?"
+options = ["A period doubling", "A pitchfork only", "A fold or turning point", "A Hopf bifurcation"]
+answer = 3
+explain = "At a fold the branch turns back in the parameter, so the parameter cannot be the continuation variable."
+
+[[question]]
+track = "ode"
+gate = "A"
+prompt = "What is the differentiation index of the pendulum written in Cartesian coordinates with a position constraint?"
+options = ["1", "2", "0", "3"]
+answer = 4
+explain = "The constraint must be differentiated three times to get an ODE for the multiplier."
+
+[[question]]
+track = "ode"
+gate = "A"
+prompt = "In multigrid reduction in time (MGRIT), what are the C points?"
+options = ["The time points kept on the next coarser time grid", "Points that have converged", "Points where constraints hold", "Checkpoints for adjoints"]
+answer = 1
+explain = "F relaxation updates the fine points between C points; C points form the coarse grid."
+
+# --- pde -------------------------------------------------------------------
+
+[[question]]
+track = "pde"
+gate = "D"
+prompt = "The explicit FTCS scheme for u_t = u_xx is stable when dt/dx^2 is at most what?"
+options = ["2", "1/2", "1", "1/4"]
+answer = 2
+explain = "Von Neumann analysis gives the limit 1/2 in 1D."
+
+[[question]]
+track = "pde"
+gate = "D"
+prompt = "For u_t + a u_x = 0 with a > 0, which difference does the upwind scheme use for u_x?"
+options = ["(u_(i+1) - u_(i-1))/(2 dx)", "(u_(i+1) - 2u_i + u_(i-1))/dx^2", "(u_i - u_(i-1))/dx", "(u_(i+1) - u_i)/dx"]
+answer = 3
+explain = "Information comes from the left when a > 0."
+
+[[question]]
+track = "pde"
+gate = "C"
+prompt = "What does Godunov's theorem say about linear monotone schemes for advection?"
+options = ["They are at least second order", "They are always unstable", "They are exact on a uniform grid", "They are at most first order accurate"]
+answer = 4
+explain = "This is why high resolution schemes must be nonlinear, using limiters."
+
+[[question]]
+track = "pde"
+gate = "C"
+prompt = "What goes wrong when inviscid Burgers is solved with a nonconservative scheme?"
+options = ["Shocks move at the wrong speed", "It is always unstable", "Rarefactions become shocks", "Nothing, both forms are equivalent"]
+answer = 1
+explain = "Only conservative schemes satisfy the Rankine Hugoniot condition in the limit."
+
+[[question]]
+track = "pde"
+gate = "B"
+prompt = "In a projection method for incompressible flow, how is the pressure found?"
+options = ["By integrating the vorticity", "By solving a Poisson equation that makes the velocity divergence free", "From an equation of state", "By an explicit update"]
+answer = 2
+explain = "The pressure acts as a Lagrange multiplier enforcing incompressibility."
+
+[[question]]
+track = "pde"
+gate = "B"
+prompt = "What order of accuracy does fifth order WENO reconstruction reach on smooth data?"
+options = ["2", "1", "5", "3"]
+answer = 3
+explain = "Near discontinuities it drops toward third order stencils to avoid oscillations."
+
+[[question]]
+track = "pde"
+gate = "A"
+prompt = "In the Smagorinsky LES model, what is the eddy viscosity proportional to?"
+options = ["Delta |u|", "k^2/epsilon", "A constant", "(C_s Delta)^2 |S|"]
+answer = 4
+explain = "k^2/epsilon is the RANS k epsilon form."
+
+[[question]]
+track = "pde"
+gate = "A"
+prompt = "What does the geometric conservation law require of a scheme on moving meshes?"
+options = ["That a uniform flow stays exactly uniform as the mesh deforms", "That the mesh velocity is zero", "That mass is conserved only at walls", "That cells stay orthogonal"]
+answer = 1
+explain = "Violating it makes mesh motion alone create spurious flow."
+
+# --- fem -------------------------------------------------------------------
+
+[[question]]
+track = "fem"
+gate = "D"
+prompt = "What is the weak form of -u'' = f on (0, 1) with u(0) = u(1) = 0, for all test functions v vanishing at the ends?"
+options = ["integral of u' v dx = integral of f v' dx", "integral of u' v' dx = integral of f v dx", "integral of u'' v dx = integral of f v' dx", "integral of u v dx = integral of f v dx"]
+answer = 2
+explain = "Integrating by parts moves one derivative onto v; boundary terms vanish."
+
+[[question]]
+track = "fem"
+gate = "D"
+prompt = "At what order do linear elements for 1D Poisson converge in the L2 norm?"
+options = ["3", "4", "2", "1"]
+answer = 3
+explain = "Order p + 1 in L2 and p in H1 for degree p."
+
+[[question]]
+track = "fem"
+gate = "C"
+prompt = "At what order do linear triangle elements for 2D Poisson converge in the H1 seminorm on a smooth problem?"
+options = ["2", "0.5", "3", "1"]
+answer = 4
+explain = "The gradient error is O(h) for P1."
+
+[[question]]
+track = "fem"
+gate = "C"
+prompt = "On an L shaped domain with a 270 degree reentrant corner, what is the exponent of the corner singularity r^alpha?"
+options = ["2/3", "1/2", "1", "3/2"]
+answer = 1
+explain = "alpha = pi/omega = pi/(3 pi/2) = 2/3."
+
+[[question]]
+track = "fem"
+gate = "B"
+prompt = "What goes wrong with equal order P1-P1 elements for Stokes flow?"
+options = ["They fail only in 3D", "They violate the inf sup condition and allow spurious pressure modes", "They lock for all Poisson ratios", "They converge at the optimal rate"]
+answer = 2
+explain = "Taylor Hood P2-P1 satisfies inf sup."
+
+[[question]]
+track = "fem"
+gate = "B"
+prompt = "Which elements does Dorfler marking select for refinement?"
+options = ["Every element", "One element per step", "A smallest set whose estimated error makes up a fixed fraction of the total", "Every element above the mean error"]
+answer = 3
+explain = "Bulk marking with a fraction theta gives optimal adaptive convergence."
+
+[[question]]
+track = "fem"
+gate = "A"
+prompt = "Sum factorization reduces the cost of applying a degree p tensor product element operator in 3D from O(p^6) to what?"
+options = ["O(p^3)", "O(p^5)", "O(p^2)", "O(p^4)"]
+answer = 4
+explain = "One dimensional contractions in turn replace the dense element matrix."
+
+[[question]]
+track = "fem"
+gate = "A"
+prompt = "In which space are Nedelec edge elements conforming?"
+options = ["H(curl)", "H(div)", "H1", "Only L2"]
+answer = 1
+explain = "They keep tangential continuity across faces; Raviart Thomas is H(div)."
+
+# --- stoch -----------------------------------------------------------------
+
+[[question]]
+track = "stoch"
+gate = "E"
+prompt = "How does the standard error of a plain Monte Carlo estimate with N samples scale?"
+options = ["1/log N", "N^(-1/2)", "N^-1", "N^-2"]
+answer = 2
+explain = "The variance of the mean is sigma^2/N."
+
+[[question]]
+track = "stoch"
+gate = "E"
+prompt = "If U is uniform on (0, 1), what is the distribution of -log(U)/lambda?"
+options = ["Uniform on (0, lambda)", "Poisson with mean lambda", "Exponential with rate lambda", "Normal"]
+answer = 3
+explain = "This inverts the exponential CDF."
+
+[[question]]
+track = "stoch"
+gate = "D"
+prompt = "An importance sampling estimate of E_p[f] uses samples from q. What weight does each sample get?"
+options = ["q(x)/p(x)", "p(x) q(x)", "1/p(x)", "p(x)/q(x)"]
+answer = 4
+explain = "The likelihood ratio corrects for sampling from the wrong density."
+
+[[question]]
+track = "stoch"
+gate = "D"
+prompt = "For a Markov chain with row stochastic transition matrix P, what equation does a stationary distribution pi satisfy?"
+options = ["pi P = pi", "P pi = 0", "P^2 = P", "pi P = 0"]
+answer = 1
+explain = "pi is a left eigenvector of P with eigenvalue 1."
+
+[[question]]
+track = "stoch"
+gate = "C"
+prompt = "What is the strong order of convergence of Euler Maruyama for SDEs with multiplicative noise?"
+options = ["3/2", "1/2", "1", "2"]
+answer = 2
+explain = "Its weak order is 1; Milstein raises the strong order to 1."
+
+[[question]]
+track = "stoch"
+gate = "C"
+prompt = "With a symmetric proposal, what is the Metropolis acceptance probability for a move from x to x'?"
+options = ["min(1, p(x)/p(x'))", "Always 1", "min(1, p(x')/p(x))", "p(x')"]
+answer = 3
+explain = "The proposal ratio cancels when the proposal is symmetric."
+
+[[question]]
+track = "stoch"
+gate = "B"
+prompt = "Where does the saving of multilevel Monte Carlo come from?"
+options = ["Quasi random points", "Importance sampling", "Running chains in parallel", "Many cheap coarse samples plus few expensive fine level corrections with small variance"]
+answer = 4
+explain = "Level differences have small variance, so fine levels need few samples."
+
+[[question]]
+track = "stoch"
+gate = "B"
+prompt = "Why does Hamiltonian Monte Carlo use the leapfrog integrator?"
+options = ["It is volume preserving and time reversible", "It is high order", "It is dissipative", "It is unconditionally stable"]
+answer = 1
+explain = "These properties keep the Metropolis correction simple and exact."
+
+[[question]]
+track = "stoch"
+gate = "A"
+prompt = "What does simulation based calibration check?"
+options = ["That the effective sample size is large", "That ranks of true parameters among posterior draws are uniformly distributed", "That the posterior mean equals the prior mean", "That R-hat is below 1.01"]
+answer = 2
+explain = "A correct inference pipeline makes the ranks uniform."
+
+[[question]]
+track = "stoch"
+gate = "A"
+prompt = "When does the No U-Turn Sampler stop extending a trajectory?"
+options = ["After a fixed number of steps", "When energy is exactly conserved", "When the trajectory starts to double back on itself", "When acceptance drops below 0.65"]
+answer = 3
+explain = "The U-turn criterion removes the need to tune the number of leapfrog steps."
+
+# --- particle --------------------------------------------------------------
+
+[[question]]
+track = "particle"
+gate = "E"
+prompt = "A projectile without drag is launched at speed v and angle theta on flat ground. What is its range?"
+options = ["v^2 sin(theta)/g", "v sin(2 theta)/g", "2 v^2/g", "v^2 sin(2 theta)/g"]
+answer = 4
+explain = "The maximum range v^2/g is at 45 degrees."
+
+[[question]]
+track = "particle"
+gate = "E"
+prompt = "How do symplectic Euler and forward Euler behave on a Kepler orbit over many periods?"
+options = ["Symplectic Euler keeps the orbit nearly closed while forward Euler spirals outward", "Both spiral outward", "Both are exact", "Forward Euler is the more accurate"]
+answer = 1
+explain = "Forward Euler gains energy every step."
+
+[[question]]
+track = "particle"
+gate = "D"
+prompt = "Where is the minimum of the Lennard Jones potential?"
+options = ["r = sigma/2", "r = 2^(1/6) sigma", "r = sigma", "r = 2 sigma"]
+answer = 2
+explain = "The potential is zero at sigma and minimal at 2^(1/6) sigma."
+
+[[question]]
+track = "particle"
+gate = "D"
+prompt = "Under the minimum image convention in a periodic box of length L, what replaces a separation dx?"
+options = ["abs(dx)", "dx - L", "dx - L * round(dx / L)", "dx mod L"]
+answer = 3
+explain = "This gives the shortest periodic separation in (-L/2, L/2]."
+
+[[question]]
+track = "particle"
+gate = "C"
+prompt = "With cell lists and a fixed cutoff at constant density, how does the cost of short range forces scale?"
+options = ["O(N^2)", "O(N log N)", "O(N^1.5)", "O(N)"]
+answer = 4
+explain = "Each particle checks only neighboring cells."
+
+[[question]]
+track = "particle"
+gate = "C"
+prompt = "What happens when you decrease the Barnes Hut opening angle theta?"
+options = ["Forces become more accurate and more expensive", "Forces become less accurate and faster", "Nothing changes", "The method becomes unstable"]
+answer = 1
+explain = "theta = 0 recovers the direct sum."
+
+[[question]]
+track = "particle"
+gate = "B"
+prompt = "How does Ewald summation split the Coulomb interaction?"
+options = ["Into positive and negative charges", "Into a short range real space sum and a smooth long range reciprocal space sum", "Into near and far neighbors by a cutoff only", "Into bonded and nonbonded parts"]
+answer = 2
+explain = "A Gaussian screening function performs the split."
+
+[[question]]
+track = "particle"
+gate = "B"
+prompt = "Why are Nose Hoover chains used instead of a single Nose Hoover thermostat on stiff or small systems?"
+options = ["A single thermostat heats the system", "Chains conserve kinetic energy", "A single thermostat is not ergodic on systems such as a harmonic oscillator", "Chains are cheaper"]
+answer = 3
+explain = "Chaining thermostats restores canonical sampling."
+
+[[question]]
+track = "particle"
+gate = "A"
+prompt = "In domain decomposition MD, what are ghost atoms?"
+options = ["Atoms that left the box", "Massless virtual sites", "Atoms frozen at walls", "Copies of atoms from neighboring domains within the cutoff of the boundary"]
+answer = 4
+explain = "They let each rank compute forces without remote lookups."
+
+[[question]]
+track = "particle"
+gate = "A"
+prompt = "Why do alchemical free energy calculations use soft core potentials?"
+options = ["To avoid singularities when atoms appear or vanish", "To speed up PME", "To constrain bond lengths", "To control temperature"]
+answer = 1
+explain = "Without them, overlapping atoms give infinite energies at the end states."
+
+# --- inverse ---------------------------------------------------------------
+
+[[question]]
+track = "inverse"
+gate = "E"
+prompt = "What does an ordinary least squares line fit minimize?"
+options = ["The sum of squared perpendicular distances", "The sum of squared vertical residuals", "The sum of absolute residuals", "The largest residual"]
+answer = 2
+explain = "Perpendicular distances are total least squares."
+
+[[question]]
+track = "inverse"
+gate = "E"
+prompt = "A polynomial of degree 19 is fitted to 20 noisy points. What happens?"
+options = ["It becomes a straight line", "The fit fails", "It passes through every point and predicts new data poorly", "It gives the best predictions"]
+answer = 3
+explain = "With as many parameters as points it interpolates the noise."
+
+[[question]]
+track = "inverse"
+gate = "D"
+prompt = "The Tikhonov regularized solution of min ||Ax - b||^2 + lambda^2 ||x||^2 solves which system?"
+options = ["(A + lambda I) x = b", "A^T A x = A^T b + lambda", "(A A^T + lambda^2 I) x = b", "(A^T A + lambda^2 I) x = A^T b"]
+answer = 4
+explain = "Set the gradient to zero."
+
+[[question]]
+track = "inverse"
+gate = "D"
+prompt = "In a Kalman filter, what happens to the gain as the measurement noise covariance R grows?"
+options = ["It shrinks, so measurements are trusted less", "It grows", "It stays the same", "It becomes negative"]
+answer = 1
+explain = "K = P H^T (H P H^T + R)^-1."
+
+[[question]]
+track = "inverse"
+gate = "C"
+prompt = "What does truncated SVD regularization do?"
+options = ["Keeps only the largest singular value", "Discards components whose singular values fall below a threshold", "Damps every component equally", "Adds noise to the data"]
+answer = 2
+explain = "Tikhonov damps smoothly instead of cutting."
+
+[[question]]
+track = "inverse"
+gate = "C"
+prompt = "What goes wrong in a particle filter that never resamples?"
+options = ["Weights become negative", "Linearization errors grow", "Weight degeneracy: almost all weight ends up on one particle", "The mean diverges"]
+answer = 3
+explain = "Resampling discards negligible particles and duplicates heavy ones."
+
+[[question]]
+track = "inverse"
+gate = "B"
+prompt = "What is the main advantage of the preconditioned Crank Nicolson (pCN) MCMC proposal?"
+options = ["It needs no likelihood", "It uses gradients", "It samples exactly", "Its acceptance rate does not degrade as the discretization is refined"]
+answer = 4
+explain = "pCN is well defined on function space, so it is dimension robust."
+
+[[question]]
+track = "inverse"
+gate = "B"
+prompt = "What problem does covariance localization in the ensemble Kalman filter address?"
+options = ["Spurious long range correlations from small ensembles", "Model bias", "Nonlinearity of the model", "Correlated observation errors"]
+answer = 1
+explain = "Localization tapers sample covariances with distance."
+
+[[question]]
+track = "inverse"
+gate = "A"
+prompt = "What is DEIM used for in nonlinear reduced order models?"
+options = ["Choosing snapshots", "Evaluating the nonlinear term at a few interpolation points", "Computing POD modes", "Bounding the ROM error"]
+answer = 2
+explain = "Without hyperreduction the nonlinear term still costs as much as the full model."
+
+[[question]]
+track = "inverse"
+gate = "A"
+prompt = "What is the Laplace approximation of a posterior?"
+options = ["A Gaussian at the posterior mean with the sample covariance", "A uniform distribution over the credible region", "A Gaussian at the MAP point with covariance the inverse Hessian of the negative log posterior", "The prior"]
+answer = 3
+explain = "It is exact for linear Gaussian problems."
+
+# --- hpc -------------------------------------------------------------------
+
+[[question]]
+track = "hpc"
+gate = "E"
+prompt = "Roughly how much faster is numpy.sum than a pure Python loop over ten million floats?"
+options = ["About 10 percent", "A million times", "It is slower", "Tens to hundreds of times"]
+answer = 4
+explain = "The loop pays interpreter overhead per element."
+
+[[question]]
+track = "hpc"
+gate = "E"
+prompt = "Why is traversing a C ordered 2D NumPy array with the last index in the inner loop faster?"
+options = ["Accesses are contiguous in memory", "It does fewer flops", "It runs on several threads", "It avoids branches"]
+answer = 1
+explain = "Contiguous access uses every byte of each cache line."
+
+[[question]]
+track = "hpc"
+gate = "D"
+prompt = "A program spends 10 percent of its time in serial code. What is its maximum speedup on unlimited cores?"
+options = ["0.9", "10", "100", "Unlimited"]
+answer = 2
+explain = "Amdahl's law gives 1/0.1."
+
+[[question]]
+track = "hpc"
+gate = "D"
+prompt = "What limits the STREAM triad a = b + s*c on large arrays?"
+options = ["Division latency", "Disk I/O", "Memory bandwidth", "Peak flop rate"]
+answer = 3
+explain = "It does 2 flops per 24 bytes moved."
+
+[[question]]
+track = "hpc"
+gate = "C"
+prompt = "What happens with an OpenMP parallel for over sum += a[i] without a reduction clause?"
+options = ["It is correct but slow", "OpenMP adds the reduction automatically", "It fails to compile", "A data race gives wrong results"]
+answer = 4
+explain = "Threads overwrite each other's updates of the shared sum."
+
+[[question]]
+track = "hpc"
+gate = "C"
+prompt = "A kernel has arithmetic intensity 0.25 flop per byte on a machine with 100 GB/s and 1 TFLOP/s peak. What is its roofline bound?"
+options = ["25 GFLOP/s", "1 TFLOP/s", "100 GFLOP/s", "400 GFLOP/s"]
+answer = 1
+explain = "min(1000, 0.25 * 100) = 25 GFLOP/s."
+
+[[question]]
+track = "hpc"
+gate = "B"
+prompt = "When are CUDA global memory accesses coalesced?"
+options = ["Only when every thread writes the same address", "When consecutive threads of a warp access consecutive addresses", "When each thread reads a random address", "Only when shared memory is used"]
+answer = 2
+explain = "The warp's accesses then merge into a few wide memory transactions."
+
+[[question]]
+track = "hpc"
+gate = "B"
+prompt = "How is halo exchange overlapped with computation in MPI?"
+options = ["Use blocking MPI_Send and MPI_Recv", "Use MPI_Allreduce for halos", "Post MPI_Irecv and MPI_Isend, compute the interior, then MPI_Waitall before the boundary", "Call MPI_Barrier between steps"]
+answer = 3
+explain = "Non blocking calls let communication progress during interior work."
+
+[[question]]
+track = "hpc"
+gate = "A"
+prompt = "What does weak scaling measure?"
+options = ["Speedup at a fixed total problem size", "The flop rate of one core", "Energy per solve", "How run time changes as processes grow with the work per process fixed"]
+answer = 4
+explain = "Fixed total size is strong scaling."
+
+[[question]]
+track = "hpc"
+gate = "A"
+prompt = "How does algorithm based fault tolerance detect silent errors in matrix multiply?"
+options = ["With row and column checksums carried through the computation", "With checkpoints to disk", "By running three copies", "Only through ECC memory"]
+answer = 1
+explain = "Checksums of the product must equal products of the checksums."
