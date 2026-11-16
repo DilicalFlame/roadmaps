@@ -52,6 +52,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Computer Vision: Pixels, Geometry and Learned Perception | [roadmaps/cv](roadmaps/cv) | 1306 quests, 19 tracks, 160 assessment questions |
 | Software Testing: Think, Build and Break with Tests | [roadmaps/testing](roadmaps/testing) | 2539 quests, 35 tracks, 316 assessment questions |
 | Computational Methods: Numerics, Simulation and Scientific Computing | [roadmaps/comp-methods](roadmaps/comp-methods) | 1133 quests, 14 tracks, 134 assessment questions |
+| Computer Graphics: Pixels, Shaders, Engines and Light | [roadmaps/graphics](roadmaps/graphics) | 2027 quests, 24 tracks, 228 assessment questions |
 
 ## Quick start
 

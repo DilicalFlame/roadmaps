@@ -1,0 +1,1833 @@
+# Assessment bank: two questions for every track and gate where the track has quests.
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "What is the dot product of (1, 2, 3) and (4, -5, 6)?"
+options = ["32", "12", "0", "(4, -10, 18)"]
+answer = 2
+explain = "1*4 + 2*(-5) + 3*6 = 4 - 10 + 18 = 12."
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "How many radians are 90 degrees?"
+options = ["90 / pi", "pi", "pi / 2", "2 pi"]
+answer = 3
+explain = "180 degrees is pi radians, so 90 degrees is pi / 2."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "What does the w component of a 4D homogeneous point usually hold, and what is it for a direction vector?"
+options = ["1 for points and 0 for directions, so translation does not move directions", "0 for points and 1 for directions", "The point's depth in both cases", "The length of the vector in both cases"]
+answer = 1
+explain = "With w = 0 the translation column of a 4x4 matrix has no effect, which is right for directions."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "To transform normals correctly under a non uniform scale, which matrix do you use?"
+options = ["The model matrix itself", "The transpose of the model matrix", "The inverse transpose of the upper 3x3 of the model matrix", "The view projection matrix"]
+answer = 3
+explain = "Normals must stay perpendicular to surfaces, which the inverse transpose guarantees."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "You estimate an integral with N independent Monte Carlo samples. How does the standard error shrink?"
+options = ["In proportion to 1 / N", "In proportion to 1 / sqrt(N)", "In proportion to 1 / N squared", "It does not shrink, only the bias does"]
+answer = 2
+explain = "The variance of the mean is sigma squared over N, so the standard deviation goes as 1 / sqrt(N)."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "A signal contains frequencies up to 30 Hz. What is the minimum sampling rate that avoids aliasing?"
+options = ["15 Hz", "30 Hz", "Just above 60 Hz", "120 Hz"]
+answer = 3
+explain = "The Nyquist rate is twice the highest frequency."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "What does the exponential map exp: so(3) -> SO(3) take as input?"
+options = ["A unit quaternion", "An axis angle vector, the axis scaled by the angle", "A 3x3 symmetric matrix", "Three Euler angles"]
+answer = 2
+explain = "so(3) is the space of rotation vectors (skew symmetric matrices), and exp turns one into a rotation."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "The cotangent Laplacian weight of an interior edge between vertices i and j uses which angles?"
+options = ["The angles at i and j inside one triangle", "The two angles opposite the edge in its two adjacent triangles", "The dihedral angle along the edge", "The angles between the edge and the vertex normals"]
+answer = 2
+explain = "w_ij = (cot alpha + cot beta) / 2 with alpha and beta opposite the edge."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "In walk on spheres for a Laplace problem, what does each step of a walk do?"
+options = ["Moves one grid cell toward the boundary", "Jumps to a random point on the largest sphere around the current point that stays inside the domain", "Samples a random boundary point uniformly", "Solves a small linear system locally"]
+answer = 2
+explain = "By the mean value property, the solution at a point equals its average on any sphere inside the domain."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "A control variate g with known integral G is used to estimate the integral of f. Which estimator is used?"
+options = ["The mean of f times g", "G plus the mean of f - g", "The mean of f divided by G", "The mean of f plus the mean of g"]
+answer = 2
+explain = "The estimator subtracts g and adds back its known integral, reducing variance when f and g are correlated."
+
+[[question]]
+track = "code"
+gate = "E"
+prompt = "What does this TypeScript print?"
+code = '''
+const a = [3, 1, 2];
+a.sort();
+console.log(a.length + a[0]);
+'''
+options = ["33", "4", "6", "31"]
+answer = 2
+explain = "After sorting, a is [1, 2, 3], so 3 + 1 = 4."
+
+[[question]]
+track = "code"
+gate = "E"
+prompt = "In C++, what is `sizeof(float)` on all common desktop platforms?"
+options = ["2", "4", "8", "It depends on the GPU"]
+answer = 2
+explain = "float is a 32 bit IEEE 754 type on all mainstream desktop compilers."
+
+[[question]]
+track = "code"
+gate = "D"
+prompt = "A class owns a raw buffer and defines a destructor that frees it, but no copy constructor. What happens when you copy it and both copies are destroyed?"
+options = ["The compiler refuses to copy it", "Each copy gets its own buffer automatically", "The buffer is freed twice, which is undefined behavior", "Nothing, the destructor only runs once"]
+answer = 3
+explain = "The implicit copy constructor copies the pointer, so two destructors free the same memory."
+
+[[question]]
+track = "code"
+gate = "D"
+prompt = "Which CMake command adds a library from a Git repository at configure time?"
+options = ["FetchContent_Declare with FetchContent_MakeAvailable", "add_subdirectory with a URL", "find_package with GIT_REPOSITORY", "target_link_libraries with a URL"]
+answer = 1
+explain = "FetchContent downloads and adds the project during configure."
+
+[[question]]
+track = "code"
+gate = "C"
+prompt = "Why is a struct of arrays often faster than an array of structs for updating particle positions?"
+options = ["It uses less total memory", "The loop reads only the fields it needs, so cache lines are full of useful data", "The compiler can skip bounds checks", "It avoids virtual function calls"]
+answer = 2
+explain = "Contiguous arrays of only the touched fields use cache lines and SIMD lanes efficiently."
+
+[[question]]
+track = "code"
+gate = "C"
+prompt = "Which memory order is enough for a single producer to publish data that a consumer reads after seeing a flag?"
+options = ["relaxed on both sides", "release on the store and acquire on the load", "consume on the store and relaxed on the load", "seq_cst is the only correct choice"]
+answer = 2
+explain = "Release acquire pairing makes writes before the store visible after the load."
+
+[[question]]
+track = "code"
+gate = "B"
+prompt = "What does a fiber based job system allow that a plain thread pool does not?"
+options = ["Running more threads than cores", "A job can wait on a counter without blocking its worker thread, which switches to other work", "Jobs can run on the GPU", "Jobs never need synchronization"]
+answer = 2
+explain = "Fibers can be suspended and resumed, so waiting jobs yield the thread."
+
+[[question]]
+track = "code"
+gate = "B"
+prompt = "Which tool is designed to find data races at runtime in C++?"
+options = ["AddressSanitizer", "UndefinedBehaviorSanitizer", "ThreadSanitizer", "Valgrind memcheck"]
+answer = 3
+explain = "ThreadSanitizer detects unsynchronized concurrent accesses."
+
+[[question]]
+track = "code"
+gate = "A"
+prompt = "Your engine reflects C++ types by parsing headers. Which approach parses C++ accurately?"
+options = ["Regular expressions over the header text", "A tool built on Clang's AST, such as LibTooling or libclang", "The preprocessor alone", "Reading the compiled object file's symbols"]
+answer = 2
+explain = "Only a real C++ front end handles templates, macros and declarations correctly."
+
+[[question]]
+track = "code"
+gate = "A"
+prompt = "A content build caches outputs by hash. What must the key include so results are never stale?"
+options = ["Only the source file's timestamp", "Only the source file's contents", "The contents of all inputs, the tool version and the build settings", "The output file name"]
+answer = 3
+explain = "Any input that changes the output must be part of the cache key."
+
+[[question]]
+track = "raster"
+gate = "E"
+prompt = "You draw a line from (0, 0) to (3, 10) by stepping x one pixel at a time. What goes wrong?"
+options = ["Nothing", "Only four pixels are drawn, leaving large gaps", "The line is drawn twice", "The line is mirrored"]
+answer = 2
+explain = "For steep lines you must step along y, the longer axis."
+
+[[question]]
+track = "raster"
+gate = "E"
+prompt = "For a 2D triangle with vertices in counter clockwise order, what is the sign of the edge function for a point inside?"
+options = ["Negative for all three edges", "The same sign for all three edges, positive in this convention", "Positive for one edge and negative for two", "Zero for all three edges"]
+answer = 2
+explain = "A point is inside when it is on the same side of every edge."
+
+[[question]]
+track = "raster"
+gate = "D"
+prompt = "Why must attributes like uv be divided by w before screen space interpolation and multiplied back after?"
+options = ["Because attributes are linear in view space, not in screen space, after perspective projection", "To convert them to normalized device coordinates", "To avoid integer overflow", "Because GPUs store uv in homogeneous form"]
+answer = 1
+explain = "Perspective correct interpolation interpolates attribute over w and 1 over w linearly."
+
+[[question]]
+track = "raster"
+gate = "D"
+prompt = "Two triangles share an edge. Without a fill rule, what happens to pixels whose centers lie exactly on the edge?"
+options = ["They are drawn by neither triangle", "They can be drawn by both triangles, causing double blending", "They are always assigned to the first triangle drawn", "The depth test removes them"]
+answer = 2
+explain = "The top left rule assigns each edge pixel to exactly one triangle."
+
+[[question]]
+track = "raster"
+gate = "C"
+prompt = "How does a GPU compute texture derivatives for mip selection in a pixel shader?"
+options = ["From the triangle's vertex uvs only", "By differencing values between neighboring pixels in a 2x2 quad", "From the depth buffer", "From the previous frame"]
+answer = 2
+explain = "Pixels are shaded in quads so ddx and ddy can be taken by finite differences."
+
+[[question]]
+track = "raster"
+gate = "C"
+prompt = "What does reversed float depth (near at 1, far at 0) improve?"
+options = ["Clipping speed", "Depth precision far from the camera, because float precision and the 1 over z distribution cancel", "Shadow map resolution", "The number of bits needed for stencil"]
+answer = 2
+explain = "Float values are dense near zero, which is where reversed z puts distant geometry."
+
+[[question]]
+track = "raster"
+gate = "B"
+prompt = "In a visibility buffer renderer, what does the first pass write per pixel?"
+options = ["Albedo, normal and roughness", "Instance and triangle ids, with depth", "Final lit color", "Motion vectors only"]
+answer = 2
+explain = "Shading happens later by reconstructing attributes from the ids."
+
+[[question]]
+track = "raster"
+gate = "B"
+prompt = "Why do tile based mobile GPUs bin triangles before rasterizing?"
+options = ["To sort transparency", "So each tile's color and depth stay in fast on chip memory, saving external bandwidth", "To support more lights", "To compute derivatives"]
+answer = 2
+explain = "Rendering a tile at a time keeps framebuffer traffic on chip."
+
+[[question]]
+track = "raster"
+gate = "A"
+prompt = "Why do micro triangle renderers rasterize small triangles in compute with 64 bit atomics?"
+options = ["Hardware rasterizers cannot draw triangles smaller than a pixel", "Hardware rasterizers process 2x2 quads and have per triangle setup costs that waste work on pixel sized triangles", "Compute shaders have more texture units", "64 bit atomics are needed for MSAA"]
+answer = 2
+explain = "Quad overshading and setup overhead dominate for tiny triangles."
+
+[[question]]
+track = "raster"
+gate = "A"
+prompt = "What does an atomic max on a 64 bit value packing depth in the high bits and an id in the low bits achieve?"
+options = ["A depth test and id write in one operation, without races", "A faster blend", "Order independent transparency", "Conservative rasterization"]
+answer = 1
+explain = "The highest packed value keeps the nearest depth (reversed z) together with its id."
+
+[[question]]
+track = "shade"
+gate = "E"
+prompt = "What does this GLSL expression return for x = 0.75?"
+code = '''
+smoothstep(0.0, 1.0, x)
+'''
+options = ["0.75", "0.84375", "1.0", "0.5625"]
+answer = 2
+explain = "smoothstep is 3t^2 - 2t^3, which is 3*0.5625 - 2*0.421875 = 0.84375."
+
+[[question]]
+track = "shade"
+gate = "E"
+prompt = "In a fragment shader, what does `fract(uv * 4.0)` do to uv coordinates from 0 to 1?"
+options = ["Clamps them to 0.25", "Repeats the 0 to 1 range four times in each direction", "Rounds them to multiples of 4", "Scales them to 0 to 4"]
+answer = 2
+explain = "fract keeps the fractional part, tiling the space into 4x4 cells."
+
+[[question]]
+track = "shade"
+gate = "D"
+prompt = "Blinn Phong uses which vector in its specular term?"
+options = ["The reflected light vector", "The half vector between the light and view directions", "The tangent vector", "The view vector alone"]
+answer = 2
+explain = "Blinn Phong takes the dot of the normal with the half vector."
+
+[[question]]
+track = "shade"
+gate = "D"
+prompt = "In sphere tracing an SDF, how far does each step move along the ray?"
+options = ["A fixed small step", "The distance the SDF returns at the current point", "Half the distance to the light", "Until the sign of the SDF changes"]
+answer = 2
+explain = "The SDF value is a safe distance with no surface closer."
+
+[[question]]
+track = "shade"
+gate = "C"
+prompt = "In the Cook Torrance BRDF, which term models the statistical distribution of microfacet normals?"
+options = ["D, the normal distribution function such as GGX", "F, the Fresnel term", "G, the geometry term", "The Lambert term"]
+answer = 1
+explain = "D gives the density of microfacets oriented along the half vector."
+
+[[question]]
+track = "shade"
+gate = "C"
+prompt = "Which tool compiles HLSL to SPIR-V and DXIL?"
+options = ["glslang only", "DXC", "spirv-cross", "fxc"]
+answer = 2
+explain = "DXC is the modern HLSL compiler with DXIL and SPIR-V backends."
+
+[[question]]
+track = "shade"
+gate = "B"
+prompt = "What problem does multiple scattering energy compensation fix in GGX?"
+options = ["Too bright highlights at low roughness", "Energy loss at high roughness because single scattering ignores light bouncing between microfacets", "Wrong Fresnel at normal incidence", "Aliasing of thin highlights"]
+answer = 2
+explain = "Single scattering models lose energy that real rough surfaces reflect after multiple bounces."
+
+[[question]]
+track = "shade"
+gate = "B"
+prompt = "Workgroup threads write to shared memory and then read values written by other threads. What must be between the write and the read?"
+options = ["Nothing, shared memory is coherent", "A workgroup barrier with memory semantics, such as barrier() in GLSL or GroupMemoryBarrierWithGroupSync in HLSL", "A device wide fence", "An atomic counter"]
+answer = 2
+explain = "Without a barrier, reads may happen before other threads have written."
+
+[[question]]
+track = "shade"
+gate = "A"
+prompt = "What does a shader compiler's specialization of a generic material function do?"
+options = ["Removes all branches at runtime", "Generates a separate version for each concrete type or constant, so dynamic dispatch disappears", "Converts the shader to SPIR-V", "Reduces register usage automatically"]
+answer = 2
+explain = "Specialization substitutes known types and constants at compile time."
+
+[[question]]
+track = "shade"
+gate = "A"
+prompt = "Why do engines record pipeline states during play testing?"
+options = ["To debug shader math", "To precompile those pipelines before they are needed and avoid compilation stutter", "To reduce shader variants in source", "To measure GPU temperature"]
+answer = 2
+explain = "Pipeline compilation at draw time causes hitches, so known states are compiled in advance."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "What does `requestAnimationFrame(cb)` do?"
+options = ["Calls cb exactly 60 times per second", "Calls cb once before the next repaint, with a timestamp", "Starts a new thread for rendering", "Calls cb after every mouse event"]
+answer = 2
+explain = "It schedules one callback aligned with the display refresh, so you call it again each frame."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "In three.js, what three things do you need at minimum to render something?"
+options = ["A mesh, a light and a texture", "A scene, a camera and a renderer", "A geometry, a material and a shader", "A canvas, a context and a buffer"]
+answer = 2
+explain = "The renderer draws the scene from the camera's view."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "In WebGL2, what does a vertex array object store?"
+options = ["The pixels of a texture", "The vertex attribute bindings and the index buffer binding", "The compiled shader program", "The framebuffer attachments"]
+answer = 2
+explain = "A VAO captures attribute setup so one bind restores it."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "A three.js texture of a photo looks washed out and too bright under lighting. What is the usual fix?"
+options = ["Lower the light intensity", "Set the texture's colorSpace to SRGBColorSpace", "Turn off mipmaps", "Set flipY to false"]
+answer = 2
+explain = "Color textures must be decoded from sRGB to linear before lighting."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "In WebGPU, what groups resources such as buffers, textures and samplers for a shader?"
+options = ["A render bundle", "A bind group matching a bind group layout", "A command encoder", "A pipeline layout alone"]
+answer = 2
+explain = "Bind groups bind a set of resources at once to the slots their layout describes."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "What is TSL in three.js?"
+options = ["A texture streaming library", "The three.js shading language, a node based way to write shaders in JavaScript that targets WebGPU and WebGL", "A loader for KTX2 files", "A physics plugin"]
+answer = 2
+explain = "TSL builds shader graphs in code and compiles them to WGSL or GLSL."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Why must Gaussian splats be sorted every frame when the camera moves?"
+options = ["To compute lighting", "Because they are alpha blended in depth order, which changes with the view", "To build mipmaps", "To cull them against the frustum"]
+answer = 2
+explain = "Correct front to back or back to front blending depends on view dependent order."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Which WebGPU feature lets a compute pass decide how many instances a later draw call renders?"
+options = ["Render bundles", "Indirect draws reading their arguments from a GPU buffer", "Timestamp queries", "Occlusion queries"]
+answer = 2
+explain = "drawIndirect and drawIndexedIndirect read counts written by earlier GPU work."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "In 3D Tiles streaming, what decides whether a tile is refined into its children?"
+options = ["The tile's file size", "Its screen space error, computed from its geometric error and distance to the camera", "The order the tiles were downloaded", "The number of triangles on screen"]
+answer = 2
+explain = "Tiles refine when their projected error exceeds a pixel threshold."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "A WebGPU app must also run where WebGPU is unavailable. What is the usual approach?"
+options = ["Use WebGPU through a polyfill that runs on the CPU", "Keep a WebGL2 backend behind the same renderer interface and pick at startup", "Ask users to enable a flag", "Ship a native app instead"]
+answer = 2
+explain = "A renderer abstraction with a WebGL2 fallback keeps the app working everywhere."
+
+[[question]]
+track = "gl"
+gate = "E"
+prompt = "In OpenGL, what does the debug output callback do?"
+options = ["Compiles shaders with debug symbols", "Reports errors and warnings from the driver as messages to your function", "Captures a frame like RenderDoc", "Slows the GPU to make bugs visible"]
+answer = 2
+explain = "With GL 4.3 or KHR_debug, the driver calls your callback with readable messages."
+
+[[question]]
+track = "gl"
+gate = "E"
+prompt = "Which library is commonly used to load OpenGL function pointers?"
+options = ["GLM", "glad", "stb_image", "Assimp"]
+answer = 2
+explain = "OpenGL functions beyond 1.1 must be loaded at runtime, which glad generates code for."
+
+[[question]]
+track = "gl"
+gate = "D"
+prompt = "Which call draws using indices from the bound element buffer?"
+options = ["glDrawArrays", "glDrawElements", "glBindVertexArray", "glVertexAttribPointer"]
+answer = 2
+explain = "glDrawElements reads indices from the element array buffer bound to the VAO."
+
+[[question]]
+track = "gl"
+gate = "D"
+prompt = "Shadow maps show striped self shadowing on lit surfaces. What is this called and what reduces it?"
+options = ["Shadow acne, reduced with depth bias and slope scaled bias", "Peter panning, reduced with more light", "Aliasing, reduced with mipmaps", "Z fighting, reduced with a bigger near plane"]
+answer = 1
+explain = "Limited depth precision makes surfaces shadow themselves without bias."
+
+[[question]]
+track = "gl"
+gate = "C"
+prompt = "What does glMultiDrawElementsIndirect read from a buffer?"
+options = ["Shader code", "An array of draw commands with counts, offsets and instance data", "Vertex positions only", "Texture handles"]
+answer = 2
+explain = "Each command describes one draw, so one call issues many draws."
+
+[[question]]
+track = "gl"
+gate = "C"
+prompt = "Why use a persistently mapped buffer with fences for streaming data?"
+options = ["To make textures resident", "The CPU writes directly into GPU visible memory without mapping each frame, and fences prevent overwriting data still in use", "To avoid shaders", "To reduce texture memory"]
+answer = 2
+explain = "Persistent mapping removes map overhead, and fences guard regions the GPU is reading."
+
+[[question]]
+track = "gl"
+gate = "B"
+prompt = "In voxel cone tracing, why does the voxel texture have mipmaps?"
+options = ["Wider cones sample coarser mip levels, approximating integration over the cone", "For texture streaming", "To reduce aliasing of the final image only", "Because 3D textures require them"]
+answer = 1
+explain = "Cone footprint grows with distance, so the mip level grows with it."
+
+[[question]]
+track = "gl"
+gate = "B"
+prompt = "What is Zink?"
+options = ["A shader compiler", "An OpenGL implementation in Mesa that runs on top of Vulkan", "A profiler for OpenGL", "A WebGL extension"]
+answer = 2
+explain = "Zink translates OpenGL to Vulkan inside Mesa."
+
+[[question]]
+track = "gl"
+gate = "A"
+prompt = "Which test suite does Mesa use besides the Khronos CTS to test OpenGL drivers?"
+options = ["gfxbench", "piglit", "glmark2 only", "RenderDoc"]
+answer = 2
+explain = "piglit is Mesa's long standing OpenGL test suite."
+
+[[question]]
+track = "gl"
+gate = "A"
+prompt = "What is a good reason to keep an OpenGL ES 3.0 path in a modern engine?"
+options = ["It is faster than Vulkan everywhere", "To reach older or low end devices and browsers through WebGL2 and ANGLE", "It supports ray tracing", "It has better debugging tools"]
+answer = 2
+explain = "Many low end and web targets only offer GL ES level features."
+
+[[question]]
+track = "libs"
+gate = "E"
+prompt = "In raylib, which pair of calls must surround all drawing in a frame?"
+options = ["BeginDrawing and EndDrawing", "InitWindow and CloseWindow", "BeginMode3D and EndMode3D only", "UpdateCamera and DrawFPS"]
+answer = 1
+explain = "Drawing happens between BeginDrawing and EndDrawing every frame."
+
+[[question]]
+track = "libs"
+gate = "E"
+prompt = "What does `SDL_PollEvent` do?"
+options = ["Waits until an event arrives", "Takes the next pending event from the queue if there is one, and returns false otherwise", "Renders the frame", "Creates a window"]
+answer = 2
+explain = "It is non blocking, so you loop over it until the queue is empty each frame."
+
+[[question]]
+track = "libs"
+gate = "D"
+prompt = "In the SDL3 GPU API, how do you upload vertex data to a GPU buffer?"
+options = ["Write to it with SDL_RenderGeometry", "Fill a transfer buffer and record an upload in a copy pass", "Call memcpy on the GPU buffer pointer", "Pass the data to SDL_CreateWindow"]
+answer = 2
+explain = "Uploads go through transfer buffers and copy passes."
+
+[[question]]
+track = "libs"
+gate = "D"
+prompt = "Dear ImGui is called immediate mode because:"
+options = ["It renders directly to the screen without buffers", "Widgets are declared every frame in code, without retained widget objects you manage", "It never uses the GPU", "It only works with immediate mode OpenGL"]
+answer = 2
+explain = "The UI is rebuilt each frame from function calls; ImGui keeps minimal state internally."
+
+[[question]]
+track = "libs"
+gate = "C"
+prompt = "What does Tracy show for your engine?"
+options = ["Only GPU captures", "CPU and GPU zones on a timeline with frames, plots and memory, from instrumentation", "Shader disassembly", "Network traffic"]
+answer = 2
+explain = "Tracy is a frame profiler with instrumented zones."
+
+[[question]]
+track = "libs"
+gate = "C"
+prompt = "Which tool optimizes index order for the post transform vertex cache?"
+options = ["stb_image", "meshoptimizer", "glslang", "cgltf"]
+answer = 2
+explain = "meshoptimizer reorders indices for vertex cache, overdraw and fetch."
+
+[[question]]
+track = "libs"
+gate = "B"
+prompt = "What is Filament?"
+options = ["A font renderer", "Google's physically based real-time rendering engine", "A Vulkan memory allocator", "A Python image library"]
+answer = 2
+explain = "Filament is a PBR engine with good documentation of its material model."
+
+[[question]]
+track = "libs"
+gate = "B"
+prompt = "A library you use is under the LGPL. What usually applies when you ship a game that links it?"
+options = ["Nothing at all", "Users must be able to replace the library, so dynamic linking or providing object files is typical", "The whole game must be released under the LGPL", "You must pay a license fee"]
+answer = 2
+explain = "The LGPL requires relinkability of the LGPL part, not opening your whole program."
+
+[[question]]
+track = "libs"
+gate = "A"
+prompt = "Your C++ framework exposes a C API. Why?"
+options = ["C is faster than C++", "A C ABI is stable across compilers and easy to bind from other languages", "C supports templates better", "GPUs only run C"]
+answer = 2
+explain = "C function signatures have a stable ABI and every language can call them."
+
+[[question]]
+track = "libs"
+gate = "A"
+prompt = "What makes a benchmark between rendering libraries fair?"
+options = ["Running each with its default settings", "The same scene, resolution, hardware, measurement method and warm up, with variance reported", "Measuring only the best frame", "Measuring only CPU time"]
+answer = 2
+explain = "Without equal conditions and statistics the comparison means little."
+
+[[question]]
+track = "vector"
+gate = "E"
+prompt = "What is a quadratic Bezier curve at t = 0.5 with points P0 = (0, 0), P1 = (2, 2), P2 = (4, 0)?"
+options = ["(2, 2)", "(2, 1)", "(2, 0)", "(1, 1)"]
+answer = 2
+explain = "(1-t)^2 P0 + 2t(1-t) P1 + t^2 P2 gives (0,0)/4 + (2,2)/2 + (4,0)/4 = (2, 1)."
+
+[[question]]
+track = "vector"
+gate = "E"
+prompt = "Which canvas fill rule makes a star drawn with one self intersecting path have a hole in its middle?"
+options = ["nonzero", "evenodd", "miter", "round"]
+answer = 2
+explain = "With evenodd, the center region is crossed twice and is left empty."
+
+[[question]]
+track = "vector"
+gate = "D"
+prompt = "What does De Casteljau's algorithm do?"
+options = ["Evaluates and splits a Bezier curve by repeated linear interpolation of control points", "Converts a path to SVG", "Rasterizes text", "Computes the convex hull of a curve"]
+answer = 1
+explain = "Repeated lerps of control points give the curve point and the two halves."
+
+[[question]]
+track = "vector"
+gate = "D"
+prompt = "Why do glyph atlases add padding between glyphs?"
+options = ["To make text bold", "So bilinear filtering does not bleed neighboring glyphs into each other", "To store kerning", "Because GPUs require it"]
+answer = 2
+explain = "Filtering samples texels around the glyph edge."
+
+[[question]]
+track = "vector"
+gate = "C"
+prompt = "What is the main advantage of multi channel SDF text over single channel SDF?"
+options = ["Sharp corners stay sharp when magnified", "Smaller atlases at all sizes", "Support for colored emoji", "No need for a shader"]
+answer = 1
+explain = "Combining channels by median preserves corners that a single distance rounds off."
+
+[[question]]
+track = "vector"
+gate = "C"
+prompt = "What does HarfBuzz do?"
+options = ["Rasterizes glyphs", "Shapes text: turns Unicode text and a font into positioned glyphs", "Loads TrueType files into textures", "Breaks text into lines"]
+answer = 2
+explain = "Shaping handles ligatures, kerning and complex scripts."
+
+[[question]]
+track = "vector"
+gate = "B"
+prompt = "Modern GPU vector renderers often compute coverage in compute shaders per tile. What do they do before fine rasterization?"
+options = ["Triangulate all paths on the CPU", "Flatten and bin path segments into tiles so each tile only processes segments that touch it", "Render each path into its own texture", "Use the stencil buffer for every path"]
+answer = 2
+explain = "Binning bounds the work per tile."
+
+[[question]]
+track = "vector"
+gate = "B"
+prompt = "Variable fonts store what?"
+options = ["One bitmap per size", "A design space with axes such as weight and width, with deltas to interpolate outlines", "Several separate font files", "Only hinting instructions"]
+answer = 2
+explain = "Variable fonts interpolate outlines along named axes."
+
+[[question]]
+track = "vector"
+gate = "A"
+prompt = "Why are path boolean operations on Bezier curves hard to make robust?"
+options = ["Curve intersections are computed approximately, and near tangent or coincident curves create inconsistent topology", "Bezier curves cannot be intersected", "Booleans require triangulation first", "Paths have no winding direction"]
+answer = 1
+explain = "Floating point intersection errors break the topology without careful handling."
+
+[[question]]
+track = "vector"
+gate = "A"
+prompt = "Which step of a text engine decides where a paragraph wraps?"
+options = ["Shaping", "Line breaking, using Unicode break opportunities and measured widths", "Rasterization", "Font fallback"]
+answer = 2
+explain = "Line breaking picks break points that fit the width."
+
+[[question]]
+track = "vk"
+gate = "D"
+prompt = "What do Vulkan validation layers do?"
+options = ["Check API usage at runtime and report errors, with no effect on correct behavior", "Make the driver faster", "Compile shaders", "Replace the driver"]
+answer = 1
+explain = "Layers intercept calls to validate them during development."
+
+[[question]]
+track = "vk"
+gate = "D"
+prompt = "What does a Vulkan physical device represent?"
+options = ["A logical connection to a queue", "A GPU or other implementation available on the system, with its properties and queue families", "A window surface", "A command buffer pool"]
+answer = 2
+explain = "You query physical devices and create a logical device from one."
+
+[[question]]
+track = "vk"
+gate = "C"
+prompt = "What is the purpose of the semaphore signaled by vkAcquireNextImageKHR?"
+options = ["To tell the CPU the frame is done", "To make the GPU wait until the swapchain image is actually available before rendering into it", "To signal that presentation finished on screen", "To protect descriptor sets"]
+answer = 2
+explain = "The acquire semaphore is waited on by the submission that renders to the image."
+
+[[question]]
+track = "vk"
+gate = "C"
+prompt = "An image is written as a color attachment and then sampled in the next pass. What is needed between them?"
+options = ["Nothing, Vulkan handles it", "A barrier from color attachment output with write access to fragment shader with read access, with a layout transition to shader read", "A fence wait on the CPU", "A new command pool"]
+answer = 2
+explain = "Vulkan requires explicit execution and memory dependencies and layout transitions."
+
+[[question]]
+track = "vk"
+gate = "B"
+prompt = "What does a render graph usually do automatically?"
+options = ["Writes shaders", "Orders passes, inserts barriers and transitions, and aliases transient resources from declared inputs and outputs", "Loads assets from disk", "Chooses the GPU"]
+answer = 2
+explain = "Declared dependencies let the graph derive synchronization and memory reuse."
+
+[[question]]
+track = "vk"
+gate = "B"
+prompt = "In Vulkan ray tracing, what does the top level acceleration structure contain?"
+options = ["Instances that reference bottom level structures with transforms", "Triangles directly", "Shader binding table records", "Textures"]
+answer = 1
+explain = "The TLAS is built over instances, each pointing to a BLAS."
+
+[[question]]
+track = "vk"
+gate = "A"
+prompt = "What does VK_EXT_device_generated_commands allow?"
+options = ["Shaders that write SPIR-V", "The GPU to generate command sequences, including state changes, into a buffer that is then executed", "Recording commands from multiple threads", "Faster pipeline compilation"]
+answer = 2
+explain = "It extends indirect drawing to GPU written command streams."
+
+[[question]]
+track = "vk"
+gate = "A"
+prompt = "Why do production renderers keep a per vendor driver workaround list?"
+options = ["To disable validation", "Real drivers have bugs and performance traps on specific versions, which need targeted fixes", "Vendors require it", "To support older APIs"]
+answer = 2
+explain = "Workarounds keyed by vendor and driver version keep the renderer stable in the field."
+
+[[question]]
+track = "dx"
+gate = "C"
+prompt = "In Direct3D 12, what does a root signature describe?"
+options = ["Which resources a pipeline expects and how they are bound, as constants, descriptors or descriptor tables", "The swapchain format", "The GPU memory budget", "The order of command lists"]
+answer = 1
+explain = "The root signature is the binding layout for shaders."
+
+[[question]]
+track = "dx"
+gate = "C"
+prompt = "What does a fence do in Direct3D 12?"
+options = ["Blocks the GPU from reading memory", "Lets the CPU or another queue wait until the GPU has reached a signaled value", "Clears render targets", "Transitions resources"]
+answer = 2
+explain = "Fences synchronize CPU and GPU, and queues with each other."
+
+[[question]]
+track = "dx"
+gate = "B"
+prompt = "In DXR, what is the shader table?"
+options = ["A list of compiled pipelines", "Records that associate hit groups, miss and ray generation shaders with their local data, indexed during tracing", "A table of textures", "The acceleration structure"]
+answer = 2
+explain = "TraceRay indexes into shader table records to choose shaders per geometry and ray type."
+
+[[question]]
+track = "dx"
+gate = "B"
+prompt = "What do Metal tile shaders let you do on Apple GPUs?"
+options = ["Run compute on the CPU", "Run compute style work on the on chip tile memory during a render pass, for example deferred lighting without writing a G-buffer to memory", "Generate mipmaps", "Decode video"]
+answer = 2
+explain = "Imageblocks and tile functions keep intermediate data on chip."
+
+[[question]]
+track = "dx"
+gate = "A"
+prompt = "What problem do D3D12 work graphs solve?"
+options = ["Letting GPU work dynamically launch further work of different kinds without CPU round trips or fixed indirect buffers", "Faster shader compilation", "Multi GPU rendering", "Texture streaming"]
+answer = 1
+explain = "Nodes produce records that launch other nodes on the GPU."
+
+[[question]]
+track = "dx"
+gate = "A"
+prompt = "Why can an Apple silicon renderer avoid many staging copies?"
+options = ["Metal does not support buffers", "CPU and GPU share unified memory, so shared storage buffers are visible to both", "Apple GPUs have no caches", "Metal compresses all textures"]
+answer = 2
+explain = "Unified memory removes the upload step for many resources."
+
+[[question]]
+track = "realtime"
+gate = "E"
+prompt = "How many milliseconds does one frame have at 60 frames per second?"
+options = ["6.0", "10.0", "About 16.7", "60.0"]
+answer = 3
+explain = "1000 ms / 60 = 16.67 ms."
+
+[[question]]
+track = "realtime"
+gate = "E"
+prompt = "With Lambert's law, a surface faces a light at 60 degrees from its normal. What fraction of the head on brightness does it get?"
+options = ["0.87", "0.5", "0.0", "0.6"]
+answer = 2
+explain = "Brightness is proportional to cos(60 degrees) = 0.5."
+
+[[question]]
+track = "realtime"
+gate = "D"
+prompt = "What does deferred shading store in a G-buffer?"
+options = ["The final image", "Surface attributes such as albedo, normal, roughness and depth, so lighting runs later per pixel", "Shadow maps for each light", "The vertex buffers"]
+answer = 2
+explain = "Lighting is decoupled from geometry by reading the G-buffer."
+
+[[question]]
+track = "realtime"
+gate = "D"
+prompt = "Bloom is computed from what?"
+options = ["The depth buffer", "The bright parts of an HDR image, blurred and added back", "The shadow map", "The normal buffer"]
+answer = 2
+explain = "Bloom spreads energy from bright pixels around them."
+
+[[question]]
+track = "realtime"
+gate = "C"
+prompt = "Temporal antialiasing ghosts behind moving objects. What usual technique limits it?"
+options = ["Higher MSAA", "Clamping or clipping the history color to the neighborhood of the current pixel", "Disabling motion vectors", "Lower resolution"]
+answer = 2
+explain = "Neighborhood clamping rejects history colors that cannot belong to the current pixel."
+
+[[question]]
+track = "realtime"
+gate = "C"
+prompt = "In clustered shading, what are the clusters?"
+options = ["Groups of meshes with the same material", "Cells of the view frustum, split in x, y and depth, each with a list of lights that affect it", "Shadow map cascades", "Groups of threads in a compute shader"]
+answer = 2
+explain = "Each pixel looks up the light list of its 3D cluster."
+
+[[question]]
+track = "realtime"
+gate = "B"
+prompt = "In DDGI, what does each probe store besides irradiance?"
+options = ["Visibility data, such as mean distance and squared distance, to avoid light leaking through walls", "A full cubemap of radiance at high resolution", "A shadow map", "Material ids"]
+answer = 1
+explain = "Distance moments let shading weight probes by a Chebyshev visibility test."
+
+[[question]]
+track = "realtime"
+gate = "B"
+prompt = "What do linearly transformed cosines make possible?"
+options = ["Fast shadow maps", "Analytic shading of polygonal area lights with GGX like BRDFs", "Temporal upscaling", "Cheap subsurface scattering"]
+answer = 2
+explain = "LTC transform a clamped cosine into a BRDF shaped lobe that can be integrated over polygons."
+
+[[question]]
+track = "realtime"
+gate = "A"
+prompt = "ReSTIR reduces noise in direct lighting mainly by:"
+options = ["Tracing more rays per pixel", "Resampling light candidates with reservoirs and reusing them across neighboring pixels and frames", "Using a lower resolution", "Baking lights into lightmaps"]
+answer = 2
+explain = "Spatiotemporal reuse of resampled candidates gives many effective samples per pixel."
+
+[[question]]
+track = "realtime"
+gate = "A"
+prompt = "SVGF guides its spatial filter with what?"
+options = ["Only the noisy color", "Depth, normals and a temporally estimated variance of luminance", "Motion vectors only", "Albedo only"]
+answer = 2
+explain = "Edge stopping functions use geometry buffers and variance to adapt the blur."
+
+[[question]]
+track = "path"
+gate = "E"
+prompt = "A ray is r(t) = O + t D with O = (0, 0, 0) and D = (0, 0, -1). Where is it at t = 5?"
+options = ["(0, 0, 5)", "(0, 0, -5)", "(5, 5, 5)", "(0, -5, 0)"]
+answer = 2
+explain = "O + 5 D = (0, 0, -5)."
+
+[[question]]
+track = "path"
+gate = "E"
+prompt = "How many real intersections does a ray have with a sphere when the discriminant of the quadratic is negative?"
+options = ["None", "One", "Two", "Infinitely many"]
+answer = 1
+explain = "A negative discriminant means no real roots, so the ray misses."
+
+[[question]]
+track = "path"
+gate = "D"
+prompt = "Glass reflects more strongly at grazing angles. Which approximation is used in simple ray tracers?"
+options = ["Lambert", "Schlick's approximation of Fresnel reflectance", "Blinn Phong", "Beer's law"]
+answer = 2
+explain = "Schlick approximates Fresnel as R0 + (1 - R0)(1 - cos theta)^5."
+
+[[question]]
+track = "path"
+gate = "D"
+prompt = "Why does a BVH speed up ray tracing?"
+options = ["It sorts triangles by color", "Rays skip whole groups of triangles whose bounding boxes they miss, making cost roughly logarithmic", "It removes back faces", "It reduces the number of pixels"]
+answer = 2
+explain = "Hierarchical bounding boxes prune most intersection tests."
+
+[[question]]
+track = "path"
+gate = "C"
+prompt = "What does Russian roulette do in a path tracer?"
+options = ["Picks a random light", "Ends paths randomly and scales the survivors so the estimate stays unbiased", "Shuffles pixels to reduce noise", "Chooses BSDF lobes"]
+answer = 2
+explain = "Terminating with probability q and dividing survivors by 1 - q keeps the expectation."
+
+[[question]]
+track = "path"
+gate = "C"
+prompt = "What does multiple importance sampling combine?"
+options = ["Several sampling strategies, such as BSDF and light sampling, weighted so each dominates where it works best", "Several images rendered with different seeds", "Several BVHs", "Several pixels into one"]
+answer = 1
+explain = "MIS weights like the balance heuristic combine estimators with low variance."
+
+[[question]]
+track = "path"
+gate = "B"
+prompt = "Bidirectional path tracing connects:"
+options = ["Two camera paths", "Subpaths traced from the camera and from the lights, joined at their vertices", "Rays to every light in the scene", "Photons to a grid"]
+answer = 2
+explain = "All connection strategies are weighted with MIS."
+
+[[question]]
+track = "path"
+gate = "B"
+prompt = "Delta tracking samples free flight distances in a heterogeneous volume by:"
+options = ["Ray marching with a fixed step", "Sampling with a majorant density and accepting a collision with probability density over majorant", "Using the average density", "Using photon maps"]
+answer = 2
+explain = "Null collisions make the medium homogeneous at the majorant."
+
+[[question]]
+track = "path"
+gate = "A"
+prompt = "Primary sample space Metropolis light transport mutates what?"
+options = ["The vector of random numbers used to generate a path", "The scene geometry", "The pixel coordinates only", "The light positions"]
+answer = 1
+explain = "Mutating uniform samples works with any path sampler."
+
+[[question]]
+track = "path"
+gate = "A"
+prompt = "Manifold next event estimation helps with what kind of paths?"
+options = ["Diffuse indirect light", "Caustics through specular surfaces, by solving for valid specular chains to a light", "Motion blur", "Depth of field"]
+answer = 2
+explain = "It finds specular connections that ordinary light sampling cannot."
+
+[[question]]
+track = "gpu"
+gate = "E"
+prompt = "Why is a GPU good at shading pixels?"
+options = ["Each core is faster than a CPU core", "It runs thousands of simple threads in parallel, and each pixel can be shaded independently", "It has more memory than a CPU", "It does not use floating point"]
+answer = 2
+explain = "Pixel work is data parallel, which matches GPU design."
+
+[[question]]
+track = "gpu"
+gate = "E"
+prompt = "A GPU has 500 GB/s of memory bandwidth. Roughly how many bytes can it read per pixel per frame at 4K and 60 Hz?"
+options = ["About 5", "About 50", "About 1000", "About 100000"]
+answer = 3
+explain = "500e9 / (3840*2160*60) is about 1000 bytes."
+
+[[question]]
+track = "gpu"
+gate = "D"
+prompt = "How many threads are in an NVIDIA warp?"
+options = ["16", "32", "64", "128"]
+answer = 2
+explain = "NVIDIA warps have 32 threads; AMD wavefronts have 32 or 64."
+
+[[question]]
+track = "gpu"
+gate = "D"
+prompt = "You dispatch a compute shader with workgroups of 8x8 over a 1920x1080 image. How many groups in y?"
+options = ["134", "135", "1080", "8"]
+answer = 2
+explain = "ceil(1080 / 8) = 135."
+
+[[question]]
+track = "gpu"
+gate = "C"
+prompt = "Global memory accesses are coalesced when:"
+options = ["Threads of a warp access consecutive addresses, so the hardware serves them with few transactions", "Each thread accesses a random address", "Threads use atomics", "Accesses go through texture units only"]
+answer = 1
+explain = "Contiguous access patterns combine into wide memory transactions."
+
+[[question]]
+track = "gpu"
+gate = "C"
+prompt = "What is an exclusive prefix sum of [3, 1, 4, 1]?"
+options = ["[3, 4, 8, 9]", "[0, 3, 4, 8]", "[9, 6, 5, 1]", "[0, 1, 4, 1]"]
+answer = 2
+explain = "Each output is the sum of all previous inputs."
+
+[[question]]
+track = "gpu"
+gate = "B"
+prompt = "An LBVH is built quickly on the GPU by:"
+options = ["Sorting primitives by Morton codes of their centroids and building the hierarchy from the sorted order", "Using the surface area heuristic at every node", "Inserting primitives one by one", "Building on the CPU and copying"]
+answer = 1
+explain = "Morton order gives spatial locality that defines the tree in parallel."
+
+[[question]]
+track = "gpu"
+gate = "B"
+prompt = "What do tensor cores accelerate?"
+options = ["Texture filtering", "Small matrix multiply accumulate operations, usually in reduced precision", "Ray box intersection", "Rasterization"]
+answer = 2
+explain = "They compute tiles of matrix products per instruction."
+
+[[question]]
+track = "gpu"
+gate = "A"
+prompt = "Decoupled look back in a single pass scan does what?"
+options = ["Sorts keys", "Lets each block compute its prefix from the published aggregates of earlier blocks without a second pass", "Reduces register usage", "Avoids atomics entirely"]
+answer = 2
+explain = "Blocks look back at predecessors' partial results to finish in one pass."
+
+[[question]]
+track = "gpu"
+gate = "A"
+prompt = "A kernel sits below the memory bandwidth roof and far below the compute roof on a roofline chart. What is the likely limiter?"
+options = ["It is compute bound", "Latency or poor memory access patterns, not peak bandwidth or compute", "It is perfectly optimized", "The GPU is overclocked"]
+answer = 2
+explain = "Below both roofs means neither resource is saturated."
+
+[[question]]
+track = "geo"
+gate = "E"
+prompt = "A cube has 8 vertices and 12 edges. How many faces does Euler's formula V - E + F = 2 give?"
+options = ["4", "6", "8", "12"]
+answer = 2
+explain = "8 - 12 + F = 2 gives F = 6."
+
+[[question]]
+track = "geo"
+gate = "E"
+prompt = "In an OBJ file, what does a line starting with `f` describe?"
+options = ["A file name", "A face, by indices of vertices, texture coordinates and normals", "A float constant", "A material"]
+answer = 2
+explain = "f lines list vertex index triplets for a polygon."
+
+[[question]]
+track = "geo"
+gate = "D"
+prompt = "Why are vertices duplicated at hard edges and uv seams in a GPU mesh?"
+options = ["A GPU vertex has one normal and one uv, so different values on each side need separate vertices", "To make the mesh watertight", "To speed up culling", "Because index buffers cannot repeat"]
+answer = 1
+explain = "Attribute discontinuities need distinct vertices."
+
+[[question]]
+track = "geo"
+gate = "D"
+prompt = "What does a quadtree subdivide?"
+options = ["3D space into eight cells", "2D space into four quadrants recursively", "A mesh into triangles", "A texture into mipmaps"]
+answer = 2
+explain = "Each node splits into four children; an octree splits into eight."
+
+[[question]]
+track = "geo"
+gate = "C"
+prompt = "In a half edge structure, what does `twin` point to?"
+options = ["The next edge around the face", "The half edge on the other side of the same edge, going the opposite way", "The vertex at the edge's start", "The face of the edge"]
+answer = 2
+explain = "Twins pair opposite half edges of one edge."
+
+[[question]]
+track = "geo"
+gate = "C"
+prompt = "Quadric error metrics simplification collapses which edge next?"
+options = ["The longest edge", "The edge whose collapse adds the least quadric error", "A random edge", "The edge with the smallest angle"]
+answer = 2
+explain = "Edges are prioritized by the error of their optimal collapsed vertex."
+
+[[question]]
+track = "geo"
+gate = "B"
+prompt = "When building a cluster LOD hierarchy, why are group boundaries locked during simplification?"
+options = ["So neighboring clusters at different levels still share edges and no cracks appear", "To keep uvs intact", "To speed up simplification", "To reduce memory"]
+answer = 1
+explain = "Locked boundaries keep the mesh watertight across LOD selections."
+
+[[question]]
+track = "geo"
+gate = "B"
+prompt = "Screened Poisson reconstruction needs which input?"
+options = ["A triangle mesh", "Points with oriented normals", "A voxel grid of densities", "A set of images"]
+answer = 2
+explain = "It solves for an indicator function whose gradient matches the normals."
+
+[[question]]
+track = "geo"
+gate = "A"
+prompt = "What do intrinsic triangulations change compared with the original mesh?"
+options = ["The connectivity and edge lengths on the same surface, without moving it, to get better triangles for computation", "The vertex positions in 3D", "The number of surface points", "The topology of the surface"]
+answer = 1
+explain = "Intrinsic edges are geodesics on the original surface."
+
+[[question]]
+track = "geo"
+gate = "A"
+prompt = "A boundary representation CAD kernel stores what?"
+options = ["Only triangle meshes", "Faces bounded by edges and vertices, with exact surface geometry such as planes, cylinders and NURBS", "Voxel grids", "Point clouds"]
+answer = 2
+explain = "B-reps describe solids by their bounding surfaces and topology."
+
+[[question]]
+track = "anim"
+gate = "E"
+prompt = "An ease in curve does what at the start of an animation?"
+options = ["Starts slowly and speeds up", "Starts fast and slows down", "Moves at constant speed", "Bounces"]
+answer = 1
+explain = "Ease in means acceleration from rest."
+
+[[question]]
+track = "anim"
+gate = "E"
+prompt = "Keyframes at t = 0 with x = 10 and at t = 2 with x = 20 are linearly interpolated. What is x at t = 0.5?"
+options = ["15", "12.5", "10.5", "11"]
+answer = 2
+explain = "10 + (0.5 / 2) * 10 = 12.5."
+
+[[question]]
+track = "anim"
+gate = "D"
+prompt = "Linear blend skinning computes a vertex position as:"
+options = ["The bind pose position only", "The weighted sum of the vertex transformed by each influencing joint's matrix times its inverse bind matrix", "The average of joint positions", "The position of the nearest joint"]
+answer = 2
+explain = "Each joint's skinning matrix is applied and results are blended by weights."
+
+[[question]]
+track = "anim"
+gate = "D"
+prompt = "Why use slerp instead of lerping Euler angles for rotation keyframes?"
+options = ["It is faster", "It interpolates along the shortest rotation at constant angular speed and avoids gimbal problems", "It works without normalization", "It supports scale"]
+answer = 2
+explain = "Spherical interpolation of quaternions gives smooth rotation."
+
+[[question]]
+track = "anim"
+gate = "C"
+prompt = "What artifact of linear blend skinning does dual quaternion skinning fix?"
+options = ["The candy wrapper collapse when a joint twists", "Foot sliding", "Popping between LODs", "Jitter at low frame rates"]
+answer = 1
+explain = "Blending rigid transforms as dual quaternions preserves volume under twist."
+
+[[question]]
+track = "anim"
+gate = "C"
+prompt = "What does a two bone IK solver compute for a leg?"
+options = ["The foot position from the hip angle", "The hip and knee rotations that place the foot at a target, with a pole vector for the knee direction", "The animation clip to play", "The weights of skinning"]
+answer = 2
+explain = "It solves a triangle analytically from bone lengths and the target distance."
+
+[[question]]
+track = "anim"
+gate = "B"
+prompt = "Motion matching chooses the next pose by:"
+options = ["Searching an animation database for the frame whose features best match the current pose and desired trajectory", "Playing a fixed state machine", "Solving IK for every bone", "Interpolating two random clips"]
+answer = 1
+explain = "Feature vectors of pose and future trajectory are compared to the database."
+
+[[question]]
+track = "anim"
+gate = "B"
+prompt = "Inertialization replaces cross fades by:"
+options = ["Blending two clips for longer", "Switching to the new clip immediately and decaying the offset from the old pose over time", "Using physics", "Freezing the old pose"]
+answer = 2
+explain = "Only the target animation is evaluated, with a decaying offset."
+
+[[question]]
+track = "anim"
+gate = "A"
+prompt = "In physics based character animation trained by imitation, what is the policy trained to do?"
+options = ["Generate keyframes", "Output joint targets or torques so the simulated character follows reference motion while staying balanced", "Compress animation clips", "Retarget between skeletons"]
+answer = 2
+explain = "The policy acts on a simulated character to reproduce motion."
+
+[[question]]
+track = "anim"
+gate = "A"
+prompt = "Why does a production animation runtime evaluate graphs on jobs?"
+options = ["Thousands of characters need evaluation within the frame, and each one can be updated in parallel", "Because GPUs cannot skin", "To avoid memory allocation", "To support morph targets"]
+answer = 1
+explain = "Character updates are independent and parallelize well."
+
+[[question]]
+track = "sim"
+gate = "E"
+prompt = "A ball has velocity 10 m/s up and gravity 10 m/s^2 down. With explicit Euler and dt = 0.5 s, what is the velocity after one step?"
+options = ["10 m/s", "5 m/s", "0 m/s", "15 m/s"]
+answer = 2
+explain = "v = 10 - 10 * 0.5 = 5."
+
+[[question]]
+track = "sim"
+gate = "E"
+prompt = "Two circles of radius 1 have centers 1.5 apart. How deep is their overlap?"
+options = ["1.5", "0.5", "0", "2"]
+answer = 2
+explain = "Sum of radii 2 minus distance 1.5 is 0.5."
+
+[[question]]
+track = "sim"
+gate = "D"
+prompt = "Why is semi implicit Euler preferred over explicit Euler for springs?"
+options = ["It updates velocity first and uses the new velocity for position, which keeps energy bounded for oscillators", "It is higher order", "It needs no time step", "It is exact"]
+answer = 1
+explain = "Symplectic Euler stays stable for harmonic motion where explicit Euler gains energy."
+
+[[question]]
+track = "sim"
+gate = "D"
+prompt = "Why run physics at a fixed time step with an accumulator?"
+options = ["To use less CPU", "So results do not depend on frame rate, which keeps the simulation stable and reproducible", "To increase accuracy automatically", "Because GPUs require it"]
+answer = 2
+explain = "Variable steps change behavior; fixed steps make it consistent."
+
+[[question]]
+track = "sim"
+gate = "C"
+prompt = "GJK works on which shapes?"
+options = ["Any mesh", "Convex shapes, through their support functions", "Only spheres and boxes", "Heightfields only"]
+answer = 2
+explain = "GJK uses support mappings, which convex shapes provide."
+
+[[question]]
+track = "sim"
+gate = "C"
+prompt = "In stable fluids, what does the pressure projection step enforce?"
+options = ["Constant density of particles", "A divergence free velocity field", "Zero viscosity", "Energy conservation"]
+answer = 2
+explain = "Solving a Poisson equation for pressure removes divergence."
+
+[[question]]
+track = "sim"
+gate = "B"
+prompt = "FLIP transfers to particles what?"
+options = ["Absolute grid velocities", "The change in grid velocity during the step, added to each particle's own velocity", "Pressure values", "Densities only"]
+answer = 2
+explain = "Transferring the delta reduces numerical dissipation compared with PIC."
+
+[[question]]
+track = "sim"
+gate = "B"
+prompt = "XPBD improves PBD by:"
+options = ["Making constraint stiffness independent of iteration count and time step through compliance", "Using implicit Euler", "Removing constraints", "Using the GPU"]
+answer = 1
+explain = "Compliance and a Lagrange multiplier per constraint give physical stiffness."
+
+[[question]]
+track = "sim"
+gate = "A"
+prompt = "What does incremental potential contact guarantee?"
+options = ["Real-time performance", "Intersection free and inversion free trajectories through barrier energies and continuous collision checks", "Exact energy conservation", "No friction"]
+answer = 2
+explain = "Barriers grow without bound as distances approach zero."
+
+[[question]]
+track = "sim"
+gate = "A"
+prompt = "Why use sparse grids in a production fluid solver?"
+options = ["Fluid occupies a small part of the domain, so storing only active blocks saves memory and time", "Sparse grids are more accurate", "Dense grids cannot be advected", "Sparse grids remove the pressure solve"]
+answer = 1
+explain = "Only blocks near fluid are allocated and processed."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "Why give a procedural generator a seed?"
+options = ["To make it faster", "So the same seed always produces the same result, which you can share and debug", "To make every run different", "Because random numbers require it"]
+answer = 2
+explain = "A seeded generator is deterministic."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "In Blender, which modifier smooths a low poly model by adding geometry?"
+options = ["Bevel", "Array", "Subdivision Surface", "Mirror"]
+answer = 3
+explain = "The subdivision surface modifier refines and smooths the mesh."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "fBm noise is built by:"
+options = ["Summing octaves of noise at increasing frequency and decreasing amplitude", "Blurring white noise", "Multiplying two noise functions", "Using one octave at high frequency"]
+answer = 1
+explain = "Lacunarity scales frequency and gain scales amplitude per octave."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "Poisson disk sampling guarantees what?"
+options = ["Points on a regular grid", "No two points closer than a minimum distance, while still looking random", "An exact number of points", "Points only on edges"]
+answer = 2
+explain = "It avoids clumps that plain random placement creates."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "Hydraulic erosion simulations move what?"
+options = ["Vertices toward the camera", "Sediment carried by water flowing downhill, eroding and depositing terrain", "Noise octaves", "Texture coordinates"]
+answer = 2
+explain = "Water picks up and drops sediment depending on speed and capacity."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "Wave function collapse picks which cell to collapse next?"
+options = ["A random cell", "The cell with the lowest entropy, the fewest remaining options", "The cell in the top left", "The cell with the most options"]
+answer = 2
+explain = "Lowest entropy first reduces contradictions."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "Stochastic texture tiling hides repetition by:"
+options = ["Blending randomly offset texture patches per tile while preserving the texture's histogram", "Increasing texture resolution", "Rotating the whole texture", "Using mipmaps"]
+answer = 1
+explain = "Random patches with histogram preserving blending avoid visible repeats."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "A Houdini digital asset used through Houdini Engine lets you:"
+options = ["Run Houdini without a license", "Use a procedural Houdini network as a tool inside another application such as Unreal or Unity", "Convert VEX to HLSL", "Bake lightmaps"]
+answer = 2
+explain = "Houdini Engine cooks the asset inside the host application."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "A procedural world pipeline must rebuild only areas affected by a designer's edit. What makes this possible?"
+options = ["Using a new seed each time", "Dependency tracking between generation stages and deterministic generation per region", "Generating everything on the GPU", "Saving every generated object by hand"]
+answer = 2
+explain = "Deterministic, dependency tracked stages allow incremental rebuilds."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "A 64 kilobyte demo fits rich visuals in tiny size mainly by:"
+options = ["Compressing video", "Generating geometry, textures and music procedurally at runtime from compact code", "Streaming assets from the internet", "Using low resolution images"]
+answer = 2
+explain = "Size coding relies on procedural synthesis."
+
+[[question]]
+track = "color"
+gate = "E"
+prompt = "What is the hex code of pure yellow in sRGB?"
+options = ["#00FFFF", "#FFFF00", "#FF00FF", "#FFA500"]
+answer = 2
+explain = "Yellow is full red and full green."
+
+[[question]]
+track = "color"
+gate = "E"
+prompt = "A 1920x1080 RGBA image with 8 bits per channel is how large uncompressed?"
+options = ["About 2 MB", "About 8 MB", "About 24 MB", "About 1 MB"]
+answer = 2
+explain = "1920*1080*4 bytes is 8,294,400 bytes."
+
+[[question]]
+track = "color"
+gate = "D"
+prompt = "Why is averaging two sRGB encoded colors wrong for blending light?"
+options = ["sRGB has no blue channel", "sRGB values are nonlinear, so the average is not the average of the light", "sRGB values are integers", "It is correct"]
+answer = 2
+explain = "Light adds linearly, so convert to linear before averaging."
+
+[[question]]
+track = "color"
+gate = "D"
+prompt = "What does premultiplied alpha fix when filtering textures?"
+options = ["Dark or colored fringes where transparent texels with arbitrary color get blended into edges", "Gamma errors", "Banding", "Mipmap seams"]
+answer = 1
+explain = "Premultiplying makes fully transparent texels contribute nothing."
+
+[[question]]
+track = "color"
+gate = "C"
+prompt = "Which transfer function do HDR10 signals use?"
+options = ["sRGB", "Gamma 2.2", "PQ, SMPTE ST 2084", "Linear"]
+answer = 3
+explain = "HDR10 encodes absolute luminance with the perceptual quantizer."
+
+[[question]]
+track = "color"
+gate = "C"
+prompt = "Which texture format suits a two channel tangent space normal map?"
+options = ["BC1", "BC5", "BC4", "BC3"]
+answer = 2
+explain = "BC5 stores two independent channels with good precision."
+
+[[question]]
+track = "color"
+gate = "B"
+prompt = "In OpenColorIO, what is a display view transform?"
+options = ["The transform from the scene linear working space to a specific display and viewing condition", "A texture compression setting", "A camera lens model", "An image file format"]
+answer = 1
+explain = "OCIO maps scene referred data to output referred display values."
+
+[[question]]
+track = "color"
+gate = "B"
+prompt = "What does a camera color matrix in a raw pipeline do?"
+options = ["Demosaics the image", "Converts camera sensor RGB to a standard color space such as XYZ or linear sRGB", "Applies noise reduction", "Encodes the image as JPEG"]
+answer = 2
+explain = "Sensor primaries differ from standard primaries and need a matrix."
+
+[[question]]
+track = "color"
+gate = "A"
+prompt = "Why should a game's HDR mode let players set a paper white level for the UI?"
+options = ["Displays and rooms differ, and UI brightness should be comfortable independent of scene highlights", "To save power", "Because HDR has no tone mapping", "Because UI is rendered in SDR only"]
+answer = 1
+explain = "UI is placed at a chosen nits level within the HDR range."
+
+[[question]]
+track = "color"
+gate = "A"
+prompt = "A BC7 encoder's quality depends mostly on:"
+options = ["The file name", "How well it searches partitions, modes and endpoints per 4x4 block", "The image resolution only", "The mipmap count"]
+answer = 2
+explain = "Exhaustive or smart search over modes and endpoints decides quality."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "Why use a fixed update step and variable rendering in a game loop?"
+options = ["To render faster", "Game logic stays consistent at any frame rate while rendering runs as fast as possible", "To save memory", "Because physics engines require variable steps"]
+answer = 2
+explain = "Fixed updates decouple simulation from display rate."
+
+[[question]]
+track = "engine"
+gate = "E"
+prompt = "Mapping keys to named actions such as jump instead of reading keys directly allows what?"
+options = ["Faster input", "Rebinding controls and supporting several input devices without changing game code", "Mouse smoothing", "Fewer draw calls"]
+answer = 2
+explain = "Actions are an indirection between devices and gameplay."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "What is a generation counter in a resource handle for?"
+options = ["Counting frames", "Detecting handles that refer to a slot that has since been freed and reused", "Sorting resources", "Compressing data"]
+answer = 2
+explain = "A stale handle's generation does not match the slot's current generation."
+
+[[question]]
+track = "engine"
+gate = "D"
+prompt = "A scene graph node is moved. Which world transforms need recomputing?"
+options = ["All nodes in the scene", "The node and all its descendants", "Only the node", "Only the root"]
+answer = 2
+explain = "World transforms depend on the parent chain."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "In an archetype ECS, where are entities with the same component set stored?"
+options = ["Together in one archetype table, with each component in its own array", "In a hash map from entity to component", "In separate files", "In a linked list"]
+answer = 1
+explain = "Archetypes keep components contiguous for fast iteration."
+
+[[question]]
+track = "engine"
+gate = "C"
+prompt = "A render queue sorts draws with a 64 bit key. What usually goes in the most significant bits?"
+options = ["Depth", "The pass or layer, then pipeline and material, so state changes are minimized", "The entity id", "The frame number"]
+answer = 2
+explain = "The key order sets the priority of grouping."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "Why split simulation and rendering threads with an extract step?"
+options = ["To use the GPU less", "So the next frame can simulate while the previous one renders, without sharing mutable state", "To avoid shaders", "To reduce memory"]
+answer = 2
+explain = "Extract copies render data so both threads work in parallel safely."
+
+[[question]]
+track = "engine"
+gate = "B"
+prompt = "Nested prefabs with overrides must store what per instance?"
+options = ["A full copy of the prefab", "Only the differences from the source, so changes to the source still propagate", "Only the transform", "Nothing"]
+answer = 2
+explain = "Storing deltas keeps instances linked to their prefab."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "Collaborative level editing usually relies on what?"
+options = ["Locking the whole level", "Changes expressed as operations with conflict resolution and per user undo", "Emailing level files", "Merging binary files in Git"]
+answer = 2
+explain = "Operation based change sets let several people edit at once."
+
+[[question]]
+track = "engine"
+gate = "A"
+prompt = "A world partition system divides a large level into what?"
+options = ["Grid cells streamed by distance, with layers for variants", "One file per object", "Separate executables", "Mipmaps"]
+answer = 1
+explain = "Cells load and unload around the player."
+
+[[question]]
+track = "engines"
+gate = "E"
+prompt = "In Godot, how do nodes communicate events without direct references?"
+options = ["Global variables", "Signals", "Shaders", "Prefabs"]
+answer = 2
+explain = "Nodes emit signals that others connect to."
+
+[[question]]
+track = "engines"
+gate = "E"
+prompt = "Which up axis does Unreal Engine use?"
+options = ["Y up", "Z up", "X up", "It depends on the project"]
+answer = 2
+explain = "Unreal is Z up, left handed, in centimeters."
+
+[[question]]
+track = "engines"
+gate = "D"
+prompt = "In Unreal, what is a material instance?"
+options = ["A child of a master material that only changes exposed parameters, without recompiling shaders", "A copy of a texture", "A Blueprint", "A Niagara emitter"]
+answer = 1
+explain = "Instances reuse the parent's shader with different parameters."
+
+[[question]]
+track = "engines"
+gate = "D"
+prompt = "Godot's WorldEnvironment node controls what?"
+options = ["Physics settings", "Scene wide rendering settings such as sky, tone mapping, glow, fog and ambient occlusion", "Input mapping", "Audio buses"]
+answer = 2
+explain = "It configures the environment for the whole scene."
+
+[[question]]
+track = "engines"
+gate = "C"
+prompt = "In Unity URP, how do you add a custom rendering pass?"
+options = ["Edit the engine source", "Write a ScriptableRendererFeature that enqueues a render pass", "Use a C++ plugin only", "Use OnRenderImage"]
+answer = 2
+explain = "Renderer features inject passes into the URP renderer."
+
+[[question]]
+track = "engines"
+gate = "C"
+prompt = "What is Nanite in Unreal?"
+options = ["A GI system", "A virtualized geometry system that streams and renders clusters of very dense meshes", "A particle system", "A material editor"]
+answer = 2
+explain = "Nanite selects cluster LODs and rasterizes them efficiently."
+
+[[question]]
+track = "engines"
+gate = "B"
+prompt = "How do you add a custom render pass in Unreal without changing engine source?"
+options = ["A plugin with a scene view extension that adds render dependency graph passes", "A Blueprint only", "A material function", "A Niagara module"]
+answer = 1
+explain = "Scene view extensions hook into the renderer from plugins."
+
+[[question]]
+track = "engines"
+gate = "B"
+prompt = "What does Lumen use for diffuse indirect lighting?"
+options = ["Baked lightmaps only", "Tracing against distance fields, a surface cache and the screen, with probes and temporal filtering", "Light probes placed by hand", "Reflective shadow maps"]
+answer = 2
+explain = "Lumen combines software and optional hardware tracing with a surface cache."
+
+[[question]]
+track = "engines"
+gate = "A"
+prompt = "When porting a project between engines, what most often changes the look?"
+options = ["The number of objects", "Differences in tone mapping, color management, light units and shading models", "The file names", "The input system"]
+answer = 2
+explain = "Rendering defaults differ across engines."
+
+[[question]]
+track = "engines"
+gate = "A"
+prompt = "Maintaining a modified engine renderer through upgrades is easiest when:"
+options = ["Changes are kept small, isolated behind clear hooks and documented", "Changes are spread across many files", "The engine is never upgraded", "Changes are made only in shaders"]
+answer = 1
+explain = "Isolated changes merge more easily across versions."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Why should GPU timer queries be read a few frames later?"
+options = ["They are only accurate later", "Reading immediately stalls the CPU until the GPU has finished", "The GPU clears them", "They require vsync"]
+answer = 2
+explain = "Results become available asynchronously."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does frustum culling skip?"
+options = ["Back facing triangles", "Objects whose bounding volumes are entirely outside the view frustum", "Objects behind other objects", "Small triangles"]
+answer = 2
+explain = "It removes objects that cannot be visible."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "How do you tell if a pass is limited by pixel shading cost rather than vertex work?"
+options = ["Lower the resolution: if time drops roughly with pixel count, it is pixel bound", "Add more lights", "Increase MSAA", "Disable vsync"]
+answer = 1
+explain = "Pixel bound work scales with the number of pixels."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "What causes shader compilation stutter?"
+options = ["Too many textures", "Compiling pipelines the first time they are used during gameplay", "High frame rates", "Using compute shaders"]
+answer = 2
+explain = "Driver compilation at draw time blocks the frame."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Two phase occlusion culling first draws what?"
+options = ["Objects visible last frame, then builds a depth pyramid and tests the rest", "Everything, then removes hidden objects", "Only the largest objects", "Objects sorted back to front"]
+answer = 1
+explain = "Last frame's visible set provides occluders for testing others."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why does a texture streaming system need a memory budget?"
+options = ["To make textures sharper", "To decide which mips to keep resident when total demand exceeds available memory", "Because GPUs cannot hold textures", "To avoid mipmaps"]
+answer = 2
+explain = "The budget forces priorities when memory runs out."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Why can async compute make a frame slower?"
+options = ["Overlapping work competes for the same units and caches, so badly paired passes slow each other down", "Compute queues are always slower", "It disables the graphics queue", "It requires extra memory copies"]
+answer = 1
+explain = "Gains depend on pairing passes with complementary bottlenecks."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "A performance regression dashboard needs stable numbers. What helps most?"
+options = ["Running once per commit", "Fixed scenes and camera paths, locked clocks where possible, warm up and several runs with variance", "Measuring only average FPS", "Using the developer's machine"]
+answer = 2
+explain = "Controlled conditions and statistics separate real regressions from noise."
+
+[[question]]
+track = "neural"
+gate = "D"
+prompt = "In PyTorch, what does `loss.backward()` compute?"
+options = ["The loss value", "Gradients of the loss with respect to all tensors that require gradients", "A new model", "The learning rate"]
+answer = 2
+explain = "Autograd runs reverse mode differentiation through the graph."
+
+[[question]]
+track = "neural"
+gate = "D"
+prompt = "What does a NeRF model learn?"
+options = ["A triangle mesh", "A function from 3D position and view direction to density and color", "A texture atlas", "A depth map for one view"]
+answer = 2
+explain = "Volume rendering of that function produces images."
+
+[[question]]
+track = "neural"
+gate = "C"
+prompt = "Why does positional encoding help a coordinate MLP fit images?"
+options = ["It maps coordinates to high frequency sinusoids, so the network can represent fine detail", "It reduces the number of parameters", "It normalizes the colors", "It speeds up loading"]
+answer = 1
+explain = "Plain MLPs are biased toward low frequencies."
+
+[[question]]
+track = "neural"
+gate = "C"
+prompt = "What does COLMAP provide for neural reconstruction?"
+options = ["Trained models", "Camera poses and intrinsics, plus a sparse point cloud, from photos", "Textures", "Lighting"]
+answer = 2
+explain = "Structure from motion recovers cameras and points."
+
+[[question]]
+track = "neural"
+gate = "B"
+prompt = "In 3D Gaussian splatting, what are the learned parameters of each Gaussian?"
+options = ["Position, covariance as scale and rotation, opacity and color as spherical harmonics", "Only position and color", "A mesh and a texture", "A neural network per Gaussian"]
+answer = 1
+explain = "These parameters are optimized by differentiable rasterization."
+
+[[question]]
+track = "neural"
+gate = "B"
+prompt = "Differentiable rendering of visibility is hard because:"
+options = ["Gradients are always zero", "Visibility changes at geometry edges are discontinuous, so naive gradients miss their contribution", "GPUs cannot compute derivatives", "Shading has no derivatives"]
+answer = 2
+explain = "Edges need special treatment such as edge sampling or reparameterization."
+
+[[question]]
+track = "neural"
+gate = "A"
+prompt = "Neural radiosity trains a network to:"
+options = ["Classify materials", "Minimize the residual of the rendering equation so the network represents scene radiance", "Upscale images", "Compress meshes"]
+answer = 2
+explain = "The network solves for radiance that satisfies the rendering equation."
+
+[[question]]
+track = "neural"
+gate = "A"
+prompt = "Neural texture compression decodes texels with:"
+options = ["A small network evaluated in the shader from a latent feature grid", "BC7 hardware", "A CPU decoder", "A diffusion model per frame"]
+answer = 1
+explain = "Latent features plus a tiny MLP reconstruct material channels."
+
+[[question]]
+track = "xr"
+gate = "D"
+prompt = "What makes stereo 3D perceptible?"
+options = ["Higher frame rate", "Each eye sees the scene from a slightly different position, creating disparity", "Larger field of view", "Color differences"]
+answer = 2
+explain = "Binocular disparity drives depth perception."
+
+[[question]]
+track = "xr"
+gate = "D"
+prompt = "Which API lets a web page render to a VR headset?"
+options = ["WebGL alone", "WebXR", "WebAudio", "WebRTC"]
+answer = 2
+explain = "WebXR provides poses and views for headsets."
+
+[[question]]
+track = "xr"
+gate = "C"
+prompt = "Why are XR projection matrices asymmetric?"
+options = ["Each eye's field of view is not centered on its optical axis, so left, right, up and down angles differ", "To save GPU time", "Because of lens distortion", "Because OpenGL requires it"]
+answer = 1
+explain = "OpenXR gives four angles per view."
+
+[[question]]
+track = "xr"
+gate = "C"
+prompt = "What does multiview rendering do?"
+options = ["Renders many cameras for a security system", "Renders both eyes in one pass with per view matrices, saving CPU and vertex work", "Renders at lower resolution", "Renders the UI separately"]
+answer = 2
+explain = "One draw outputs to array layers for each view."
+
+[[question]]
+track = "xr"
+gate = "B"
+prompt = "What does foveated rendering exploit?"
+options = ["Lens distortion", "The eye sees full detail only in a small central region, so the periphery can be rendered at lower resolution", "Faster displays", "Stereo disparity"]
+answer = 2
+explain = "Visual acuity falls off quickly away from the fovea."
+
+[[question]]
+track = "xr"
+gate = "B"
+prompt = "Reprojection in VR fills a missed frame by:"
+options = ["Warping the last rendered image to the latest head pose", "Rendering at a lower resolution", "Showing a black frame", "Duplicating the previous frame unchanged"]
+answer = 1
+explain = "Timewarp style reprojection reduces judder and latency."
+
+[[question]]
+track = "xr"
+gate = "A"
+prompt = "The vergence accommodation conflict arises because:"
+options = ["Displays are too dim", "The eyes converge at virtual depths while focusing at the fixed display distance", "Frame rates are too low", "Lenses distort color"]
+answer = 2
+explain = "Most headsets have a fixed focal plane."
+
+[[question]]
+track = "xr"
+gate = "A"
+prompt = "An XR compositor's layers such as quads are useful because:"
+options = ["They use less memory", "They are resampled once directly to the display with their own pose, keeping text sharp", "They do not need rendering", "They disable reprojection"]
+answer = 2
+explain = "Compositor layers avoid double resampling of content like text."
+
+[[question]]
+track = "pipe"
+gate = "E"
+prompt = "Which format stores a scene as JSON plus binary buffers and is called the JPEG of 3D?"
+options = ["OBJ", "FBX", "glTF", "STL"]
+answer = 3
+explain = "glTF is Khronos' transmission format."
+
+[[question]]
+track = "pipe"
+gate = "E"
+prompt = "What does Git LFS do?"
+options = ["Compresses code", "Stores large binary files outside the Git history and keeps small pointers in the repository", "Builds assets", "Converts textures"]
+answer = 2
+explain = "LFS keeps the repository small."
+
+[[question]]
+track = "pipe"
+gate = "D"
+prompt = "In glTF, what does an accessor describe?"
+options = ["A material", "A typed view of buffer data, such as the vertex positions as vec3 floats", "A scene", "A camera"]
+answer = 2
+explain = "Accessors give type, count and layout over buffer views."
+
+[[question]]
+track = "pipe"
+gate = "D"
+prompt = "Why convert source assets into a cooked binary format for the engine?"
+options = ["Loading becomes fast, platform specific and free of parsing work at runtime", "Artists can edit them easier", "It makes files larger", "It is required by glTF"]
+answer = 1
+explain = "Cooking moves expensive processing to build time."
+
+[[question]]
+track = "pipe"
+gate = "C"
+prompt = "In USD, what does a variant set allow?"
+options = ["Animating a mesh", "Switching between alternative versions of a prim, such as different looks or levels of detail", "Compressing data", "Rendering in parallel"]
+answer = 2
+explain = "Variants are named choices composed into the stage."
+
+[[question]]
+track = "pipe"
+gate = "C"
+prompt = "What is MaterialX?"
+options = ["A texture compressor", "An open standard for describing materials as node graphs, portable across renderers", "A USD file format", "A shader compiler for Vulkan"]
+answer = 2
+explain = "MaterialX describes material networks independent of renderer."
+
+[[question]]
+track = "pipe"
+gate = "B"
+prompt = "What is a Hydra render delegate?"
+options = ["A renderer plugin that draws USD scenes through the Hydra framework", "A USD layer", "A Blender add-on", "A texture format"]
+answer = 1
+explain = "Hydra connects scene data to interchangeable renderers."
+
+[[question]]
+track = "pipe"
+gate = "B"
+prompt = "Which format stores sparse volumes such as smoke for VFX?"
+options = ["Alembic", "OpenVDB", "glTF", "PLY"]
+answer = 2
+explain = "OpenVDB is the standard sparse volume format."
+
+[[question]]
+track = "pipe"
+gate = "A"
+prompt = "A studio pipeline publishes an asset. What should a publish create?"
+options = ["A copy of the file on a desktop", "A new immutable version with metadata and dependencies, so downstream work can reference it reliably", "An email to the team", "A render"]
+answer = 2
+explain = "Versioned, immutable publishes make pipelines reproducible."
+
+[[question]]
+track = "pipe"
+gate = "A"
+prompt = "Why test round trips between DCC tools, USD, glTF and the engine?"
+options = ["Each conversion can lose or change data such as units, axes, materials and animation", "To measure file sizes", "To check licenses", "Because formats are identical"]
+answer = 1
+explain = "Automated round trips catch losses early."
