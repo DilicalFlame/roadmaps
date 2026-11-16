@@ -1,3 +1,707 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
 # Run `python3 system.py lint data-analytics` to see which gates still need questions.
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "A price rises from 80 to 100. By what percent did it increase?"
+options = ["20%", "25%", "80%", "125%"]
+answer = 2
+explain = "The change of 20 is divided by the starting value of 80."
+
+[[question]]
+track = "math"
+gate = "E"
+prompt = "An interest rate goes from 4% to 6%. Which statement is correct?"
+options = ["It rose by 2 percentage points, which is a 50% increase", "It rose by 2%, which is also 2 percentage points", "It rose by 50 percentage points", "It rose by 6%"]
+answer = 1
+explain = "A difference of two percentages is measured in points; relative to 4 it is a 50 percent rise."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "What is log10(1000 x 0.01)?"
+options = ["1", "3", "-2", "10"]
+answer = 1
+explain = "The log of a product is the sum of the logs: 3 + (-2) = 1."
+
+[[question]]
+track = "math"
+gate = "D"
+prompt = "A is a 2x3 matrix and B is a 3x4 matrix. What is the shape of AB?"
+options = ["3x3", "2x4", "4x2", "AB is undefined"]
+answer = 2
+explain = "The inner dimensions match, and the result has the rows of A and the columns of B."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "What is the derivative of f(x) = ln(1 + e^x)?"
+options = ["1 / (1 + e^x)", "ln(e^x)", "e^x / (1 + e^x)", "e^x ln(1 + e^x)"]
+answer = 3
+explain = "By the chain rule it is e^x times 1/(1 + e^x), which is the logistic function."
+
+[[question]]
+track = "math"
+gate = "C"
+prompt = "For least squares with a full rank design matrix X, the coefficient vector b solves which equation?"
+options = ["Xb = y exactly", "XX'b = y", "b = X'y", "X'Xb = X'y"]
+answer = 4
+explain = "The normal equations make the residual orthogonal to every column of X."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "The singular values of a matrix A are the square roots of what?"
+options = ["The diagonal entries of A", "The eigenvalues of A'A", "The eigenvalues of A", "The pivots of the LU factorization of A"]
+answer = 2
+explain = "A'A = V S^2 V', so its eigenvalues are the squared singular values."
+
+[[question]]
+track = "math"
+gate = "B"
+prompt = "A design matrix has a condition number of 10^8. What happens if you solve least squares through the normal equations in double precision?"
+options = ["The solution is exact", "Nothing, condition numbers only matter for sparse matrices", "The matrix is singular and cannot be solved", "X'X has a condition number near 10^16, so almost all significant digits can be lost"]
+answer = 4
+explain = "Forming X'X squares the condition number; QR or SVD avoids it."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "Which property defines a reproducing kernel Hilbert space with kernel k?"
+options = ["k must be a polynomial", "Evaluation is an inner product: f(x) = <f, k(x, .)> for every f in the space", "Every function in the space is bounded by 1", "Its dimension equals the number of data points"]
+answer = 2
+explain = "The reproducing property is what yields the representer theorem."
+
+[[question]]
+track = "math"
+gate = "A"
+prompt = "What does the Marchenko-Pastur law describe?"
+options = ["The distribution of the sample mean under heavy tails", "The convergence rate of gradient descent", "The limiting eigenvalue distribution of sample covariance matrices of pure noise as dimension and sample size grow together", "The tail of the maximum of Gaussian variables"]
+answer = 3
+explain = "It gives the range of eigenvalues that noise alone produces."
+
+[[question]]
+track = "probability"
+gate = "E"
+prompt = "What is the probability of at least one six in two rolls of a fair die?"
+options = ["1/3", "11/36", "1/36", "25/36"]
+answer = 2
+explain = "Use the complement: 1 - (5/6)^2 = 11/36."
+
+[[question]]
+track = "probability"
+gate = "E"
+prompt = "A fair coin has landed heads five times in a row. What is the probability that the next flip is heads?"
+options = ["Less than 1/2, because tails is due", "1/2", "More than 1/2, because the coin is on a streak", "1/32"]
+answer = 2
+explain = "Flips are independent, so the past does not change the next flip."
+
+[[question]]
+track = "probability"
+gate = "D"
+prompt = "A test with 99% sensitivity and 99% specificity is used for a disease with 1% prevalence. About how likely is the disease after a positive result?"
+options = ["99%", "90%", "50%", "1%"]
+answer = 3
+explain = "Among 10,000 people there are about 99 true positives and 99 false positives."
+
+[[question]]
+track = "probability"
+gate = "D"
+prompt = "X follows a Binomial(n = 10, p = 0.3). What are E[X] and Var(X)?"
+options = ["3 and 2.1", "3 and 0.21", "0.3 and 2.1", "3 and 3"]
+answer = 1
+explain = "E[X] = np = 3 and Var(X) = np(1 - p) = 2.1."
+
+[[question]]
+track = "probability"
+gate = "C"
+prompt = "X and Y are independent with Var(X) = 4 and Var(Y) = 9. What is Var(2X - Y)?"
+options = ["7", "-1", "25", "17"]
+answer = 3
+explain = "2^2 x 4 + 9 = 25; variances add even when the variables are subtracted."
+
+[[question]]
+track = "probability"
+gate = "C"
+prompt = "You average n independent draws from a Cauchy distribution. What happens as n grows?"
+options = ["The average converges to 0", "The average becomes normal by the CLT", "The variance of the average shrinks like 1/n", "The average has the same Cauchy distribution for every n and never settles"]
+answer = 4
+explain = "The Cauchy has no mean, so neither the law of large numbers nor the CLT applies."
+
+[[question]]
+track = "probability"
+gate = "B"
+prompt = "A two state Markov chain has transition matrix P = [[0.9, 0.1], [0.5, 0.5]]. What is the stationary probability of the first state?"
+options = ["0.5", "0.9", "1/6", "5/6"]
+answer = 4
+explain = "Balance gives 0.1 p1 = 0.5 p2, so p1 = 5 p2 and p1 = 5/6."
+
+[[question]]
+track = "probability"
+gate = "B"
+prompt = "Hoeffding's inequality bounds P(|mean - mu| >= t) for the mean of n independent variables in [0, 1] by what?"
+options = ["1 / (n t^2)", "2 exp(-2 n t^2)", "exp(-n t)", "2 exp(-t^2 / 2)"]
+answer = 2
+explain = "The bound decays exponentially in n t^2 for variables with range 1."
+
+[[question]]
+track = "probability"
+gate = "A"
+prompt = "What is the quadratic variation of standard Brownian motion W over [0, T]?"
+options = ["0", "Infinite", "T", "W(T)^2"]
+answer = 3
+explain = "Sums of squared increments converge to the length of the interval."
+
+[[question]]
+track = "probability"
+gate = "A"
+prompt = "By Ito's lemma, what is d(W_t^2) for standard Brownian motion?"
+options = ["2 W_t dW_t", "2 W_t dW_t + dt", "dt", "W_t dt"]
+answer = 2
+explain = "The second order term (dW)^2 = dt adds the extra dt."
+
+[[question]]
+track = "descriptive"
+gate = "E"
+prompt = "What is the median of 3, 8, 1, 9, 4, 7?"
+options = ["4", "5.5", "7", "5.33"]
+answer = 2
+explain = "Sorted the list is 1 3 4 7 8 9, and the median is the mean of 4 and 7."
+
+[[question]]
+track = "descriptive"
+gate = "E"
+prompt = "One billionaire moves into a town of 1,000 households. What happens to the mean and the median household wealth?"
+options = ["The mean jumps while the median barely moves", "Both jump", "The median jumps while the mean barely moves", "Neither changes"]
+answer = 1
+explain = "The median resists a single extreme value; the mean does not."
+
+[[question]]
+track = "descriptive"
+gate = "D"
+prompt = "Why does the sample variance divide by n - 1 instead of n?"
+options = ["To make it robust to outliers", "To make it an unbiased estimator of the population variance", "Because one value is always dropped", "So that it equals the square of the standard deviation"]
+answer = 2
+explain = "Deviations from the sample mean are too small on average, and n - 1 corrects the bias."
+
+[[question]]
+track = "descriptive"
+gate = "D"
+prompt = "Two variables have a Pearson correlation of exactly 0. What can you conclude?"
+options = ["They are independent", "Neither causes the other", "There is no linear association, but there may be a strong nonlinear one", "Their scatter plot is a circle"]
+answer = 3
+explain = "For example y = x^2 with x symmetric around zero has r = 0."
+
+[[question]]
+track = "descriptive"
+gate = "C"
+prompt = "What is the median absolute deviation (unscaled) of 1, 2, 3, 4, 100?"
+options = ["1.4", "1", "2", "38.8"]
+answer = 2
+explain = "The median is 3, the absolute deviations are 2, 1, 0, 1, 97, and their median is 1."
+
+[[question]]
+track = "descriptive"
+gate = "C"
+prompt = "A normal QQ plot shows the lowest points below the line and the highest points above it. What does the sample have?"
+options = ["Lighter tails than the normal", "Exactly normal data", "Heavier tails than the normal", "A left skew only"]
+answer = 3
+explain = "Both extremes are more extreme than the normal quantiles predict."
+
+[[question]]
+track = "descriptive"
+gate = "B"
+prompt = "Why are L-moments preferred to conventional skewness and kurtosis for small samples of heavy tailed data?"
+options = ["They are faster to compute", "They are linear in the order statistics, so they are less biased and less sensitive to outliers", "They do not require sorting the data", "They are always zero for symmetric data"]
+answer = 2
+explain = "L-moments are linear combinations of order statistics instead of powers of deviations."
+
+[[question]]
+track = "descriptive"
+gate = "B"
+prompt = "You aggregate the same points to counties and then to states, and the correlation between two rates rises from 0.2 to 0.8. What is this?"
+options = ["Simpson's paradox", "The modifiable areal unit problem", "Regression to the mean", "Survivorship bias"]
+answer = 2
+explain = "Statistics computed on areal units depend on the units chosen."
+
+[[question]]
+track = "descriptive"
+gate = "A"
+prompt = "Which sketch gives mergeable and accurate estimates of extreme quantiles such as p99 over billions of rows?"
+options = ["HyperLogLog", "Count-min sketch", "t-digest", "Bloom filter"]
+answer = 3
+explain = "A t-digest keeps more resolution near the tails; HyperLogLog counts distinct values."
+
+[[question]]
+track = "descriptive"
+gate = "A"
+prompt = "A price index uses fixed base period quantities as weights. Which index is it?"
+options = ["Laspeyres", "Paasche", "Fisher", "Tornqvist"]
+answer = 1
+explain = "Laspeyres weights by base period quantities, Paasche by current ones."
+
+[[question]]
+track = "inference"
+gate = "E"
+prompt = "A poll shows candidate A at 52% and B at 48% with a margin of error of 3 points. What is the safest reading?"
+options = ["A is certainly ahead", "The race is too close to call from this poll alone", "B is ahead", "The poll must be wrong"]
+answer = 2
+explain = "The gap is within the margin of each share, and the margin on the gap itself is larger still."
+
+[[question]]
+track = "inference"
+gate = "E"
+prompt = "An online poll asks the readers of a car magazine whether people need cars. What is the main problem?"
+options = ["The sample is too small", "Online polls cannot count votes", "The sample selects itself and does not represent the population", "The question is double barreled"]
+answer = 3
+explain = "This is selection bias: the readers are not a random sample of people."
+
+[[question]]
+track = "inference"
+gate = "D"
+prompt = "A test gives p = 0.03. Which statement is correct?"
+options = ["There is a 3% chance that the null hypothesis is true", "If the null hypothesis were true, data at least this extreme would occur about 3% of the time", "There is a 97% chance that the effect is real", "The effect is large"]
+answer = 2
+explain = "The p-value is computed assuming the null is true."
+
+[[question]]
+track = "inference"
+gate = "D"
+prompt = "What is the standard error of a sample mean when the SD is 20 and n = 100?"
+options = ["20", "0.2", "2", "200"]
+answer = 3
+explain = "20 divided by the square root of 100 is 2."
+
+[[question]]
+track = "inference"
+gate = "C"
+prompt = "You run 20 independent tests at alpha = 0.05 and every null hypothesis is true. What is the probability of at least one false positive?"
+options = ["5%", "About 64%", "100%", "20%"]
+answer = 2
+explain = "1 - 0.95^20 is about 0.64."
+
+[[question]]
+track = "inference"
+gate = "C"
+prompt = "Which procedure controls the false discovery rate rather than the family wise error rate?"
+options = ["Bonferroni", "Holm", "Benjamini-Hochberg", "Tukey HSD"]
+answer = 3
+explain = "Benjamini-Hochberg controls the expected share of false discoveries among rejections."
+
+[[question]]
+track = "inference"
+gate = "B"
+prompt = "What does the inverse of the Fisher information approximate for a maximum likelihood estimator?"
+options = ["Its bias", "Its asymptotic variance", "The likelihood ratio statistic", "Its p-value"]
+answer = 2
+explain = "Under regularity conditions Var(theta hat) is about the inverse Fisher information."
+
+[[question]]
+track = "inference"
+gate = "B"
+prompt = "For nested models whose full version has 3 extra parameters, how is 2(logL_full - logL_reduced) approximately distributed under the null?"
+options = ["Normal(0, 1)", "t with 3 degrees of freedom", "Chi-square with 3 degrees of freedom", "F(3, n)"]
+answer = 3
+explain = "This is Wilks' theorem."
+
+[[question]]
+track = "inference"
+gate = "A"
+prompt = "What does split conformal prediction guarantee?"
+options = ["Conditional coverage at every value of x", "Marginal coverage of at least 1 - alpha under exchangeability, for any model", "Coverage only for linear models", "The shortest possible intervals"]
+answer = 2
+explain = "The guarantee is finite sample but marginal over x."
+
+[[question]]
+track = "inference"
+gate = "A"
+prompt = "Why can an analyst using a test martingale stop whenever they like without inflating the type I error?"
+options = ["Because e-values are always smaller than p-values", "By Ville's inequality, the chance that a test martingale ever exceeds 1/alpha is at most alpha", "Because they apply Bonferroni internally", "Because they require a fixed sample size"]
+answer = 2
+explain = "Ville's inequality makes the test valid at any stopping time."
+
+[[question]]
+track = "regression"
+gate = "E"
+prompt = "A trendline of rent on flat size is rent = 300 + 12 x size in square meters. What does the 12 mean?"
+options = ["Each extra square meter goes with 12 more in rent on average", "The average rent is 12", "12 percent of rent depends on size", "A flat of 12 square meters costs 300"]
+answer = 1
+explain = "The slope is the change in y per unit of x, in the units of y."
+
+[[question]]
+track = "regression"
+gate = "E"
+prompt = "A line fitted to the heights of children aged 2 to 10 is used to predict height at age 40. What is wrong?"
+options = ["Nothing, lines extend forever", "The slope is negative", "The R squared is too low", "It extrapolates far outside the data, where the linear pattern no longer holds"]
+answer = 4
+explain = "Predictions are only trustworthy within the range of the data."
+
+[[question]]
+track = "regression"
+gate = "D"
+prompt = "In a simple linear regression R squared is 0.64. What is the absolute value of the correlation between x and y?"
+options = ["0.64", "0.41", "0.8", "0.32"]
+answer = 3
+explain = "In simple regression R squared is the squared correlation."
+
+[[question]]
+track = "regression"
+gate = "D"
+prompt = "A regression of log(wage) on years of education has a slope of 0.08. What is the approximate interpretation?"
+options = ["Each year adds 0.08 to the wage", "Each 1% more education adds 0.08% to wages", "8% of wages are explained by education", "Each extra year is associated with about 8% higher wages"]
+answer = 4
+explain = "In a log-level model, 100 times the slope is roughly a percent change."
+
+[[question]]
+track = "regression"
+gate = "C"
+prompt = "A plot of residuals against fitted values widens like a funnel to the right. What is the problem, and a standard fix?"
+options = ["Nonlinearity; add a quadratic term", "Heteroscedasticity; use robust standard errors or model the variance", "Multicollinearity; drop a predictor", "Autocorrelation; add a lag"]
+answer = 2
+explain = "The error spread grows with the fitted values."
+
+[[question]]
+track = "regression"
+gate = "C"
+prompt = "Two predictors in an OLS model have a correlation of 0.95. What is the expected consequence?"
+options = ["Biased coefficients", "Biased predictions", "R squared falls to zero", "Inflated standard errors and unstable individual coefficients"]
+answer = 4
+explain = "Multicollinearity inflates variances but does not bias OLS."
+
+[[question]]
+track = "regression"
+gate = "B"
+prompt = "Which loss does quantile regression at tau = 0.9 minimize?"
+options = ["Squared error", "Absolute error", "The check loss that weights positive residuals by 0.9 and negative residuals by 0.1", "Huber loss"]
+answer = 3
+explain = "The asymmetric pinball loss targets the 0.9 quantile."
+
+[[question]]
+track = "regression"
+gate = "B"
+prompt = "Classical measurement error in the predictor x of a simple regression does what to the OLS slope?"
+options = ["Biases it toward zero", "Nothing, it only adds noise", "Biases it away from zero", "Makes it undefined"]
+answer = 1
+explain = "This is attenuation bias from noise in x."
+
+[[question]]
+track = "regression"
+gate = "A"
+prompt = "How does Robinson's method estimate theta in the partially linear model y = d theta + g(x) + e?"
+options = ["By including x linearly in the regression", "By dropping x from the model", "By instrumental variables only", "By regressing the residual of y on x against the residual of d on x, each from a flexible fit"]
+answer = 4
+explain = "Partialling out with flexible fits is the basis of double machine learning."
+
+[[question]]
+track = "regression"
+gate = "A"
+prompt = "An analyst selects variables with the lasso and then reports OLS p-values for the selected set computed on the same data. What is wrong?"
+options = ["Nothing, OLS p-values are always valid", "The p-values ignore the selection step and are too small", "The lasso cannot select variables", "The coefficients become unbiased"]
+answer = 2
+explain = "Inference after selection needs sample splitting or selective inference."
+
+[[question]]
+track = "glm"
+gate = "D"
+prompt = "A logistic regression coefficient on a binary treatment is 0.69. What is the odds ratio?"
+options = ["0.69", "About 2", "About 0.5", "69%"]
+answer = 2
+explain = "exp(0.69) is about 2."
+
+[[question]]
+track = "glm"
+gate = "D"
+prompt = "Why is ordinary linear regression a poor choice for a 0/1 outcome?"
+options = ["It can predict values below 0 and above 1 and assumes constant variance", "It cannot use categorical predictors", "It is too slow", "It always overfits"]
+answer = 1
+explain = "A logit link keeps predictions inside (0, 1)."
+
+[[question]]
+track = "glm"
+gate = "C"
+prompt = "A Poisson regression has a residual deviance of 480 on 100 degrees of freedom. What does that suggest?"
+options = ["A perfect fit", "Underdispersion", "Overdispersion; consider a negative binomial or quasi-Poisson model", "The model needs fewer predictors"]
+answer = 3
+explain = "Deviance about 4.8 times its degrees of freedom indicates extra variance."
+
+[[question]]
+track = "glm"
+gate = "C"
+prompt = "A Cox model gives a hazard ratio of 0.7 for a treatment. What does this mean?"
+options = ["70% of treated patients survive", "The treatment adds 0.7 years of life", "Median survival is 0.7 times as long", "At any time, treated patients have an event rate about 30% lower, assuming proportional hazards"]
+answer = 4
+explain = "The hazard ratio multiplies the instantaneous event rate."
+
+[[question]]
+track = "glm"
+gate = "B"
+prompt = "In a random intercept model the between group variance is 4 and the residual variance is 12. What is the intraclass correlation?"
+options = ["0.33", "4", "0.25", "0.75"]
+answer = 3
+explain = "ICC = 4 / (4 + 12)."
+
+[[question]]
+track = "glm"
+gate = "B"
+prompt = "For a logistic outcome, how do GEE and mixed model coefficients differ?"
+options = ["They estimate the same quantity", "GEE estimates population averaged effects, mixed models estimate subject specific effects", "GEE estimates subject specific effects, mixed models population averaged ones", "Only mixed models give standard errors"]
+answer = 2
+explain = "Because the logit is non-collapsible, marginal and conditional effects differ."
+
+[[question]]
+track = "glm"
+gate = "A"
+prompt = "What does a GAMLSS model allow that an ordinary GLM does not?"
+options = ["Non-normal outcomes", "Link functions", "Random effects", "Predictors for the scale and shape of the distribution, not only its mean"]
+answer = 4
+explain = "It is distributional regression."
+
+[[question]]
+track = "glm"
+gate = "A"
+prompt = "With competing risks, why does one minus Kaplan-Meier for one event type overestimate its cumulative incidence?"
+options = ["It treats competing events as censoring, as if those subjects could still have the event", "Kaplan-Meier ignores censoring", "Kaplan-Meier requires proportional hazards", "It does not; the two are equal"]
+answer = 1
+explain = "Use the Aalen-Johansen estimator of the cumulative incidence instead."
+
+[[question]]
+track = "bayes"
+gate = "E"
+prompt = "A test for a rare disease comes back positive. Why might the chance of disease still be low?"
+options = ["Tests are never accurate", "Because the disease is rare, false positives can outnumber true positives", "Because positive results are random", "Because the prior never matters"]
+answer = 2
+explain = "The base rate drives the answer."
+
+[[question]]
+track = "bayes"
+gate = "E"
+prompt = "You believed a coin was fair, then saw 9 heads in 10 flips. In Bayesian reasoning, what should happen to your belief?"
+options = ["It should not change", "It should jump to certainty that the coin is biased", "It should shift toward tails", "It should move toward a biased coin, by an amount that depends on how strongly you believed it was fair"]
+answer = 4
+explain = "The posterior combines the prior with the likelihood of the data."
+
+[[question]]
+track = "bayes"
+gate = "D"
+prompt = "With a Beta(1, 1) prior and 7 successes in 10 trials, what is the posterior?"
+options = ["Beta(7, 3)", "Beta(8, 4)", "Beta(8, 11)", "Beta(7, 10)"]
+answer = 2
+explain = "Add successes and failures to the prior parameters: Beta(1 + 7, 1 + 3)."
+
+[[question]]
+track = "bayes"
+gate = "D"
+prompt = "What does a 95% credible interval of [0.2, 0.5] for a proportion mean?"
+options = ["Given the model and prior, the parameter lies in [0.2, 0.5] with probability 0.95", "95% of such intervals contain the true value in repeated samples", "95% of the data lie between 0.2 and 0.5", "The p-value is 0.05"]
+answer = 1
+explain = "A credible interval is a probability statement about the parameter."
+
+[[question]]
+track = "bayes"
+gate = "C"
+prompt = "Your MCMC run reports an R-hat of 1.4 for a parameter. What should you do?"
+options = ["Report the posterior mean, since R-hat above 1 is good", "Increase the prior variance", "Not trust it: the chains disagree, so run longer, reparameterize or fix the model", "Thin the chains"]
+answer = 3
+explain = "R-hat should be close to 1."
+
+[[question]]
+track = "bayes"
+gate = "C"
+prompt = "What does a posterior predictive check compare?"
+options = ["Prior and posterior densities", "Two different priors", "The chains with each other", "Data simulated from the fitted model with the observed data"]
+answer = 4
+explain = "Misfit shows up as systematic differences between replicated and real data."
+
+[[question]]
+track = "bayes"
+gate = "B"
+prompt = "A hierarchical model shows many divergent transitions in a funnel between a group scale and the group effects. What is the standard fix?"
+options = ["Use fewer chains", "Shorten the warmup", "Use a non-centered parameterization", "Remove the prior on the scale"]
+answer = 3
+explain = "Non-centering removes the funnel geometry the sampler struggles with."
+
+[[question]]
+track = "bayes"
+gate = "B"
+prompt = "What does a Pareto k above 0.7 for an observation in PSIS-LOO indicate?"
+options = ["The importance sampling estimate for that point is unreliable, and the point is highly influential", "The model fits that point perfectly", "The posterior is multimodal", "The chains have not converged"]
+answer = 1
+explain = "High k means leave one out cannot be approximated well for that observation."
+
+[[question]]
+track = "bayes"
+gate = "A"
+prompt = "Compared with NUTS, what does mean field ADVI tend to do?"
+options = ["Overestimate posterior variances", "Give exact posteriors faster", "Underestimate posterior variances and ignore correlations between parameters", "Fail on every hierarchical model"]
+answer = 3
+explain = "Minimizing reverse KL with a factorized family is mode seeking and too narrow."
+
+[[question]]
+track = "bayes"
+gate = "A"
+prompt = "What does simulation based calibration check?"
+options = ["That the posterior matches the observed data", "That R-hat is below 1.01", "That the prior is weakly informative", "That posteriors fitted to data simulated from the prior recover the true parameters, with uniform rank statistics"]
+answer = 4
+explain = "Non-uniform ranks reveal bugs in the sampler or the model code."
+
+[[question]]
+track = "statcomp"
+gate = "E"
+prompt = "Why do analysts set a random seed in a simulation?"
+options = ["To make the numbers more random", "So that the same random numbers, and the same results, appear every time the code runs", "To make the code faster", "Because random functions fail without one"]
+answer = 2
+explain = "A seed makes random results reproducible."
+
+[[question]]
+track = "statcomp"
+gate = "E"
+prompt = "You simulate 100 fair coin flips and get 58 heads. What does this tell you?"
+options = ["The simulation is broken", "The coin is biased", "Nothing unusual: random variation of this size is common", "You need a seed"]
+answer = 3
+explain = "The SD of the number of heads is 5, so 58 is less than two SDs away."
+
+[[question]]
+track = "statcomp"
+gate = "D"
+prompt = "How does inverse transform sampling turn a uniform U on (0, 1) into an exponential draw with rate lambda?"
+options = ["U / lambda", "-ln(U) / lambda", "exp(-lambda U)", "lambda U"]
+answer = 2
+explain = "Inverting the exponential CDF gives -ln(1 - U) / lambda, and 1 - U is also uniform."
+
+[[question]]
+track = "statcomp"
+gate = "D"
+prompt = "You estimate pi by Monte Carlo with n points. How does the standard error shrink as n grows?"
+options = ["Like 1/n", "Like 1/n^2", "It does not shrink", "Like 1/sqrt(n)"]
+answer = 4
+explain = "Monte Carlo error falls with the square root of the number of draws."
+
+[[question]]
+track = "statcomp"
+gate = "C"
+prompt = "Why compute log(sum(exp(x))) as m + log(sum(exp(x - m))) with m = max(x)?"
+options = ["It is more readable", "To avoid overflow and underflow when the x values are large in magnitude", "It is statistically more accurate", "NumPy requires it"]
+answer = 2
+explain = "The log-sum-exp trick keeps every exponent in a safe range."
+
+[[question]]
+track = "statcomp"
+gate = "C"
+prompt = "In the EM algorithm for a Gaussian mixture, what does the E step compute?"
+options = ["The responsibility of each component for each point under the current parameters", "New means and variances", "The gradient of the log likelihood", "Cluster labels with k-means"]
+answer = 1
+explain = "The M step then updates the parameters from these responsibilities."
+
+[[question]]
+track = "statcomp"
+gate = "B"
+prompt = "What is drawn at each step of a Gibbs sampler?"
+options = ["A draw from the joint posterior directly", "Each parameter or block from its full conditional distribution given the others", "A draw from the prior", "A random walk proposal accepted with the Metropolis ratio"]
+answer = 2
+explain = "Gibbs updates always accept because they sample the exact conditionals."
+
+[[question]]
+track = "statcomp"
+gate = "B"
+prompt = "How do antithetic variates reduce Monte Carlo variance?"
+options = ["By using more samples", "By discarding outliers", "By pairing each draw U with 1 - U so that the errors of each pair are negatively correlated", "By using a quasi random sequence"]
+answer = 3
+explain = "Negatively correlated pairs partly cancel each other's error."
+
+[[question]]
+track = "statcomp"
+gate = "A"
+prompt = "What does the leapfrog integrator in HMC need from the target density?"
+options = ["Only density values", "The Hessian at every step", "Samples from the prior", "The gradient of the log density"]
+answer = 4
+explain = "Hamiltonian dynamics are driven by the gradient of the potential energy."
+
+[[question]]
+track = "statcomp"
+gate = "A"
+prompt = "Why can summing the same floats in parallel give results that differ in the last digits between runs?"
+options = ["The random number generator changes", "Floating point addition is not associative, so a different order changes the rounding", "Threads corrupt memory", "Compilers ignore precision"]
+answer = 2
+explain = "Reproducible sums need a fixed order or exact accumulation."
+
+[[question]]
+track = "experiments"
+gate = "E"
+prompt = "Why does a study of a new teaching method need a control group?"
+options = ["Without one you cannot separate the method's effect from what would have happened anyway", "To double the sample size", "Because statistics requires two groups", "To make the study blind"]
+answer = 1
+explain = "The control group stands in for the counterfactual."
+
+[[question]]
+track = "experiments"
+gate = "E"
+prompt = "Why assign participants to groups by coin flip instead of letting them choose?"
+options = ["It is faster", "So that the groups are exactly the same size", "So that the groups are alike on average in everything except the treatment", "Because people prefer it"]
+answer = 3
+explain = "Randomization balances both known and unknown confounders."
+
+[[question]]
+track = "experiments"
+gate = "D"
+prompt = "A 50/50 test has 50,912 users in A and 49,088 in B. What should you check first?"
+options = ["Whether B won", "A sample ratio mismatch, which points to an assignment or logging bug", "Whether the test ran long enough", "Revenue per user"]
+answer = 2
+explain = "A chi-square test on these counts gives a tiny p-value."
+
+[[question]]
+track = "experiments"
+gate = "D"
+prompt = "An analyst checks an A/B test every day and stops the first time p < 0.05. What happens to the false positive rate?"
+options = ["It stays at 5%", "It falls below 5%", "It becomes exactly 0", "It rises well above 5%"]
+answer = 4
+explain = "Repeated looks give many chances to cross the threshold by chance."
+
+[[question]]
+track = "experiments"
+gate = "C"
+prompt = "What does CUPED do?"
+options = ["Removes outliers", "Uses a pre-experiment covariate to reduce the variance of the treatment effect estimate", "Corrects for multiple testing", "Balances group sizes"]
+answer = 2
+explain = "It is regression adjustment on pre-period data."
+
+[[question]]
+track = "experiments"
+gate = "C"
+prompt = "You randomize by user but compute click through rate per page view with a naive standard error. What is wrong?"
+options = ["Nothing", "Click through rates cannot be tested", "Page views of the same user are correlated, so the naive SE is too small; use the delta method or a user level analysis", "The test needs more variants"]
+answer = 3
+explain = "The unit of analysis must match the unit of randomization."
+
+[[question]]
+track = "experiments"
+gate = "B"
+prompt = "What is the main advantage of mSPRT and confidence sequences over fixed horizon tests?"
+options = ["You may monitor continuously and stop at any time while keeping the error rate", "They always need smaller samples", "They need no randomization", "They estimate heterogeneous effects"]
+answer = 1
+explain = "They are valid at every stopping time."
+
+[[question]]
+track = "experiments"
+gate = "B"
+prompt = "Why do marketplace experiments often violate SUTVA?"
+options = ["There are too many users", "Randomization is impossible online", "Treated and control users compete for the same supply, so one group's treatment changes the other's outcomes", "Their metrics are ratios"]
+answer = 3
+explain = "This interference biases naive user level comparisons."
+
+[[question]]
+track = "experiments"
+gate = "A"
+prompt = "What is a surrogate index used for in experimentation?"
+options = ["Replacing randomization", "Predicting long term treatment effects from short term outcomes measured in the experiment", "Choosing sample sizes", "Detecting sample ratio mismatch"]
+answer = 2
+explain = "It combines short term outcomes into a predictor of the long term outcome."
+
+[[question]]
+track = "experiments"
+gate = "A"
+prompt = "What does Twyman's law say?"
+options = ["Any p below 0.05 is real", "Large samples always find effects", "Metrics regress to the mean", "Any figure that looks interesting or different is usually wrong"]
+answer = 4
+explain = "Surprising results deserve extra scrutiny for bugs."
