@@ -1169,3 +1169,490 @@ prompt = "An anomaly system flags 1,000 cases a day but analysts can review only
 options = ["Recall at all thresholds", "Silhouette score", "The total number of anomalies", "Precision among the top 50 flagged cases"]
 answer = 4
 explain = "Precision at k matches the review budget."
+
+[[question]]
+track = "spreadsheets"
+gate = "E"
+prompt = "Cell B1 holds a tax rate. You write =A2*$B$1 in C2 and fill it down to C3. What does C3 contain?"
+options = ["=A3*B2", "=A3*$B$1", "=A2*$B$1", "=A3*$B$2"]
+answer = 2
+explain = "The relative reference moves down a row, and the anchored one stays fixed."
+
+[[question]]
+track = "spreadsheets"
+gate = "E"
+prompt = "What does =COUNTA(A1:A10) count that =COUNT(A1:A10) does not?"
+options = ["Blank cells", "Only numbers", "Text and other non numeric values", "Errors only"]
+answer = 3
+explain = "COUNT counts numbers only; COUNTA counts every non empty cell."
+
+[[question]]
+track = "spreadsheets"
+gate = "D"
+prompt = "=VLOOKUP(key, A:D, 3, FALSE) returns the wrong column after someone inserts a column between A and D. Why?"
+options = ["The column index 3 is a fixed number that now points at a different column", "FALSE should be TRUE", "VLOOKUP cannot search column A", "Inserting columns deletes the key"]
+answer = 1
+explain = "XLOOKUP and INDEX with MATCH reference the return column directly."
+
+[[question]]
+track = "spreadsheets"
+gate = "D"
+prompt = "What does =SUMIFS(C:C, A:A, \"East\", B:B, \">100\") return?"
+options = ["The count of East rows", "The sum of column B for East rows", "The sum of column C for rows where A is East and B is greater than 100", "The sum of C where A is East or B is greater than 100"]
+answer = 3
+explain = "SUMIFS combines its criteria with AND."
+
+[[question]]
+track = "spreadsheets"
+gate = "C"
+prompt = "In Power Query, which transformation turns columns Jan, Feb and Mar into rows with a Month column and a Value column?"
+options = ["Pivot Column", "Transpose", "Group By", "Unpivot Columns"]
+answer = 4
+explain = "Unpivot turns wide data into long data."
+
+[[question]]
+track = "spreadsheets"
+gate = "C"
+prompt = "What does =LET(x, A1*2, x + x^2) do?"
+options = ["Defines a named range for the workbook", "Names an intermediate result x inside the formula and computes it only once", "Creates a reusable LAMBDA function", "Returns an array"]
+answer = 2
+explain = "LET names values local to one formula."
+
+[[question]]
+track = "spreadsheets"
+gate = "B"
+prompt = "Why do volatile functions such as OFFSET and INDIRECT slow large workbooks?"
+options = ["They are written in VBA", "They recalculate after every change anywhere in the workbook, along with everything that depends on them", "Power Query cannot cache them", "They always return arrays"]
+answer = 2
+explain = "Volatile cells defeat the dependency based recalculation."
+
+[[question]]
+track = "spreadsheets"
+gate = "B"
+prompt = "What does =REDUCE(0, A1:A5, LAMBDA(acc, v, acc + v^2)) return?"
+options = ["An array of the squares", "The last square only", "An error", "The sum of the squares of A1:A5"]
+answer = 4
+explain = "REDUCE folds the range into one accumulated value."
+
+[[question]]
+track = "spreadsheets"
+gate = "A"
+prompt = "Where should hard coded assumptions live in a financial model built to common modeling standards?"
+options = ["Inside the formulas that use them", "In clearly marked input cells or sheets that formulas reference", "In cell comments", "In VBA code"]
+answer = 2
+explain = "Separating inputs from calculations makes models auditable."
+
+[[question]]
+track = "spreadsheets"
+gate = "A"
+prompt = "What does an Office.js Excel add-in run on?"
+options = ["Only VBA on Windows", "Python in the cloud only", ".NET on a server only", "JavaScript in a web runtime across Excel on the web, Windows and Mac"]
+answer = 4
+explain = "Office add-ins are web applications hosted by Excel."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "What does sort data.csv | uniq -c produce?"
+options = ["The unique lines without counts", "Each distinct line with the number of times it appears", "The number of unique lines", "The lines sorted by their count"]
+answer = 2
+explain = "uniq -c counts adjacent duplicates, which is why the input is sorted first."
+
+[[question]]
+track = "cli"
+gate = "E"
+prompt = "A file has a header and 100 data rows, and ends with a newline. What does wc -l print?"
+options = ["100", "102", "99", "101"]
+answer = 4
+explain = "wc -l counts newline characters, one per line including the header."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "What does awk -F, '$3 > 100 {print $1}' data.csv print?"
+options = ["The first field of rows whose third field is greater than 100", "The third column of every row", "Rows with more than 100 fields", "The sum of column 3"]
+answer = 1
+explain = "The pattern selects rows and the action prints a field."
+
+[[question]]
+track = "cli"
+gate = "D"
+prompt = "Given the input [{\"a\":1},{\"a\":2}], what does jq '.[].a' output?"
+options = ["[1, 2]", "{\"a\":1}", "1 and 2 on separate lines", "3"]
+answer = 3
+explain = ".[] iterates the array and .a extracts each value."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "In a bash script with set -euo pipefail, what does pipefail change?"
+options = ["It makes pipes faster", "A pipeline fails when any command in it fails, not only the last one", "It disables pipes", "It retries failed commands"]
+answer = 2
+explain = "Without it, a failing first stage is hidden by a successful last stage."
+
+[[question]]
+track = "cli"
+gate = "C"
+prompt = "Why can cut -d, -f2 give wrong results on real CSV files?"
+options = ["cut cannot read large files", "It counts fields from zero", "It splits on every comma, including commas inside quoted fields", "It needs a header row"]
+answer = 3
+explain = "Use a CSV aware tool such as qsv or Miller."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "You compute group sums with awk '{s[$1]+=$2} END {for (k in s) print k, s[k]}'. What must you remember about the output order?"
+options = ["It is sorted by key", "The order of for (k in s) is unspecified, so pipe the output to sort if order matters", "It follows the input order", "It is sorted by value"]
+answer = 2
+explain = "awk arrays are hash tables without a defined order."
+
+[[question]]
+track = "cli"
+gate = "B"
+prompt = "Why might a shell pipeline beat pandas on a 50 GB CSV?"
+options = ["Shell tools are written in Python", "pandas cannot read CSV", "The shell compresses data automatically", "The tools stream line by line in parallel processes with constant memory, while pandas loads the data into memory"]
+answer = 4
+explain = "Streaming avoids memory limits and overlaps the work of each stage."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "What speeds up processing a terabyte of gzipped logs on one machine with many cores the most?"
+options = ["Processing files in parallel streams, for example with GNU parallel, without writing intermediate data", "Decompressing everything to disk first", "One long single threaded pipeline", "Converting the logs to Excel"]
+answer = 1
+explain = "Parallel streams use all cores and avoid extra disk writes."
+
+[[question]]
+track = "cli"
+gate = "A"
+prompt = "What makes a command line data tool compose well with other tools?"
+options = ["A graphical interface", "Reading stdin, writing stdout, meaningful exit codes and errors on stderr", "Writing results to a fixed file name", "Prompting the user for options"]
+answer = 2
+explain = "These conventions let tools be chained in pipes and scripts."
+
+[[question]]
+track = "python"
+gate = "E"
+prompt = "What does print(7 / 2, 7 // 2) print in Python 3?"
+options = ["3 3", "3.5 3", "3.5 3.5", "3 3.5"]
+answer = 2
+explain = "/ is true division and // is floor division."
+
+[[question]]
+track = "python"
+gate = "E"
+prompt = "What does print(0.1 + 0.2 == 0.3) print?"
+options = ["True", "An error", "None", "False"]
+answer = 4
+explain = "Binary floating point cannot represent these decimals exactly."
+
+[[question]]
+track = "python"
+gate = "D"
+prompt = "What does this code print?"
+code = '''
+def add(x, items=[]):
+    items.append(x)
+    return items
+add(1)
+print(add(2))
+'''
+options = ["[2]", "[1, 2]", "[1]", "An error"]
+answer = 2
+explain = "The default list is created once and shared between calls."
+
+[[question]]
+track = "python"
+gate = "D"
+prompt = "Why use a generator to process a 10 GB file line by line?"
+options = ["Generators are faster at arithmetic", "It keeps memory constant by producing one item at a time", "Files cannot be read any other way", "Generators run in parallel"]
+answer = 2
+explain = "Generators are lazy."
+
+[[question]]
+track = "python"
+gate = "C"
+prompt = "In standard CPython, why does a thread pool speed up downloading 200 files but not a CPU heavy computation?"
+options = ["Threads are always faster", "Downloads use the GPU", "The GIL lets only one thread run Python code at a time, but it is released while waiting on I/O", "Thread pools disable the GIL"]
+answer = 3
+explain = "Use processes for CPU bound work."
+
+[[question]]
+track = "python"
+gate = "C"
+prompt = "What does functools.lru_cache do to a function?"
+options = ["Makes it run in parallel", "Stores results by argument so that repeated calls return without recomputing", "Logs its calls", "Validates its arguments"]
+answer = 2
+explain = "It memoizes up to a maximum number of entries."
+
+[[question]]
+track = "python"
+gate = "B"
+prompt = "What do PyO3 and maturin let you do?"
+options = ["Run Python in the browser", "Compile Python code to Rust", "Write Python extension modules in Rust and build wheels for them", "Remove the GIL"]
+answer = 3
+explain = "PyO3 provides the bindings and maturin the build."
+
+[[question]]
+track = "python"
+gate = "B"
+prompt = "How does property based testing with Hypothesis differ from example based tests?"
+options = ["It generates many inputs to check that stated properties hold, and shrinks failures to minimal examples", "It needs no assertions", "It only checks types", "It runs tests in production"]
+answer = 1
+explain = "You state invariants instead of individual cases."
+
+[[question]]
+track = "python"
+gate = "A"
+prompt = "What is the purpose of a deprecation period in a library's release policy?"
+options = ["Removing features immediately", "Hiding bugs", "Warning users about a change for some releases before removing or changing the behavior", "Slowing down development"]
+answer = 3
+explain = "Users get time to migrate before anything breaks."
+
+[[question]]
+track = "python"
+gate = "A"
+prompt = "What does cibuildwheel automate?"
+options = ["Writing documentation", "Publishing to conda only", "Type checking", "Building binary wheels for many platforms and Python versions in CI"]
+answer = 4
+explain = "Compiled extensions need a wheel per platform and version."
+
+[[question]]
+track = "workflow"
+gate = "E"
+prompt = "A notebook gives a correct result, but after Restart and Run All it fails. What most likely happened?"
+options = ["Jupyter has a bug", "Cells were run out of order or depended on deleted cells, so the saved state was not reproducible", "The kernel is too old", "The data changed size"]
+answer = 2
+explain = "Hidden kernel state made the earlier result possible."
+
+[[question]]
+track = "workflow"
+gate = "E"
+prompt = "What should the .gitignore of an analysis project usually include?"
+options = ["The source code", "The README", "Raw data files, large outputs and secrets", "The notebooks"]
+answer = 3
+explain = "Data and secrets belong outside the repository."
+
+[[question]]
+track = "workflow"
+gate = "D"
+prompt = "What does a lock file such as uv.lock or a fully pinned requirements file guarantee?"
+options = ["That the same exact package versions can be installed again", "That the code is correct", "That the packages are secure", "That the code runs faster"]
+answer = 1
+explain = "Pinned versions make environments reproducible."
+
+[[question]]
+track = "workflow"
+gate = "D"
+prompt = "Why keep raw data read only and write every change to processed outputs through code?"
+options = ["To save disk space", "Because Git requires it", "To speed up loading", "So that every transformation is reproducible and the original can always be recovered"]
+answer = 4
+explain = "The pipeline, not manual edits, defines the processed data."
+
+[[question]]
+track = "workflow"
+gate = "C"
+prompt = "What does DVC add to Git for data projects?"
+options = ["A faster Git", "Versioning of large data and model files stored outside Git, with small pointer files in the repository", "A notebook editor", "Automatic testing"]
+answer = 2
+explain = "Git tracks the pointers while the data lives in remote storage."
+
+[[question]]
+track = "workflow"
+gate = "C"
+prompt = "What does papermill do?"
+options = ["Converts notebooks to scripts", "Diffs notebooks", "Executes notebooks with injected parameters and saves the executed copies", "Hosts notebooks online"]
+answer = 3
+explain = "It turns a notebook into a parameterized, repeatable job."
+
+[[question]]
+track = "workflow"
+gate = "B"
+prompt = "Why pair notebooks with scripts through jupytext or strip outputs before committing?"
+options = ["To make notebooks run faster", "To get readable diffs and avoid merge conflicts in the output JSON", "Because Git cannot store notebooks", "To hide code"]
+answer = 2
+explain = "Notebook JSON with outputs makes reviews painful."
+
+[[question]]
+track = "workflow"
+gate = "B"
+prompt = "What do Nix or Pixi offer over a plain requirements file?"
+options = ["A faster Python interpreter", "Automatic notebook execution", "Data versioning", "Fully pinned environments including system libraries, reproducible across machines"]
+answer = 4
+explain = "They pin the whole dependency tree, not only Python packages."
+
+[[question]]
+track = "workflow"
+gate = "A"
+prompt = "An organization wants every published analysis to be reproducible. Which control is most effective?"
+options = ["Asking analysts to promise it", "Rerunning analyses automatically in clean environments in CI and comparing outputs before publishing", "Banning notebooks", "Storing only PDFs"]
+answer = 2
+explain = "Automated reruns catch problems that good intentions miss."
+
+[[question]]
+track = "workflow"
+gate = "A"
+prompt = "What does reactive execution in Marimo prevent that classic Jupyter allows?"
+options = ["Running Python", "Hidden state from cells run out of order, because dependent cells rerun automatically", "Plotting", "Markdown cells"]
+answer = 2
+explain = "The notebook is a dataflow graph that stays consistent."
+
+[[question]]
+track = "numpy"
+gate = "E"
+prompt = "What is the shape of np.zeros((3, 4)).sum(axis=0)?"
+options = ["(3,)", "(4,)", "(3, 4)", "()"]
+answer = 2
+explain = "Summing over axis 0 collapses the rows and leaves one value per column."
+
+[[question]]
+track = "numpy"
+gate = "E"
+prompt = "For a = np.array([-1, 2, -3, 4]), what does a[a > 0] return?"
+options = ["array([False, True, False, True])", "array([0, 2, 0, 4])", "array([2, 4])", "2"]
+answer = 3
+explain = "A boolean mask selects the elements where it is True."
+
+[[question]]
+track = "numpy"
+gate = "D"
+prompt = "What is the shape of np.ones((3, 1)) + np.ones((1, 4))?"
+options = ["An error", "(3, 1)", "(1, 4)", "(3, 4)"]
+answer = 4
+explain = "Dimensions of size 1 are broadcast to match."
+
+[[question]]
+track = "numpy"
+gate = "D"
+prompt = "b = a[1:3] for a NumPy array a, then b[0] = 99. What happens to a?"
+options = ["Nothing", "a[1] becomes 99, because the slice is a view", "a[0] becomes 99", "An error is raised"]
+answer = 2
+explain = "Basic slicing returns views that share memory with the original."
+
+[[question]]
+track = "numpy"
+gate = "C"
+prompt = "What does np.einsum('ij,jk->ik', A, B) compute?"
+options = ["The elementwise product", "The matrix product A @ B", "The outer product", "The trace of AB"]
+answer = 2
+explain = "The repeated index j is summed over."
+
+[[question]]
+track = "numpy"
+gate = "C"
+prompt = "Why can iterating over the columns of a C ordered 2D array be slower than over its rows?"
+options = ["Columns have more elements", "NumPy forbids column access", "The elements of a column are not contiguous in memory, so access has poor cache locality", "It is never slower"]
+answer = 3
+explain = "Strides make rows contiguous in C order."
+
+[[question]]
+track = "numpy"
+gate = "B"
+prompt = "What does numba's @njit do to a Python function?"
+options = ["Always runs it on a GPU", "Compiles it to machine code at the first call so that loops run at native speed", "Rewrites it with NumPy calls", "Parallelizes it across processes"]
+answer = 2
+explain = "It is a just in time compiler for numeric Python."
+
+[[question]]
+track = "numpy"
+gate = "B"
+prompt = "What does the array API standard enable?"
+options = ["A faster NumPy", "Automatic GPU use", "Storing arrays in Parquet", "Writing one array function that runs on NumPy, CuPy, JAX and PyTorch"]
+answer = 4
+explain = "Libraries that follow the standard share a common API."
+
+[[question]]
+track = "numpy"
+gate = "A"
+prompt = "What is DLPack used for?"
+options = ["Zero copy exchange of tensors between array libraries and devices", "Compressing arrays", "Distributed arrays", "Serializing arrays to disk"]
+answer = 1
+explain = "It is an in memory interchange protocol."
+
+[[question]]
+track = "numpy"
+gate = "A"
+prompt = "You write a custom CUDA kernel for a sum. What must you handle that an elementwise kernel does not?"
+options = ["Nothing", "Memory allocation on the CPU", "The GIL", "Combining partial results across threads and blocks, for example with shared memory and synchronization"]
+answer = 4
+explain = "Reductions need cooperation between threads."
+
+[[question]]
+track = "pandas"
+gate = "E"
+prompt = "What does df[\"city\"].value_counts() return?"
+options = ["The number of distinct cities", "Each city with the number of rows it appears in, sorted by count", "The rows sorted by city", "The first city"]
+answer = 2
+explain = "value_counts is a frequency table."
+
+[[question]]
+track = "pandas"
+gate = "E"
+prompt = "What is the difference between df.loc[2] and df.iloc[2]?"
+options = ["There is none", "loc selects columns and iloc selects rows", "iloc is always faster", "loc selects by the index label 2, iloc by position 2, the third row"]
+answer = 4
+explain = "Labels and positions differ after sorting or filtering."
+
+[[question]]
+track = "pandas"
+gate = "D"
+prompt = "Merging 1,000 orders with customers on customer_id returns 1,200 rows. What is the likely cause?"
+options = ["An inner join drops rows", "Duplicate customer_id values in the customers table", "Missing values in the orders", "The merge used the index"]
+answer = 2
+explain = "Use validate=\"many_to_one\" to catch duplicate keys."
+
+[[question]]
+track = "pandas"
+gate = "D"
+prompt = "What does df.groupby(\"g\")[\"x\"].transform(\"mean\") return?"
+options = ["One row per group", "The overall mean", "A Series as long as df, where each row holds its group's mean", "A DataFrame of group names"]
+answer = 3
+explain = "transform broadcasts the group result back to the rows."
+
+[[question]]
+track = "pandas"
+gate = "C"
+prompt = "Why does converting a string column with few distinct values to category usually cut memory?"
+options = ["It compresses the strings with gzip", "It removes duplicate rows", "Values become small integer codes plus one copy of each distinct string", "The categories are stored on disk"]
+answer = 3
+explain = "Categoricals store codes and a dictionary."
+
+[[question]]
+track = "pandas"
+gate = "C"
+prompt = "What does pd.merge_asof do?"
+options = ["An exact outer join", "Joins each row to the nearest earlier key in the other table, such as the last quote before a trade", "Appends rows", "Joins on the index only"]
+answer = 2
+explain = "Both tables must be sorted by the key."
+
+[[question]]
+track = "pandas"
+gate = "B"
+prompt = "What does Copy-on-Write change in pandas?"
+options = ["It copies the data on every operation", "It makes DataFrames immutable", "It disables NumPy views", "Derived objects behave as copies, and data is copied lazily only when one side is modified"]
+answer = 4
+explain = "It removes the chained assignment surprises."
+
+[[question]]
+track = "pandas"
+gate = "B"
+prompt = "To store a custom type such as money with a currency in a DataFrame column, what do you implement?"
+options = ["A subclass of DataFrame", "An ExtensionDtype and an ExtensionArray", "A custom accessor only", "A NumPy structured dtype"]
+answer = 2
+explain = "Extension arrays integrate custom types with pandas operations."
+
+[[question]]
+track = "pandas"
+gate = "A"
+prompt = "What does narwhals provide to library authors?"
+options = ["A faster pandas", "A thin compatibility layer for writing one dataframe function that accepts pandas, Polars, PyArrow and others", "A SQL engine", "A plotting backend"]
+answer = 2
+explain = "Libraries can support many dataframe types without depending on each."
+
+[[question]]
+track = "pandas"
+gate = "A"
+prompt = "How do you catch a performance regression in a pandas based library before a release?"
+options = ["Run benchmarks such as asv on every change and compare the timings against a baseline", "Read the code carefully", "Count lines of code", "Wait for user reports"]
+answer = 1
+explain = "Continuous benchmarking makes slowdowns visible early."
