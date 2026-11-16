@@ -1,0 +1,49 @@
+# Lab services for integration, API, resilience and security quests.
+# Services share their own network and publish ports to 127.0.0.1 only, never to other machines.
+name: test-hunter
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: hunter
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+    networks: [lab]
+
+  redis:
+    image: redis:7
+    ports: ["127.0.0.1:6379:6379"]
+    networks: [lab]
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    networks: [lab]
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address :9001
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    networks: [lab]
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+    networks: [lab]
+
+  wiremock:
+    image: wiremock/wiremock
+    ports: ["127.0.0.1:8089:8080"]
+    volumes: ["./lab/wiremock:/home/wiremock"]
+    networks: [lab]
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy
+    ports: ["127.0.0.1:8474:8474", "127.0.0.1:15432:15432"]
+    networks: [lab]
+
+networks:
+  lab: {}

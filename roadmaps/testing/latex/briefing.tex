@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Testing roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,114 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+A test is a question you ask a program, written so that a machine can ask it again forever. This
+roadmap teaches you to ask good questions: to think in tests before code exists, to build with
+tests as your design tool, to analyze software through tests you write for code that is not yours,
+and finally to build the tools other testers use. It starts with a single assertion and ends at
+the research frontier, across every layer of software and every major language.
 \end{pqWindow}
+
+\pqSection{The one rule}
+Everything adversarial in this roadmap happens in \textbf{your own environment}. Load tests,
+security scans, fuzzing campaigns, chaos experiments and attacks run only against software you
+built or run yourself: your code, your containers, your lab networks, your devices, and open source
+projects you run locally. Every attack quest ends in a fix and a regression test. Never load test,
+scan or attack a service, network or account you do not own. When you find a security bug in
+someone else's open source project, report it privately through its security policy and follow
+coordinated disclosure.
+
+\pqSection{Many languages, one craft}
+The method tracks (foundations, unit craft, TDD, doubles, BDD, properties, coverage and mutation,
+exploration) are language agnostic: do them in your main language. The language tracks (Python,
+JavaScript and TypeScript, Java and Kotlin, C\#, C and C++, Go, Rust, and the polyglot track) teach
+each ecosystem's frameworks in depth. You do not have to walk every language track: the assessment
+places you per track, and a language you never use can stay at E-Rank forever. The language
+roadmaps in this series teach the languages themselves.
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{Toolchains}: your main language plus the ones whose tracks you walk, each with its
+        standard test runner (pytest, Vitest or Jest, JUnit 5 with Gradle or Maven,
+        {\ttfamily dotnet test}, CMake with CTest, {\ttfamily go test}, {\ttfamily cargo test}).
+  \item \textbf{Containers}: Docker and Docker Compose for Testcontainers and the lab services
+        (PostgreSQL, Redis, RabbitMQ or Kafka, MinIO, Mailpit, WireMock, Toxiproxy), and later
+        kind or k3d for a local Kubernetes.
+  \item \textbf{Browsers and devices}: Playwright with its bundled browsers, Selenium, an Android
+        emulator, and an iOS simulator if you have a Mac. Maestro covers mobile flows without one.
+  \item \textbf{Analysis}: coverage tools per language, a mutation tool per language (mutmut,
+        Stryker, PIT, Stryker.NET, Mull, gremlins, cargo-mutants), Clang with its sanitizers,
+        Valgrind, Semgrep, CodeQL and OWASP ZAP.
+  \item \textbf{Generators and fuzzers}: Hypothesis, fast-check, jqwik, FsCheck, proptest,
+        libFuzzer, AFL++, Atheris, Jazzer and cargo-fuzz.
+  \item \textbf{Load and chaos}: k6, Locust, Gatling or JMeter, wrk2, HdrHistogram, Toxiproxy and
+        Chaos Mesh.
+  \item \textbf{Verification}: the TLA+ tools, Alloy, Dafny, KLEE and CBMC when you reach them.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{The Art of Software Testing} by Glenford Myers and \emph{Introduction to Software
+        Testing} by Paul Ammann and Jeff Offutt, for the foundations and coverage criteria.
+  \item \emph{Lessons Learned in Software Testing} by Cem Kaner, James Bach and Bret Pettichord,
+        and \emph{Explore It!} by Elisabeth Hendrickson, for the thinking tester.
+  \item \emph{Test Driven Development: By Example} by Kent Beck, \emph{Growing Object-Oriented
+        Software, Guided by Tests} by Steve Freeman and Nat Pryce, and \emph{Working Effectively
+        with Legacy Code} by Michael Feathers.
+  \item \emph{xUnit Test Patterns} by Gerard Meszaros and \emph{Unit Testing Principles, Practices,
+        and Patterns} by Vladimir Khorikov, for the craft of test code.
+  \item \emph{Specification by Example} by Gojko Adzic and \emph{Agile Testing} by Lisa Crispin and
+        Janet Gregory, for BDD and testing in teams.
+  \item \emph{Property-Based Testing with PropEr, Erlang, and Elixir} by Fred Hebert, the
+        QuickCheck paper by Koen Claessen and John Hughes, and the Hypothesis documentation.
+  \item \emph{The Fuzzing Book} and \emph{The Debugging Book} by Andreas Zeller and colleagues
+        (free online), and \emph{Why Programs Fail} by Andreas Zeller.
+  \item \emph{Software Engineering at Google}, chapters 11 to 14 on testing (free online), and
+        \emph{Continuous Delivery} by Jez Humble and David Farley.
+  \item \emph{Systems Performance} by Brendan Gregg, \emph{Chaos Engineering} by Casey Rosenthal
+        and Nora Jones, the Jepsen analyses, and \emph{Practical TLA+} by Hillel Wayne.
+  \item Standards and syllabi read from the source: the ISTQB Foundation and Advanced syllabi,
+        ISO/IEC/IEEE 29119, WCAG 2.2, and the OWASP Web Security Testing Guide and ASVS.
 \end{itemize}
+
+\pqSection{Your workbench}
+Every quest lives in one workbench repository. The roadmap folder contains a guide
+({\ttfamily roadmaps/testing/WORKSPACE.md}) and a starter template
+({\ttfamily roadmaps/testing/workspace}). In short:
+
+\begin{itemize}
+  \item \textbf{The targets grow with you.} E-Rank gives you a kata kit and a small notes API.
+        D-Rank adds the Ledger library and the Taskboard web app. C-Rank builds \textbf{the
+        Market}, a marketplace with a web front end, an API, a database, a queue and a worker,
+        which splits into a platform of services at B-Rank and carries the A-Rank work.
+  \item \textbf{An adopted project.} At B-Rank you adopt an open source project and test it from
+        every angle for the whole rank, contributing upstream as you go. Field work on other
+        people's code continues to the end.
+  \item \textbf{Your own tools.} From D-Rank on you build the tools you use: a runner, an assertion
+        and a mocking library, coverage, mutation, property testing, a fuzzer, a simulator. At
+        S-Rank they become campaigns of their own.
+  \item \textbf{A journal.} Session notes, bug reports and experiment write ups live next to the
+        code, because a tester's notes are part of the work.
+\end{itemize}
+
+\pqSection{The path}
+Each rank repeats one loop: \textbf{design} tests on purpose with a named technique,
+\textbf{automate} them with the right tool at the right level, \textbf{measure} how good they are
+with coverage, mutation and the bugs they find, \textbf{break} the system with generated inputs,
+load and faults, and \textbf{share} what you learned with a report, a contribution or a lesson.
+By the end you will think in tests, build with them, analyze any codebase through them, and have
+built the machinery that makes them work.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and how to know it works. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
