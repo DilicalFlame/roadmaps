@@ -1,0 +1,2554 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+
+[[question]]
+track = "foundations"
+gate = "E"
+prompt = "A bug in code puts a wrong value in a variable, and the program then prints a wrong total. In standard terminology, the wrong printed total is the..."
+options = ["fault", "failure", "error", "defect report"]
+answer = 2
+explain = "The fault is in the code, the error is the wrong internal state, and the failure is the wrong behavior that is observed."
+
+[[question]]
+track = "foundations"
+gate = "E"
+prompt = "A field accepts integers from 1 to 100. With two value boundary value analysis, which inputs test the boundaries?"
+options = ["0, 1, 100 and 101", "1, 50 and 100", "-1, 0, 50 and 51", "1, 2, 99 and 100"]
+answer = 1
+explain = "Each boundary is tested together with its nearest invalid neighbor."
+
+[[question]]
+track = "foundations"
+gate = "D"
+prompt = "A function contains only `if (a > 0 && b > 0) { ... }`. What is the minimum number of tests for full decision (branch) coverage?"
+options = ["1", "3", "4", "2"]
+answer = 4
+explain = "One test where the decision is true and one where it is false."
+
+[[question]]
+track = "foundations"
+gate = "D"
+prompt = "A turnstile has states Locked and Unlocked, events coin and push, and a defined transition for every state and event pair. How many transitions must be exercised for all transitions coverage?"
+options = ["2", "3", "4", "8"]
+answer = 3
+explain = "Two states times two events gives four transitions, each of which must be exercised once."
+
+[[question]]
+track = "foundations"
+gate = "C"
+prompt = "What is the minimum number of tests that achieves MC/DC for the decision `A && B && C`?"
+options = ["3", "4", "6", "8"]
+answer = 2
+explain = "For n conditions joined by AND, n plus 1 tests suffice: TTT, FTT, TFT and TTF."
+
+[[question]]
+track = "foundations"
+gate = "C"
+prompt = "Ten parameters have three values each. About how many tests does a good pairwise covering array need?"
+options = ["Between 9 and 20", "About 100", "About 1000", "59049"]
+answer = 1
+explain = "At least 3 times 3 tests are needed and good arrays stay close to that, while all combinations would be 3 to the power 10."
+
+[[question]]
+track = "foundations"
+gate = "B"
+prompt = "Spectrum based fault localization with the Ochiai formula ranks a statement highest when it is..."
+options = ["executed by many passing tests", "the one with the highest cyclomatic complexity", "the most recently changed line", "executed by all failing tests and few passing ones"]
+answer = 4
+explain = "Ochiai divides the failing executions of a statement by the square root of total failures times all its executions."
+
+[[question]]
+track = "foundations"
+gate = "B"
+prompt = "What does the ddmin delta debugging algorithm guarantee about the input it returns?"
+options = ["It is the smallest failing input that exists", "It contains only the faulty statement", "It is 1-minimal: removing any single part makes the failure disappear", "It is found in linear time in every case"]
+answer = 3
+explain = "ddmin guarantees 1-minimality, not a global minimum."
+
+[[question]]
+track = "foundations"
+gate = "A"
+prompt = "In an experiment comparing two techniques, group A is all senior engineers and group B all juniors. Which threat to validity is this mainly?"
+options = ["Construct validity", "Internal validity, through selection bias", "External validity", "Conclusion validity"]
+answer = 2
+explain = "A difference between groups other than the treatment threatens internal validity."
+
+[[question]]
+track = "foundations"
+gate = "A"
+prompt = "Back to back testing of three independent implementations is weakest at detecting which faults?"
+options = ["Faults shared by all of them through a common misreading of the specification", "Crashes in one implementation", "Different results between implementations", "Output that only one implementation produces"]
+answer = 1
+explain = "If every version agrees on the same wrong answer, comparison cannot reveal it."
+
+[[question]]
+track = "unit"
+gate = "E"
+prompt = "In the Arrange, Act, Assert pattern, what belongs in the Act step?"
+options = ["Creating the test data", "Checking the result", "Cleaning up resources", "The single call to the behavior under test"]
+answer = 4
+explain = "Arrange sets up, Act performs the one behavior, Assert verifies the outcome."
+
+[[question]]
+track = "unit"
+gate = "E"
+prompt = "What happens when pytest runs this test?"
+code = '''
+def test_sum():
+    assert 0.1 + 0.2 == 0.3
+'''
+options = ["It passes", "It raises a TypeError", "It fails, because 0.1 + 0.2 is 0.30000000000000004 in binary floating point", "pytest skips it"]
+answer = 3
+explain = "Compare floats with a tolerance, for example `pytest.approx(0.3)`."
+
+[[question]]
+track = "unit"
+gate = "D"
+prompt = "Which test smell describes a test that depends on data, such as a file or a database row, that is not visible in the test itself?"
+options = ["Eager Test", "Mystery Guest", "Assertion Roulette", "Slow Poke"]
+answer = 2
+explain = "The hidden external resource is the mystery guest."
+
+[[question]]
+track = "unit"
+gate = "D"
+prompt = "In legacy code, the sprout method technique means..."
+options = ["writing the new logic in a new, tested method and calling it from the old code", "deleting the untested code", "extracting an interface for every class", "wrapping the old method with logging"]
+answer = 1
+explain = "You add tested code next to untested code instead of editing the untested code."
+
+[[question]]
+track = "unit"
+gate = "C"
+prompt = "What is the main testing benefit of functional core, imperative shell?"
+options = ["Faster I/O", "It removes the need for any integration tests", "It makes the code thread safe", "Decisions live in pure functions that can be tested without test doubles"]
+answer = 4
+explain = "Pure logic is easy to test; only the thin shell needs I/O."
+
+[[question]]
+track = "unit"
+gate = "C"
+prompt = "An approval test fails after a code change. What is the right reaction?"
+options = ["Always accept the new output", "Delete the approved file", "Review the diff and approve it only if the change was intended", "Raise the test timeout"]
+answer = 3
+explain = "An approval is a human decision about whether the new output is correct."
+
+[[question]]
+track = "unit"
+gate = "B"
+prompt = "Why use a relative tolerance instead of an absolute one when comparing large floating point results?"
+options = ["Relative comparisons are faster", "Absolute error grows with magnitude, so a fixed absolute tolerance is too strict for large values and too loose for tiny ones", "IEEE 754 forbids absolute comparisons", "Relative tolerance ignores NaN"]
+answer = 2
+explain = "Precision is relative to magnitude in floating point."
+
+[[question]]
+track = "unit"
+gate = "B"
+prompt = "A build tool must produce byte identical output. What is the most common source of nondeterminism to test for?"
+options = ["Timestamps and file ordering embedded in the output", "The CPU cache size", "The screen resolution", "The number of compiler warnings"]
+answer = 1
+explain = "Embedded build times and directory listing order are the classic causes."
+
+[[question]]
+track = "unit"
+gate = "A"
+prompt = "After migrating 10000 tests with a codemod, what best shows that no test lost its meaning?"
+options = ["All tests still pass", "Line coverage is unchanged", "The test count is unchanged", "The mutation score per module is unchanged or higher"]
+answer = 4
+explain = "Tests can pass while checking nothing; the mutation score measures detection power."
+
+[[question]]
+track = "unit"
+gate = "A"
+prompt = "Which risk is most specific to unit tests generated by an LLM from existing code?"
+options = ["They always run slower", "They cannot run in CI", "They may enshrine current buggy behavior as the expected result", "They never compile"]
+answer = 3
+explain = "Generated from the code itself, they inherit its bugs as their oracle."
+
+[[question]]
+track = "tdd"
+gate = "E"
+prompt = "What is the order of the TDD cycle?"
+options = ["Green, red, refactor", "Red, green, refactor", "Refactor, red, green", "Red, refactor, green"]
+answer = 2
+explain = "Write a failing test, make it pass, then clean up."
+
+[[question]]
+track = "tdd"
+gate = "E"
+prompt = "In \"fake it till you make it\", what do you write first to pass a new failing test?"
+options = ["A hard coded return value that makes the test pass", "The complete general algorithm", "A mock of the function", "Nothing; you delete the test"]
+answer = 1
+explain = "Later tests force the fake to become real code."
+
+[[question]]
+track = "tdd"
+gate = "D"
+prompt = "Triangulation in TDD means..."
+options = ["testing from three architectural layers", "writing three assertions per test", "pairing with two other people", "adding another example that forces you to generalize a faked implementation"]
+answer = 4
+explain = "A second or third example breaks the hard coded answer."
+
+[[question]]
+track = "tdd"
+gate = "D"
+prompt = "When do you refactor in TDD?"
+options = ["Only while tests are red", "Before writing any test", "Only when all tests are green", "Never"]
+answer = 3
+explain = "Refactoring changes structure under the safety of a green suite."
+
+[[question]]
+track = "tdd"
+gate = "C"
+prompt = "Outside in TDD in the London school style usually starts from..."
+options = ["the innermost domain object", "a failing acceptance test at the system boundary, discovering collaborators as mocks", "the database schema", "a load test"]
+answer = 2
+explain = "You work inward from the boundary, mocking the roles you discover."
+
+[[question]]
+track = "tdd"
+gate = "C"
+prompt = "In double loop TDD, the outer loop is..."
+options = ["a failing acceptance test that stays red while inner unit cycles run", "a refactoring loop", "the CI pipeline", "a code review"]
+answer = 1
+explain = "The acceptance test passes only when the feature is complete."
+
+[[question]]
+track = "tdd"
+gate = "B"
+prompt = "What is the TDD anti pattern called \"the mockery\"?"
+options = ["A test that mocks nothing", "A test that uses only fakes", "A test that is too slow", "A test with so many mocks that it checks the mocks rather than the code"]
+answer = 4
+explain = "When everything is mocked, the test verifies its own setup."
+
+[[question]]
+track = "tdd"
+gate = "B"
+prompt = "Test driving a crash safe storage engine, which acceptance test is most valuable?"
+options = ["Check that the data file exists", "Time a single write", "Kill the process after each write and assert that recovery returns every acknowledged write", "Run every test against a mock disk"]
+answer = 3
+explain = "Crash recovery is the contract; acknowledged writes must survive."
+
+[[question]]
+track = "tdd"
+gate = "A"
+prompt = "In a strangler fig migration with a parallel run, how are discrepancies found?"
+options = ["By code review", "By sending the same requests to the old and new code and comparing results", "By unit tests of the old code only", "By canary deploys alone"]
+answer = 2
+explain = "The old system acts as the oracle for the new one."
+
+[[question]]
+track = "tdd"
+gate = "A"
+prompt = "Which measure best shows whether TDD adoption helped a team?"
+options = ["Escaped defects and lead time, compared with a baseline before adoption", "Lines of test code", "Number of commits", "Coverage alone"]
+answer = 1
+explain = "Outcome measures against a baseline, not activity counts."
+
+[[question]]
+track = "doubles"
+gate = "E"
+prompt = "A test replaces a weather service with an object that always returns 25 degrees. What kind of double is it?"
+options = ["Spy", "Dummy", "Mock", "Stub"]
+answer = 4
+explain = "A stub returns canned answers."
+
+[[question]]
+track = "doubles"
+gate = "E"
+prompt = "Which double records the calls it receives so that the test can check them afterwards?"
+options = ["Dummy", "Stub", "Spy", "Fake"]
+answer = 3
+explain = "A spy records interactions for later assertions."
+
+[[question]]
+track = "doubles"
+gate = "D"
+prompt = "`shop.py` does `from pricing import get_price`. Which target do you patch to replace `get_price` for code in `shop.py`?"
+options = ["`pricing.get_price`", "`shop.get_price`", "`builtins.get_price`", "`get_price`"]
+answer = 2
+explain = "Patch the name where it is looked up, not where it is defined."
+
+[[question]]
+track = "doubles"
+gate = "D"
+prompt = "\"Don't mock what you don't own\" suggests that for a third party SDK you should..."
+options = ["wrap it in your own adapter, mock the adapter, and test the adapter against the real SDK", "mock the SDK classes directly", "never test code that uses it", "vendor the SDK into your repository"]
+answer = 1
+explain = "Your adapter is a role you own and can define precisely."
+
+[[question]]
+track = "doubles"
+gate = "C"
+prompt = "A fake repository passes every test, but production fails on a unique constraint the fake never enforced. What prevents this?"
+options = ["More mocks", "Deleting the fake", "Raising coverage", "Running one contract suite against both the fake and the real repository"]
+answer = 4
+explain = "Contract tests keep fakes faithful to the real thing."
+
+[[question]]
+track = "doubles"
+gate = "C"
+prompt = "How does a fake differ from a stub?"
+options = ["They are the same", "A stub verifies calls", "A fake has a working simplified implementation such as an in memory database; a stub returns canned answers", "A fake verifies calls"]
+answer = 3
+explain = "Fakes behave; stubs answer."
+
+[[question]]
+track = "doubles"
+gate = "B"
+prompt = "Why can Moq or NSubstitute not mock a non virtual method of a class?"
+options = ["Licensing rules", "They generate runtime subclasses (proxies), which can only override virtual members", ".NET forbids reflection", "Non virtual methods are always static"]
+answer = 2
+explain = "Castle DynamicProxy overrides virtual members only."
+
+[[question]]
+track = "doubles"
+gate = "B"
+prompt = "What is the nullables pattern?"
+options = ["Production classes with a built in off switch for their infrastructure, used by tests instead of mocks", "Returning null from fakes", "Nullable reference types", "Testing null inputs"]
+answer = 1
+explain = "A nullable instance runs real logic with its outside world turned off."
+
+[[question]]
+track = "doubles"
+gate = "A"
+prompt = "What are hermetic servers in Google's sense?"
+options = ["Servers without network cards", "Servers with encrypted disks", "Mock servers running in production", "The system under test started with all its dependencies in process or sandboxed, so end to end tests need no outside services"]
+answer = 4
+explain = "Hermeticity removes external dependencies from end to end tests."
+
+[[question]]
+track = "doubles"
+gate = "A"
+prompt = "Deterministic replay testing records which inputs?"
+options = ["Only HTTP bodies", "Only logs", "Every nondeterministic input, such as time, randomness and network responses", "Only database state"]
+answer = 3
+explain = "Replaying all nondeterministic inputs reproduces the run exactly."
+
+[[question]]
+track = "exploratory"
+gate = "E"
+prompt = "Which bug report title is the most useful?"
+options = ["It does not work", "Checkout button does nothing when the cart holds more than 99 items", "Bug in shop", "URGENT"]
+answer = 2
+explain = "A good title names the symptom and the condition."
+
+[[question]]
+track = "exploratory"
+gate = "E"
+prompt = "A typo in the company name on the home page is usually..."
+options = ["low severity, high priority", "high severity, low priority", "high severity, high priority", "low severity, low priority"]
+answer = 1
+explain = "Little functional impact, but visible and embarrassing, so it is fixed soon."
+
+[[question]]
+track = "exploratory"
+gate = "D"
+prompt = "In session based test management, a charter is..."
+options = ["a script of exact steps", "a bug report template", "the release test plan", "a mission for a time boxed session: what to explore and what to look for"]
+answer = 4
+explain = "Charters guide exploration without scripting it."
+
+[[question]]
+track = "exploratory"
+gate = "D"
+prompt = "HICCUPPS is a set of..."
+options = ["boundary value techniques", "security checks", "consistency oracles, such as history, image, comparable products, claims and standards", "performance metrics"]
+answer = 3
+explain = "Each letter names something the product should be consistent with."
+
+[[question]]
+track = "exploratory"
+gate = "C"
+prompt = "A crash happens only with one particular 5 MB file. What is the fastest systematic route to a minimal reproducer?"
+options = ["Read the whole file", "Cut the file in halves again and again, keeping a half that still crashes", "Try other files", "Restart the app"]
+answer = 2
+explain = "Bisection on the input shrinks it quickly."
+
+[[question]]
+track = "exploratory"
+gate = "C"
+prompt = "What is risk storming used for?"
+options = ["Identifying quality risks with stakeholders and deciding which to test and how", "Running load tests", "Fixing bugs faster", "Estimating story points"]
+answer = 1
+explain = "It is a collaborative risk analysis that shapes the test strategy."
+
+[[question]]
+track = "exploratory"
+gate = "B"
+prompt = "In session based test management, the TBS metrics split session time into..."
+options = ["time, budget and scope", "tests, builds and scripts", "triage, backlog and sprint", "testing, bug investigation and setup"]
+answer = 4
+explain = "TBS shows how much of a session went into actual testing."
+
+[[question]]
+track = "exploratory"
+gate = "B"
+prompt = "Using production analytics to steer exploration is most useful for..."
+options = ["replacing all exploratory testing", "measuring code coverage", "finding the most and the least used paths so both get attention", "writing unit tests"]
+answer = 3
+explain = "Usage data shows where users go and where nobody has looked."
+
+[[question]]
+track = "exploratory"
+gate = "A"
+prompt = "The Heuristic Test Strategy Model organizes test thinking around..."
+options = ["unit, integration and system levels", "project environment, product elements, quality criteria and test techniques", "risk, cost and time", "plan, do, check and act"]
+answer = 2
+explain = "These four areas prompt a complete strategy."
+
+[[question]]
+track = "exploratory"
+gate = "A"
+prompt = "Classic usability guidance from Nielsen says that per iteration of a usability study, about how many users find most problems?"
+options = ["About 5", "1", "50", "500"]
+answer = 1
+explain = "Small rounds of about five users, repeated, find most issues cheaply."
+
+[[question]]
+track = "bdd"
+gate = "D"
+prompt = "In Gherkin, what runs the same scenario once per row of data?"
+options = ["Background", "Rule", "Feature", "Scenario Outline with Examples"]
+answer = 4
+explain = "Each Examples row instantiates the outline once."
+
+[[question]]
+track = "bdd"
+gate = "D"
+prompt = "Which step is written in declarative style?"
+options = ["When I click the button with id \"submit\"", "When I type \"bob\" into the field \"user\"", "When Bob logs in with a valid password", "When I wait 3 seconds"]
+answer = 3
+explain = "Declarative steps state intent, not UI mechanics."
+
+[[question]]
+track = "bdd"
+gate = "C"
+prompt = "In BDD, who are the three amigos?"
+options = ["Three testers", "The business, development and testing perspectives discussing a story together", "Three CI stages", "Product, design and marketing"]
+answer = 2
+explain = "The perspectives matter more than the job titles."
+
+[[question]]
+track = "bdd"
+gate = "C"
+prompt = "In the screenplay pattern, how does an actor interact with the system?"
+options = ["Through abilities, performing tasks and asking questions", "Through page objects only", "Through step definitions only", "Through fixtures"]
+answer = 1
+explain = "Actors have abilities, perform tasks and ask questions."
+
+[[question]]
+track = "bdd"
+gate = "B"
+prompt = "What is a Cucumber expression such as `I have {int} cukes`?"
+options = ["A regular expression", "A Gherkin keyword", "A tag", "A simpler placeholder syntax whose typed parameters are converted to values"]
+answer = 4
+explain = "`{int}` matches an integer and passes it to the step as a number."
+
+[[question]]
+track = "bdd"
+gate = "B"
+prompt = "Why is a 40 row scenario outline that checks a calculation a smell?"
+options = ["Gherkin forbids it", "It runs too fast", "The detailed cases belong in a unit test table; scenarios should illustrate the business rule", "Outlines are deprecated"]
+answer = 3
+explain = "Scenarios communicate rules; exhaustive data belongs at a lower level."
+
+[[question]]
+track = "bdd"
+gate = "A"
+prompt = "During a rewrite, a parity scenario suite should run against..."
+options = ["only the new system", "both the legacy and the new system, with the same scenarios", "only the legacy system", "production only"]
+answer = 2
+explain = "Running both proves they behave the same."
+
+[[question]]
+track = "bdd"
+gate = "A"
+prompt = "What does linking scenarios to requirement ids mainly give you?"
+options = ["Traceability for audits and impact analysis", "Speed", "Test isolation", "Parallel execution"]
+answer = 1
+explain = "You can show which requirement is verified by what and what a change affects."
+
+[[question]]
+track = "property"
+gate = "D"
+prompt = "Which of these is a round trip property?"
+options = ["`sort(xs)` has the same length as `xs`", "`max(xs) >= min(xs)`", "`reverse(xs)` is a list", "`decode(encode(x)) == x`"]
+answer = 4
+explain = "Encoding then decoding must give back the original value."
+
+[[question]]
+track = "property"
+gate = "D"
+prompt = "When a property fails, what does shrinking do?"
+options = ["Reduces test run time", "Removes passing tests", "Searches for a smaller input that still fails", "Compresses the logs"]
+answer = 3
+explain = "A minimal counterexample makes the bug easy to understand."
+
+[[question]]
+track = "property"
+gate = "C"
+prompt = "In a stateful, model based property test, what is compared after each command?"
+options = ["Code coverage", "The state or results of the system under test against a simple model", "Timing", "Logs"]
+answer = 2
+explain = "The model is the oracle for every step."
+
+[[question]]
+track = "property"
+gate = "C"
+prompt = "Which is a valid metamorphic relation for a search engine?"
+options = ["Adding a term joined with OR must not shrink the result set", "Results come back in under one second", "The first result is always correct", "No result contains a stop word"]
+answer = 1
+explain = "It relates the outputs of two related inputs without needing the exact answer."
+
+[[question]]
+track = "property"
+gate = "B"
+prompt = "Hypothesis shrinks failures at the level of..."
+options = ["the generated Python object only", "the source code", "test names", "the underlying choice sequence drawn during generation, so every strategy shrinks without custom code"]
+answer = 4
+explain = "Shrinking the choices and regenerating gives shrinking for free."
+
+[[question]]
+track = "property"
+gate = "B"
+prompt = "What is parallel state machine testing mainly for?"
+options = ["Running tests faster", "Running tests on many machines", "Finding race conditions by running command sequences concurrently and checking linearizability", "Testing GPU code"]
+answer = 3
+explain = "Concurrent runs are checked against some sequential order of the model."
+
+[[question]]
+track = "property"
+gate = "A"
+prompt = "A correct randomized algorithm is checked 1000 times with a statistical test at a 1 percent significance level. How many false failures do you expect?"
+options = ["0", "About 10", "About 100", "1000"]
+answer = 2
+explain = "The significance level is the false failure rate per run."
+
+[[question]]
+track = "property"
+gate = "A"
+prompt = "How do you best show with properties that a large refactoring preserved behavior?"
+options = ["Differential properties comparing the old and new implementations on generated inputs", "Snapshot tests", "Code review", "Higher coverage"]
+answer = 1
+explain = "The old code becomes the oracle."
+
+[[question]]
+track = "adequacy"
+gate = "D"
+prompt = "A suite has 100 percent line coverage and no assertions. Which mutants can it kill?"
+options = ["All of them", "None, ever", "About half", "Only those that make the code crash, throw or hang"]
+answer = 4
+explain = "Without assertions only crashes and errors are detected."
+
+[[question]]
+track = "adequacy"
+gate = "D"
+prompt = "A surviving mutant that behaves exactly like the original on every input is..."
+options = ["a stubborn mutant", "a higher order mutant", "an equivalent mutant", "a trivial mutant"]
+answer = 3
+explain = "No test can ever kill an equivalent mutant."
+
+[[question]]
+track = "adequacy"
+gate = "C"
+prompt = "The line `return a > 0 and b > 0` runs in every test, but `b > 0` is never false. Which metric reveals the gap?"
+options = ["Line coverage", "Condition coverage", "Function coverage", "Statement coverage"]
+answer = 2
+explain = "Condition coverage requires each condition to be both true and false."
+
+[[question]]
+track = "adequacy"
+gate = "C"
+prompt = "You seed 20 bugs. The tests find 10 seeded bugs and 30 real ones. What is the estimated total number of real bugs?"
+options = ["60", "30", "40", "300"]
+answer = 1
+explain = "Half of the seeded bugs were found, so 30 real bugs are about half of the real total."
+
+[[question]]
+track = "adequacy"
+gate = "B"
+prompt = "How do mutant schemata speed up mutation testing?"
+options = ["By running fewer tests", "By skipping equivalent mutants", "By using GPUs", "By compiling all mutants into one program with switches, so no mutant needs its own compile"]
+answer = 4
+explain = "One build serves every mutant."
+
+[[question]]
+track = "adequacy"
+gate = "B"
+prompt = "Mutant A is subsumed by mutant B when..."
+options = ["they are identical", "every test that kills A also kills B", "every test that kills B also kills A", "neither can be killed"]
+answer = 3
+explain = "Killing B then guarantees killing A, so A adds nothing."
+
+[[question]]
+track = "adequacy"
+gate = "A"
+prompt = "What must MC/DC evidence show for each condition?"
+options = ["It is true at least once", "It independently affects the decision outcome while the other conditions are held fixed", "It is evaluated in every test", "It is covered by a unit test"]
+answer = 2
+explain = "Independent effect is the heart of MC/DC."
+
+[[question]]
+track = "adequacy"
+gate = "A"
+prompt = "What does APFD measure?"
+options = ["How early a prioritized test order detects faults", "Assertions per function", "The average pass fraction", "API failure density"]
+answer = 1
+explain = "Average Percentage of Faults Detected rewards finding faults early."
+
+[[question]]
+track = "py"
+gate = "E"
+prompt = "Which file name does pytest collect by default?"
+options = ["`tests.py.txt`", "`math_tests.txt`", "`mathtest.py`", "`test_math.py`"]
+answer = 4
+explain = "By default pytest collects `test_*.py` and `*_test.py` files."
+
+[[question]]
+track = "py"
+gate = "E"
+prompt = "What does `pytest -x` do?"
+options = ["Runs tests in parallel", "Excludes slow tests", "Stops after the first failure", "Shows extra output"]
+answer = 3
+explain = "`-x` is short for `--exitfirst`."
+
+[[question]]
+track = "py"
+gate = "D"
+prompt = "Three tests in the same module use this fixture. How many times is \"setup\" printed?"
+code = '''
+@pytest.fixture(scope="module")
+def db():
+    print("setup")
+    yield Database()
+    print("teardown")
+'''
+options = ["0", "1", "3", "6"]
+answer = 2
+explain = "A module scoped fixture is created once per module."
+
+[[question]]
+track = "py"
+gate = "D"
+prompt = "Why pass `autospec=True` to `unittest.mock.patch`?"
+options = ["So the mock enforces the real signature and misspelled methods or wrong arguments fail", "To make tests faster", "To record network calls", "To make the mock async"]
+answer = 1
+explain = "Without a spec a mock accepts any attribute and any call."
+
+[[question]]
+track = "py"
+gate = "C"
+prompt = "What does pytest-xdist do with `-n auto`?"
+options = ["Retries failures automatically", "Generates tests", "Installs dependencies", "Runs tests across worker processes, one per CPU"]
+answer = 4
+explain = "It distributes the suite across processes."
+
+[[question]]
+track = "py"
+gate = "C"
+prompt = "In Hypothesis, what does `@example(...)` do?"
+options = ["Replaces generation", "Only documents the test", "Adds an explicit case that always runs alongside the generated ones", "Sets the seed"]
+answer = 3
+explain = "Explicit examples pin known edge cases."
+
+[[question]]
+track = "py"
+gate = "B"
+prompt = "How does pytest show both sides of a failing `assert a == b`?"
+options = ["It parses stdout", "An import hook rewrites assert statements in test modules to record intermediate values", "It attaches a debugger", "It reruns the test"]
+answer = 2
+explain = "Assertion rewriting happens when test modules are imported."
+
+[[question]]
+track = "py"
+gate = "B"
+prompt = "What is the `pytester` fixture for?"
+options = ["Testing pytest plugins by running pytest inside an isolated temporary directory", "Measuring performance", "Testing Django apps", "Generating fixtures"]
+answer = 1
+explain = "Plugin authors use it to run pytest on generated test files."
+
+[[question]]
+track = "py"
+gate = "A"
+prompt = "Which tool is the standard choice for tracking a Python library's benchmarks across its commit history?"
+options = ["pytest-xdist", "tox", "mypy", "airspeed velocity (asv)"]
+answer = 4
+explain = "asv runs benchmarks over many commits and plots the history."
+
+[[question]]
+track = "py"
+gate = "A"
+prompt = "What changes for testing on a free threaded CPython build?"
+options = ["Nothing", "Tests run single threaded", "Code that relied on the GIL for atomicity can now race, so stress and race tests become necessary", "Asserts are disabled"]
+answer = 3
+explain = "Without the GIL, thread safety must be tested explicitly."
+
+[[question]]
+track = "js"
+gate = "E"
+prompt = "What is wrong with this test?"
+code = '''
+test('user', async () => {
+  expect(fetchUser()).resolves.toEqual({ id: 1 })
+})
+'''
+options = ["Nothing", "The assertion is neither awaited nor returned, so the test can finish before the promise settles", "`resolves` does not exist", "`toEqual` cannot compare objects"]
+answer = 2
+explain = "Write `await expect(...).resolves...`."
+
+[[question]]
+track = "js"
+gate = "E"
+prompt = "How do `toBe` and `toEqual` differ?"
+options = ["`toBe` uses `Object.is` identity, `toEqual` compares structure recursively", "They do not differ", "`toEqual` is faster", "`toBe` ignores undefined properties"]
+answer = 1
+explain = "Two distinct objects with the same fields are equal but not the same."
+
+[[question]]
+track = "js"
+gate = "D"
+prompt = "Which Testing Library query is recommended first?"
+options = ["`getByTestId`", "`querySelector`", "`getByClassName`", "`getByRole`"]
+answer = 4
+explain = "Roles reflect how users and assistive technology see the page."
+
+[[question]]
+track = "js"
+gate = "D"
+prompt = "Why are `jest.mock` calls hoisted to the top of the file?"
+options = ["For performance", "For TypeScript support", "So the mock is registered before the module under test imports the mocked module", "For coverage"]
+answer = 3
+explain = "Imports run first, so the mock must be in place before them."
+
+[[question]]
+track = "js"
+gate = "C"
+prompt = "At which level does Mock Service Worker intercept requests?"
+options = ["By patching the module that calls fetch", "At the network level, through a service worker in browsers and request interceptors in Node", "Inside the server", "In the database"]
+answer = 2
+explain = "Your code makes real requests that MSW answers."
+
+[[question]]
+track = "js"
+gate = "C"
+prompt = "What does Stryker's incremental mode do?"
+options = ["Reuses previous results and only retests mutants affected by changed code or tests", "Runs tests one at a time", "Uses fewer mutators", "Runs in watch mode"]
+answer = 1
+explain = "It makes mutation testing affordable on every change."
+
+[[question]]
+track = "js"
+gate = "B"
+prompt = "Before a click, Playwright's actionability checks wait for the element to be..."
+options = ["visible only", "valid CSS", "idle on the network", "attached, visible, stable, enabled and receiving events"]
+answer = 4
+explain = "These checks remove most explicit waits."
+
+[[question]]
+track = "js"
+gate = "B"
+prompt = "Why are Jest and native ES modules hard to combine?"
+options = ["ES modules are slower", "ES modules have no exports", "Jest's module registry and hoisted mocks assume synchronous CommonJS loading, while ES module imports are static and asynchronous", "Jest cannot parse ES modules"]
+answer = 3
+explain = "Mocking must happen before linking, which ESM makes hard."
+
+[[question]]
+track = "js"
+gate = "A"
+prompt = "How is a per route front end performance budget best enforced?"
+options = ["By manual checks", "By lab tests in CI combined with real user monitoring that catches field regressions", "By code review only", "By bigger servers"]
+answer = 2
+explain = "Lab tests catch regressions early; field data shows real impact."
+
+[[question]]
+track = "js"
+gate = "A"
+prompt = "When fuzzing a code formatter, which oracle is strongest?"
+options = ["Formatting twice equals formatting once, and the output parses to the same syntax tree as the input", "Output length", "Not crashing", "Speed"]
+answer = 1
+explain = "Idempotence and AST equivalence catch real formatter bugs."
+
+[[question]]
+track = "jvm"
+gate = "E"
+prompt = "Which JUnit 5 annotation runs a method before every test in the class?"
+options = ["`@BeforeAll`", "`@Before`", "`@Setup`", "`@BeforeEach`"]
+answer = 4
+explain = "`@Before` is JUnit 4; `@BeforeAll` runs once per class."
+
+[[question]]
+track = "jvm"
+gate = "E"
+prompt = "What does `assertAll` do in JUnit 5?"
+options = ["Asserts that all tests pass", "Stops at the first failure", "Runs every grouped assertion and reports all failures together", "Asserts that a collection is not empty"]
+answer = 3
+explain = "Grouped assertions show every failure in one run."
+
+[[question]]
+track = "jvm"
+gate = "D"
+prompt = "With Mockito strict stubs, the default of `MockitoExtension`, a test fails when..."
+options = ["a mock is created", "a stubbing is declared but never used", "`verify` is called", "a final class is mocked"]
+answer = 2
+explain = "Unused stubs signal a wrong or outdated test."
+
+[[question]]
+track = "jvm"
+gate = "D"
+prompt = "What does `@WebMvcTest` load in Spring Boot?"
+options = ["Only the web layer (controllers, filters, advice), with services provided as mocks", "The whole application context", "Only JPA repositories", "Nothing at all"]
+answer = 1
+explain = "Test slices load a narrow part of the context."
+
+[[question]]
+track = "jvm"
+gate = "C"
+prompt = "Why use the Testcontainers singleton container pattern?"
+options = ["For security", "To get a fresh database per test", "Docker requires it", "One container shared by all test classes avoids starting one per class"]
+answer = 4
+explain = "Startup cost is paid once for the whole run."
+
+[[question]]
+track = "jvm"
+gate = "C"
+prompt = "What does JMH's `Blackhole.consume` prevent?"
+options = ["Garbage collection", "JIT warm up", "Dead code elimination of values the benchmark computes", "Thread contention"]
+answer = 3
+explain = "Unused results could be optimized away entirely."
+
+[[question]]
+track = "jvm"
+gate = "B"
+prompt = "In jcstress, an outcome marked ACCEPTABLE_INTERESTING means..."
+options = ["the test failed", "the outcome is allowed but notable, such as a reordering the memory model permits", "the outcome is forbidden", "the run timed out"]
+answer = 2
+explain = "It flags surprising but legal results."
+
+[[question]]
+track = "jvm"
+gate = "B"
+prompt = "How does JaCoCo measure coverage?"
+options = ["By inserting probes into bytecode, at class load time or offline", "With a sampling profiler", "By rewriting source code", "With a JVMTI breakpoint on every line"]
+answer = 1
+explain = "Probes record which bytecode paths executed."
+
+[[question]]
+track = "jvm"
+gate = "A"
+prompt = "What does ArchUnit's `FreezingArchRule` let you do?"
+options = ["Speed up tests", "Freeze dependency versions", "Prevent class loading", "Record existing violations and fail only on new ones"]
+answer = 4
+explain = "It allows gradual adoption of architecture rules in legacy code."
+
+[[question]]
+track = "jvm"
+gate = "A"
+prompt = "How does Lincheck check a concurrent data structure?"
+options = ["By static analysis", "By fuzzing bytecode", "By running generated concurrent scenarios and checking the results against a sequential specification, optionally in model checking mode", "By profiling"]
+answer = 3
+explain = "It verifies linearizability of observed results."
+
+[[question]]
+track = "dotnet"
+gate = "E"
+prompt = "In xUnit, which attributes mark a test fed by inline values?"
+options = ["`[Fact]`", "`[Theory]` with `[InlineData]`", "`[TestCase]`", "`[DataRow]`"]
+answer = 2
+explain = "`[TestCase]` is NUnit and `[DataRow]` is MSTest."
+
+[[question]]
+track = "dotnet"
+gate = "E"
+prompt = "How does xUnit provide per test setup?"
+options = ["The test class constructor, because xUnit creates a new instance for every test", "A `[SetUp]` method", "A `[TestInitialize]` method", "A static method"]
+answer = 1
+explain = "Constructor for setup, `Dispose` for teardown."
+
+[[question]]
+track = "dotnet"
+gate = "D"
+prompt = "What is `IClassFixture<T>` for in xUnit?"
+options = ["Per test setup", "Controlling parallelism", "Mocking", "Sharing one instance of `T` across all tests of a class"]
+answer = 4
+explain = "Expensive setup is created once per class."
+
+[[question]]
+track = "dotnet"
+gate = "D"
+prompt = "How do you check with NSubstitute that a call happened?"
+options = ["`Verify(...)`", "`Assert.Called(...)`", "`sub.Received().Send(Arg.Any<string>())`", "`Mock.Get(...)`"]
+answer = 3
+explain = "NSubstitute uses `Received` for verification."
+
+[[question]]
+track = "dotnet"
+gate = "C"
+prompt = "How does Respawn reset a test database?"
+options = ["It drops the database", "It deletes data from tables in dependency order and keeps the schema", "It wraps tests in transactions", "It restores a backup"]
+answer = 2
+explain = "Deleting in the right order respects foreign keys."
+
+[[question]]
+track = "dotnet"
+gate = "C"
+prompt = "What does `WebApplicationFactory` let you do?"
+options = ["Host the ASP.NET Core app in memory and call it with an `HttpClient`, overriding services", "Deploy to a cloud", "Generate API clients", "Profile the app"]
+answer = 1
+explain = "In memory hosting gives fast integration tests."
+
+[[question]]
+track = "dotnet"
+gate = "B"
+prompt = "What are Verify scrubbers for?"
+options = ["Cleaning the build output", "Removing tests", "Formatting code", "Replacing volatile values such as GUIDs and dates with stable placeholders in snapshots"]
+answer = 4
+explain = "Scrubbing keeps snapshots stable across runs."
+
+[[question]]
+track = "dotnet"
+gate = "B"
+prompt = "What does Stryker.NET's `since` mode do?"
+options = ["Tests everything since the first commit", "Resumes after a crash", "Mutates only code changed since a target branch or commit", "Measures elapsed time"]
+answer = 3
+explain = "It keeps mutation testing fast on pull requests."
+
+[[question]]
+track = "dotnet"
+gate = "A"
+prompt = "How does Microsoft Coyote find concurrency bugs?"
+options = ["With random sleeps", "By controlling the scheduling of async tasks and exploring interleavings systematically, with replay", "With static analysis", "With load tests"]
+answer = 2
+explain = "Controlled scheduling makes rare interleavings reproducible."
+
+[[question]]
+track = "dotnet"
+gate = "A"
+prompt = "What does snapshotting a library's public API with PublicApiGenerator catch?"
+options = ["Unintended breaking changes to public types and members", "Performance regressions", "Memory leaks", "Flaky tests"]
+answer = 1
+explain = "Any change to the public surface shows up as a snapshot diff."
+
+[[question]]
+track = "native"
+gate = "E"
+prompt = "How do `EXPECT_EQ` and `ASSERT_EQ` differ in GoogleTest?"
+options = ["They do not differ", "`EXPECT_` is for floats", "`ASSERT_` is checked at compile time", "`ASSERT_` stops the current test function on failure, `EXPECT_` records the failure and continues"]
+answer = 4
+explain = "Use `ASSERT_` when continuing would crash, such as on a null pointer."
+
+[[question]]
+track = "native"
+gate = "E"
+prompt = "What happens to `assert(x > 0)` from `assert.h` when compiled with `-DNDEBUG`?"
+options = ["It becomes a warning", "It always aborts", "It is removed entirely", "It throws an exception"]
+answer = 3
+explain = "Never put side effects inside `assert`."
+
+[[question]]
+track = "native"
+gate = "D"
+prompt = "What does AddressSanitizer detect?"
+options = ["Data races", "Heap buffer overflows and use after free", "Only integer overflow", "Only uninitialized reads"]
+answer = 2
+explain = "ASan finds memory addressing errors."
+
+[[question]]
+track = "native"
+gate = "D"
+prompt = "In GoogleMock, what does a `StrictMock` do on an uninteresting call, one with no `EXPECT_CALL`?"
+options = ["Fails the test", "Ignores it", "Prints a warning", "Returns a default value"]
+answer = 1
+explain = "Nice mocks ignore, naggy mocks warn, strict mocks fail."
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "With `-Wl,--wrap=read`, calls to `read` go to..."
+options = ["`__real_read`", "`read_mock`", "nowhere", "`__wrap_read`"]
+answer = 4
+explain = "The wrapper can call the original through `__real_read`."
+
+[[question]]
+track = "native"
+gate = "C"
+prompt = "Which sanitizer finds reads of uninitialized memory?"
+options = ["ASan", "UBSan", "MSan", "TSan"]
+answer = 3
+explain = "MemorySanitizer tracks the initialization state of memory."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "How does GoogleTest register each `TEST` without a central list?"
+options = ["By parsing the source", "Each `TEST` macro defines a class and a static object whose initializer registers it before `main`", "Through CMake", "Through reflection"]
+answer = 2
+explain = "Static initialization does the registration."
+
+[[question]]
+track = "native"
+gate = "B"
+prompt = "What are libabigail or abi-compliance-checker used for?"
+options = ["Detecting ABI incompatibilities between two versions of a shared library", "Testing performance", "Fuzzing", "Formatting code"]
+answer = 1
+explain = "They compare exported symbols and type layouts."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "Which structural coverage does DO-178C require for Level A software?"
+options = ["Statement coverage only", "Decision coverage", "Full path coverage", "MC/DC"]
+answer = 4
+explain = "Level A, the most critical, requires modified condition/decision coverage."
+
+[[question]]
+track = "native"
+gate = "A"
+prompt = "What are Csmith and YARPGen mainly used for?"
+options = ["Benchmarking", "Teaching C", "Finding compiler miscompilations by differential testing across compilers and options", "Testing linters"]
+answer = 3
+explain = "They generate valid programs free of undefined behavior."
+
+[[question]]
+track = "go"
+gate = "E"
+prompt = "How do `t.Errorf` and `t.Fatalf` differ?"
+options = ["They do not differ", "`Errorf` marks the test failed and continues, `Fatalf` marks it failed and stops the test", "`Fatalf` exits the whole program", "`Errorf` only logs"]
+answer = 2
+explain = "Use `Fatalf` when the rest of the test cannot run."
+
+[[question]]
+track = "go"
+gate = "E"
+prompt = "Which file holds tests for package `calc`?"
+options = ["`calc_test.go`", "`test_calc.go`", "`calc.test.go`", "`calcTest.go`"]
+answer = 1
+explain = "Go test files end in `_test.go`."
+
+[[question]]
+track = "go"
+gate = "D"
+prompt = "Since Go 1.22, does each parallel subtest here see its own `tc`?"
+code = '''
+for _, tc := range cases {
+    t.Run(tc.name, func(t *testing.T) {
+        t.Parallel()
+        check(t, tc)
+    })
+}
+'''
+options = ["No, all of them see the last case", "Only with `-race`", "Only on Linux", "Yes, loop variables are created per iteration since Go 1.22"]
+answer = 4
+explain = "Before Go 1.22 you needed `tc := tc`."
+
+[[question]]
+track = "go"
+gate = "D"
+prompt = "What does `go test -race` detect?"
+options = ["Deadlocks", "Every possible race, statically", "Data races that actually happen during the run", "Goroutine leaks"]
+answer = 3
+explain = "The race detector is dynamic: it only sees executed interleavings."
+
+[[question]]
+track = "go"
+gate = "C"
+prompt = "What does `go build -cover` enable?"
+options = ["Faster builds", "Coverage collection for a binary run outside `go test`, written to `GOCOVERDIR`", "Race detection", "Fuzzing"]
+answer = 2
+explain = "It brings coverage to integration tests of whole programs."
+
+[[question]]
+track = "go"
+gate = "C"
+prompt = "How does testscript from go-internal test a CLI?"
+options = ["With txtar scripts of commands, files and expected output", "With table tests", "With YAML files", "With gomock"]
+answer = 1
+explain = "Each script is a small shell like session with assertions."
+
+[[question]]
+track = "go"
+gate = "B"
+prompt = "Where does `go test -fuzz` store a crashing input?"
+options = ["In `/tmp`", "Only in the build cache", "It only prints it", "In `testdata/fuzz/FuzzXxx` inside the package"]
+answer = 4
+explain = "The input then runs as a regular test case."
+
+[[question]]
+track = "go"
+gate = "B"
+prompt = "What does goleak check at the end of a test?"
+options = ["Memory use", "Open file descriptors", "That no unexpected goroutines are still running", "Data races"]
+answer = 3
+explain = "Leaked goroutines indicate missing cancellation."
+
+[[question]]
+track = "go"
+gate = "A"
+prompt = "How do you compare two sets of Go benchmark results reliably?"
+options = ["One run of each", "Several runs with `-count`, compared as distributions with benchstat", "Run with `-race`", "Look at pprof only"]
+answer = 2
+explain = "benchstat reports deltas with statistical significance."
+
+[[question]]
+track = "go"
+gate = "A"
+prompt = "What does envtest from controller-runtime provide?"
+options = ["Real kube-apiserver and etcd binaries for tests, without a full cluster", "A mock client", "A kind cluster", "A fake kubelet"]
+answer = 1
+explain = "Controllers are tested against a real API server."
+
+[[question]]
+track = "rust"
+gate = "E"
+prompt = "Where do Rust integration tests live?"
+options = ["In `src/tests.rs`", "In `benches/`", "In `examples/`", "In the `tests/` directory, where each file is a separate crate"]
+answer = 4
+explain = "Integration tests see only the public API."
+
+[[question]]
+track = "rust"
+gate = "E"
+prompt = "What does `#[should_panic(expected = \"index\")]` check?"
+options = ["That the test does not panic", "That the panic is caught", "That the test panics with a message containing \"index\"", "The exit code"]
+answer = 3
+explain = "The expected text must appear in the panic message."
+
+[[question]]
+track = "rust"
+gate = "D"
+prompt = "Where does proptest save failing cases?"
+options = ["In `Cargo.lock`", "In `proptest-regressions` files next to the source", "In `target/`", "Nowhere"]
+answer = 2
+explain = "Saved cases are replayed first on the next run."
+
+[[question]]
+track = "rust"
+gate = "D"
+prompt = "How do you review changed snapshots with insta?"
+options = ["`cargo insta review`", "Edit them by hand", "`cargo test --update`", "Delete them"]
+answer = 1
+explain = "The review tool accepts or rejects each change."
+
+[[question]]
+track = "rust"
+gate = "C"
+prompt = "How does loom test concurrent code?"
+options = ["By running it many times at random", "By static analysis", "With a sanitizer", "By exhaustively exploring thread interleavings and memory orderings within a bound"]
+answer = 4
+explain = "It finds bugs that random stress tests miss."
+
+[[question]]
+track = "rust"
+gate = "C"
+prompt = "What is trybuild used for?"
+options = ["Faster builds", "Fuzzing", "Testing that some code fails to compile with an expected error", "Benchmarking"]
+answer = 3
+explain = "Compile failures are part of an API's contract."
+
+[[question]]
+track = "rust"
+gate = "B"
+prompt = "What can Miri detect?"
+options = ["Logic bugs", "Undefined behavior in unsafe code, such as invalid aliasing, out of bounds access and uninitialized memory", "Slow code", "Proof that code is race free"]
+answer = 2
+explain = "Miri interprets MIR and checks every operation."
+
+[[question]]
+track = "rust"
+gate = "B"
+prompt = "What does `harness = false` on a test target in `Cargo.toml` do?"
+options = ["You provide your own `main` instead of libtest", "Skips the tests", "Runs tests in parallel", "Disables doc tests"]
+answer = 1
+explain = "It allows custom or data driven harnesses."
+
+[[question]]
+track = "rust"
+gate = "A"
+prompt = "How does Kani verify Rust code?"
+options = ["By fuzzing", "By runtime instrumentation", "By sampling", "By bounded model checking of harnesses over all inputs within the bounds"]
+answer = 4
+explain = "A Kani harness covers every value, not just samples."
+
+[[question]]
+track = "rust"
+gate = "A"
+prompt = "What is a crater run?"
+options = ["A benchmark", "A fuzzing campaign", "Building and testing many crates from crates.io with two compiler versions to find regressions", "A security audit"]
+answer = 3
+explain = "The ecosystem's tests become the compiler's regression suite."
+
+[[question]]
+track = "polyglot"
+gate = "D"
+prompt = "In RSpec, how do `let` and `let!` differ?"
+options = ["They do not differ", "`let` is lazy and evaluated on first use, `let!` is evaluated before each example", "`let!` is global", "`let` is shared across examples"]
+answer = 2
+explain = "`let!` forces evaluation for side effects."
+
+[[question]]
+track = "polyglot"
+gate = "D"
+prompt = "What does `async: true` on an ExUnit test module mean?"
+options = ["The module runs concurrently with other async modules", "The tests use async code", "The tests are skipped", "The tests are retried"]
+answer = 1
+explain = "Async modules must not share global state."
+
+[[question]]
+track = "polyglot"
+gate = "C"
+prompt = "What does the Ecto SQL sandbox enable in Phoenix tests?"
+options = ["Faster SQL", "Schema migrations", "Mocking", "Concurrent database tests, each in its own transaction that is rolled back"]
+answer = 4
+explain = "Each test owns a connection inside a transaction."
+
+[[question]]
+track = "polyglot"
+gate = "C"
+prompt = "What is Infection's Covered Code MSI?"
+options = ["Line coverage", "Memory use", "The mutation score for mutants in code that tests cover", "Speed"]
+answer = 3
+explain = "It ignores mutants that no test reaches."
+
+[[question]]
+track = "polyglot"
+gate = "B"
+prompt = "In PropEr or QuickCheck state machine testing, what is a postcondition?"
+options = ["A teardown step", "A check that the real result of a command matches what the model expects", "A precondition", "A generator"]
+answer = 2
+explain = "Postconditions are the oracle for each command."
+
+[[question]]
+track = "polyglot"
+gate = "B"
+prompt = "What do sqllogictest files let you do?"
+options = ["Run the same SQL with expected results against several database engines", "Benchmark queries", "Migrate schemas", "Lint SQL"]
+answer = 1
+explain = "The format is engine neutral."
+
+[[question]]
+track = "polyglot"
+gate = "A"
+prompt = "What do Foundry invariant tests do?"
+options = ["Test one function call", "Check gas costs only", "Deploy to a public chain", "Call random sequences of contract functions and check invariants after each call"]
+answer = 4
+explain = "They are stateful fuzzing for contracts."
+
+[[question]]
+track = "polyglot"
+gate = "A"
+prompt = "How does a language neutral conformance suite usually store its cases?"
+options = ["As code in one language", "As screenshots", "As data files of inputs and expected outputs, read by a small runner per implementation", "As binaries"]
+answer = 3
+explain = "Data files can be shared by any implementation."
+
+[[question]]
+track = "integration"
+gate = "E"
+prompt = "Which of these is an integration test rather than a unit test?"
+options = ["A test of a pure function", "A test of a repository class against a real SQLite database", "A test with every collaborator mocked", "A lint check"]
+answer = 2
+explain = "It exercises your code together with a real external component."
+
+[[question]]
+track = "integration"
+gate = "E"
+prompt = "Why create a fresh in memory database for each test?"
+options = ["So every test starts from a known state and does not depend on others", "Only for speed", "SQLite requires it", "To save disk space"]
+answer = 1
+explain = "Isolation makes tests independent and order free."
+
+[[question]]
+track = "integration"
+gate = "D"
+prompt = "How does Testcontainers provide dependencies?"
+options = ["On a shared staging server", "As in process mocks", "In the cloud", "In throwaway Docker containers controlled from test code"]
+answer = 4
+explain = "Real services, created and destroyed by the test run."
+
+[[question]]
+track = "integration"
+gate = "D"
+prompt = "Rolling back a transaction around each test can hide a bug when..."
+options = ["the test is fast", "the database is Postgres", "the code under test commits itself or depends on commit time behavior such as deferred constraints", "tests run in parallel"]
+answer = 3
+explain = "Behavior at commit is never exercised."
+
+[[question]]
+track = "integration"
+gate = "C"
+prompt = "What does a component test of one service usually run?"
+options = ["The whole platform", "That service as a black box with its real database, and other services stubbed", "A single class", "Production traffic"]
+answer = 2
+explain = "It tests one deployable unit through its public interface."
+
+[[question]]
+track = "integration"
+gate = "C"
+prompt = "What does the outbox pattern guarantee?"
+options = ["That a state change and the event describing it commit atomically in one transaction", "Exactly once delivery", "Ordering across services", "No duplicate events"]
+answer = 1
+explain = "A relay publishes outbox rows afterwards, so consumers must still handle duplicates."
+
+[[question]]
+track = "integration"
+gate = "B"
+prompt = "In a given, when, then test of an event sourced aggregate, what is \"given\"?"
+options = ["A database snapshot", "A mock", "An HTTP request", "A list of past events"]
+answer = 4
+explain = "State is rebuilt from history; the command produces new events."
+
+[[question]]
+track = "integration"
+gate = "B"
+prompt = "What must a test of an expand and contract migration check?"
+options = ["Only the new version", "Backups", "That old and new service versions both work against the database in every phase", "Performance"]
+answer = 3
+explain = "Both versions run at once during a rolling deploy."
+
+[[question]]
+track = "integration"
+gate = "A"
+prompt = "What does testing multi region data residency mainly check?"
+options = ["Latency", "That a region's personal data never leaves where it is allowed, including backups and logs", "DNS", "Cost"]
+answer = 2
+explain = "Residency rules apply to every copy of the data."
+
+[[question]]
+track = "integration"
+gate = "A"
+prompt = "How should dual writes during a service extraction be verified?"
+options = ["By reconciliation that compares the old and new stores continuously before cutover", "By trusting the code", "By unit tests only", "By load tests"]
+answer = 1
+explain = "Reconciliation finds drift that tests of single requests miss."
+
+[[question]]
+track = "api"
+gate = "E"
+prompt = "Which HTTP status code means \"Created\"?"
+options = ["200", "204", "302", "201"]
+answer = 4
+explain = "201 also usually carries a Location header."
+
+[[question]]
+track = "api"
+gate = "E"
+prompt = "A POST with malformed JSON should usually get..."
+options = ["200", "404", "400", "500"]
+answer = 3
+explain = "It is a client error; 500 would mean the server failed."
+
+[[question]]
+track = "api"
+gate = "D"
+prompt = "Which methods are idempotent by HTTP semantics?"
+options = ["POST and PATCH", "GET, PUT and DELETE", "Only GET", "All methods"]
+answer = 2
+explain = "Repeating them has the same effect as doing them once."
+
+[[question]]
+track = "api"
+gate = "D"
+prompt = "A user requests another user's note by id and receives it. Which vulnerability is this?"
+options = ["Broken object level authorization, also called IDOR", "XSS", "CSRF", "SQL injection"]
+answer = 1
+explain = "The server never checked who owns the object."
+
+[[question]]
+track = "api"
+gate = "C"
+prompt = "How do you test optimistic locking over HTTP?"
+options = ["Send a cookie", "Expect a 304", "Set Cache-Control", "Send an update with `If-Match` carrying an old ETag and expect 412 Precondition Failed"]
+answer = 4
+explain = "A stale ETag means someone else changed the resource."
+
+[[question]]
+track = "api"
+gate = "C"
+prompt = "What does RFC 9457, problem details, define?"
+options = ["A status code", "An auth scheme", "A JSON error format with type, title, status, detail and instance", "A pagination scheme"]
+answer = 3
+explain = "Consistent error bodies make clients and tests simpler."
+
+[[question]]
+track = "api"
+gate = "B"
+prompt = "What does RESTler infer from an API specification?"
+options = ["Performance numbers", "Producer and consumer dependencies between requests, to build valid request sequences", "UI flows", "Schemas from code"]
+answer = 2
+explain = "A resource must be created before it can be read or deleted."
+
+[[question]]
+track = "api"
+gate = "B"
+prompt = "A client retries a POST after a timeout with the same idempotency key. What should the server do?"
+options = ["Return the result of the first request without repeating its effect", "Create a second resource", "Always return 409", "Ignore the request"]
+answer = 1
+explain = "The key makes retries safe."
+
+[[question]]
+track = "api"
+gate = "A"
+prompt = "What does a conformance suite for an S3 compatible API check?"
+options = ["Speed", "The UI", "Cost", "That an implementation behaves like the reference API across operations and edge cases"]
+answer = 4
+explain = "Compatibility claims need executable evidence."
+
+[[question]]
+track = "api"
+gate = "A"
+prompt = "Which check on an API that wraps an LLM is deterministic and useful?"
+options = ["The exact output text", "Creativity", "Response schema, latency and cost limits, and safety filter behavior on known inputs", "Token count only"]
+answer = 3
+explain = "Test the envelope you control, not exact generated text."
+
+[[question]]
+track = "contract"
+gate = "D"
+prompt = "In JSON Schema, what does `\"additionalProperties\": false` mean?"
+options = ["Every property is optional", "Properties not listed in the schema are rejected", "Every property is required", "Types are ignored"]
+answer = 2
+explain = "It closes the object to unknown fields."
+
+[[question]]
+track = "contract"
+gate = "D"
+prompt = "Which response schema change is backward compatible for existing clients?"
+options = ["Adding a new optional field", "Renaming a field", "Removing a field", "Changing a field's type"]
+answer = 1
+explain = "Tolerant clients ignore fields they do not know."
+
+[[question]]
+track = "contract"
+gate = "C"
+prompt = "In consumer driven contract testing with Pact, who writes the contract first?"
+options = ["The provider", "A QA team", "The API gateway", "The consumer, from its tests against a mock provider"]
+answer = 4
+explain = "The provider then verifies it can honor the recorded interactions."
+
+[[question]]
+track = "contract"
+gate = "C"
+prompt = "What does Pact's `can-i-deploy` answer?"
+options = ["Whether the build is green", "Whether Docker is running", "Whether a version is compatible with the versions already deployed to an environment, based on verification results", "Whether the schema is valid"]
+answer = 3
+explain = "It turns contract results into a deploy gate."
+
+[[question]]
+track = "contract"
+gate = "B"
+prompt = "In a schema registry's BACKWARD compatibility mode, a new schema must..."
+options = ["be readable by old consumers", "let consumers using the new schema read data written with the previous schema", "never change", "add required fields"]
+answer = 2
+explain = "Backward means new readers can read old data."
+
+[[question]]
+track = "contract"
+gate = "B"
+prompt = "Which Protobuf change is safe?"
+options = ["Adding a new field with a new number", "Changing a field number", "Reusing a deleted field number", "Changing `int32` to `string`"]
+answer = 1
+explain = "Field numbers identify fields on the wire."
+
+[[question]]
+track = "contract"
+gate = "A"
+prompt = "Running downstream users' suites against a new library version, in the style of crater, catches..."
+options = ["performance problems", "lint warnings", "documentation typos", "breaking changes in behavior that the library's own tests and API diffs miss"]
+answer = 4
+explain = "Real usage covers behavior nobody wrote a test for."
+
+[[question]]
+track = "contract"
+gate = "A"
+prompt = "What does schema governance for events usually require?"
+options = ["No reviews", "One schema for the whole company", "A registry, compatibility checks in CI, owners and lint rules", "XML"]
+answer = 3
+explain = "Governance makes evolution safe and visible."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Which locator best survives styling changes?"
+options = ["A chain of CSS classes", "A role with an accessible name", "An absolute XPath", "An nth-child selector"]
+answer = 2
+explain = "Roles and names change only when behavior changes."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Why avoid fixed sleeps in browser tests?"
+options = ["They make tests slow and still flaky whenever the app is slower than the sleep", "Sleeps are not supported", "They hide errors", "They break screenshots"]
+answer = 1
+explain = "Wait for a condition, not for time."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "What is the main purpose of the page object pattern?"
+options = ["Speed", "Parallelism", "Screenshots", "Keeping locators and page interactions in one place so tests read as intent and changes stay local"]
+answer = 4
+explain = "A UI change is then fixed in one place."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "To make UI tests faster, how should test data be created?"
+options = ["Through the UI every time", "Manually", "Through the API or database before the test starts", "It should not be created"]
+answer = 3
+explain = "Only the behavior under test should go through the UI."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "What are two browser contexts in one Playwright test useful for?"
+options = ["Speed", "Testing two users interacting, each with their own cookies and storage", "Screenshots", "Skipping authentication"]
+answer = 2
+explain = "Contexts are isolated like separate browser profiles."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "A test fails, is retried, and passes. A good pipeline should..."
+options = ["report it as flaky and track it", "report it as passed", "delete it", "always fail the build"]
+answer = 1
+explain = "Retries keep merges moving; tracking keeps flakiness visible."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "How does WebDriver BiDi differ from classic WebDriver?"
+options = ["It is slower", "It uses XML", "It works only in Chrome", "It adds a bidirectional WebSocket channel with events such as console logs and network activity"]
+answer = 4
+explain = "Classic WebDriver is request and response only."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Where does Cypress run test code?"
+options = ["In a separate process over WebDriver", "On the server", "Inside the browser next to the app, behind a proxy", "In a VM"]
+answer = 3
+explain = "This explains both its debugging strengths and its limits."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What does an end to end test budget per team aim for?"
+options = ["More end to end tests", "A small, slow top of the pyramid, with checks pushed down to faster levels", "Removing all unit tests", "Buying more machines"]
+answer = 2
+explain = "Budgets force deliberate choices about what needs a browser."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "How do you link a browser test failure to back end traces?"
+options = ["By propagating a trace context header from the test into its requests so spans can be correlated", "With screenshots", "With more logs", "With retries"]
+answer = 1
+explain = "The trace id joins the test run and the server side spans."
+
+[[question]]
+track = "visual"
+gate = "E"
+prompt = "What minimum contrast ratio does WCAG AA require for normal body text?"
+options = ["3:1", "7:1", "2:1", "4.5:1"]
+answer = 4
+explain = "3:1 applies to large text; 7:1 is the AAA level."
+
+[[question]]
+track = "visual"
+gate = "E"
+prompt = "What does keyboard only testing check?"
+options = ["That the page loads fast", "That colors are right", "That every interactive element can be reached and used by keyboard, with visible focus", "That images load"]
+answer = 3
+explain = "Many users cannot use a mouse."
+
+[[question]]
+track = "visual"
+gate = "D"
+prompt = "Why do visual tests often disable animations and mask dates?"
+options = ["For security", "To avoid differences between runs that are not regressions", "For speed", "For accessibility"]
+answer = 2
+explain = "Stable input gives stable screenshots."
+
+[[question]]
+track = "visual"
+gate = "D"
+prompt = "Which issue can axe-core detect automatically?"
+options = ["Missing form labels and insufficient contrast", "Whether alt text is meaningful", "Whether content is understandable", "Whether captions are accurate"]
+answer = 1
+explain = "Meaning and quality still need human judgment."
+
+[[question]]
+track = "visual"
+gate = "C"
+prompt = "What does pseudo localization help you find?"
+options = ["Translation mistakes", "Grammar errors", "Only right to left bugs", "Hard coded strings and layouts that break with longer or accented text"]
+answer = 4
+explain = "It simulates translation before any translator is involved."
+
+[[question]]
+track = "visual"
+gate = "C"
+prompt = "How much of WCAG can automated tools check?"
+options = ["Every success criterion, fully", "None", "Only some criteria; many need human judgment and testing with assistive technology", "Only color contrast"]
+answer = 3
+explain = "Automation is a floor, not a conformance verdict."
+
+[[question]]
+track = "visual"
+gate = "B"
+prompt = "What does `aria-live=\"polite\"` make a screen reader do?"
+options = ["Ignore changes", "Announce changes when the user is idle", "Interrupt immediately", "Read the whole page again"]
+answer = 2
+explain = "`assertive` interrupts; `polite` waits."
+
+[[question]]
+track = "visual"
+gate = "B"
+prompt = "In screenshot diffing, what does anti aliasing detection reduce?"
+options = ["False positives from sub pixel rendering differences", "File size", "Test time", "Contrast"]
+answer = 1
+explain = "Edge pixels differ between machines without a real change."
+
+[[question]]
+track = "visual"
+gate = "A"
+prompt = "What does an accessibility conformance report, such as a VPAT, state?"
+options = ["Performance numbers", "Code coverage", "Security findings", "For each WCAG criterion, whether the product supports, partially supports or does not support it, with remarks"]
+answer = 4
+explain = "It is a per criterion conformance statement."
+
+[[question]]
+track = "visual"
+gate = "A"
+prompt = "How does layout based visual diffing compare with pixel diffing?"
+options = ["It is identical", "It is always better", "It compares element positions and sizes, cutting rendering noise but missing some pixel level regressions", "It ignores layout"]
+answer = 3
+explain = "Each approach trades sensitivity for noise."
+
+[[question]]
+track = "mobile"
+gate = "D"
+prompt = "How does Espresso synchronize with the app?"
+options = ["With sleeps", "It waits until the main thread and registered idling resources are idle", "It polls the network", "It compares screenshots"]
+answer = 2
+explain = "Idling resources tell Espresso about background work."
+
+[[question]]
+track = "mobile"
+gate = "D"
+prompt = "In what format are Maestro flows written?"
+options = ["YAML", "Java", "Swift", "Python"]
+answer = 1
+explain = "Flows are declarative YAML steps."
+
+[[question]]
+track = "mobile"
+gate = "C"
+prompt = "Where does Robolectric run Android tests?"
+options = ["On a device", "In a browser", "In QEMU", "On the JVM with a simulated Android framework"]
+answer = 4
+explain = "It trades some fidelity for speed."
+
+[[question]]
+track = "mobile"
+gate = "C"
+prompt = "How does Detox mainly differ from Appium?"
+options = ["It is slower", "It only supports iOS", "Gray box synchronization with the React Native app's idle state", "It uses image recognition"]
+answer = 3
+explain = "Detox knows when the app is busy and waits."
+
+[[question]]
+track = "mobile"
+gate = "B"
+prompt = "What does Macrobenchmark measure on Android?"
+options = ["Unit test speed", "Startup, scrolling jank and other user facing performance on a real device", "Only memory leaks", "Network traffic"]
+answer = 2
+explain = "It measures what users feel."
+
+[[question]]
+track = "mobile"
+gate = "B"
+prompt = "What is MobSF used for?"
+options = ["Static and dynamic security analysis of your own mobile app", "Running UI tests", "Profiling", "Localization"]
+answer = 1
+explain = "It finds insecure storage, exported components and more."
+
+[[question]]
+track = "mobile"
+gate = "A"
+prompt = "How should devices for a nightly test matrix be chosen?"
+options = ["Newest devices only", "At random", "The cheapest ones", "From analytics of your users' devices, OS versions and screen sizes"]
+answer = 4
+explain = "Test where your users are."
+
+[[question]]
+track = "mobile"
+gate = "A"
+prompt = "What is OWASP MASVS?"
+options = ["A mobile UI framework", "A device farm", "A standard of security requirements for mobile apps, with a matching testing guide", "An accessibility standard"]
+answer = 3
+explain = "MASTG describes how to test the MASVS requirements."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "What does a dbt `relationships` test check?"
+options = ["Uniqueness", "That every foreign key value exists in the referenced model", "Nulls", "Accepted values"]
+answer = 2
+explain = "It is referential integrity for models."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Why test migrations on a database full of data and not only an empty one?"
+options = ["Constraints, defaults and type changes can fail or take long locks on existing rows", "Speed", "It is required by SQL", "To fill indexes"]
+answer = 1
+explain = "Empty databases hide most migration failures."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What does a reconciliation test after a load compare?"
+options = ["Code", "Schemas", "Logs", "Row counts and sums between the source and the target"]
+answer = 4
+explain = "Totals must match across the pipeline."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "In a type 2 slowly changing dimension, what happens when an attribute changes?"
+options = ["The row is overwritten", "The row is deleted", "The current row is closed and a new row with validity dates is inserted", "The change is ignored"]
+answer = 3
+explain = "History is preserved as separate versions."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "What does SQLancer's NoREC oracle compare?"
+options = ["Two databases", "An optimized query with an equivalent form that defeats optimization by moving the predicate into the select list, checking that counts match", "Random results", "Query plans"]
+answer = 2
+explain = "A mismatch reveals an optimizer logic bug."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Under which isolation level can write skew happen?"
+options = ["Snapshot isolation and weaker levels", "Serializable", "None", "Only read uncommitted"]
+answer = 1
+explain = "Snapshot isolation does not detect conflicts between different rows read and written."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "What does lineage based test selection run for a data change?"
+options = ["All tests", "Random tests", "Upstream tests only", "Only tests of models downstream of the changed model"]
+answer = 4
+explain = "Lineage tells you what a change can affect."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "How do online schema change tools such as gh-ost avoid long locks?"
+options = ["By locking faster", "By dropping indexes", "By copying into a shadow table while applying ongoing changes, then swapping tables", "By using replicas only"]
+answer = 3
+explain = "The swap is short; the copy happens online."
+
+[[question]]
+track = "infra"
+gate = "D"
+prompt = "How can tests assert on a Terraform plan?"
+options = ["By reading the console", "By exporting the plan as JSON with `terraform show -json` and checking it", "With screenshots", "Only by applying"]
+answer = 2
+explain = "The JSON plan lists every planned change."
+
+[[question]]
+track = "infra"
+gate = "D"
+prompt = "In which language are conftest policies written?"
+options = ["Rego", "YAML", "Python", "HCL"]
+answer = 1
+explain = "conftest runs Open Policy Agent policies."
+
+[[question]]
+track = "infra"
+gate = "C"
+prompt = "How does Molecule test an Ansible role?"
+options = ["By linting only", "By mocking modules", "By reading the docs", "By creating instances, converging the role, checking idempotence and running verifiers"]
+answer = 4
+explain = "A second converge must change nothing."
+
+[[question]]
+track = "infra"
+gate = "C"
+prompt = "What does `mock_provider` in `terraform test` let you do?"
+options = ["Deploy faster", "Mock Terraform itself", "Test module logic without real provider calls or cloud credentials", "Skip validation"]
+answer = 3
+explain = "Logic tests become fast and offline."
+
+[[question]]
+track = "infra"
+gate = "B"
+prompt = "What is the most convincing way to test Kubernetes network policies?"
+options = ["Reading the YAML", "Attempting real connections between pods and asserting allow or deny", "`kubectl get`", "Linting"]
+answer = 2
+explain = "Policies only mean what the network plugin enforces."
+
+[[question]]
+track = "infra"
+gate = "B"
+prompt = "What does cosign verification at admission check?"
+options = ["That images are signed by a trusted identity before they run", "Image size", "CPU limits", "Tags"]
+answer = 1
+explain = "Unsigned or wrongly signed images are rejected."
+
+[[question]]
+track = "infra"
+gate = "A"
+prompt = "What is Batfish used for?"
+options = ["Searching logs", "Load testing", "Container scanning", "Analyzing network configurations offline to test reachability and policy before deployment"]
+answer = 4
+explain = "It models the network from its configuration files."
+
+[[question]]
+track = "infra"
+gate = "A"
+prompt = "What does `promtool test rules` let you do?"
+options = ["Scrape faster", "Test Grafana dashboards", "Test Prometheus alerting and recording rules against synthetic series", "Test log pipelines"]
+answer = 3
+explain = "Alert rules are code and deserve unit tests."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Latencies in ms are 10, 10, 10, 10, 10, 10, 10, 10, 10 and 1000. What is the median?"
+options = ["109", "10", "1000", "55"]
+answer = 2
+explain = "The mean is 109 and hides that most requests took 10 ms; percentiles tell the real story."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Why repeat a timing measurement several times and take the median?"
+options = ["Single measurements are noisy because of caches, scheduling and warm up", "A rule requires it", "It is faster", "For coverage"]
+answer = 1
+explain = "Repetition reveals the variance and the median resists outliers."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does the k6 threshold `http_req_duration: ['p(95)<200']` do?"
+options = ["Limits the request rate", "Sets a timeout", "Sets the number of users", "Fails the test when the 95th percentile duration reaches 200 ms or more"]
+answer = 4
+explain = "Thresholds turn a load test into a pass or fail check."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does a soak test mainly find?"
+options = ["Maximum throughput", "Spike behavior", "Problems that appear over time, such as leaks and resource exhaustion", "UI bugs"]
+answer = 3
+explain = "Long runs reveal slow accumulation."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "When does coordinated omission happen?"
+options = ["When requests overlap", "When a closed loop tool waits for slow responses and skips the requests it should have sent, hiding latency", "When clocks drift", "When the CPU is busy"]
+answer = 2
+explain = "The tool slows down with the server and stops measuring the queue."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "What does Little's law state?"
+options = ["L = λW: the number in the system equals arrival rate times time in the system", "Latency doubles under load", "Throughput is constant", "p99 is twice p50"]
+answer = 1
+explain = "It links concurrency, throughput and latency."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "In an M/M/1 queue, what happens to waiting time as utilization approaches 100 percent?"
+options = ["It stays constant", "It halves", "It drops to zero", "It grows without bound"]
+answer = 4
+explain = "Waiting time grows like 1 / (1 - utilization)."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "What does off CPU analysis with eBPF tools show?"
+options = ["CPU time", "Memory use", "Time threads spend blocked, for example on I/O or locks", "Garbage collection"]
+answer = 3
+explain = "Latency often lives where the CPU is idle."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What matters most when reproducing a published benchmark?"
+options = ["Faster hardware", "Documenting and matching every methodological detail: versions, configuration, workload, warm up and statistics", "A single run", "Reusing the authors' numbers"]
+answer = 2
+explain = "Benchmarks are only comparable under the same method."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "What does an autoscaling test with a sudden traffic spike usually reveal?"
+options = ["Errors and latency during the lag before new instances are ready", "Nothing", "Only cost", "Lower latency"]
+answer = 1
+explain = "Scaling takes time that users feel."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "Why do parameterized queries prevent SQL injection?"
+options = ["They escape quotes", "They are faster", "They encrypt the query", "The query structure is sent separately from the data, so data is never parsed as SQL"]
+answer = 4
+explain = "Data can no longer change the shape of the query."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "Which cookie flag stops JavaScript from reading a session cookie?"
+options = ["Secure", "SameSite", "HttpOnly", "Domain"]
+answer = 3
+explain = "HttpOnly limits the damage of XSS to the session."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "How should a server treat a JWT whose header says `{\"alg\": \"none\"}`?"
+options = ["Accept it if the claims are valid", "Reject it", "Verify it with the public key", "Accept it only for admins"]
+answer = 2
+explain = "The server must fix the expected algorithm, never trust the token's choice."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "How does SAST differ from DAST?"
+options = ["SAST analyzes source or binaries without running them", "SAST tests a running app", "SAST is always more accurate", "SAST only tests APIs"]
+answer = 1
+explain = "DAST attacks a running application from outside."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "How is a time of check to time of use race in coupon redemption exploited in your lab?"
+options = ["With one slow request", "With SQL injection", "With XSS", "With many parallel requests that all pass the check before any of them commits the update"]
+answer = 4
+explain = "The fix is an atomic conditional update or a lock."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "What are the Wycheproof test vectors for?"
+options = ["Web apps", "Fuzzers", "Testing cryptographic libraries against known attacks and edge cases", "Password strength"]
+answer = 3
+explain = "They encode many known pitfalls of crypto implementations."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "What is variant analysis after a vulnerability?"
+options = ["Fixing the one bug", "Searching all code for the same bug pattern and fixing every variant", "Scanning dependencies", "Retesting the fix"]
+answer = 2
+explain = "One bug often has siblings."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "What is poisoned pipeline execution?"
+options = ["An attacker getting CI to run their code with the pipeline's privileges, for example through a pull request that changes build scripts", "Flaky tests", "An outdated dependency", "Oversized logs"]
+answer = 1
+explain = "Pipelines that run untrusted code with secrets are the target."
+
+[[question]]
+track = "fuzz"
+gate = "D"
+prompt = "When does a coverage guided fuzzer keep an input in its corpus?"
+options = ["When it crashes", "When it is small", "When it is random", "When it reaches new coverage"]
+answer = 4
+explain = "New coverage means a new place to mutate from."
+
+[[question]]
+track = "fuzz"
+gate = "D"
+prompt = "What is libFuzzer's entry point?"
+options = ["`main`", "`fuzz_main`", "`LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)`", "`TestFuzz`"]
+answer = 3
+explain = "The fuzzer calls it with each generated input."
+
+[[question]]
+track = "fuzz"
+gate = "C"
+prompt = "Why give a fuzzer a dictionary of tokens?"
+options = ["To speed up compilation", "To help it produce keywords and magic values that random mutation rarely hits", "To reduce memory", "To deduplicate crashes"]
+answer = 2
+explain = "Tokens are inserted and spliced into inputs."
+
+[[question]]
+track = "fuzz"
+gate = "C"
+prompt = "What does corpus minimization do?"
+options = ["Keeps the smallest set of inputs that preserves the corpus's coverage", "Shrinks one input", "Deletes crashes", "Compresses files"]
+answer = 1
+explain = "A small corpus is faster to run and to keep as regression tests."
+
+[[question]]
+track = "fuzz"
+gate = "B"
+prompt = "What does AFL++ CmpLog, input to state correspondence, help with?"
+options = ["Speed", "Parallelism", "Triage", "Getting past comparisons with magic values by observing operands and inserting them into inputs"]
+answer = 4
+explain = "It solves comparisons random mutation would almost never guess."
+
+[[question]]
+track = "fuzz"
+gate = "B"
+prompt = "Why add assertions and invariant checks when fuzzing?"
+options = ["To slow it down", "Sanitizers require it", "So that logic bugs that do not crash become crashes the fuzzer can detect", "To count coverage"]
+answer = 3
+explain = "The fuzzer only knows a bug when something fails."
+
+[[question]]
+track = "fuzz"
+gate = "A"
+prompt = "What do Klees and colleagues recommend for fuzzer evaluations?"
+options = ["One run of an hour", "Many trials, long runs, statistical tests and ground truth bugs rather than raw crash counts", "Coverage only", "Speed only"]
+answer = 2
+explain = "Fuzzing is random; single runs mislead."
+
+[[question]]
+track = "fuzz"
+gate = "A"
+prompt = "How does directed greybox fuzzing, as in AFLGo, differ?"
+options = ["It steers energy toward inputs that come closer to target locations such as a patch", "It ignores coverage", "It uses symbolic execution only", "It is purely random"]
+answer = 1
+explain = "Distance to the target guides scheduling."
+
+[[question]]
+track = "concurrency"
+gate = "D"
+prompt = "Why can a test with a data race pass most of the time?"
+options = ["Races are rare in code", "The compiler fixes the race", "Tests run single threaded", "The failing interleaving only happens under particular timing"]
+answer = 4
+explain = "Timing varies between runs and machines."
+
+[[question]]
+track = "concurrency"
+gate = "D"
+prompt = "What is a latch or barrier used for in a concurrency test?"
+options = ["Slowing the test down", "Preventing deadlocks", "Forcing threads to reach a point before continuing, so an interleaving becomes reproducible", "Measuring time"]
+answer = 3
+explain = "You control the order instead of hoping for it."
+
+[[question]]
+track = "concurrency"
+gate = "C"
+prompt = "When is a history linearizable?"
+options = ["When operations never overlap", "When every operation appears to take effect at one instant between its call and return, consistent with a sequential specification", "When reads are fast", "When it is serializable"]
+answer = 2
+explain = "Linearizability respects real time order."
+
+[[question]]
+track = "concurrency"
+gate = "C"
+prompt = "Why use libfaketime in tests?"
+options = ["To give processes skewed or jumping clocks and test time dependent logic", "For speed", "For logging", "To fake the network"]
+answer = 1
+explain = "Clock faults are a classic source of distributed bugs."
+
+[[question]]
+track = "concurrency"
+gate = "B"
+prompt = "What is a Jepsen nemesis?"
+options = ["A checker", "A client", "A database", "The component that injects faults such as partitions, crashes and clock skew"]
+answer = 4
+explain = "Clients record history while the nemesis causes trouble."
+
+[[question]]
+track = "concurrency"
+gate = "B"
+prompt = "How does deterministic simulation testing make failures reproducible?"
+options = ["With more logging", "With retries", "By running the system single threaded with simulated network, disk and time driven by one seed", "With containers"]
+answer = 3
+explain = "The same seed replays the same execution."
+
+[[question]]
+track = "concurrency"
+gate = "A"
+prompt = "What does Elle check in transactional histories?"
+options = ["Performance", "Isolation anomalies, found as cycles in the dependency graph between transactions", "Crashes", "Schemas"]
+answer = 2
+explain = "Each cycle shape maps to a named anomaly."
+
+[[question]]
+track = "concurrency"
+gate = "A"
+prompt = "How does P-compositionality speed up linearizability checking?"
+options = ["By checking each independent part, such as each key, separately", "By using parallel CPUs", "By sampling", "By skipping reads"]
+answer = 1
+explain = "Small histories are exponentially cheaper to check."
+
+[[question]]
+track = "resilience"
+gate = "D"
+prompt = "What is Toxiproxy used for?"
+options = ["Monitoring", "Load testing", "Terminating HTTPS", "Injecting network faults such as latency and dropped connections between your app and a dependency"]
+answer = 4
+explain = "It makes failure modes testable on demand."
+
+[[question]]
+track = "resilience"
+gate = "D"
+prompt = "What do retries with exponential backoff and jitter avoid?"
+options = ["Timeouts", "All errors", "Synchronized retry storms that overload a recovering service", "Log noise"]
+answer = 3
+explain = "Jitter spreads retries out in time."
+
+[[question]]
+track = "resilience"
+gate = "C"
+prompt = "What does a circuit breaker do in the half open state?"
+options = ["Rejects everything", "Lets a limited number of trial calls through to test recovery", "Accepts everything", "Restarts the service"]
+answer = 2
+explain = "Success closes it again; failure reopens it."
+
+[[question]]
+track = "resilience"
+gate = "C"
+prompt = "In a chaos experiment, what is the steady state?"
+options = ["A measurable normal behavior, such as success rate or latency, that the hypothesis says will hold", "A stopped system", "Zero load", "The deployment"]
+answer = 1
+explain = "The experiment tests whether steady state survives the fault."
+
+[[question]]
+track = "resilience"
+gate = "B"
+prompt = "What does a canary release compare?"
+options = ["Two developers", "Staging and production", "Two branches", "A small share of traffic on the new version against the baseline on key metrics before full rollout"]
+answer = 4
+explain = "Bad versions are caught while impact is small."
+
+[[question]]
+track = "resilience"
+gate = "B"
+prompt = "What does sample ratio mismatch in an A/B test indicate?"
+options = ["A big effect", "Statistical significance", "A problem in assignment or logging, since group sizes differ from the planned ratio", "More users"]
+answer = 3
+explain = "Results cannot be trusted until it is explained."
+
+[[question]]
+track = "resilience"
+gate = "A"
+prompt = "Why do configuration changes deserve a staged rollout?"
+options = ["They are rare", "They cause a large share of outages and often skip the testing that code receives", "They are slow", "They are free"]
+answer = 2
+explain = "Treat configuration like code: validated, staged and reversible."
+
+[[question]]
+track = "resilience"
+gate = "A"
+prompt = "What are time to detect and time to recover, measured across chaos experiments?"
+options = ["Resilience metrics that show how fast problems are noticed and mitigated", "Vanity metrics", "Cost metrics", "Coverage metrics"]
+answer = 1
+explain = "They track whether the system and team get better at failure."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "Why fix random seeds in model tests?"
+options = ["For better accuracy", "For faster training", "Libraries require it", "So results are reproducible and the tests deterministic"]
+answer = 4
+explain = "Unseeded randomness makes tests flaky."
+
+[[question]]
+track = "ml"
+gate = "D"
+prompt = "Why can a minimum accuracy test on a holdout set flake?"
+options = ["Accuracy is always stable", "Tests are slow", "Training randomness and small sets make the metric wobble around the threshold", "Data is large"]
+answer = 3
+explain = "Use margins, fixed seeds or confidence intervals."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "What does an invariance test for a sentiment model check?"
+options = ["That accuracy rises", "That changing an irrelevant detail, such as a person's name, does not change the prediction", "That the model is fast", "That outputs are probabilities"]
+answer = 2
+explain = "Invariance tests come from the CheckList approach."
+
+[[question]]
+track = "ml"
+gate = "C"
+prompt = "What does slice based evaluation find?"
+options = ["Groups of data where the model does much worse than average", "Overall accuracy", "Bugs in code", "Latency"]
+answer = 1
+explain = "Averages hide failures on subgroups."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "What is target leakage?"
+options = ["Data loss", "Model theft", "Overfitting in general", "Features that carry information unavailable at prediction time, often derived from the label"]
+answer = 4
+explain = "Leaked features inflate offline metrics."
+
+[[question]]
+track = "ml"
+gate = "B"
+prompt = "What should you do before trusting an LLM as a judge?"
+options = ["Use a bigger model", "Trust it by default", "Measure its agreement with human labels and test its biases such as position and length", "Add more prompts"]
+answer = 3
+explain = "A judge is a test oracle and must itself be tested."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "What is PGD in adversarial robustness testing?"
+options = ["A dataset", "An iterative gradient based attack that searches for small perturbations that change the prediction", "A metric", "A defense"]
+answer = 2
+explain = "Projected gradient descent is a standard strong attack."
+
+[[question]]
+track = "ml"
+gate = "A"
+prompt = "What should tests of a tool using LLM agent include?"
+options = ["Task success, recovery from tool errors, safety and cost, in a sandbox", "Only final answers", "Only latency", "Only the prompt text"]
+answer = 1
+explain = "Agents act; their actions need tests."
+
+[[question]]
+track = "ci"
+gate = "E"
+prompt = "A test script prints failures but always exits with code 0. What happens in CI?"
+options = ["The build fails", "CI retries", "CI shows a warning", "The build passes despite the failing tests"]
+answer = 4
+explain = "CI reads exit codes, not output."
+
+[[question]]
+track = "ci"
+gate = "E"
+prompt = "Where should a fast check that blocks bad commits run?"
+options = ["In production", "Nightly", "In a pre-commit or pre-push git hook", "Only in code review"]
+answer = 3
+explain = "Fast feedback before code leaves the machine."
+
+[[question]]
+track = "ci"
+gate = "D"
+prompt = "What do branch protection rules with required status checks ensure?"
+options = ["Faster builds", "Nothing merges unless the required checks, such as tests, pass", "Reviews become optional", "Tests are skipped"]
+answer = 2
+explain = "Main stays green by construction."
+
+[[question]]
+track = "ci"
+gate = "D"
+prompt = "What does a CI matrix do?"
+options = ["Runs the same jobs across combinations such as language versions and operating systems", "Runs one job", "Runs tests in random order", "Runs only lint"]
+answer = 1
+explain = "Each cell catches environment specific failures."
+
+[[question]]
+track = "ci"
+gate = "C"
+prompt = "What do you gain by sharding tests by recorded timings instead of file counts?"
+options = ["More tests", "Fewer failures", "Coverage", "Balanced shards and a shorter total wall time"]
+answer = 4
+explain = "The slowest shard sets the pace."
+
+[[question]]
+track = "ci"
+gate = "C"
+prompt = "What does a merge queue prevent?"
+options = ["Git conflicts", "Slow tests", "A broken main branch from changes that pass alone but fail together", "Code reviews"]
+answer = 3
+explain = "Tests run on the combined result before merging."
+
+[[question]]
+track = "ci"
+gate = "B"
+prompt = "What does predictive test selection use?"
+options = ["Random choice", "History of which tests failed for which changed files, to choose tests per change", "Code coverage only", "Test names"]
+answer = 2
+explain = "It trades a small miss risk for large savings."
+
+[[question]]
+track = "ci"
+gate = "B"
+prompt = "What are hermetic tests?"
+options = ["Tests that depend only on declared inputs, not on the machine, the network or the time of day", "Tests that run in the cloud", "Encrypted tests", "Tests that never fail"]
+answer = 1
+explain = "Hermeticity makes results reproducible and cacheable."
+
+[[question]]
+track = "ci"
+gate = "A"
+prompt = "From what do FlakeFlagger and similar research tools predict flaky tests?"
+options = ["Test names only", "The author", "File size", "Features of test code and history such as timeouts, async waits and external resources"]
+answer = 4
+explain = "Flakiness has recognizable code smells."
+
+[[question]]
+track = "ci"
+gate = "A"
+prompt = "What does SLSA build provenance let you verify?"
+options = ["Test coverage", "Performance", "How an artifact was built, from which source and by which builder", "Licenses"]
+answer = 3
+explain = "Provenance protects against tampered builds."
+
+[[question]]
+track = "strategy"
+gate = "D"
+prompt = "What do exit criteria in a test plan define?"
+options = ["When testing starts", "The conditions under which testing for a release counts as done", "Who tests", "Which tools to use"]
+answer = 2
+explain = "Exit criteria make \"done\" explicit."
+
+[[question]]
+track = "strategy"
+gate = "D"
+prompt = "How is risk usually scored in risk based testing?"
+options = ["Likelihood times impact", "Cost plus time", "Number of tests", "Lines of code"]
+answer = 1
+explain = "High likelihood and high impact gets tested first and deepest."
+
+[[question]]
+track = "strategy"
+gate = "C"
+prompt = "How do the agile testing quadrants classify tests?"
+options = ["By speed", "By language", "By cost", "By whether they are business or technology facing, and whether they support the team or critique the product"]
+answer = 4
+explain = "Each quadrant needs different tests and skills."
+
+[[question]]
+track = "strategy"
+gate = "C"
+prompt = "What is the main goal of root cause analysis after an escaped bug?"
+options = ["Assigning blame", "Writing a report", "Changing process and tests so that this class of bug is caught earlier", "Fixing that bug only"]
+answer = 3
+explain = "Fix the system that let the bug through."
+
+[[question]]
+track = "strategy"
+gate = "B"
+prompt = "How does FMEA rank risks?"
+options = ["By cost", "By severity, occurrence and detection, combined into a risk priority number", "By priority alone", "By story points"]
+answer = 2
+explain = "Hard to detect failures rank higher."
+
+[[question]]
+track = "strategy"
+gate = "B"
+prompt = "What does context driven testing hold?"
+options = ["The value of any practice depends on its context", "There are universal best practices", "Testing should be scripted", "Automation replaces testers"]
+answer = 1
+explain = "Its principles reject context free best practice."
+
+[[question]]
+track = "strategy"
+gate = "A"
+prompt = "Which DORA metric measures how often a deployment causes a failure in production?"
+options = ["Deployment frequency", "Lead time for changes", "Time to restore service", "Change failure rate"]
+answer = 4
+explain = "It is the stability counterpart of deployment frequency."
+
+[[question]]
+track = "strategy"
+gate = "A"
+prompt = "What is ISO/IEC/IEEE 29119?"
+options = ["A coding standard", "A security standard", "An international series of standards for software testing processes, documentation and techniques", "An accessibility standard"]
+answer = 3
+explain = "Organizations tailor it to their context."
+
+[[question]]
+track = "verify"
+gate = "D"
+prompt = "In design by contract, what is a precondition?"
+options = ["What the function guarantees on return", "What the caller must ensure before calling", "A class invariant", "A test case"]
+answer = 2
+explain = "Postconditions are what the function guarantees."
+
+[[question]]
+track = "verify"
+gate = "D"
+prompt = "What can a static type checker find without running the code?"
+options = ["Type errors, such as calling a method that does not exist on a value", "Every bug", "Performance problems", "All logic errors"]
+answer = 1
+explain = "Types rule out whole classes of errors before runtime."
+
+[[question]]
+track = "verify"
+gate = "C"
+prompt = "How does KLEE generate tests?"
+options = ["With random inputs", "By mutation", "From coverage alone", "By symbolically executing the program and solving path constraints into concrete inputs"]
+answer = 4
+explain = "Each explored path yields a test."
+
+[[question]]
+track = "verify"
+gate = "C"
+prompt = "What does TLC, the TLA+ model checker, explore?"
+options = ["Real executions", "Random paths only", "Every reachable state of a specification within the model's bounds", "Source code"]
+answer = 3
+explain = "It checks invariants and temporal properties over those states."
+
+[[question]]
+track = "verify"
+gate = "B"
+prompt = "What does concolic testing combine?"
+options = ["Two fuzzers", "Concrete execution with symbolic constraints collected along the path, flipping branches with a solver", "Static and dynamic typing", "Unit and integration tests"]
+answer = 2
+explain = "Concrete values keep it practical; symbolic constraints find new paths."
+
+[[question]]
+track = "verify"
+gate = "B"
+prompt = "What does runtime verification check?"
+options = ["Properties, often temporal, against the actual execution traces of a running system", "Proofs", "Types", "Coverage"]
+answer = 1
+explain = "It monitors real behavior against a specification."
+
+[[question]]
+track = "verify"
+gate = "A"
+prompt = "How does Alive2 validate LLVM optimizations?"
+options = ["By running tests", "With benchmarks", "With fuzzing alone", "By checking with an SMT solver that each optimized function refines the original"]
+answer = 4
+explain = "Translation validation checks each transformation instance."
+
+[[question]]
+track = "verify"
+gate = "A"
+prompt = "What do lightweight formal methods, as described for AWS ShardStore, check?"
+options = ["Coq proofs only", "Only TLA+ specifications", "The implementation against an executable reference model, with property based tests and stateless model checking", "Code review findings"]
+answer = 3
+explain = "Executable models bring formal reasoning into ordinary test suites."
+
+[[question]]
+track = "oss"
+gate = "D"
+prompt = "What should you read before contributing to an open source project?"
+options = ["Only the license", "The contributing guide and how to run its tests", "Only the issues", "Nothing"]
+answer = 2
+explain = "Following the project's process gets contributions merged."
+
+[[question]]
+track = "oss"
+gate = "D"
+prompt = "What is the most useful first contribution to an open bug report?"
+options = ["A minimal failing test or reproduction", "A \"+1\" comment", "A fix without tests", "A rewrite of the module"]
+answer = 1
+explain = "A reproduction turns a report into something fixable."
+
+[[question]]
+track = "oss"
+gate = "C"
+prompt = "You find a security issue in an open source project. What do you do?"
+options = ["Open a public issue", "Post it online", "Ignore it", "Report it privately through its security policy and follow coordinated disclosure"]
+answer = 4
+explain = "Users stay protected until a fix is available."
+
+[[question]]
+track = "oss"
+gate = "C"
+prompt = "What does differential testing of two YAML parsers on a corpus find?"
+options = ["Speed differences", "License problems", "Inputs where they disagree, pointing to bugs or spec ambiguity in at least one of them", "Style issues"]
+answer = 3
+explain = "Disagreement is a cheap oracle."
+
+[[question]]
+track = "oss"
+gate = "B"
+prompt = "What does a good triage of a new issue include?"
+options = ["Closing it", "Reproducing it, labeling it, and attaching a failing test or minimal reproduction", "Asking for money", "Rewriting the code"]
+answer = 2
+explain = "Triage makes issues actionable for maintainers."
+
+[[question]]
+track = "oss"
+gate = "B"
+prompt = "What does running Test262 against an alternative JavaScript runtime reveal?"
+options = ["Spec features the runtime implements wrongly or not at all", "Performance", "License issues", "Formatting"]
+answer = 1
+explain = "Conformance suites turn the spec into tests."
+
+[[question]]
+track = "oss"
+gate = "A"
+prompt = "What does reproducible builds testing check?"
+options = ["That builds are fast", "That tests pass", "That docs build", "That building the same source twice gives bit identical artifacts"]
+answer = 4
+explain = "Reproducibility lets anyone verify a binary."
+
+[[question]]
+track = "oss"
+gate = "A"
+prompt = "What is OSS-Fuzz?"
+options = ["A commercial product", "A single fuzzer", "A free continuous fuzzing service for open source projects, run by Google", "A bug bounty"]
+answer = 3
+explain = "Projects add fuzz targets and receive bug reports."
+
+[[question]]
+track = "toolsmith"
+gate = "D"
+prompt = "What must a minimal test runner do at least?"
+options = ["Generate tests", "Discover tests, run each one isolated from the others' failures, report results and exit nonzero on failure", "Have a GUI", "Support plugins"]
+answer = 2
+explain = "Everything else builds on these basics."
+
+[[question]]
+track = "toolsmith"
+gate = "D"
+prompt = "What does a snapshot helper do on its first run for a new snapshot?"
+options = ["Writes the value as the new snapshot", "Fails", "Skips the test", "Deletes old snapshots"]
+answer = 1
+explain = "Later runs compare against the stored value."
+
+[[question]]
+track = "toolsmith"
+gate = "C"
+prompt = "What are `sys.settrace` and `sys.monitoring` the basis for in Python?"
+options = ["Imports", "Garbage collection", "Threading", "Profilers and coverage tools that observe execution events"]
+answer = 4
+explain = "They let a tool see every executed line or branch."
+
+[[question]]
+track = "toolsmith"
+gate = "C"
+prompt = "What does the Myers diff algorithm compute?"
+options = ["Hashes", "A checksum", "A shortest edit script between two sequences", "A three way merge"]
+answer = 3
+explain = "It powers readable assertion diffs."
+
+[[question]]
+track = "toolsmith"
+gate = "B"
+prompt = "How does integrated shrinking, in the Hedgehog style, work?"
+options = ["By shrinking outputs by hand", "By generating a value together with a tree of its shrink candidates, so shrinks respect the generator's invariants", "By sorting inputs", "By removing tests"]
+answer = 2
+explain = "Shrinks are produced by the same generator code."
+
+[[question]]
+track = "toolsmith"
+gate = "B"
+prompt = "What does a coverage guided fuzzer need at minimum?"
+options = ["Coverage feedback, a corpus, mutators and crash detection", "A GUI", "A grammar", "A cluster"]
+answer = 1
+explain = "These four parts form the core loop."
+
+[[question]]
+track = "toolsmith"
+gate = "A"
+prompt = "What does the Wing and Gong algorithm check?"
+options = ["Coverage", "Race freedom", "Deadlocks", "Linearizability, by searching for a valid sequential order of a concurrent history"]
+answer = 4
+explain = "It backtracks over possible linearization points."
+
+[[question]]
+track = "toolsmith"
+gate = "A"
+prompt = "What must a deterministic simulation library control?"
+options = ["Logging only", "CPU speed", "Every source of nondeterminism: scheduling, network, disk, clock and randomness", "Colors"]
+answer = 3
+explain = "Any uncontrolled source breaks replay from a seed."

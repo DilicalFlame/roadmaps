@@ -1,0 +1,19 @@
+# Common tasks. Each target folder adds its own recipes as it grows.
+
+up:
+    docker compose up -d --wait
+
+down:
+    docker compose down -v
+
+# Fast suites of every kata and target that has a test script.
+test:
+    for d in katas/* targets/*; do [ -x "$d/test.sh" ] && (cd "$d" && ./test.sh) || true; done
+
+# Everything for one target, including containers and browsers.
+test-all target:
+    cd targets/{{target}} && ./test.sh --all
+
+# Merge JUnit XML from every suite into one summary.
+report:
+    find . -path '*/reports/*.xml' -print
