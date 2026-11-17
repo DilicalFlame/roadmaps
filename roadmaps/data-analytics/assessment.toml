@@ -2136,3 +2136,483 @@ prompt = "What does an error bounded lossy compressor such as SZ or ZFP guarante
 options = ["Exact reconstruction", "A fixed compression ratio", "Lossless compression of integers only", "Every reconstructed value lies within a specified error of the original"]
 answer = 4
 explain = "Scientists choose the bound their analysis can tolerate."
+
+[[question]]
+track = "acquisition"
+gate = "E"
+prompt = "What should you record when you download a dataset for a project?"
+options = ["Only the file name", "The source URL, access date, license and any transformations", "Your computer's specifications", "Nothing, public data needs no notes"]
+answer = 2
+explain = "Provenance lets others verify and update your work."
+
+[[question]]
+track = "acquisition"
+gate = "E"
+prompt = "A dataset is published under CC BY. What must you do when you publish a chart made from it?"
+options = ["Nothing", "Pay a fee", "Ask permission for every chart", "Credit the source"]
+answer = 4
+explain = "CC BY requires attribution."
+
+[[question]]
+track = "acquisition"
+gate = "D"
+prompt = "An API returns 100 records per page with a next cursor. How do you collect everything?"
+options = ["Request page 1 only", "Follow the next cursor until the API returns none", "Set the page size to infinity", "Guess page numbers in parallel"]
+answer = 2
+explain = "Cursor pagination is followed until it ends."
+
+[[question]]
+track = "acquisition"
+gate = "D"
+prompt = "An API answers with HTTP 429 and a Retry-After header of 30. What should your client do?"
+options = ["Retry immediately in a loop", "Give up and report success", "Switch to another API key to avoid the limit", "Wait 30 seconds before retrying"]
+answer = 4
+explain = "Clients must respect rate limits."
+
+[[question]]
+track = "acquisition"
+gate = "C"
+prompt = "How does a high water mark make incremental loads efficient?"
+options = ["It stores the latest modification time or ID loaded, so the next run requests only newer records", "It compresses data", "It removes duplicates", "It encrypts the API key"]
+answer = 1
+explain = "Each run picks up where the last one stopped."
+
+[[question]]
+track = "acquisition"
+gate = "C"
+prompt = "A page fills its table with JavaScript from a JSON endpoint you are allowed to use. What is usually the best approach?"
+options = ["Scrape the rendered HTML with a headless browser", "Call the JSON endpoint directly", "Take screenshots and run OCR on them", "Copy the table by hand"]
+answer = 2
+explain = "The underlying API is faster and more reliable than rendered HTML."
+
+[[question]]
+track = "acquisition"
+gate = "B"
+prompt = "What does change data capture with Debezium read in order to capture changes?"
+options = ["Polling SELECT queries", "Application logs", "The database's transaction log, emitting inserts, updates and deletes as events", "Daily backups"]
+answer = 3
+explain = "Log based CDC sees every change, including deletes."
+
+[[question]]
+track = "acquisition"
+gate = "B"
+prompt = "Your API quota is 10,000 requests per day and the job needs 50,000. Which design is sensible?"
+options = ["Create many accounts to bypass the limit", "Prioritize the most valuable records, persist progress, and resume across days within the quota", "Request everything at once", "Ignore the limit"]
+answer = 2
+explain = "Resumable collection respects the provider's terms."
+
+[[question]]
+track = "acquisition"
+gate = "A"
+prompt = "What belongs in a datasheet for a collected dataset?"
+options = ["Only the column names", "Only the crawler code", "The storage costs", "Motivation, collection process, composition, known biases, licensing and maintenance plans"]
+answer = 4
+explain = "Datasheets help users judge whether the data fits their purpose."
+
+[[question]]
+track = "acquisition"
+gate = "A"
+prompt = "An ingestion platform sees a source column renamed. What should happen?"
+options = ["Silently load nulls into the old column", "Detect the change, map or quarantine it according to policy, and alert the owner", "Drop the table", "Stop all pipelines permanently"]
+answer = 2
+explain = "Schema changes should be explicit, never silent."
+
+[[question]]
+track = "cleaning"
+gate = "E"
+prompt = "A column of numbers stored as text gives a SUM of 0. What is the fix?"
+options = ["Delete the column", "Convert the text to numbers and sum again", "Use AVERAGE instead", "Format the cells as currency"]
+answer = 2
+explain = "Formatting does not change the stored type."
+
+[[question]]
+track = "cleaning"
+gate = "E"
+prompt = "The date 03/04/2024 appears in a column combined from several sources. What is the issue?"
+options = ["Nothing", "The year is wrong", "It has too many digits", "It is ambiguous: March 4 or 3 April, depending on each source's convention"]
+answer = 4
+explain = "Parse each source with its own known format."
+
+[[question]]
+track = "cleaning"
+gate = "D"
+prompt = "Older patients are more likely to have a missing lab value, and age is recorded. If age explains the missingness, what kind is it?"
+options = ["MCAR", "MAR", "MNAR", "Not missing at all"]
+answer = 2
+explain = "Missing at random means missingness depends only on observed variables."
+
+[[question]]
+track = "cleaning"
+gate = "D"
+prompt = "What does mean imputation do to the variance of a variable?"
+options = ["Increases it", "Leaves it unchanged", "Shrinks it, because every imputed value sits exactly at the mean", "Makes it undefined"]
+answer = 3
+explain = "It also weakens correlations with other variables."
+
+[[question]]
+track = "cleaning"
+gate = "C"
+prompt = "What does multiple imputation do that single imputation does not?"
+options = ["It uses the mean", "It creates several plausible completed datasets and pools the results so that the imputation uncertainty is reflected", "It removes rows with missing values", "It imputes only categorical variables"]
+answer = 2
+explain = "Rubin's rules combine the estimates and their variances."
+
+[[question]]
+track = "cleaning"
+gate = "C"
+prompt = "Why use blocking in record linkage?"
+options = ["To avoid comparing every pair of records, whose number grows quadratically", "To improve the accuracy of each comparison", "To remove duplicates within one table", "To encrypt names"]
+answer = 1
+explain = "Only records that share a blocking key are compared."
+
+[[question]]
+track = "cleaning"
+gate = "B"
+prompt = "In the Fellegi-Sunter model, what are the m and u probabilities?"
+options = ["Means and variances of the fields", "Mutual information and uncertainty", "The chance that a field agrees for true matches (m) and for non matches (u)", "Counts of matches and non matches"]
+answer = 3
+explain = "Their ratio gives each field's match weight."
+
+[[question]]
+track = "cleaning"
+gate = "B"
+prompt = "What do golden record survivorship rules decide?"
+options = ["Which records to delete", "Which source's value to keep for each attribute when duplicates are merged", "How to block records", "Which table to load first"]
+answer = 2
+explain = "For example, the most recent verified address wins."
+
+[[question]]
+track = "cleaning"
+gate = "A"
+prompt = "How is entity resolution quality best measured?"
+options = ["By the number of clusters", "By runtime", "By the number of rules", "By precision and recall on labeled pairs, plus cluster level metrics against a gold standard"]
+answer = 4
+explain = "Pairwise and cluster metrics catch different errors."
+
+[[question]]
+track = "cleaning"
+gate = "A"
+prompt = "Why do entity resolution systems need stable IDs across incremental runs?"
+options = ["So that downstream systems keep consistent references when new records merge into or split existing entities", "To save storage", "Because databases require it", "To speed up blocking"]
+answer = 1
+explain = "Unstable IDs break every reference held elsewhere."
+
+[[question]]
+track = "quality"
+gate = "E"
+prompt = "A report's total does not equal the sum of its rows. What should you do first?"
+options = ["Publish it anyway", "Recompute the total from the detail data and find the mismatch", "Round the numbers", "Delete the total"]
+answer = 2
+explain = "Reconciling against the detail reveals the error."
+
+[[question]]
+track = "quality"
+gate = "E"
+prompt = "A pipeline step turns 10,000 rows into 12,000 for no known reason. What does that suggest?"
+options = ["A join or duplication problem that needs investigation", "Normal growth", "Better data quality", "Compression"]
+answer = 1
+explain = "Unexplained row count changes are a classic warning sign."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "Which check confirms that every order references an existing customer?"
+options = ["A uniqueness check", "A freshness check", "A referential integrity check", "A range check"]
+answer = 3
+explain = "It checks foreign keys against the parent table."
+
+[[question]]
+track = "quality"
+gate = "D"
+prompt = "The newest row in a daily table is three days old. Which check catches this?"
+options = ["Uniqueness", "Schema", "Accepted values", "Freshness"]
+answer = 4
+explain = "Freshness checks compare the latest timestamp with an SLA."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "What does a data contract specify?"
+options = ["A legal agreement for buying data", "The schema, semantics, quality expectations and SLAs that a producer promises its consumers", "A storage format", "A visualization standard"]
+answer = 2
+explain = "Contracts make breaking changes visible before they ship."
+
+[[question]]
+track = "quality"
+gate = "C"
+prompt = "What does a relationships test in dbt check?"
+options = ["That a column is unique", "That a column is not null", "That values belong to a list", "That every value of a column exists in a column of another model"]
+answer = 4
+explain = "It is a referential integrity test."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "What does column level lineage let you do that table level lineage does not?"
+options = ["Run queries faster", "Trace exactly which source columns feed an output column, for precise impact analysis", "Store less metadata", "Skip testing"]
+answer = 2
+explain = "A change to one column affects only the outputs derived from it."
+
+[[question]]
+track = "quality"
+gate = "B"
+prompt = "Which statistic is commonly used to detect distribution drift in a binned or categorical feature?"
+options = ["R squared", "The Gini coefficient of a model", "Cronbach's alpha", "The population stability index"]
+answer = 4
+explain = "PSI compares bin shares between two periods."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "A quality program raises many alerts, and teams ignore them. What is the best fix?"
+options = ["Add more checks", "Reduce the noise: tune thresholds, group alerts by root cause through lineage, and assign owners and severities", "Turn the alerts off", "Send every alert to everyone"]
+answer = 2
+explain = "Alert fatigue destroys trust in monitoring."
+
+[[question]]
+track = "quality"
+gate = "A"
+prompt = "What is the main benefit of running quality checks incrementally on new partitions?"
+options = ["Checks scale to huge tables because only the new data is scanned", "Better accuracy", "No thresholds are needed", "Schema checks become unnecessary"]
+answer = 1
+explain = "Full scans of petabyte tables are too slow and costly."
+
+[[question]]
+track = "governance"
+gate = "E"
+prompt = "Which of these is personal data?"
+options = ["The average order value of all customers", "A customer's email address", "The number of products in stock", "A country's population"]
+answer = 2
+explain = "It identifies a specific person."
+
+[[question]]
+track = "governance"
+gate = "E"
+prompt = "A file of customer names is shared with anyone who has the link. What is the risk?"
+options = ["None", "The file will be deleted", "The link expires", "Anyone who obtains the link can read the personal data"]
+answer = 4
+explain = "Share personal data only with named people who need it."
+
+[[question]]
+track = "governance"
+gate = "D"
+prompt = "Why is replacing emails with an unsalted SHA-256 hash not anonymization?"
+options = ["Hashes can be reversed with a formula", "Anyone can hash known emails and match them, so the records stay linkable to people", "Hashes are too long", "Hashes reveal the domain"]
+answer = 2
+explain = "This is pseudonymization at best."
+
+[[question]]
+track = "governance"
+gate = "D"
+prompt = "What is data minimization under the GDPR?"
+options = ["Compressing data", "Collecting and keeping only the personal data needed for the stated purpose", "Deleting all data after one year", "Encrypting data at rest"]
+answer = 2
+explain = "Less data means less risk."
+
+[[question]]
+track = "governance"
+gate = "C"
+prompt = "A table is 5-anonymous with respect to age band, postcode and sex. What does that mean?"
+options = ["Five columns were removed", "Each person appears five times", "The table has five rows", "Every combination of those quasi identifiers appears in at least five records"]
+answer = 4
+explain = "Each person hides in a group of at least five."
+
+[[question]]
+track = "governance"
+gate = "C"
+prompt = "Every record in one 5-anonymous group has the same diagnosis. Which attack does this allow, and what fixes it?"
+options = ["None", "A homogeneity attack reveals the diagnosis; l-diversity requires several distinct sensitive values per group", "A timing attack; encryption fixes it", "A linkage attack; hashing fixes it"]
+answer = 2
+explain = "k-anonymity alone does not protect sensitive attributes."
+
+[[question]]
+track = "governance"
+gate = "B"
+prompt = "In the Laplace mechanism for a count with sensitivity 1, what happens to the noise when epsilon decreases?"
+options = ["It decreases", "It stays the same", "It becomes zero", "It increases, giving more privacy and less accuracy"]
+answer = 4
+explain = "The noise scale is sensitivity divided by epsilon."
+
+[[question]]
+track = "governance"
+gate = "B"
+prompt = "Why does answering many differentially private queries consume a privacy budget?"
+options = ["The queries are slow", "Privacy loss composes: each answer leaks a little, and the total epsilon adds up", "The data changes", "The noise shrinks"]
+answer = 2
+explain = "Composition theorems bound the total loss."
+
+[[question]]
+track = "governance"
+gate = "A"
+prompt = "What makes a data clean room useful for sharing data between organizations?"
+options = ["The parties compute agreed aggregates on joined data without either seeing the other's raw records", "It copies all data to both parties", "It removes the need for contracts", "It anonymizes the data by hashing alone"]
+answer = 1
+explain = "Only approved outputs leave the room."
+
+[[question]]
+track = "governance"
+gate = "A"
+prompt = "An audit finds that a model's approval rate differs a lot between groups. What is the right next step?"
+options = ["Delete the group variable and stop", "Ignore it if accuracy is high", "Publish the model anyway", "Investigate the sources of the disparity, measure several fairness metrics, and evaluate mitigations with their tradeoffs"]
+answer = 4
+explain = "Removing the variable does not remove proxies for it."
+
+[[question]]
+track = "vizdesign"
+gate = "E"
+prompt = "A bar chart's y axis starts at 95, so a bar of 98 looks twice as tall as a bar of 97. What is the problem?"
+options = ["The colors", "The truncated axis exaggerates a small difference, because bar length encodes the value", "The title", "The bars should be horizontal"]
+answer = 2
+explain = "Bar charts should start at zero."
+
+[[question]]
+track = "vizdesign"
+gate = "E"
+prompt = "Which chart is usually best for comparing one value across 15 categories?"
+options = ["A pie chart", "A 3D pie chart", "A radar chart", "A sorted bar chart"]
+answer = 4
+explain = "Bars on a common baseline are easy to compare and rank."
+
+[[question]]
+track = "vizdesign"
+gate = "D"
+prompt = "Which visual encoding do people judge most accurately for quantitative comparisons?"
+options = ["Area", "Color saturation", "Position along a common scale", "Angle"]
+answer = 3
+explain = "This is the top of the Cleveland and McGill ranking."
+
+[[question]]
+track = "vizdesign"
+gate = "D"
+prompt = "Which palette type fits a variable centered on zero, such as profit and loss?"
+options = ["Diverging", "Sequential", "Categorical", "Rainbow"]
+answer = 1
+explain = "A diverging palette has a neutral middle and two contrasting ends."
+
+[[question]]
+track = "vizdesign"
+gate = "C"
+prompt = "A choropleth shows the number of crimes per county. What is its main flaw?"
+options = ["Counts are always wrong", "Counties are too small", "Choropleths cannot show crime", "It mostly shows population; it should map a rate per resident"]
+answer = 4
+explain = "Normalize counts before mapping them."
+
+[[question]]
+track = "vizdesign"
+gate = "C"
+prompt = "Which display has helped non experts understand the uncertainty of a forecast in experiments?"
+options = ["A point estimate alone", "A quantile dot plot or hypothetical outcome plots that show outcomes as discrete possibilities", "A table of standard errors", "A 3D surface"]
+answer = 2
+explain = "Frequency framing makes probabilities concrete."
+
+[[question]]
+track = "vizdesign"
+gate = "B"
+prompt = "Why build color scales in a perceptual color space such as CIELAB or OKLCH?"
+options = ["They contain more colors", "Equal steps in the space look like equal steps, so scales do not create false boundaries", "They print better", "Browsers require them"]
+answer = 2
+explain = "Perceptual uniformity keeps the visual and data steps aligned."
+
+[[question]]
+track = "vizdesign"
+gate = "B"
+prompt = "What should you measure when you evaluate a visualization with users?"
+options = ["Whether they like the colors", "The number of chart types", "The page size", "Accuracy and time on representative tasks"]
+answer = 4
+explain = "Task based evaluation measures whether the chart works."
+
+[[question]]
+track = "vizdesign"
+gate = "A"
+prompt = "What is the role of a visualization design system in an organization?"
+options = ["Restricting everyone to bar charts", "Providing shared tokens, components and rules so that charts are consistent, accessible and quick to build", "Replacing analysts", "Choosing data sources"]
+answer = 2
+explain = "A design system scales good design across teams."
+
+[[question]]
+track = "vizdesign"
+gate = "A"
+prompt = "Your replication of a perception study finds a smaller effect than the original. What should you do?"
+options = ["Hide the result", "Change the analysis until it matches", "Drop the replication", "Report it with methods and data, and discuss possible reasons such as differences in sample or stimuli"]
+answer = 4
+explain = "Honest reporting is how the field corrects itself."
+
+[[question]]
+track = "pyviz"
+gate = "E"
+prompt = "Which matplotlib call saves a figure as a PNG at 300 dpi?"
+options = ["plt.show(dpi=300)", "plt.savefig(\"fig.png\", dpi=300)", "plt.export(\"fig.png\")", "plt.png(300)"]
+answer = 2
+explain = "savefig writes the current figure to a file."
+
+[[question]]
+track = "pyviz"
+gate = "E"
+prompt = "Why set transparency with alpha on the markers of a dense scatter plot?"
+options = ["So that overlapping points stay visible and density shows", "To change the colors", "To speed up plotting", "To add a legend"]
+answer = 1
+explain = "Overplotting hides how many points sit in one place."
+
+[[question]]
+track = "pyviz"
+gate = "D"
+prompt = "What does fig, ax = plt.subplots(2, 2) return?"
+options = ["One axes", "Four figures", "A grid of images", "A figure and a 2x2 array of axes"]
+answer = 4
+explain = "The object oriented API works on these axes."
+
+[[question]]
+track = "pyviz"
+gate = "D"
+prompt = "What does the hue argument do in seaborn?"
+options = ["Changes the background", "Maps a variable to color, splitting the data into colored groups", "Sets transparency", "Adds a regression line"]
+answer = 2
+explain = "hue adds a third variable through color."
+
+[[question]]
+track = "pyviz"
+gate = "C"
+prompt = "How does Datashader render 100 million points?"
+options = ["As one SVG element per point", "By sampling 1,000 points", "By uploading the data to a server", "By aggregating the points onto a pixel grid and shading it, so the cost depends on pixels rather than points"]
+answer = 4
+explain = "Rasterizing avoids overplotting and huge memory use."
+
+[[question]]
+track = "pyviz"
+gate = "C"
+prompt = "What does the encoding type :T mean in Altair?"
+options = ["Text", "Temporal", "Total", "Tooltip"]
+answer = 2
+explain = "Altair uses Q, O, N and T for quantitative, ordinal, nominal and temporal."
+
+[[question]]
+track = "pyviz"
+gate = "B"
+prompt = "What does a transform do in matplotlib?"
+options = ["Changes the data values", "Maps coordinates from one system, such as data or axes fractions, to display coordinates", "Rotates the figure", "Converts colors"]
+answer = 2
+explain = "Every artist is placed through a transform."
+
+[[question]]
+track = "pyviz"
+gate = "B"
+prompt = "How does pytest-mpl test plots?"
+options = ["It counts lines of code", "It checks the data only", "It measures speed", "It compares rendered images with stored baseline images within a tolerance"]
+answer = 4
+explain = "Image comparison catches visual regressions."
+
+[[question]]
+track = "pyviz"
+gate = "A"
+prompt = "What does anywidget let you build?"
+options = ["Interactive widgets with JavaScript front ends that work in Jupyter, VS Code and Colab", "Command line tools", "Static PNG files", "Database connectors"]
+answer = 1
+explain = "One widget implementation runs in many notebook environments."
+
+[[question]]
+track = "pyviz"
+gate = "A"
+prompt = "In a grammar of graphics, how does a scale differ from a guide?"
+options = ["They are the same thing", "A guide maps data and a scale draws it", "Scales are only for color", "A scale maps data values to visual values, and a guide such as an axis or legend shows that mapping to the reader"]
+answer = 4
+explain = "Guides are generated from scales."
