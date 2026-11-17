@@ -53,6 +53,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Software Testing: Think, Build and Break with Tests | [roadmaps/testing](roadmaps/testing) | 2539 quests, 35 tracks, 316 assessment questions |
 | Computational Methods: Numerics, Simulation and Scientific Computing | [roadmaps/comp-methods](roadmaps/comp-methods) | 1133 quests, 14 tracks, 134 assessment questions |
 | Computer Graphics: Pixels, Shaders, Engines and Light | [roadmaps/graphics](roadmaps/graphics) | 2027 quests, 24 tracks, 228 assessment questions |
+| Data Analytics: Statistics, Tools, Visualization and Big Data | [roadmaps/data-analytics](roadmaps/data-analytics) | 4573 quests, 53 tracks, 516 assessment questions |
 
 ## Quick start
 
