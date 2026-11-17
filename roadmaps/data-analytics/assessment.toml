@@ -1656,3 +1656,483 @@ prompt = "How do you catch a performance regression in a pandas based library be
 options = ["Run benchmarks such as asv on every change and compare the timings against a baseline", "Read the code carefully", "Count lines of code", "Wait for user reports"]
 answer = 1
 explain = "Continuous benchmarking makes slowdowns visible early."
+
+[[question]]
+track = "dataframes"
+gate = "E"
+prompt = "What does DuckDB let you do with a CSV file?"
+options = ["Run SQL queries on it directly without loading it into a database first", "Only convert it to Excel", "Train models on it", "Nothing, it only reads Parquet"]
+answer = 1
+explain = "DuckDB queries files in place."
+
+[[question]]
+track = "dataframes"
+gate = "E"
+prompt = "In Polars, what is pl.col(\"price\") * 2?"
+options = ["A Python loop", "An expression", "A query plan", "A user defined function"]
+answer = 2
+explain = "Expressions describe column computations that Polars optimizes and runs."
+
+[[question]]
+track = "dataframes"
+gate = "D"
+prompt = "What does scan_csv in Polars return compared with read_csv?"
+options = ["The same DataFrame", "A list of rows", "A DuckDB table", "A LazyFrame whose query is optimized and only runs on collect"]
+answer = 4
+explain = "Lazy evaluation lets Polars optimize the whole query."
+
+[[question]]
+track = "dataframes"
+gate = "D"
+prompt = "Why is Parquet usually faster than CSV for a query that uses two of fifty columns?"
+options = ["Parquet files always fit in memory", "It is columnar, so readers load only the needed columns, already typed and compressed", "CSV cannot store numbers", "Parquet is a database"]
+answer = 2
+explain = "Column projection avoids reading the other 48 columns."
+
+[[question]]
+track = "dataframes"
+gate = "C"
+prompt = "Files are stored as year=2024/month=05/part.parquet. What does a query filtering on year = 2024 gain?"
+options = ["Nothing", "Automatic indexes on every column", "Partition pruning: files in other year directories are never read", "Faster writes only"]
+answer = 3
+explain = "The directory layout acts as a coarse index."
+
+[[question]]
+track = "dataframes"
+gate = "C"
+prompt = "What does predicate pushdown do in a lazy query plan?"
+options = ["Runs filters after the joins", "Moves filters as close to the data source as possible so that fewer rows are read", "Pushes data to the GPU", "Removes the filters"]
+answer = 2
+explain = "Filtering early reduces the work of every later step."
+
+[[question]]
+track = "dataframes"
+gate = "B"
+prompt = "What does the Arrow C data interface allow?"
+options = ["Writing Arrow files in C", "Compressing Arrow data", "Passing Arrow arrays between libraries in one process without copying or serialization", "Querying Arrow with SQL"]
+answer = 3
+explain = "Libraries exchange pointers to the same memory."
+
+[[question]]
+track = "dataframes"
+gate = "B"
+prompt = "What is ADBC?"
+options = ["A database connectivity API that returns Arrow data directly", "A file format", "A Polars plugin", "A compression codec"]
+answer = 1
+explain = "Arrow Database Connectivity avoids row by row conversion."
+
+[[question]]
+track = "dataframes"
+gate = "A"
+prompt = "What is Substrait?"
+options = ["A storage format", "A Python dataframe library", "A SQL dialect", "A cross engine specification for representing query plans"]
+answer = 4
+explain = "Plans can be produced by one engine and executed by another."
+
+[[question]]
+track = "dataframes"
+gate = "A"
+prompt = "Which practice matters most in a fair dataframe benchmark?"
+options = ["Using each engine's default memory limit only", "Fixed hardware, reported warm and cold runs, checked identical results and a reasonable configuration of every engine", "Running each query once", "Testing only your favorite engine"]
+answer = 2
+explain = "Benchmarks without methodology mislead."
+
+[[question]]
+track = "r"
+gate = "E"
+prompt = "What does mean(c(1, 2, NA)) return in R?"
+options = ["1.5", "NA", "0", "An error"]
+answer = 2
+explain = "Missing values propagate unless na.rm = TRUE."
+
+[[question]]
+track = "r"
+gate = "E"
+prompt = "What does c(1, 2, 3) * 2 return in R?"
+options = ["1 2 3 2", "12", "An error", "2 4 6"]
+answer = 4
+explain = "Arithmetic in R is vectorized."
+
+[[question]]
+track = "r"
+gate = "D"
+prompt = "What does df |> group_by(g) |> summarise(n = n()) return?"
+options = ["The original rows with a count column", "One row per group with the number of rows in each", "The number of groups", "The first row of each group"]
+answer = 2
+explain = "summarise collapses each group to one row."
+
+[[question]]
+track = "r"
+gate = "D"
+prompt = "What does tidyr::pivot_longer do?"
+options = ["Joins two tables", "Sorts the columns", "Turns columns into rows, making wide data long", "Removes missing values"]
+answer = 3
+explain = "pivot_wider does the reverse."
+
+[[question]]
+track = "r"
+gate = "C"
+prompt = "Inside a function, why write summarise(m = mean({{ var }})) instead of mean(var)?"
+options = ["Embracing passes the user's column name through tidy evaluation", "It is faster", "It removes missing values", "Every function requires it"]
+answer = 1
+explain = "Without embracing, R looks for an object called var."
+
+[[question]]
+track = "r"
+gate = "C"
+prompt = "What does dbplyr do?"
+options = ["Downloads databases", "Translates dplyr code into SQL that runs inside the database", "Converts SQL into R code", "Loads whole tables into memory"]
+answer = 2
+explain = "Only the results come back to R."
+
+[[question]]
+track = "r"
+gate = "B"
+prompt = "Why does modifying a vector inside a loop sometimes make R code slow?"
+options = ["R loops are always slow", "Copy on modify can copy the whole object on each change while other references to it exist", "Vectors cannot grow", "Garbage collection is disabled"]
+answer = 2
+explain = "tracemem shows when copies happen."
+
+[[question]]
+track = "r"
+gate = "B"
+prompt = "What does R CMD check verify before a CRAN submission?"
+options = ["Only the code style", "That the package is faster than others", "That the package builds, installs and passes tests and examples, with consistent documentation and metadata", "That the package has users"]
+answer = 3
+explain = "CRAN expects no errors, warnings or notes."
+
+[[question]]
+track = "r"
+gate = "A"
+prompt = "What does reticulate allow?"
+options = ["Running R in a browser", "Calling Python from R and sharing objects between them", "Compiling R to C", "Running Shiny without a server"]
+answer = 2
+explain = "It embeds a Python session in R."
+
+[[question]]
+track = "r"
+gate = "A"
+prompt = "Why run reverse dependency checks before releasing a CRAN package?"
+options = ["CRAN requires full test coverage", "To check download counts", "To update R itself", "To find packages that depend on yours and would break with the change"]
+answer = 4
+explain = "Maintainers must not break their dependents."
+
+[[question]]
+track = "sql"
+gate = "E"
+prompt = "Which condition returns the rows where discount is missing?"
+options = ["WHERE discount = NULL", "WHERE discount IS NULL", "WHERE discount == NULL", "WHERE discount IN (NULL)"]
+answer = 2
+explain = "Comparisons with NULL are never true; use IS NULL."
+
+[[question]]
+track = "sql"
+gate = "E"
+prompt = "Why does a condition like COUNT(*) > 10 go in HAVING instead of WHERE?"
+options = ["HAVING is faster", "WHERE cannot use numbers", "WHERE filters rows before grouping, HAVING filters groups after aggregation", "It is only a style rule"]
+answer = 3
+explain = "Aggregates do not exist yet when WHERE runs."
+
+[[question]]
+track = "sql"
+gate = "D"
+prompt = "What does ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date) assign?"
+options = ["A sequence starting at 1 for each customer, in the order of their orders", "A global row number", "The number of orders per customer", "The same number to ties"]
+answer = 1
+explain = "The numbering restarts in every partition."
+
+[[question]]
+track = "sql"
+gate = "D"
+prompt = "SELECT COUNT(*) FROM a LEFT JOIN b ON a.id = b.a_id returns more rows than a has. Why?"
+options = ["LEFT JOIN removes rows", "Some rows of a match several rows of b", "NULLs are counted twice", "COUNT(*) counts columns"]
+answer = 2
+explain = "A one to many join repeats the left rows."
+
+[[question]]
+track = "sql"
+gate = "C"
+prompt = "Over daily data with missing days, how do ROWS BETWEEN 6 PRECEDING AND CURRENT ROW and a RANGE frame of 6 days before the current row differ?"
+options = ["They do not differ", "RANGE is always faster", "ROWS ignores the ordering", "ROWS takes the last 7 rows even across gaps, RANGE takes the last 7 calendar days"]
+answer = 4
+explain = "Row frames count rows, range frames use values of the ordering column."
+
+[[question]]
+track = "sql"
+gate = "C"
+prompt = "What does GROUP BY ROLLUP(region, product) produce?"
+options = ["Only region totals", "Totals by region and product, subtotals by region and a grand total", "Every combination, including totals by product alone", "A pivot table with columns"]
+answer = 2
+explain = "CUBE would add the product only totals."
+
+[[question]]
+track = "sql"
+gate = "B"
+prompt = "A query joins orders to order_items and to payments, then sums payment amounts, and the total is inflated. What is this?"
+options = ["A Cartesian product of all tables", "A fan trap; pre-aggregate each child table before joining", "A NULL trap", "A missing index"]
+answer = 2
+explain = "Each payment is repeated once per order item."
+
+[[question]]
+track = "sql"
+gate = "B"
+prompt = "Why can COUNT(DISTINCT user_id) be slow on billions of rows, and what is a common alternative?"
+options = ["It must track every distinct value; APPROX_COUNT_DISTINCT with HyperLogLog trades a small error for speed", "It is never slow", "It sorts the table twice; use COUNT(*)", "It needs an index; add one"]
+answer = 1
+explain = "Sketches use kilobytes of memory regardless of cardinality."
+
+[[question]]
+track = "sql"
+gate = "A"
+prompt = "How do you test SQL transformations reliably?"
+options = ["Run them in production and check the dashboards", "Review the code only", "Compare row counts with yesterday", "Run them on small fixture tables with known expected outputs in CI"]
+answer = 4
+explain = "Unit tests on fixtures catch logic errors before deployment."
+
+[[question]]
+track = "sql"
+gate = "A"
+prompt = "A query planner estimates 100 rows from a join that actually returns 10 million. What is the likely effect?"
+options = ["None", "A bad plan, such as a nested loop join or a poor join order, that runs very slowly", "Wrong results", "The query is rejected"]
+answer = 2
+explain = "Plans are chosen from cardinality estimates."
+
+[[question]]
+track = "packages"
+gate = "E"
+prompt = "What is the main reproducibility weakness of point and click analysis when only the output is saved?"
+options = ["Others cannot see or rerun the exact steps unless the analysis or its syntax is saved too", "The results are wrong", "The tools cannot export results", "The tools cannot compute descriptives"]
+answer = 1
+explain = "Saved syntax or analysis files record the steps."
+
+[[question]]
+track = "packages"
+gate = "E"
+prompt = "In SPSS style data, what are value labels?"
+options = ["Column names", "Text attached to numeric codes, such as 1 = Male", "Comments", "Missing data markers only"]
+answer = 2
+explain = "They give meaning to coded values."
+
+[[question]]
+track = "packages"
+gate = "D"
+prompt = "What does a SAS DATA step produce?"
+options = ["A chart", "A report only", "A SQL view", "A new dataset built by processing the input rows one at a time"]
+answer = 4
+explain = "The DATA step is SAS's row by row processing language."
+
+[[question]]
+track = "packages"
+gate = "D"
+prompt = "Which Stata command fits an OLS regression with heteroscedasticity robust standard errors?"
+options = ["reg y x, cluster", "regress y x, vce(robust)", "logit y x", "summarize y x"]
+answer = 2
+explain = "vce(robust) requests robust standard errors."
+
+[[question]]
+track = "packages"
+gate = "C"
+prompt = "What does a SAS macro variable do?"
+options = ["Stores a dataset", "Holds text that is substituted into the code before it runs", "Defines a format", "Runs Python"]
+answer = 2
+explain = "The macro processor resolves macro variables first."
+
+[[question]]
+track = "packages"
+gate = "C"
+prompt = "In Stata, what does margins, dydx(x) report after a logit model?"
+options = ["The coefficient of x", "The odds ratio", "The average marginal effect of x on the predicted probability", "The p-value of the whole model"]
+answer = 3
+explain = "margins works on the probability scale."
+
+[[question]]
+track = "packages"
+gate = "B"
+prompt = "When porting a SAS analysis to pandas, which difference often changes results silently?"
+options = ["SAS has no missing values", "SAS treats missing numeric values as smaller than any number in comparisons, while comparisons with NaN in pandas are false", "pandas sorts differently by default only", "SAS rounds all numbers"]
+answer = 2
+explain = "A filter such as x < 5 keeps missing values in SAS but not in pandas."
+
+[[question]]
+track = "packages"
+gate = "B"
+prompt = "Why does type stability matter for Julia performance?"
+options = ["It makes code shorter", "Julia is interpreted", "It avoids garbage collection", "When the compiler can infer return types, it generates fast specialized machine code"]
+answer = 4
+explain = "Type unstable code falls back to slow dynamic dispatch."
+
+[[question]]
+track = "packages"
+gate = "A"
+prompt = "What is a CDISC ADaM dataset?"
+options = ["A chart standard", "An analysis ready dataset with traceability to the source data, used in regulatory submissions", "A database schema for operational systems", "A SAS macro library"]
+answer = 2
+explain = "ADaM datasets feed the tables, listings and figures of a submission."
+
+[[question]]
+track = "packages"
+gate = "A"
+prompt = "When migrating many SAS programs to Python, what proves the migration correct?"
+options = ["Code review only", "Similar line counts", "Faster runtimes", "Automated comparison of every output dataset and table between old and new runs, with tolerances"]
+answer = 4
+explain = "Parallel runs with diffs give evidence of equivalence."
+
+[[question]]
+track = "formats"
+gate = "E"
+prompt = "A CSV field contains a comma, as in Smith, John. How must it be written?"
+options = ["Smith; John", "\"Smith, John\" in double quotes", "Smith\\, John", "It cannot be stored in CSV"]
+answer = 2
+explain = "RFC 4180 quotes fields that contain the delimiter."
+
+[[question]]
+track = "formats"
+gate = "E"
+prompt = "You open a UTF-8 file as Latin-1 and see cafÃ© instead of café. What happened?"
+options = ["The file is corrupt", "Excel added characters", "The font is missing", "The bytes of é were decoded with the wrong encoding"]
+answer = 4
+explain = "This garbling is called mojibake."
+
+[[question]]
+track = "formats"
+gate = "D"
+prompt = "How does JSON Lines differ from a JSON array of records?"
+options = ["Each line is a complete JSON object, so files can be streamed and appended line by line", "It cannot hold nested data", "It is a binary format", "It requires a schema"]
+answer = 1
+explain = "A reader does not need the whole file to parse one record."
+
+[[question]]
+track = "formats"
+gate = "D"
+prompt = "Why is unpickling a file from an untrusted source dangerous?"
+options = ["It is slow", "Unpickling can execute arbitrary code", "Pickle loses precision", "It changes dtypes"]
+answer = 2
+explain = "Share data in formats that cannot carry code."
+
+[[question]]
+track = "formats"
+gate = "C"
+prompt = "What does a Parquet row group contain?"
+options = ["One row", "A horizontal slice of rows, stored as one column chunk per column with statistics", "All rows of one column", "The schema only"]
+answer = 2
+explain = "Row groups let readers process and skip data in chunks."
+
+[[question]]
+track = "formats"
+gate = "C"
+prompt = "In Avro, how can a reader with a new schema read data written with an old schema that lacks a newly added field?"
+options = ["It cannot", "The writer must rewrite all files", "Avro ignores schemas", "If the new field has a default value, the reader fills it in"]
+answer = 4
+explain = "Defaults make schema evolution backward compatible."
+
+[[question]]
+track = "formats"
+gate = "B"
+prompt = "In Dremel style nested encoding, what do repetition and definition levels record?"
+options = ["Compression ratios", "Where repeated fields start a new list, and how many optional levels are defined for each value", "Row group sizes", "Column statistics"]
+answer = 2
+explain = "Together they rebuild nested records from flat columns."
+
+[[question]]
+track = "formats"
+gate = "B"
+prompt = "How does an Iceberg table find the data files a query must read?"
+options = ["It scans every file", "It asks a Hive metastore for every file", "It reads the current snapshot's manifest list and manifests, pruning files by partition values and column statistics", "It reads the footer of every Parquet file"]
+answer = 3
+explain = "Metadata planning avoids listing directories."
+
+[[question]]
+track = "formats"
+gate = "A"
+prompt = "Why do columnar formats store min and max statistics per page or row group?"
+options = ["So that readers can skip chunks whose value range cannot match a filter", "For compression", "As checksums", "To sort the data"]
+answer = 1
+explain = "These zone maps make selective reads cheap."
+
+[[question]]
+track = "formats"
+gate = "A"
+prompt = "What is fuzzing a parser of your own good for?"
+options = ["Speeding it up", "Compressing its outputs", "Generating documentation", "Finding crashes and mishandling of malformed inputs automatically"]
+answer = 4
+explain = "Fuzzers generate inputs no one would write by hand."
+
+[[question]]
+track = "compression"
+gate = "E"
+prompt = "Why does a CSV file usually compress far better than a file of random bytes?"
+options = ["CSV files are smaller", "CSV is full of repetition and structure, while random bytes have nothing to exploit", "Random bytes are encrypted", "Compression only works on text"]
+answer = 2
+explain = "Compression removes redundancy."
+
+[[question]]
+track = "compression"
+gate = "E"
+prompt = "What is the difference between lossless and lossy compression?"
+options = ["Lossless returns the exact original bytes, lossy discards some information to save space", "Lossless is always smaller", "Lossy is used for tables", "There is no difference"]
+answer = 1
+explain = "Data tables need lossless compression unless an error bound is acceptable."
+
+[[question]]
+track = "compression"
+gate = "D"
+prompt = "How is the column A A A A B B C stored with run length encoding?"
+options = ["A, B, C", "0, 0, 0, 0, 1, 1, 2", "(A, 4), (B, 2), (C, 1)", "4, 2, 1"]
+answer = 3
+explain = "RLE stores each value with the length of its run."
+
+[[question]]
+track = "compression"
+gate = "D"
+prompt = "Which column benefits most from dictionary encoding?"
+options = ["A unique ID per row", "A country column with 50 distinct values over 10 million rows", "A float column of measurements", "A millisecond timestamp column"]
+answer = 2
+explain = "Few distinct values become small integer codes."
+
+[[question]]
+track = "compression"
+gate = "C"
+prompt = "How does LZ77 encode repeated substrings?"
+options = ["As Huffman codes", "As dictionary indexes in a header", "As back references of distance and length to earlier occurrences", "As run lengths"]
+answer = 3
+explain = "The decoder copies earlier output to rebuild the repeat."
+
+[[question]]
+track = "compression"
+gate = "C"
+prompt = "Why is a large gzipped CSV hard to process in parallel across workers?"
+options = ["A gzip stream cannot be split: decompression must start at the beginning", "gzip is encrypted", "gzip files are too small", "Workers cannot read text"]
+answer = 1
+explain = "Use splittable formats such as Parquet or block compressed files."
+
+[[question]]
+track = "compression"
+gate = "B"
+prompt = "Why can arithmetic coding beat Huffman coding when one symbol is very frequent?"
+options = ["It is faster", "Huffman spends at least one bit per symbol, while arithmetic coding can use fractions of a bit", "Huffman cannot handle text", "Arithmetic coding is lossy"]
+answer = 2
+explain = "Its code lengths can match the entropy closely."
+
+[[question]]
+track = "compression"
+gate = "B"
+prompt = "What does a HyperLogLog sketch estimate, and with how much memory?"
+options = ["Exact distinct counts with linear memory", "Quantiles with constant memory", "The frequency of each item", "Approximate distinct counts with a few kilobytes, regardless of data size"]
+answer = 4
+explain = "Errors of about one or two percent are typical."
+
+[[question]]
+track = "compression"
+gate = "A"
+prompt = "How can a query engine filter a dictionary encoded column without decompressing it?"
+options = ["It cannot", "It translates the predicate into a set of dictionary codes and compares codes directly", "Dictionary encoding stores sorted data", "The dictionary is a B tree"]
+answer = 2
+explain = "Integer code comparisons are cheaper than string comparisons."
+
+[[question]]
+track = "compression"
+gate = "A"
+prompt = "What does an error bounded lossy compressor such as SZ or ZFP guarantee?"
+options = ["Exact reconstruction", "A fixed compression ratio", "Lossless compression of integers only", "Every reconstructed value lies within a specified error of the original"]
+answer = 4
+explain = "Scientists choose the bound their analysis can tolerate."
