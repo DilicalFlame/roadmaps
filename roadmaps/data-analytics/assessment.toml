@@ -2616,3 +2616,483 @@ prompt = "In a grammar of graphics, how does a scale differ from a guide?"
 options = ["They are the same thing", "A guide maps data and a scale draws it", "Scales are only for color", "A scale maps data values to visual values, and a guide such as an axis or legend shows that mapping to the reader"]
 answer = 4
 explain = "Guides are generated from scales."
+
+[[question]]
+track = "webviz"
+gate = "E"
+prompt = "In an SVG bar chart, the value 100 is drawn 400 pixels tall. How tall is the bar for the value 30?"
+options = ["30 pixels", "60 pixels", "120 pixels", "300 pixels"]
+answer = 3
+explain = "The linear scale gives 4 pixels per unit."
+
+[[question]]
+track = "webviz"
+gate = "E"
+prompt = "Where is the origin (0, 0) of an SVG canvas, and which way does y grow?"
+options = ["Bottom left, y grows upward", "Top left, y grows downward", "Center, y grows upward", "Bottom left, y grows downward"]
+answer = 2
+explain = "That is why bars are drawn from y = height minus the bar height."
+
+[[question]]
+track = "webviz"
+gate = "D"
+prompt = "What does d3.scaleLinear().domain([0, 100]).range([0, 500])(20) return?"
+options = ["20", "0.2", "400", "100"]
+answer = 4
+explain = "20 is a fifth of the domain, so it maps to a fifth of the range."
+
+[[question]]
+track = "webviz"
+gate = "D"
+prompt = "What does selection.data(array).join(\"circle\") do in D3?"
+options = ["Draws a single circle", "Creates, updates and removes circles so that there is one circle per array element", "Joins two arrays", "Sorts the data"]
+answer = 2
+explain = "The data join keeps elements in sync with data."
+
+[[question]]
+track = "webviz"
+gate = "C"
+prompt = "Why switch from SVG to Canvas for a scatter plot of 200,000 points?"
+options = ["Canvas supports more colors", "SVG cannot draw circles", "Canvas is accessible by default", "SVG creates a DOM node per point, which becomes slow, while Canvas draws pixels without DOM nodes"]
+answer = 4
+explain = "DOM overhead dominates with many marks."
+
+[[question]]
+track = "webviz"
+gate = "C"
+prompt = "What does d3.forceSimulation compute?"
+options = ["A hierarchical tree layout", "Node positions, by simulating forces such as links, charge and collision over many iterations", "Map projections", "Color scales"]
+answer = 2
+explain = "It is the standard way to lay out networks in D3."
+
+[[question]]
+track = "webviz"
+gate = "B"
+prompt = "Why use keyed data joins when animating D3 transitions?"
+options = ["So that each data item keeps its own element across updates and the animation follows the item", "They are faster", "Scales require keys", "To sort the data"]
+answer = 1
+explain = "Object constancy keeps transitions meaningful."
+
+[[question]]
+track = "webviz"
+gate = "B"
+prompt = "What does DuckDB-WASM enable in a web dashboard?"
+options = ["Server side rendering", "Faster SVG", "WebGL charts", "Running SQL queries over Parquet or CSV files directly in the browser"]
+answer = 4
+explain = "The browser becomes the analytical engine."
+
+[[question]]
+track = "webviz"
+gate = "A"
+prompt = "What architecture keeps interactions under 100 ms over a billion rows?"
+options = ["Sending all rows to the browser", "Aggregating on a server or from precomputed indexes, and sending only what the current view needs", "Rendering each row as SVG", "Using larger fonts"]
+answer = 2
+explain = "The browser should receive aggregates, not raw rows."
+
+[[question]]
+track = "webviz"
+gate = "A"
+prompt = "What is a performance budget for an interactive visualization?"
+options = ["A limit on money spent", "The number of charts per page", "A color palette", "Explicit limits on frame time, load time and memory that are measured and enforced"]
+answer = 4
+explain = "Budgets turn performance into a checked requirement."
+
+[[question]]
+track = "sciviz"
+gate = "E"
+prompt = "Why are 3D bar and pie charts usually discouraged for simple comparisons?"
+options = ["They cannot be printed", "Perspective distorts sizes and hides values, so comparisons become inaccurate", "They need GPUs", "No software supports them"]
+answer = 2
+explain = "The third dimension adds distortion without data."
+
+[[question]]
+track = "sciviz"
+gate = "E"
+prompt = "A function of two variables can be shown as a 3D surface. What 2D alternative is often clearer?"
+options = ["A pie chart", "A histogram", "A heatmap or a contour plot", "A bar chart"]
+answer = 3
+explain = "Color or contour lines encode the third variable without perspective."
+
+[[question]]
+track = "sciviz"
+gate = "D"
+prompt = "What does a contour plot of a function f(x, y) draw?"
+options = ["Lines that connect points where f has the same value", "Random points", "Bars for each x", "Only the gradient arrows"]
+answer = 1
+explain = "Contour lines are isolines of the function."
+
+[[question]]
+track = "sciviz"
+gate = "D"
+prompt = "In parallel coordinates, what does one data point become?"
+options = ["A dot", "A circle sized by its value", "A bar", "A polyline that crosses each vertical axis at its value on that variable"]
+answer = 4
+explain = "Patterns among polylines reveal relationships between adjacent axes."
+
+[[question]]
+track = "sciviz"
+gate = "C"
+prompt = "What does marching cubes extract from a 3D scalar field?"
+options = ["Streamlines", "An isosurface mesh where the field equals a chosen value", "A volume rendering", "Glyphs"]
+answer = 2
+explain = "It is the standard isosurface algorithm."
+
+[[question]]
+track = "sciviz"
+gate = "C"
+prompt = "In a VTK pipeline, what connects a data source to the renderer?"
+options = ["A shader only", "A database", "A plot function", "Filters and a mapper that turn the data into renderable geometry, held by an actor"]
+answer = 4
+explain = "Source, filters, mapper, actor and renderer form the pipeline."
+
+[[question]]
+track = "sciviz"
+gate = "B"
+prompt = "Why are rainbow colormaps such as jet discouraged for scientific data?"
+options = ["They are too colorful", "They are not perceptually uniform, so they create false boundaries, and they fail for color blind readers", "They are copyrighted", "They cannot be printed"]
+answer = 2
+explain = "Use perceptually uniform maps such as viridis."
+
+[[question]]
+track = "sciviz"
+gate = "B"
+prompt = "What does a grand tour do for high dimensional data?"
+options = ["Clusters it", "Reduces it with one PCA", "Computes its correlations", "Animates a smooth sequence of 2D projections so that structure in many dimensions becomes visible"]
+answer = 4
+explain = "Watching projections change reveals clusters and outliers."
+
+[[question]]
+track = "sciviz"
+gate = "A"
+prompt = "What is in situ visualization?"
+options = ["Visualizing on paper", "Visualizing a simulation while it runs, without writing its full outputs to disk", "Visualizing in VR", "Visualizing small samples"]
+answer = 2
+explain = "It avoids the I/O bottleneck of huge simulations."
+
+[[question]]
+track = "sciviz"
+gate = "A"
+prompt = "In GPU volume rendering by ray marching, what does the transfer function do?"
+options = ["Compresses the volume", "Moves the camera", "Computes normals", "Maps data values to color and opacity along each ray"]
+answer = 4
+explain = "Designing the transfer function decides what becomes visible."
+
+[[question]]
+track = "powerbi"
+gate = "E"
+prompt = "What does a slicer do in Power BI?"
+options = ["Deletes data", "Filters the visuals on a page interactively", "Creates a calculated column", "Exports data"]
+answer = 2
+explain = "Slicers are on-canvas filters."
+
+[[question]]
+track = "powerbi"
+gate = "E"
+prompt = "Power BI shows month names in alphabetical order, starting with April and August. How do you fix it?"
+options = ["Rename the months", "Use a pie chart", "Remove the dates", "Sort the month name column by a month number column"]
+answer = 4
+explain = "Sort by column orders text by another column."
+
+[[question]]
+track = "powerbi"
+gate = "D"
+prompt = "What is the main difference between a calculated column and a measure in DAX?"
+options = ["There is none", "A column is computed per row at refresh and stored, while a measure is computed at query time in the current filter context", "A measure is stored and a column is computed at query time", "Columns cannot use DAX"]
+answer = 2
+explain = "Measures respond to slicers and filters, columns do not."
+
+[[question]]
+track = "powerbi"
+gate = "D"
+prompt = "In a visual sliced by region, what does CALCULATE(SUM(Sales[Amount]), Region[Name] = \"East\") show on each row?"
+options = ["The sales of each row's own region", "East sales on every row, because the filter argument replaces the region filter", "Zero on rows that are not East", "An error"]
+answer = 2
+explain = "Boolean filter arguments override existing filters on that column."
+
+[[question]]
+track = "powerbi"
+gate = "C"
+prompt = "What is context transition in DAX?"
+options = ["Switching between report pages", "Moving from DirectQuery to Import", "A visual interaction", "CALCULATE turning the current row context into an equivalent filter context"]
+answer = 4
+explain = "It is why measures behave differently inside iterators."
+
+[[question]]
+track = "powerbi"
+gate = "C"
+prompt = "What does query folding mean in Power Query?"
+options = ["Combining two queries", "Pushing transformation steps back to the source as a native query, such as SQL", "Folding a table into a list", "Caching results"]
+answer = 2
+explain = "Folded steps run in the source, which is much faster."
+
+[[question]]
+track = "powerbi"
+gate = "B"
+prompt = "Which column usually inflates the size of a VertiPaq model the most?"
+options = ["A low cardinality category", "A high cardinality column such as a unique ID or a timestamp with seconds", "A boolean flag", "A date at day grain"]
+answer = 2
+explain = "VertiPaq compresses by distinct values, so cardinality drives size."
+
+[[question]]
+track = "powerbi"
+gate = "B"
+prompt = "DAX Studio shows most time in the formula engine with many small storage engine queries. What does that suggest?"
+options = ["The measure forces row by row work in the single threaded formula engine; rewrite it so more work runs in the storage engine", "The model is optimal", "The data source is slow", "The visuals are too large"]
+answer = 1
+explain = "The storage engine is parallel and much faster for bulk work."
+
+[[question]]
+track = "powerbi"
+gate = "A"
+prompt = "What is Direct Lake mode in Microsoft Fabric?"
+options = ["A DirectQuery connection to Azure Data Lake", "Semantic models that load Delta tables from OneLake directly into memory, without import refreshes", "An export format", "A lake for raw files"]
+answer = 2
+explain = "It combines import speed with lake freshness."
+
+[[question]]
+track = "powerbi"
+gate = "A"
+prompt = "Why store Power BI projects as TMDL in Git?"
+options = ["To make reports faster", "The service requires Git", "To compress the files", "The model becomes readable text, which enables diffs, reviews and CI/CD"]
+answer = 4
+explain = "Binary PBIX files cannot be reviewed line by line."
+
+[[question]]
+track = "tableau"
+gate = "E"
+prompt = "What are dimensions and measures in Tableau by default?"
+options = ["Dimensions are qualitative fields that slice the view; measures are numeric fields that are aggregated", "Dimensions are numbers and measures are text", "Both are aggregated", "Dimensions can only be used as filters"]
+answer = 1
+explain = "Dimensions create headers, measures create axes."
+
+[[question]]
+track = "tableau"
+gate = "E"
+prompt = "You drag a date field to Columns and Tableau shows YEAR(Order Date). Why?"
+options = ["It is an error", "The data covers one year only", "Dates cannot be continuous", "Tableau defaults to a discrete date part at the year level, which you can drill into"]
+answer = 4
+explain = "You can switch to continuous dates or other levels."
+
+[[question]]
+track = "tableau"
+gate = "D"
+prompt = "A running total table calculation unexpectedly restarts every year. What controls this?"
+options = ["The data source", "The calculation's addressing and partitioning, set with compute using", "The color shelf", "The extract"]
+answer = 2
+explain = "Partitioning fields reset the calculation."
+
+[[question]]
+track = "tableau"
+gate = "D"
+prompt = "What is a parameter in Tableau?"
+options = ["A database column", "A type of chart", "A data source filter only", "A user controlled value that calculations, filters and reference lines can use"]
+answer = 4
+explain = "Parameters make views interactive without changing the data."
+
+[[question]]
+track = "tableau"
+gate = "C"
+prompt = "What does { FIXED [Customer] : MIN([Order Date]) } compute?"
+options = ["The earliest order date in the view", "Each customer's first order date, regardless of the dimensions in the view", "The minimum date per row", "An error"]
+answer = 2
+explain = "FIXED computes at the stated level of detail."
+
+[[question]]
+track = "tableau"
+gate = "C"
+prompt = "Which filters are applied before FIXED LOD expressions are computed?"
+options = ["Dimension filters", "Measure filters", "Table calculation filters", "Context filters, along with extract and data source filters"]
+answer = 4
+explain = "Use context filters when a FIXED expression should respect a filter."
+
+[[question]]
+track = "tableau"
+gate = "B"
+prompt = "What does the Tableau Hyper API do?"
+options = ["Creates and updates .hyper extract files programmatically", "Builds dashboards", "Publishes to Tableau Public", "Runs Python inside calculations"]
+answer = 1
+explain = "It lets pipelines produce extracts directly."
+
+[[question]]
+track = "tableau"
+gate = "B"
+prompt = "In Qlik's associative model, what do gray values show?"
+options = ["Errors", "Values not associated with the current selections", "Selected values", "Null values"]
+answer = 2
+explain = "Excluded values are as informative as the selected ones."
+
+[[question]]
+track = "tableau"
+gate = "A"
+prompt = "What is the most reliable way to prove parity when migrating dashboards between BI platforms?"
+options = ["Visual inspection", "Matching colors", "Asking users whether it looks right", "Automated comparison of the numbers behind each visual for many filter combinations"]
+answer = 4
+explain = "Parity tests catch subtle calculation differences."
+
+[[question]]
+track = "tableau"
+gate = "A"
+prompt = "Why publish certified data sources in an enterprise Tableau deployment?"
+options = ["For speed only", "So that many workbooks reuse one governed, documented definition of the data instead of private copies", "To avoid extracts", "To disable LOD expressions"]
+answer = 2
+explain = "Shared definitions keep numbers consistent."
+
+[[question]]
+track = "opsbi"
+gate = "E"
+prompt = "What happens when you change the time range of a Grafana dashboard?"
+options = ["The data source changes", "Every panel queries again for the new time window", "Old data is deleted", "The database time zone changes"]
+answer = 2
+explain = "Panels use the dashboard time range in their queries."
+
+[[question]]
+track = "opsbi"
+gate = "E"
+prompt = "What is Metabase's question builder for?"
+options = ["Writing Python", "Managing users", "Creating databases", "Building queries without SQL by picking tables, filters and summaries"]
+answer = 4
+explain = "It opens analysis to people who do not write SQL."
+
+[[question]]
+track = "opsbi"
+gate = "D"
+prompt = "What does rate(http_requests_total[5m]) compute in PromQL?"
+options = ["The total count", "The per second increase of the counter averaged over the last 5 minutes", "The number of series", "The 5th percentile"]
+answer = 2
+explain = "rate handles counter resets too."
+
+[[question]]
+track = "opsbi"
+gate = "D"
+prompt = "What does a Grafana dashboard variable do?"
+options = ["Stores a password", "Defines an alert", "Adds a panel", "Lets users pick a value such as a host or region that is substituted into every panel's query"]
+answer = 4
+explain = "Variables make one dashboard serve many cases."
+
+[[question]]
+track = "opsbi"
+gate = "C"
+prompt = "Why provision Grafana dashboards and data sources from files or code?"
+options = ["So that dashboards are versioned, reviewed and recreated identically in every environment", "It makes queries faster", "The UI cannot create dashboards", "To hide them from users"]
+answer = 1
+explain = "Dashboards as code follow the same workflow as software."
+
+[[question]]
+track = "opsbi"
+gate = "C"
+prompt = "How does Loki index logs?"
+options = ["With a full text index of every word", "Only by labels; log content is scanned at query time", "Not at all", "Through an Elasticsearch cluster"]
+answer = 2
+explain = "Indexing only labels keeps Loki cheap to run."
+
+[[question]]
+track = "opsbi"
+gate = "B"
+prompt = "What does an SLO burn rate alert measure?"
+options = ["CPU usage", "Disk usage", "Request size", "How fast the error budget is being consumed relative to the allowed rate"]
+answer = 4
+explain = "Burn rate alerts fire on both fast and slow budget loss."
+
+[[question]]
+track = "opsbi"
+gate = "B"
+prompt = "Why can a high cardinality label such as user ID hurt a Prometheus setup?"
+options = ["Such labels are forbidden", "Every label combination creates a new time series, exploding memory and storage", "Graphs become ugly", "Alerts stop working"]
+answer = 2
+explain = "Keep identifiers out of metric labels."
+
+[[question]]
+track = "opsbi"
+gate = "A"
+prompt = "Which practice cuts observability costs without losing important signals?"
+options = ["Deleting all logs", "Controlling metric cardinality, sampling traces and setting retention tiers by value", "Storing everything forever", "Turning off alerts"]
+answer = 2
+explain = "Spend should follow the value of each signal."
+
+[[question]]
+track = "opsbi"
+gate = "A"
+prompt = "What is essential when embedding open source BI into a multi tenant product?"
+options = ["A larger server", "A custom font", "Disabled caching", "Row level security or per tenant filters enforced through signed tokens"]
+answer = 4
+explain = "Tenants must never see each other's data."
+
+[[question]]
+track = "apps"
+gate = "E"
+prompt = "What happens in a Streamlit app when a user moves a slider?"
+options = ["Only the slider updates", "The script reruns from top to bottom with the new value", "The page reloads in the browser", "Nothing happens until a button is pressed"]
+answer = 2
+explain = "Streamlit's model is rerun on every interaction."
+
+[[question]]
+track = "apps"
+gate = "E"
+prompt = "What is a data app for, compared with a static report?"
+options = ["Printing", "Storing data", "Replacing databases", "Letting users change inputs and explore the results themselves"]
+answer = 4
+explain = "Interactivity moves exploration to the user."
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "Why use st.cache_data on a function that loads a large file?"
+options = ["So that reruns reuse the loaded data instead of reading the file again", "To make the file smaller", "To share the file with users", "To validate the file"]
+answer = 1
+explain = "Caching keeps reruns fast."
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "What triggers a Dash callback?"
+options = ["A timer only", "A change in one of its Input properties", "Only the first page load", "Any mouse movement"]
+answer = 2
+explain = "Callbacks connect inputs to outputs."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "What is st.session_state used for?"
+options = ["Server configuration", "Sharing data between all users", "Logging", "Keeping values across reruns within one user's session"]
+answer = 4
+explain = "Without it, every rerun starts from scratch."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "What does a reactive expression do in Shiny?"
+options = ["Runs once at startup", "Caches a computed value and recomputes it only when its reactive inputs change", "Writes to the database", "Renders HTML"]
+answer = 2
+explain = "Reactive expressions avoid repeated work."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "A data app over 50 GB must answer in under a second. Which design helps most?"
+options = ["Loading all data into each user session", "Querying a columnar engine such as DuckDB with filters pushed down, and caching common results", "Adding more widgets", "Rendering tables as images"]
+answer = 2
+explain = "Only the needed slices should ever be read."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "A natural language box in an app turns questions into SQL. What is the key safety measure?"
+options = ["Validating generated queries against an allowed schema with read only access and limits, and testing on an evaluation set", "Longer prompts", "Showing the SQL to users only", "A bigger model"]
+answer = 1
+explain = "Generated queries need the same guardrails as user input."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "What best measures the success of a self service analytics product?"
+options = ["The number of features", "Lines of code", "Server uptime alone", "Questions users answer correctly without analyst help, and how often they come back"]
+answer = 4
+explain = "Adoption and correct answers are the goal."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "Which threat matters most for a multi tenant data app?"
+options = ["Slow fonts", "One tenant seeing another tenant's data through broken access control", "Large images", "Too many charts"]
+answer = 2
+explain = "Tenant isolation must be enforced and tested."
