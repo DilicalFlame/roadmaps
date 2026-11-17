@@ -3512,3 +3512,627 @@ prompt = "Which change usually cuts the cost of a recurring Spark job the most?"
 options = ["Adding more nodes", "Increasing logging", "Using more UDFs", "Reading less data through partition pruning and columnar formats, and right sizing executors"]
 answer = 4
 explain = "The cheapest data is the data never read."
+
+[[question]]
+track = "streaming"
+gate = "D"
+prompt = "With one minute tumbling windows, how many windows does each event belong to?"
+options = ["Exactly one", "Two", "It depends on the number of events", "None until the window closes"]
+answer = 1
+explain = "Tumbling windows do not overlap."
+
+[[question]]
+track = "streaming"
+gate = "D"
+prompt = "What is a partition of a Kafka topic?"
+options = ["A backup of the topic", "An ordered, append only log that is one unit of parallelism within the topic", "A consumer", "A schema version"]
+answer = 2
+explain = "Order is guaranteed within a partition, not across partitions."
+
+[[question]]
+track = "streaming"
+gate = "C"
+prompt = "What does a watermark tell a stream processor?"
+options = ["The processing speed", "The size of the state", "Which partition to read", "That events with timestamps up to a point are expected to have arrived, so windows up to it can close"]
+answer = 4
+explain = "Events behind the watermark are late."
+
+[[question]]
+track = "streaming"
+gate = "C"
+prompt = "Within one consumer group, how many consumers read a given partition at the same time?"
+options = ["All of them", "Exactly one", "Two, for redundancy", "None"]
+answer = 2
+explain = "Partitions are divided among the consumers of a group."
+
+[[question]]
+track = "streaming"
+gate = "B"
+prompt = "What does a Flink checkpoint provide?"
+options = ["A consistent snapshot of operator state and input offsets for recovery after a failure", "Faster processing", "Data compression", "A SQL interface"]
+answer = 1
+explain = "Recovery restarts from the last checkpoint."
+
+[[question]]
+track = "streaming"
+gate = "B"
+prompt = "Which sketch estimates the frequencies of heavy hitters in a stream, possibly overestimating but never underestimating?"
+options = ["HyperLogLog", "t-digest", "A reservoir sample", "A count-min sketch"]
+answer = 4
+explain = "Hash collisions only ever add counts."
+
+[[question]]
+track = "streaming"
+gate = "A"
+prompt = "What is needed for exactly once results end to end from Kafka to a database?"
+options = ["At least once delivery only", "Checkpointed processing plus a sink with transactional or idempotent writes tied to the checkpoints", "More partitions", "A faster database"]
+answer = 2
+explain = "Both the processing and the sink must cooperate."
+
+[[question]]
+track = "streaming"
+gate = "A"
+prompt = "When is batch processing better than streaming for computing a metric?"
+options = ["Never", "When data arrives continuously", "When there are late events", "When a freshness of hours is enough, because batch is usually cheaper and simpler to operate"]
+answer = 4
+explain = "Streaming pays off only when low latency has value."
+
+[[question]]
+track = "text"
+gate = "E"
+prompt = "Why remove words like \"the\" and \"and\" before counting word frequencies?"
+options = ["They are very frequent and say little about the topic, so they hide meaningful words", "They are misspelled", "They are rare", "They break the code"]
+answer = 1
+explain = "These are called stopwords."
+
+[[question]]
+track = "text"
+gate = "E"
+prompt = "Two people label the same 50 reviews and agree on 40. What does that suggest?"
+options = ["The labels are perfect", "One person is wrong", "Reviews cannot be labeled", "Labeling is partly subjective, so clear guidelines and an agreement measure are needed"]
+answer = 4
+explain = "Disagreement shows where the guidelines are unclear."
+
+[[question]]
+track = "text"
+gate = "D"
+prompt = "What does TF-IDF do to a word that appears in every document?"
+options = ["Gives it the highest weight", "Gives it a weight near zero", "Removes the document", "Counts it twice"]
+answer = 2
+explain = "Its inverse document frequency is log(N/N) = 0."
+
+[[question]]
+track = "text"
+gate = "D"
+prompt = "What does lemmatization map \"running\", \"ran\" and \"runs\" to?"
+options = ["run, ran, run", "runn", "Nothing, it only lowercases", "run"]
+answer = 4
+explain = "A lemmatizer maps inflected forms to the dictionary form."
+
+[[question]]
+track = "text"
+gate = "C"
+prompt = "What is a topic in LDA topic modeling?"
+options = ["A single document", "A probability distribution over words", "One keyword", "A cluster of documents with one label"]
+answer = 2
+explain = "Documents are mixtures of topics, and topics are distributions over words."
+
+[[question]]
+track = "text"
+gate = "C"
+prompt = "You labeled 1,000 texts with a language model. How do you know the labels are good enough?"
+options = ["Trust the model", "Check that every text has a label", "Ask the model to rate itself", "Compare with a hand labeled sample and measure agreement and errors per class"]
+answer = 4
+explain = "Evaluation against human labels is the only real check."
+
+[[question]]
+track = "text"
+gate = "B"
+prompt = "What does Cohen's kappa correct for that raw percent agreement does not?"
+options = ["Agreement expected by chance", "Missing labels", "The number of annotators", "The order of labels"]
+answer = 1
+explain = "Two random labelers would still agree sometimes."
+
+[[question]]
+track = "text"
+gate = "B"
+prompt = "In retrieval augmented question answering over reports, what is the main way to reduce made up answers?"
+options = ["A larger model", "A higher temperature", "Shorter documents", "Retrieving relevant passages, requiring answers to cite them, and evaluating faithfulness"]
+answer = 4
+explain = "Grounding answers in sources makes them checkable."
+
+[[question]]
+track = "text"
+gate = "A"
+prompt = "An LLM agent writes SQL from analytics questions. Which evaluation is most informative?"
+options = ["The number of generated queries", "Execution accuracy on a test set of questions with known answers, including tricky cases", "Query length", "User satisfaction alone"]
+answer = 2
+explain = "A query can look right and still return the wrong number."
+
+[[question]]
+track = "text"
+gate = "A"
+prompt = "Why can sentiment classifiers give biased results across social groups?"
+options = ["They are random", "Some groups use more words", "Classifiers ignore words", "Training data and word associations can tie identity terms to sentiment, which audits must measure"]
+answer = 4
+explain = "Bias audits test the model with controlled inputs."
+
+[[question]]
+track = "geo"
+gate = "E"
+prompt = "Which coordinate in decimal degrees lies in the southern and western hemispheres?"
+options = ["(34.0, 18.4)", "(-34.6, -58.4)", "(51.5, -0.1)", "(35.7, 139.7)"]
+answer = 2
+explain = "Negative latitude is south and negative longitude is west; this is Buenos Aires."
+
+[[question]]
+track = "geo"
+gate = "E"
+prompt = "Why does Greenland look as large as Africa on many web maps?"
+options = ["The data is wrong", "Greenland really is larger", "Web maps are 3D", "The Mercator projection inflates areas far from the equator"]
+answer = 4
+explain = "Africa is about 14 times larger."
+
+[[question]]
+track = "geo"
+gate = "D"
+prompt = "Why must data be in a projected CRS, not longitude and latitude, before measuring distances with planar geometry?"
+options = ["Degrees are angles whose length in meters varies with latitude, so planar distances in degrees are meaningless", "Degrees are not numbers", "GeoPandas refuses otherwise", "Projections make files smaller"]
+answer = 1
+explain = "Use a suitable projected CRS or geodesic calculations."
+
+[[question]]
+track = "geo"
+gate = "D"
+prompt = "What does a spatial join do?"
+options = ["Joins on a shared ID", "Joins features by their spatial relationship, such as points within polygons", "Merges two maps visually", "Projects coordinates"]
+answer = 2
+explain = "The join condition is geometric."
+
+[[question]]
+track = "geo"
+gate = "C"
+prompt = "Global Moran's I is strongly positive for a variable measured on districts. What does it mean?"
+options = ["Values are randomly placed in space", "Neighbors have opposite values", "The data is projected wrongly", "Similar values cluster near each other"]
+answer = 4
+explain = "Positive spatial autocorrelation means clustering."
+
+[[question]]
+track = "geo"
+gate = "C"
+prompt = "What does an H3 index represent?"
+options = ["A street address", "A hexagonal cell in a hierarchical global grid", "A map projection", "A raster band"]
+answer = 2
+explain = "H3 cells make aggregation and joins by location simple."
+
+[[question]]
+track = "geo"
+gate = "B"
+prompt = "What does kriging provide that inverse distance weighting does not?"
+options = ["Predictions based on a fitted spatial covariance model, together with a prediction variance", "Faster computation", "Exact values at every point", "Predictions without data"]
+answer = 1
+explain = "The variogram drives both the weights and the uncertainty."
+
+[[question]]
+track = "geo"
+gate = "B"
+prompt = "Why validate spatial models with spatial cross validation?"
+options = ["It is faster", "Random folds are not allowed", "It gives more folds", "Random folds put near neighbors in both training and test sets, so autocorrelation overstates accuracy"]
+answer = 4
+explain = "Blocks of space keep test data truly unseen."
+
+[[question]]
+track = "geo"
+gate = "A"
+prompt = "Why do disease maps of small areas need models such as BYM2 instead of raw rates?"
+options = ["Raw rates are always biased", "Small populations make raw rates very noisy, and spatial smoothing borrows strength from neighbors", "Models remove the need for data", "Maps need integers"]
+answer = 2
+explain = "The extremes of raw rate maps are mostly noise."
+
+[[question]]
+track = "geo"
+gate = "A"
+prompt = "How can you reduce the re-identification risk of published location traces?"
+options = ["Round the timestamps only", "Remove names only", "Publish fewer columns", "Aggregate in space and time, suppress small counts, and add calibrated noise"]
+answer = 4
+explain = "A few points of a trace can identify a person."
+
+[[question]]
+track = "networks"
+gate = "E"
+prompt = "What is the degree of a node in a friendship graph?"
+options = ["Its distance to the center", "The number of connections it has", "Its importance score", "The number of groups it belongs to"]
+answer = 2
+explain = "Degree counts edges at a node."
+
+[[question]]
+track = "networks"
+gate = "E"
+prompt = "What does an edge list store?"
+options = ["One row per connection, with the two connected nodes", "Node attributes", "A matrix of distances", "Group labels"]
+answer = 1
+explain = "It is the most common table form of a graph."
+
+[[question]]
+track = "networks"
+gate = "D"
+prompt = "What is the giant component of a network made of several separate pieces?"
+options = ["The node with the most edges", "All of its edges", "The densest group", "The largest connected subgraph"]
+answer = 4
+explain = "Many real networks have one component that contains most nodes."
+
+[[question]]
+track = "networks"
+gate = "D"
+prompt = "What does projecting a customer to product bipartite graph onto products create?"
+options = ["A customer graph", "A product graph where products are linked when the same customers bought them", "A tree", "A complete graph"]
+answer = 2
+explain = "Edge weights can count the shared customers."
+
+[[question]]
+track = "networks"
+gate = "C"
+prompt = "Which centrality measures how often a node lies on shortest paths between other nodes?"
+options = ["Degree", "Closeness", "Betweenness", "Eigenvector"]
+answer = 3
+explain = "High betweenness nodes act as brokers."
+
+[[question]]
+track = "networks"
+gate = "C"
+prompt = "What does modularity measure for a partition of a network?"
+options = ["Node degree", "The diameter", "Edge weights", "How much denser the connections within communities are than expected at random"]
+answer = 4
+explain = "Community detection methods such as Louvain maximize it."
+
+[[question]]
+track = "networks"
+gate = "B"
+prompt = "Why must link prediction be evaluated on a time split?"
+options = ["Random edge removal leaks future structure into the training graph and overstates accuracy", "It is faster", "Graphs have no time", "Random splits disconnect the graph"]
+answer = 1
+explain = "Predict later links from an earlier snapshot."
+
+[[question]]
+track = "networks"
+gate = "B"
+prompt = "What does node2vec learn?"
+options = ["Community labels", "Shortest paths", "Edge weights", "Vector embeddings of nodes from random walks, so that similar nodes get similar vectors"]
+answer = 4
+explain = "The embeddings feed clustering or prediction models."
+
+[[question]]
+track = "networks"
+gate = "A"
+prompt = "Why is a greedy algorithm used for influence maximization under the independent cascade model?"
+options = ["It finds the exact optimum quickly", "The spread function is submodular, so greedy selection is within a constant factor of the optimum", "No other algorithms exist", "It avoids simulation"]
+answer = 2
+explain = "The guarantee is 1 - 1/e of the best possible spread."
+
+[[question]]
+track = "networks"
+gate = "A"
+prompt = "Why can sampled subgraphs misestimate the properties of a huge network?"
+options = ["Sampling is always unbiased", "Networks cannot be sampled", "Sampling removes edges only", "Many sampling schemes oversample high degree nodes or break paths, so estimators must correct for the design"]
+answer = 4
+explain = "The sampling design must be part of the estimate."
+
+[[question]]
+track = "product"
+gate = "E"
+prompt = "1,000 people visit a product page and 50 buy. What is the conversion rate?"
+options = ["50%", "20%", "5%", "0.5%"]
+answer = 3
+explain = "50 divided by 1,000."
+
+[[question]]
+track = "product"
+gate = "E"
+prompt = "A funnel has the steps visit, cart, checkout and payment. Where do you look for the biggest problem?"
+options = ["At the step with the largest drop off between consecutive steps", "At the first step only", "At the last step only", "At the total number of visits"]
+answer = 1
+explain = "The leakiest step offers the largest gain."
+
+[[question]]
+track = "product"
+gate = "D"
+prompt = "What does day 7 retention measure?"
+options = ["Users who signed up within 7 days", "The share of a signup cohort that is active 7 days after signing up", "Daily active users on the 7th of the month", "Revenue after 7 days"]
+answer = 2
+explain = "Retention is measured per cohort."
+
+[[question]]
+track = "product"
+gate = "D"
+prompt = "Customer acquisition cost is 100 and the monthly contribution margin per customer is 20. Ignoring churn, how many months until payback?"
+options = ["20", "2", "120", "5"]
+answer = 4
+explain = "100 divided by 20 per month."
+
+[[question]]
+track = "product"
+gate = "C"
+prompt = "How does last touch attribution assign credit for a conversion?"
+options = ["Evenly across all touchpoints", "Entirely to the first touchpoint", "Through a statistical model", "Entirely to the final touchpoint before the conversion"]
+answer = 4
+explain = "It ignores everything that came earlier in the journey."
+
+[[question]]
+track = "product"
+gate = "C"
+prompt = "Users who adopted a feature retain better than users who did not. Why is this weak evidence that the feature causes retention?"
+options = ["The samples are small", "Users who choose to adopt differ in ways that also affect retention", "Retention cannot be measured", "Features never matter"]
+answer = 2
+explain = "Self selection confounds the comparison."
+
+[[question]]
+track = "product"
+gate = "B"
+prompt = "What do adstock and saturation capture in a marketing mix model?"
+options = ["The carryover of advertising effects over time and diminishing returns at high spend", "Prices and taxes", "Seasonality only", "Competitor actions"]
+answer = 1
+explain = "Both shape how spend turns into sales."
+
+[[question]]
+track = "product"
+gate = "B"
+prompt = "What does net revenue retention above 100% mean for a subscription business?"
+options = ["It lost no customers", "Revenue doubled", "Prices increased", "Expansion from existing customers exceeds the revenue lost to churn and contraction"]
+answer = 4
+explain = "The existing base grows even without new customers."
+
+[[question]]
+track = "product"
+gate = "A"
+prompt = "Why calibrate a marketing mix model with lift tests?"
+options = ["Experiments give unbiased effect estimates that anchor the model's weakly identified channel effects", "To make it faster", "Lift tests replace the MMM", "To reduce data needs"]
+answer = 1
+explain = "Calibration combines the coverage of MMM with the validity of experiments."
+
+[[question]]
+track = "product"
+gate = "A"
+prompt = "Consent limits remove part of the conversion data. What is a sound measurement approach?"
+options = ["Ignore the missing data", "Track users without consent", "Use only clicks", "Combine aggregated reporting, modeled conversions and experiments, and state the uncertainty"]
+answer = 4
+explain = "Measurement must respect consent and stay honest about its gaps."
+
+[[question]]
+track = "finance"
+gate = "E"
+prompt = "A savings account pays 5% compounded yearly. What are 1,000 worth after two years?"
+options = ["1,100", "1,102.50", "1,050", "1,200"]
+answer = 2
+explain = "1,000 x 1.05^2 = 1,102.50."
+
+[[question]]
+track = "finance"
+gate = "E"
+prompt = "A product costs 60 and sells for 100. What are the markup and the margin?"
+options = ["40% and 40%", "40% markup and 67% margin", "100% and 60%", "About 67% markup and 40% margin"]
+answer = 4
+explain = "Markup divides the profit of 40 by cost, margin divides it by price."
+
+[[question]]
+track = "finance"
+gate = "D"
+prompt = "What does a positive NPV at the company's discount rate mean for a project?"
+options = ["It loses money", "Its discounted cash flows exceed the investment, so it creates value at that rate", "Its IRR is below the discount rate", "It pays back within a year"]
+answer = 2
+explain = "NPV is the value added after the cost of capital."
+
+[[question]]
+track = "finance"
+gate = "D"
+prompt = "Why compound returns rather than average them arithmetically to describe growth over several years?"
+options = ["Arithmetic means are wrong for all data", "CAGR is always higher", "It removes inflation", "Growth multiplies, so the geometric mean, or CAGR, gives the rate that reproduces the final value"]
+answer = 4
+explain = "+50% then -50% averages 0% but loses a quarter of the money."
+
+[[question]]
+track = "finance"
+gate = "C"
+prompt = "What does a one day 99% VaR of 1 million mean?"
+options = ["The maximum possible loss is 1 million", "Under the model, the loss should not exceed 1 million on 99% of days", "The average loss is 1 million", "There is a 99% chance of losing 1 million"]
+answer = 2
+explain = "VaR says nothing about how bad the worst 1% of days are."
+
+[[question]]
+track = "finance"
+gate = "C"
+prompt = "A process has a Cpk of 0.8. What does that mean?"
+options = ["It is highly capable", "It never produces defects", "It is certainly in statistical control", "Its spread or centering produces a noticeable share of output outside the specification"]
+answer = 4
+explain = "A Cpk below 1 means the specification limits fall within three standard deviations of the mean."
+
+[[question]]
+track = "finance"
+gate = "B"
+prompt = "What is look ahead bias in a backtest?"
+options = ["Using information that would not have been available at the time of each decision", "Using a long history", "Testing many strategies", "Using daily data"]
+answer = 1
+explain = "Point in time data prevents it."
+
+[[question]]
+track = "finance"
+gate = "B"
+prompt = "How is expected loss computed in credit risk?"
+options = ["PD + LGD", "LGD / PD", "EAD only", "PD x LGD x EAD"]
+answer = 4
+explain = "Probability of default times loss given default times exposure at default."
+
+[[question]]
+track = "finance"
+gate = "A"
+prompt = "What is the Kupiec test used for?"
+options = ["Pricing options", "Checking whether the number of VaR exceedances matches the confidence level", "Estimating betas", "Forecasting revenue"]
+answer = 2
+explain = "Too many or too few breaches signal a miscalibrated model."
+
+[[question]]
+track = "finance"
+gate = "A"
+prompt = "Why can testing many strategies produce a great looking backtest by chance?"
+options = ["Markets are random", "Backtests are always wrong", "The data is too short", "The best of many tries is inflated, so multiple testing must be accounted for, for example with a deflated Sharpe ratio"]
+answer = 4
+explain = "Selection among many backtests is a multiple testing problem."
+
+[[question]]
+track = "optimization"
+gate = "E"
+prompt = "One phone plan costs 10 plus 0.05 per minute and another costs 25 flat. Above how many minutes is the flat plan cheaper?"
+options = ["250", "300", "500", "150"]
+answer = 2
+explain = "10 + 0.05m = 25 at m = 300."
+
+[[question]]
+track = "optimization"
+gate = "E"
+prompt = "Profit is price times quantity minus costs, and quantity falls as price rises. How can you find a good price without calculus?"
+options = ["Choose the highest price", "Choose the lowest price", "Use the average price", "Try a range of prices in a table and pick the one with the highest profit"]
+answer = 4
+explain = "A simple search finds the best price on a grid."
+
+[[question]]
+track = "optimization"
+gate = "D"
+prompt = "Where does an optimal solution of a linear program lie when one exists?"
+options = ["At the center of the feasible region", "At a vertex of the feasible region", "Outside the feasible region", "Anywhere at all"]
+answer = 2
+explain = "The simplex method moves from vertex to vertex."
+
+[[question]]
+track = "optimization"
+gate = "D"
+prompt = "What does the shadow price of a constraint in a Solver sensitivity report tell you?"
+options = ["How much the objective improves per unit increase in the constraint's limit", "The cost of the solver", "The value of a variable", "Whether the model is linear"]
+answer = 1
+explain = "Shadow prices are the dual values."
+
+[[question]]
+track = "optimization"
+gate = "C"
+prompt = "Why can you not simply round an LP relaxation's solution to solve an integer program?"
+options = ["Rounding is slow", "LPs have no solutions", "Integers are not numbers", "Rounded solutions can be infeasible or far from optimal"]
+answer = 4
+explain = "Integer programs need branch and bound or similar methods."
+
+[[question]]
+track = "optimization"
+gate = "C"
+prompt = "What happens to waiting times in an M/M/1 queue as utilization approaches 1?"
+options = ["They stay constant", "They grow without bound", "They fall", "They become negative"]
+answer = 2
+explain = "Waiting time scales with 1 / (1 - utilization)."
+
+[[question]]
+track = "optimization"
+gate = "B"
+prompt = "What is the big-M method used for in mixed integer modeling?"
+options = ["Linking binary variables to constraints, such as switching a constraint on or off", "Speeding up the solver", "Handling large data", "Removing variables"]
+answer = 1
+explain = "A large constant relaxes the constraint when the binary is 0."
+
+[[question]]
+track = "optimization"
+gate = "B"
+prompt = "What does a two stage stochastic program decide first?"
+options = ["Everything after the uncertainty is revealed", "Only the scenarios", "The probability distribution", "First stage decisions before the uncertainty, with recourse decisions per scenario afterwards"]
+answer = 4
+explain = "Recourse adapts the plan to each scenario."
+
+[[question]]
+track = "optimization"
+gate = "A"
+prompt = "What does decision focused learning optimize when training a prediction model?"
+options = ["Prediction error only", "The quality of the downstream decisions made with the predictions", "Training speed", "Model size"]
+answer = 2
+explain = "The loss is decision regret rather than accuracy."
+
+[[question]]
+track = "optimization"
+gate = "A"
+prompt = "A MIP cannot be solved to optimality in time. What does the reported gap mean?"
+options = ["The runtime", "The number of variables", "The memory used", "The relative difference between the best solution found and the best bound"]
+answer = 4
+explain = "A small gap proves the solution is near optimal."
+
+[[question]]
+track = "domains"
+gate = "E"
+prompt = "A health chart shows \"cases per 100,000 people\". Why use a rate instead of counts?"
+options = ["So that places with different population sizes can be compared", "Rates are always smaller", "Counts are secret", "To hide data"]
+answer = 1
+explain = "Counts mostly reflect population size."
+
+[[question]]
+track = "domains"
+gate = "E"
+prompt = "A player scored 18 of 40 shots. What is the shooting percentage?"
+options = ["18%", "40%", "45%", "22%"]
+answer = 3
+explain = "18 divided by 40."
+
+[[question]]
+track = "domains"
+gate = "D"
+prompt = "In a 2x2 table, 20 of 100 exposed people and 10 of 100 unexposed people became cases. What is the risk ratio?"
+options = ["0.5", "2", "10", "2.25"]
+answer = 2
+explain = "0.20 divided by 0.10; 2.25 is the odds ratio."
+
+[[question]]
+track = "domains"
+gate = "D"
+prompt = "Why can crude death rates mislead when comparing countries?"
+options = ["Death counts are unreliable", "Countries differ in size", "Rates ignore deaths", "Different age structures change crude rates even when the age specific risks are the same"]
+answer = 4
+explain = "Age standardization makes the comparison fair."
+
+[[question]]
+track = "domains"
+gate = "C"
+prompt = "What does an expected goals model estimate for a shot?"
+options = ["The player's salary", "The probability that the shot becomes a goal, given its features", "The number of shots in a match", "The final score"]
+answer = 2
+explain = "Summed over shots it measures chance quality."
+
+[[question]]
+track = "domains"
+gate = "C"
+prompt = "Why is reported crime an imperfect measure of crime?"
+options = ["It is always made up", "Crime cannot be counted", "It counts every crime twice", "Reporting and policing practices vary across places and time, so records reflect both crime and reporting"]
+answer = 4
+explain = "Analyses must separate the two."
+
+[[question]]
+track = "domains"
+gate = "B"
+prompt = "What does target trial emulation do with observational health data?"
+options = ["It designs the analysis to mimic a specified randomized trial, with eligibility, treatment strategies and time zero defined", "It replaces all trials", "It randomizes patients", "It removes confounding automatically"]
+answer = 1
+explain = "Explicit design avoids biases such as immortal time."
+
+[[question]]
+track = "domains"
+gate = "B"
+prompt = "What does a basic reproduction number R0 of 2.5 mean in an SIR model?"
+options = ["2.5% of people get infected", "The epidemic lasts 2.5 weeks", "There are 2.5 deaths per case", "One infected person infects on average 2.5 others in a fully susceptible population"]
+answer = 4
+explain = "Spread grows while the effective number stays above 1."
+
+[[question]]
+track = "domains"
+gate = "A"
+prompt = "Why do official statistics releases apply disclosure control?"
+options = ["To slow publication", "To protect respondents from being identified in small cells or rare combinations", "To hide errors", "Because laws require rounding"]
+answer = 2
+explain = "Suppression, perturbation and rounding protect individuals."
+
+[[question]]
+track = "domains"
+gate = "A"
+prompt = "What does an aberration detection algorithm flag in disease surveillance?"
+options = ["Every case", "Data entry errors only", "Missing reports", "Counts that exceed what history and seasonality lead you to expect"]
+answer = 4
+explain = "It turns case counts into early warnings."
