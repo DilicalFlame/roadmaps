@@ -1,0 +1,1209 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+# Run `python3 system.py lint java` to see which gates still need questions.
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+System.out.println(7 / 2 + 7 % 2);
+'''
+options = ["4", "3.5", "4.5", "3"]
+answer = 1
+explain = "7 / 2 is integer division (3) and 7 % 2 is 1."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+String a = "hi";
+String b = new String("hi");
+System.out.println((a == b) + " " + a.equals(b));
+'''
+options = ["false false", "false true", "true true", "true false"]
+answer = 2
+explain = "new String creates a distinct object, so == compares references and fails while equals compares characters."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does f() return?"
+code = '''
+static int f() {
+    try { return 1; }
+    finally { return 2; }
+}
+'''
+options = ["It does not compile", "It throws an exception", "2", "1"]
+answer = 3
+explain = "A return in finally overrides the return of the try block."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "Which of these is a checked exception?"
+options = ["IllegalArgumentException", "NullPointerException", "ArithmeticException", "IOException"]
+answer = 4
+explain = "IOException extends Exception but not RuntimeException, so callers must catch or declare it."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+Object o = 42;
+String s = switch (o) {
+    case Integer i when i > 40 -> "big";
+    case Integer i -> "int";
+    default -> "other";
+};
+System.out.println(s);
+'''
+options = ["big", "int", "other", "It does not compile"]
+answer = 1
+explain = "Cases are tried in order and the guarded case matches first because 42 > 40."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "With record Point(int x, int y) {}, what does System.out.println(new Point(1, 2)) print?"
+options = ["{x=1, y=2}", "Point[x=1, y=2]", "Point(x=1, y=2)", "Point@ followed by a hash code"]
+answer = 2
+explain = "Records get a generated toString in the form Name[component=value, ...]."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "Which line fails to compile?"
+code = '''
+short s = 1;
+s += 1;      // line A
+s = s + 1;   // line B
+s++;         // line C
+'''
+options = ["Line C", "None of them", "Line B", "Line A"]
+answer = 3
+explain = "s + 1 is promoted to int and needs a cast; compound assignment and ++ include an implicit narrowing cast."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "Which overload does m(5) call?"
+code = '''
+static void m(long x) {}
+static void m(Integer x) {}
+static void m(int... x) {}
+'''
+options = ["m(Integer)", "m(int...)", "None, the call is ambiguous", "m(long)"]
+answer = 4
+explain = "Phase one of overload resolution allows widening but not boxing or varargs, and long is reachable by widening."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "What does this print?"
+code = '''
+System.out.println(Long.MAX_VALUE == (long) (double) Long.MAX_VALUE);
+'''
+options = ["true", "false", "It throws ArithmeticException", "It does not compile"]
+answer = 1
+explain = "The double rounds up to 2^63, and narrowing a too large double to long saturates at Long.MAX_VALUE."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "On JDK 17 or later with no extra flags, code calls setAccessible(true) on a private field of a java.base class such as String. What happens?"
+options = ["The JVM refuses to start", "InaccessibleObjectException is thrown", "It works with a warning", "It works silently"]
+answer = 2
+explain = "JDK internals are strongly encapsulated; only --add-opens restores deep reflection."
+
+[[question]]
+track = "oop"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+class A { String name() { return "A"; } }
+class B extends A { String name() { return "B"; } }
+A a = new B();
+System.out.println(a.name());
+'''
+options = ["AB", "It does not compile", "B", "A"]
+answer = 3
+explain = "Overridden instance methods are chosen by the runtime class of the object."
+
+[[question]]
+track = "oop"
+gate = "E"
+prompt = "Which of these can a record not have?"
+options = ["Static fields", "Instance methods", "A compact constructor", "Extra instance fields declared in its body"]
+answer = 4
+explain = "A record's state is exactly its components; it may add static fields and methods but no instance fields."
+
+[[question]]
+track = "oop"
+gate = "D"
+prompt = "Point overrides equals but not hashCode. What does this most likely print?"
+code = '''
+Set<Point> set = new HashSet<>();
+set.add(new Point(1, 2));
+System.out.println(set.contains(new Point(1, 2)));
+'''
+options = ["false", "true", "It throws", "It does not compile"]
+answer = 1
+explain = "The two equal points usually land in different buckets because their identity hash codes differ."
+
+[[question]]
+track = "oop"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+class A { static String who() { return "A"; } }
+class B extends A { static String who() { return "B"; } }
+A a = new B();
+System.out.println(a.who());
+'''
+options = ["It throws", "A", "B", "It does not compile"]
+answer = 2
+explain = "Static methods are hidden, not overridden, and are chosen from the static type of the expression."
+
+[[question]]
+track = "oop"
+gate = "C"
+prompt = "Which parameter type lets a method that only reads numbers accept both List<Integer> and List<Double>?"
+options = ["List<? super Number>", "List<Object>", "List<? extends Number>", "List<Number>"]
+answer = 3
+explain = "Generics are invariant; an upper bounded wildcard accepts lists of any subtype for reading (producer extends)."
+
+[[question]]
+track = "oop"
+gate = "C"
+prompt = "Which line does not compile?"
+code = '''
+<T> void f(List<T> list, Object o) {
+    T[] a = (T[]) new Object[10];          // 1
+    boolean b = o instanceof List<?>;      // 2
+    T t = new T();                         // 3
+    List<T> copy = new ArrayList<>(list);  // 4
+}
+'''
+options = ["Line 1", "Line 2", "Line 4", "Line 3"]
+answer = 4
+explain = "Type parameters are erased, so new T() has no class to instantiate; line 1 only gives an unchecked warning."
+
+[[question]]
+track = "oop"
+gate = "B"
+prompt = "A library adds an abstract method to a public interface. A client class that implements it was compiled against the old version and is not recompiled. What happens when the library calls the new method on a client object?"
+options = ["AbstractMethodError at the call", "It returns null", "The client class fails to load", "A bridge method is generated automatically"]
+answer = 1
+explain = "Linking succeeds, but the client class has no implementation, so the call fails at runtime."
+
+[[question]]
+track = "oop"
+gate = "B"
+prompt = "Why does new TypeReference<List<String>>() {} keep its type argument at runtime when new ArrayList<String>() does not?"
+options = ["javac stores it in a static field", "The anonymous subclass records its generic superclass in the class file Signature attribute", "TypeReference disables erasure", "The JIT keeps the type"]
+answer = 2
+explain = "getGenericSuperclass reads the generic signature of the declared superclass, which erasure does not remove."
+
+[[question]]
+track = "oop"
+gate = "A"
+prompt = "In legacy code work, what is a seam?"
+options = ["A merge conflict", "A test that covers two classes", "A place where you can change behavior without editing in that place", "A boundary between two microservices"]
+answer = 3
+explain = "Seams such as an injectable dependency let tests substitute behavior so legacy code can be put under test."
+
+[[question]]
+track = "oop"
+gate = "A"
+prompt = "A public method is annotated @Deprecated(forRemoval = true). What does javac do at a call site in another project?"
+options = ["Fails the compilation", "Nothing unless -Xlint:deprecation is set", "Deletes the call", "Reports a removal warning even without -Xlint"]
+answer = 4
+explain = "Removal warnings are on by default, unlike ordinary deprecation warnings."
+
+[[question]]
+track = "coll"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+List<Integer> list = new ArrayList<>(List.of(10, 20, 30));
+list.remove(1);
+System.out.println(list);
+'''
+options = ["[10, 30]", "[20, 30]", "[10, 20, 30]", "[10, 20]"]
+answer = 1
+explain = "remove(int) removes by index, so index 1 (the value 20) goes."
+
+[[question]]
+track = "coll"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+Map<String, Integer> m = new HashMap<>();
+m.put("a", 1);
+m.put("a", 2);
+System.out.println(m.size() + " " + m.get("a"));
+'''
+options = ["2 2", "1 2", "2 1", "1 1"]
+answer = 2
+explain = "Putting an existing key replaces its value; the map still has one entry."
+
+[[question]]
+track = "coll"
+gate = "D"
+prompt = "What does this produce?"
+code = '''
+Stream.of(1, 2, 3, 4).map(x -> x * 2).filter(x -> x > 4).toList()
+'''
+options = ["[2, 4, 6, 8]", "[8]", "[6, 8]", "[3, 4]"]
+answer = 3
+explain = "Doubling gives 2, 4, 6, 8 and the filter keeps values above 4."
+
+[[question]]
+track = "coll"
+gate = "D"
+prompt = "What does this return?"
+code = '''
+Optional.ofNullable(null).map(Object::toString).orElse("none")
+'''
+options = ["null", "It throws NullPointerException", "Optional.empty", "none"]
+answer = 4
+explain = "ofNullable(null) is empty, map on an empty Optional stays empty, and orElse supplies the default."
+
+[[question]]
+track = "coll"
+gate = "C"
+prompt = "What is printed?"
+code = '''
+Stream.of(1, 2, 3)
+      .peek(x -> System.out.print(x))
+      .map(x -> x * 10);
+'''
+options = ["Nothing", "123", "102030", "1 2 3 and then 10 20 30"]
+answer = 1
+explain = "Streams are lazy; without a terminal operation no element flows through peek."
+
+[[question]]
+track = "coll"
+gate = "C"
+prompt = "What does this collect?"
+code = '''
+Stream.of("apple", "avocado")
+      .collect(Collectors.toMap(s -> s.charAt(0), s -> s));
+'''
+options = ["{a=[apple, avocado]}", "It throws IllegalStateException", "{a=avocado}", "{a=apple}"]
+answer = 2
+explain = "toMap without a merge function fails on duplicate keys."
+
+[[question]]
+track = "coll"
+gate = "B"
+prompt = "When does a HashMap bucket turn into a tree of nodes?"
+options = ["Whenever the keys implement Comparable", "Never, only TreeMap uses trees", "When it would hold more than 8 entries and the table has at least 64 buckets", "When the load factor exceeds 0.75"]
+answer = 3
+explain = "TREEIFY_THRESHOLD is 8 and MIN_TREEIFY_CAPACITY is 64; smaller tables resize instead."
+
+[[question]]
+track = "coll"
+gate = "B"
+prompt = "Under the Reactive Streams rules, what may a publisher never do?"
+options = ["Call onComplete", "Signal onError after onSubscribe", "Send fewer items than requested", "Call onNext more times than the subscriber requested"]
+answer = 4
+explain = "Demand signaled through request(n) is an upper bound on onNext calls; that is back pressure."
+
+[[question]]
+track = "coll"
+gate = "A"
+prompt = "What can a stream Gatherer do that a Collector cannot?"
+options = ["Act as an intermediate operation that emits zero or more elements per input and may stop early", "Run in parallel", "Produce a single final result", "Have a finisher"]
+answer = 1
+explain = "Collectors are terminal reductions; gatherers are custom intermediate operations such as windows and scans."
+
+[[question]]
+track = "coll"
+gate = "A"
+prompt = "What does a Ctrie offer that ConcurrentHashMap does not?"
+options = ["Null keys", "Constant time atomic snapshots", "Lock free reads", "Sorted iteration"]
+answer = 2
+explain = "A Ctrie snapshot is a consistent view taken in O(1) by copying the root lazily."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "Binary search on a sorted array of 1 000 000 ints needs at most about how many comparisons?"
+options = ["500 000", "1 000 000", "20", "1000"]
+answer = 3
+explain = "Each step halves the range, and 2^20 is just over a million."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What is the worst case running time of insertion sort on n elements?"
+options = ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"]
+answer = 4
+explain = "A reversed input makes every element shift past all earlier ones."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Quicksort that always picks the first element as pivot runs on an already sorted array of n elements in"
+options = ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"]
+answer = 1
+explain = "Each partition removes only the pivot, giving n levels of linear work."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "A hash table with separate chaining holds n keys in m buckets. With a good hash function, what is the expected chain length?"
+options = ["Always 1", "n / m", "m / n", "log n"]
+answer = 2
+explain = "Keys spread uniformly, so each bucket expects the load factor n / m."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Why can Dijkstra's algorithm give wrong answers when edges have negative weights?"
+options = ["It only works on trees", "Negative edges always form cycles", "It treats a node's distance as final when it leaves the queue, but a later negative edge could still lower it", "Priority queues cannot hold negative numbers"]
+answer = 3
+explain = "The greedy invariant needs non negative weights; Bellman Ford handles negative edges."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "With union by rank and path compression, the amortized cost per union find operation is"
+options = ["O(log n)", "O(n)", "O(1) in the worst case", "O(alpha(n)), effectively constant"]
+answer = 4
+explain = "The inverse Ackermann function is below 5 for any practical n."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "A Bloom filter answers membership queries with"
+options = ["false positives but no false negatives", "false negatives but no false positives", "both kinds of error", "neither kind of error"]
+answer = 1
+explain = "An added key always sets its bits; other keys can set the same bits by chance."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "In a Fenwick tree, what does i & (-i) compute?"
+options = ["The parent index in a binary heap", "The lowest set bit of i", "The highest set bit of i", "i modulo 2"]
+answer = 2
+explain = "In two's complement, -i flips all bits above the lowest set bit, so the AND isolates it."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "Nearest neighbor search in a k d tree degrades toward brute force as"
+options = ["the points arrive sorted", "k equals 1", "the number of dimensions grows", "the number of points grows"]
+answer = 3
+explain = "In high dimensions the search ball crosses almost every splitting plane, so little is pruned."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "The merge function of a state based CRDT must be"
+options = ["only commutative", "linearizable", "invertible", "commutative, associative and idempotent"]
+answer = 4
+explain = "Those properties make replicas converge regardless of merge order and duplication."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command turns Hello.java into Hello.class?"
+options = ["javac Hello.java", "java Hello.class", "jar Hello.java", "javap Hello.java"]
+answer = 1
+explain = "javac is the compiler; java runs classes and javap disassembles them."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "You run java -cp out com.hunter.app.Main. Where must Main.class be?"
+options = ["Anywhere on disk", "out/com/hunter/app/Main.class", "out/Main.class", "com/hunter/app/out/Main.class"]
+answer = 2
+explain = "Packages map to folders below each class path entry."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Which Maven lifecycle phase runs unit tests and comes right before package?"
+options = ["install", "compile", "test", "verify"]
+answer = 3
+explain = "The default lifecycle runs compile, test, package, verify, install, deploy in that order."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "A Maven dependency with scope test is"
+options = ["packaged into the jar", "available at runtime only", "expected to be provided by the server", "available when compiling and running tests only"]
+answer = 4
+explain = "Test scope keeps libraries like JUnit off the main and runtime class paths."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "In module-info.java, what does exports com.x.api; do?"
+options = ["Makes the public types of that package accessible to other modules", "Makes every package of the module accessible", "Opens the package for deep reflection", "Adds a dependency on com.x.api"]
+answer = 1
+explain = "exports grants compile time and run time access to public members; opens is the separate reflection grant."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What does jlink produce?"
+options = ["A container image", "A runtime image that contains only the modules you need", "A native executable without a JVM", "A jar with all dependencies"]
+answer = 2
+explain = "jlink links modules into a trimmed JDK runtime; native executables come from Native Image."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "Where does a multi release jar keep the Java 21 version of a class?"
+options = ["META-INF/21/", "BOOT-INF/classes/21/", "META-INF/versions/21/", "java21/"]
+answer = 3
+explain = "With Multi-Release: true in the manifest, JDK 21 and later prefer classes under META-INF/versions/21."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What does the Gradle configuration cache save?"
+options = ["Task outputs shared between machines", "Downloaded dependencies", "Compiled build scripts only", "The result of the configuration phase, so later builds skip evaluating build scripts"]
+answer = 4
+explain = "Task outputs are the build cache's job; the configuration cache stores the configured task graph."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Which of these most often makes two builds of the same commit produce different jar bytes?"
+options = ["Timestamps of the zip entries", "The order of methods in the source", "The JIT compiler", "Garbage collection"]
+answer = 1
+explain = "Jars are zip files that record entry times unless the build fixes them."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Bazel decides whether to rerun an action mainly from"
+options = ["the time since the last build", "hashes of the action's declared inputs and command line", "file modification times", "the current git commit"]
+answer = 2
+explain = "Actions are keyed by content digests, which makes caching and remote execution correct."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "What does running a program with java -ea do?"
+options = ["Enables experimental APIs", "Enables the JIT compiler", "Enables assert statements", "Enables all exceptions"]
+answer = 3
+explain = "Assertions are disabled by default and -ea turns them on."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Given this stack trace, where was the exception thrown?"
+code = '''
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at Calc.div(Calc.java:7)
+    at Calc.main(Calc.java:3)
+'''
+options = ["Calc.java line 3", "Inside the JVM", "In main at line 7", "Calc.java line 7"]
+answer = 4
+explain = "The first frame under the message is the throwing location; later frames are callers."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "In JUnit 5, which annotation runs a method before each test method?"
+options = ["@BeforeEach", "@BeforeAll", "@Before", "@Setup"]
+answer = 1
+explain = "@Before is the JUnit 4 name; @BeforeAll runs once per class."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "By default, how many instances does JUnit 5 create for a test class with three @Test methods?"
+options = ["It depends on test order", "Three", "One", "None, test methods are static"]
+answer = 2
+explain = "The default lifecycle is one instance per test method, so tests cannot share state by accident."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "A Mockito mock was stubbed with when(repo.find(1)).thenReturn(user). find returns a User. What does repo.find(2) return?"
+options = ["It throws UnfinishedStubbingException", "A new User", "null", "user"]
+answer = 3
+explain = "Unstubbed calls return defaults: null for most object types."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "A mutant survives mutation testing. What does that mean?"
+options = ["A test failed", "The mutant did not compile", "Line coverage is 100 percent", "The code was changed and no test failed"]
+answer = 4
+explain = "A surviving mutant points at behavior the tests do not check."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What is jcstress designed to find?"
+options = ["Outcomes of concurrent code that the memory model allows but your code does not expect", "Memory leaks", "Slow methods", "Dead code"]
+answer = 1
+explain = "It runs tiny concurrent actors many times and tallies every observed result."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "What makes a fuzzer coverage guided?"
+options = ["It runs tests in parallel", "It keeps inputs that reach new code and mutates them further", "It measures coverage after the run", "It only generates valid inputs"]
+answer = 2
+explain = "Coverage feedback steers mutation toward unexplored paths."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "A concurrent history is linearizable if"
+options = ["no two operations overlap in time", "every replica sees the latest write", "each operation appears to take effect atomically at one point between its call and return, matching a sequential specification", "all operations commit in timestamp order"]
+answer = 3
+explain = "Linearizability adds real time ordering to sequential consistency."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "What must hold for a deterministic simulation test to replay a failure exactly?"
+options = ["It runs on the same hardware", "It uses virtual threads", "Every request is logged", "All nondeterminism (time, scheduling, network, randomness) comes from a seeded simulator"]
+answer = 4
+explain = "With every source of choice derived from one seed, the seed reproduces the whole run."
+
+[[question]]
+track = "conc"
+gate = "E"
+prompt = "What does t.join() do?"
+options = ["Waits until thread t finishes", "Starts thread t", "Merges two threads", "Interrupts thread t"]
+answer = 1
+explain = "join blocks the caller until the target thread terminates."
+
+[[question]]
+track = "conc"
+gate = "E"
+prompt = "What happens if you call run() instead of start() on a Thread?"
+options = ["Nothing runs", "The code runs on the current thread and no new thread starts", "A new thread starts anyway", "It throws IllegalThreadStateException"]
+answer = 2
+explain = "start asks the JVM for a new thread that then calls run; run is just a method."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "Two threads each run counter++ one million times on a shared int with no synchronization. What can the final value be?"
+options = ["Always 1 000 000", "It throws ConcurrentModificationException", "Any value up to 2 000 000, often less", "Always exactly 2 000 000"]
+answer = 3
+explain = "counter++ is a read, an add and a write, so increments can be lost."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "How must wait() be called?"
+options = ["From any thread, without a lock", "Only from the main thread", "Only inside a finally block", "While holding the object's monitor, inside a loop that rechecks the condition"]
+answer = 4
+explain = "Without the monitor it throws IllegalMonitorStateException, and spurious wakeups require the loop."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "What does join() return here?"
+code = '''
+CompletableFuture.supplyAsync(() -> 1 / 0)
+    .exceptionally(e -> -1)
+    .thenApply(x -> x * 2)
+    .join();
+'''
+options = ["-2", "0", "It throws CompletionException", "-1"]
+answer = 1
+explain = "exceptionally replaces the ArithmeticException with -1, then thenApply doubles it."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "Which workload benefits most from virtual threads?"
+options = ["GPU work", "Many tasks that spend most of their time blocked on I/O", "CPU bound number crunching", "One long computation"]
+answer = 2
+explain = "Virtual threads make blocking cheap; they add no CPU capacity."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "Which of these creates a happens before edge from thread A to thread B?"
+options = ["Both threads call System.nanoTime", "A calls Thread.yield()", "A writes a volatile field and B later reads the value A wrote", "A writes a plain field and B reads it"]
+answer = 3
+explain = "A volatile write synchronizes with every later read of that write."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "False sharing happens when"
+options = ["two threads share a lock", "a variable is not volatile", "threads share a ThreadLocal", "threads write different variables that sit on the same cache line"]
+answer = 4
+explain = "The cache line bounces between cores even though the data is logically separate."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "In Raft, how can a new leader commit an entry left over from a previous term?"
+options = ["Only indirectly, by committing an entry from its own term that follows it", "As soon as a majority stores it", "Never", "Only after taking a snapshot"]
+answer = 1
+explain = "Counting replicas of old term entries is unsafe; committing a current term entry commits everything before it."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "Why does a lock service hand out fencing tokens?"
+options = ["To count lock holders", "So the protected resource can reject writes from a client whose lease has already expired", "To encrypt lock requests", "To speed up acquisition"]
+answer = 2
+explain = "A paused client may still believe it holds the lock; increasing tokens let the resource detect it."
+
+[[question]]
+track = "io"
+gate = "E"
+prompt = "When is close() called on a resource declared in try with resources?"
+options = ["Only when an exception is thrown", "When the garbage collector collects it", "When the try block exits, normally or by an exception", "Only when no exception is thrown"]
+answer = 3
+explain = "The compiler generates a finally that closes resources in reverse order."
+
+[[question]]
+track = "io"
+gate = "E"
+prompt = "What does Files.readAllLines(path) do when the file does not exist?"
+options = ["Returns an empty list", "Returns null", "Creates the file", "Throws NoSuchFileException"]
+answer = 4
+explain = "NIO.2 file methods signal a missing file with NoSuchFileException, an IOException."
+
+[[question]]
+track = "io"
+gate = "D"
+prompt = "Why is reading a file one byte at a time with a plain FileInputStream slow?"
+options = ["Each read is a separate system call", "FileInputStream decodes characters", "It takes a lock per byte", "Java stores files compressed"]
+answer = 1
+explain = "Buffered streams read large blocks and serve bytes from memory."
+
+[[question]]
+track = "io"
+gate = "D"
+prompt = "How many bytes does the character \u00e9 (U+00E9) take in UTF-8?"
+options = ["4", "2", "1", "3"]
+answer = 2
+explain = "Code points from U+0080 to U+07FF use two bytes in UTF-8."
+
+[[question]]
+track = "io"
+gate = "C"
+prompt = "A new ByteBuffer of capacity 10 receives 5 bytes, then flip() is called. What are position and limit?"
+options = ["position 0, limit 10", "position 5, limit 5", "position 0, limit 5", "position 5, limit 10"]
+answer = 3
+explain = "flip sets limit to the current position and position to zero, ready for reading."
+
+[[question]]
+track = "io"
+gate = "C"
+prompt = "When is a zip entry named ../../etc/passwd a risk?"
+options = ["Whenever ZipInputStream reads it", "When the zip is compressed", "When the entry is larger than 2 GB", "When it is joined to the target folder without checking that the normalized path stays inside it"]
+answer = 4
+explain = "This is zip slip: extraction can write outside the destination."
+
+[[question]]
+track = "io"
+gate = "B"
+prompt = "A non blocking SocketChannel write accepts fewer bytes than the buffer holds. What should the server do?"
+options = ["Keep the rest and register interest in OP_WRITE to continue when the socket is writable", "Loop until everything is written, busy waiting", "Close the connection", "Discard the rest"]
+answer = 1
+explain = "The kernel send buffer is full; the selector reports when it drains."
+
+[[question]]
+track = "io"
+gate = "B"
+prompt = "Why must a Netty handler never block inside channelRead?"
+options = ["The JVM forbids blocking there", "It runs on an event loop thread that serves many channels", "Netty would close the channel", "It would leak a ByteBuf"]
+answer = 2
+explain = "Blocking the event loop stalls every connection assigned to it."
+
+[[question]]
+track = "io"
+gate = "A"
+prompt = "What does HTTP/2 flow control limit?"
+options = ["The number of TCP connections", "Requests per second", "How much DATA a sender may send on a stream and on the connection before receiving WINDOW_UPDATE", "The number of headers per request"]
+answer = 3
+explain = "Credit based windows exist per stream and for the whole connection."
+
+[[question]]
+track = "io"
+gate = "A"
+prompt = "What does TCP's congestion window control?"
+options = ["The receiver's buffer size", "The maximum segment size", "The local port range", "How much unacknowledged data the sender may have in flight, based on network congestion"]
+answer = 4
+explain = "The receiver window protects the receiver; the congestion window protects the network."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "What does this return?"
+code = '''
+LocalDate.of(2024, 1, 31).plusMonths(1)
+'''
+options = ["2024-02-29", "2024-03-02", "2024-02-31", "It throws DateTimeException"]
+answer = 1
+explain = "plusMonths clamps to the last valid day of the month, and 2024 is a leap year."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "props.getProperty(\"port\", \"8080\") is called and the key is missing. What is returned?"
+options = ["It throws", "The String 8080", "null", "The int 8080"]
+answer = 2
+explain = "Properties stores strings; the second argument is the default string."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Why use a PreparedStatement with ? parameters instead of concatenating values into SQL?"
+options = ["It always returns results faster", "It works without a connection", "Values are sent separately and cannot change the structure of the query", "SELECT statements require it"]
+answer = 3
+explain = "Parameters are bound as data, which prevents SQL injection."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Jackson's default ObjectMapper reads JSON with a property the target class does not have. What happens?"
+options = ["It silently ignores the property", "It adds the property to a map", "It sets a field to null", "It fails with UnrecognizedPropertyException"]
+answer = 4
+explain = "FAIL_ON_UNKNOWN_PROPERTIES is enabled by default."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "A JPA query loads 100 authors, then the code touches each author's lazy books collection. How many queries run?"
+options = ["101", "1", "2", "100"]
+answer = 1
+explain = "One query for authors plus one per lazy collection: the N+1 problem."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "Inside a JPA transaction you load an entity and change a field without calling save or persist. What happens at commit?"
+options = ["The entity becomes detached and nothing is written", "The change is written by dirty checking", "The change is lost", "An exception is thrown"]
+answer = 2
+explain = "Managed entities are compared with their snapshot at flush time."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "In write ahead logging, what must reach durable storage before a modified data page is written?"
+options = ["The index pages", "Nothing, the order does not matter", "The log records that describe the change", "The whole database"]
+answer = 3
+explain = "Logging first guarantees recovery can redo or undo any page on disk."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Why do LSM trees need compaction?"
+options = ["To build the memtable", "To encrypt data", "To replicate data", "To merge overlapping sorted files, drop overwritten and deleted entries, and keep reads fast"]
+answer = 4
+explain = "Without compaction, reads check ever more files and space grows without bound."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Which anomaly can snapshot isolation still allow?"
+options = ["Write skew", "Dirty reads", "Lost updates to the same row", "Reads of uncommitted data"]
+answer = 1
+explain = "Two transactions read overlapping data and write disjoint rows, each valid alone but not together."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Exactly once results in stream processing usually rely on"
+options = ["single threaded processing", "checkpointed state plus a transactional or idempotent sink", "never retrying", "synchronized clocks"]
+answer = 2
+explain = "Retries happen; checkpoints and sinks make their effects appear once."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Which status code fits a successful POST that created a resource?"
+options = ["204 No Content", "302 Found", "201 Created", "200 OK"]
+answer = 3
+explain = "201 with a Location header points at the new resource."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Why must a static file server reject a request for /files/../../secret?"
+options = ["The path is too long", "It is not valid UTF-8", "It contains two slashes", "It can escape the served folder (path traversal)"]
+answer = 4
+explain = "Normalize the path and check it still starts with the root folder."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Why is constructor injection preferred over field injection in Spring?"
+options = ["Dependencies are explicit and final, and the class can be built in tests without Spring", "It is faster at runtime", "Spring only supports constructors", "It allows circular dependencies"]
+answer = 1
+explain = "Field injection hides dependencies and needs reflection to set them."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "What does a @WebMvcTest load?"
+options = ["No Spring context at all", "Only the web layer, such as controllers, advice, filters and converters", "The whole application context", "Only the persistence layer"]
+answer = 2
+explain = "Test slices load a narrow context; other beans must be mocked."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "A @Transactional method is called from another method of the same Spring bean. What happens?"
+options = ["An exception is thrown", "The call is queued", "The call bypasses the proxy, so the transactional advice does not apply", "A new transaction always starts"]
+answer = 3
+explain = "Spring AOP intercepts calls through the proxy; self invocation goes straight to the target."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "A server accepts JWTs whose header says alg: none. What does that allow?"
+options = ["Only expired tokens are accepted", "Tokens must be encrypted", "Faster validation with the same security", "Anyone can forge valid looking tokens without a key"]
+answer = 4
+explain = "Never let the token choose its algorithm; pin the expected algorithm and key."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "In an expand and contract migration that renames a column, what comes first?"
+options = ["Add the new column and write to both, before any code reads only the new one", "Drop the old column", "Rename the column in place", "Deploy code that reads only the new column"]
+answer = 1
+explain = "Each step stays compatible with the code running before and after it."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What does PKCE protect against in the OAuth authorization code flow?"
+options = ["Password guessing", "An intercepted authorization code being exchanged by an attacker", "Cross site scripting", "Token expiry"]
+answer = 2
+explain = "Only the client that holds the code verifier can redeem the code."
+
+[[question]]
+track = "apps"
+gate = "E"
+prompt = "Why is Swing UI created inside SwingUtilities.invokeLater?"
+options = ["Windows cannot be shown otherwise", "It enables hardware acceleration", "Swing components must be used on the event dispatch thread", "It makes windows load faster"]
+answer = 3
+explain = "Swing is single threaded; touching it from other threads causes races."
+
+[[question]]
+track = "apps"
+gate = "E"
+prompt = "Where does custom drawing in a JPanel belong?"
+options = ["In the constructor", "In main", "In a static block", "In an override of paintComponent(Graphics g)"]
+answer = 4
+explain = "Swing calls paintComponent whenever the panel needs repainting."
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "Why do games use a fixed time step for physics?"
+options = ["So the simulation behaves the same at any frame rate", "To use less memory", "To avoid garbage collection", "Because Swing requires it"]
+answer = 1
+explain = "Variable steps make collisions and jumps depend on how fast frames render."
+
+[[question]]
+track = "apps"
+gate = "D"
+prompt = "What is the entry point of a JavaFX application?"
+options = ["An FXML file", "A class extending Application with a start(Stage) method", "A JFrame subclass", "main alone, with no other method"]
+answer = 2
+explain = "Application.launch sets up the toolkit and calls start on the JavaFX thread."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "What does label.textProperty().bind(field.textProperty()) do?"
+options = ["It makes each editable from the other", "It throws unless bound both ways", "The label always shows the field's text, updated automatically", "It copies the text once"]
+answer = 3
+explain = "A unidirectional binding keeps the target equal to the source."
+
+[[question]]
+track = "apps"
+gate = "C"
+prompt = "A long import runs directly inside a JavaFX button handler. What happens?"
+options = ["It runs in the background automatically", "JavaFX throws an exception", "The button disables itself", "The window freezes until the import finishes"]
+answer = 4
+explain = "Handlers run on the JavaFX application thread; long work belongs in a Task."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "What is client side prediction in a networked game?"
+options = ["The client applies its own input at once and later corrects toward the server's authoritative state", "The server guesses the client's input", "The client skips frames", "Inputs are sent over TCP"]
+answer = 1
+explain = "It hides latency for the local player while the server stays authoritative."
+
+[[question]]
+track = "apps"
+gate = "B"
+prompt = "In an entity component system, an entity is usually"
+options = ["a scene file", "just an id that components are attached to", "a class holding all game logic", "a thread"]
+answer = 2
+explain = "Data lives in components and behavior in systems that iterate over them."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "By the separating axis theorem, two convex shapes do not overlap if"
+options = ["they have different masses", "their bounding circles overlap", "there is an axis on which their projections do not overlap", "their centers are far apart"]
+answer = 3
+explain = "For polygons it is enough to test the edge normals of both shapes."
+
+[[question]]
+track = "apps"
+gate = "A"
+prompt = "What does a bounding volume hierarchy speed up in a ray tracer?"
+options = ["Shading", "Writing the image", "Sampling lights", "Finding which primitives a ray might hit"]
+answer = 4
+explain = "Rays skip whole subtrees whose bounding boxes they miss."
+
+[[question]]
+track = "jvm"
+gate = "E"
+prompt = "What does javap -c Hello show?"
+options = ["The bytecode of Hello's methods", "The Java source", "Native machine code", "The heap"]
+answer = 1
+explain = "javap disassembles class files; -c prints the instructions."
+
+[[question]]
+track = "jvm"
+gate = "E"
+prompt = "What does -Xmx512m set?"
+options = ["The metaspace size", "The maximum heap size", "The thread stack size", "The initial heap size"]
+answer = 2
+explain = "-Xms sets the initial heap and -Xss the stack size."
+
+[[question]]
+track = "jvm"
+gate = "D"
+prompt = "Class B reads A.MAX, declared as static final int MAX = 10. Is class A initialized by that read?"
+options = ["Only if MAX is public", "Only with -Xverify", "No, the constant is inlined into B at compile time", "Yes, always"]
+answer = 3
+explain = "Compile time constants are copied into the reading class's constant pool."
+
+[[question]]
+track = "jvm"
+gate = "D"
+prompt = "In a generational collector, where are most new objects allocated?"
+options = ["In the old generation", "In metaspace", "Always on the thread stack", "In the young generation (eden)"]
+answer = 4
+explain = "Most objects die young, so they start in a region collected often and cheaply."
+
+[[question]]
+track = "jvm"
+gate = "C"
+prompt = "How does javac compile a lambda such as () -> 42?"
+options = ["As an invokedynamic call site bootstrapped by LambdaMetafactory, with the body in a private synthetic method", "As an anonymous inner class file", "As a static nested class", "As a reflective call at runtime"]
+answer = 1
+explain = "The implementing class is spun at runtime on first use."
+
+[[question]]
+track = "jvm"
+gate = "C"
+prompt = "Which reference type is cleared only when the JVM is running low on memory?"
+options = ["A strong reference", "SoftReference", "WeakReference", "PhantomReference"]
+answer = 2
+explain = "Weak references are cleared at the next collection that finds them weakly reachable."
+
+[[question]]
+track = "jvm"
+gate = "B"
+prompt = "What does escape analysis let the JIT do?"
+options = ["Inline native methods", "Remove synchronization from all code", "Avoid heap allocation for objects that never escape a method", "Free all objects without GC"]
+answer = 3
+explain = "Non escaping objects can be scalar replaced into registers or stack slots."
+
+[[question]]
+track = "jvm"
+gate = "B"
+prompt = "What is a safepoint?"
+options = ["A try finally block", "A checkpoint on disk", "A JIT compiled method", "A point where threads can be stopped so the JVM can do work such as GC"]
+answer = 4
+explain = "Threads poll for safepoints at method returns and loop back edges."
+
+[[question]]
+track = "jvm"
+gate = "A"
+prompt = "A call site has seen many receiver types. What does C2 usually do with it?"
+options = ["Dispatch through the virtual or interface table instead of inlining", "Inline every target", "Deoptimize forever", "Fall back to the interpreter"]
+answer = 1
+explain = "Inline caches handle one or two types; megamorphic sites use table dispatch."
+
+[[question]]
+track = "jvm"
+gate = "A"
+prompt = "What does class data sharing store in its archive?"
+options = ["Source code", "Parsed and verified class metadata, to speed up startup and share memory", "Only JIT compiled code", "Heap dumps"]
+answer = 2
+explain = "The archive is mapped at startup instead of loading and parsing classes again."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Why is the first timed run of a loop often slower than later runs?"
+options = ["Class files load from disk on every run", "The garbage collector always runs first", "The JVM interprets it first and compiles it with the JIT once it is hot", "The CPU cache is full"]
+answer = 3
+explain = "Benchmarks need warm up before measuring."
+
+[[question]]
+track = "perf"
+gate = "E"
+prompt = "Why is summing 100 million values in an ArrayList<Integer> slower than in an int[]?"
+options = ["ArrayList is synchronized", "int[] always uses SIMD", "ArrayList checks bounds twice", "Each element is a boxed object reached through a reference"]
+answer = 4
+explain = "Boxing costs memory, indirection and cache misses."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does new ArrayList<>(1_000_000) avoid when you then add a million items?"
+options = ["Repeated copies of the backing array as the list grows", "Boxing", "Bounds checks", "Garbage collection entirely"]
+answer = 1
+explain = "Without a capacity the array grows by half each time it fills."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "A naive benchmark computes a value and never uses it. What can the JIT do?"
+options = ["Nothing", "Remove the computation as dead code", "Run it twice", "Cache it on disk"]
+answer = 2
+explain = "Unused results let the optimizer delete the work you meant to measure."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "What is Blackhole.consume for in JMH?"
+options = ["Forcing a GC", "Measuring allocation", "Stopping the JIT from eliminating results as dead code", "Discarding warm up results"]
+answer = 3
+explain = "Consuming a value makes it observable without measurable cost."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "In a CPU flame graph, what does the width of a frame show?"
+options = ["How many times it was called", "How much memory it used", "The length of its source", "The share of samples in which that function was on the stack"]
+answer = 4
+explain = "Width is time on stack; the x order is alphabetical, not chronological."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Coordinated omission in a load test means"
+options = ["the load generator waits for slow responses and so never sends the requests that would have measured the stall", "requests are coordinated across threads", "the server omits headers", "GC pauses are excluded"]
+answer = 1
+explain = "Latency percentiles then look far better than what users experience."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Traversing a large int[][] column by column instead of row by row is slower because"
+options = ["the JIT cannot compile it", "each access lands on a different cache line", "Java stores arrays column major", "bounds checks are slower"]
+answer = 2
+explain = "Each row is a separate array; row order walks memory sequentially."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Why are benchmark results reported with confidence intervals across several forks?"
+options = ["The JVM requires it", "To include GC time", "Each JVM run can settle into different JIT and memory layout decisions, so run to run variance matters", "Forks warm the cache"]
+answer = 3
+explain = "Variance between forks is often larger than variance within one."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "A service sits at full CPU with low throughput, and a profiler shows most time parking and unparking on one ReentrantLock. What should you try first?"
+options = ["Add more threads", "Increase the heap", "Switch JSON libraries", "Reduce contention on that lock, for example by sharding the state"]
+answer = 4
+explain = "More threads add contention; the lock is the bottleneck."
+
+[[question]]
+track = "langs"
+gate = "E"
+prompt = "What is the value of the RPN expression 3 4 + 2 * ?"
+options = ["14", "11", "10", "24"]
+answer = 1
+explain = "3 4 + leaves 7, then 7 2 * leaves 14."
+
+[[question]]
+track = "langs"
+gate = "E"
+prompt = "How many tokens does a typical arithmetic lexer produce for 12+(3*4)?"
+options = ["5", "7", "8", "6"]
+answer = 2
+explain = "12, +, (, 3, *, 4 and ): multi digit numbers are one token."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "What is 2 + 3 * 4 in postfix notation?"
+options = ["+ 2 * 3 4", "2 3 4 + *", "2 3 4 * +", "2 3 + 4 *"]
+answer = 3
+explain = "Multiplication binds tighter, so it is applied before the addition."
+
+[[question]]
+track = "langs"
+gate = "D"
+prompt = "In a recursive descent expression parser, why does term call factor and not the reverse?"
+options = ["To avoid stack overflow", "factor needs the result of term", "The order is arbitrary", "Each grammar level handles one precedence, lowest at the top and highest at the bottom"]
+answer = 4
+explain = "Deeper rules bind tighter, which gives * precedence over +."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "Why is a left recursive rule such as expr : expr '+' term a problem for a naive recursive descent parser?"
+options = ["The parse method calls itself before consuming any input, so it recurses forever", "The grammar is ambiguous", "It cannot parse numbers", "It needs backtracking"]
+answer = 1
+explain = "Rewrite left recursion as a loop or use precedence climbing."
+
+[[question]]
+track = "langs"
+gate = "C"
+prompt = "Through the standard annotation processing API, an annotation processor can"
+options = ["change the bytecode of loaded classes", "generate new source and resource files but not modify existing classes", "rewrite existing method bodies", "run when the program runs"]
+answer = 2
+explain = "Processors run inside javac and may only add files; changing classes needs other tools."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "What does a closure in an interpreter capture?"
+options = ["Only global variables", "A copy of the whole stack", "The environment in which the function was defined", "The caller's environment"]
+answer = 3
+explain = "Lexical scoping means free variables resolve where the function was written."
+
+[[question]]
+track = "langs"
+gate = "B"
+prompt = "Why can matching a Thompson NFA run in time linear in the input?"
+options = ["It compiles to Java bytecode", "It memoizes the whole input", "It uses recursion", "It tracks the set of all active states at once instead of backtracking"]
+answer = 4
+explain = "Each input character updates a bounded set of states."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "In SSA form, what does a phi function do?"
+options = ["Selects a value depending on which predecessor block control came from", "Calls a function", "Counts loop iterations", "Annotates a type"]
+answer = 1
+explain = "Phis merge the different definitions that reach a join point."
+
+[[question]]
+track = "langs"
+gate = "A"
+prompt = "How does Hindley Milner type inference work?"
+options = ["It relies on subtyping", "It generates type equations and solves them by unification", "It runs the program", "It requires annotations on every function"]
+answer = 2
+explain = "Unification finds the most general type, then let bindings generalize it."

@@ -1,0 +1,153 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>      start a quest in playground/ (the old playground is stashed first)
+#   ./q save [-f]            archive the playground to quests/<rank>/<id>/ and reset it
+#   ./q load <rank>/<id>     copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q play [args...]       build and run the playground (stdin, args and exit code work as usual)
+#   ./q test [args...]       compile and test everything: hunter, playground, quests and projects
+#   ./q project <id>         create a Gradle project for a dungeon, raid or boss in projects/<id>
+#   ./q list                 list archived quests
+#   ./q stash                list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` copies the
+# quest brief into the playground header:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground
+TEMPLATE=templates
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-java}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+gradle_cmd() { # the wrapper when present, else a gradle on PATH
+    if [ -x ./gradlew ]; then ./gradlew "$@"; else gradle "$@"; fi
+}
+
+quest_of() {   # prints rank/id from the "// Quest:" header line of src/Main.java, or "none"
+    sed -n 's|^// Quest: *\([^ ]*\).*|\1|p' "$1/src/Main.java" 2>/dev/null | head -n 1
+}
+
+pristine() {   # true when the playground holds only the untouched template
+    diff -r "$PLAY" "$TEMPLATE" -x build >/dev/null 2>&1
+}
+
+reset() {      # empty the playground and put the template back
+    find "$PLAY" -mindepth 1 -delete
+    cp -R "$TEMPLATE/." "$PLAY/"
+}
+
+stash() {      # keep a copy of the current playground unless it is pristine or already archived
+    [ -f "$PLAY/src/Main.java" ] || return 0
+    pristine && return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && [ "$q" != none ] && diff -r -x build "$PLAY" "$ARCHIVE/$q" >/dev/null 2>&1; then return 0; fi
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -)"
+    mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    rm -rf "$dest/build"
+    echo "q: stashed the previous playground in $dest"
+}
+
+launch() {     # build the project at $1 (a Gradle path) installed in folder $2, then run it with args
+    gpath=$1; dir=$2; shift 2
+    name=$(basename "$dir")
+    gradle_cmd -q --console=plain "$gpath:installDist" || exit 1
+    exec "$dir/build/install/$name/bin/$name" "$@"
+}
+
+# Gradle needs the playground project to exist, so a fresh clone gets the template.
+[ -f "$PLAY/src/Main.java" ] || { mkdir -p "$PLAY"; cp -R "$TEMPLATE/." "$PLAY/"; }
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -eq 2 ] || die "usage: ./q new <rank> <quest-id>   (for example: ./q new e hello-javac)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2
+    [ -d "$ARCHIVE/$rank/$id" ] && die "$ARCHIVE/$rank/$id already exists. Use ./q load $rank/$id"
+    stash
+    reset
+    {
+        echo "// Quest: $rank/$id"
+        echo "// Started: $(date +%Y-%m-%d)"
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo "//"
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null | sed 's|^|// |' || true
+        fi
+        echo
+        sed '1,/^$/d' "$TEMPLATE/src/Main.java"
+    } > "$PLAY/src/Main.java"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] && [ "$q" != none ] || die "src/Main.java has no '// Quest: <rank>/<id>' header. Start quests with ./q new"
+    dest="$ARCHIVE/$q"
+    if [ -d "$dest" ] && [ $force -eq 0 ] && ! diff -r -x build "$PLAY" "$dest" >/dev/null 2>&1; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    rm -rf "$dest"; mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    rm -rf "$dest/build"
+    reset
+    echo "q: saved $dest and reset the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest java/${q#*/}\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="$ARCHIVE/$1"
+    [ -d "$src" ] || die "no such quest: $src"
+    stash
+    find "$PLAY" -mindepth 1 -delete
+    cp -R "$src/." "$PLAY/"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="$ARCHIVE/$1"; shift
+    [ -d "$src" ] || die "no such quest: $src"
+    launch ":$(echo "$src" | tr / :)" "$src" "$@"
+    ;;
+play)
+    launch ":$PLAY" "$PLAY" "$@"
+    ;;
+test)
+    gradle_cmd --console=plain test "$@"
+    ;;
+project)
+    [ $# -eq 1 ] || die "usage: ./q project <quest-id>"
+    dir="projects/$1"
+    [ -e "$dir" ] && die "$dir already exists"
+    mkdir -p "$dir/src/main/java" "$dir/src/test/java"
+    cat > "$dir/build.gradle.kts" <<KTS
+// $1: a dungeon, raid or boss. Add dependencies here; compiler and test
+// settings come from the root build.gradle.kts.
+plugins { application }
+
+dependencies {
+    implementation(project(":hunter"))
+}
+
+application { mainClass = "Main" }
+KTS
+    { echo "// Project: $1"; echo; sed '1,/^$/d' "$TEMPLATE/src/Main.java"; } > "$dir/src/main/java/Main.java"
+    cp "$TEMPLATE/test/MainTest.java" "$dir/src/test/java/"
+    echo "q: created $dir, run it with: gradle :projects:$1:run"
+    ;;
+list)
+    find "$ARCHIVE" -path '*/src/Main.java' | sed "s|^$ARCHIVE/||; s|/src/Main\.java$||" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

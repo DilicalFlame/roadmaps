@@ -56,6 +56,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Data Analytics: Statistics, Tools, Visualization and Big Data | [roadmaps/data-analytics](roadmaps/data-analytics) | 4573 quests, 53 tracks, 516 assessment questions |
 | Web3 and Blockchain: Ledgers, Contracts and Decentralized Systems | [roadmaps/web3](roadmaps/web3) | 883 quests, 14 tracks, 138 assessment questions |
 | Linux: Administration, systemd and the Kernel | [roadmaps/linux](roadmaps/linux) | 1393 quests, 26 tracks, 260 assessment questions |
+| The Java Programming Language | [roadmaps/java](roadmaps/java) | 893 quests, 14 tracks, 138 assessment questions |
 
 ## Quick start
 

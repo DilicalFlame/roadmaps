@@ -1,0 +1,723 @@
+# S-Rank: Sovereign Systems
+# Level of this rank: Builds what others build on. Raids and multi part campaigns.
+# List quests in the recommended order. Keep the boss block last.
+
+[[quest]]
+id = "jvm-1-class-files"
+title = "JVM 1: Class Files and Linking"
+track = "jvm"
+kind = "raid"
+brief = "Start your own JVM in Java: parse class files completely, load them through a class path of folders and jars, resolve the constant pool lazily, and verify linking errors match the reference JVM on a test corpus."
+skills = ["class loading", "linking", "constant pool"]
+
+[[quest]]
+id = "jvm-2-interpreter"
+title = "JVM 2: The Interpreter"
+track = "jvm"
+kind = "raid"
+brief = "Interpret every bytecode instruction except `invokedynamic`: frames, the operand stack, all arithmetic, branches, switches, arrays, fields and the four invoke instructions with correct method resolution and selection."
+skills = ["bytecode interpretation", "method resolution"]
+
+[[quest]]
+id = "jvm-3-heap"
+title = "JVM 3: Objects and the Heap"
+track = "jvm"
+kind = "raid"
+brief = "Give your JVM its own heap in a large byte array: object layout with headers, arrays, strings interned in your own table, static fields per class and class initialization in the exact order the specification requires."
+skills = ["object layout", "class initialization"]
+
+[[quest]]
+id = "jvm-4-garbage-collector"
+title = "JVM 4: A Garbage Collector"
+track = "jvm"
+kind = "raid"
+brief = "Add a precise copying collector to your JVM with roots from frames and statics, then make it generational with a write barrier and a card table, and stress it with a GC on every allocation mode."
+skills = ["copying GC", "write barriers", "card tables"]
+
+[[quest]]
+id = "jvm-5-exceptions-natives"
+title = "JVM 5: Exceptions and Native Methods"
+track = "jvm"
+kind = "raid"
+brief = "Implement exception tables, stack unwinding and stack traces, `finally` through the compiled bytecode, and a native method bridge with enough natives (`System`, `Object`, `Thread`, `Unsafe` subset) to boot simple programs."
+skills = ["exception handling", "natives"]
+
+[[quest]]
+id = "jvm-6-threads-monitors"
+title = "JVM 6: Threads and Monitors"
+track = "jvm"
+kind = "raid"
+brief = "Run Java threads on your JVM with real monitors (`monitorenter`, `wait`, `notify`), volatile semantics, and a safepoint mechanism your GC uses to stop the world."
+skills = ["monitors", "safepoints", "threads"]
+
+[[quest]]
+id = "jvm-7-real-library"
+title = "JVM 7: Running Real Code"
+track = "jvm"
+kind = "raid"
+brief = "Support `invokedynamic` for lambdas and string concatenation, and run unmodified programs that use collections, streams and `String.format` against the real class library of a JDK."
+skills = ["invokedynamic", "class library bootstrap"]
+
+[[quest]]
+id = "jvm-8-baseline-jit"
+title = "JVM 8: A Baseline JIT"
+track = "jvm"
+kind = "raid"
+brief = "Compile hot methods of your JVM into generated Java classes or machine code through the FFM API, with on stack replacement for long loops, and measure the speedup on a benchmark set."
+skills = ["JIT", "OSR"]
+
+[[quest]]
+id = "hotspot-gc-experiment"
+title = "A Collector Inside HotSpot"
+track = "jvm"
+kind = "raid"
+brief = "Build OpenJDK with an experimental collector of your own in its GC interface, starting from the no op collector and adding a simple mark compact phase, and run real benchmarks on it."
+skills = ["HotSpot GC interface", "mark compact"]
+
+[[quest]]
+id = "continuations-library"
+title = "A Continuations Library"
+track = "jvm"
+kind = "raid"
+brief = "One shot continuations for any JVM through bytecode transformation of marked methods (saving and restoring frames), used to build generators and lightweight threads, and compared with virtual threads."
+skills = ["continuations", "bytecode transformation"]
+
+[[quest]]
+id = "instrumentation-framework"
+title = "A Bytecode Instrumentation Framework"
+track = "jvm"
+kind = "raid"
+brief = "A library with a fluent API to define and rewrite classes at build time, load time or runtime (subclassing, method delegation, advice inlining), on top of the Class File API, with documentation and examples."
+skills = ["bytecode engineering", "library design"]
+
+[[quest]]
+id = "raft-1-election"
+title = "Raft 1: Leader Election"
+track = "conc"
+kind = "raid"
+brief = "Begin a Raft implementation: terms, randomized election timeouts, vote requests over your RPC layer and heartbeats, tested in a simulated network with partitions where exactly one leader per term emerges."
+skills = ["Raft", "leader election"]
+
+[[quest]]
+id = "raft-2-replication"
+title = "Raft 2: Log Replication"
+track = "conc"
+kind = "raid"
+brief = "Replicate a log with consistency checks, back tracking of follower indexes and commit rules, applied to a key value state machine, and pass randomized tests with crashes and message loss."
+skills = ["log replication", "commit index"]
+
+[[quest]]
+id = "raft-3-persistence"
+title = "Raft 3: Persistence and Restarts"
+track = "conc"
+kind = "raid"
+brief = "Persist term, vote and log entries with fsync at the right moments, restart nodes at any point in your simulator, and prove no committed entry is ever lost."
+skills = ["durability", "crash recovery"]
+
+[[quest]]
+id = "raft-4-snapshots"
+title = "Raft 4: Snapshots"
+track = "conc"
+kind = "raid"
+brief = "Snapshot the state machine, compact the log, install snapshots on slow followers in chunks, and keep memory bounded over a long running test."
+skills = ["snapshots", "log compaction"]
+
+[[quest]]
+id = "raft-5-membership"
+title = "Raft 5: Membership Changes"
+track = "conc"
+kind = "raid"
+brief = "Add and remove servers safely with joint consensus or single server changes, including leader removal, and run a rolling replacement of every node under load."
+skills = ["membership changes", "joint consensus"]
+
+[[quest]]
+id = "raft-6-reads"
+title = "Raft 6: Linearizable Reads"
+track = "conc"
+kind = "dungeon"
+brief = "Serve reads without writing to the log through read index and leader leases, and verify linearizability of mixed workloads with your checker under clock drift."
+skills = ["read index", "leases"]
+
+[[quest]]
+id = "percolator-transactions"
+title = "Distributed Transactions"
+track = "conc"
+kind = "raid"
+brief = "Snapshot isolated transactions across shards of your Raft store with a timestamp oracle and two phase commit on primary locks, with lock cleanup after crashed clients."
+skills = ["distributed transactions", "timestamp oracle"]
+
+[[quest]]
+id = "actor-cluster"
+title = "A Distributed Actor Cluster"
+track = "conc"
+kind = "raid"
+brief = "Extend your actor library to a cluster: location transparent references, sharded entities that move when nodes join or leave, at least once delivery with deduplication, and split brain handling."
+skills = ["distributed actors", "sharding"]
+
+[[quest]]
+id = "cluster-scheduler"
+title = "A Cluster Scheduler"
+track = "conc"
+kind = "raid"
+brief = "A scheduler that places jobs on a cluster of agents by resources and constraints, restarts failed tasks, drains nodes and survives the loss of its own leader through your Raft log."
+skills = ["scheduling", "bin packing", "high availability"]
+
+[[quest]]
+id = "db-1-pages"
+title = "DB 1: Pages and the Buffer Pool"
+track = "data"
+kind = "raid"
+brief = "Start a relational database in Java: a disk manager of fixed size pages, slotted pages for variable length rows, a buffer pool with clock replacement and pin counts, and heap files with scans."
+skills = ["pages", "buffer pool", "heap files"]
+
+[[quest]]
+id = "db-2-indexes"
+title = "DB 2: Indexes"
+track = "data"
+kind = "raid"
+brief = "Add B+ tree indexes on your pages with concurrent access through latch crabbing, unique and composite keys, and index scans the executor can choose."
+skills = ["B+ trees", "latch crabbing"]
+
+[[quest]]
+id = "db-3-sql"
+title = "DB 3: SQL Front End"
+track = "data"
+kind = "raid"
+brief = "Parse, bind and execute a useful SQL subset (DDL, inserts, updates, deletes, joins, aggregates, subqueries) with a catalog stored in the database itself."
+skills = ["SQL", "binding", "catalogs"]
+
+[[quest]]
+id = "db-4-transactions"
+title = "DB 4: Transactions"
+track = "data"
+kind = "raid"
+brief = "Add transactions with strict two phase locking and deadlock detection, or MVCC with snapshot isolation, and pass a suite of isolation anomaly tests."
+skills = ["concurrency control", "isolation"]
+
+[[quest]]
+id = "db-5-recovery"
+title = "DB 5: Recovery"
+track = "data"
+kind = "raid"
+brief = "Make the database durable with ARIES style recovery: a WAL with log sequence numbers, fuzzy checkpoints and redo and undo after a crash at any point, tested by killing it thousands of times."
+skills = ["ARIES", "WAL", "checkpoints"]
+
+[[quest]]
+id = "db-6-optimizer"
+title = "DB 6: The Optimizer"
+track = "data"
+kind = "raid"
+brief = "A cost based optimizer for your database using statistics and histograms, join ordering by dynamic programming, and index selection, with `EXPLAIN ANALYZE` showing estimates against actual rows."
+skills = ["query optimization", "histograms"]
+
+[[quest]]
+id = "db-7-wire-protocol"
+title = "DB 7: Speaking Postgres"
+track = "data"
+kind = "dungeon"
+brief = "Speak enough of the Postgres wire protocol that `psql` and the standard JDBC driver can connect, run queries and prepared statements against your database."
+skills = ["wire protocol", "compatibility"]
+
+[[quest]]
+id = "db-8-distributed"
+title = "DB 8: Going Distributed"
+track = "data"
+kind = "raid"
+brief = "Partition your database's tables over Raft groups, route queries to shards, run distributed transactions on your transaction layer, and survive the loss of a node under a benchmark workload."
+skills = ["distributed SQL", "sharding", "Raft"]
+
+[[quest]]
+id = "time-series-engine"
+title = "A Time Series Engine"
+track = "data"
+kind = "raid"
+brief = "A time series database with Gorilla style compression of timestamps and values, a tag index, downsampling and retention, a query language for aggregates over windows, and an ingestion rate in the millions of points per second."
+skills = ["time series", "compression", "retention"]
+
+[[quest]]
+id = "columnar-analytics"
+title = "A Columnar Analytics Engine"
+track = "data"
+kind = "raid"
+brief = "An analytical engine over your columnar files with vectorized operators, late materialization, parallel scans with work stealing and a SQL front end, competitive on a standard analytics benchmark at small scale."
+skills = ["OLAP", "vectorization", "late materialization"]
+
+[[quest]]
+id = "log-1-segments"
+title = "LOG 1: Segments and Indexes"
+track = "io"
+kind = "raid"
+brief = "Start a distributed commit log: partitions stored as segment files with sparse offset and time indexes, retention by size and time, and zero copy reads of message batches."
+skills = ["commit logs", "segments"]
+
+[[quest]]
+id = "log-2-protocol"
+title = "LOG 2: The Network Protocol"
+track = "io"
+kind = "raid"
+brief = "A binary protocol on Netty for producing and fetching batches with long polling, request pipelining, compression and a client library with batching and retries."
+skills = ["binary protocols", "batching"]
+
+[[quest]]
+id = "log-3-replication"
+title = "LOG 3: Replication"
+track = "io"
+kind = "raid"
+brief = "Replicate partitions with leaders and followers, an in sync replica set, high watermarks and leader election through your Raft based controller, without losing acknowledged messages."
+skills = ["replication", "high watermark"]
+
+[[quest]]
+id = "log-4-consumer-groups"
+title = "LOG 4: Consumer Groups"
+track = "io"
+kind = "raid"
+brief = "Consumer groups with a group coordinator, partition assignment strategies, offset storage in the log itself, and cooperative rebalancing that does not stop the world."
+skills = ["consumer groups", "rebalancing"]
+
+[[quest]]
+id = "log-5-exactly-once"
+title = "LOG 5: Exactly Once"
+track = "io"
+kind = "raid"
+brief = "Idempotent producers with sequence numbers and transactions across partitions with a transaction coordinator, so a consume transform produce loop delivers exactly once through crashes."
+skills = ["exactly once", "transactions"]
+
+[[quest]]
+id = "quic"
+title = "QUIC"
+track = "io"
+kind = "raid"
+brief = "A QUIC implementation over UDP with TLS 1.3 handshake integration, streams, flow control, loss recovery and congestion control, interoperating with an existing QUIC implementation."
+skills = ["QUIC", "loss recovery", "interop"]
+
+[[quest]]
+id = "high-performance-web-server"
+title = "A World Class Web Server"
+track = "io"
+kind = "raid"
+brief = "A production quality HTTP/1.1 and HTTP/2 server library with TLS, virtual thread and event loop modes, graceful shutdown and limits against abuse, placing well in a public style benchmark you run locally."
+skills = ["web servers", "performance", "robustness"]
+
+[[quest]]
+id = "userspace-vpn"
+title = "A VPN"
+track = "io"
+kind = "raid"
+brief = "A point to point VPN over UDP with a modern key exchange, authenticated encryption from the JCA, key rotation and roaming, carrying real traffic between two machines through TUN devices."
+skills = ["VPN", "key exchange", "AEAD"]
+
+[[quest]]
+id = "fw-1-container"
+title = "FW 1: The Container"
+track = "web"
+kind = "raid"
+brief = "Start an application framework: a dependency injection container wired at build time by an annotation processor (no runtime reflection), with scopes, qualifiers, lifecycle callbacks and clear errors for missing beans."
+skills = ["compile time DI", "annotation processing"]
+
+[[quest]]
+id = "fw-2-web"
+title = "FW 2: The Web Layer"
+track = "web"
+kind = "raid"
+brief = "Add an HTTP layer to your framework on your own server: generated routing, request binding and validation, content negotiation, filters, error handling and a test client."
+skills = ["web frameworks", "code generation"]
+
+[[quest]]
+id = "fw-3-data"
+title = "FW 3: Data Access"
+track = "web"
+kind = "raid"
+brief = "Generated repositories from interfaces with derived queries checked at compile time against the schema, transactions, connection pooling and migrations, all without reflection."
+skills = ["repositories", "compile time checks"]
+
+[[quest]]
+id = "fw-4-security"
+title = "FW 4: Security"
+track = "web"
+kind = "raid"
+brief = "Authentication and authorization for your framework: sessions and tokens, OIDC login, method level rules, CSRF and secure defaults, with a security test suite."
+skills = ["security frameworks", "secure defaults"]
+
+[[quest]]
+id = "fw-5-native"
+title = "FW 5: Native and Fast"
+track = "web"
+kind = "raid"
+brief = "Make apps on your framework compile to native images with no extra configuration, start in milliseconds, and beat a mainstream framework on startup and memory with numbers."
+skills = ["native image", "AOT"]
+
+[[quest]]
+id = "fw-6-ecosystem"
+title = "FW 6: Docs and Ecosystem"
+track = "web"
+kind = "dungeon"
+brief = "Give your framework a website with guides and a reference, a project generator, a migration guide from a mainstream framework, and a sample application others can clone."
+skills = ["documentation", "developer experience"]
+
+[[quest]]
+id = "observability-backend"
+title = "An Observability Backend"
+track = "web"
+kind = "raid"
+brief = "A backend that ingests OpenTelemetry traces and metrics, stores them in your time series engine and a trace store, and answers queries for latency breakdowns and slow traces through a web UI."
+skills = ["OpenTelemetry", "trace storage"]
+
+[[quest]]
+id = "serverless-platform"
+title = "A Function Platform"
+track = "web"
+kind = "raid"
+brief = "A platform that runs Java functions in isolated containers with snapshot based fast starts, scales to zero and back on load, routes HTTP and events, and bills by usage."
+skills = ["serverless", "autoscaling", "isolation"]
+
+[[quest]]
+id = "mesh-control-plane"
+title = "A Mesh Control Plane"
+track = "web"
+kind = "raid"
+brief = "A control plane for your sidecar proxies: service discovery, certificate issuance and rotation, traffic policies (splits, retries, timeouts) pushed over a streaming API, and a CLI."
+skills = ["control planes", "xDS ideas", "certificates"]
+
+[[quest]]
+id = "engine-1-renderer"
+title = "ENGINE 1: The Renderer"
+track = "apps"
+kind = "raid"
+brief = "Start a game engine others can use: a renderer with physically based materials, a render graph, instancing, shadows and post processing, behind an API that hides the graphics library."
+skills = ["rendering", "PBR", "render graphs"]
+
+[[quest]]
+id = "engine-2-physics-audio"
+title = "ENGINE 2: Physics and Audio"
+track = "apps"
+kind = "raid"
+brief = "Integrate your physics engine with continuous collision, joints and a fixed step, plus a positional audio system with mixing and streaming, both multithreaded with deterministic results."
+skills = ["physics integration", "audio mixing"]
+
+[[quest]]
+id = "engine-3-editor"
+title = "ENGINE 3: The Editor"
+track = "apps"
+kind = "raid"
+brief = "A scene editor for your engine with an entity inspector, gizmos, undo, asset browser, hot reload of assets and code, and play in editor."
+skills = ["tools programming", "editors"]
+
+[[quest]]
+id = "engine-4-ship"
+title = "ENGINE 4: Ship a Game"
+track = "apps"
+kind = "dungeon"
+brief = "Ship a complete small game made only with your engine and editor, packaged for three platforms, and write a postmortem of what the engine made easy and hard."
+skills = ["shipping", "postmortems"]
+
+[[quest]]
+id = "android-library"
+title = "A Library Android Developers Use"
+track = "apps"
+kind = "raid"
+brief = "An Android library others adopt (image loading, offline sync or a UI component set) with a stable API, samples, tests on many device configurations, size budgets and published releases."
+skills = ["Android libraries", "API stability"]
+
+[[quest]]
+id = "spreadsheet-app"
+title = "A Spreadsheet"
+track = "apps"
+kind = "raid"
+brief = "A desktop spreadsheet with a formula language and dependency graph for incremental recalculation, a virtualized grid of a million rows, charts, and import and export of a standard file format."
+skills = ["formula engines", "incremental recalculation", "virtualized UI"]
+
+[[quest]]
+id = "build-1-graph-cache"
+title = "BUILD 1: Graph and Cache"
+track = "tooling"
+kind = "raid"
+brief = "Start a build system for Java: a target graph from build files, sandboxed actions with declared inputs and outputs, a content addressed cache and correct incremental builds on a large project."
+skills = ["build systems", "content addressing"]
+
+[[quest]]
+id = "build-2-remote"
+title = "BUILD 2: Remote Execution"
+track = "tooling"
+kind = "raid"
+brief = "Run your build's actions on a pool of remote workers with a shared cache, scheduling by critical path, and build times that fall almost linearly with workers."
+skills = ["remote execution", "critical path"]
+
+[[quest]]
+id = "build-3-ecosystem"
+title = "BUILD 3: Plugins and IDE Sync"
+track = "tooling"
+kind = "dungeon"
+brief = "Give your build system a plugin API for new languages and rules, Maven dependency import, and project sync so a mainstream IDE can open builds without a hand made project."
+skills = ["plugin APIs", "IDE integration"]
+
+[[quest]]
+id = "dependency-resolver"
+title = "A Dependency Resolver"
+track = "tooling"
+kind = "raid"
+brief = "Resolve Maven dependencies from repositories by yourself: POM inheritance and interpolation, dependency management, scopes, exclusions, version ranges and conflict resolution, matching Maven's results on 100 real projects."
+skills = ["dependency resolution", "POM model"]
+
+[[quest]]
+id = "static-analysis-platform"
+title = "A Static Analysis Platform"
+track = "tooling"
+kind = "raid"
+brief = "A dataflow analysis framework over Java bytecode with a control flow graph, abstract interpretation and interprocedural summaries, used for null analysis and resource leak detection on real libraries."
+skills = ["abstract interpretation", "dataflow analysis"]
+
+[[quest]]
+id = "coverage-tool"
+title = "A Coverage Tool"
+track = "testing"
+kind = "raid"
+brief = "A code coverage tool with on the fly bytecode instrumentation through an agent, line, branch and method coverage, merged reports from many JVMs and HTML reports, checked against an existing tool."
+skills = ["instrumentation", "coverage"]
+
+[[quest]]
+id = "mutation-engine"
+title = "A Mutation Testing Engine"
+track = "testing"
+kind = "raid"
+brief = "A mutation testing engine that mutates bytecode in memory, runs only the tests that cover each mutant in forked JVMs with timeouts, and reports surviving mutants on source lines."
+skills = ["mutation testing", "test selection"]
+
+[[quest]]
+id = "jvm-fuzzer"
+title = "A Coverage Guided Fuzzer"
+track = "testing"
+kind = "raid"
+brief = "A coverage guided fuzzer for Java with edge coverage instrumentation, corpus management, structure aware mutators and value profiles, that finds known bugs in old versions of real parsers."
+skills = ["fuzzing", "coverage feedback"]
+
+[[quest]]
+id = "property-testing-library"
+title = "A Property Testing Library"
+track = "testing"
+kind = "raid"
+brief = "A property based testing library with composable generators, integrated shrinking, stateful testing, a JUnit engine and reproducible seeds, documented well enough for a stranger to adopt."
+skills = ["generators", "integrated shrinking"]
+
+[[quest]]
+id = "distributed-test-framework"
+title = "Testing Real Clusters"
+track = "testing"
+kind = "raid"
+brief = "A framework that deploys a database cluster in containers, injects partitions, clock skew and crashes from a schedule, records client histories and checks them, and run it against your Raft database."
+skills = ["distributed testing", "nemesis", "history checking"]
+
+[[quest]]
+id = "benchmark-harness"
+title = "A Benchmark Harness"
+track = "perf"
+kind = "raid"
+brief = "A microbenchmark harness with forking, warm up detection, blackholes, parameter spaces and statistically sound reporting, cross checked against JMH on the same benchmarks."
+skills = ["benchmark harnesses", "statistics"]
+
+[[quest]]
+id = "continuous-profiler"
+title = "A Continuous Profiler"
+track = "perf"
+kind = "raid"
+brief = "An always on profiler for a fleet of JVMs with under one percent overhead: JFR based collection, aggregation in a backend, and diff views between versions and time ranges."
+skills = ["continuous profiling", "low overhead"]
+
+[[quest]]
+id = "udp-messaging"
+title = "A Low Latency Messaging Library"
+track = "perf"
+kind = "raid"
+brief = "A reliable messaging library over UDP unicast and multicast with shared memory transport for local peers, flow control, loss detection and recovery, and latency in microseconds at high throughput."
+skills = ["messaging", "UDP", "shared memory"]
+
+[[quest]]
+id = "oss-hot-path"
+title = "Speeding Up a Library Everyone Uses"
+track = "perf"
+kind = "dungeon"
+brief = "Find a significant performance improvement in the hot path of a widely used open source Java library, prove it with benchmarks across JDKs, and get it reviewed upstream."
+skills = ["upstream performance work", "benchmarks"]
+
+[[quest]]
+id = "garbage-free-logging"
+title = "A Garbage Free Logger"
+track = "perf"
+kind = "dungeon"
+brief = "A logging library that formats and writes asynchronously without allocating in steady state, with a binary log format and a decoder, faster than mainstream loggers in your benchmarks."
+skills = ["zero allocation", "async logging"]
+
+[[quest]]
+id = "lang-1-design"
+title = "LANG 1: Design and Front End"
+track = "langs"
+kind = "raid"
+brief = "Design a statically typed JVM language with a written specification, then build its front end: lexer, parser with error recovery, name resolution and modules, with a conformance test suite."
+skills = ["language design", "specification", "error recovery"]
+
+[[quest]]
+id = "lang-2-types"
+title = "LANG 2: Types and Generics"
+track = "langs"
+kind = "raid"
+brief = "A type system with generics, variance, algebraic data types, pattern matching with exhaustiveness and null safety, specified in your document and enforced by the checker."
+skills = ["type systems", "variance", "null safety"]
+
+[[quest]]
+id = "lang-3-backend"
+title = "LANG 3: Bytecode Back End"
+track = "langs"
+kind = "raid"
+brief = "Generate efficient class files: specialized code for primitives, closures with `invokedynamic`, tail calls where possible, debug info, and performance on par with equivalent Java."
+skills = ["code generation", "optimization"]
+
+[[quest]]
+id = "lang-4-stdlib"
+title = "LANG 4: Library and Interop"
+track = "langs"
+kind = "raid"
+brief = "A standard library for your language written mostly in itself, seamless calls to and from Java with nullability annotations understood, and build tool plugins for Maven and Gradle."
+skills = ["standard libraries", "interop"]
+
+[[quest]]
+id = "lang-5-tooling"
+title = "LANG 5: Tooling"
+track = "langs"
+kind = "raid"
+brief = "Tooling that makes your language usable: a language server, a formatter, a REPL, debugger support through standard debug info, and a documentation generator."
+skills = ["developer tooling", "LSP"]
+
+[[quest]]
+id = "datalog-engine"
+title = "A Datalog Engine"
+track = "langs"
+kind = "raid"
+brief = "A Datalog engine with semi naive evaluation, stratified negation, indexes chosen per rule, and a use case: points to analysis of Java bytecode expressed in Datalog."
+skills = ["Datalog", "semi naive evaluation"]
+
+[[quest]]
+id = "java-subset-compiler"
+title = "A Java Compiler"
+track = "langs"
+kind = "raid"
+brief = "A compiler for a large subset of Java (classes, interfaces, generics by erasure, lambdas, exceptions) to class files, written in that same subset so it compiles itself."
+skills = ["self hosting", "Java compilation"]
+
+[[quest]]
+id = "competitive-library"
+title = "An Algorithms Library"
+track = "dsa"
+kind = "raid"
+brief = "A comprehensive, fast algorithms library (graphs, strings, number theory, geometry, data structures) with uniform APIs, complete tests and benchmarks, good enough that others use it for contests."
+skills = ["algorithm engineering", "library design"]
+
+[[quest]]
+id = "routing-engine"
+title = "A Routing Engine"
+track = "dsa"
+kind = "raid"
+brief = "A routing engine on real road network data with contraction hierarchies, millisecond queries on a country sized graph, turn restrictions and a map based demo."
+skills = ["contraction hierarchies", "routing"]
+
+[[quest]]
+id = "sat-solver"
+title = "A SAT Solver"
+track = "dsa"
+kind = "raid"
+brief = "A CDCL SAT solver with two watched literals, clause learning, VSIDS, restarts and clause deletion, solving standard benchmark instances and producing checkable proofs of unsatisfiability."
+skills = ["CDCL", "clause learning"]
+
+[[quest]]
+id = "constraint-solver"
+title = "A Constraint Solver"
+track = "dsa"
+kind = "raid"
+brief = "A constraint programming solver with integer variables, propagators for common global constraints, search strategies and a model API, used to solve scheduling and timetabling problems."
+skills = ["constraint programming", "propagation"]
+
+[[quest]]
+id = "learned-index"
+title = "Learned Indexes"
+track = "dsa"
+kind = "dungeon"
+brief = "Replace a B tree over sorted keys with a learned index of piecewise linear models with error bounds, and compare size and lookup speed on several real key distributions."
+skills = ["learned indexes", "models"]
+
+[[quest]]
+id = "compressed-int-indexes"
+title = "Compressed Integer Sets"
+track = "dsa"
+kind = "dungeon"
+brief = "Roaring style compressed bitmaps and block encoded posting lists with fast intersection, plugged into your search engine to cut index size and speed up queries."
+skills = ["compressed bitmaps", "posting lists"]
+
+[[quest]]
+id = "offheap-collections"
+title = "Collections at Scale"
+track = "coll"
+kind = "raid"
+brief = "A primitive and off heap collections library with code generated specializations for every primitive type, memory budgets, persistence to mapped files and a JDK compatible API layer."
+skills = ["code generation", "off heap", "specialization"]
+
+[[quest]]
+id = "immutables-codegen"
+title = "Immutable Value Types by Generation"
+track = "coll"
+kind = "raid"
+brief = "An annotation processor library that generates immutable value types with builders, withers, structural sharing for collection fields, JSON codecs and lenses, from simple abstract definitions."
+skills = ["code generation", "value types"]
+
+[[quest]]
+id = "differential-dataflow"
+title = "Incremental Computation"
+track = "coll"
+kind = "raid"
+brief = "An incremental view maintenance engine over collections: operators that process differences instead of full data, joins and aggregates kept up to date as inputs change, iterative fixpoints, and a demo of live graph reachability."
+skills = ["incremental computation", "dataflow"]
+
+[[quest]]
+id = "domain-toolkit"
+title = "A Domain Modeling Toolkit"
+track = "oop"
+kind = "raid"
+brief = "A toolkit for domain driven applications: aggregates with generated boilerplate, an event store, projections, sagas and test fixtures that state given events, when command, then events."
+skills = ["DDD tooling", "event stores"]
+
+[[quest]]
+id = "object-mapper"
+title = "A Data Binding Library"
+track = "oop"
+kind = "raid"
+brief = "A JSON data binding library with a streaming core, generated codecs for records and sealed types, a reflection fallback, custom codecs and versioning, faster than mainstream libraries on your benchmarks."
+skills = ["data binding", "code generation", "streaming parsers"]
+
+[[quest]]
+id = "rete-rules-engine"
+title = "A Rules Engine"
+track = "oop"
+kind = "raid"
+brief = "A forward chaining rules engine on the Rete algorithm with a Java DSL for rules, truth maintenance, conflict resolution strategies and explanations of why a rule fired."
+skills = ["Rete", "inference"]
+
+[[quest]]
+id = "conformance-suite"
+title = "A Language Conformance Suite"
+track = "core"
+kind = "raid"
+brief = "A test suite of hundreds of small programs, each tied to a section of the Java Language Specification, run against two compilers to find disagreements, with a report of each one you find."
+skills = ["conformance testing", "JLS"]
+
+[[quest]]
+id = "language-feature-prototype"
+title = "Prototyping a Language Feature"
+track = "core"
+kind = "raid"
+brief = "Prototype a small language feature of your design in a fork of `javac`: parsing, attribution, desugaring and tests, plus a design note in the style of a JEP covering alternatives and compatibility."
+skills = ["javac internals", "language design"]
+
+[[quest]]
+id = "s-boss-java-platform"
+title = "BOSS: Your Own Java Platform"
+track = "core"
+kind = "boss"
+brief = "Bring your S-Rank work together: your framework's application runs on your Raft based distributed database and your commit log, built by your build system, compiled from your own language where it fits, tested with your fuzzer and simulator, and running on your own JVM for at least one end to end scenario. Publish it with documentation and a benchmark report."
+skills = ["everything from S-Rank"]

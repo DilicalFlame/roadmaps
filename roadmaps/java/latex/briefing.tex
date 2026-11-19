@@ -1,0 +1,78 @@
+% Java roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Java is a language built to last: code written decades ago still runs, and the same program runs on any machine with a JVM.
+It runs banks, search engines, data platforms, Android apps and the build tools of half the industry, on a virtual machine with
+some of the most advanced garbage collectors and compilers ever written. Every rank of this roadmap takes you one level deeper,
+from your first class to the inside of that machine.
+\end{pqWindow}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{All systems}: install the current LTS release of an OpenJDK build (Temurin, Corretto, Zulu or your
+        distribution's package). It gives you {\ttfamily javac}, {\ttfamily java}, {\ttfamily jshell},
+        {\ttfamily javadoc}, {\ttfamily jar}, {\ttfamily javap}, {\ttfamily jlink}, {\ttfamily jcmd} and
+        Flight Recorder in one download. A version manager such as SDKMAN makes switching JDKs easy.
+  \item \textbf{Linux}: {\ttfamily git}, {\ttfamily curl}, a C toolchain ({\ttfamily sudo apt install build-essential})
+        for the JNI and FFM quests, plus {\ttfamily perf} and {\ttfamily strace}.
+  \item \textbf{macOS}: the Xcode command line tools ({\ttfamily xcode-select -{}-install}). The io\_uring, TUN and
+        perf quests need Linux: keep a Linux VM or container ready.
+  \item \textbf{Windows}: the JDK installer works for most quests. For the systems, container and JVM internals
+        tracks, use WSL2 with Ubuntu and follow the Linux steps.
+  \item An IDE with a debugger and refactorings (IntelliJ IDEA, Eclipse or VS Code with the Java extensions),
+        Gradle and Maven, and Git from the very first quest.
+  \item Later ranks: Docker or Podman, kind or k3d for a local Kubernetes cluster, Postgres, Kafka and Redis in
+        containers, VisualVM and JDK Mission Control, async profiler, JMH, GraalVM, and the OpenJDK source tree.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{The Java Tutorials} and the \emph{dev.java} learning path: the first weeks.
+  \item \emph{Core Java} by Cay Horstmann: the thorough reference, E-Rank to C-Rank.
+  \item \emph{Effective Java} by Joshua Bloch: from D-Rank on, and again at every rank after.
+  \item \emph{Java Concurrency in Practice} by Brian Goetz and others for the concurrency track, with the JEPs on
+        virtual threads and structured concurrency for what changed since.
+  \item \emph{The Java Language Specification} and \emph{The Java Virtual Machine Specification}: precise and
+        free. Read the chapters you need by B-Rank.
+  \item \emph{Optimizing Java} by Evans, Gough and Newland, and Aleksey Shipilev's articles on the JVM and
+        benchmarking, for the performance and JVM tracks.
+  \item \emph{Crafting Interpreters} by Robert Nystrom for the languages track, and \emph{Designing Data-Intensive
+        Applications} by Martin Kleppmann with the Raft paper for the data and distributed quests.
+  \item The JDK API documentation and source, the JEP index on openjdk.org, and the release notes of every version.
+\end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one Gradle build. The roadmap folder contains a ready template
+({\ttfamily roadmaps/java/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/} is ignored by git and holds the quest you are working on right now.
+        {\ttfamily ./q play} builds it and runs it like a real command line tool.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it to {\ttfamily quests/<rank>/<id>/}, where it
+        becomes a subproject of the build. {\ttfamily ./q load} brings any old quest back, and
+        {\ttfamily ./q run} runs it without touching your playground.
+  \item Anything you write twice moves into the {\ttfamily hunter} library, with javadoc and tests. Later quests
+        build on it instead of starting from zero.
+  \item Dungeons, raids and bosses get their own project under {\ttfamily projects/}, created with
+        {\ttfamily ./q project <id>}. {\ttfamily ./q test} compiles and tests everything you have ever written.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
