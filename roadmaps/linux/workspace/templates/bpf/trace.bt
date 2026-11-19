@@ -1,0 +1,11 @@
+// A tracing quest. Run it inside a lab VM with root: ./q play
+tracepoint:syscalls:sys_enter_openat
+{
+	@opens[comm] = count();
+}
+
+interval:s:5
+{
+	print(@opens);
+	clear(@opens);
+}

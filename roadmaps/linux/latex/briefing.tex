@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Linux roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,87 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Linux runs most servers, phones, routers, cars and supercomputers on the planet, and every one of them was set up,
+broken and repaired by someone who knew how it works underneath.
+This roadmap trains both halves of that knowledge: the administrator who keeps a fleet alive with systemd, storage,
+networks and automation, and the kernel hacker who can read any subsystem from the syscall entry to the driver.
+You start at a login prompt in a virtual machine and end with your work inside the Linux everyone runs.
 \end{pqWindow}
+
+\pqSection{Rules of engagement}
+\begin{itemize}
+  \item \textbf{Lab first, always.} Every quest that changes a system, loads a module, crashes a kernel or attacks
+        something runs in a virtual machine you can throw away. Take snapshots before surgery. Your daily machine is
+        never the test subject.
+  \item \textbf{Attack only what you own.} Scans, exploits, floods and privilege escalations target your own lab
+        hosts on your own networks, and every attack ends with the fix and a test that proves it.
+  \item \textbf{Every change has an undo.} Write down how to revert a change before you make it. A quest is not cleared
+        until its notes say how to put the machine back.
+  \item \textbf{Real users deserve care.} When later quests run services for other people, keep backups, announce
+        changes and respect their data.
+\end{itemize}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{A Linux host} with hardware virtualization (KVM) and at least 16 GB of RAM and 100 GB of free SSD.
+        A second old machine or a single board computer helps from B-Rank on, but is optional.
+  \item \textbf{macOS or Windows}: run a Linux VM with UTM, Parallels or Hyper-V and do everything inside it, with
+        nested virtualization enabled for the lab VMs. WSL2 is fine for the shell track but not for boot, systemd or
+        kernel quests.
+  \item \textbf{Virtualization}: QEMU, libvirt with virt-manager, cloud images of Debian and Fedora (and later Arch,
+        Alpine and a RHEL rebuild), and OVMF for UEFI and Secure Boot quests.
+  \item \textbf{Admin tools}: tmux, vim or another terminal editor, git, ShellCheck, bats, jq, Ansible, sysstat,
+        tcpdump and Wireshark, nmap, iperf3, fio and stress-ng.
+  \item \textbf{Kernel tools}: a compiler toolchain with \texttt{build-essential} or \texttt{@development-tools},
+        \texttt{flex}, \texttt{bison}, \texttt{libelf}, \texttt{libssl} headers and \texttt{bc}; cross compilers for
+        arm64 and riscv64; virtme-ng; gdb; sparse; Coccinelle; b4.
+  \item \textbf{Tracing}: perf, bpftrace, bcc or libbpf-tools, trace-cmd, crash and drgn, and a kernel built with BTF.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item The man pages, all of them, and the kernel's own \texttt{Documentation/} tree, rendered at docs.kernel.org.
+  \item \emph{The Linux Command Line} by Shotts for E-Rank, then \emph{How Linux Works} by Ward and the
+        \emph{UNIX and Linux System Administration Handbook} by Nemeth and others.
+  \item \emph{The Linux Programming Interface} by Kerrisk: the reference for every syscall quest.
+  \item The systemd documentation and man pages, the freedesktop.org specifications and the UAPI Group documents.
+  \item \emph{Systems Performance} and \emph{BPF Performance Tools} by Gregg for the monitoring and tracing tracks.
+  \item \emph{Linux Kernel Development} by Love and \emph{Understanding the Linux Kernel} by Bovet and Cesati for the
+        concepts, read beside the current source because details have moved on.
+  \item \emph{Linux Device Drivers} (third edition) for the ideas, with the Bootlin training materials and the
+        kernel's driver API documentation for today's interfaces.
+  \item The elixir.bootlin.com cross referencer, the lore.kernel.org list archives and LWN.net, the best running
+        commentary on kernel development.
+  \item The Linux From Scratch book for the distribution campaign, and the OSDev wiki for your hobby kernel.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one git repository. The roadmap folder contains a ready template
+({\ttfamily roadmaps/linux/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground/} is ignored by git and holds the quest you are on: notes, scripts, unit files, a C
+        program, a kernel module or a BPF script. {\ttfamily ./q play} builds and runs it.
+  \item Every quest keeps a {\ttfamily NOTES.md} with the commands that mattered, what you learned and how to undo it.
+        For admin quests the notes are the real product.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it to {\ttfamily quests/<rank>/<id>/}. Scripts you
+        write twice move into {\ttfamily toolkit/}; configuration you apply twice becomes an Ansible role.
+  \item {\ttfamily lab/lab.sh} creates throwaway VMs from cloud images with cloud-init, and {\ttfamily ./q kernel}
+        builds and boots your kernel tree in QEMU. Kernel trees live outside the workspace.
+  \item Dungeons, raids and bosses get their own folder under {\ttfamily projects/}.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
