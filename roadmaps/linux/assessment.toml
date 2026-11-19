@@ -482,3 +482,723 @@ options = ["Encrypt bootloaders", "Revoke vulnerable bootloader generations with
 answer = 2
 explain = "SBAT generation numbers allow compact revocation."
 
+[[question]]
+track = "systemd"
+gate = "E"
+prompt = "Which command makes a service start automatically at boot?"
+options = ["systemctl start sshd", "systemctl enable sshd", "systemctl unmask sshd", "systemctl reload sshd"]
+answer = 2
+explain = "enable creates the install symlinks; start only starts it now."
+
+[[question]]
+track = "systemd"
+gate = "E"
+prompt = "Which command shows log messages from the sshd unit for the current boot?"
+options = ["journalctl -u sshd -b", "systemctl logs sshd", "dmesg -u sshd", "tail /var/log/sshd"]
+answer = 1
+explain = "-u filters by unit, -b by the current boot."
+
+[[question]]
+track = "systemd"
+gate = "D"
+prompt = "A unit has `Wants=b.service` but no `After=`. What happens on start?"
+options = ["b starts first", "Both are started, with no ordering between them", "b starts only if a succeeds", "a fails if b fails"]
+answer = 2
+explain = "Requirement and ordering are independent in systemd."
+
+[[question]]
+track = "systemd"
+gate = "D"
+prompt = "When does systemd consider a `Type=oneshot` service started?"
+options = ["When the process is forked", "When the main process exits successfully", "When it sends READY=1", "When its socket is bound"]
+answer = 2
+explain = "oneshot units are active after the process finishes."
+
+[[question]]
+track = "systemd"
+gate = "C"
+prompt = "What does `systemd-analyze security nginx.service` report?"
+options = ["CVEs in nginx", "An exposure score based on the sandboxing settings of the unit", "Open ports", "SELinux denials"]
+answer = 2
+explain = "It scores missing hardening directives."
+
+[[question]]
+track = "systemd"
+gate = "C"
+prompt = "Which directive limits a service's memory to a hard maximum through cgroups?"
+options = ["LimitAS=", "MemoryMax=", "MemoryLimit= in [Install]", "OOMScoreAdjust="]
+answer = 2
+explain = "MemoryMax sets memory.max on the unit's cgroup."
+
+[[question]]
+track = "systemd"
+gate = "B"
+prompt = "How does a socket activated service receive its listening sockets?"
+options = ["It opens them again from the unit file", "As inherited file descriptors starting at 3, announced by LISTEN_FDS and LISTEN_PID", "Through a D-Bus call", "Through /run/systemd/sockets"]
+answer = 2
+explain = "The sd_listen_fds protocol passes fds from 3 upward."
+
+[[question]]
+track = "systemd"
+gate = "B"
+prompt = "What does `Delegate=yes` on a service allow?"
+options = ["Running as root", "The service may manage its own cgroup subtree", "Delegating sudo rights", "Starting other units"]
+answer = 2
+explain = "systemd hands over the subtree and stops managing it."
+
+[[question]]
+track = "systemd"
+gate = "A"
+prompt = "In systemd, what is a transaction?"
+options = ["A journal write", "The set of jobs computed from a start or stop request and its dependencies, checked for conflicts before being queued", "A D-Bus message", "A cgroup migration"]
+answer = 2
+explain = "Jobs are merged into a consistent transaction first."
+
+[[question]]
+track = "systemd"
+gate = "A"
+prompt = "Which unit setting protects a critical service's memory from reclaim caused by others?"
+options = ["MemoryMax=", "MemoryLow= or MemoryMin=", "MemorySwapMax=", "ManagedOOMSwap="]
+answer = 2
+explain = "memory.low and memory.min protect a cgroup's memory."
+
+[[question]]
+track = "sdtools"
+gate = "E"
+prompt = "Which command shows which DNS servers systemd-resolved uses per interface?"
+options = ["cat /etc/hosts", "resolvectl status", "networkctl dns", "hostnamectl"]
+answer = 2
+explain = "resolvectl status lists per link DNS settings."
+
+[[question]]
+track = "sdtools"
+gate = "E"
+prompt = "Which tool watches kernel device events and the udev events that follow them?"
+options = ["udevadm monitor", "dmesg -w only", "lsusb -v", "systemctl list-devices"]
+answer = 1
+explain = "udevadm monitor prints kernel uevents and processed udev events."
+
+[[question]]
+track = "sdtools"
+gate = "D"
+prompt = "Where do local udev rules usually go?"
+options = ["/usr/lib/udev/rules.d", "/etc/udev/rules.d", "/run/udev/data", "/dev/rules"]
+answer = 2
+explain = "/etc overrides vendor rules in /usr/lib."
+
+[[question]]
+track = "sdtools"
+gate = "D"
+prompt = "Which command lists crashes captured by systemd-coredump?"
+options = ["journalctl --cores", "coredumpctl list", "systemctl list-cores", "gdb -l"]
+answer = 2
+explain = "coredumpctl manages captured core dumps."
+
+[[question]]
+track = "sdtools"
+gate = "C"
+prompt = "With systemd-networkd, which file type creates a virtual device such as a bridge or VLAN?"
+options = [".network", ".netdev", ".link", ".device"]
+answer = 2
+explain = ".netdev creates devices, .network configures them, .link sets low level properties."
+
+[[question]]
+track = "sdtools"
+gate = "C"
+prompt = "What does `systemd-cryptenroll --tpm2-device=auto` add to a LUKS volume?"
+options = ["A recovery passphrase", "A key slot unlocked by the TPM", "A FIDO2 token", "A new cipher"]
+answer = 2
+explain = "It enrolls a TPM2 bound key slot."
+
+[[question]]
+track = "sdtools"
+gate = "B"
+prompt = "A sysext image extends which part of the system?"
+options = ["/etc", "/usr and /opt hierarchies, merged with overlayfs", "/var", "/home"]
+answer = 2
+explain = "System extensions overlay /usr and /opt; confext covers /etc."
+
+[[question]]
+track = "sdtools"
+gate = "B"
+prompt = "What does dm-verity protect?"
+options = ["Confidentiality of data", "Integrity of a read only block device through a hash tree checked on read", "Writes to /var", "Swap"]
+answer = 2
+explain = "verity verifies each block against a Merkle tree root."
+
+[[question]]
+track = "sdtools"
+gate = "A"
+prompt = "How does systemd-sysupdate update an A/B image based system?"
+options = ["Patches files in place", "Downloads new partition or file images into the inactive slot and boots them, with boot counting for rollback", "Runs the package manager", "Replaces the bootloader only"]
+answer = 2
+explain = "It writes versions into inactive slots defined by transfer files."
+
+[[question]]
+track = "sdtools"
+gate = "A"
+prompt = "systemd-oomd decides what to kill based on:"
+options = ["oom_score of each process", "Memory pressure (PSI) and swap use of cgroups", "The newest process", "CPU usage"]
+answer = 2
+explain = "oomd acts on cgroups exceeding pressure or swap limits."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "Which command lists listening TCP and UDP sockets with their processes?"
+options = ["netstat -r", "ss -tulpn", "ip link", "ping -l"]
+answer = 2
+explain = "ss -tulpn shows listening sockets with owners."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "`ip route get 1.1.1.1` tells you:"
+options = ["Whether 1.1.1.1 is up", "The route, gateway, interface and source address used to reach 1.1.1.1", "The DNS name of 1.1.1.1", "The latency to 1.1.1.1"]
+answer = 2
+explain = "It performs a routing lookup."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "How many usable host addresses are in a /26 IPv4 network?"
+options = ["64", "62", "30", "126"]
+answer = 2
+explain = "2^6 minus network and broadcast addresses."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "In nftables, what does `ct state established,related accept` do?"
+options = ["Accepts new connections", "Accepts packets belonging to or related to connections already tracked", "Accepts only TCP", "Disables conntrack"]
+answer = 2
+explain = "It allows return traffic of tracked flows."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "What does `ip rule add from 10.0.2.0/24 table 100` do?"
+options = ["Adds a route", "Makes packets from that source look up routing table 100", "Blocks that subnet", "Creates a VLAN"]
+answer = 2
+explain = "Policy routing rules select which table to consult."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "What does netem's `delay 100ms 20ms` add?"
+options = ["Fixed 120 ms delay", "100 ms delay with 20 ms jitter", "100 ms delay to 20 percent of packets", "20 ms delay every 100 ms"]
+answer = 2
+explain = "The second value is the jitter."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "In BGP, which attribute is compared first by most implementations when choosing a route (after weight)?"
+options = ["AS path length", "Local preference", "MED", "Router ID"]
+answer = 2
+explain = "Higher local preference wins before AS path length."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What does VXLAN encapsulate Ethernet frames in?"
+options = ["GRE", "UDP", "IP in IP", "TCP"]
+answer = 2
+explain = "VXLAN uses UDP, port 4789 by default."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Which mechanism spreads received packets of one NIC queue across CPUs in software?"
+options = ["RSS", "RPS", "GSO", "TSO"]
+answer = 2
+explain = "RPS steers packets in software; RSS does it in hardware with multiple queues."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "On a leaf spine fabric, what does BGP unnumbered let you avoid?"
+options = ["AS numbers", "Assigning IPv4 addresses to every point to point link", "Route reflectors always", "VLANs"]
+answer = 2
+explain = "Peering uses IPv6 link local addresses and RFC 5549."
+
+[[question]]
+track = "svc"
+gate = "E"
+prompt = "Which command installs your public key on a server for key based login?"
+options = ["ssh-keygen -R", "ssh-copy-id", "ssh-add", "scp -k"]
+answer = 2
+explain = "ssh-copy-id appends the key to authorized_keys."
+
+[[question]]
+track = "svc"
+gate = "E"
+prompt = "Which port does HTTPS use by default?"
+options = ["80", "443", "8443", "22"]
+answer = 2
+explain = "HTTPS defaults to TCP 443."
+
+[[question]]
+track = "svc"
+gate = "D"
+prompt = "Which command checks sshd configuration syntax before reloading?"
+options = ["sshd -t", "ssh -G", "systemctl check sshd", "sshd --lint"]
+answer = 1
+explain = "sshd -t tests the config and keys."
+
+[[question]]
+track = "svc"
+gate = "D"
+prompt = "`ssh -L 8080:localhost:80 vm` makes what reachable?"
+options = ["Port 80 of your machine from the VM", "The VM's localhost port 80 at port 8080 on your machine", "A SOCKS proxy on 8080", "Port 8080 on the VM"]
+answer = 2
+explain = "Local forwarding listens locally and connects from the remote side."
+
+[[question]]
+track = "svc"
+gate = "C"
+prompt = "Which DNS record type publishes the mail server for a domain?"
+options = ["A", "MX", "PTR", "SRV"]
+answer = 2
+explain = "MX records name mail exchangers with priorities."
+
+[[question]]
+track = "svc"
+gate = "C"
+prompt = "What does DKIM add to outgoing mail?"
+options = ["Encryption of the body", "A signature over headers and body verifiable with a key published in DNS", "A list of allowed senders", "A report address"]
+answer = 2
+explain = "SPF lists senders, DMARC sets policy, DKIM signs."
+
+[[question]]
+track = "svc"
+gate = "B"
+prompt = "What secures zone transfers between a primary and secondary DNS server?"
+options = ["DNSSEC", "TSIG shared keys", "DoH", "SPF"]
+answer = 2
+explain = "TSIG authenticates transfer messages."
+
+[[question]]
+track = "svc"
+gate = "B"
+prompt = "In PostgreSQL streaming replication, what does the replica receive?"
+options = ["SQL statements", "WAL records", "Table dumps", "Snapshots of files every minute"]
+answer = 2
+explain = "Physical replication streams the write ahead log."
+
+[[question]]
+track = "svc"
+gate = "A"
+prompt = "Why does an internal PKI keep its root CA offline?"
+options = ["To speed up issuance", "So the root key cannot be stolen from a networked host; online intermediates do daily signing", "Because roots cannot sign certificates", "To avoid revocation"]
+answer = 2
+explain = "Compromise of an intermediate is recoverable, of the root is not."
+
+[[question]]
+track = "svc"
+gate = "A"
+prompt = "What does DNSSEC key rollover of a KSK require beyond the zone itself?"
+options = ["Nothing", "Updating the DS record in the parent zone", "Changing the SOA serial only", "Restarting resolvers"]
+answer = 2
+explain = "The parent's DS must point to the new KSK."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Which permission bit lets passwd change /etc/shadow when run by a normal user?"
+options = ["Sticky bit", "SUID bit", "SGID bit on /etc", "The x bit on shadow"]
+answer = 2
+explain = "SUID runs it with the owner's (root) privileges."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Which log usually records SSH login attempts?"
+options = ["/var/log/kern.log", "The journal for sshd or /var/log/auth.log or secure", "/var/log/dpkg.log", "/var/log/boot.log"]
+answer = 2
+explain = "Authentication logs record sshd attempts."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "`getenforce` returns Permissive. What does SELinux do?"
+options = ["Blocks and logs violations", "Logs violations but does not block them", "Nothing at all", "Blocks without logging"]
+answer = 2
+explain = "Permissive mode only logs denials."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "What does fail2ban do?"
+options = ["Encrypts SSH traffic", "Bans addresses with repeated failures by adding firewall rules", "Rotates logs", "Scans for malware"]
+answer = 2
+explain = "It parses logs and adds temporary bans."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "A web server cannot read files in /srv/site under SELinux. What is the right fix?"
+options = ["setenforce 0", "Give the files the right type with semanage fcontext and restorecon", "chmod 777", "Disable SELinux in the config"]
+answer = 2
+explain = "Label the content correctly instead of weakening policy."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "Which tool searches the audit log by event type and key?"
+options = ["aureport", "ausearch", "auditctl", "journalctl -a"]
+answer = 2
+explain = "ausearch queries; aureport summarises; auditctl manages rules."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "What does IMA appraisal do?"
+options = ["Logs file opens only", "Refuses access to files whose hash or signature does not match the stored value", "Encrypts files", "Checks package versions"]
+answer = 2
+explain = "Appraisal enforces integrity values in security.ima."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "A user in the docker group on a host can:"
+options = ["Only run containers", "Effectively become root by mounting the host filesystem into a container", "Only list images", "Nothing dangerous"]
+answer = 2
+explain = "Access to the root daemon socket is root equivalent."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "Kernel lockdown in integrity mode prevents:"
+options = ["All module loading", "Changing the running kernel's code from user space, such as unsigned modules, /dev/mem writes and kexec of unsigned images", "Reading /proc", "Network access"]
+answer = 2
+explain = "Lockdown blocks interfaces that modify kernel memory."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "In detection engineering, why test a detection by performing the technique in your lab?"
+options = ["To train attackers", "To prove the rule fires on real telemetry and to measure false positives", "To speed up logs", "It is not needed"]
+answer = 2
+explain = "Untested detections often never fire."
+
+[[question]]
+track = "obs"
+gate = "E"
+prompt = "In `uptime`, what are the three numbers at the end?"
+options = ["CPU usage percentages", "Load averages over 1, 5 and 15 minutes", "Memory, swap and disk", "Users logged in"]
+answer = 2
+explain = "Load averages count runnable and uninterruptible tasks."
+
+[[question]]
+track = "obs"
+gate = "E"
+prompt = "Which tool keeps log files from growing forever by rotating and compressing them?"
+options = ["rsyslog", "logrotate", "journalctl", "logger"]
+answer = 2
+explain = "logrotate rotates according to its configs."
+
+[[question]]
+track = "obs"
+gate = "D"
+prompt = "In `iostat -x`, which column shows the average time requests take including queueing?"
+options = ["%util", "await or r_await/w_await", "rkB/s", "avgqu-sz"]
+answer = 2
+explain = "await is the average request latency in milliseconds."
+
+[[question]]
+track = "obs"
+gate = "D"
+prompt = "Which tool reports historical CPU usage collected by sysstat?"
+options = ["top", "sar", "vmstat", "uptime"]
+answer = 2
+explain = "sar reads sysstat's daily files."
+
+[[question]]
+track = "obs"
+gate = "C"
+prompt = "In the USE method, saturation for CPUs is best seen as:"
+options = ["CPU utilization", "Run queue length or run queue latency", "Cache misses", "Interrupt count"]
+answer = 2
+explain = "Saturation is work waiting, the run queue for CPUs."
+
+[[question]]
+track = "obs"
+gate = "C"
+prompt = "What does an off CPU flame graph show?"
+options = ["Code running on CPU", "Where threads spend time blocked, with their stacks", "GPU usage", "Idle CPUs"]
+answer = 2
+explain = "Off CPU analysis records time spent sleeping or waiting."
+
+[[question]]
+track = "obs"
+gate = "B"
+prompt = "What does `perf c2c` help find?"
+options = ["Memory leaks", "Cache line contention such as false sharing", "Disk latency", "Lock order bugs"]
+answer = 2
+explain = "c2c reports cache line sharing between CPUs."
+
+[[question]]
+track = "obs"
+gate = "B"
+prompt = "Why are averages poor for latency monitoring?"
+options = ["They are hard to compute", "They hide the tail, where a small share of slow requests can dominate user experience", "They overstate latency", "Prometheus cannot store them"]
+answer = 2
+explain = "Percentiles or histograms show the tail."
+
+[[question]]
+track = "obs"
+gate = "A"
+prompt = "What does an SLO burn rate alert measure?"
+options = ["CPU temperature", "How fast the error budget is being consumed relative to the SLO window", "Disk fill speed", "Number of alerts"]
+answer = 2
+explain = "Burn rate compares error rate with the budgeted rate."
+
+[[question]]
+track = "obs"
+gate = "A"
+prompt = "Continuous profiling in production is practical mainly because:"
+options = ["It uses debuggers", "Low frequency sampling with BPF or perf has overhead around one percent or less", "It runs only at night", "It needs no symbols"]
+answer = 2
+explain = "Sampling keeps overhead small."
+
+[[question]]
+track = "auto"
+gate = "E"
+prompt = "In cron syntax, what does `30 2 * * 1` mean?"
+options = ["Every 30 minutes on day 2", "At 02:30 every Monday", "At 30 past every hour in February", "On the 2nd of every month at 01:30"]
+answer = 2
+explain = "Fields are minute, hour, day of month, month, day of week."
+
+[[question]]
+track = "auto"
+gate = "E"
+prompt = "What does `set -u` do in a bash script?"
+options = ["Runs as user", "Treats unset variables as an error", "Unsets all variables", "Enables Unicode"]
+answer = 2
+explain = "Expanding an unset variable aborts the script."
+
+[[question]]
+track = "auto"
+gate = "D"
+prompt = "What does it mean that an Ansible playbook is idempotent?"
+options = ["It runs on many hosts", "Running it again changes nothing if the system already matches", "It never fails", "It runs in parallel"]
+answer = 2
+explain = "A second run reports no changes."
+
+[[question]]
+track = "auto"
+gate = "D"
+prompt = "Where does cloud-init get its user-data on a local VM without a cloud?"
+options = ["From DNS", "From a NoCloud seed such as an ISO labeled cidata", "From /etc/fstab", "It cannot"]
+answer = 2
+explain = "The NoCloud datasource reads a seed image or directory."
+
+[[question]]
+track = "auto"
+gate = "C"
+prompt = "In Ansible, what runs only when a task that notifies it reports a change?"
+options = ["A role", "A handler", "A fact", "A loop"]
+answer = 2
+explain = "Handlers run at the end of a play when notified."
+
+[[question]]
+track = "auto"
+gate = "C"
+prompt = "What does `ansible-playbook --check --diff` do?"
+options = ["Runs and shows diffs", "Predicts changes without making them and shows file differences", "Lints the playbook", "Checks host reachability only"]
+answer = 2
+explain = "Check mode is a dry run."
+
+[[question]]
+track = "auto"
+gate = "B"
+prompt = "In Terraform, what is the state file for?"
+options = ["Storing secrets", "Mapping resources in code to real objects and their attributes", "Logging runs", "Caching providers"]
+answer = 2
+explain = "State records what Terraform manages."
+
+[[question]]
+track = "auto"
+gate = "B"
+prompt = "What is the main difference between push and pull configuration management?"
+options = ["Speed only", "Push runs from a controller to hosts; pull has agents on hosts fetch and apply their desired state", "Pull cannot use templates", "Push needs agents"]
+answer = 2
+explain = "Ansible pushes over SSH; Puppet agents pull."
+
+[[question]]
+track = "auto"
+gate = "A"
+prompt = "What is the point of a canary stage in a fleet rollout?"
+options = ["Faster deploys", "Exposing a change to a small group first and stopping if health checks fail", "Testing in staging", "Rolling back automatically always"]
+answer = 2
+explain = "Canaries limit the blast radius."
+
+[[question]]
+track = "auto"
+gate = "A"
+prompt = "What does policy as code do in an infrastructure pipeline?"
+options = ["Writes playbooks", "Evaluates proposed changes against machine checkable rules and blocks violations", "Encrypts state", "Generates documentation"]
+answer = 2
+explain = "Tools like OPA check plans against policy."
+
+[[question]]
+track = "virt"
+gate = "E"
+prompt = "What does `/dev/kvm` existing on a host indicate?"
+options = ["Docker is installed", "KVM hardware virtualization is available", "QEMU is running", "Nested virtualization is on"]
+answer = 2
+explain = "The KVM module exposes /dev/kvm."
+
+[[question]]
+track = "virt"
+gate = "E"
+prompt = "A container started from an image writes a file, then is removed. A new container from the same image:"
+options = ["Contains the file", "Does not contain the file", "Fails to start", "Contains it only with Podman"]
+answer = 2
+explain = "Writes go to the container's own layer."
+
+[[question]]
+track = "virt"
+gate = "D"
+prompt = "In rootless Podman, what maps container root to an unprivileged range on the host?"
+options = ["cgroups", "A user namespace with ranges from /etc/subuid and /etc/subgid", "SELinux", "seccomp"]
+answer = 2
+explain = "User namespaces remap IDs."
+
+[[question]]
+track = "virt"
+gate = "D"
+prompt = "What is a qcow2 backing file?"
+options = ["A backup", "A base image that a qcow2 overlay reads unchanged blocks from", "A snapshot list", "A swap file"]
+answer = 2
+explain = "Overlays store only changed clusters."
+
+[[question]]
+track = "virt"
+gate = "C"
+prompt = "What is required for live migration without shared storage?"
+options = ["Nothing extra", "Copying the disk along with memory, for example with block migration", "Stopping the VM", "The same hostname"]
+answer = 2
+explain = "Storage must be mirrored to the target during migration."
+
+[[question]]
+track = "virt"
+gate = "C"
+prompt = "What does a virtio device give a VM compared with an emulated e1000?"
+options = ["Better compatibility with old guests", "A paravirtual interface with less emulation overhead and better performance", "Hardware passthrough", "Encryption"]
+answer = 2
+explain = "virtio is designed for virtualization."
+
+[[question]]
+track = "virt"
+gate = "B"
+prompt = "Which project provides the low level OCI runtime used by Podman by default on many distributions?"
+options = ["containerd", "crun or runc", "conmon", "buildah"]
+answer = 2
+explain = "crun or runc create the container from the bundle."
+
+[[question]]
+track = "virt"
+gate = "B"
+prompt = "What does VFIO need from the hardware to pass a device safely to a VM?"
+options = ["SR-IOV", "An IOMMU to confine the device's DMA", "A second NIC", "Nested paging off"]
+answer = 2
+explain = "The IOMMU isolates device DMA per group."
+
+[[question]]
+track = "virt"
+gate = "A"
+prompt = "gVisor provides isolation by:"
+options = ["Running each container in a full VM", "Intercepting syscalls in a user space kernel", "SELinux only", "cgroup limits"]
+answer = 2
+explain = "gVisor implements the Linux API in its Sentry."
+
+[[question]]
+track = "virt"
+gate = "A"
+prompt = "Why do VMs pinned to host CPUs benefit from matching NUMA placement of memory?"
+options = ["It saves disk", "Remote memory access is slower, so vCPUs and their memory on the same node reduce latency", "It enables migration", "It is required by KVM"]
+answer = 2
+explain = "NUMA locality affects memory latency."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "What is the main difference between a VM snapshot and a backup?"
+options = ["None", "A snapshot usually depends on the original disk and storage; a backup is an independent copy elsewhere", "Backups are faster", "Snapshots are encrypted"]
+answer = 2
+explain = "Losing the storage loses its snapshots."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "`rsync -a src/ dst/` versus `rsync -a src dst/`: what differs?"
+options = ["Nothing", "The first copies the contents of src into dst; the second creates dst/src", "The first deletes extra files", "The second follows symlinks"]
+answer = 2
+explain = "A trailing slash means the contents of the directory."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "What does the 3-2-1 backup rule say?"
+options = ["Three backups a day", "Three copies, on two kinds of media, one off site", "Three tools, two admins, one plan", "Keep backups for 3 months"]
+answer = 2
+explain = "It protects against device and site loss."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "Which tool reads a disk's SMART health data?"
+options = ["fsck", "smartctl", "hdparm -t", "lsblk"]
+answer = 2
+explain = "smartctl from smartmontools."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "What does RPO describe?"
+options = ["Time to restore", "The maximum acceptable amount of data loss measured in time", "Number of replicas", "Restore throughput"]
+answer = 2
+explain = "RTO is recovery time; RPO is data loss window."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "Why does a two node Pacemaker cluster need fencing?"
+options = ["To speed up failover", "So a node that may still be running is forcibly stopped before the other takes over shared resources", "To balance load", "To share configuration"]
+answer = 2
+explain = "Fencing prevents split brain corruption."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "Why use an append only key for backups to a remote repository?"
+options = ["Faster uploads", "A compromised client cannot delete or overwrite existing backups", "Better compression", "Smaller indexes"]
+answer = 2
+explain = "Append only mode protects history from ransomware."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "What is a serial system's availability if two components are each 99 percent available?"
+options = ["99 percent", "About 98 percent", "99.99 percent", "49.5 percent"]
+answer = 2
+explain = "0.99 times 0.99 is 0.9801."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What is toil in SRE terms?"
+options = ["Any work", "Manual, repetitive, automatable operational work that scales with service size", "Incident response only", "Code reviews"]
+answer = 2
+explain = "Toil should be measured and reduced."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "In a blameless postmortem, the focus is on:"
+options = ["Who made the mistake", "How the system and process allowed the failure and what changes prevent recurrence", "Disciplinary action", "Hiding details"]
+answer = 2
+explain = "Blamelessness encourages honest timelines."
+
