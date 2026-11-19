@@ -1,0 +1,16 @@
+# Web3 and Blockchain: Ledgers, Contracts and Decentralized Systems
+
+TODO one line pitch.
+
+| File | What it is |
+|------|------------|
+| [roadmap.toml](roadmap.toml) | rank themes and skill tracks |
+| [quests/](quests) | the catalog, one TOML file per rank |
+| [assessment.toml](assessment.toml) | the question bank |
+| [CATALOG.md](CATALOG.md) | the whole catalog as a Markdown tasklist (generated) |
+| [latex/](latex) | hand written chapters of the PDF codex |
+| [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+
+```bash
+python3 ../../system.py assess web3
+```
