@@ -1,3 +1,1127 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint web3` to see which gates still need questions.
+
+[[question]]
+track = "ledger"
+gate = "E"
+prompt = "How long is a SHA-256 digest?"
+options = ["32 bytes, written as 64 hex digits", "20 bytes, written as 40 hex digits", "64 bytes, written as 128 hex digits", "256 bytes, written as 512 hex digits"]
+answer = 1
+explain = "256 bits are 32 bytes, and each byte is two hex digits."
+
+[[question]]
+track = "ledger"
+gate = "E"
+prompt = "How is an Ethereum address derived from a public key?"
+options = ["The first 20 bytes of the SHA-256 hash of the compressed public key", "RIPEMD-160 of SHA-256 of the public key, then Base58Check", "The public key itself, truncated to 40 hex digits", "The last 20 bytes of the Keccak-256 hash of the 64 byte uncompressed public key"]
+answer = 4
+explain = "Ethereum hashes the 64 byte key (without the 0x04 prefix) with Keccak-256 and keeps the last 20 bytes."
+
+[[question]]
+track = "ledger"
+gate = "D"
+prompt = "How does RLP encode the single byte 0x05?"
+options = ["0x8105", "0x0105", "0x05", "0xc105"]
+answer = 3
+explain = "A single byte below 0x80 is its own RLP encoding."
+
+[[question]]
+track = "ledger"
+gate = "D"
+prompt = "What does BIP-32 hardened derivation (index of 2^31 or more) prevent?"
+options = ["Generating more than 2^31 addresses from one seed", "Deriving those child keys from the parent extended public key alone", "Using a passphrase with the mnemonic", "Signing transactions with the child keys"]
+answer = 2
+explain = "Hardened children are derived from the parent private key, so an xpub cannot compute them."
+
+[[question]]
+track = "ledger"
+gate = "C"
+prompt = "In a Merkle Patricia trie, which node holds a shared nibble path followed by exactly one child reference?"
+options = ["Branch node", "Extension node", "Leaf node", "Empty node"]
+answer = 2
+explain = "Extension nodes compress a shared path; branch nodes have 16 children plus a value; leaves end a path."
+
+[[question]]
+track = "ledger"
+gate = "C"
+prompt = "In SSZ, what does hash_tree_root of a variable length list mix into the root of its chunks?"
+options = ["The length of the list", "The type id of the element", "The slot number", "Nothing, the chunk root is the result"]
+answer = 1
+explain = "Lists mix in their length so that lists with trailing zero chunks still have distinct roots."
+
+[[question]]
+track = "ledger"
+gate = "B"
+prompt = "What does a KZG opening proof prove?"
+options = ["That a leaf is included in a Merkle tree", "That a BLS signature is valid", "That every node stored a copy of the data", "That a committed polynomial evaluates to a claimed value at a given point"]
+answer = 4
+explain = "A KZG proof is a single group element attesting p(z) = y for the committed polynomial p."
+
+[[question]]
+track = "ledger"
+gate = "B"
+prompt = "Verifying 100 BLS signatures by distinct keys on the same message (with proofs of possession) takes what?"
+options = ["100 separate pairing checks", "100 ECDSA public key recoveries", "Summing the 100 public keys and one pairing equation check", "A trusted setup per message"]
+answer = 3
+explain = "Same message aggregation reduces to one check against the aggregated public key; proofs of possession stop rogue key attacks."
+
+[[question]]
+track = "ledger"
+gate = "A"
+prompt = "What is the main advantage of verkle trees over hexary Merkle Patricia tries for stateless clients?"
+options = ["Faster hashing because they use SHA-256", "They need no cryptography at all", "Much smaller witnesses, since a proof no longer needs all 15 sibling hashes at every level", "They remove the need for a state root"]
+answer = 3
+explain = "Vector commitments open a node with a constant size proof instead of listing siblings."
+
+[[question]]
+track = "ledger"
+gate = "A"
+prompt = "In a 2 of 2 threshold ECDSA (MPC) wallet, which statement is true?"
+options = ["Each party holds a full copy of the private key", "The full private key is never assembled in one place, even while signing", "Two signatures appear on chain, like a multisig", "It only works as a smart contract wallet"]
+answer = 2
+explain = "Threshold ECDSA produces one ordinary signature from key shares that are never combined."
+
+[[question]]
+track = "bitcoin"
+gate = "E"
+prompt = "On regtest, why must you mine 101 blocks before you can spend the first block's coinbase?"
+options = ["Coinbase outputs need 100 confirmations before they mature", "Difficulty has to adjust first", "The wallet needs 101 addresses", "Regtest blocks carry no reward until block 101"]
+answer = 1
+explain = "Coinbase outputs are spendable only after 100 further blocks."
+
+[[question]]
+track = "bitcoin"
+gate = "E"
+prompt = "A transaction spends one 0.5 BTC input and creates outputs of 0.3 BTC and 0.1999 BTC. What is the fee?"
+options = ["0.001 BTC", "0.2 BTC", "Nothing, Bitcoin has no fees on change", "0.0001 BTC (10000 sat)"]
+answer = 4
+explain = "The fee is inputs minus outputs: 0.5 minus 0.4999."
+
+[[question]]
+track = "bitcoin"
+gate = "D"
+prompt = "What is the scriptPubKey of a P2PKH output?"
+options = ["<pubkey> OP_CHECKSIG", "OP_0 <20 byte pubkey hash>", "OP_1 <32 byte x only key>", "OP_DUP OP_HASH160 <20 byte pubkey hash> OP_EQUALVERIFY OP_CHECKSIG"]
+answer = 4
+explain = "P2PKH checks the hash of the provided key, then the signature. OP_0 plus 20 bytes is P2WPKH."
+
+[[question]]
+track = "bitcoin"
+gate = "D"
+prompt = "Under BIP-125 replace by fee, what must a replacement pay?"
+options = ["Exactly the same fee with a new nonce", "A fee in a separate OP_RETURN output", "A higher absolute fee than the transactions it replaces, plus enough for its own relay", "Nothing extra if it has fewer inputs"]
+answer = 3
+explain = "Replacements must raise the absolute fee and pay the incremental relay fee for their own size."
+
+[[question]]
+track = "bitcoin"
+gate = "C"
+prompt = "What does a Taproot output's scriptPubKey look like?"
+options = ["OP_0 followed by a 32 byte script hash", "OP_1 followed by a 32 byte x only tweaked public key", "OP_HASH160 <20 bytes> OP_EQUAL", "OP_1 followed by a 20 byte key hash"]
+answer = 2
+explain = "Taproot is SegWit version 1 with a 32 byte output key."
+
+[[question]]
+track = "bitcoin"
+gate = "C"
+prompt = "What does the BIP-143 SegWit sighash commit to that the legacy sighash did not?"
+options = ["The amount of the input being spent", "The height of the block it confirms in", "The witnesses of the other inputs", "The miner's payout address"]
+answer = 1
+explain = "Committing to the input amount lets offline signers verify the fee without fetching previous transactions."
+
+[[question]]
+track = "bitcoin"
+gate = "B"
+prompt = "In a Lightning channel, what lets you punish a peer who broadcasts an old commitment transaction?"
+options = ["The revocation secret they handed you when that state was replaced", "The HTLC preimage", "The funding transaction's timelock", "A signature from a watchtower"]
+answer = 1
+explain = "With the revocation secret you can sweep all of their output in a justice transaction."
+
+[[question]]
+track = "bitcoin"
+gate = "B"
+prompt = "Why does a UTXO database keep undo data for each block?"
+options = ["To compress the UTXO set", "To compute transaction fees", "To relay transactions to peers", "To restore the outputs a block spent when that block is disconnected in a reorg"]
+answer = 4
+explain = "Undo data records the spent outputs so a reorg can roll the set back."
+
+[[question]]
+track = "bitcoin"
+gate = "A"
+prompt = "What does the witness commitment in the coinbase transaction commit to?"
+options = ["The previous block's witness data", "A hash of the UTXO set", "The Merkle root of all wtxids in the block, combined with a witness reserved value", "The total fees of the block"]
+answer = 3
+explain = "BIP-141 commits to witness data through an OP_RETURN output in the coinbase."
+
+[[question]]
+track = "bitcoin"
+gate = "A"
+prompt = "What can miners do with Stratum V2 job negotiation that Stratum V1 does not allow?"
+options = ["Mine without proof of work", "Choose the transactions in the block template themselves", "Skip share accounting", "Change the block subsidy"]
+answer = 2
+explain = "Job negotiation moves template selection from the pool to the miner, which helps against censorship."
+
+[[question]]
+track = "consensus"
+gate = "E"
+prompt = "Which chain does an honest Bitcoin node follow?"
+options = ["The chain with the most blocks, whatever their difficulty", "The valid chain with the most cumulative proof of work", "The first chain it saw, forever", "The chain with the most transactions"]
+answer = 2
+explain = "Most work, not most blocks, decides; that is why difficulty matters."
+
+[[question]]
+track = "consensus"
+gate = "E"
+prompt = "How many nodes does classic BFT consensus need to tolerate f byzantine nodes?"
+options = ["3f + 1", "2f + 1", "f + 1", "4f"]
+answer = 1
+explain = "With n = 3f + 1, any two quorums of 2f + 1 share at least one honest node."
+
+[[question]]
+track = "consensus"
+gate = "D"
+prompt = "Bitcoin aims for 2016 blocks in 14 days. If the last 2016 blocks took 7 days, the next difficulty is about what?"
+options = ["Half as high", "Unchanged", "Four times as high", "Twice as high"]
+answer = 4
+explain = "Blocks came twice as fast, so difficulty scales by 14 over 7."
+
+[[question]]
+track = "consensus"
+gate = "D"
+prompt = "What does the FLP impossibility result state?"
+options = ["BFT needs 3f + 1 nodes", "Proof of work cannot be attacked below 51 percent", "No deterministic protocol can guarantee consensus in a fully asynchronous network if even one node may crash", "No more than a third of nodes may be faulty"]
+answer = 3
+explain = "FLP is about determinism and asynchrony; practical protocols add timing assumptions or randomness."
+
+[[question]]
+track = "consensus"
+gate = "C"
+prompt = "In a Tendermint style protocol, when is a block final?"
+options = ["After six blocks are built on top", "When half of the validators precommit it", "When validators with more than two thirds of the voting power precommit it in the same round", "When the proposer signs it"]
+answer = 3
+explain = "A two thirds precommit quorum commits the block immediately and irreversibly."
+
+[[question]]
+track = "consensus"
+gate = "C"
+prompt = "Which of these is one of the two Casper FFG slashing conditions?"
+options = ["Missing an attestation", "Signing two different votes with the same target epoch", "Proposing a block with no transactions", "Withdrawing stake early"]
+answer = 2
+explain = "FFG slashes double votes and surround votes."
+
+[[question]]
+track = "consensus"
+gate = "B"
+prompt = "What does the inactivity leak do in Ethereum proof of stake?"
+options = ["It drains stake from non participating validators until the participating ones again exceed two thirds", "It slashes every validator by the same amount", "It pauses block production", "It doubles rewards for offline validators"]
+answer = 1
+explain = "The leak restores finality after a large part of the stake goes offline."
+
+[[question]]
+track = "consensus"
+gate = "B"
+prompt = "How does HotStuff mainly improve on PBFT?"
+options = ["It removes signatures entirely", "It tolerates half of the nodes being byzantine", "It requires a synchronous network", "Linear communication per view, because the leader aggregates votes into quorum certificates"]
+answer = 4
+explain = "PBFT's view change is quadratic; HotStuff keeps messages linear."
+
+[[question]]
+track = "consensus"
+gate = "A"
+prompt = "What does proposer boost in LMD GHOST defend against?"
+options = ["Long range attacks", "Theft of MEV by builders", "Validator inactivity", "Balancing and ex ante reorg attacks, by giving a timely block extra temporary weight"]
+answer = 4
+explain = "The boost lets an honest timely block beat a withheld competitor."
+
+[[question]]
+track = "consensus"
+gate = "A"
+prompt = "Why does HoneyBadger BFT use threshold encryption?"
+options = ["To sign blocks with one key", "To compress messages", "To hide transactions until their order is fixed, so an adversary cannot censor selectively", "To make the network synchronous"]
+answer = 3
+explain = "Encrypted proposals are only decrypted after agreement."
+
+[[question]]
+track = "node"
+gate = "E"
+prompt = "Which JSON-RPC method returns the latest block number?"
+options = ["eth_getBlockByNumber", "eth_blockNumber", "net_version", "eth_chainId"]
+answer = 2
+explain = "eth_getBlockByNumber returns a block; eth_blockNumber returns just the number."
+
+[[question]]
+track = "node"
+gate = "E"
+prompt = "eth_getBalance returns \"0xde0b6b3a7640000\". How much ether is that?"
+options = ["1 ether", "0.1 ether", "10 ether", "1 gwei"]
+answer = 1
+explain = "0xde0b6b3a7640000 is 10^18 wei."
+
+[[question]]
+track = "node"
+gate = "D"
+prompt = "After the Merge, what connects an execution client to its consensus client?"
+options = ["The Engine API over JSON-RPC, authenticated with a shared JWT secret", "The devp2p eth protocol", "The beacon node REST API", "A deposit contract"]
+answer = 1
+explain = "The consensus client drives the execution client through the authenticated Engine API."
+
+[[question]]
+track = "node"
+gate = "D"
+prompt = "In a Geth txpool, why would a transaction be queued rather than pending?"
+options = ["Its fee is too high", "It creates a contract", "It was already mined", "Its nonce is ahead of the account's next nonce, leaving a gap"]
+answer = 4
+explain = "Queued transactions wait for the missing nonces before they become executable."
+
+[[question]]
+track = "node"
+gate = "C"
+prompt = "Why must a block indexer store block hashes and not only block numbers?"
+options = ["Hashes are shorter than numbers", "Numbers repeat every epoch", "To detect reorgs by checking each new block's parent hash against what it stored", "RPC does not return block numbers"]
+answer = 3
+explain = "A changed parent hash at a known height reveals a reorg and how far to roll back."
+
+[[question]]
+track = "node"
+gate = "C"
+prompt = "Which query usually fails on a default pruned full node but works on an archive node?"
+options = ["eth_blockNumber", "eth_getBalance at a block from a year ago", "eth_getTransactionReceipt for a recent transaction", "eth_chainId"]
+answer = 2
+explain = "Full nodes keep only recent state; historical state needs an archive node."
+
+[[question]]
+track = "node"
+gate = "B"
+prompt = "What does snap sync download instead of re-executing every historical block?"
+options = ["Only block headers", "A recent state as flat account and storage ranges with proofs, then it heals the trie", "Only the genesis state", "Compressed execution traces"]
+answer = 2
+explain = "Snap sync fetches state ranges from peers and repairs the parts that changed meanwhile."
+
+[[question]]
+track = "node"
+gate = "B"
+prompt = "What does MEV-Boost do for a validator?"
+options = ["Lets the proposer take blocks built by external builders through relays", "Speeds up attestations", "Adds slashing protection", "Compresses blocks"]
+answer = 1
+explain = "It implements proposer builder separation outside the protocol."
+
+[[question]]
+track = "node"
+gate = "A"
+prompt = "What does an Ethereum light client following sync committees trust?"
+options = ["Every validator on the network", "The RPC provider it queries", "Nothing at all", "That a supermajority of the current 512 member sync committee is honest"]
+answer = 4
+explain = "Sync committee signatures are the light client's root of trust."
+
+[[question]]
+track = "node"
+gate = "A"
+prompt = "Why does a relay simulate blocks submitted by builders?"
+options = ["To mine the block", "To encrypt the block", "To check the block is valid and pays the proposer the claimed value before passing on the header", "To compute the proposer's state root"]
+answer = 3
+explain = "The proposer signs a header blind, so the relay must vouch for validity and payment."
+
+[[question]]
+track = "evm"
+gate = "E"
+prompt = "What is the base gas cost of a plain ether transfer?"
+options = ["2100 gas", "53000 gas", "21000 gas", "Zero, transfers are free"]
+answer = 3
+explain = "21000 is the intrinsic cost of every transaction; contract creation is 53000."
+
+[[question]]
+track = "evm"
+gate = "E"
+prompt = "What is a function selector?"
+options = ["The first 4 bytes of the SHA-256 hash of the signature", "The first 4 bytes of the Keccak-256 hash of the function signature", "The function name in ASCII", "The last 4 bytes of the signature's hash"]
+answer = 2
+explain = "For example transfer(address,uint256) has selector 0xa9059cbb."
+
+[[question]]
+track = "evm"
+gate = "D"
+prompt = "Contract A uses DELEGATECALL into contract B, and B's code writes storage slot 0. Whose storage changes?"
+options = ["A's", "B's", "Both", "Neither, DELEGATECALL is read only"]
+answer = 1
+explain = "Delegatecall runs B's code in A's context: A's storage, msg.sender and msg.value."
+
+[[question]]
+track = "evm"
+gate = "D"
+prompt = "The previous block used its full gas limit, twice the target. How does the base fee change?"
+options = ["It doubles", "It rises by 25 percent", "It stays the same", "It rises by 12.5 percent"]
+answer = 4
+explain = "EIP-1559 moves the base fee by at most one eighth per block."
+
+[[question]]
+track = "evm"
+gate = "C"
+prompt = "What does the 63/64 rule say?"
+options = ["A contract may have at most 63 functions", "The call depth is limited to 64", "At most 63 storage slots can be warm", "A call can forward at most all but one 64th of the remaining gas"]
+answer = 4
+explain = "EIP-150 keeps 1/64 of the gas back at each call level."
+
+[[question]]
+track = "evm"
+gate = "C"
+prompt = "Since EIP-6780, what does SELFDESTRUCT do in a contract created in an earlier transaction?"
+options = ["Deletes the code and storage as before", "Always reverts", "Sends its ether to the target but keeps its code and storage", "Is an invalid opcode"]
+answer = 3
+explain = "Code and storage are only removed when the contract was created in the same transaction."
+
+[[question]]
+track = "evm"
+gate = "B"
+prompt = "What value is on top of the stack after this code runs?"
+code = '''
+PUSH1 0x02
+PUSH1 0x03
+SUB
+'''
+options = ["2^256 minus 1, which is minus 1", "1", "5", "6"]
+answer = 2
+explain = "SUB takes a as the top of the stack (0x03) and b as the next item (0x02) and pushes a minus b."
+
+[[question]]
+track = "evm"
+gate = "B"
+prompt = "How does EVM memory expansion cost grow with the number of 32 byte words touched?"
+options = ["Linearly plus a quadratic term", "Constant per word", "Exponentially", "It is free, only storage costs gas"]
+answer = 1
+explain = "The cost is 3 per word plus words squared over 512."
+
+[[question]]
+track = "evm"
+gate = "A"
+prompt = "What does the EVM Object Format remove to make static analysis and compilation easier?"
+options = ["Dynamic jumps to computed destinations, replaced by relative jumps and functions", "Persistent storage", "Calldata", "Events"]
+answer = 1
+explain = "Without dynamic jumps the control flow graph is known at deploy time."
+
+[[question]]
+track = "evm"
+gate = "A"
+prompt = "Why is optimistic parallel execution of a block still deterministic?"
+options = ["Transactions are sorted by gas price first", "Each transaction gets its own copy of state forever", "It uses floating point with fixed rounding", "Conflicting transactions are re-executed so the result equals executing the block in order"]
+answer = 4
+explain = "Block-STM style engines validate reads and re-execute until they match the sequential order."
+
+[[question]]
+track = "solidity"
+gate = "E"
+prompt = "What happens in Solidity 0.8 when this runs?"
+code = '''
+uint8 x = 255;
+x = x + 1;
+'''
+options = ["x becomes 0", "x becomes 256", "The call reverts with a panic", "It does not compile"]
+answer = 3
+explain = "Arithmetic is checked by default since 0.8; use unchecked to wrap on purpose."
+
+[[question]]
+track = "solidity"
+gate = "E"
+prompt = "Which visibility cannot be called from inside the same contract without `this.`?"
+options = ["public", "external", "internal", "private"]
+answer = 2
+explain = "External functions are only callable through a message call."
+
+[[question]]
+track = "solidity"
+gate = "D"
+prompt = "What must hold for transferFrom(owner, to, amount) called by a spender to succeed in a standard ERC-20?"
+options = ["The spender must be the owner", "The owner's allowance to the spender covers the amount, and the owner's balance does too", "The call must send ether", "The receiver must have approved the spender"]
+answer = 2
+explain = "transferFrom spends an allowance that the owner granted with approve."
+
+[[question]]
+track = "solidity"
+gate = "D"
+prompt = "How does checks effects interactions order a withdraw function?"
+options = ["Validate, update balances, then send the ether", "Send the ether, then update balances", "Update balances, send, then validate", "Validate, send, then update balances"]
+answer = 1
+explain = "State is final before any external call, so a reentrant call sees the updated balance."
+
+[[question]]
+track = "solidity"
+gate = "C"
+prompt = "Why does an upgradeable contract behind a proxy use an initializer instead of a constructor?"
+options = ["Constructors cost too much gas", "Proxies cannot have constructors", "Initializers run faster", "The constructor runs in the implementation's own context, so it never writes the proxy's storage"]
+answer = 4
+explain = "The proxy delegatecalls the implementation, so setup must be a function called through the proxy."
+
+[[question]]
+track = "solidity"
+gate = "C"
+prompt = "In ERC-4626, which way should previewDeposit round the number of shares?"
+options = ["Up, in favor of the depositor", "To the nearest share", "Down, in favor of the vault", "It does not matter"]
+answer = 3
+explain = "The standard rounds against the user to protect existing shareholders."
+
+[[question]]
+track = "solidity"
+gate = "B"
+prompt = "How does an EIP-2535 diamond route a call?"
+options = ["It calls every facet in turn", "It deploys the facet with CREATE on demand", "It looks up the selector in a mapping to a facet address and delegatecalls that facet", "It routes through the loupe functions"]
+answer = 3
+explain = "The loupe is for inspection; routing is a selector to facet lookup in the fallback."
+
+[[question]]
+track = "solidity"
+gate = "B"
+prompt = "What is true about these two expressions?"
+code = '''
+abi.encodePacked("ab", "c")
+abi.encodePacked("a", "bc")
+'''
+options = ["They produce different bytes", "They produce identical bytes, so their hashes collide", "The first reverts", "Padding makes them differ"]
+answer = 2
+explain = "Packed encoding concatenates dynamic types without lengths."
+
+[[question]]
+track = "solidity"
+gate = "A"
+prompt = "In ERC-4337, who pays for a user operation sponsored by a paymaster?"
+options = ["The paymaster, from its deposit at the EntryPoint", "The bundler, without refund", "The user's externally owned account", "The block builder"]
+answer = 1
+explain = "The bundler fronts the gas and the EntryPoint reimburses it from the paymaster's deposit."
+
+[[question]]
+track = "solidity"
+gate = "A"
+prompt = "What is the main danger when a library writes memory in inline assembly?"
+options = ["Higher gas use", "It cannot be audited", "Assembly cannot read calldata", "Breaking Solidity's memory assumptions, such as writing past the free memory pointer without updating it"]
+answer = 4
+explain = "Code marked memory safe must respect the free memory pointer and scratch space rules."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which Foundry cheatcode makes the next call come from an address you choose?"
+options = ["vm.deal", "vm.warp", "vm.roll", "vm.prank"]
+answer = 4
+explain = "deal sets balances, warp sets the timestamp, roll sets the block number."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which Foundry tool runs a local Ethereum node with prefunded accounts?"
+options = ["cast", "forge", "anvil", "chisel"]
+answer = 3
+explain = "forge builds and tests, cast talks to nodes, chisel is a REPL."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "What does `bound(x, 1, 100)` do in a Foundry fuzz test?"
+options = ["Rejects runs where x is outside the range", "Maps the fuzzed x into the range 1 to 100 without discarding the run", "Sets the number of fuzz runs to 100", "Asserts that x lies in the range"]
+answer = 2
+explain = "Unlike vm.assume, bound keeps every run useful."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Why is a deployer private key in a .env file riskier than an encrypted keystore?"
+options = ["Any leaked file or process that reads the environment gets the key in plaintext", "It makes deployments slower", "Forge cannot read environment variables", "It changes the deployed addresses"]
+answer = 1
+explain = "A keystore needs a password to decrypt, and nothing secret sits in plaintext on disk."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "In handler based invariant testing, what is a ghost variable?"
+options = ["State tracked in the handler, such as total deposits, to compare against the contract", "An unused storage slot", "A variable the optimizer removed", "A cheatcode that hides state"]
+answer = 1
+explain = "Ghost variables give invariants an independent record of what should be true."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Why pin fork tests to a block number?"
+options = ["Deployment becomes faster", "It avoids paying gas", "Fork tests cannot run without it", "Results become reproducible and RPC responses can be cached"]
+answer = 4
+explain = "The latest block changes constantly, so unpinned fork tests drift."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What does mutation testing measure?"
+options = ["The gas cost of each mutation", "Changes in storage layout", "Whether your tests fail when small changes are injected into the code", "Line coverage"]
+answer = 3
+explain = "Surviving mutants show behavior no test pins down."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "How do symbolic tests in Halmos differ from fuzz tests?"
+options = ["They run against mainnet", "They reason about all inputs within the bounds instead of sampling random ones", "They are written in Python", "They skip assertions"]
+answer = 2
+explain = "A passing symbolic test is a proof for the bounded input space."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What does a full (perfect) match on Sourcify mean?"
+options = ["Only the ABI matches", "The bytecode and the metadata hash match, so the sources are byte for byte the ones compiled, comments included", "The runtime bytecode matches except for the metadata", "The source compiles without errors"]
+answer = 2
+explain = "A partial match ignores the metadata hash; a full match proves the exact files."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "What still limits a formal verification result that holds for all inputs?"
+options = ["The specification may be wrong or incomplete, and the assumptions about the environment may not hold", "The fuzzing seed", "Gas limits on the prover", "Nothing, it is a complete guarantee"]
+answer = 1
+explain = "A proof is only as good as the property and the model it was proved against."
+
+[[question]]
+track = "security"
+gate = "E"
+prompt = "Why is `require(tx.origin == owner)` unsafe for authorization?"
+options = ["tx.origin is always the zero address", "It costs too much gas", "It is deprecated and always reverts", "A malicious contract the owner calls can pass the check on the owner's behalf"]
+answer = 4
+explain = "tx.origin is the transaction signer, not the immediate caller; use msg.sender."
+
+[[question]]
+track = "security"
+gate = "E"
+prompt = "A dapp asks you to sign approve(spender, type(uint256).max) on a token. What does that grant?"
+options = ["Nothing until you sign again", "A single transfer of one token", "The spender can move all of that token you hold, now and later, until you revoke it", "Access to your ether balance"]
+answer = 3
+explain = "Unlimited approvals are a standing risk if the spender is malicious or compromised."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "What is the bug in this function?"
+code = '''
+function withdraw() external {
+    uint256 a = bal[msg.sender];
+    (bool ok, ) = msg.sender.call{value: a}("");
+    require(ok);
+    bal[msg.sender] = 0;
+}
+'''
+options = ["It is missing the payable keyword", "call is deprecated and always fails", "The balance is cleared after the external call, so the receiver can re-enter and withdraw again", "a can overflow"]
+answer = 3
+explain = "Classic reentrancy: apply checks effects interactions or a guard."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "A contract accepts signed withdrawal messages that contain no nonce and no chain id. What attack does this allow?"
+options = ["Malleating the recipient address", "Replaying the same signature again, or on another chain", "Front running the contract deployment", "Overflowing the amount"]
+answer = 2
+explain = "Nonces stop replays on one chain; the chain id and contract address in the domain stop cross deployment replays."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "In the ERC-4626 inflation attack, what does the attacker's donation achieve?"
+options = ["It inflates the share price so the next depositor's shares round down to zero", "It drains the vault through reentrancy", "It mints free shares to the attacker", "It blocks all withdrawals"]
+answer = 1
+explain = "Virtual shares or a dead first deposit make the attack unprofitable."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "What does read only reentrancy exploit?"
+options = ["Writing storage inside a view function", "Re-entering a pure function", "A bug in STATICCALL", "A view function returning inconsistent state during a callback, read by another protocol"]
+answer = 4
+explain = "The victim is the protocol that trusts the view mid callback, not the one being re-entered."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "What prevents a governance attack with flash borrowed voting power?"
+options = ["A higher quorum alone", "Pausing the token", "A longer voting period alone", "Counting votes from snapshots taken before the proposal was created"]
+answer = 4
+explain = "A flash loan cannot hold tokens across the snapshot block."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "A bridge mints tokens for any message from the source chain without checking which contract sent it. What is the impact?"
+options = ["Nothing, the relayer is trusted", "Only a denial of service", "Anyone can send a message from their own contract on the source chain and mint unbacked tokens", "Only fees are lost"]
+answer = 3
+explain = "Message verification must check both the source chain and the authorized sender."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "What does responsible disclosure of a bug in a live protocol mean?"
+options = ["Posting a proof of concept publicly so users are warned", "Reporting privately through the project's security channel or bounty, and not exploiting or publishing before a fix", "Exploiting it and returning the funds", "Submitting it to an unrelated audit contest"]
+answer = 2
+explain = "Private reporting protects users while the fix is prepared."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "On what two axes do audit severity matrices usually rate a finding?"
+options = ["Impact and likelihood", "Lines of code and complexity", "Gas cost and storage use", "Number of contracts and functions"]
+answer = 1
+explain = "Severity combines how bad it is with how likely it is to happen."
+
+[[question]]
+track = "dapp"
+gate = "E"
+prompt = "Which EIP-1193 method does a page call to ask an injected wallet for accounts?"
+options = ["eth_requestAccounts", "eth_getAccounts", "wallet_connect", "eth_sign"]
+answer = 1
+explain = "eth_requestAccounts prompts the user; eth_accounts only returns already authorized ones."
+
+[[question]]
+track = "dapp"
+gate = "E"
+prompt = "What does personal_sign prepend to the message before hashing?"
+options = ["The chain id", "The account nonce", "Nothing at all", "\"\\x19Ethereum Signed Message:\\n\" followed by the message length"]
+answer = 4
+explain = "The prefix makes a signed message impossible to confuse with a signed transaction."
+
+[[question]]
+track = "dapp"
+gate = "D"
+prompt = "What is the purpose of the domain separator in an EIP-712 signature?"
+options = ["It compresses the data", "It encrypts the message", "It binds the signature to one contract, chain id and version so it cannot be replayed elsewhere", "It makes signing faster"]
+answer = 3
+explain = "The domain is hashed into every typed data digest."
+
+[[question]]
+track = "dapp"
+gate = "D"
+prompt = "Why do dapps paginate eth_getLogs over block ranges?"
+options = ["Logs are encrypted per block", "Providers cap the block range or number of results per call", "Results come back unordered otherwise", "Each call costs gas"]
+answer = 2
+explain = "Large ranges time out or are rejected, so indexers walk the chain in chunks."
+
+[[question]]
+track = "dapp"
+gate = "C"
+prompt = "What does an ERC-4337 bundler do?"
+options = ["Signs user operations on the user's behalf", "Collects user operations and submits them in one transaction to the EntryPoint", "Pays gas from its own funds with no refund", "Deploys tokens for users"]
+answer = 2
+explain = "The bundler is reimbursed by the account or a paymaster through the EntryPoint."
+
+[[question]]
+track = "dapp"
+gate = "C"
+prompt = "What triggers a subgraph mapping handler?"
+options = ["Events (and optionally calls or blocks) of the indexed contracts", "HTTP requests from users", "A cron schedule", "Wallet signatures"]
+answer = 1
+explain = "Handlers react to chain data in block order."
+
+[[question]]
+track = "dapp"
+gate = "B"
+prompt = "What problem does EIP-6963 solve?"
+options = ["Gas price estimation", "Chain switching", "Typed data signing", "Several injected wallets fighting over window.ethereum, by letting each announce itself"]
+answer = 4
+explain = "Each wallet announces a provider with its own info through events."
+
+[[question]]
+track = "dapp"
+gate = "B"
+prompt = "Why should a wallet simulate a transaction before asking the user to sign it?"
+options = ["To make it mine faster", "To lower the fee", "To show the real balance changes and catch reverts or drainers before signing", "The protocol requires it"]
+answer = 3
+explain = "Simulation turns opaque calldata into effects a user can judge."
+
+[[question]]
+track = "dapp"
+gate = "A"
+prompt = "What do ERC-5564 stealth addresses let a sender do?"
+options = ["Hide the amount transferred", "Send without paying gas", "Pay a fresh address that only the recipient can find and spend from, using the recipient's published meta address", "Send without a signature"]
+answer = 3
+explain = "The recipient scans announcements to find payments to addresses derived for them."
+
+[[question]]
+track = "dapp"
+gate = "A"
+prompt = "Why does a chain data warehouse store call traces besides logs?"
+options = ["Logs already contain the traces", "Traces capture internal calls and ether transfers that emit no events", "Traces are smaller", "Traces are signed by validators"]
+answer = 2
+explain = "Internal value transfers never appear in logs."
+
+[[question]]
+track = "defi"
+gate = "E"
+prompt = "A constant product pool holds 100 ETH and 200000 USDC. Ignoring fees, what is the spot price of ETH?"
+options = ["2000 USDC", "200 USDC", "20000 USDC", "0.0005 USDC"]
+answer = 1
+explain = "Spot price is the ratio of reserves, 200000 over 100."
+
+[[question]]
+track = "defi"
+gate = "E"
+prompt = "About what APY does a 10 percent APR give with daily compounding?"
+options = ["10 percent", "11 percent", "12.6 percent", "10.52 percent"]
+answer = 4
+explain = "(1 + 0.1 / 365)^365 minus 1 is about 0.1052."
+
+[[question]]
+track = "defi"
+gate = "D"
+prompt = "A fee free constant product pool holds x = 100 and y = 100. You swap in 100 x. How much y comes out?"
+options = ["100", "33.3", "25", "50"]
+answer = 4
+explain = "k is 10000; with x at 200, y must be 50, so 50 comes out."
+
+[[question]]
+track = "defi"
+gate = "D"
+prompt = "In a lending protocol, what does a health factor below 1 mean?"
+options = ["Borrowing becomes free", "The collateral gains value", "The position can be liquidated", "The price oracle is stale"]
+answer = 3
+explain = "Below 1 the debt exceeds the allowed fraction of collateral value."
+
+[[question]]
+track = "defi"
+gate = "C"
+prompt = "Why is one AMM pool's spot price a dangerous oracle?"
+options = ["It updates too slowly", "It can be moved inside one transaction with a flash loan", "It includes fees", "It is not readable on chain"]
+answer = 2
+explain = "Manipulate the pool, read the price, profit, and restore it, all atomically."
+
+[[question]]
+track = "defi"
+gate = "C"
+prompt = "When must an ERC-3156 flash loan be repaid?"
+options = ["Within the same transaction, with its fee, or the whole transaction reverts", "Within the same block", "Within an epoch, against collateral", "Whenever governance approves"]
+answer = 1
+explain = "Atomic repayment is what lets flash loans skip collateral."
+
+[[question]]
+track = "defi"
+gate = "B"
+prompt = "When does a concentrated liquidity position earn swap fees?"
+options = ["Only while the current price is inside the position's tick range", "Always", "Only while the price is outside its range", "Only at the range boundaries"]
+answer = 1
+explain = "Out of range liquidity is entirely one asset and is not used by swaps."
+
+[[question]]
+track = "defi"
+gate = "B"
+prompt = "What does loss versus rebalancing (LVR) measure?"
+options = ["Impermanent loss at withdrawal", "Gas paid by LPs", "User slippage", "What LPs lose to arbitrageurs trading against stale pool prices, compared with a rebalancing portfolio"]
+answer = 4
+explain = "LVR isolates the adverse selection cost of quoting stale prices."
+
+[[question]]
+track = "defi"
+gate = "A"
+prompt = "What does the insurance fund of a perpetuals exchange cover?"
+options = ["Trading fees", "Funding payments", "Losses from liquidated positions that go bankrupt before they can be closed", "Gas costs"]
+answer = 3
+explain = "When it runs dry, exchanges fall back to auto deleveraging."
+
+[[question]]
+track = "defi"
+gate = "A"
+prompt = "Why do oracle networks slash stake?"
+options = ["To pay node fees", "To make reporting a false price cost more than it could earn", "To increase price precision", "To speed up updates"]
+answer = 2
+explain = "Economic security requires the cost of corruption to exceed the profit."
+
+[[question]]
+track = "scaling"
+gate = "E"
+prompt = "Where does an optimistic rollup publish its transaction data?"
+options = ["Only on the sequencer's server", "On L1, as calldata or blobs, so anyone can rebuild the state", "On IPFS", "Nowhere, only state roots are published"]
+answer = 2
+explain = "Data on L1 is what lets anyone challenge or exit."
+
+[[question]]
+track = "scaling"
+gate = "E"
+prompt = "How can a payment channel carry many payments with only two on chain transactions?"
+options = ["The parties exchange signed balance updates off chain and settle only the final state", "Channels skip signatures", "L1 payments are free inside a channel", "Miners batch the payments"]
+answer = 1
+explain = "Only opening and closing touch the chain."
+
+[[question]]
+track = "scaling"
+gate = "D"
+prompt = "Why do withdrawals from an optimistic rollup to L1 take about a week?"
+options = ["L1 blocks are slow", "Blobs take a week to propagate", "Bridges batch weekly", "A challenge window must pass in which anyone can submit a fraud proof"]
+answer = 4
+explain = "Optimistic state is only final once nobody proved it wrong in time."
+
+[[question]]
+track = "scaling"
+gate = "D"
+prompt = "Why are EIP-4844 blobs cheaper than calldata for rollups?"
+options = ["They are compressed by validators", "They are free", "They have their own fee market, are not readable by the EVM and are pruned after a few weeks", "They skip consensus"]
+answer = 3
+explain = "Nodes do not store blobs forever, so the space is priced separately."
+
+[[question]]
+track = "scaling"
+gate = "C"
+prompt = "What do interactive fraud proofs use bisection for?"
+options = ["To split fees between parties", "To shard the data", "To narrow a disputed execution down to a single step that L1 can execute cheaply", "To batch many proofs into one"]
+answer = 3
+explain = "Only the first disagreeing step is executed on chain."
+
+[[question]]
+track = "scaling"
+gate = "C"
+prompt = "Data is erasure coded so that any half recovers it. A light client takes 20 random samples. If the block is unrecoverable, the chance all samples succeed is below what?"
+options = ["One in 20", "One in a million", "One in 1000", "One in 2"]
+answer = 2
+explain = "Each sample succeeds with probability under one half, so 20 succeed with probability under 2^-20."
+
+[[question]]
+track = "scaling"
+gate = "B"
+prompt = "What does forced inclusion give rollup users?"
+options = ["A way to submit transactions through L1 that the sequencer must include within a deadline", "Free transactions", "Instant exits", "The right to choose the sequencer"]
+answer = 1
+explain = "It is the main defense against a censoring sequencer."
+
+[[question]]
+track = "scaling"
+gate = "B"
+prompt = "How does a light client bridge differ from a multisig bridge?"
+options = ["It is always faster", "It charges no fees", "It stores messages on IPFS", "It verifies the source chain's consensus, headers and proofs, on chain instead of trusting signers"]
+answer = 4
+explain = "Trust moves from a committee to the source chain's own consensus."
+
+[[question]]
+track = "scaling"
+gate = "A"
+prompt = "How does a validium differ from a rollup?"
+options = ["It has no validity proofs", "It uses fraud proofs instead", "It runs on L1 itself", "Its data is kept off chain, so users depend on a data availability committee to exit"]
+answer = 4
+explain = "Validity proofs guarantee correctness, but without data users cannot prove their balances."
+
+[[question]]
+track = "scaling"
+gate = "A"
+prompt = "Who sequences a based rollup?"
+options = ["A single centralized sequencer", "A DAO vote per block", "L1 block proposers", "The bridge contract"]
+answer = 3
+explain = "Based rollups inherit L1's liveness and censorship resistance."
+
+[[question]]
+track = "zk"
+gate = "D"
+prompt = "In a Groth16 trusted setup, what is the toxic waste?"
+options = ["The proving key", "Secret randomness that, if anyone keeps it, lets them forge proofs", "The witness", "The verifier contract"]
+answer = 2
+explain = "A multi party ceremony is safe if at least one contributor destroys their share."
+
+[[question]]
+track = "zk"
+gate = "D"
+prompt = "What does `c <== a * b;` do in Circom?"
+options = ["Assigns c and adds the constraint that c equals a times b", "Only assigns c", "Only adds a constraint", "Compares c with a times b"]
+answer = 1
+explain = "`<--` only assigns and `===` only constrains; `<==` does both."
+
+[[question]]
+track = "zk"
+gate = "C"
+prompt = "What is wrong with `c <-- a * b;` when no `c === a * b;` follows?"
+options = ["c is unconstrained, so a prover can set it to anything and still make a valid proof", "It does not compile", "It is only slower", "Nothing, Circom adds the constraint"]
+answer = 1
+explain = "Assignments without constraints are the classic underconstrained circuit bug."
+
+[[question]]
+track = "zk"
+gate = "C"
+prompt = "What does the nullifier prevent in a Semaphore style vote?"
+options = ["Proofs replayed only on another chain", "Front running of the tally", "Forged group membership", "The same member voting twice, without revealing who they are"]
+answer = 4
+explain = "The nullifier is deterministic per member and topic but unlinkable to the identity."
+
+[[question]]
+track = "zk"
+gate = "B"
+prompt = "What kind of setup does PLONK with KZG commitments need?"
+options = ["A new ceremony for every circuit", "No setup at all", "A universal and updatable setup reusable by all circuits up to a size", "A transparent setup with hashes only"]
+answer = 3
+explain = "Groth16 needs a circuit specific setup; PLONK does not."
+
+[[question]]
+track = "zk"
+gate = "B"
+prompt = "What is FRI used for in STARKs?"
+options = ["Signing blocks", "Proving that a committed function is close to a low degree polynomial", "Hashing Merkle leaves", "Encrypting the witness"]
+answer = 2
+explain = "FRI is the low degree test behind STARK soundness."
+
+[[question]]
+track = "zk"
+gate = "A"
+prompt = "What do folding schemes such as Nova help with?"
+options = ["Removing the trusted setup", "Incremental computation, by folding many steps into one instance before a single final proof", "Quantum resistance", "Data availability"]
+answer = 2
+explain = "Folding avoids recursive verification inside every step."
+
+[[question]]
+track = "zk"
+gate = "A"
+prompt = "Why do zkVM provers use lookup arguments?"
+options = ["To prove operations such as range checks and bitwise logic cheaply against tables instead of many constraints", "To look up storage slots", "To find addresses on chain", "To verify signatures on chain"]
+answer = 1
+explain = "Lookups replace bit decomposition with a table membership check."
+
+[[question]]
+track = "altvm"
+gate = "E"
+prompt = "On Solana, which account field says which program may modify the account's data?"
+options = ["lamports", "executable", "rent_epoch", "owner"]
+answer = 4
+explain = "Only the owning program can change data or debit lamports."
+
+[[question]]
+track = "altvm"
+gate = "E"
+prompt = "Which language are Aptos and Sui contracts written in?"
+options = ["Solidity", "Cairo", "Move", "Vyper"]
+answer = 3
+explain = "Both chains use dialects of Move."
+
+[[question]]
+track = "altvm"
+gate = "D"
+prompt = "What is a Solana program derived address?"
+options = ["An account with a private key held by the program author", "A token mint", "An address derived from seeds and a program id that has no private key, so only the program can sign for it", "A validator identity"]
+answer = 3
+explain = "PDAs are pushed off the curve with a bump so no key can exist."
+
+[[question]]
+track = "altvm"
+gate = "D"
+prompt = "What are the three main entry points of a CosmWasm contract?"
+options = ["init, run and view", "instantiate, execute and query", "constructor, fallback and receive", "deploy, call and read"]
+answer = 2
+explain = "instantiate creates, execute mutates, query reads."
+
+[[question]]
+track = "altvm"
+gate = "C"
+prompt = "A token sent from chain A to chain B over IBC appears on B as what?"
+options = ["A voucher whose denom is derived from the channel path, shown as an ibc/ hash", "The same native denom as on A", "Nothing until it is relayed back", "A wrapped ERC-20"]
+answer = 1
+explain = "The denom trace records the path the token took."
+
+[[question]]
+track = "altvm"
+gate = "C"
+prompt = "What must every Solana transaction declare up front?"
+options = ["Only a gas limit", "Only the recipient", "Nothing", "Every account it will read or write, so the runtime can run non conflicting transactions in parallel"]
+answer = 4
+explain = "Declared account locks are what make Sealevel's scheduling possible."
+
+[[question]]
+track = "altvm"
+gate = "B"
+prompt = "Why can a Substrate chain upgrade its runtime without a hard fork?"
+options = ["Nodes restart automatically", "Hard forks are voted by validators", "The runtime runs in an EVM", "The runtime is stored on chain as Wasm and nodes execute whichever version is current"]
+answer = 4
+explain = "A governance call replaces the on chain code."
+
+[[question]]
+track = "altvm"
+gate = "B"
+prompt = "What do Move resource types guarantee?"
+options = ["They cost no gas", "Their fields are always public", "Values cannot be copied or implicitly dropped, only moved", "They can be duplicated freely"]
+answer = 3
+explain = "Abilities such as copy and drop must be granted explicitly."
+
+[[question]]
+track = "altvm"
+gate = "A"
+prompt = "What do CometBFT vote extensions let validators do?"
+options = ["Extend the voting period", "Attach application data to their precommit votes, which the next proposer can use, such as oracle prices", "Vote twice in one round", "Skip a height"]
+answer = 2
+explain = "Extensions bring validator supplied data into the next block."
+
+[[question]]
+track = "altvm"
+gate = "A"
+prompt = "Why must a Wasm contract engine forbid or tightly control floating point?"
+options = ["Some float behaviors such as NaN payloads can differ across hardware and break consensus", "Floats are slow", "Wasm has no floats", "Floats cost extra gas"]
+answer = 1
+explain = "Every validator must compute bit identical results."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "Why does the same file always get the same IPFS CID when added with the same settings?"
+options = ["The CID is derived from a hash of the content", "A central registry assigns the CID", "The CID contains the file name", "The CID contains a timestamp"]
+answer = 1
+explain = "Content addressing: same bytes and same chunking give the same hash."
+
+[[question]]
+track = "web"
+gate = "E"
+prompt = "How does an ENS name resolve to an address?"
+options = ["Through DNS TXT records only", "Through a JSON file on IPFS", "Through the name's owner signing a message", "The registry points the name to a resolver contract that returns its records"]
+answer = 4
+explain = "The registry stores owner and resolver; resolvers store the records."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "What is IPNS for?"
+options = ["Storing data permanently", "Paying storage providers", "A mutable name, signed by a key, that points to changing CIDs", "Encrypting files"]
+answer = 3
+explain = "CIDs are immutable, so IPNS adds an updatable pointer."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "How is a verifiable credential's authenticity checked?"
+options = ["By asking the holder", "By verifying the issuer's signature against keys in the issuer's DID document", "By looking it up on chain only", "By a hash in its URL"]
+answer = 2
+explain = "The issuer's DID resolves to the verification keys."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "How does CCIP-Read (ERC-3668) work?"
+options = ["An oracle pushes data into the contract", "The contract reverts with OffchainLookup naming a URL, and the client fetches it and calls back so the contract can verify the response", "The contract makes an HTTP request", "It uses DNS"]
+answer = 2
+explain = "The revert carries everything the client needs to fetch and return the data."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "How is the distance between two node ids defined in Kademlia?"
+options = ["The XOR of the ids, read as an integer", "Euclidean distance", "Network hop count", "Round trip latency"]
+answer = 1
+explain = "XOR is symmetric and lets each lookup halve the distance."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "Why must a Sign In With Ethereum server check the nonce?"
+options = ["To save gas", "To resolve the ENS name", "It is optional, the signature suffices", "Otherwise a captured signed message could be replayed to log in again"]
+answer = 4
+explain = "Server issued single use nonces bind the signature to one login."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "What happens once an ENS name wrapper fuse is burned?"
+options = ["It resets every month", "It can be unburned for a fee", "It cannot be unburned before the name expires, permanently limiting what the parent can do", "It is only cosmetic"]
+answer = 3
+explain = "Fuses give subname holders guarantees against the parent owner."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "What does a trustless IPFS gateway let clients do?"
+options = ["Skip hashing", "Upload without authentication", "Verify the returned blocks against the requested CID instead of trusting the gateway", "Receive encrypted data"]
+answer = 3
+explain = "Responses come as raw blocks or CARs the client can check."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "Why does a status list give revocation privacy?"
+options = ["It is stored on chain", "Verifiers fetch one compressed bitstring covering many credentials, so the issuer does not learn which one is checked", "It needs no network access", "It uses zero knowledge proofs"]
+answer = 2
+explain = "Herd privacy: many credentials share one list."
