@@ -1,0 +1,163 @@
+#!/bin/sh
+# q: manage the playground, the archive of cleared quests, the lab VMs and test kernels.
+#
+#   ./q new <rank> <id> [sh|c|module|bpf|none]   start a quest in playground/ (default sh; the old playground is stashed)
+#   ./q play [args...]         run the playground: make if there is a Makefile, then run.sh if present
+#   ./q save [-f]              archive the playground to quests/<rank>/<id>/ and empty it
+#   ./q load <rank>/<id>       copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q test                   shellcheck every script and run the toolkit tests (bats) if the tools exist
+#   ./q project <id>           create projects/<id> for a dungeon, raid or boss
+#   ./q vm <command> [name]    lab VMs, see lab/lab.sh (up, ssh, down, rm, list)
+#   ./q kernel [build|boot]    build or boot the kernel tree in $KSRC (default ~/src/linux) for quick tests
+#   ./q list                   list archived quests
+#   ./q stash                  list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` writes the
+# quest brief to playground/NOTES.md:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+cd "$(dirname "$SELF")"
+
+PLAY=playground
+TEMPLATE=templates
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-linux}
+KSRC=${KSRC:-$HOME/src/linux}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() { head -n 1 "$1/.quest" 2>/dev/null || true; }
+
+stash() {      # keep a copy of the playground unless it is empty or identical to its archive
+    [ -n "$(ls -A "$PLAY" 2>/dev/null)" ] || return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && diff -r "$PLAY" "$ARCHIVE/$q" >/dev/null 2>&1; then return 0; fi
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -)"
+    mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    echo "q: stashed the previous playground in $dest"
+}
+
+empty() { mkdir -p "$PLAY"; find "$PLAY" -mindepth 1 -delete; }
+
+runner() {     # build and run whatever a quest folder holds
+    dir=$1; shift; ran=0
+    if [ -f "$dir/Makefile" ]; then make -C "$dir" KSRC="$KSRC"; ran=1; fi
+    if [ -f "$dir/run.sh" ]; then (cd "$dir" && sh ./run.sh "$@"); ran=1; fi
+    [ $ran -eq 1 ] || die "nothing to run in $dir: add a Makefile or run.sh"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -ge 2 ] || die "usage: ./q new <rank> <quest-id> [sh|c|module|bpf|none]   (for example: ./q new e lab-vm-install)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2; kind=${3:-sh}
+    [ -d "$ARCHIVE/$rank/$id" ] && die "$ARCHIVE/$rank/$id already exists. Use ./q load $rank/$id"
+    case "$kind" in sh|c|module|bpf|none) ;; *) die "unknown kind $kind: use sh, c, module, bpf or none" ;; esac
+    stash
+    empty
+    echo "$rank/$id" > "$PLAY/.quest"
+    [ "$kind" = none ] || cp -R "$TEMPLATE/$kind/." "$PLAY/"
+    if [ "$kind" = module ]; then
+        mod=$(echo "$id" | tr - _)
+        sed "s/QUEST/$mod/g" "$TEMPLATE/module/Kbuild" > "$PLAY/Kbuild"
+        mv "$PLAY/module.c" "$PLAY/$mod.c"
+    fi
+    {
+        echo "# Quest $rank/$id"
+        echo
+        echo "Started $(date +%Y-%m-%d)."
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo
+            echo '```'
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null || true
+            echo '```'
+        fi
+        echo
+        sed '1,/^---$/d' "$TEMPLATE/NOTES.md"
+    } > "$PLAY/NOTES.md"
+    echo "q: playground ready for $rank/$id"
+    ;;
+play)
+    [ -n "$(ls -A "$PLAY" 2>/dev/null)" ] || die "the playground is empty. Start a quest with ./q new"
+    runner "$PLAY" "$@"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] || die "the playground has no .quest file. Start quests with ./q new"
+    [ -f "$PLAY/Makefile" ] && make -C "$PLAY" KSRC="$KSRC" clean >/dev/null 2>&1 || true
+    dest="$ARCHIVE/$q"
+    if [ -d "$dest" ] && [ $force -eq 0 ] && ! diff -r "$PLAY" "$dest" >/dev/null 2>&1; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    rm -rf "$dest"; mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    empty
+    echo "q: saved $dest and emptied the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="$ARCHIVE/$1"
+    [ -d "$src" ] || die "no such quest: $src"
+    stash
+    empty
+    cp -R "$src/." "$PLAY/"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="$ARCHIVE/$1"; shift
+    [ -d "$src" ] || die "no such quest: $src"
+    runner "$src" "$@"
+    ;;
+test)
+    if command -v shellcheck >/dev/null; then
+        find toolkit lab "$ARCHIVE" "$PLAY" -name '*.sh' -type f 2>/dev/null | xargs -r shellcheck
+        shellcheck q
+    else
+        echo "q: shellcheck not installed, skipping lint"
+    fi
+    if command -v bats >/dev/null && ls toolkit/tests/*.bats >/dev/null 2>&1; then
+        bats toolkit/tests
+    fi
+    ;;
+project)
+    [ $# -eq 1 ] || die "usage: ./q project <quest-id>"
+    dir="projects/$1"
+    [ -e "$dir" ] && die "$dir already exists"
+    mkdir -p "$dir"
+    printf '# %s\n\nGoal:\n\nDesign:\n\nHow to run:\n\nWhat I learned:\n' "$1" > "$dir/README.md"
+    echo "q: created $dir"
+    ;;
+vm)
+    exec sh lab/lab.sh "$@"
+    ;;
+kernel)
+    [ -d "$KSRC" ] || die "no kernel tree at $KSRC: clone one or set KSRC"
+    case "${1:-boot}" in
+    build)
+        make -C "$KSRC" -j"$(nproc)" ;;
+    boot)
+        if command -v vng >/dev/null; then (cd "$KSRC" && vng); else
+            qemu-system-x86_64 -enable-kvm -m 2G -nographic \
+                -kernel "$KSRC/arch/x86/boot/bzImage" -append "console=ttyS0 panic=-1" -no-reboot
+        fi ;;
+    *) die "usage: ./q kernel [build|boot]" ;;
+    esac
+    ;;
+list)
+    find "$ARCHIVE" -name .quest | sed "s|^$ARCHIVE/||; s|/\.quest$||" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,18p' "$SELF" | sed 's/^# \{0,1\}//'
+    ;;
+esac

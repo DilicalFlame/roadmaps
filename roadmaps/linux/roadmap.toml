@@ -1,0 +1,232 @@
+id = "linux"
+title = "Linux: Administration, systemd and the Kernel"
+subtitle = "From the first login prompt to ring zero and upstream"
+language = "Linux"
+quest_count = 500        # design target for the 500 rule in stats, never a cap on hunter logs
+
+# PDF colors drawn from the penguin mascot: its black body, slightly cooled to
+# a slate so it reads as text, on a page tinted with the yellow of its beak.
+[colors]
+paper = "FCF7E6"
+accent = "26313B"
+
+[rank.E]
+theme = "The Login Prompt"
+summary = "First contact with a Linux machine: a lab VM, the shell, the file tree, users, packages, processes, systemctl and journalctl, and a first look at the kernel from user space through /proc and /sys."
+unlocks = "You can install a distribution in a VM, move around and edit files from a terminal, manage packages and services, and say what the kernel is doing with the tools that report on it."
+
+[rank.D]
+theme = "Root Access"
+summary = "The fundamentals used correctly: permissions and sudo, partitions and fstab, unit files, the boot chain, ip and ss, SSH keys, firewalls, logs, cron and timers, a first kernel build and a first module."
+unlocks = "You can administer a single server on your own: create users, attach disks, write services, open and close ports, read logs, schedule jobs and build and boot your own kernel."
+
+[rank.C]
+theme = "Init and Order"
+summary = "Real structure and tooling: LVM and RAID, the whole systemd toolbox, networkd and resolved, DNS and web services, SELinux and AppArmor, Ansible, containers by hand, and kernel tours of locking, the scheduler, memory, the VFS and drivers."
+unlocks = "You run a small fleet with configuration management, sandboxed services and real monitoring, and you can read any kernel subsystem with a cross referencer and explain what a given call path does."
+
+[rank.B]
+theme = "Into Kernel Space"
+summary = "Internals and projects of days: your own filesystem, block driver, network driver, scheduler class with sched_ext, eBPF tools, an initramfs and a container runtime from scratch, plus clusters, PXE farms and full hardening."
+unlocks = "You can debug a production box from the syscall down to the driver, extend the kernel in each of its major subsystems, and automate an entire environment from bare metal."
+
+[rank.A]
+theme = "Production Uptime"
+summary = "Professional depth: high availability clusters, kernel crash analysis, performance work across the stack, KVM internals, custom LSMs, NUMA and memory tuning, distribution engineering and fleet wide incident response."
+unlocks = "Teams can hand you their worst outages, their slowest services and their kernel regressions, and trust your changes in production."
+
+[rank.S]
+theme = "Ring Zero"
+summary = "Multi part campaigns that build what others build on: a distribution from source, a hypervisor on KVM, a filesystem with journaling, a userspace TCP stack fed by XDP, a scheduler, an init system and a fleet platform."
+unlocks = "You can design and build the platforms, kernels and distributions that other administrators and developers run on."
+
+[rank.N]
+theme = "Upstream"
+summary = "The frontier: patches merged into the kernel and systemd, maintainership, conference talks, research on schedulers, memory and storage, documentation and teaching the next hunters."
+unlocks = "Your work ships inside the Linux everyone runs, and the community seeks out your reviews, designs and teaching."
+
+# Administration tracks
+
+[[track]]
+id = "shell"
+name = "Command Line and Text Tools"
+stat = "CLI"
+summary = "The shell as an admin's workbench: coreutils, pipes, find, grep, sed, awk, editors, terminal multiplexers and robust admin scripts."
+precheck = "Do you write shell pipelines with grep, sed, awk and find for daily work without looking things up?"
+
+[[track]]
+id = "users"
+name = "Users, Permissions and PAM"
+stat = "ACC"
+summary = "Accounts, groups, sudo, file modes, ACLs, capabilities, PAM stacks, NSS and central identity with LDAP, SSSD and Kerberos."
+precheck = "Have you configured sudo rules, ACLs and PAM modules on a Linux server?"
+
+[[track]]
+id = "proc"
+name = "Processes, Signals and Resources"
+stat = "PRC"
+summary = "Processes from the admin's chair: ps and /proc, signals, priorities, limits, open files, zombies, job control and resource accounting."
+precheck = "Can you find and explain what any running process is doing with ps, /proc, lsof and strace?"
+
+[[track]]
+id = "pkg"
+name = "Packages and Distributions"
+stat = "PKG"
+summary = "apt, dnf, pacman and friends, package building, private repositories, distribution families, release cycles and image builders."
+precheck = "Have you built a .deb or .rpm package and hosted it in your own repository?"
+
+[[track]]
+id = "storage"
+name = "Disks, Filesystems and Storage"
+stat = "STO"
+summary = "Partitions, mounts, LVM, software RAID, ext4, XFS, Btrfs and ZFS administration, encryption, quotas, network storage and SAN basics."
+precheck = "Have you set up LVM on RAID with an encrypted filesystem and grown it while mounted?"
+
+[[track]]
+id = "boot"
+name = "Boot, Firmware and Init"
+stat = "BOT"
+summary = "From power on to login: UEFI, GRUB and systemd-boot, the kernel command line, initramfs generators, Secure Boot, unified kernel images and recovery."
+precheck = "Have you rescued a machine that would not boot by fixing its bootloader or initramfs?"
+
+[[track]]
+id = "systemd"
+name = "systemd Core: Units, Services and Journal"
+stat = "SYS"
+summary = "Units, dependencies and targets, services, sockets, timers, paths, the journal, logind, resource control and sandboxing directives."
+precheck = "Do you write your own systemd service, socket and timer units with sandboxing options?"
+
+[[track]]
+id = "sdtools"
+name = "The systemd Toolbox"
+stat = "SDX"
+summary = "Everything else systemd ships: udev, networkd, resolved, timesyncd, homed, nspawn, machined, repart, sysext, portabled, credentials, oomd, cryptenroll and the analysis tools."
+precheck = "Have you used systemd-networkd, systemd-nspawn and udev rules on a real system?"
+
+[[track]]
+id = "net"
+name = "Network Administration"
+stat = "NET"
+summary = "ip and ss, addressing and routing, bridges, bonds and VLANs, NetworkManager, nftables, policy routing, WireGuard, traffic control and troubleshooting."
+precheck = "Have you configured routing, VLANs and an nftables firewall on a Linux router?"
+
+[[track]]
+id = "svc"
+name = "Network Services"
+stat = "SRV"
+summary = "The services a Linux box provides: SSH, DNS, DHCP, time, web and proxy servers, NFS and Samba, mail, LDAP and certificates."
+precheck = "Have you run your own DNS, DHCP and web server with TLS on Linux?"
+
+[[track]]
+id = "sec"
+name = "Security and Hardening"
+stat = "SEC"
+summary = "Hardening a host: SSH and service lockdown, SELinux, AppArmor, auditd, integrity checking, secrets, compliance baselines and attacking your own lab boxes."
+precheck = "Have you written SELinux or AppArmor policy and hardened a server against a benchmark?"
+
+[[track]]
+id = "obs"
+name = "Monitoring, Logging and Performance"
+stat = "OBS"
+summary = "Seeing a system: top to sar, logs to central collectors, metrics and alerts, the USE method, perf and flame graphs, and tuning with evidence."
+precheck = "Have you found the root cause of a slow server with perf, sar or flame graphs?"
+
+[[track]]
+id = "auto"
+name = "Automation and Fleet Management"
+stat = "AUT"
+summary = "Turning admin work into code: robust scripts, Ansible, cloud-init, image pipelines, infrastructure as code, GitOps and fleet updates."
+precheck = "Do you manage servers with Ansible or another configuration management tool?"
+
+[[track]]
+id = "virt"
+name = "Containers and Virtualization"
+stat = "VRT"
+summary = "Running workloads in isolation: Podman, LXC, namespaces and cgroups from the command line, QEMU, KVM and libvirt, images and orchestration."
+precheck = "Have you run KVM virtual machines with libvirt and rootless containers with Podman?"
+
+[[track]]
+id = "ops"
+name = "Backup, Recovery and Reliability"
+stat = "REL"
+summary = "Keeping systems alive: backups and restores, disaster recovery, high availability clusters, troubleshooting method, incidents and postmortems."
+precheck = "Have you restored a production server from backup or run a Pacemaker or keepalived cluster?"
+
+# Kernel tracks
+
+[[track]]
+id = "kbuild"
+name = "Kernel Source, Build and Workflow"
+stat = "KBD"
+summary = "The kernel tree top to toe: its layout, Kconfig and Kbuild, configuring and booting kernels, modules, git and the patch workflow, KUnit, kselftest and the community process."
+precheck = "Have you configured, built and booted your own kernel and sent a patch with git send-email?"
+
+[[track]]
+id = "arch"
+name = "CPU Architectures and Kernel Entry"
+stat = "ARC"
+summary = "What arch/ holds: x86-64, arm64 and RISC-V boot code, exception and syscall entry, page tables, device tree and ACPI, cross compiling and emulation."
+precheck = "Can you trace a system call from the user instruction through the arch entry code into the kernel?"
+
+[[track]]
+id = "core"
+name = "Kernel Core: Concurrency, Interrupts and Time"
+stat = "COR"
+summary = "kernel/ and lib/: atomics, barriers, spinlocks, mutexes, RCU, interrupts, softirqs, workqueues, kthreads, timers, clocks and the core data structures."
+precheck = "Can you explain when to use RCU instead of a spinlock and what runs in softirq context?"
+
+[[track]]
+id = "sched"
+name = "Tasks and Scheduling"
+stat = "SCH"
+summary = "task_struct, fork, exec and exit, signals inside the kernel, the EEVDF fair scheduler, real time and deadline classes, load balancing and sched_ext."
+precheck = "Have you read the scheduler source and explained how the next task is picked?"
+
+[[track]]
+id = "mm"
+name = "Memory Management"
+stat = "MEM"
+summary = "mm/ from the buddy allocator to folios: slab, vmalloc, page tables, faults, mmap, the page cache, reclaim, swap, huge pages, NUMA and memory cgroups."
+precheck = "Can you explain a page fault path and how the kernel reclaims memory under pressure?"
+
+[[track]]
+id = "vfs"
+name = "VFS and Filesystem Internals"
+stat = "VFS"
+summary = "fs/: inodes, dentries, files and superblocks, path walking, mounts, the page cache side of I/O, and the internals of ext4, XFS, Btrfs, overlayfs, FUSE and pseudo filesystems."
+precheck = "Have you written a kernel filesystem or read the ext4 or Btrfs source?"
+
+[[track]]
+id = "block"
+name = "Block Layer and Storage Stack"
+stat = "BLK"
+summary = "block/ and drivers below it: bios and requests, blk-mq, I/O schedulers, device mapper, md, NVMe and SCSI, and io_uring."
+precheck = "Can you explain how a bio becomes a request and reaches an NVMe queue?"
+
+[[track]]
+id = "knet"
+name = "Kernel Networking Stack"
+stat = "KNT"
+summary = "net/: sk_buff, net devices, NAPI, the IP and TCP stacks, sockets, netfilter, routing, traffic control internals, XDP and AF_XDP."
+precheck = "Can you follow a packet from the NIC driver through the stack to a socket?"
+
+[[track]]
+id = "drivers"
+name = "Device Drivers and the Device Model"
+stat = "DRV"
+summary = "drivers/: the device model and sysfs, character and platform drivers, PCI, USB, I2C, SPI and GPIO, DMA, interrupts, power management and the device tree."
+precheck = "Have you written and loaded a kernel driver for real or emulated hardware?"
+
+[[track]]
+id = "trace"
+name = "Tracing, Debugging and eBPF"
+stat = "TRC"
+summary = "Observing and debugging the kernel: strace, ftrace, tracepoints, kprobes, perf internals, eBPF and bpftrace, kdump and crash, sanitizers, lockdep and fuzzing."
+precheck = "Have you written eBPF programs and analyzed a kernel crash dump?"
+
+[[track]]
+id = "kiso"
+name = "Isolation, Security and Virtualization Internals"
+stat = "ISO"
+summary = "The kernel side of isolation: namespaces, cgroup v2, capabilities, seccomp, the LSM framework, keys and the crypto API, and KVM."
+precheck = "Can you explain how namespaces, cgroups and seccomp are implemented inside the kernel?"

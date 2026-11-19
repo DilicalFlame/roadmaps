@@ -1,0 +1,13 @@
+#cloud-config
+# Template for lab VMs. lab.sh replaces @USER@, @KEY@ and @HOST@.
+hostname: @HOST@
+users:
+  - name: @USER@
+    groups: [sudo, wheel]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - @KEY@
+ssh_pwauth: false
+package_update: true
+packages: [vim, tmux, curl, git, strace, tcpdump]

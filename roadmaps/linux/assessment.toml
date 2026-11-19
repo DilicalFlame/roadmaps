@@ -1,0 +1,2087 @@
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "Which command shows the absolute path of your current directory?"
+options = ["cd", "pwd", "ls -d", "path"]
+answer = 2
+explain = "pwd prints the working directory."
+
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "What does `cmd > out.txt 2>&1` do?"
+options = ["Sends stdout to out.txt and stderr to the terminal", "Sends both stdout and stderr to out.txt", "Sends stderr to out.txt and stdout to the terminal", "Appends both streams to out.txt"]
+answer = 2
+explain = "stdout goes to the file first, then stderr is duplicated onto stdout."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+x=a-b
+echo "${x%-*}"
+'''
+options = ["a b", "a-b", "b", "a"]
+answer = 4
+explain = "${x%-*} removes the shortest suffix matching -*, leaving \"a\"."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "Which awk program prints the second field of every line?"
+options = ["awk '{print $2}'", "awk '{print 2}'", "awk -F2 '{print}'", "awk 'print $2'"]
+answer = 1
+explain = "Fields are $1, $2 and so on, inside an action in braces."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "With `set -e` active, which failing command does NOT stop the script?"
+options = ["false on its own line", "false inside an if condition", "a failing command as the last in a script", "a failing cd on its own line"]
+answer = 2
+explain = "Commands tested by if, while, && or || are exempt from errexit."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "What does `diff <(sort a) <(sort b)` use to pass the sorted output to diff?"
+options = ["Temporary files that sort writes in /tmp", "Process substitution, which gives diff paths like /dev/fd/63", "Here documents", "A pipe into diff's stdin for both"]
+answer = 2
+explain = "Process substitution exposes each pipe as a /dev/fd path."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "A terminal program wants to read single keypresses without waiting for Enter. What must it change?"
+options = ["The TERM variable", "The termios settings to turn off canonical mode (ICANON)", "The stdin buffer size with setvbuf", "The locale"]
+answer = 2
+explain = "Canonical mode buffers input until newline; clearing ICANON delivers bytes immediately."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "In a job control shell, which call puts a new pipeline's process group in the foreground of the terminal?"
+options = ["setsid", "tcsetpgrp", "setpgid", "ioctl TIOCSCTTY"]
+answer = 2
+explain = "tcsetpgrp sets the terminal's foreground process group."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "For a shell, what is the POSIX order of these expansions?"
+options = ["Pathname, parameter, field splitting, tilde", "Tilde, parameter and command substitution, field splitting, pathname", "Field splitting, tilde, parameter, pathname", "Parameter, pathname, tilde, field splitting"]
+answer = 2
+explain = "Tilde and parameter expansion come first, then field splitting, then globbing, then quote removal."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "A multi call binary like BusyBox decides which tool to run by:"
+options = ["An environment variable set by the kernel", "The value of argv[0]", "A config file in /etc", "The inode number of the symlink"]
+answer = 2
+explain = "Each applet is a link to the same binary, dispatched by its invoked name."
+
+[[question]]
+track = "users"
+gate = "E"
+prompt = "Which file stores password hashes on a modern Linux system?"
+options = ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/login.defs"]
+answer = 2
+explain = "Hashes moved to /etc/shadow, readable only by root."
+
+[[question]]
+track = "users"
+gate = "E"
+prompt = "What octal mode is rwxr-x---?"
+options = ["755", "750", "740", "570"]
+answer = 2
+explain = "rwx is 7, r-x is 5, --- is 0."
+
+[[question]]
+track = "users"
+gate = "D"
+prompt = "What does `usermod -G video alice` do if alice is already in groups audio and wheel?"
+options = ["Adds video to her groups", "Replaces her supplementary groups with only video", "Changes her primary group to video", "Fails because -a is missing"]
+answer = 2
+explain = "Without -a, -G replaces the supplementary group list."
+
+[[question]]
+track = "users"
+gate = "D"
+prompt = "Which command should you use to edit /etc/sudoers?"
+options = ["vi /etc/sudoers", "visudo", "sudoedit -l", "chmod 640 then edit"]
+answer = 2
+explain = "visudo locks the file and checks syntax before saving."
+
+[[question]]
+track = "users"
+gate = "C"
+prompt = "In a PAM stack, what does the control flag `requisite` do when the module fails?"
+options = ["Continues the stack and fails at the end", "Returns failure immediately", "Ignores the failure", "Succeeds if a later module succeeds"]
+answer = 2
+explain = "requisite fails immediately; required fails only after the rest of the stack runs."
+
+[[question]]
+track = "users"
+gate = "C"
+prompt = "Which file decides whether user lookups use files, sss or ldap?"
+options = ["/etc/pam.d/common-auth", "/etc/nsswitch.conf", "/etc/host.conf", "/etc/sssd/sssd.conf"]
+answer = 2
+explain = "NSS sources per database are listed in nsswitch.conf."
+
+[[question]]
+track = "users"
+gate = "B"
+prompt = "A PAM module's `pam_sm_authenticate` must return which value to accept the user?"
+options = ["0 from the C library", "PAM_SUCCESS", "PAM_IGNORE", "PAM_AUTHINFO_UNAVAIL"]
+answer = 2
+explain = "PAM_SUCCESS signals success; PAM_IGNORE removes the module from the decision."
+
+[[question]]
+track = "users"
+gate = "B"
+prompt = "In Kerberos, what is a keytab used for?"
+options = ["Storing user passwords in clear text", "Storing long term keys of principals so services can authenticate without a password prompt", "Caching tickets for a login session", "Listing realm trusts"]
+answer = 2
+explain = "Keytabs hold principal keys; ccaches hold tickets."
+
+[[question]]
+track = "users"
+gate = "A"
+prompt = "An SSH user certificate with principals \"alice\" is presented to a host. Which sshd setting makes the host trust it?"
+options = ["AuthorizedKeysFile", "TrustedUserCAKeys", "HostCertificate", "PubkeyAcceptedAlgorithms"]
+answer = 2
+explain = "TrustedUserCAKeys lists CAs whose user certificates are accepted."
+
+[[question]]
+track = "users"
+gate = "A"
+prompt = "What is the main weakness of long lived SSH keys in authorized_keys that certificates fix?"
+options = ["They use weaker algorithms", "They never expire and must be found and removed on every host to revoke", "They cannot be protected by passphrases", "They do not support ed25519"]
+answer = 2
+explain = "Certificates carry validity periods and are trusted through one CA."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "Which signal cannot be caught or ignored?"
+options = ["SIGTERM", "SIGKILL", "SIGINT", "SIGHUP"]
+answer = 2
+explain = "SIGKILL and SIGSTOP cannot be caught, blocked or ignored."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "What does a process's nice value of 19 mean?"
+options = ["Highest priority", "Lowest priority for CPU among normal tasks", "Real time priority", "It cannot be scheduled"]
+answer = 2
+explain = "Nice ranges from -20 (most favored) to 19 (least)."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "A process shows state Z in ps. What is it?"
+options = ["Sleeping", "A zombie that exited and waits for its parent to reap it", "Stopped by a signal", "In uninterruptible I/O"]
+answer = 2
+explain = "Z is a terminated process whose exit status has not been collected."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "Which command shows the files and sockets a process has open?"
+options = ["pstree", "lsof -p PID", "pmap PID", "ps -o files"]
+answer = 2
+explain = "lsof lists open file descriptors."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "What does the \"some\" line in /proc/pressure/memory measure?"
+options = ["Memory used by some processes", "Share of time at least one task was stalled waiting for memory", "Swap usage", "Number of OOM kills"]
+answer = 2
+explain = "PSI some is time when at least one task stalls; full is when all non idle tasks stall."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "A process stuck in state D cannot be killed with SIGKILL right away because:"
+options = ["It ignores signals", "It is in uninterruptible sleep inside the kernel, usually waiting for I/O", "It is a kernel thread", "It is a zombie"]
+answer = 2
+explain = "Uninterruptible sleep defers signal handling until the wait finishes."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "Which system call lets a tracer stop at each syscall of a child?"
+options = ["ptrace with PTRACE_SYSCALL", "waitid with WSTOPPED", "prctl with PR_SET_SECCOMP", "sigaction with SA_SIGINFO"]
+answer = 1
+explain = "PTRACE_SYSCALL resumes the tracee until the next syscall entry or exit."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "Why must PID 1 in a container reap children?"
+options = ["The kernel requires PID 1 to call fork", "Orphans are reparented to it, and unreaped exits become zombies", "Otherwise signals are lost", "To free cgroup memory"]
+answer = 2
+explain = "Orphans reparent to the namespace init, which must wait on them."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "Which DWARF section maps machine addresses to source lines?"
+options = [".debug_info", ".debug_line", ".eh_frame", ".symtab"]
+answer = 2
+explain = "The line number program lives in .debug_line."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "To unwind a stack in a binary built without frame pointers, a debugger uses:"
+options = ["The symbol table only", "Call frame information from .eh_frame or .debug_frame", "The PLT", "/proc/PID/maps only"]
+answer = 2
+explain = "CFI describes how to recover the caller's registers at each address."
+
+[[question]]
+track = "pkg"
+gate = "E"
+prompt = "Which command lists files installed by a Debian package?"
+options = ["apt show pkg", "dpkg -L pkg", "dpkg -S pkg", "apt-cache depends pkg"]
+answer = 2
+explain = "dpkg -L lists a package's files; -S searches for the owner of a file."
+
+[[question]]
+track = "pkg"
+gate = "E"
+prompt = "On Fedora, which command finds the package that owns /usr/bin/ls?"
+options = ["dnf info ls", "rpm -qf /usr/bin/ls", "rpm -ql ls", "dnf list ls"]
+answer = 2
+explain = "rpm -qf queries by file."
+
+[[question]]
+track = "pkg"
+gate = "D"
+prompt = "What does `apt-mark hold nginx` do?"
+options = ["Removes nginx", "Prevents nginx from being upgraded automatically", "Pins nginx to a repository", "Marks nginx as manually installed"]
+answer = 2
+explain = "Held packages are kept at their current version."
+
+[[question]]
+track = "pkg"
+gate = "D"
+prompt = "After an upgrade on Fedora you find nginx.conf.rpmnew. What happened?"
+options = ["The upgrade failed", "Your modified config was kept and the new default was saved beside it", "Your config was replaced and the old one saved", "The package is broken"]
+answer = 2
+explain = "rpm keeps edited config files marked noreplace and writes the new one as .rpmnew."
+
+[[question]]
+track = "pkg"
+gate = "C"
+prompt = "In an RPM spec file, which section lists files the package owns?"
+options = ["%install", "%files", "%prep", "%post"]
+answer = 2
+explain = "%files lists every path included in the package."
+
+[[question]]
+track = "pkg"
+gate = "C"
+prompt = "What does sbuild or mock give you when building packages?"
+options = ["Faster compiles", "A clean minimal build environment so undeclared dependencies are caught", "Automatic signing", "Cross compilation only"]
+answer = 2
+explain = "Clean chroots reveal missing build dependencies."
+
+[[question]]
+track = "pkg"
+gate = "B"
+prompt = "What is the purpose of `diffoscope` when making builds reproducible?"
+options = ["Applying patches", "Showing in depth differences between two build outputs", "Signing packages", "Detecting dependency cycles"]
+answer = 2
+explain = "diffoscope recursively compares archives and binaries to locate nondeterminism."
+
+[[question]]
+track = "pkg"
+gate = "B"
+prompt = "What does an OSTree or bootc based system do on update compared with a package manager?"
+options = ["Updates packages one by one in place", "Deploys a whole new filesystem tree and switches to it at boot, keeping the old one for rollback", "Rebuilds packages from source", "Updates only the kernel"]
+answer = 2
+explain = "Image based updates are atomic deployments with rollback."
+
+[[question]]
+track = "pkg"
+gate = "A"
+prompt = "In a supply chain, what does an SBOM describe?"
+options = ["The build machine's hardware", "The components and versions an artifact contains", "The signing key's fingerprint", "The test coverage"]
+answer = 2
+explain = "A software bill of materials lists the components inside an artifact."
+
+[[question]]
+track = "pkg"
+gate = "A"
+prompt = "Why does a distribution build farm rebuild reverse dependencies after a library update?"
+options = ["To refresh timestamps", "To catch ABI or API breakage and relink dependents against the new library", "To compress packages again", "To update signatures"]
+answer = 2
+explain = "Dependents may need rebuilds when a library's ABI changes."
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "Which command shows filesystem disk space usage in human readable sizes?"
+options = ["du -h", "df -h", "lsblk -f", "fdisk -l"]
+answer = 2
+explain = "df reports per filesystem usage; du sums file sizes."
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "Why are UUIDs preferred over /dev/sdb1 in /etc/fstab?"
+options = ["They mount faster", "Device names can change between boots, UUIDs identify the filesystem itself", "UUIDs enable encryption", "fstab cannot read device names"]
+answer = 2
+explain = "Kernel device names depend on detection order."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "Which command grows an ext4 filesystem after its logical volume was extended?"
+options = ["xfs_growfs", "resize2fs", "tune2fs -g", "e2fsck -r"]
+answer = 2
+explain = "resize2fs resizes ext2, ext3 and ext4, online when growing."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "In LVM, what sits between physical volumes and logical volumes?"
+options = ["Partitions", "A volume group", "A thin pool always", "A device mapper table only"]
+answer = 2
+explain = "PVs are pooled into a VG, from which LVs are allocated."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "A RAID 5 array of four 1 TB disks gives how much usable space?"
+options = ["4 TB", "3 TB", "2 TB", "1 TB"]
+answer = 2
+explain = "RAID 5 spends one disk's worth on parity."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "Which file shows the state and resync progress of Linux software RAID arrays?"
+options = ["/proc/partitions", "/proc/mdstat", "/sys/block/md0/stat only", "/etc/mdadm.conf"]
+answer = 2
+explain = "/proc/mdstat lists md arrays, members and sync progress."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "What does a ZFS scrub do?"
+options = ["Deletes old snapshots", "Reads all data and verifies checksums, repairing from redundancy when possible", "Defragments the pool", "Rebalances data across vdevs"]
+answer = 2
+explain = "Scrubs detect and fix silent corruption."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "What is the risk of writeback mode in an SSD cache like lvmcache or bcache?"
+options = ["Lower read speed", "If the cache device dies, recent writes not yet copied to the slow disk are lost", "It disables TRIM", "It doubles memory use"]
+answer = 2
+explain = "Writeback acknowledges writes once they are on the cache device."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "In Ceph, what does a CRUSH rule control?"
+options = ["Client authentication", "How data is placed across failure domains like hosts and racks", "Compression of objects", "The monitor quorum size"]
+answer = 2
+explain = "CRUSH maps placement groups to OSDs according to the hierarchy."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "A shared LVM volume group on a SAN accessed by several hosts needs which component to coordinate?"
+options = ["lvmetad", "lvmlockd with a lock manager", "multipathd", "udev rules"]
+answer = 2
+explain = "lvmlockd coordinates metadata changes between hosts."
+
+[[question]]
+track = "boot"
+gate = "E"
+prompt = "Which file shows the kernel command line of the current boot?"
+options = ["/etc/default/grub", "/proc/cmdline", "/boot/config", "/sys/kernel/cmdline"]
+answer = 2
+explain = "/proc/cmdline holds the parameters the kernel was booted with."
+
+[[question]]
+track = "boot"
+gate = "E"
+prompt = "On a UEFI system, where do bootloaders live?"
+options = ["In the MBR", "On the EFI System Partition, a FAT filesystem", "In /boot/grub only", "In NVRAM"]
+answer = 2
+explain = "UEFI loads EFI executables from the ESP; NVRAM only holds boot entries."
+
+[[question]]
+track = "boot"
+gate = "D"
+prompt = "What is the initramfs for?"
+options = ["Storing kernel modules permanently", "An early root filesystem that loads drivers and mounts the real root", "Recovery images only", "The bootloader's config"]
+answer = 2
+explain = "It contains what is needed to find and mount the real root."
+
+[[question]]
+track = "boot"
+gate = "D"
+prompt = "Adding `systemd.unit=rescue.target` to the kernel command line does what?"
+options = ["Boots into a single user rescue shell after basic system setup", "Reinstalls systemd", "Skips the initramfs", "Disables all units"]
+answer = 1
+explain = "It overrides the default target for that boot."
+
+[[question]]
+track = "boot"
+gate = "C"
+prompt = "With dracut, which kernel parameter drops you to a shell inside the initramfs before switching root?"
+options = ["rd.break", "init=/bin/sh", "single", "emergency"]
+answer = 1
+explain = "rd.break stops in the initramfs just before switch_root."
+
+[[question]]
+track = "boot"
+gate = "C"
+prompt = "In a Secure Boot chain on common distributions, what does shim do?"
+options = ["Replaces the firmware", "A Microsoft signed first stage that verifies GRUB or the kernel with distribution or MOK keys", "Encrypts the disk", "Measures PCRs only"]
+answer = 2
+explain = "shim bridges firmware trust to distribution keys."
+
+[[question]]
+track = "boot"
+gate = "B"
+prompt = "What is a unified kernel image?"
+options = ["A kernel with all modules built in", "One EFI binary holding the kernel, initramfs, command line and more, which can be signed as a unit", "A kernel for all architectures", "A compressed vmlinux"]
+answer = 2
+explain = "UKIs bundle boot components in a single signed PE file."
+
+[[question]]
+track = "boot"
+gate = "B"
+prompt = "A secret sealed to TPM PCR 7 will fail to unseal if:"
+options = ["The disk is moved", "The Secure Boot state or keys change", "The time changes", "The kernel command line changes"]
+answer = 2
+explain = "PCR 7 measures Secure Boot policy; the command line is measured elsewhere."
+
+[[question]]
+track = "boot"
+gate = "A"
+prompt = "What does remote attestation let a server verify?"
+options = ["The client's password", "A signed TPM quote of PCR values showing what the client booted", "The client's disk encryption key", "The client's IP address"]
+answer = 2
+explain = "Quotes are signed by a TPM key and checked against expected values."
+
+[[question]]
+track = "boot"
+gate = "A"
+prompt = "SBAT in the boot chain is used to:"
+options = ["Encrypt bootloaders", "Revoke vulnerable bootloader generations without adding every hash to dbx", "Speed up boot", "Store kernel parameters"]
+answer = 2
+explain = "SBAT generation numbers allow compact revocation."
+
+[[question]]
+track = "systemd"
+gate = "E"
+prompt = "Which command makes a service start automatically at boot?"
+options = ["systemctl start sshd", "systemctl enable sshd", "systemctl unmask sshd", "systemctl reload sshd"]
+answer = 2
+explain = "enable creates the install symlinks; start only starts it now."
+
+[[question]]
+track = "systemd"
+gate = "E"
+prompt = "Which command shows log messages from the sshd unit for the current boot?"
+options = ["journalctl -u sshd -b", "systemctl logs sshd", "dmesg -u sshd", "tail /var/log/sshd"]
+answer = 1
+explain = "-u filters by unit, -b by the current boot."
+
+[[question]]
+track = "systemd"
+gate = "D"
+prompt = "A unit has `Wants=b.service` but no `After=`. What happens on start?"
+options = ["b starts first", "Both are started, with no ordering between them", "b starts only if a succeeds", "a fails if b fails"]
+answer = 2
+explain = "Requirement and ordering are independent in systemd."
+
+[[question]]
+track = "systemd"
+gate = "D"
+prompt = "When does systemd consider a `Type=oneshot` service started?"
+options = ["When the process is forked", "When the main process exits successfully", "When it sends READY=1", "When its socket is bound"]
+answer = 2
+explain = "oneshot units are active after the process finishes."
+
+[[question]]
+track = "systemd"
+gate = "C"
+prompt = "What does `systemd-analyze security nginx.service` report?"
+options = ["CVEs in nginx", "An exposure score based on the sandboxing settings of the unit", "Open ports", "SELinux denials"]
+answer = 2
+explain = "It scores missing hardening directives."
+
+[[question]]
+track = "systemd"
+gate = "C"
+prompt = "Which directive limits a service's memory to a hard maximum through cgroups?"
+options = ["LimitAS=", "MemoryMax=", "MemoryLimit= in [Install]", "OOMScoreAdjust="]
+answer = 2
+explain = "MemoryMax sets memory.max on the unit's cgroup."
+
+[[question]]
+track = "systemd"
+gate = "B"
+prompt = "How does a socket activated service receive its listening sockets?"
+options = ["It opens them again from the unit file", "As inherited file descriptors starting at 3, announced by LISTEN_FDS and LISTEN_PID", "Through a D-Bus call", "Through /run/systemd/sockets"]
+answer = 2
+explain = "The sd_listen_fds protocol passes fds from 3 upward."
+
+[[question]]
+track = "systemd"
+gate = "B"
+prompt = "What does `Delegate=yes` on a service allow?"
+options = ["Running as root", "The service may manage its own cgroup subtree", "Delegating sudo rights", "Starting other units"]
+answer = 2
+explain = "systemd hands over the subtree and stops managing it."
+
+[[question]]
+track = "systemd"
+gate = "A"
+prompt = "In systemd, what is a transaction?"
+options = ["A journal write", "The set of jobs computed from a start or stop request and its dependencies, checked for conflicts before being queued", "A D-Bus message", "A cgroup migration"]
+answer = 2
+explain = "Jobs are merged into a consistent transaction first."
+
+[[question]]
+track = "systemd"
+gate = "A"
+prompt = "Which unit setting protects a critical service's memory from reclaim caused by others?"
+options = ["MemoryMax=", "MemoryLow= or MemoryMin=", "MemorySwapMax=", "ManagedOOMSwap="]
+answer = 2
+explain = "memory.low and memory.min protect a cgroup's memory."
+
+[[question]]
+track = "sdtools"
+gate = "E"
+prompt = "Which command shows which DNS servers systemd-resolved uses per interface?"
+options = ["cat /etc/hosts", "resolvectl status", "networkctl dns", "hostnamectl"]
+answer = 2
+explain = "resolvectl status lists per link DNS settings."
+
+[[question]]
+track = "sdtools"
+gate = "E"
+prompt = "Which tool watches kernel device events and the udev events that follow them?"
+options = ["udevadm monitor", "dmesg -w only", "lsusb -v", "systemctl list-devices"]
+answer = 1
+explain = "udevadm monitor prints kernel uevents and processed udev events."
+
+[[question]]
+track = "sdtools"
+gate = "D"
+prompt = "Where do local udev rules usually go?"
+options = ["/usr/lib/udev/rules.d", "/etc/udev/rules.d", "/run/udev/data", "/dev/rules"]
+answer = 2
+explain = "/etc overrides vendor rules in /usr/lib."
+
+[[question]]
+track = "sdtools"
+gate = "D"
+prompt = "Which command lists crashes captured by systemd-coredump?"
+options = ["journalctl --cores", "coredumpctl list", "systemctl list-cores", "gdb -l"]
+answer = 2
+explain = "coredumpctl manages captured core dumps."
+
+[[question]]
+track = "sdtools"
+gate = "C"
+prompt = "With systemd-networkd, which file type creates a virtual device such as a bridge or VLAN?"
+options = [".network", ".netdev", ".link", ".device"]
+answer = 2
+explain = ".netdev creates devices, .network configures them, .link sets low level properties."
+
+[[question]]
+track = "sdtools"
+gate = "C"
+prompt = "What does `systemd-cryptenroll --tpm2-device=auto` add to a LUKS volume?"
+options = ["A recovery passphrase", "A key slot unlocked by the TPM", "A FIDO2 token", "A new cipher"]
+answer = 2
+explain = "It enrolls a TPM2 bound key slot."
+
+[[question]]
+track = "sdtools"
+gate = "B"
+prompt = "A sysext image extends which part of the system?"
+options = ["/etc", "/usr and /opt hierarchies, merged with overlayfs", "/var", "/home"]
+answer = 2
+explain = "System extensions overlay /usr and /opt; confext covers /etc."
+
+[[question]]
+track = "sdtools"
+gate = "B"
+prompt = "What does dm-verity protect?"
+options = ["Confidentiality of data", "Integrity of a read only block device through a hash tree checked on read", "Writes to /var", "Swap"]
+answer = 2
+explain = "verity verifies each block against a Merkle tree root."
+
+[[question]]
+track = "sdtools"
+gate = "A"
+prompt = "How does systemd-sysupdate update an A/B image based system?"
+options = ["Patches files in place", "Downloads new partition or file images into the inactive slot and boots them, with boot counting for rollback", "Runs the package manager", "Replaces the bootloader only"]
+answer = 2
+explain = "It writes versions into inactive slots defined by transfer files."
+
+[[question]]
+track = "sdtools"
+gate = "A"
+prompt = "systemd-oomd decides what to kill based on:"
+options = ["oom_score of each process", "Memory pressure (PSI) and swap use of cgroups", "The newest process", "CPU usage"]
+answer = 2
+explain = "oomd acts on cgroups exceeding pressure or swap limits."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "Which command lists listening TCP and UDP sockets with their processes?"
+options = ["netstat -r", "ss -tulpn", "ip link", "ping -l"]
+answer = 2
+explain = "ss -tulpn shows listening sockets with owners."
+
+[[question]]
+track = "net"
+gate = "E"
+prompt = "`ip route get 1.1.1.1` tells you:"
+options = ["Whether 1.1.1.1 is up", "The route, gateway, interface and source address used to reach 1.1.1.1", "The DNS name of 1.1.1.1", "The latency to 1.1.1.1"]
+answer = 2
+explain = "It performs a routing lookup."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "How many usable host addresses are in a /26 IPv4 network?"
+options = ["64", "62", "30", "126"]
+answer = 2
+explain = "2^6 minus network and broadcast addresses."
+
+[[question]]
+track = "net"
+gate = "D"
+prompt = "In nftables, what does `ct state established,related accept` do?"
+options = ["Accepts new connections", "Accepts packets belonging to or related to connections already tracked", "Accepts only TCP", "Disables conntrack"]
+answer = 2
+explain = "It allows return traffic of tracked flows."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "What does `ip rule add from 10.0.2.0/24 table 100` do?"
+options = ["Adds a route", "Makes packets from that source look up routing table 100", "Blocks that subnet", "Creates a VLAN"]
+answer = 2
+explain = "Policy routing rules select which table to consult."
+
+[[question]]
+track = "net"
+gate = "C"
+prompt = "What does netem's `delay 100ms 20ms` add?"
+options = ["Fixed 120 ms delay", "100 ms delay with 20 ms jitter", "100 ms delay to 20 percent of packets", "20 ms delay every 100 ms"]
+answer = 2
+explain = "The second value is the jitter."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "In BGP, which attribute is compared first by most implementations when choosing a route (after weight)?"
+options = ["AS path length", "Local preference", "MED", "Router ID"]
+answer = 2
+explain = "Higher local preference wins before AS path length."
+
+[[question]]
+track = "net"
+gate = "B"
+prompt = "What does VXLAN encapsulate Ethernet frames in?"
+options = ["GRE", "UDP", "IP in IP", "TCP"]
+answer = 2
+explain = "VXLAN uses UDP, port 4789 by default."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "Which mechanism spreads received packets of one NIC queue across CPUs in software?"
+options = ["RSS", "RPS", "GSO", "TSO"]
+answer = 2
+explain = "RPS steers packets in software; RSS does it in hardware with multiple queues."
+
+[[question]]
+track = "net"
+gate = "A"
+prompt = "On a leaf spine fabric, what does BGP unnumbered let you avoid?"
+options = ["AS numbers", "Assigning IPv4 addresses to every point to point link", "Route reflectors always", "VLANs"]
+answer = 2
+explain = "Peering uses IPv6 link local addresses and RFC 5549."
+
+[[question]]
+track = "svc"
+gate = "E"
+prompt = "Which command installs your public key on a server for key based login?"
+options = ["ssh-keygen -R", "ssh-copy-id", "ssh-add", "scp -k"]
+answer = 2
+explain = "ssh-copy-id appends the key to authorized_keys."
+
+[[question]]
+track = "svc"
+gate = "E"
+prompt = "Which port does HTTPS use by default?"
+options = ["80", "443", "8443", "22"]
+answer = 2
+explain = "HTTPS defaults to TCP 443."
+
+[[question]]
+track = "svc"
+gate = "D"
+prompt = "Which command checks sshd configuration syntax before reloading?"
+options = ["sshd -t", "ssh -G", "systemctl check sshd", "sshd --lint"]
+answer = 1
+explain = "sshd -t tests the config and keys."
+
+[[question]]
+track = "svc"
+gate = "D"
+prompt = "`ssh -L 8080:localhost:80 vm` makes what reachable?"
+options = ["Port 80 of your machine from the VM", "The VM's localhost port 80 at port 8080 on your machine", "A SOCKS proxy on 8080", "Port 8080 on the VM"]
+answer = 2
+explain = "Local forwarding listens locally and connects from the remote side."
+
+[[question]]
+track = "svc"
+gate = "C"
+prompt = "Which DNS record type publishes the mail server for a domain?"
+options = ["A", "MX", "PTR", "SRV"]
+answer = 2
+explain = "MX records name mail exchangers with priorities."
+
+[[question]]
+track = "svc"
+gate = "C"
+prompt = "What does DKIM add to outgoing mail?"
+options = ["Encryption of the body", "A signature over headers and body verifiable with a key published in DNS", "A list of allowed senders", "A report address"]
+answer = 2
+explain = "SPF lists senders, DMARC sets policy, DKIM signs."
+
+[[question]]
+track = "svc"
+gate = "B"
+prompt = "What secures zone transfers between a primary and secondary DNS server?"
+options = ["DNSSEC", "TSIG shared keys", "DoH", "SPF"]
+answer = 2
+explain = "TSIG authenticates transfer messages."
+
+[[question]]
+track = "svc"
+gate = "B"
+prompt = "In PostgreSQL streaming replication, what does the replica receive?"
+options = ["SQL statements", "WAL records", "Table dumps", "Snapshots of files every minute"]
+answer = 2
+explain = "Physical replication streams the write ahead log."
+
+[[question]]
+track = "svc"
+gate = "A"
+prompt = "Why does an internal PKI keep its root CA offline?"
+options = ["To speed up issuance", "So the root key cannot be stolen from a networked host; online intermediates do daily signing", "Because roots cannot sign certificates", "To avoid revocation"]
+answer = 2
+explain = "Compromise of an intermediate is recoverable, of the root is not."
+
+[[question]]
+track = "svc"
+gate = "A"
+prompt = "What does DNSSEC key rollover of a KSK require beyond the zone itself?"
+options = ["Nothing", "Updating the DS record in the parent zone", "Changing the SOA serial only", "Restarting resolvers"]
+answer = 2
+explain = "The parent's DS must point to the new KSK."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Which permission bit lets passwd change /etc/shadow when run by a normal user?"
+options = ["Sticky bit", "SUID bit", "SGID bit on /etc", "The x bit on shadow"]
+answer = 2
+explain = "SUID runs it with the owner's (root) privileges."
+
+[[question]]
+track = "sec"
+gate = "E"
+prompt = "Which log usually records SSH login attempts?"
+options = ["/var/log/kern.log", "The journal for sshd or /var/log/auth.log or secure", "/var/log/dpkg.log", "/var/log/boot.log"]
+answer = 2
+explain = "Authentication logs record sshd attempts."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "`getenforce` returns Permissive. What does SELinux do?"
+options = ["Blocks and logs violations", "Logs violations but does not block them", "Nothing at all", "Blocks without logging"]
+answer = 2
+explain = "Permissive mode only logs denials."
+
+[[question]]
+track = "sec"
+gate = "D"
+prompt = "What does fail2ban do?"
+options = ["Encrypts SSH traffic", "Bans addresses with repeated failures by adding firewall rules", "Rotates logs", "Scans for malware"]
+answer = 2
+explain = "It parses logs and adds temporary bans."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "A web server cannot read files in /srv/site under SELinux. What is the right fix?"
+options = ["setenforce 0", "Give the files the right type with semanage fcontext and restorecon", "chmod 777", "Disable SELinux in the config"]
+answer = 2
+explain = "Label the content correctly instead of weakening policy."
+
+[[question]]
+track = "sec"
+gate = "C"
+prompt = "Which tool searches the audit log by event type and key?"
+options = ["aureport", "ausearch", "auditctl", "journalctl -a"]
+answer = 2
+explain = "ausearch queries; aureport summarises; auditctl manages rules."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "What does IMA appraisal do?"
+options = ["Logs file opens only", "Refuses access to files whose hash or signature does not match the stored value", "Encrypts files", "Checks package versions"]
+answer = 2
+explain = "Appraisal enforces integrity values in security.ima."
+
+[[question]]
+track = "sec"
+gate = "B"
+prompt = "A user in the docker group on a host can:"
+options = ["Only run containers", "Effectively become root by mounting the host filesystem into a container", "Only list images", "Nothing dangerous"]
+answer = 2
+explain = "Access to the root daemon socket is root equivalent."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "Kernel lockdown in integrity mode prevents:"
+options = ["All module loading", "Changing the running kernel's code from user space, such as unsigned modules, /dev/mem writes and kexec of unsigned images", "Reading /proc", "Network access"]
+answer = 2
+explain = "Lockdown blocks interfaces that modify kernel memory."
+
+[[question]]
+track = "sec"
+gate = "A"
+prompt = "In detection engineering, why test a detection by performing the technique in your lab?"
+options = ["To train attackers", "To prove the rule fires on real telemetry and to measure false positives", "To speed up logs", "It is not needed"]
+answer = 2
+explain = "Untested detections often never fire."
+
+[[question]]
+track = "obs"
+gate = "E"
+prompt = "In `uptime`, what are the three numbers at the end?"
+options = ["CPU usage percentages", "Load averages over 1, 5 and 15 minutes", "Memory, swap and disk", "Users logged in"]
+answer = 2
+explain = "Load averages count runnable and uninterruptible tasks."
+
+[[question]]
+track = "obs"
+gate = "E"
+prompt = "Which tool keeps log files from growing forever by rotating and compressing them?"
+options = ["rsyslog", "logrotate", "journalctl", "logger"]
+answer = 2
+explain = "logrotate rotates according to its configs."
+
+[[question]]
+track = "obs"
+gate = "D"
+prompt = "In `iostat -x`, which column shows the average time requests take including queueing?"
+options = ["%util", "await or r_await/w_await", "rkB/s", "avgqu-sz"]
+answer = 2
+explain = "await is the average request latency in milliseconds."
+
+[[question]]
+track = "obs"
+gate = "D"
+prompt = "Which tool reports historical CPU usage collected by sysstat?"
+options = ["top", "sar", "vmstat", "uptime"]
+answer = 2
+explain = "sar reads sysstat's daily files."
+
+[[question]]
+track = "obs"
+gate = "C"
+prompt = "In the USE method, saturation for CPUs is best seen as:"
+options = ["CPU utilization", "Run queue length or run queue latency", "Cache misses", "Interrupt count"]
+answer = 2
+explain = "Saturation is work waiting, the run queue for CPUs."
+
+[[question]]
+track = "obs"
+gate = "C"
+prompt = "What does an off CPU flame graph show?"
+options = ["Code running on CPU", "Where threads spend time blocked, with their stacks", "GPU usage", "Idle CPUs"]
+answer = 2
+explain = "Off CPU analysis records time spent sleeping or waiting."
+
+[[question]]
+track = "obs"
+gate = "B"
+prompt = "What does `perf c2c` help find?"
+options = ["Memory leaks", "Cache line contention such as false sharing", "Disk latency", "Lock order bugs"]
+answer = 2
+explain = "c2c reports cache line sharing between CPUs."
+
+[[question]]
+track = "obs"
+gate = "B"
+prompt = "Why are averages poor for latency monitoring?"
+options = ["They are hard to compute", "They hide the tail, where a small share of slow requests can dominate user experience", "They overstate latency", "Prometheus cannot store them"]
+answer = 2
+explain = "Percentiles or histograms show the tail."
+
+[[question]]
+track = "obs"
+gate = "A"
+prompt = "What does an SLO burn rate alert measure?"
+options = ["CPU temperature", "How fast the error budget is being consumed relative to the SLO window", "Disk fill speed", "Number of alerts"]
+answer = 2
+explain = "Burn rate compares error rate with the budgeted rate."
+
+[[question]]
+track = "obs"
+gate = "A"
+prompt = "Continuous profiling in production is practical mainly because:"
+options = ["It uses debuggers", "Low frequency sampling with BPF or perf has overhead around one percent or less", "It runs only at night", "It needs no symbols"]
+answer = 2
+explain = "Sampling keeps overhead small."
+
+[[question]]
+track = "auto"
+gate = "E"
+prompt = "In cron syntax, what does `30 2 * * 1` mean?"
+options = ["Every 30 minutes on day 2", "At 02:30 every Monday", "At 30 past every hour in February", "On the 2nd of every month at 01:30"]
+answer = 2
+explain = "Fields are minute, hour, day of month, month, day of week."
+
+[[question]]
+track = "auto"
+gate = "E"
+prompt = "What does `set -u` do in a bash script?"
+options = ["Runs as user", "Treats unset variables as an error", "Unsets all variables", "Enables Unicode"]
+answer = 2
+explain = "Expanding an unset variable aborts the script."
+
+[[question]]
+track = "auto"
+gate = "D"
+prompt = "What does it mean that an Ansible playbook is idempotent?"
+options = ["It runs on many hosts", "Running it again changes nothing if the system already matches", "It never fails", "It runs in parallel"]
+answer = 2
+explain = "A second run reports no changes."
+
+[[question]]
+track = "auto"
+gate = "D"
+prompt = "Where does cloud-init get its user-data on a local VM without a cloud?"
+options = ["From DNS", "From a NoCloud seed such as an ISO labeled cidata", "From /etc/fstab", "It cannot"]
+answer = 2
+explain = "The NoCloud datasource reads a seed image or directory."
+
+[[question]]
+track = "auto"
+gate = "C"
+prompt = "In Ansible, what runs only when a task that notifies it reports a change?"
+options = ["A role", "A handler", "A fact", "A loop"]
+answer = 2
+explain = "Handlers run at the end of a play when notified."
+
+[[question]]
+track = "auto"
+gate = "C"
+prompt = "What does `ansible-playbook --check --diff` do?"
+options = ["Runs and shows diffs", "Predicts changes without making them and shows file differences", "Lints the playbook", "Checks host reachability only"]
+answer = 2
+explain = "Check mode is a dry run."
+
+[[question]]
+track = "auto"
+gate = "B"
+prompt = "In Terraform, what is the state file for?"
+options = ["Storing secrets", "Mapping resources in code to real objects and their attributes", "Logging runs", "Caching providers"]
+answer = 2
+explain = "State records what Terraform manages."
+
+[[question]]
+track = "auto"
+gate = "B"
+prompt = "What is the main difference between push and pull configuration management?"
+options = ["Speed only", "Push runs from a controller to hosts; pull has agents on hosts fetch and apply their desired state", "Pull cannot use templates", "Push needs agents"]
+answer = 2
+explain = "Ansible pushes over SSH; Puppet agents pull."
+
+[[question]]
+track = "auto"
+gate = "A"
+prompt = "What is the point of a canary stage in a fleet rollout?"
+options = ["Faster deploys", "Exposing a change to a small group first and stopping if health checks fail", "Testing in staging", "Rolling back automatically always"]
+answer = 2
+explain = "Canaries limit the blast radius."
+
+[[question]]
+track = "auto"
+gate = "A"
+prompt = "What does policy as code do in an infrastructure pipeline?"
+options = ["Writes playbooks", "Evaluates proposed changes against machine checkable rules and blocks violations", "Encrypts state", "Generates documentation"]
+answer = 2
+explain = "Tools like OPA check plans against policy."
+
+[[question]]
+track = "virt"
+gate = "E"
+prompt = "What does `/dev/kvm` existing on a host indicate?"
+options = ["Docker is installed", "KVM hardware virtualization is available", "QEMU is running", "Nested virtualization is on"]
+answer = 2
+explain = "The KVM module exposes /dev/kvm."
+
+[[question]]
+track = "virt"
+gate = "E"
+prompt = "A container started from an image writes a file, then is removed. A new container from the same image:"
+options = ["Contains the file", "Does not contain the file", "Fails to start", "Contains it only with Podman"]
+answer = 2
+explain = "Writes go to the container's own layer."
+
+[[question]]
+track = "virt"
+gate = "D"
+prompt = "In rootless Podman, what maps container root to an unprivileged range on the host?"
+options = ["cgroups", "A user namespace with ranges from /etc/subuid and /etc/subgid", "SELinux", "seccomp"]
+answer = 2
+explain = "User namespaces remap IDs."
+
+[[question]]
+track = "virt"
+gate = "D"
+prompt = "What is a qcow2 backing file?"
+options = ["A backup", "A base image that a qcow2 overlay reads unchanged blocks from", "A snapshot list", "A swap file"]
+answer = 2
+explain = "Overlays store only changed clusters."
+
+[[question]]
+track = "virt"
+gate = "C"
+prompt = "What is required for live migration without shared storage?"
+options = ["Nothing extra", "Copying the disk along with memory, for example with block migration", "Stopping the VM", "The same hostname"]
+answer = 2
+explain = "Storage must be mirrored to the target during migration."
+
+[[question]]
+track = "virt"
+gate = "C"
+prompt = "What does a virtio device give a VM compared with an emulated e1000?"
+options = ["Better compatibility with old guests", "A paravirtual interface with less emulation overhead and better performance", "Hardware passthrough", "Encryption"]
+answer = 2
+explain = "virtio is designed for virtualization."
+
+[[question]]
+track = "virt"
+gate = "B"
+prompt = "Which project provides the low level OCI runtime used by Podman by default on many distributions?"
+options = ["containerd", "crun or runc", "conmon", "buildah"]
+answer = 2
+explain = "crun or runc create the container from the bundle."
+
+[[question]]
+track = "virt"
+gate = "B"
+prompt = "What does VFIO need from the hardware to pass a device safely to a VM?"
+options = ["SR-IOV", "An IOMMU to confine the device's DMA", "A second NIC", "Nested paging off"]
+answer = 2
+explain = "The IOMMU isolates device DMA per group."
+
+[[question]]
+track = "virt"
+gate = "A"
+prompt = "gVisor provides isolation by:"
+options = ["Running each container in a full VM", "Intercepting syscalls in a user space kernel", "SELinux only", "cgroup limits"]
+answer = 2
+explain = "gVisor implements the Linux API in its Sentry."
+
+[[question]]
+track = "virt"
+gate = "A"
+prompt = "Why do VMs pinned to host CPUs benefit from matching NUMA placement of memory?"
+options = ["It saves disk", "Remote memory access is slower, so vCPUs and their memory on the same node reduce latency", "It enables migration", "It is required by KVM"]
+answer = 2
+explain = "NUMA locality affects memory latency."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "What is the main difference between a VM snapshot and a backup?"
+options = ["None", "A snapshot usually depends on the original disk and storage; a backup is an independent copy elsewhere", "Backups are faster", "Snapshots are encrypted"]
+answer = 2
+explain = "Losing the storage loses its snapshots."
+
+[[question]]
+track = "ops"
+gate = "E"
+prompt = "`rsync -a src/ dst/` versus `rsync -a src dst/`: what differs?"
+options = ["Nothing", "The first copies the contents of src into dst; the second creates dst/src", "The first deletes extra files", "The second follows symlinks"]
+answer = 2
+explain = "A trailing slash means the contents of the directory."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "What does the 3-2-1 backup rule say?"
+options = ["Three backups a day", "Three copies, on two kinds of media, one off site", "Three tools, two admins, one plan", "Keep backups for 3 months"]
+answer = 2
+explain = "It protects against device and site loss."
+
+[[question]]
+track = "ops"
+gate = "D"
+prompt = "Which tool reads a disk's SMART health data?"
+options = ["fsck", "smartctl", "hdparm -t", "lsblk"]
+answer = 2
+explain = "smartctl from smartmontools."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "What does RPO describe?"
+options = ["Time to restore", "The maximum acceptable amount of data loss measured in time", "Number of replicas", "Restore throughput"]
+answer = 2
+explain = "RTO is recovery time; RPO is data loss window."
+
+[[question]]
+track = "ops"
+gate = "C"
+prompt = "Why does a two node Pacemaker cluster need fencing?"
+options = ["To speed up failover", "So a node that may still be running is forcibly stopped before the other takes over shared resources", "To balance load", "To share configuration"]
+answer = 2
+explain = "Fencing prevents split brain corruption."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "Why use an append only key for backups to a remote repository?"
+options = ["Faster uploads", "A compromised client cannot delete or overwrite existing backups", "Better compression", "Smaller indexes"]
+answer = 2
+explain = "Append only mode protects history from ransomware."
+
+[[question]]
+track = "ops"
+gate = "B"
+prompt = "What is a serial system's availability if two components are each 99 percent available?"
+options = ["99 percent", "About 98 percent", "99.99 percent", "49.5 percent"]
+answer = 2
+explain = "0.99 times 0.99 is 0.9801."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "What is toil in SRE terms?"
+options = ["Any work", "Manual, repetitive, automatable operational work that scales with service size", "Incident response only", "Code reviews"]
+answer = 2
+explain = "Toil should be measured and reduced."
+
+[[question]]
+track = "ops"
+gate = "A"
+prompt = "In a blameless postmortem, the focus is on:"
+options = ["Who made the mistake", "How the system and process allowed the failure and what changes prevent recurrence", "Disciplinary action", "Hiding details"]
+answer = 2
+explain = "Blamelessness encourages honest timelines."
+
+[[question]]
+track = "kbuild"
+gate = "E"
+prompt = "Which command prints the release of the running kernel?"
+options = ["uname -r", "lsb_release -r", "cat /etc/os-release", "kernel --version"]
+answer = 1
+explain = "uname -r shows the kernel release string."
+
+[[question]]
+track = "kbuild"
+gate = "E"
+prompt = "Which tool loads a module together with its dependencies?"
+options = ["insmod", "modprobe", "lsmod", "depmod"]
+answer = 2
+explain = "modprobe resolves dependencies from modules.dep; insmod does not."
+
+[[question]]
+track = "kbuild"
+gate = "D"
+prompt = "Which make target updates an old .config to a new kernel version, taking defaults for new options without asking?"
+options = ["make defconfig", "make olddefconfig", "make mrproper", "make localmodconfig"]
+answer = 2
+explain = "olddefconfig keeps existing answers and defaults the rest."
+
+[[question]]
+track = "kbuild"
+gate = "D"
+prompt = "In an out of tree module's Kbuild file, what does `obj-m += hello.o` mean?"
+options = ["Link hello.o into vmlinux", "Build hello.ko as a loadable module", "Compile hello.c as a user program", "Mark hello as optional"]
+answer = 2
+explain = "obj-m builds modules; obj-y builds into the kernel."
+
+[[question]]
+track = "kbuild"
+gate = "C"
+prompt = "In Kconfig, how does `select FOO` differ from `depends on FOO`?"
+options = ["They are the same", "select forces FOO on when this option is on, ignoring FOO's own dependencies; depends on hides this option unless FOO is on", "select is for modules only", "depends on forces FOO on"]
+answer = 2
+explain = "select is a reverse dependency and can enable options with unmet dependencies."
+
+[[question]]
+track = "kbuild"
+gate = "C"
+prompt = "Which script tells you whom to send a patch for a given file?"
+options = ["checkpatch.pl", "get_maintainer.pl", "decode_stacktrace.sh", "merge_config.sh"]
+answer = 2
+explain = "get_maintainer.pl reads MAINTAINERS and git history."
+
+[[question]]
+track = "kbuild"
+gate = "B"
+prompt = "Where is the public archive of kernel mailing lists that b4 fetches series from?"
+options = ["git.kernel.org", "lore.kernel.org", "patchwork.ozlabs.org only", "bugzilla.kernel.org"]
+answer = 2
+explain = "b4 uses the lore archive by Message-ID."
+
+[[question]]
+track = "kbuild"
+gate = "B"
+prompt = "What does `git describe --contains <commit>` print for a kernel commit?"
+options = ["The author", "The first tag (release) that contains the commit", "The files changed", "The parent commit"]
+answer = 2
+explain = "It names the earliest tag reachable from the commit."
+
+[[question]]
+track = "kbuild"
+gate = "A"
+prompt = "What does a `Fixes:` tag in a kernel commit message reference?"
+options = ["A bug tracker URL", "The commit that introduced the bug, by abbreviated hash and subject", "The reviewer", "The stable branch"]
+answer = 2
+explain = "It helps stable maintainers and backporters find what to fix."
+
+[[question]]
+track = "kbuild"
+gate = "A"
+prompt = "How does a fix in mainline usually reach longterm kernels?"
+options = ["Maintainers resend it", "It is tagged Cc: stable or picked by the stable team, then backported to supported branches", "It is merged into all branches automatically", "Distributions only"]
+answer = 2
+explain = "The stable process applies fixes after they land upstream."
+
+[[question]]
+track = "arch"
+gate = "E"
+prompt = "Which command shows the CPU architecture name, such as x86_64 or aarch64?"
+options = ["uname -m", "uname -s", "arch -k", "cat /proc/version"]
+answer = 1
+explain = "uname -m prints the machine hardware name."
+
+[[question]]
+track = "arch"
+gate = "E"
+prompt = "Where are architecture specific parts of the kernel source?"
+options = ["drivers/", "arch/", "kernel/", "include/linux"]
+answer = 2
+explain = "Each port lives under arch/<name>."
+
+[[question]]
+track = "arch"
+gate = "D"
+prompt = "On x86-64 Linux, which register holds the system call number when executing `syscall`?"
+options = ["rdi", "rax", "rsp", "rcx"]
+answer = 2
+explain = "rax carries the number; arguments go in rdi, rsi, rdx, r10, r8, r9."
+
+[[question]]
+track = "arch"
+gate = "D"
+prompt = "On arm64 Linux, which instruction enters the kernel for a system call?"
+options = ["int 0x80", "svc #0", "ecall", "syscall"]
+answer = 2
+explain = "arm64 uses svc; RISC-V uses ecall."
+
+[[question]]
+track = "arch"
+gate = "C"
+prompt = "What is the vDSO?"
+options = ["A kernel module", "A small shared library mapped by the kernel into each process so some calls like clock_gettime avoid a syscall", "The virtual dynamic loader", "A debug file"]
+answer = 2
+explain = "It exports kernel provided code into user space."
+
+[[question]]
+track = "arch"
+gate = "C"
+prompt = "With 4 KB pages and four level paging on x86-64, how many virtual address bits are translated?"
+options = ["32", "48", "57", "64"]
+answer = 2
+explain = "Four levels of 9 bits plus 12 offset bits give 48; five levels give 57."
+
+[[question]]
+track = "arch"
+gate = "B"
+prompt = "On arm64, at which exception level does the kernel normally run?"
+options = ["EL0", "EL1, or EL2 with VHE", "EL3", "EL4"]
+answer = 2
+explain = "User space is EL0, the kernel EL1, hypervisors EL2, firmware EL3."
+
+[[question]]
+track = "arch"
+gate = "B"
+prompt = "What does KASLR randomize?"
+options = ["User stack addresses only", "The base address of the kernel image (and other regions) at boot", "The order of syscalls", "Module names"]
+answer = 2
+explain = "Kernel address space layout randomization moves the kernel base."
+
+[[question]]
+track = "arch"
+gate = "A"
+prompt = "Why is adding a new system call a long term commitment?"
+options = ["Syscalls are slow", "Its number and ABI must be supported forever because user space may depend on it", "It needs a new architecture", "It breaks KASLR"]
+answer = 2
+explain = "The kernel does not break the user space ABI."
+
+[[question]]
+track = "arch"
+gate = "A"
+prompt = "On arm64, what does a store with release semantics followed by a load with acquire semantics on the same variable in another thread guarantee?"
+options = ["Nothing", "Writes before the release are visible to the reader after its acquire sees the stored value", "Total order of all memory", "Cache flush"]
+answer = 2
+explain = "Release and acquire pair to order the surrounding accesses."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "Which file shows per CPU interrupt counts per IRQ line?"
+options = ["/proc/stat", "/proc/interrupts", "/sys/kernel/irq", "/proc/irq/default"]
+answer = 2
+explain = "/proc/interrupts lists counts for each CPU."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "In `ps`, kernel threads like kworker appear:"
+options = ["With full paths", "With names in square brackets", "Hidden", "As PID 1 children only"]
+answer = 2
+explain = "Threads without a command line are shown in brackets."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "Which helper safely deletes entries while iterating a kernel list?"
+options = ["list_for_each_entry", "list_for_each_entry_safe", "list_del_rcu only", "hlist_for_each"]
+answer = 2
+explain = "The _safe variant keeps a pointer to the next entry."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does `jiffies` count?"
+options = ["CPU cycles", "Timer ticks since boot, HZ per second", "Microseconds", "Interrupts of any kind"]
+answer = 2
+explain = "jiffies increments on each scheduler tick."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "Which of these may sleep?"
+options = ["Code holding a spinlock", "Code holding a mutex", "A hard IRQ handler", "A softirq"]
+answer = 2
+explain = "Mutex holders may sleep; atomic contexts may not."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "In RCU, when can a writer free an old object it unlinked?"
+options = ["Immediately", "After a grace period, when all readers that might hold it have finished", "After the next tick", "Never"]
+answer = 2
+explain = "synchronize_rcu or call_rcu waits for pre existing readers."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "On a PREEMPT_RT kernel, what does a normal spinlock_t become?"
+options = ["A raw spinlock", "A sleeping lock based on rt_mutex", "A seqlock", "Nothing changes"]
+answer = 2
+explain = "RT converts spinlock_t to sleeping locks; raw_spinlock_t stays spinning."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does ksoftirqd run?"
+options = ["Hard interrupt handlers", "Pending softirqs when they cannot be handled promptly on interrupt exit", "Workqueue items", "RCU callbacks only"]
+answer = 2
+explain = "Excess softirq work is deferred to per CPU ksoftirqd threads."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "What does lockdep detect without needing the deadlock to happen?"
+options = ["Memory leaks", "Lock ordering cycles and IRQ safety violations from observed lock class dependencies", "Use after free", "Data races"]
+answer = 2
+explain = "It validates the dependency graph of lock classes."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Why are per CPU counters faster than a shared atomic counter under contention?"
+options = ["They use larger integers", "Each CPU updates its own cache line, avoiding cache line bouncing", "They skip memory barriers on reads too", "They are in registers"]
+answer = 2
+explain = "Contention on one cache line serializes CPUs."
+
+[[question]]
+track = "sched"
+gate = "E"
+prompt = "Which command changes a running process to SCHED_FIFO priority 10?"
+options = ["nice -n 10 -p PID", "chrt -f -p 10 PID", "renice 10 PID", "taskset 10 PID"]
+answer = 2
+explain = "chrt sets real time policies."
+
+[[question]]
+track = "sched"
+gate = "E"
+prompt = "What does `taskset -c 2 cmd` do?"
+options = ["Runs cmd with two threads", "Restricts cmd to CPU 2", "Runs cmd twice", "Sets priority 2"]
+answer = 2
+explain = "It sets the CPU affinity mask."
+
+[[question]]
+track = "sched"
+gate = "D"
+prompt = "After fork, what does the child return from fork?"
+options = ["The parent's PID", "0", "Its own PID", "-1"]
+answer = 2
+explain = "The parent gets the child's PID; the child gets 0."
+
+[[question]]
+track = "sched"
+gate = "D"
+prompt = "In /proc, what is the TGID of a thread?"
+options = ["Its own thread ID", "The ID of its thread group, the PID seen by user space", "The group ID of its user", "The parent PID"]
+answer = 2
+explain = "All threads of a process share the TGID."
+
+[[question]]
+track = "sched"
+gate = "C"
+prompt = "Which function does the fair class implement to choose the next task?"
+options = ["select_task_rq_fair", "pick_next_task_fair", "enqueue_task_fair", "task_tick_fair"]
+answer = 2
+explain = "pick_next_task chooses; select_task_rq picks a CPU on wakeup."
+
+[[question]]
+track = "sched"
+gate = "C"
+prompt = "In EEVDF, which task among eligible ones runs next?"
+options = ["The one with lowest PID", "The one with the earliest virtual deadline", "The one with most runtime", "The newest one"]
+answer = 2
+explain = "EEVDF picks the earliest eligible virtual deadline."
+
+[[question]]
+track = "sched"
+gate = "B"
+prompt = "What is sched_ext?"
+options = ["A real time patch set", "A scheduling class whose policy is implemented by BPF programs loaded from user space", "A cgroup controller", "An extension to nice values"]
+answer = 2
+explain = "It lets BPF schedulers run and fall back safely to the fair class."
+
+[[question]]
+track = "sched"
+gate = "B"
+prompt = "What does `nohz_full` on a CPU try to achieve?"
+options = ["Disable the CPU", "Stop the periodic tick while a single task runs there, reducing interruptions", "Run the tick faster", "Turn off interrupts entirely"]
+answer = 2
+explain = "Adaptive tick removes most timer interrupts for isolated workloads."
+
+[[question]]
+track = "sched"
+gate = "A"
+prompt = "What does core scheduling protect against?"
+options = ["Priority inversion", "Tasks from different trust domains running on SMT siblings at the same time, limiting side channel leaks", "Starvation", "Migration costs"]
+answer = 2
+explain = "Only tasks with the same cookie share a core."
+
+[[question]]
+track = "sched"
+gate = "A"
+prompt = "What problem does priority inheritance solve?"
+options = ["Load balancing", "A high priority task waiting on a lock held by a low priority task that is preempted by a medium one", "CPU frequency scaling", "Cache misses"]
+answer = 2
+explain = "The lock holder temporarily inherits the waiter's priority."
+
+[[question]]
+track = "mm"
+gate = "E"
+prompt = "In `free`, which number best estimates memory available for new programs?"
+options = ["free", "available", "buff/cache", "shared"]
+answer = 2
+explain = "available includes reclaimable cache."
+
+[[question]]
+track = "mm"
+gate = "E"
+prompt = "What does RSS of a process mean?"
+options = ["Its virtual size", "The memory currently resident in RAM for it", "Its swap use", "Its heap only"]
+answer = 2
+explain = "Resident set size counts pages in physical memory."
+
+[[question]]
+track = "mm"
+gate = "D"
+prompt = "Which allocation uses demand paging, so RSS grows only when pages are touched?"
+options = ["A malloc of 1 GB followed by no writes", "A stack variable", "A static array already written", "mlockall with MCL_CURRENT"]
+answer = 1
+explain = "Untouched anonymous mappings have no physical pages yet."
+
+[[question]]
+track = "mm"
+gate = "D"
+prompt = "What is a major page fault?"
+options = ["A fault that kills the process", "A fault that needs I/O to bring the page in", "Any fault in kernel mode", "A fault on huge pages"]
+answer = 2
+explain = "Minor faults are resolved without disk I/O."
+
+[[question]]
+track = "mm"
+gate = "C"
+prompt = "Why can kmalloc fail for large sizes when vmalloc succeeds?"
+options = ["kmalloc is slower", "kmalloc needs physically contiguous pages; vmalloc maps scattered pages contiguously in virtual space", "vmalloc uses swap", "kmalloc is limited to one page"]
+answer = 2
+explain = "Fragmentation limits high order contiguous allocations."
+
+[[question]]
+track = "mm"
+gate = "C"
+prompt = "What is a folio?"
+options = ["A slab cache", "A structure representing one or more physically contiguous pages managed as a unit", "A page table level", "A swap slot"]
+answer = 2
+explain = "Folios replace many uses of compound pages."
+
+[[question]]
+track = "mm"
+gate = "B"
+prompt = "What does compaction do?"
+options = ["Compresses memory", "Migrates movable pages to create larger contiguous free blocks", "Frees the page cache", "Swaps pages out"]
+answer = 2
+explain = "It counters fragmentation for high order allocations."
+
+[[question]]
+track = "mm"
+gate = "B"
+prompt = "How does userfaultfd help live migration?"
+options = ["It speeds up disk", "The destination can run the VM and fetch missing pages on demand when they fault", "It compresses memory", "It pins memory"]
+answer = 2
+explain = "Post copy migration serves pages lazily."
+
+[[question]]
+track = "mm"
+gate = "A"
+prompt = "What problem do long term pins from pin_user_pages cause?"
+options = ["None", "Pinned pages cannot be migrated or reclaimed, hurting compaction and memory offlining", "They leak file descriptors", "They disable THP everywhere"]
+answer = 2
+explain = "FOLL_LONGTERM pins block migration."
+
+[[question]]
+track = "mm"
+gate = "A"
+prompt = "With memory tiering, demotion moves:"
+options = ["Hot pages to faster memory", "Cold pages from fast memory nodes to slower tiers instead of reclaiming them", "Kernel pages to swap", "Huge pages to small pages"]
+answer = 2
+explain = "Demotion keeps cold data in memory, just slower memory."
+
+[[question]]
+track = "vfs"
+gate = "E"
+prompt = "What does a hard link share with the original file?"
+options = ["Nothing", "The same inode", "Only the name", "Only permissions"]
+answer = 2
+explain = "Hard links are directory entries pointing to one inode."
+
+[[question]]
+track = "vfs"
+gate = "E"
+prompt = "Which timestamp changes when you chmod a file but not when you read it?"
+options = ["atime", "ctime", "mtime", "btime"]
+answer = 2
+explain = "ctime records inode changes; mtime records content changes."
+
+[[question]]
+track = "vfs"
+gate = "D"
+prompt = "What does fsync guarantee on return?"
+options = ["The file is closed", "The file's data and metadata have been written to stable storage", "Other processes see the write", "The page cache is dropped"]
+answer = 2
+explain = "fdatasync may skip metadata not needed to read the data."
+
+[[question]]
+track = "vfs"
+gate = "D"
+prompt = "Which syscall copies between two files inside the kernel without passing data through user space?"
+options = ["read", "copy_file_range", "mmap", "readv"]
+answer = 2
+explain = "copy_file_range can even reflink on supporting filesystems."
+
+[[question]]
+track = "vfs"
+gate = "C"
+prompt = "Which VFS object represents a name in a path, cached for lookups?"
+options = ["inode", "dentry", "file", "super_block"]
+answer = 2
+explain = "Dentries cache name to inode mappings, including negative ones."
+
+[[question]]
+track = "vfs"
+gate = "C"
+prompt = "In overlayfs, what happens when a container modifies a file that exists only in the lower layer?"
+options = ["The lower file is changed", "The file is copied up to the upper layer and modified there", "The write fails", "A whiteout is created"]
+answer = 2
+explain = "Copy up keeps lower layers read only."
+
+[[question]]
+track = "vfs"
+gate = "B"
+prompt = "In ext4's default data=ordered mode, what is guaranteed?"
+options = ["Data is journaled", "Data blocks are written before the metadata that points to them is committed", "Nothing about data", "Metadata is never journaled"]
+answer = 2
+explain = "Ordered mode prevents stale data exposure after a crash."
+
+[[question]]
+track = "vfs"
+gate = "B"
+prompt = "What does Btrfs do on a write to an existing file block?"
+options = ["Overwrites in place", "Writes to a new location and updates the tree copy on write", "Journals then overwrites", "Uses a log structured segment"]
+answer = 2
+explain = "Btrfs is copy on write for data and metadata by default."
+
+[[question]]
+track = "vfs"
+gate = "A"
+prompt = "What does iomap provide to filesystems?"
+options = ["A journaling layer", "A generic mapping interface for buffered, direct and DAX I/O based on extents", "A FUSE bridge", "Encryption"]
+answer = 2
+explain = "Filesystems provide extent mapping callbacks and iomap does the I/O."
+
+[[question]]
+track = "vfs"
+gate = "A"
+prompt = "How does fs-verity verify a file?"
+options = ["It checks permissions", "It checks each data page read against a Merkle tree whose root hash can be signed", "It encrypts the file", "It journals the file"]
+answer = 2
+explain = "Reads fail on mismatched hashes."
+
+[[question]]
+track = "block"
+gate = "E"
+prompt = "Where can you see which I/O scheduler a disk uses?"
+options = ["/etc/fstab", "/sys/block/<disk>/queue/scheduler", "/proc/mdstat", "/dev/disk/by-id"]
+answer = 2
+explain = "The active scheduler is shown in brackets."
+
+[[question]]
+track = "block"
+gate = "E"
+prompt = "Why is `dd` with `oflag=direct` often slower for small block sizes?"
+options = ["It encrypts data", "It bypasses the page cache, so each small write goes to the device", "It writes twice", "It uses sync mode"]
+answer = 2
+explain = "Buffered writes are absorbed by the page cache."
+
+[[question]]
+track = "block"
+gate = "D"
+prompt = "Which fio parameter controls how many I/Os are kept in flight?"
+options = ["bs", "iodepth", "numjobs only", "size"]
+answer = 2
+explain = "iodepth sets the queue depth for async engines."
+
+[[question]]
+track = "block"
+gate = "D"
+prompt = "What does `dmsetup table` show for an LVM logical volume?"
+options = ["Its filesystem", "The device mapper mapping, such as a linear target from offsets on a physical volume", "Its UUID only", "Its mount point"]
+answer = 2
+explain = "LVM is built on device mapper tables."
+
+[[question]]
+track = "block"
+gate = "C"
+prompt = "In blk-mq, what do hardware dispatch queues usually map to?"
+options = ["CPUs one to one always", "Submission queues of the device, such as NVMe queues", "Partitions", "Filesystems"]
+answer = 2
+explain = "Software queues per CPU map onto device hardware queues."
+
+[[question]]
+track = "block"
+gate = "C"
+prompt = "In io_uring, how does an application submit requests?"
+options = ["By a syscall per request", "By writing entries into a submission queue ring shared with the kernel", "Through a netlink socket", "By ioctl"]
+answer = 2
+explain = "SQ and CQ rings are shared memory."
+
+[[question]]
+track = "block"
+gate = "B"
+prompt = "What does ublk let you implement?"
+options = ["A filesystem in user space", "A block device whose I/O is served by a user space process through io_uring", "A network driver", "A SCSI target in the kernel"]
+answer = 2
+explain = "ublk forwards block requests to a user space server."
+
+[[question]]
+track = "block"
+gate = "B"
+prompt = "On a zoned block device, writes within a sequential zone must be:"
+options = ["Random", "Sequential at the zone's write pointer", "4 KB aligned only", "Mirrored"]
+answer = 2
+explain = "Zones must be written sequentially and reset to reuse."
+
+[[question]]
+track = "block"
+gate = "A"
+prompt = "What is the RAID 5 write hole?"
+options = ["A slow path", "A crash between writing data and parity leaves them inconsistent, risking corruption on rebuild", "A missing disk", "A bad sector"]
+answer = 2
+explain = "md's journal or PPL closes the hole."
+
+[[question]]
+track = "block"
+gate = "A"
+prompt = "Which cgroup v2 io controller feature targets latency protection for a group?"
+options = ["io.max", "io.latency", "io.weight only", "io.stat"]
+answer = 2
+explain = "io.latency throttles peers when a group's latency target is missed."
+
+[[question]]
+track = "knet"
+gate = "E"
+prompt = "Which file holds kernel counters like TCP retransmissions?"
+options = ["/proc/net/route", "/proc/net/snmp and /proc/net/netstat", "/etc/services", "/sys/class/net/lo"]
+answer = 2
+explain = "SNMP style counters are exported there."
+
+[[question]]
+track = "knet"
+gate = "E"
+prompt = "Which sysctl enables IPv4 forwarding?"
+options = ["net.core.forward", "net.ipv4.ip_forward", "net.ipv4.route", "kernel.forward"]
+answer = 2
+explain = "Set net.ipv4.ip_forward=1."
+
+[[question]]
+track = "knet"
+gate = "D"
+prompt = "Which TCP state does the side that closes first end in for about a minute?"
+options = ["CLOSE_WAIT", "TIME_WAIT", "LAST_ACK", "SYN_RECV"]
+answer = 2
+explain = "The active closer waits in TIME_WAIT for late segments."
+
+[[question]]
+track = "knet"
+gate = "D"
+prompt = "How do you connect two network namespaces directly?"
+options = ["With a bridge only", "With a veth pair, one end in each namespace", "With a loopback", "With a tun device only"]
+answer = 2
+explain = "veth pairs act like a cable."
+
+[[question]]
+track = "knet"
+gate = "C"
+prompt = "In an sk_buff, what does skb_push do?"
+options = ["Appends data at the tail", "Moves data back to make room for a header at the front", "Frees the buffer", "Clones it"]
+answer = 2
+explain = "Protocols push headers on transmit."
+
+[[question]]
+track = "knet"
+gate = "C"
+prompt = "What does NAPI change in packet receive?"
+options = ["Uses more interrupts", "Switches from per packet interrupts to polling under load with a budget", "Disables softirqs", "Moves receive to user space"]
+answer = 2
+explain = "It mitigates interrupt storms."
+
+[[question]]
+track = "knet"
+gate = "B"
+prompt = "At which point does an XDP program run?"
+options = ["After the socket receives", "In the driver right after packet reception, before an sk_buff is allocated", "In netfilter hooks", "In the qdisc"]
+answer = 2
+explain = "XDP runs at the earliest point in the receive path."
+
+[[question]]
+track = "knet"
+gate = "B"
+prompt = "What does GRO do?"
+options = ["Splits large packets", "Merges received packets of the same flow into larger ones before the stack processes them", "Generates retransmissions", "Routes packets"]
+answer = 2
+explain = "Generic receive offload reduces per packet overhead."
+
+[[question]]
+track = "knet"
+gate = "A"
+prompt = "What does kTLS move into the kernel?"
+options = ["The TLS handshake", "Record layer encryption and decryption after the handshake", "Certificate validation", "Session resumption"]
+answer = 2
+explain = "User space does the handshake and hands keys to the kernel."
+
+[[question]]
+track = "knet"
+gate = "A"
+prompt = "Why can XDP drop packets faster than an nftables rule?"
+options = ["It uses a faster language", "It acts before sk_buff allocation and stack traversal", "It skips the NIC", "It runs in user space"]
+answer = 2
+explain = "Early drop avoids most per packet costs."
+
+[[question]]
+track = "drivers"
+gate = "E"
+prompt = "Which command lists PCI devices with the kernel driver in use?"
+options = ["lsusb", "lspci -k", "lsmod -p", "dmesg -p"]
+answer = 2
+explain = "-k shows driver and modules."
+
+[[question]]
+track = "drivers"
+gate = "E"
+prompt = "In `ls -l /dev/sda`, the leading `b` means:"
+options = ["Binary", "Block device", "Bus", "Broken link"]
+answer = 2
+explain = "c marks character devices."
+
+[[question]]
+track = "drivers"
+gate = "D"
+prompt = "Which function copies data from a user buffer into kernel memory safely?"
+options = ["memcpy", "copy_from_user", "strcpy", "get_page"]
+answer = 2
+explain = "It checks access and handles faults."
+
+[[question]]
+track = "drivers"
+gate = "D"
+prompt = "How does the kernel know which module to load for a newly detected device?"
+options = ["It asks the user", "udev matches the device's modalias against modules.alias and calls modprobe", "It loads all modules", "From /etc/modules only"]
+answer = 2
+explain = "Aliases come from MODULE_DEVICE_TABLE."
+
+[[question]]
+track = "drivers"
+gate = "C"
+prompt = "What do devm_ functions such as devm_kzalloc give a driver?"
+options = ["Faster allocation", "Resources freed automatically when the device is unbound or probe fails", "DMA memory", "Shared memory"]
+answer = 2
+explain = "Managed resources simplify error paths."
+
+[[question]]
+track = "drivers"
+gate = "C"
+prompt = "What is a threaded IRQ handler?"
+options = ["A handler in user space", "A handler split into a fast primary part and a part run in a kernel thread that may sleep", "A handler for each CPU", "A softirq"]
+answer = 2
+explain = "request_threaded_irq runs the bottom half in a thread."
+
+[[question]]
+track = "drivers"
+gate = "B"
+prompt = "What is a virtqueue?"
+options = ["A process queue", "A ring of descriptors shared between a virtio driver and device for requests and completions", "A block scheduler", "An IRQ domain"]
+answer = 2
+explain = "Virtqueues carry buffers between guest and host."
+
+[[question]]
+track = "drivers"
+gate = "B"
+prompt = "What does VFIO allow?"
+options = ["Kernel drivers in Rust", "Safe direct device access from user space, with DMA confined by the IOMMU", "Virtual filesystems", "Firmware updates"]
+answer = 2
+explain = "VFIO powers device passthrough and user space drivers."
+
+[[question]]
+track = "drivers"
+gate = "A"
+prompt = "What does deferred probe do?"
+options = ["Delays boot", "Retries a driver's probe later when a resource it needs (clock, regulator, GPIO) is not ready yet", "Probes in user space", "Disables hotplug"]
+answer = 2
+explain = "Probe returning -EPROBE_DEFER triggers it."
+
+[[question]]
+track = "drivers"
+gate = "A"
+prompt = "What does regmap provide?"
+options = ["Memory mapping of files", "A common register access layer for I2C, SPI and MMIO devices with caching", "A device tree parser", "A DMA allocator"]
+answer = 2
+explain = "regmap abstracts bus access and caches registers."
+
+[[question]]
+track = "trace"
+gate = "E"
+prompt = "Which tool shows the system calls a program makes?"
+options = ["ltrace", "strace", "ldd", "gdb -s"]
+answer = 2
+explain = "strace uses ptrace to show syscalls."
+
+[[question]]
+track = "trace"
+gate = "E"
+prompt = "What does `strace -c` produce?"
+options = ["A core dump", "A summary table of syscall counts, errors and time", "A call graph", "Colored output"]
+answer = 2
+explain = "-c counts and summarizes."
+
+[[question]]
+track = "trace"
+gate = "D"
+prompt = "Where is the tracefs interface for ftrace usually mounted?"
+options = ["/proc/trace", "/sys/kernel/tracing", "/dev/trace", "/var/trace"]
+answer = 2
+explain = "tracefs lives at /sys/kernel/tracing (also under debugfs)."
+
+[[question]]
+track = "trace"
+gate = "D"
+prompt = "What does this bpftrace one liner count?"
+code = '''
+bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'
+'''
+options = ["Files opened", "Syscalls per process name", "Network packets", "Page faults"]
+answer = 2
+explain = "It increments a map keyed by comm on every syscall entry."
+
+[[question]]
+track = "trace"
+gate = "C"
+prompt = "What is the difference between a kprobe and a tracepoint?"
+options = ["None", "A kprobe can attach to almost any kernel instruction dynamically; a tracepoint is a stable, predefined hook in the source", "Tracepoints are slower", "Kprobes need a reboot"]
+answer = 2
+explain = "Tracepoints are static and more stable across versions."
+
+[[question]]
+track = "trace"
+gate = "C"
+prompt = "Which tool turns a kernel oops address like func+0x1a/0x80 into a source line?"
+options = ["objcopy", "faddr2line or decode_stacktrace.sh", "nm", "readelf -s"]
+answer = 2
+explain = "They use debug info in vmlinux or the module."
+
+[[question]]
+track = "trace"
+gate = "B"
+prompt = "What does BPF CO-RE solve?"
+options = ["Faster JIT", "Running one compiled BPF program on different kernel versions by relocating struct field accesses using BTF", "Unprivileged BPF", "Map persistence"]
+answer = 2
+explain = "Compile once, run everywhere relies on BTF relocations."
+
+[[question]]
+track = "trace"
+gate = "B"
+prompt = "Why does the BPF verifier reject a loop or memory access it cannot prove safe?"
+options = ["To save memory", "Because BPF programs run in the kernel and must provably terminate and access only valid memory", "To force JIT", "For licensing"]
+answer = 2
+explain = "Safety is checked before loading."
+
+[[question]]
+track = "trace"
+gate = "A"
+prompt = "How does kernel livepatch redirect a function?"
+options = ["Rewrites the whole kernel", "Uses the ftrace hook at the function entry to jump to the replacement", "Reloads modules", "Uses kexec"]
+answer = 2
+explain = "ftrace's fentry call site is redirected."
+
+[[question]]
+track = "trace"
+gate = "A"
+prompt = "What does the `crash` utility analyze?"
+options = ["User core files only", "A kernel memory dump (vmcore) or a live kernel with vmlinux symbols", "Disk images", "Network captures"]
+answer = 2
+explain = "crash reads kdump vmcores."
+
+[[question]]
+track = "kiso"
+gate = "E"
+prompt = "Which command lists namespaces on the system?"
+options = ["ip netns only", "lsns", "nsenter -l", "unshare -l"]
+answer = 2
+explain = "lsns lists all namespace types."
+
+[[question]]
+track = "kiso"
+gate = "E"
+prompt = "Where is the cgroup v2 hierarchy mounted on systemd systems?"
+options = ["/proc/cgroups", "/sys/fs/cgroup", "/run/cgroup", "/dev/cgroup"]
+answer = 2
+explain = "The unified hierarchy is at /sys/fs/cgroup."
+
+[[question]]
+track = "kiso"
+gate = "D"
+prompt = "Which command starts a shell in a new PID namespace where it sees itself as PID 1?"
+options = ["unshare --pid --fork --mount-proc bash", "nsenter --pid bash", "chroot / bash", "setsid bash"]
+answer = 1
+explain = "--fork makes the child PID 1 and --mount-proc remounts /proc."
+
+[[question]]
+track = "kiso"
+gate = "D"
+prompt = "Writing \"50000 100000\" to cpu.max limits a cgroup to:"
+options = ["50 CPUs", "Half of one CPU", "5 percent", "50 ms total"]
+answer = 2
+explain = "Quota 50 ms per 100 ms period is 0.5 CPU."
+
+[[question]]
+track = "kiso"
+gate = "C"
+prompt = "What is the structure that holds a task's pointers to its namespaces?"
+options = ["cred", "nsproxy", "mm_struct", "files_struct"]
+answer = 2
+explain = "task->nsproxy points to the namespaces (user namespace is in cred)."
+
+[[question]]
+track = "kiso"
+gate = "C"
+prompt = "What happens when a seccomp filter returns SECCOMP_RET_ERRNO for a syscall?"
+options = ["The process is killed", "The syscall is not executed and returns the given errno", "The syscall is traced", "The filter is removed"]
+answer = 2
+explain = "RET_ERRNO fails the call with an error code."
+
+[[question]]
+track = "kiso"
+gate = "B"
+prompt = "In the KVM API, which ioctl runs a vCPU until it exits to user space?"
+options = ["KVM_CREATE_VM", "KVM_RUN", "KVM_SET_REGS", "KVM_CREATE_VCPU"]
+answer = 2
+explain = "KVM_RUN returns with an exit reason in the shared kvm_run structure."
+
+[[question]]
+track = "kiso"
+gate = "B"
+prompt = "How do LSMs make access decisions?"
+options = ["By replacing permission bits", "Through hooks called at security relevant points in the kernel, after normal permission checks", "Only at login", "Through user space daemons"]
+answer = 2
+explain = "LSM hooks add restrictions; they do not grant beyond DAC."
+
+[[question]]
+track = "kiso"
+gate = "A"
+prompt = "What does seccomp user notification allow?"
+options = ["Killing processes", "A supervisor process to receive intercepted syscalls and decide or perform them on the target's behalf", "Unlimited syscalls", "Disabling seccomp"]
+answer = 2
+explain = "SECCOMP_RET_USER_NOTIF hands syscalls to a listener fd."
+
+[[question]]
+track = "kiso"
+gate = "A"
+prompt = "What is the \"no internal processes\" rule in cgroup v2?"
+options = ["Processes cannot fork", "A cgroup with domain controllers enabled for its children cannot contain processes itself (except the root)", "Kernel threads cannot be in cgroups", "Only one process per cgroup"]
+answer = 2
+explain = "Resources are distributed only among leaf cgroups."
+
