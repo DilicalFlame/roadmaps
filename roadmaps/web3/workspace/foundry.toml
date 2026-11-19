@@ -1,0 +1,27 @@
+# One Foundry project for the whole roadmap. The q script points forge at the
+# playground or the archive with FOUNDRY_TEST, so these defaults cover src/ and test/.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "hunter/=src/",
+]
+fs_permissions = [{ access = "read", path = "./data" }]
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 128
+depth = 64
+
+[rpc_endpoints]
+local = "http://127.0.0.1:8545"
+testnet = "${TESTNET_RPC_URL}"
