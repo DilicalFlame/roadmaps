@@ -1,3 +1,484 @@
-# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
-# where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint linux` to see which gates still need questions.
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "Which command shows the absolute path of your current directory?"
+options = ["cd", "pwd", "ls -d", "path"]
+answer = 2
+explain = "pwd prints the working directory."
+
+[[question]]
+track = "shell"
+gate = "E"
+prompt = "What does `cmd > out.txt 2>&1` do?"
+options = ["Sends stdout to out.txt and stderr to the terminal", "Sends both stdout and stderr to out.txt", "Sends stderr to out.txt and stdout to the terminal", "Appends both streams to out.txt"]
+answer = 2
+explain = "stdout goes to the file first, then stderr is duplicated onto stdout."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+x=a-b
+echo "${x%-*}"
+'''
+options = ["a b", "a-b", "b", "a"]
+answer = 4
+explain = "${x%-*} removes the shortest suffix matching -*, leaving \"a\"."
+
+[[question]]
+track = "shell"
+gate = "D"
+prompt = "Which awk program prints the second field of every line?"
+options = ["awk '{print $2}'", "awk '{print 2}'", "awk -F2 '{print}'", "awk 'print $2'"]
+answer = 1
+explain = "Fields are $1, $2 and so on, inside an action in braces."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "With `set -e` active, which failing command does NOT stop the script?"
+options = ["false on its own line", "false inside an if condition", "a failing command as the last in a script", "a failing cd on its own line"]
+answer = 2
+explain = "Commands tested by if, while, && or || are exempt from errexit."
+
+[[question]]
+track = "shell"
+gate = "C"
+prompt = "What does `diff <(sort a) <(sort b)` use to pass the sorted output to diff?"
+options = ["Temporary files that sort writes in /tmp", "Process substitution, which gives diff paths like /dev/fd/63", "Here documents", "A pipe into diff's stdin for both"]
+answer = 2
+explain = "Process substitution exposes each pipe as a /dev/fd path."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "A terminal program wants to read single keypresses without waiting for Enter. What must it change?"
+options = ["The TERM variable", "The termios settings to turn off canonical mode (ICANON)", "The stdin buffer size with setvbuf", "The locale"]
+answer = 2
+explain = "Canonical mode buffers input until newline; clearing ICANON delivers bytes immediately."
+
+[[question]]
+track = "shell"
+gate = "B"
+prompt = "In a job control shell, which call puts a new pipeline's process group in the foreground of the terminal?"
+options = ["setsid", "tcsetpgrp", "setpgid", "ioctl TIOCSCTTY"]
+answer = 2
+explain = "tcsetpgrp sets the terminal's foreground process group."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "For a shell, what is the POSIX order of these expansions?"
+options = ["Pathname, parameter, field splitting, tilde", "Tilde, parameter and command substitution, field splitting, pathname", "Field splitting, tilde, parameter, pathname", "Parameter, pathname, tilde, field splitting"]
+answer = 2
+explain = "Tilde and parameter expansion come first, then field splitting, then globbing, then quote removal."
+
+[[question]]
+track = "shell"
+gate = "A"
+prompt = "A multi call binary like BusyBox decides which tool to run by:"
+options = ["An environment variable set by the kernel", "The value of argv[0]", "A config file in /etc", "The inode number of the symlink"]
+answer = 2
+explain = "Each applet is a link to the same binary, dispatched by its invoked name."
+
+[[question]]
+track = "users"
+gate = "E"
+prompt = "Which file stores password hashes on a modern Linux system?"
+options = ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/login.defs"]
+answer = 2
+explain = "Hashes moved to /etc/shadow, readable only by root."
+
+[[question]]
+track = "users"
+gate = "E"
+prompt = "What octal mode is rwxr-x---?"
+options = ["755", "750", "740", "570"]
+answer = 2
+explain = "rwx is 7, r-x is 5, --- is 0."
+
+[[question]]
+track = "users"
+gate = "D"
+prompt = "What does `usermod -G video alice` do if alice is already in groups audio and wheel?"
+options = ["Adds video to her groups", "Replaces her supplementary groups with only video", "Changes her primary group to video", "Fails because -a is missing"]
+answer = 2
+explain = "Without -a, -G replaces the supplementary group list."
+
+[[question]]
+track = "users"
+gate = "D"
+prompt = "Which command should you use to edit /etc/sudoers?"
+options = ["vi /etc/sudoers", "visudo", "sudoedit -l", "chmod 640 then edit"]
+answer = 2
+explain = "visudo locks the file and checks syntax before saving."
+
+[[question]]
+track = "users"
+gate = "C"
+prompt = "In a PAM stack, what does the control flag `requisite` do when the module fails?"
+options = ["Continues the stack and fails at the end", "Returns failure immediately", "Ignores the failure", "Succeeds if a later module succeeds"]
+answer = 2
+explain = "requisite fails immediately; required fails only after the rest of the stack runs."
+
+[[question]]
+track = "users"
+gate = "C"
+prompt = "Which file decides whether user lookups use files, sss or ldap?"
+options = ["/etc/pam.d/common-auth", "/etc/nsswitch.conf", "/etc/host.conf", "/etc/sssd/sssd.conf"]
+answer = 2
+explain = "NSS sources per database are listed in nsswitch.conf."
+
+[[question]]
+track = "users"
+gate = "B"
+prompt = "A PAM module's `pam_sm_authenticate` must return which value to accept the user?"
+options = ["0 from the C library", "PAM_SUCCESS", "PAM_IGNORE", "PAM_AUTHINFO_UNAVAIL"]
+answer = 2
+explain = "PAM_SUCCESS signals success; PAM_IGNORE removes the module from the decision."
+
+[[question]]
+track = "users"
+gate = "B"
+prompt = "In Kerberos, what is a keytab used for?"
+options = ["Storing user passwords in clear text", "Storing long term keys of principals so services can authenticate without a password prompt", "Caching tickets for a login session", "Listing realm trusts"]
+answer = 2
+explain = "Keytabs hold principal keys; ccaches hold tickets."
+
+[[question]]
+track = "users"
+gate = "A"
+prompt = "An SSH user certificate with principals \"alice\" is presented to a host. Which sshd setting makes the host trust it?"
+options = ["AuthorizedKeysFile", "TrustedUserCAKeys", "HostCertificate", "PubkeyAcceptedAlgorithms"]
+answer = 2
+explain = "TrustedUserCAKeys lists CAs whose user certificates are accepted."
+
+[[question]]
+track = "users"
+gate = "A"
+prompt = "What is the main weakness of long lived SSH keys in authorized_keys that certificates fix?"
+options = ["They use weaker algorithms", "They never expire and must be found and removed on every host to revoke", "They cannot be protected by passphrases", "They do not support ed25519"]
+answer = 2
+explain = "Certificates carry validity periods and are trusted through one CA."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "Which signal cannot be caught or ignored?"
+options = ["SIGTERM", "SIGKILL", "SIGINT", "SIGHUP"]
+answer = 2
+explain = "SIGKILL and SIGSTOP cannot be caught, blocked or ignored."
+
+[[question]]
+track = "proc"
+gate = "E"
+prompt = "What does a process's nice value of 19 mean?"
+options = ["Highest priority", "Lowest priority for CPU among normal tasks", "Real time priority", "It cannot be scheduled"]
+answer = 2
+explain = "Nice ranges from -20 (most favored) to 19 (least)."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "A process shows state Z in ps. What is it?"
+options = ["Sleeping", "A zombie that exited and waits for its parent to reap it", "Stopped by a signal", "In uninterruptible I/O"]
+answer = 2
+explain = "Z is a terminated process whose exit status has not been collected."
+
+[[question]]
+track = "proc"
+gate = "D"
+prompt = "Which command shows the files and sockets a process has open?"
+options = ["pstree", "lsof -p PID", "pmap PID", "ps -o files"]
+answer = 2
+explain = "lsof lists open file descriptors."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "What does the \"some\" line in /proc/pressure/memory measure?"
+options = ["Memory used by some processes", "Share of time at least one task was stalled waiting for memory", "Swap usage", "Number of OOM kills"]
+answer = 2
+explain = "PSI some is time when at least one task stalls; full is when all non idle tasks stall."
+
+[[question]]
+track = "proc"
+gate = "C"
+prompt = "A process stuck in state D cannot be killed with SIGKILL right away because:"
+options = ["It ignores signals", "It is in uninterruptible sleep inside the kernel, usually waiting for I/O", "It is a kernel thread", "It is a zombie"]
+answer = 2
+explain = "Uninterruptible sleep defers signal handling until the wait finishes."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "Which system call lets a tracer stop at each syscall of a child?"
+options = ["ptrace with PTRACE_SYSCALL", "waitid with WSTOPPED", "prctl with PR_SET_SECCOMP", "sigaction with SA_SIGINFO"]
+answer = 1
+explain = "PTRACE_SYSCALL resumes the tracee until the next syscall entry or exit."
+
+[[question]]
+track = "proc"
+gate = "B"
+prompt = "Why must PID 1 in a container reap children?"
+options = ["The kernel requires PID 1 to call fork", "Orphans are reparented to it, and unreaped exits become zombies", "Otherwise signals are lost", "To free cgroup memory"]
+answer = 2
+explain = "Orphans reparent to the namespace init, which must wait on them."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "Which DWARF section maps machine addresses to source lines?"
+options = [".debug_info", ".debug_line", ".eh_frame", ".symtab"]
+answer = 2
+explain = "The line number program lives in .debug_line."
+
+[[question]]
+track = "proc"
+gate = "A"
+prompt = "To unwind a stack in a binary built without frame pointers, a debugger uses:"
+options = ["The symbol table only", "Call frame information from .eh_frame or .debug_frame", "The PLT", "/proc/PID/maps only"]
+answer = 2
+explain = "CFI describes how to recover the caller's registers at each address."
+
+[[question]]
+track = "pkg"
+gate = "E"
+prompt = "Which command lists files installed by a Debian package?"
+options = ["apt show pkg", "dpkg -L pkg", "dpkg -S pkg", "apt-cache depends pkg"]
+answer = 2
+explain = "dpkg -L lists a package's files; -S searches for the owner of a file."
+
+[[question]]
+track = "pkg"
+gate = "E"
+prompt = "On Fedora, which command finds the package that owns /usr/bin/ls?"
+options = ["dnf info ls", "rpm -qf /usr/bin/ls", "rpm -ql ls", "dnf list ls"]
+answer = 2
+explain = "rpm -qf queries by file."
+
+[[question]]
+track = "pkg"
+gate = "D"
+prompt = "What does `apt-mark hold nginx` do?"
+options = ["Removes nginx", "Prevents nginx from being upgraded automatically", "Pins nginx to a repository", "Marks nginx as manually installed"]
+answer = 2
+explain = "Held packages are kept at their current version."
+
+[[question]]
+track = "pkg"
+gate = "D"
+prompt = "After an upgrade on Fedora you find nginx.conf.rpmnew. What happened?"
+options = ["The upgrade failed", "Your modified config was kept and the new default was saved beside it", "Your config was replaced and the old one saved", "The package is broken"]
+answer = 2
+explain = "rpm keeps edited config files marked noreplace and writes the new one as .rpmnew."
+
+[[question]]
+track = "pkg"
+gate = "C"
+prompt = "In an RPM spec file, which section lists files the package owns?"
+options = ["%install", "%files", "%prep", "%post"]
+answer = 2
+explain = "%files lists every path included in the package."
+
+[[question]]
+track = "pkg"
+gate = "C"
+prompt = "What does sbuild or mock give you when building packages?"
+options = ["Faster compiles", "A clean minimal build environment so undeclared dependencies are caught", "Automatic signing", "Cross compilation only"]
+answer = 2
+explain = "Clean chroots reveal missing build dependencies."
+
+[[question]]
+track = "pkg"
+gate = "B"
+prompt = "What is the purpose of `diffoscope` when making builds reproducible?"
+options = ["Applying patches", "Showing in depth differences between two build outputs", "Signing packages", "Detecting dependency cycles"]
+answer = 2
+explain = "diffoscope recursively compares archives and binaries to locate nondeterminism."
+
+[[question]]
+track = "pkg"
+gate = "B"
+prompt = "What does an OSTree or bootc based system do on update compared with a package manager?"
+options = ["Updates packages one by one in place", "Deploys a whole new filesystem tree and switches to it at boot, keeping the old one for rollback", "Rebuilds packages from source", "Updates only the kernel"]
+answer = 2
+explain = "Image based updates are atomic deployments with rollback."
+
+[[question]]
+track = "pkg"
+gate = "A"
+prompt = "In a supply chain, what does an SBOM describe?"
+options = ["The build machine's hardware", "The components and versions an artifact contains", "The signing key's fingerprint", "The test coverage"]
+answer = 2
+explain = "A software bill of materials lists the components inside an artifact."
+
+[[question]]
+track = "pkg"
+gate = "A"
+prompt = "Why does a distribution build farm rebuild reverse dependencies after a library update?"
+options = ["To refresh timestamps", "To catch ABI or API breakage and relink dependents against the new library", "To compress packages again", "To update signatures"]
+answer = 2
+explain = "Dependents may need rebuilds when a library's ABI changes."
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "Which command shows filesystem disk space usage in human readable sizes?"
+options = ["du -h", "df -h", "lsblk -f", "fdisk -l"]
+answer = 2
+explain = "df reports per filesystem usage; du sums file sizes."
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "Why are UUIDs preferred over /dev/sdb1 in /etc/fstab?"
+options = ["They mount faster", "Device names can change between boots, UUIDs identify the filesystem itself", "UUIDs enable encryption", "fstab cannot read device names"]
+answer = 2
+explain = "Kernel device names depend on detection order."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "Which command grows an ext4 filesystem after its logical volume was extended?"
+options = ["xfs_growfs", "resize2fs", "tune2fs -g", "e2fsck -r"]
+answer = 2
+explain = "resize2fs resizes ext2, ext3 and ext4, online when growing."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "In LVM, what sits between physical volumes and logical volumes?"
+options = ["Partitions", "A volume group", "A thin pool always", "A device mapper table only"]
+answer = 2
+explain = "PVs are pooled into a VG, from which LVs are allocated."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "A RAID 5 array of four 1 TB disks gives how much usable space?"
+options = ["4 TB", "3 TB", "2 TB", "1 TB"]
+answer = 2
+explain = "RAID 5 spends one disk's worth on parity."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "Which file shows the state and resync progress of Linux software RAID arrays?"
+options = ["/proc/partitions", "/proc/mdstat", "/sys/block/md0/stat only", "/etc/mdadm.conf"]
+answer = 2
+explain = "/proc/mdstat lists md arrays, members and sync progress."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "What does a ZFS scrub do?"
+options = ["Deletes old snapshots", "Reads all data and verifies checksums, repairing from redundancy when possible", "Defragments the pool", "Rebalances data across vdevs"]
+answer = 2
+explain = "Scrubs detect and fix silent corruption."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "What is the risk of writeback mode in an SSD cache like lvmcache or bcache?"
+options = ["Lower read speed", "If the cache device dies, recent writes not yet copied to the slow disk are lost", "It disables TRIM", "It doubles memory use"]
+answer = 2
+explain = "Writeback acknowledges writes once they are on the cache device."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "In Ceph, what does a CRUSH rule control?"
+options = ["Client authentication", "How data is placed across failure domains like hosts and racks", "Compression of objects", "The monitor quorum size"]
+answer = 2
+explain = "CRUSH maps placement groups to OSDs according to the hierarchy."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "A shared LVM volume group on a SAN accessed by several hosts needs which component to coordinate?"
+options = ["lvmetad", "lvmlockd with a lock manager", "multipathd", "udev rules"]
+answer = 2
+explain = "lvmlockd coordinates metadata changes between hosts."
+
+[[question]]
+track = "boot"
+gate = "E"
+prompt = "Which file shows the kernel command line of the current boot?"
+options = ["/etc/default/grub", "/proc/cmdline", "/boot/config", "/sys/kernel/cmdline"]
+answer = 2
+explain = "/proc/cmdline holds the parameters the kernel was booted with."
+
+[[question]]
+track = "boot"
+gate = "E"
+prompt = "On a UEFI system, where do bootloaders live?"
+options = ["In the MBR", "On the EFI System Partition, a FAT filesystem", "In /boot/grub only", "In NVRAM"]
+answer = 2
+explain = "UEFI loads EFI executables from the ESP; NVRAM only holds boot entries."
+
+[[question]]
+track = "boot"
+gate = "D"
+prompt = "What is the initramfs for?"
+options = ["Storing kernel modules permanently", "An early root filesystem that loads drivers and mounts the real root", "Recovery images only", "The bootloader's config"]
+answer = 2
+explain = "It contains what is needed to find and mount the real root."
+
+[[question]]
+track = "boot"
+gate = "D"
+prompt = "Adding `systemd.unit=rescue.target` to the kernel command line does what?"
+options = ["Boots into a single user rescue shell after basic system setup", "Reinstalls systemd", "Skips the initramfs", "Disables all units"]
+answer = 1
+explain = "It overrides the default target for that boot."
+
+[[question]]
+track = "boot"
+gate = "C"
+prompt = "With dracut, which kernel parameter drops you to a shell inside the initramfs before switching root?"
+options = ["rd.break", "init=/bin/sh", "single", "emergency"]
+answer = 1
+explain = "rd.break stops in the initramfs just before switch_root."
+
+[[question]]
+track = "boot"
+gate = "C"
+prompt = "In a Secure Boot chain on common distributions, what does shim do?"
+options = ["Replaces the firmware", "A Microsoft signed first stage that verifies GRUB or the kernel with distribution or MOK keys", "Encrypts the disk", "Measures PCRs only"]
+answer = 2
+explain = "shim bridges firmware trust to distribution keys."
+
+[[question]]
+track = "boot"
+gate = "B"
+prompt = "What is a unified kernel image?"
+options = ["A kernel with all modules built in", "One EFI binary holding the kernel, initramfs, command line and more, which can be signed as a unit", "A kernel for all architectures", "A compressed vmlinux"]
+answer = 2
+explain = "UKIs bundle boot components in a single signed PE file."
+
+[[question]]
+track = "boot"
+gate = "B"
+prompt = "A secret sealed to TPM PCR 7 will fail to unseal if:"
+options = ["The disk is moved", "The Secure Boot state or keys change", "The time changes", "The kernel command line changes"]
+answer = 2
+explain = "PCR 7 measures Secure Boot policy; the command line is measured elsewhere."
+
+[[question]]
+track = "boot"
+gate = "A"
+prompt = "What does remote attestation let a server verify?"
+options = ["The client's password", "A signed TPM quote of PCR values showing what the client booted", "The client's disk encryption key", "The client's IP address"]
+answer = 2
+explain = "Quotes are signed by a TPM key and checked against expected values."
+
+[[question]]
+track = "boot"
+gate = "A"
+prompt = "SBAT in the boot chain is used to:"
+options = ["Encrypt bootloaders", "Revoke vulnerable bootloader generations without adding every hash to dbx", "Speed up boot", "Store kernel parameters"]
+answer = 2
+explain = "SBAT generation numbers allow compact revocation."
+
