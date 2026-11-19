@@ -1,0 +1,150 @@
+#!/bin/sh
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id> [sol|ts|py|none]   start a quest in playground/ (default sol; the old playground is stashed)
+#   ./q save [-f]              archive the playground to quests/<rank>/<id>/ and empty it
+#   ./q load <rank>/<id>       copy an archived quest back into the playground to keep working on it
+#   ./q run <rank>/<id> [args...]   run an archived quest without touching the playground
+#   ./q play [args...]         run the playground: forge tests, then main.ts or main.py if present
+#   ./q test [flags...]        run every contract test: hunter library, archived quests and playground
+#   ./q project <id> [forge|cargo|npm]   create a project for a dungeon, raid or boss in projects/<id>
+#   ./q list                   list archived quests
+#   ./q stash                  list stashed playgrounds (nothing is ever thrown away)
+#
+# If ROADMAPS points to your clone of the roadmaps repository, `new` writes the
+# quest brief to playground/QUEST.md:  export ROADMAPS=~/src/roadmaps
+
+set -eu
+cd "$(dirname "$0")"
+
+PLAY=playground
+TEMPLATE=templates
+ARCHIVE=quests
+ROADMAP_ID=${ROADMAP_ID:-web3}
+
+die() { echo "q: $*" >&2; exit 1; }
+
+quest_of() {   # prints rank/id from the .quest file of a folder, or nothing
+    cat "$1/.quest" 2>/dev/null | head -n 1
+}
+
+camel() {      # counter-contract -> CounterContract
+    echo "$1" | awk -F- '{ for (i = 1; i <= NF; i++) printf "%s%s", toupper(substr($i, 1, 1)), substr($i, 2) }'
+}
+
+stash() {      # keep a copy of the playground unless it is empty or identical to its archive
+    [ -n "$(ls -A "$PLAY" 2>/dev/null)" ] || return 0
+    q=$(quest_of "$PLAY")
+    if [ -n "$q" ] && diff -r "$PLAY" "$ARCHIVE/$q" >/dev/null 2>&1; then return 0; fi
+    dest=".stash/$(date +%Y%m%d-%H%M%S)-$(echo "${q:-none}" | tr / -)"
+    mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    echo "q: stashed the previous playground in $dest"
+}
+
+empty() { mkdir -p "$PLAY"; find "$PLAY" -mindepth 1 -delete; }
+
+has_tests() { find "$1" -name '*.t.sol' | grep -q . ; }
+
+runner() {     # run whatever a quest folder holds
+    dir=$1; shift; ran=0
+    if has_tests "$dir"; then FOUNDRY_TEST="$dir" forge test "$@"; ran=1; fi
+    if [ -f "$dir/main.ts" ]; then npx tsx "$dir/main.ts" "$@"; ran=1; fi
+    if [ -f "$dir/main.py" ]; then python3 "$dir/main.py" "$@"; ran=1; fi
+    [ $ran -eq 1 ] || die "nothing to run in $dir: add a *.t.sol test, main.ts or main.py"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+new)
+    [ $# -ge 2 ] || die "usage: ./q new <rank> <quest-id> [sol|ts|py|none]   (for example: ./q new e counter-contract)"
+    rank=$(echo "$1" | tr 'A-Z' 'a-z'); id=$2; kind=${3:-sol}
+    [ -d "$ARCHIVE/$rank/$id" ] && die "$ARCHIVE/$rank/$id already exists. Use ./q load $rank/$id"
+    stash
+    empty
+    echo "$rank/$id" > "$PLAY/.quest"
+    name=$(camel "$id")
+    case "$kind" in
+    sol)
+        sed "s/Quest/$name/g" "$TEMPLATE/Quest.sol" > "$PLAY/$name.sol"
+        sed "s/Quest/$name/g; s/quest/target/g" "$TEMPLATE/Quest.t.sol" > "$PLAY/$name.t.sol" ;;
+    ts) cp "$TEMPLATE/main.ts" "$PLAY/main.ts" ;;
+    py) printf '"""Quest %s/%s"""\n\nprint("ready")\n' "$rank" "$id" > "$PLAY/main.py" ;;
+    none) ;;
+    *) die "unknown kind $kind: use sol, ts, py or none" ;;
+    esac
+    {
+        echo "# Quest $rank/$id"
+        echo
+        echo "Started $(date +%Y-%m-%d)."
+        if [ -n "${ROADMAPS:-}" ] && [ -f "$ROADMAPS/system.py" ]; then
+            echo
+            echo '```'
+            NO_COLOR=1 python3 "$ROADMAPS/system.py" show "$ROADMAP_ID" "$id" 2>/dev/null || true
+            echo '```'
+        fi
+    } > "$PLAY/QUEST.md"
+    echo "q: playground ready for $rank/$id"
+    ;;
+save)
+    force=0; [ "${1:-}" = "-f" ] && force=1
+    q=$(quest_of "$PLAY")
+    [ -n "$q" ] || die "the playground has no .quest file. Start quests with ./q new"
+    dest="$ARCHIVE/$q"
+    if [ -d "$dest" ] && [ $force -eq 0 ] && ! diff -r "$PLAY" "$dest" >/dev/null 2>&1; then
+        die "$dest exists and differs. Use ./q save -f to overwrite it"
+    fi
+    rm -rf "$dest"; mkdir -p "$dest"
+    cp -R "$PLAY/." "$dest/"
+    empty
+    echo "q: saved $dest and emptied the playground"
+    echo "q: next: git add $dest && git commit -m \"Clear quest $q\""
+    ;;
+load)
+    [ $# -eq 1 ] || die "usage: ./q load <rank>/<id>"
+    src="$ARCHIVE/$1"
+    [ -d "$src" ] || die "no such quest: $src"
+    stash
+    empty
+    cp -R "$src/." "$PLAY/"
+    echo "q: loaded $src into the playground"
+    ;;
+run)
+    [ $# -ge 1 ] || die "usage: ./q run <rank>/<id> [args...]"
+    src="$ARCHIVE/$1"; shift
+    [ -d "$src" ] || die "no such quest: $src"
+    runner "$src" "$@"
+    ;;
+play)
+    [ -n "$(ls -A "$PLAY" 2>/dev/null)" ] || die "the playground is empty. Start a quest with ./q new"
+    runner "$PLAY" "$@"
+    ;;
+test)
+    forge test "$@"
+    if has_tests "$ARCHIVE"; then FOUNDRY_TEST="$ARCHIVE" forge test "$@"; fi
+    if [ -d "$PLAY" ] && has_tests "$PLAY"; then FOUNDRY_TEST="$PLAY" forge test "$@"; fi
+    ;;
+project)
+    [ $# -ge 1 ] || die "usage: ./q project <quest-id> [forge|cargo|npm]"
+    dir="projects/$1"; kind=${2:-forge}
+    [ -e "$dir" ] && die "$dir already exists"
+    case "$kind" in
+    forge) forge init --no-git "$dir" >/dev/null ;;
+    cargo) cargo new --vcs none "$dir" >/dev/null ;;
+    npm) mkdir -p "$dir" && (cd "$dir" && npm init -y >/dev/null) ;;
+    *) die "unknown project kind $kind: use forge, cargo or npm" ;;
+    esac
+    echo "q: created $kind project $dir"
+    ;;
+list)
+    find "$ARCHIVE" -name .quest | sed "s|^$ARCHIVE/||; s|/\.quest$||" | sort
+    ;;
+stash)
+    ls -1 .stash 2>/dev/null || echo "q: stash is empty"
+    ;;
+*)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

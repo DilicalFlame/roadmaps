@@ -1,0 +1,98 @@
+% Web3 roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+A blockchain is a database that strangers keep in agreement without trusting each other, and a smart contract is a program
+that nobody can stop or quietly change once it is deployed.
+That combination of cryptography, distributed systems, economics and adversarial programming makes this field unforgiving:
+a bug is often a loss of real money within minutes.
+This roadmap trains you from your first hash to the clients, proofs and protocols the whole field runs on, and every attack
+you learn, you practice only on systems you own.
+\end{pqWindow}
+
+\pqSection{Rules of engagement}
+\begin{itemize}
+  \item \textbf{Test networks first.} Every quest runs on a local chain (Anvil, regtest, a local validator) or a public
+        testnet. Nothing in this roadmap needs real funds.
+  \item \textbf{Separate keys.} Create test only wallets for the roadmap. Never paste a key or mnemonic that holds real
+        value into a script, a repository, a browser console or a quest.
+  \item \textbf{Attack only what you own.} Exploits target your own contracts on your own chains and forks. Audits of
+        real projects happen on local copies, and findings go privately to the maintainers through their published
+        channel or bug bounty.
+  \item \textbf{No financial advice.} DeFi quests build and study mechanisms. They are not a recommendation to buy,
+        sell or provide liquidity to anything.
+\end{itemize}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{All systems}: Git, Node.js (LTS) with a package manager, Python 3, and Foundry (install
+        {\ttfamily foundryup} from getfoundry.sh, then run it to get {\ttfamily forge}, {\ttfamily cast},
+        {\ttfamily anvil} and {\ttfamily chisel}). A browser wallet with a fresh test account.
+  \item \textbf{Linux}: works for everything. {\ttfamily build-essential}, {\ttfamily pkg-config} and
+        {\ttfamily libssl-dev} for client and Rust builds, and Docker for devnets.
+  \item \textbf{macOS}: the Xcode command line tools and Homebrew. Docker Desktop or a Linux VM for multi client devnets.
+  \item \textbf{Windows}: use WSL2 with Ubuntu and follow the Linux steps; Foundry, Solana and most clients expect a Unix
+        shell.
+  \item \textbf{Bitcoin track}: Bitcoin Core ({\ttfamily bitcoind}, {\ttfamily bitcoin-cli}) for regtest, later a
+        Lightning implementation such as Core Lightning or LND.
+  \item \textbf{Nodes and clients}: an execution client (Geth, Nethermind, Besu, Erigon or Reth) and a consensus client
+        (Lighthouse, Prysm, Teku, Nimbus or Lodestar), Kurtosis or a similar tool for local devnets, and about
+        100 GB of free SSD for a testnet node.
+  \item \textbf{Security track}: Slither, Echidna or Medusa, Halmos and a symbolic executor such as Mythril, all
+        installable with {\ttfamily pip} or prebuilt binaries.
+  \item \textbf{ZK track}: Circom and snarkjs from npm, Noir with {\ttfamily noirup}, and later a Rust zkVM toolchain.
+  \item \textbf{Other chains}: Rust with {\ttfamily rustup}, the Solana CLI and Anchor, the Aptos or Sui CLI, Go for the
+        Cosmos SDK, and an IPFS implementation such as Kubo.
+  \item An editor with Solidity support (the Solidity language server or the Hardhat VS Code extension) and
+        rust-analyzer.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item The Bitcoin whitepaper, and \emph{Mastering Bitcoin} by Antonopoulos and Harding for the UTXO track.
+  \item The Ethereum whitepaper, the execution specs and the Yellow Paper; \emph{Mastering Ethereum} for a gentle start.
+  \item The Solidity documentation, cover to cover, plus the Foundry Book. Read the OpenZeppelin Contracts source as a
+        style reference.
+  \item The EIPs site: start with EIP-1559, EIP-2930, EIP-4844, ERC-20, ERC-721, ERC-4626 and ERC-4337.
+  \item The consensus specs repository for proof of stake, and the original PBFT, Tendermint and HotStuff papers.
+  \item The evm.codes opcode reference and its playground.
+  \item Public audit reports and contest findings: the best security textbook the field has.
+  \item \emph{Proofs, Arguments, and Zero-Knowledge} by Justin Thaler for the ZK track, with the Circom and Noir docs.
+  \item The BOLT specifications for Lightning, the BIPs, and the IPFS and W3C DID and Verifiable Credentials specs.
+\end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one workspace. The roadmap folder contains a ready template
+({\ttfamily roadmaps/web3/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item The workspace is one Foundry project. {\ttfamily playground/} is ignored by git and holds the quest you are
+        working on right now: contracts, tests, TypeScript or Python scripts. {\ttfamily ./q play} runs what it finds.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it to {\ttfamily quests/<rank>/<id>/}, and
+        {\ttfamily ./q test} keeps every archived contract test green.
+  \item Contracts you write twice move into {\ttfamily src/} (the hunter library) with tests; off chain helpers move into
+        {\ttfamily lib-ts/}. Later quests import them instead of starting from zero.
+  \item Dungeons, raids and bosses get their own project under {\ttfamily projects/}: a Foundry project, a Rust crate or
+        a full client, whatever the quest needs.
+  \item Keys never live in the workspace. Deploy with {\ttfamily cast wallet} keystores; {\ttfamily .env} holds RPC
+        endpoints only.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

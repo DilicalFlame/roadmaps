@@ -54,6 +54,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Computational Methods: Numerics, Simulation and Scientific Computing | [roadmaps/comp-methods](roadmaps/comp-methods) | 1133 quests, 14 tracks, 134 assessment questions |
 | Computer Graphics: Pixels, Shaders, Engines and Light | [roadmaps/graphics](roadmaps/graphics) | 2027 quests, 24 tracks, 228 assessment questions |
 | Data Analytics: Statistics, Tools, Visualization and Big Data | [roadmaps/data-analytics](roadmaps/data-analytics) | 4573 quests, 53 tracks, 516 assessment questions |
+| Web3 and Blockchain: Ledgers, Contracts and Decentralized Systems | [roadmaps/web3](roadmaps/web3) | 883 quests, 14 tracks, 138 assessment questions |
 
 ## Quick start
 
