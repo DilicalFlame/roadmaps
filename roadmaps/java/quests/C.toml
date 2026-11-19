@@ -1,11 +1,1491 @@
-# C-Rank: TODO theme
-# Level of this rank: Real structure and real tooling. Quests, some dungeons.
+# C-Rank: Streams and Threads
+# Level of this rank: Real structure and tooling. Half drills, half quests, a few dungeons.
 # List quests in the recommended order. Keep the boss block last.
 
 [[quest]]
-id = "c-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "generics-pair"
+title = "Generic Classes and Methods"
+track = "oop"
+kind = "drill"
+brief = "Write a generic `Pair<A, B>` with `map` methods, and generic static methods `swap` and `firstNonNull`. Show where the compiler infers types and where you must write a type witness."
+skills = ["generics", "type inference"]
+
+[[quest]]
+id = "bounded-generics"
+title = "Bounded Type Parameters"
+track = "oop"
+kind = "drill"
+brief = "Write `max` over a collection with `<T extends Comparable<? super T>>` and show a case that compiles only because of the `? super`, using a subclass of a comparable class."
+skills = ["bounded types", "Comparable"]
+
+[[quest]]
+id = "wildcards-pecs"
+title = "Producer Extends, Consumer Super"
+track = "oop"
+kind = "drill"
+brief = "Write `copy(List<? super T> dst, List<? extends T> src)` and `sumAll(Collection<? extends Number>)`. Show the assignments and calls that fail without each wildcard."
+skills = ["wildcards", "PECS"]
+
+[[quest]]
+id = "type-erasure"
+title = "Type Erasure"
+track = "oop"
+kind = "drill"
+brief = "Show three things erasure forbids (`new T()`, `instanceof List<String>`, overloads differing only in type arguments), find the bridge method in `javap` output, and pass a `Class<T>` token to work around one."
+skills = ["erasure", "bridge methods"]
+
+[[quest]]
+id = "sealed-shapes"
+title = "Sealed Hierarchies"
+track = "core"
+kind = "drill"
+brief = "Make `Shape` a sealed interface permitting three records, compute area with a switch that has no `default`, and show the compile error when a fourth permitted type is added."
+skills = ["sealed", "exhaustive switch"]
+
+[[quest]]
+id = "record-patterns"
+title = "Record Patterns"
+track = "core"
+kind = "drill"
+brief = "Match nested records such as `Line(Point(var x1, var y1), Point(var x2, var y2))` in a switch, with `when` guards for horizontal and vertical lines and null handled explicitly."
+skills = ["record patterns", "guards"]
+
+[[quest]]
+id = "unnamed-variables"
+title = "Unnamed Variables and Patterns"
+track = "core"
+kind = "drill"
+brief = "Use `_` for an unused catch parameter, lambda parameter, loop variable and pattern component, and show the code it cleans up in a record pattern switch."
+skills = ["unnamed variables"]
+
+[[quest]]
+id = "local-types"
+title = "Local Records, Enums and Interfaces"
+track = "core"
+kind = "drill"
+brief = "Use a local record as an intermediate type in a stream pipeline and a local enum for a method's internal states. Show what local types may and may not capture."
+skills = ["local records", "scoping"]
+
+[[quest]]
+id = "stream-flatmap"
+title = "flatMap"
+track = "coll"
+kind = "drill"
+brief = "Turn a list of files into a stream of words with `flatMap`, then do the same with `mapMulti`, and count distinct words per file and in total."
+skills = ["flatMap", "mapMulti"]
+
+[[quest]]
+id = "collectors-tomap"
+title = "toMap and Its Traps"
+track = "coll"
+kind = "drill"
+brief = "Collect records into a map and hit the duplicate key exception and the null value exception. Fix them with a merge function and a `TreeMap` supplier."
+skills = ["Collectors.toMap", "merge functions"]
+
+[[quest]]
+id = "stream-laziness"
+title = "Lazy Streams"
+track = "coll"
+kind = "drill"
+brief = "Use `peek` to show the order in which elements flow through a pipeline, that nothing runs without a terminal operation, and that `limit` stops an infinite `iterate` stream."
+skills = ["laziness", "short circuiting"]
+
+[[quest]]
+id = "primitive-streams"
+title = "Primitive Streams"
+track = "coll"
+kind = "drill"
+brief = "Use `IntStream.range`, `rangeClosed`, `boxed`, `mapToObj` and `String.chars` to build a multiplication grid, a histogram of letters and the first 20 primes."
+skills = ["IntStream", "boxing"]
+
+[[quest]]
+id = "sequenced-collections"
+title = "Sequenced Collections"
+track = "coll"
+kind = "drill"
+brief = "Use `getFirst`, `getLast`, `addFirst` and `reversed` on a `List`, a `Deque`, a `LinkedHashSet` and a `LinkedHashMap`, and show that `reversed` returns a live view."
+skills = ["SequencedCollection", "views"]
+
+[[quest]]
+id = "custom-collector"
+title = "Writing a Collector"
+track = "coll"
+kind = "quest"
+brief = "Write a collector with `Collector.of` that produces min, max, mean and standard deviation in one pass, and check it gives the same result on a parallel stream."
+skills = ["Collector.of", "combiner"]
+
+[[quest]]
+id = "teeing-and-gatherers"
+title = "Teeing and Gatherers"
+track = "coll"
+kind = "quest"
+brief = "Compute the cheapest and dearest product in one pass with `Collectors.teeing`, then compute moving averages with a fixed window gatherer and a gatherer of your own."
+skills = ["teeing", "Stream gatherers"]
+
+[[quest]]
+id = "mutable-keys-pitfalls"
+title = "Broken Keys"
+track = "coll"
+kind = "drill"
+brief = "Lose an entry in a `HashMap` by mutating its key, and lose an element in a `TreeSet` whose comparator is inconsistent with `equals`. Write a test that catches each."
+skills = ["hash keys", "comparator consistency"]
+
+[[quest]]
+id = "stream-vs-loop"
+title = "Streams or Loops"
+track = "coll"
+kind = "drill"
+brief = "Rewrite five loops of your own as streams and five streams as loops, then keep whichever reads better in each case and write one line on why."
+skills = ["readability", "style"]
+
+[[quest]]
+id = "parallel-streams"
+title = "Parallel Streams"
+track = "coll"
+kind = "quest"
+brief = "Measure a CPU heavy pipeline sequentially and in parallel, break a parallel stream by adding to a shared `ArrayList`, and show that a parallel stream over a `LinkedList` gains nothing."
+skills = ["parallel streams", "common pool"]
+
+[[quest]]
+id = "log-analysis-streams"
+title = "Log Analysis"
+track = "coll"
+kind = "quest"
+brief = "Analyze a few million lines of web server access logs with streams: requests per hour, top IPs, status code mix, slowest paths and the 95th percentile latency per path, streamed without loading the file."
+skills = ["streams", "Files.lines", "Collectors"]
+
+[[quest]]
+id = "room-booking"
+title = "Room Booking with TreeMap"
+track = "coll"
+kind = "quest"
+brief = "Book meeting rooms by time interval, rejecting overlaps with `floorEntry` and `ceilingEntry`, and list free slots of a day. All operations are logarithmic."
+skills = ["NavigableMap", "intervals"]
+
+[[quest]]
+id = "multimap"
+title = "A Multimap"
+track = "coll"
+kind = "quest"
+brief = "Write a `ListMultimap<K, V>` with put, get, remove, `asMap` views and stream support, tested with the same scenarios as a well known library implementation."
+skills = ["API design", "views"]
+
+[[quest]]
+id = "lines-spliterator"
+title = "A Custom Spliterator"
+track = "coll"
+kind = "quest"
+brief = "Stream fixed length records out of a large binary file with your own `Spliterator` that can split by file ranges, and show a parallel stream using the splits."
+skills = ["Spliterator", "parallelism"]
+
+[[quest]]
+id = "gradle-multi-project"
+title = "Gradle Multi Project"
+track = "tooling"
+kind = "quest"
+brief = "A Gradle build with an app and two libraries, a convention plugin in `buildSrc` for shared settings, and a version catalog for every dependency."
+skills = ["Gradle", "convention plugins", "version catalogs"]
+
+[[quest]]
+id = "gradle-custom-task"
+title = "A Gradle Task of Your Own"
+track = "tooling"
+kind = "quest"
+brief = "Write a task with declared inputs and outputs that generates a `BuildInfo` class with the version and git commit, and show it is up to date on the second run."
+skills = ["Gradle tasks", "incremental builds"]
+
+[[quest]]
+id = "dependency-conflicts"
+title = "Version Conflicts"
+track = "tooling"
+kind = "drill"
+brief = "Create a conflict between two versions of one library through transitive dependencies. Show which version Maven and Gradle each pick, and force the one you want in both."
+skills = ["dependency mediation", "conflict resolution"]
+
+[[quest]]
+id = "bom-platforms"
+title = "BOMs and Platforms"
+track = "tooling"
+kind = "drill"
+brief = "Import a BOM in Maven and a platform in Gradle to align the versions of a library family, and write your own BOM for your multi module project."
+skills = ["BOM", "platforms"]
+
+[[quest]]
+id = "jpms-modules"
+title = "The Module System"
+track = "tooling"
+kind = "quest"
+brief = "Split an app into named modules with `module-info.java`, export only the API package, provide a plugin through `provides` and `ServiceLoader`, and show the error when code reaches into a non exported package."
+skills = ["JPMS", "ServiceLoader"]
+
+[[quest]]
+id = "jlink-runtime"
+title = "A Custom Runtime"
+track = "tooling"
+kind = "quest"
+brief = "Build a trimmed runtime for your modular app with `jlink`, find the modules it needs with `jdeps`, and compare its size and startup with the full JDK."
+skills = ["jlink", "jdeps"]
+
+[[quest]]
+id = "jpackage-installer"
+title = "Native Installers"
+track = "tooling"
+kind = "quest"
+brief = "Package one of your desktop apps as a native installer for your OS with `jpackage`, with an icon and a bundled runtime, and install it on a clean user account."
+skills = ["jpackage"]
+
+[[quest]]
+id = "static-analysis"
+title = "Static Analysis"
+track = "tooling"
+kind = "quest"
+brief = "Run SpotBugs and Error Prone on your projects, fix every real finding, suppress the false ones with a reason, and make new findings fail the build."
+skills = ["SpotBugs", "Error Prone"]
+
+[[quest]]
+id = "ci-pipeline"
+title = "Continuous Integration"
+track = "tooling"
+kind = "quest"
+brief = "A CI workflow that builds and tests on two JDK versions and three operating systems with dependency caching, publishes test reports, and blocks a merge on failure."
+skills = ["CI", "build matrix"]
+
+[[quest]]
+id = "publish-library"
+title = "Publishing a Library"
+track = "tooling"
+kind = "quest"
+brief = "Publish a library with sources and javadoc jars to your local Maven repository and to a file based repository, and consume it from another project by coordinates."
+skills = ["maven-publish", "artifacts"]
+
+[[quest]]
+id = "release-versioning"
+title = "Versions and Releases"
+track = "tooling"
+kind = "drill"
+brief = "Cut a release of your library with semantic versioning: a git tag, a version set from the tag, a changelog entry, and a build that refuses snapshot dependencies in a release."
+skills = ["semver", "release process"]
+
+[[quest]]
+id = "reproducible-builds"
+title = "Reproducible Jars"
+track = "tooling"
+kind = "quest"
+brief = "Build the same jar twice and compare the checksums. Fix timestamps and file order until two builds on two machines produce byte identical artifacts."
+skills = ["reproducibility", "checksums"]
+
+[[quest]]
+id = "java-scripts"
+title = "Java as a Scripting Language"
+track = "tooling"
+kind = "drill"
+brief = "Turn a utility into a single file script with a shebang line, then into a JBang script with a dependency, and run multi file source programs straight from source."
+skills = ["source launcher", "JBang"]
+
+[[quest]]
+id = "lombok-and-records"
+title = "Lombok and Its Alternatives"
+track = "tooling"
+kind = "drill"
+brief = "Annotate a data class with Lombok, look at the generated code with `delombok`, then replace it with a record and decide which classes in your code base still need it."
+skills = ["Lombok", "annotation processing"]
+
+[[quest]]
+id = "mockito-basics"
+title = "Mockito"
+track = "testing"
+kind = "drill"
+brief = "Test a service that depends on a repository and a mailer with Mockito mocks: stub returns and exceptions, and check the right email is sent once and only once."
+skills = ["Mockito", "stubbing"]
+
+[[quest]]
+id = "mockito-captors"
+title = "Verifying Interactions"
+track = "testing"
+kind = "drill"
+brief = "Use argument captors, `inOrder`, `never` and argument matchers to verify a payment flow, then remove one verification that only tests implementation details."
+skills = ["ArgumentCaptor", "verification"]
+
+[[quest]]
+id = "mocks-vs-fakes"
+title = "Mocks or Fakes"
+track = "testing"
+kind = "quest"
+brief = "Test the same order service twice, once with mocks and once with an in memory fake repository. Refactor the service internals and count which tests break."
+skills = ["test doubles", "brittle tests"]
+
+[[quest]]
+id = "nested-tagged-tests"
+title = "Organizing Tests"
+track = "testing"
+kind = "drill"
+brief = "Group a test class with `@Nested` contexts, tag slow tests, and run only fast tests by default with a build option that runs everything."
+skills = ["@Nested", "tags"]
+
+[[quest]]
+id = "test-data-builders"
+title = "Test Data Builders"
+track = "testing"
+kind = "drill"
+brief = "Replace long object construction in tests with test data builders that have sensible defaults, so each test names only the fields it cares about."
+skills = ["test builders", "readability"]
+
+[[quest]]
+id = "property-based-tests"
+title = "Property Based Testing"
+track = "testing"
+kind = "quest"
+brief = "Test your sort, your CSV reader and your JSON writer with jqwik properties (round trips, invariants, comparison with a model), and read the shrunk counterexample of a bug it finds."
+skills = ["jqwik", "properties", "shrinking"]
+
+[[quest]]
+id = "golden-file-tests"
+title = "Golden Files"
+track = "testing"
+kind = "quest"
+brief = "Test a report generator by comparing its output with an approved file, with a flag that rewrites the approved file and a readable diff on failure."
+skills = ["approval tests", "snapshots"]
+
+[[quest]]
+id = "integration-test-split"
+title = "Unit and Integration Tests"
+track = "testing"
+kind = "drill"
+brief = "Separate unit and integration tests with the Failsafe plugin or Gradle test suites, so integration tests run in their own phase with their own reports."
+skills = ["Failsafe", "test suites"]
+
+[[quest]]
+id = "testcontainers-postgres"
+title = "Real Databases in Tests"
+track = "testing"
+kind = "quest"
+brief = "Test your JDBC code against a real Postgres in a container with Testcontainers, with schema migrations applied once and each test isolated in a rolled back transaction."
+skills = ["Testcontainers", "integration tests"]
+
+[[quest]]
+id = "deterministic-tests"
+title = "Flaky No More"
+track = "testing"
+kind = "quest"
+brief = "Write three flaky tests (time, randomness, ordering of a `HashMap`), run them 100 times to measure the flake rate, and make each deterministic."
+skills = ["flaky tests", "determinism"]
+
+[[quest]]
+id = "mutation-testing"
+title = "Mutation Testing"
+track = "testing"
+kind = "quest"
+brief = "Run PIT on one of your libraries, read the surviving mutants, and add tests until the mutation score passes 85 percent. Note which survivors were equivalent mutants."
+skills = ["PIT", "mutation score"]
+
+[[quest]]
+id = "http-api-tests"
+title = "Testing an HTTP API"
+track = "testing"
+kind = "quest"
+brief = "Test your to do API end to end over HTTP, and stub the third party service it calls with WireMock, including slow and failing responses."
+skills = ["API tests", "WireMock"]
+
+[[quest]]
+id = "archunit-rules"
+title = "Architecture Tests"
+track = "testing"
+kind = "quest"
+brief = "Write ArchUnit rules that keep the domain package free of framework imports, forbid cycles between packages and enforce naming, and break each rule once to see it fail."
+skills = ["ArchUnit"]
+
+[[quest]]
+id = "remote-debugging"
+title = "Remote Debugging"
+track = "testing"
+kind = "drill"
+brief = "Start a service with the JDWP agent, attach your IDE from outside, and debug a request with a breakpoint, an evaluated expression and a watch."
+skills = ["JDWP", "remote debug"]
+
+[[quest]]
+id = "completablefuture-basics"
+title = "CompletableFuture"
+track = "conc"
+kind = "drill"
+brief = "Chain `supplyAsync`, `thenApply`, `thenCompose` and `thenCombine` on simulated slow lookups, handle an exception with `exceptionally`, and show which thread runs each stage."
+skills = ["CompletableFuture", "async"]
+
+[[quest]]
+id = "price-aggregator"
+title = "Price Aggregator"
+track = "conc"
+kind = "quest"
+brief = "Ask five simulated shops for a price in parallel, take the best answer within 500 ms, use a fallback for failures and timeouts, and log how long each one took."
+skills = ["allOf", "orTimeout", "fallbacks"]
+
+[[quest]]
+id = "reentrantlock-conditions"
+title = "Locks and Conditions"
+track = "conc"
+kind = "quest"
+brief = "Rebuild your bounded buffer with a `ReentrantLock` and two `Condition`s, add a timed `offer`, and compare fairness on and off under contention."
+skills = ["ReentrantLock", "Condition"]
+
+[[quest]]
+id = "readwritelock-cache"
+title = "Read Write Locks"
+track = "conc"
+kind = "quest"
+brief = "Protect a read mostly cache with a `ReentrantReadWriteLock`, measure throughput against a plain lock with 16 readers and 1 writer, then try a `StampedLock` optimistic read."
+skills = ["ReadWriteLock", "StampedLock"]
+
+[[quest]]
+id = "latch-barrier-phaser"
+title = "Latches and Barriers"
+track = "conc"
+kind = "drill"
+brief = "Start ten runners at once with a `CountDownLatch`, run a simulation in steps with a `CyclicBarrier`, and let workers join and leave between phases with a `Phaser`."
+skills = ["CountDownLatch", "CyclicBarrier", "Phaser"]
+
+[[quest]]
+id = "semaphore-limit"
+title = "Limiting Concurrency"
+track = "conc"
+kind = "drill"
+brief = "Allow at most three simultaneous downloads among twenty tasks with a `Semaphore`, and show the limit holds with a counter of active tasks."
+skills = ["Semaphore"]
+
+[[quest]]
+id = "blockingqueue-pipeline"
+title = "A Three Stage Pipeline"
+track = "conc"
+kind = "quest"
+brief = "Read, transform and write records in three thread stages joined by bounded `BlockingQueue`s, with back pressure, clean shutdown through a poison pill and error propagation."
+skills = ["BlockingQueue", "pipelines", "shutdown"]
+
+[[quest]]
+id = "scheduled-executor"
+title = "Scheduled Tasks"
+track = "conc"
+kind = "drill"
+brief = "Run a heartbeat at a fixed rate and a cleanup with a fixed delay, make one task slower than its period and explain what happens, and show that an uncaught exception silently cancels a task."
+skills = ["ScheduledExecutorService"]
+
+[[quest]]
+id = "fork-join"
+title = "Fork Join"
+track = "conc"
+kind = "quest"
+brief = "Sum an array and merge sort it with `RecursiveTask` on a `ForkJoinPool`, tune the sequential threshold and measure the speedup over one thread."
+skills = ["ForkJoinPool", "work stealing"]
+
+[[quest]]
+id = "virtual-threads-first"
+title = "Virtual Threads"
+track = "conc"
+kind = "drill"
+brief = "Start 100 000 tasks that sleep one second on virtual threads and on a platform thread pool, and compare wall time and memory. Show a thread dump with virtual threads."
+skills = ["virtual threads"]
+
+[[quest]]
+id = "threadlocal-scopedvalue"
+title = "ThreadLocal and ScopedValue"
+track = "conc"
+kind = "drill"
+brief = "Pass a request id through calls with a `ThreadLocal`, show it leaking between tasks on a pool when not removed, and rewrite it with a `ScopedValue`."
+skills = ["ThreadLocal", "ScopedValue"]
+
+[[quest]]
+id = "atomic-cas"
+title = "Compare and Swap"
+track = "conc"
+kind = "drill"
+brief = "Track a running maximum with a CAS loop on `AtomicLong`, then with `accumulateAndGet`, and compare `AtomicLong` and `LongAdder` under heavy contention."
+skills = ["CAS", "LongAdder"]
+
+[[quest]]
+id = "safe-publication"
+title = "Safe Publication"
+track = "conc"
+kind = "drill"
+brief = "Write double checked locking without `volatile` and explain the reordering that breaks it, then fix it three ways: `volatile`, a holder class and an enum singleton."
+skills = ["safe publication", "final fields"]
+
+[[quest]]
+id = "dining-philosophers"
+title = "Dining Philosophers"
+track = "conc"
+kind = "quest"
+brief = "Simulate the dining philosophers until they deadlock, then solve it with resource ordering, with a waiter semaphore and with `tryLock` and back off. Report meals eaten per philosopher for fairness."
+skills = ["deadlock", "starvation"]
+
+[[quest]]
+id = "concurrency-stress-tests"
+title = "Stress Testing Concurrency"
+track = "conc"
+kind = "quest"
+brief = "Write a harness that starts many threads at the same instant, hammers a data structure and checks invariants afterwards. Use it to find a real bug in one of your concurrent classes and fix it."
+skills = ["stress tests", "invariants"]
+
+[[quest]]
+id = "concurrent-crawler"
+title = "A Concurrent Crawler"
+track = "conc"
+kind = "dungeon"
+brief = "Crawl a site you run locally with virtual threads: depth and page limits, a per host concurrency limit, deduplication of URLs, cancellation of everything on Ctrl C, and a report of broken links."
+skills = ["virtual threads", "coordination", "cancellation"]
+
+[[quest]]
+id = "nio-buffers"
+title = "ByteBuffer"
+track = "io"
+kind = "drill"
+brief = "Show what `flip`, `clear`, `compact`, `mark` and `reset` do to position and limit, read a big endian and a little endian int from the same bytes, and compare heap and direct buffers."
+skills = ["ByteBuffer", "byte order"]
+
+[[quest]]
+id = "filechannel-mmap"
+title = "Channels and Memory Mapping"
+track = "io"
+kind = "drill"
+brief = "Copy a large file with `FileChannel.transferTo`, and count lines in a several gigabyte file through a memory mapped buffer. Compare with a buffered reader."
+skills = ["FileChannel", "MappedByteBuffer"]
+
+[[quest]]
+id = "watch-service"
+title = "Watching a Directory"
+track = "io"
+kind = "quest"
+brief = "Watch a folder tree with `WatchService`, debounce bursts of events, and rerun a command when a source file changes, including in folders created after startup."
+skills = ["WatchService", "debouncing"]
+
+[[quest]]
+id = "zip-archives"
+title = "Zip Files"
+track = "io"
+kind = "quest"
+brief = "Zip and unzip a folder with `ZipOutputStream` and with the zip `FileSystem`, and reject entries whose path escapes the target folder."
+skills = ["zip", "zip slip"]
+
+[[quest]]
+id = "gzip-streams"
+title = "Compression Streams"
+track = "io"
+kind = "drill"
+brief = "Compress and decompress files with `GZIPOutputStream` and `Deflater` at several levels, and print size and time for text, images and random bytes."
+skills = ["GZIP", "Deflater"]
+
+[[quest]]
+id = "uri-handling"
+title = "URIs Done Right"
+track = "io"
+kind = "drill"
+brief = "Parse, normalize and resolve relative URIs with `URI`, encode path segments and query values correctly, and list five cases where string concatenation gets it wrong."
+skills = ["URI", "encoding"]
+
+[[quest]]
+id = "process-builder"
+title = "Running Processes"
+track = "io"
+kind = "quest"
+brief = "Run external commands with `ProcessBuilder`, capture stdout and stderr without deadlocking on full pipes, set a timeout, and chain two processes with `startPipeline`."
+skills = ["ProcessBuilder", "pipes"]
+
+[[quest]]
+id = "file-locking"
+title = "File Locks"
+track = "io"
+kind = "drill"
+brief = "Make two instances of a program coordinate on a shared file with `FileLock`, so only one writes at a time, and show what happens when one is killed while holding the lock."
+skills = ["FileLock", "interprocess"]
+
+[[quest]]
+id = "udp-datagrams"
+title = "UDP"
+track = "io"
+kind = "quest"
+brief = "A UDP time server and client with `DatagramSocket`, a client side timeout and retry, and a simulated packet loss mode that drops a share of replies."
+skills = ["UDP", "DatagramSocket"]
+
+[[quest]]
+id = "multi-client-chat"
+title = "Chat Server"
+track = "io"
+kind = "quest"
+brief = "A TCP chat server with a thread per client, nicknames, rooms, private messages and clean handling of clients that disconnect mid message, plus a console client."
+skills = ["sockets", "threads", "protocol design"]
+
+[[quest]]
+id = "async-http-client"
+title = "Many Requests at Once"
+track = "io"
+kind = "quest"
+brief = "Fetch 200 pages from a local server with `HttpClient.sendAsync` over HTTP/2, limit concurrency, and report latency percentiles and errors."
+skills = ["sendAsync", "HTTP/2"]
+
+[[quest]]
+id = "tls-client-basics"
+title = "TLS Basics"
+track = "io"
+kind = "quest"
+brief = "Run a local TLS server with a self signed certificate made with `keytool`, connect with `SSLSocket`, print the certificate chain, and make the client trust it through its own trust store."
+skills = ["TLS", "keytool", "trust stores"]
+
+[[quest]]
+id = "kv-text-protocol"
+title = "A Tiny Key Value Server"
+track = "io"
+kind = "quest"
+brief = "A key value server over TCP with a line based protocol (`GET`, `SET` with expiry, `DEL`, `INCR`), many concurrent clients, and a load test client that checks every reply."
+skills = ["protocols", "concurrency"]
+
+[[quest]]
+id = "http-server-from-sockets"
+title = "HTTP from Raw Sockets"
+track = "io"
+kind = "dungeon"
+brief = "An HTTP/1.1 server on plain sockets: request line and header parsing with limits, keep alive, chunked responses, a router, static files and a thread pool. It must survive a load test and malformed requests."
+skills = ["HTTP/1.1", "parsing", "servers"]
+
+[[quest]]
+id = "jdbc-transactions"
+title = "Transactions"
+track = "data"
+kind = "quest"
+brief = "Transfer money between rows with commit and rollback, then run two transfers concurrently at two isolation levels and show an anomaly at the weaker one."
+skills = ["transactions", "isolation levels"]
+
+[[quest]]
+id = "sql-injection-lab"
+title = "SQL Injection in Your Own App"
+track = "data"
+kind = "drill"
+brief = "Build a login query by string concatenation in a local app, log in without the password, then fix it with a `PreparedStatement` and add a regression test with the attack string."
+skills = ["SQL injection", "prepared statements"]
+
+[[quest]]
+id = "jdbc-dao-pool"
+title = "A Data Access Layer"
+track = "data"
+kind = "quest"
+brief = "A DAO layer for a small shop schema on JDBC with a HikariCP pool, row mappers, batch inserts and transactions spanning several DAOs, tested with Testcontainers."
+skills = ["JDBC", "connection pools", "DAO"]
+
+[[quest]]
+id = "flyway-migrations"
+title = "Schema Migrations"
+track = "data"
+kind = "drill"
+brief = "Manage your schema with Flyway: three versioned migrations, a repeatable view, and a test that migrates an empty database to the latest version."
+skills = ["Flyway", "migrations"]
+
+[[quest]]
+id = "jpa-first-entity"
+title = "JPA Entities"
+track = "data"
+kind = "drill"
+brief = "Map an entity with JPA and Hibernate, persist, find, update and remove it, and print the SQL Hibernate runs. Show when changes are flushed without an explicit save."
+skills = ["JPA", "persistence context"]
+
+[[quest]]
+id = "jpa-relationships"
+title = "Relationships"
+track = "data"
+kind = "quest"
+brief = "Map a library schema with one to many, many to one and many to many associations, cascades and orphan removal, and test what each cascade does."
+skills = ["JPA associations", "cascades"]
+
+[[quest]]
+id = "n-plus-one"
+title = "The N+1 Problem"
+track = "data"
+kind = "drill"
+brief = "Load 100 authors and their books and count the queries in the SQL log. Fix it with a fetch join and with an entity graph, and assert the query count in a test."
+skills = ["N+1", "fetch joins"]
+
+[[quest]]
+id = "jackson-advanced"
+title = "Jackson in Depth"
+track = "data"
+kind = "quest"
+brief = "Serialize a sealed hierarchy with type information, write a custom serializer and deserializer for a money type, and stream a huge JSON array without loading it."
+skills = ["Jackson", "polymorphism", "streaming"]
+
+[[quest]]
+id = "xml-three-ways"
+title = "XML Three Ways"
+track = "data"
+kind = "quest"
+brief = "Parse the same XML file with DOM, SAX and StAX, compare memory use on a large file, and disable external entities so it cannot read local files."
+skills = ["XML", "XXE"]
+
+[[quest]]
+id = "yaml-config"
+title = "Typed Configuration"
+track = "data"
+kind = "drill"
+brief = "Load a YAML configuration into records with validation, environment variable overrides and a clear error that names the bad key and line."
+skills = ["YAML", "configuration"]
+
+[[quest]]
+id = "caching-caffeine"
+title = "Caches"
+track = "data"
+kind = "drill"
+brief = "Put a Caffeine cache in front of a slow lookup with size and time based eviction, read its hit rate, and avoid a stampede with a loading cache."
+skills = ["Caffeine", "eviction"]
+
+[[quest]]
+id = "binary-format-design"
+title = "Design a Binary Format"
+track = "data"
+kind = "quest"
+brief = "Design a binary file format for a time series with a magic number, version, header, records and a CRC32 per block. Writer and reader detect truncation and corruption."
+skills = ["file formats", "CRC32", "versioning"]
+
+[[quest]]
+id = "csv-importer"
+title = "Bulk Importer"
+track = "data"
+kind = "quest"
+brief = "Import a CSV with millions of rows into a database in batches with a progress line, rejected rows written to an error file, and a resume option after a crash."
+skills = ["batching", "JDBC", "idempotency"]
+
+[[quest]]
+id = "log-structured-kv"
+title = "A Log Structured Store"
+track = "data"
+kind = "dungeon"
+brief = "A key value store on an append only log with an in memory index, hint files for fast startup, compaction of old segments and crash recovery tested by killing it mid write."
+skills = ["append only logs", "compaction", "recovery"]
+
+[[quest]]
+id = "unicode-normalization"
+title = "Text Is Hard"
+track = "core"
+kind = "drill"
+brief = "Compare strings that look the same but differ in normalization with `Normalizer`, fold case for a Turkish dotted i, and sort names correctly for two languages with `Collator`."
+skills = ["Normalizer", "Collator", "locale"]
+
+[[quest]]
+id = "i18n-bundles"
+title = "Speaking Three Languages"
+track = "core"
+kind = "quest"
+brief = "Translate one of your tools into three languages with `ResourceBundle`, plural rules with `MessageFormat` choice patterns, and dates and numbers formatted per locale. Missing keys fall back to English."
+skills = ["ResourceBundle", "MessageFormat", "i18n"]
+
+[[quest]]
+id = "annotations-first"
+title = "Custom Annotations"
+track = "core"
+kind = "drill"
+brief = "Define `@Range(min, max)` with runtime retention, put it on record components, and write a validator that reads it by reflection and reports every violation."
+skills = ["annotations", "retention"]
+
+[[quest]]
+id = "reflection-basics"
+title = "Reflection"
+track = "core"
+kind = "drill"
+brief = "List the fields, methods and constructors of any class named on the command line, invoke a method by name with arguments, and show what `setAccessible` can and cannot open under modules."
+skills = ["reflection", "Class"]
+
+[[quest]]
+id = "result-type"
+title = "Errors as Values"
+track = "core"
+kind = "quest"
+brief = "Write a sealed `Result<T>` with `Ok` and `Err` records and `map`, `flatMap` and `recover`, use it in a parser, and compare the call sites with the exception based version."
+skills = ["sealed types", "error handling"]
+
+[[quest]]
+id = "lts-features-tour"
+title = "Ten Years of Java"
+track = "core"
+kind = "quest"
+brief = "Take an old style Java 8 program of yours and modernize it feature by feature: `var`, switch expressions, text blocks, records, sealed types, patterns and sequenced collections, one commit per feature with tests green throughout."
+skills = ["modern Java", "refactoring"]
+
+[[quest]]
+id = "typesafe-container"
+title = "A Type Safe Heterogeneous Container"
+track = "oop"
+kind = "quest"
+brief = "A `Settings` object keyed by typed keys (`Key<Integer>`, `Key<Duration>`) that returns values of the right type without casts at the call site, with defaults and immutable snapshots."
+skills = ["generics", "type tokens"]
+
+[[quest]]
+id = "solid-refactor"
+title = "Breaking Up a God Class"
+track = "oop"
+kind = "quest"
+brief = "Take one of your biggest classes, write characterization tests, then split it into classes with one responsibility each behind interfaces. The tests stay green at every commit."
+skills = ["SOLID", "refactoring"]
+
+[[quest]]
+id = "observer-event-bus"
+title = "An Event Bus"
+track = "oop"
+kind = "quest"
+brief = "A typed event bus where listeners subscribe to an event class and its subtypes, can unsubscribe, and a failing listener does not stop the others. Delivery order is documented and tested."
+skills = ["observer", "generics"]
+
+[[quest]]
+id = "decorator-streams"
+title = "Decorators"
+track = "oop"
+kind = "drill"
+brief = "Wrap a `DataSource` interface with compression, encryption and logging decorators that stack in any order, the same way `java.io` streams wrap each other."
+skills = ["decorator pattern"]
+
+[[quest]]
+id = "visitor-vs-patterns"
+title = "Visitor or Pattern Matching"
+track = "oop"
+kind = "quest"
+brief = "Evaluate, print and simplify an expression tree first with the visitor pattern, then with a sealed interface and switch patterns. Add a new node type and a new operation to each and compare the changes."
+skills = ["visitor", "sealed types", "expression problem"]
+
+[[quest]]
+id = "manual-di"
+title = "Dependency Injection by Hand"
+track = "oop"
+kind = "drill"
+brief = "Wire an application with constructor injection only and a single composition root in `main`, so every class can be built in a test with fakes and no framework."
+skills = ["dependency injection", "composition root"]
+
+[[quest]]
+id = "retry-helper"
+title = "A Retry Helper"
+track = "oop"
+kind = "drill"
+brief = "Design a small API that retries any `Callable` with a policy built from functional interfaces: attempts, back off, which exceptions to retry, and a hook on each failure."
+skills = ["API design", "functional interfaces"]
+
+[[quest]]
+id = "copying-objects"
+title = "Copying Objects"
+track = "oop"
+kind = "drill"
+brief = "Implement `clone` for a class with a mutable list and show the shallow copy bug, then replace it with a copy constructor and a static factory. Explain why `Cloneable` is avoided."
+skills = ["clone", "copy constructors"]
+
+[[quest]]
+id = "fluent-html-dsl"
+title = "A Fluent HTML Builder"
+track = "oop"
+kind = "quest"
+brief = "A fluent Java API that builds HTML with nested elements and attributes, escapes text automatically, and makes some invalid structures impossible to express at compile time."
+skills = ["fluent API", "DSL design"]
+
+[[quest]]
+id = "domain-modeling-sealed"
+title = "Making Illegal States Unrepresentable"
+track = "oop"
+kind = "quest"
+brief = "Model orders and payments with sealed interfaces and records so an unpaid order cannot ship and a refund needs a captured payment, enforced by types rather than runtime checks where possible."
+skills = ["domain modeling", "sealed types", "records"]
+
+[[quest]]
+id = "binary-heap"
+title = "Binary Heap"
+track = "dsa"
+kind = "quest"
+brief = "A generic binary min heap on an array with insert, extract, peek, decrease key and heapify in linear time, then heapsort with it. Test against `PriorityQueue`."
+skills = ["heaps", "heapsort"]
+
+[[quest]]
+id = "avl-tree"
+title = "AVL Tree"
+track = "dsa"
+kind = "quest"
+brief = "A self balancing AVL tree map with insert, delete, rotations and height checks after every operation, plus an in order iterator. Insert a million sorted keys and print the height."
+skills = ["AVL", "rotations"]
+
+[[quest]]
+id = "graph-representations"
+title = "Graphs in Memory"
+track = "dsa"
+kind = "drill"
+brief = "Load an edge list into an adjacency list and an adjacency matrix, and compare memory and the time to list neighbors and test an edge on a sparse and a dense graph."
+skills = ["graphs", "adjacency list"]
+
+[[quest]]
+id = "bfs-grid"
+title = "Shortest Path on a Grid"
+track = "dsa"
+kind = "drill"
+brief = "Find the shortest path through a maze read from a text file with breadth first search, and print the maze with the path drawn in."
+skills = ["BFS", "path reconstruction"]
+
+[[quest]]
+id = "topological-sort"
+title = "Topological Sort"
+track = "dsa"
+kind = "drill"
+brief = "Order build tasks from their dependencies with Kahn's algorithm and with depth first search, and report a cycle with its members when there is one."
+skills = ["topological sort", "cycle detection"]
+
+[[quest]]
+id = "dijkstra-routes"
+title = "Dijkstra"
+track = "dsa"
+kind = "quest"
+brief = "Find shortest routes in a road network of thousands of cities with Dijkstra and a `PriorityQueue`, print the route, and compare with Bellman Ford on a graph with a negative edge."
+skills = ["Dijkstra", "Bellman Ford"]
+
+[[quest]]
+id = "union-find"
+title = "Union Find"
+track = "dsa"
+kind = "drill"
+brief = "A disjoint set with union by rank and path compression. Count connected components of a big random graph and show the speedup over the naive version."
+skills = ["disjoint sets"]
+
+[[quest]]
+id = "kruskal-prim"
+title = "Minimum Spanning Trees"
+track = "dsa"
+kind = "quest"
+brief = "Compute minimum spanning trees with Kruskal on your union find and with Prim on your heap, check they have the same weight, and use one to cluster points on a plane."
+skills = ["MST", "Kruskal", "Prim"]
+
+[[quest]]
+id = "trie-autocomplete"
+title = "Trie Autocomplete"
+track = "dsa"
+kind = "quest"
+brief = "Load a dictionary into a trie and suggest the ten most frequent completions of a prefix as the user types, then shrink memory with arrays or a compressed trie."
+skills = ["trie", "prefix search"]
+
+[[quest]]
+id = "dp-coin-change"
+title = "Dynamic Programming"
+track = "dsa"
+kind = "drill"
+brief = "Solve coin change (fewest coins and number of ways) and the longest increasing subsequence with memoized recursion and with a bottom up table, and print the chosen items."
+skills = ["dynamic programming", "memoization"]
+
+[[quest]]
+id = "knapsack"
+title = "Knapsack"
+track = "dsa"
+kind = "drill"
+brief = "Solve 0/1 knapsack with a table, reduce it to one row, and reconstruct which items were chosen. Compare with a greedy solution that fails."
+skills = ["knapsack", "space optimization"]
+
+[[quest]]
+id = "lcs-diff"
+title = "A diff Tool"
+track = "dsa"
+kind = "quest"
+brief = "Compare two text files line by line with the longest common subsequence and print a unified diff with context, matching the hunks of the standard tool on several examples."
+skills = ["LCS", "diff"]
+
+[[quest]]
+id = "n-queens"
+title = "N Queens"
+track = "dsa"
+kind = "drill"
+brief = "Count solutions to N queens up to N = 14 with backtracking, then speed it up with bit masks and compare the times."
+skills = ["backtracking", "bit masks"]
+
+[[quest]]
+id = "sudoku-solver"
+title = "Sudoku Solver"
+track = "dsa"
+kind = "quest"
+brief = "Solve sudoku puzzles from a file with constraint propagation and backtracking, choosing the cell with the fewest candidates first, and report solving time for a hard set."
+skills = ["constraint propagation", "search"]
+
+[[quest]]
+id = "kmp-search"
+title = "String Search"
+track = "dsa"
+kind = "drill"
+brief = "Implement Knuth Morris Pratt and compare it with `indexOf` and naive search on a worst case input such as many `a`s followed by `b`."
+skills = ["KMP", "failure function"]
+
+[[quest]]
+id = "greedy-intervals"
+title = "Greedy Scheduling"
+track = "dsa"
+kind = "drill"
+brief = "Pick the most non overlapping meetings, merge overlapping intervals, and find the minimum number of rooms. Prove to yourself why the greedy choice works for the first."
+skills = ["greedy", "intervals"]
+
+[[quest]]
+id = "monotonic-deque"
+title = "Sliding Window Maximum"
+track = "dsa"
+kind = "drill"
+brief = "Compute the maximum of every window of size k in linear time with a monotonic `ArrayDeque`, and the next greater element of every item with a monotonic stack."
+skills = ["monotonic queue", "monotonic stack"]
+
+[[quest]]
+id = "bitset-tricks"
+title = "BitSet"
+track = "dsa"
+kind = "drill"
+brief = "Rewrite your sieve with `java.util.BitSet`, compute set operations on large sets of ids with it, and compare memory with a `HashSet<Integer>`."
+skills = ["BitSet", "memory"]
+
+[[quest]]
+id = "spring-boot-first"
+title = "Spring Boot"
+track = "web"
+kind = "drill"
+brief = "Generate a Spring Boot app, add a REST controller and the actuator, and look at `/actuator/health`, `/actuator/beans` and the startup log to see what auto configuration did."
+skills = ["Spring Boot", "actuator"]
+
+[[quest]]
+id = "spring-di"
+title = "The Spring Container"
+track = "web"
+kind = "drill"
+brief = "Wire services with constructor injection, a `@Configuration` class, a bean chosen by profile and one by qualifier. Show the error for two candidates of the same type."
+skills = ["dependency injection", "profiles"]
+
+[[quest]]
+id = "spring-config-properties"
+title = "Configuration Properties"
+track = "web"
+kind = "drill"
+brief = "Bind settings to a validated `@ConfigurationProperties` record, override them by profile, environment variable and command line, and fail startup on invalid values."
+skills = ["externalized configuration"]
+
+[[quest]]
+id = "spring-rest-crud"
+title = "A REST API in Spring"
+track = "web"
+kind = "quest"
+brief = "Port your to do API to Spring Boot with validation, problem detail errors, proper status codes, ETags for conditional updates and pagination of the list endpoint."
+skills = ["Spring MVC", "REST", "validation"]
+
+[[quest]]
+id = "spring-data-jpa"
+title = "Spring Data"
+track = "web"
+kind = "quest"
+brief = "Back the API with Spring Data JPA and Postgres, with derived queries, a custom query, pagination and sorting, Flyway migrations and auditing of created and updated times."
+skills = ["Spring Data JPA", "repositories"]
+
+[[quest]]
+id = "spring-boot-tests"
+title = "Testing Spring Apps"
+track = "web"
+kind = "quest"
+brief = "Test the controller with `@WebMvcTest`, the repository with `@DataJpaTest` on Testcontainers, and the whole app with `@SpringBootTest`, and compare their run times."
+skills = ["test slices", "Spring tests"]
+
+[[quest]]
+id = "spring-security-basic"
+title = "Securing the API"
+track = "web"
+kind = "quest"
+brief = "Add users with hashed passwords, form login for pages and token based access for the API, roles on endpoints and per user ownership of to do items, with tests for each rule."
+skills = ["Spring Security", "authorization"]
+
+[[quest]]
+id = "openapi-docs"
+title = "API Documentation"
+track = "web"
+kind = "drill"
+brief = "Generate an OpenAPI document and a browsable UI for your API, document error responses, and fail the build when the published spec changes without a version bump."
+skills = ["OpenAPI"]
+
+[[quest]]
+id = "servlet-raw"
+title = "Servlets Underneath"
+track = "web"
+kind = "drill"
+brief = "Write a plain servlet and a filter on an embedded servlet container without Spring, and log every request with its duration and status."
+skills = ["Servlet API", "filters"]
+
+[[quest]]
+id = "server-side-templates"
+title = "Server Rendered Pages"
+track = "web"
+kind = "quest"
+brief = "Add HTML pages to your to do app with a template engine: list, forms with validation messages, CSRF protection and the post redirect get pattern."
+skills = ["templates", "forms", "CSRF"]
+
+[[quest]]
+id = "micro-framework"
+title = "A Micro Framework"
+track = "web"
+kind = "drill"
+brief = "Build the same small API with Javalin or Helidon SE and compare code size, startup time and memory with the Spring version."
+skills = ["Javalin", "trade offs"]
+
+[[quest]]
+id = "rest-client-resilience"
+title = "Calling Other Services"
+track = "web"
+kind = "drill"
+brief = "Call another service with Spring's `RestClient` with connect and read timeouts, retries with back off on idempotent calls only, and errors mapped to your own exceptions."
+skills = ["RestClient", "timeouts", "retries"]
+
+[[quest]]
+id = "docker-java-app"
+title = "Containers for Java"
+track = "web"
+kind = "drill"
+brief = "Package your Spring app in a multi stage container image with layered jars, a non root user and memory limits the JVM respects. Compare image size with a naive Dockerfile."
+skills = ["Docker", "container images"]
+
+[[quest]]
+id = "websocket-chat"
+title = "WebSocket Chat"
+track = "web"
+kind = "quest"
+brief = "A browser chat on WebSockets with Spring: rooms, a list of who is online, message history from the database and reconnects that do not lose messages."
+skills = ["WebSocket", "real time"]
+
+[[quest]]
+id = "file-upload-service"
+title = "File Uploads"
+track = "web"
+kind = "quest"
+brief = "An upload service with size limits, content type checks from the bytes, streaming to disk, thumbnails for images and downloads with range requests."
+skills = ["multipart", "streaming", "Range"]
+
+[[quest]]
+id = "url-shortener"
+title = "URL Shortener"
+track = "web"
+kind = "dungeon"
+brief = "A URL shortener with Spring Boot: short codes, redirects, click statistics per day, a cache for hot links, rate limits per client, an admin page and a full test suite with containers."
+skills = ["Spring Boot", "caching", "rate limiting"]
+
+[[quest]]
+id = "javafx-fxml"
+title = "FXML and Controllers"
+track = "apps"
+kind = "drill"
+brief = "Move the layout of a JavaFX app into FXML built with Scene Builder, and keep logic in a controller that you can test without starting the UI."
+skills = ["FXML", "MVC"]
+
+[[quest]]
+id = "javafx-bindings"
+title = "Properties and Bindings"
+track = "apps"
+kind = "drill"
+brief = "A temperature converter whose Celsius and Fahrenheit fields update each other through bidirectional bindings with converters, with no event handlers at all."
+skills = ["JavaFX properties", "bindings"]
+
+[[quest]]
+id = "javafx-tableview"
+title = "Contacts Desktop App"
+track = "apps"
+kind = "quest"
+brief = "A JavaFX contacts app with a sortable editable `TableView`, a live search filter, a detail pane, and contacts saved to JSON."
+skills = ["TableView", "ObservableList"]
+
+[[quest]]
+id = "ui-background-tasks"
+title = "Never Block the UI"
+track = "apps"
+kind = "drill"
+brief = "Run a slow import as a JavaFX `Task` with a progress bar and a cancel button, and show the frozen window you get when the same work runs on the UI thread."
+skills = ["Task", "UI thread"]
+
+[[quest]]
+id = "audio-player"
+title = "Audio Player"
+track = "apps"
+kind = "drill"
+brief = "Play, pause and seek WAV and MP3 files with a playlist, a volume slider and the current position shown live."
+skills = ["MediaPlayer", "playlists"]
+
+[[quest]]
+id = "paint-app"
+title = "Paint with Undo"
+track = "apps"
+kind = "quest"
+brief = "A drawing app with pen, line, rectangle, ellipse and fill tools, colors and stroke widths, unlimited undo and redo through command objects, and export to PNG."
+skills = ["command pattern", "Canvas"]
+
+[[quest]]
+id = "markdown-editor"
+title = "Markdown Editor"
+track = "apps"
+kind = "dungeon"
+brief = "A desktop Markdown editor with a live preview rendered by your own Markdown subset renderer, open and save with unsaved change warnings, recent files and search and replace."
+skills = ["text editing", "rendering", "file handling"]
+
+[[quest]]
+id = "sprite-animation"
+title = "Sprite Sheets"
+track = "apps"
+kind = "drill"
+brief = "Cut a sprite sheet into frames and animate a walking character at a fixed frames per second, independent of how fast the screen redraws."
+skills = ["sprites", "animation"]
+
+[[quest]]
+id = "tile-map-camera"
+title = "Tile Maps and a Camera"
+track = "apps"
+kind = "quest"
+brief = "Load a tile map from a CSV file and scroll a camera that follows the player, drawing only the visible tiles."
+skills = ["tile maps", "camera"]
+
+[[quest]]
+id = "breakout-game"
+title = "Brick Breaker"
+track = "apps"
+kind = "quest"
+brief = "A brick breaking game with a fixed time step loop, paddle angle control, levels from text files, power ups and sound effects."
+skills = ["game loop", "collisions"]
+
+[[quest]]
+id = "platformer-physics"
+title = "A Platformer"
+track = "apps"
+kind = "dungeon"
+brief = "A side scrolling platformer with gravity, variable jump height, axis aligned collision against a tile map, moving platforms, enemies with simple AI and three levels."
+skills = ["physics", "AABB", "game design"]
+
+[[quest]]
+id = "falling-block-puzzle"
+title = "Falling Block Puzzle"
+track = "apps"
+kind = "dungeon"
+brief = "A falling block puzzle game with rotation and wall kicks, line clears, a randomizer bag, next piece preview, levels that speed up, and a local high score table."
+skills = ["game state", "rotation", "timing"]
+
+[[quest]]
+id = "bytecode-reading"
+title = "Reading Bytecode"
+track = "jvm"
+kind = "drill"
+brief = "With `javap -c -v`, read a loop, a `tableswitch` and a `lookupswitch`, a lambda through `invokedynamic`, and string concatenation through `StringConcatFactory`."
+skills = ["javap", "invokedynamic"]
+
+[[quest]]
+id = "class-file-structure"
+title = "The Class File by Hand"
+track = "jvm"
+kind = "quest"
+brief = "Read the magic number, version, constant pool, access flags and method names of any class file with a `DataInputStream`, and compare with `javap` output."
+skills = ["class file format", "constant pool"]
+
+[[quest]]
+id = "plugin-classloader"
+title = "Plugins with Hot Reload"
+track = "jvm"
+kind = "dungeon"
+brief = "A plugin host that loads jars from a folder with one class loader per plugin, isolates their dependencies, and reloads a plugin when its jar changes without leaking the old loader."
+skills = ["ClassLoader", "isolation", "class unloading"]
+
+[[quest]]
+id = "dynamic-proxies"
+title = "Dynamic Proxies"
+track = "jvm"
+kind = "quest"
+brief = "Wrap any interface with a `java.lang.reflect.Proxy` that logs calls, arguments, results and durations, and use it to add caching to a slow service."
+skills = ["Proxy", "InvocationHandler"]
+
+[[quest]]
+id = "method-handles"
+title = "Method Handles"
+track = "jvm"
+kind = "drill"
+brief = "Look up and call methods and fields through `MethodHandles`, bind and adapt arguments, and compare call speed with plain reflection and direct calls."
+skills = ["MethodHandle", "Lookup"]
+
+[[quest]]
+id = "gc-algorithms-tour"
+title = "A Tour of the Collectors"
+track = "jvm"
+kind = "quest"
+brief = "Run one allocation heavy workload with Serial, Parallel, G1 and ZGC, record throughput and pause times from the logs, and say which you would pick for a batch job and an API."
+skills = ["GC algorithms", "pause times"]
+
+[[quest]]
+id = "heap-dump-leak"
+title = "Finding a Memory Leak"
+track = "jvm"
+kind = "quest"
+brief = "Create a realistic leak in a service (a listener never removed, a growing static cache), capture a heap dump, find the path to GC roots in a heap analyzer and fix it."
+skills = ["heap dumps", "GC roots"]
+
+[[quest]]
+id = "references-cleaner"
+title = "Weak, Soft and Phantom"
+track = "jvm"
+kind = "drill"
+brief = "Show when weak and soft references are cleared, build a cache on `WeakHashMap` and see its trap with string keys, and release a native resource with `Cleaner`."
+skills = ["Reference types", "Cleaner"]
+
+[[quest]]
+id = "object-layout-jol"
+title = "Object Layout"
+track = "jvm"
+kind = "drill"
+brief = "Print the layout of several classes with JOL: header size, field order, padding and compressed pointers, and the footprint of an `ArrayList<Integer>` of a million elements."
+skills = ["JOL", "object headers"]
+
+[[quest]]
+id = "compact-strings"
+title = "Compact Strings"
+track = "jvm"
+kind = "drill"
+brief = "Measure the memory of Latin 1 and UTF 16 strings, see what one non Latin character does to a large string, and try string deduplication with G1 on a duplicate heavy workload."
+skills = ["compact strings", "deduplication"]
+
+[[quest]]
+id = "jmh-first"
+title = "JMH"
+track = "perf"
+kind = "drill"
+brief = "Set up a JMH project and benchmark three ways to reverse a string, with forks, warmup and measurement iterations, and read the error columns."
+skills = ["JMH"]
+
+[[quest]]
+id = "jmh-pitfalls"
+title = "JMH Pitfalls"
+track = "perf"
+kind = "drill"
+brief = "Reproduce dead code elimination, constant folding and loop optimizations inside JMH, and fix each with `Blackhole` and `@State` fields."
+skills = ["Blackhole", "@State"]
+
+[[quest]]
+id = "jfr-first"
+title = "Flight Recorder"
+track = "perf"
+kind = "drill"
+brief = "Record a slow program with JDK Flight Recorder, find the hottest methods, the biggest allocators and the longest lock waits in JDK Mission Control or `jfr print`."
+skills = ["JFR", "JMC"]
+
+[[quest]]
+id = "flame-graphs"
+title = "Flame Graphs"
+track = "perf"
+kind = "quest"
+brief = "Profile a service under load with async profiler in CPU and allocation modes, read the flame graphs, and fix the widest frame you own."
+skills = ["async profiler", "flame graphs"]
+
+[[quest]]
+id = "string-perf"
+title = "Strings Under JMH"
+track = "perf"
+kind = "drill"
+brief = "Benchmark concatenation with `+`, `StringBuilder`, `String.join`, `String.format` and text block `formatted` for short and long inputs, and explain the winners."
+skills = ["string performance"]
+
+[[quest]]
+id = "logging-cost"
+title = "The Cost of a Log Line"
+track = "perf"
+kind = "drill"
+brief = "Benchmark disabled debug logs written with concatenation, with parameters and behind a level check, and an enabled log with synchronous and asynchronous appenders."
+skills = ["logging", "allocation"]
+
+[[quest]]
+id = "map-benchmarks"
+title = "Benchmarking Maps"
+track = "perf"
+kind = "quest"
+brief = "Benchmark `HashMap`, `TreeMap`, `LinkedHashMap`, `ConcurrentHashMap` and your own hash table for realistic mixes of reads and writes and several key types, and write up the results with charts."
+skills = ["JMH", "data structures"]
+
+[[quest]]
+id = "startup-time"
+title = "Fast Startup"
+track = "perf"
+kind = "quest"
+brief = "Measure the startup time of your command line tool, then cut it with class data sharing, fewer dependencies and lazy initialization. Report each step's gain."
+skills = ["CDS", "startup"]
+
+[[quest]]
+id = "handwritten-lexer"
+title = "A Handwritten Lexer"
+track = "langs"
+kind = "quest"
+brief = "Write a lexer by hand for a small language with keywords, identifiers, numbers, strings with escapes and nested comments, reporting errors with line and column."
+skills = ["lexing", "state machines"]
+
+[[quest]]
+id = "ast-records"
+title = "Syntax Trees as Records"
+track = "langs"
+kind = "drill"
+brief = "Model the syntax tree of a small language as a sealed interface of records, and write a pretty printer that adds only the parentheses needed."
+skills = ["AST", "sealed types"]
+
+[[quest]]
+id = "pratt-parser"
+title = "Pratt Parsing"
+track = "langs"
+kind = "quest"
+brief = "Parse expressions with prefix, infix, postfix and ternary operators using a Pratt parser driven by a table of binding powers."
+skills = ["Pratt parser", "precedence"]
+
+[[quest]]
+id = "json-parser"
+title = "A JSON Parser"
+track = "langs"
+kind = "quest"
+brief = "A recursive descent JSON parser into maps, lists and numbers with exact error positions, passing a public JSON conformance test suite."
+skills = ["parsing", "JSON", "conformance"]
+
+[[quest]]
+id = "config-parser"
+title = "A Config Language"
+track = "langs"
+kind = "quest"
+brief = "Parse a subset of TOML with tables, arrays, strings, numbers and dates into typed records, rejecting duplicate keys with a clear message."
+skills = ["parsing", "typed config"]
+
+[[quest]]
+id = "regex-engine"
+title = "A Regex Engine"
+track = "langs"
+kind = "quest"
+brief = "A backtracking regex matcher for literals, `.`, `*`, `+`, `?`, `|`, groups and character classes, tested against `java.util.regex` on random patterns."
+skills = ["regex", "backtracking"]
+
+[[quest]]
+id = "template-engine"
+title = "A Template Engine"
+track = "langs"
+kind = "quest"
+brief = "A template engine with variables, loops, conditionals, partials and HTML escaping by default, compiled once into a tree and rendered many times."
+skills = ["templates", "compilation"]
+
+[[quest]]
+id = "tape-interpreter"
+title = "A Tape Machine"
+track = "langs"
+kind = "quest"
+brief = "An interpreter for an eight command tape language with a precomputed jump table, then make it ten times faster by merging repeated instructions."
+skills = ["interpreters", "optimization"]
+
+[[quest]]
+id = "annotation-processor-first"
+title = "An Annotation Processor"
+track = "langs"
+kind = "quest"
+brief = "Write an annotation processor that generates a builder class for every class marked `@Builder`, and report a compile error for a class without an accessible constructor."
+skills = ["annotation processing", "code generation"]
+
+[[quest]]
+id = "compiler-api"
+title = "Compiling at Runtime"
+track = "langs"
+kind = "drill"
+brief = "Compile a Java source string at runtime with `javax.tools.JavaCompiler` into memory, load the class, call it, and show compile errors with line numbers to the user."
+skills = ["JavaCompiler", "in memory class loading"]
+
+[[quest]]
+id = "tree-walking-interpreter"
+title = "A Tree Walking Interpreter"
+track = "langs"
+kind = "dungeon"
+brief = "An interpreter for a small dynamic language with variables, blocks and scopes, if, while, functions, closures and a REPL, with clear runtime errors and a test suite of example programs."
+skills = ["interpreters", "closures", "environments"]
+
+[[quest]]
+id = "c-boss-library-platform"
+title = "BOSS: Library Platform"
+track = "core"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from C-Rank."
+brief = "A library lending platform: a Spring Boot service on Postgres with migrations, a domain modeled with records and sealed types, search with streams, concurrent reservation handling without double booking, a JavaFX desktop client over HTTP, and a Gradle multi project build with unit, integration and architecture tests in CI."
 skills = ["everything from C-Rank"]
