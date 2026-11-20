@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Ruby roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,76 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+Ruby was designed to make programmers happy, and it shows: blocks, open classes and a tiny core
+let you say a lot in very little code. It runs some of the largest web applications in the world
+through Rails, powers countless tools and scripts, and hides a deep virtual machine under its friendly
+surface. Every rank of this roadmap takes you one layer further down, from your first
+{\ttfamily puts} to the interpreter, the JIT and the garbage collector that run it.
 \end{pqWindow}
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{All systems}: a current stable Ruby (3.4 or newer) installed through a version manager:
+        rbenv, chruby with ruby-install, asdf or mise. Never install gems into the system Ruby with
+        {\ttfamily sudo}.
+  \item \textbf{Linux}: the build dependencies of your version manager (a C compiler, {\ttfamily libyaml},
+        {\ttfamily libssl} and {\ttfamily libffi} headers), so Ruby and native gems compile.
+  \item \textbf{macOS}: the Xcode command line tools ({\ttfamily xcode-select -{}-install}) and Homebrew for
+        the libraries above, and a Linux VM or container for the systems quests.
+  \item \textbf{Windows}: RubyInstaller with the MSYS2 DevKit for native gems, or WSL2 with Ubuntu for the
+        concurrency, networking and internals tracks.
+  \item An editor with Ruby LSP, Git from the very first quest, and the {\ttfamily debug} gem.
+  \item Later ranks: SQLite and PostgreSQL for the data track, Redis for jobs and caching, Docker for
+        services and labs, a headless browser for Rails system tests, a Rust toolchain for extensions,
+        and a CRuby source checkout built with debug flags for the internals track.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item The documentation on docs.ruby-lang.org: the core and standard library reference, and the
+        syntax pages. {\ttfamily ri} has the same text offline.
+  \item \emph{The Well-Grounded Rubyist} by David A. Black and Joseph Leo III: the language and its object
+        model from E-Rank to C-Rank.
+  \item \emph{Eloquent Ruby} by Russ Olsen and \emph{Practical Object-Oriented Design} by Sandi Metz for the
+        objects track.
+  \item \emph{Metaprogramming Ruby 2} by Paolo Perrotta for the metaprogramming track.
+  \item \emph{Ruby Under a Microscope} by Pat Shaughnessy for the internals track, read next to the CRuby
+        source and its {\ttfamily doc/} folder, which describes the current VM, GC and JIT.
+  \item The Rails Guides on guides.rubyonrails.org and the Rails API documentation for the Rails track.
+  \item The Bundler and RubyGems guides, and the RBS, Steep and Sorbet documentation.
+  \item \emph{Working with TCP Sockets} and \emph{Working with Unix Processes} by Jesse Storimer for the
+        networking and concurrency tracks.
+  \item The Ruby issue tracker (bugs.ruby-lang.org) and the {\ttfamily NEWS} file of every release, to see
+        how the language evolves.
 \end{itemize}
+
+\pqSection{Your workspace}
+Keep every quest in one workspace. The roadmap folder contains a ready template
+({\ttfamily roadmaps/ruby/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily playground.rb} is ignored by git and holds the quest you are working on right now.
+        {\ttfamily ./q play} runs it.
+  \item When a quest is cleared, {\ttfamily ./q save} archives it as {\ttfamily quests/<rank>/<id>.rb}.
+        {\ttfamily ./q load} brings any old quest back, and {\ttfamily ./q run} runs it without touching
+        your playground.
+  \item Anything you write twice moves into the {\ttfamily hunter} library in {\ttfamily lib/}, with a
+        Minitest test. Later quests build on it instead of starting from zero.
+  \item Dungeons, raids and bosses get their own gem under {\ttfamily projects/}. {\ttfamily ./q test}
+        runs every test you have ever written, {\ttfamily ./q check} adds RuboCop.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

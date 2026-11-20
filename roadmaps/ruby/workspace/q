@@ -1,0 +1,179 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# q: manage the playground and the archive of cleared quests.
+#
+#   ./q new <rank> <id>            start a quest in playground.rb (stashing the old one)
+#   ./q save [-f]                  archive the playground to quests/<rank>/<id>.rb and reset it
+#   ./q load <rank>/<id>           copy an archived quest back into the playground
+#   ./q run <rank>/<id> [args...]  run an archived quest without touching the playground
+#   ./q play [args...]             run the playground
+#   ./q test                       run every test: test/, archived quests and the playground
+#   ./q check                      RuboCop and the tests, like CI would
+#   ./q project <id>               create projects/<id>, a gem for a dungeon, raid or boss
+#   ./q list                       list archived quests
+#   ./q stash                      list stashed playgrounds (nothing is ever thrown away)
+#
+# On Windows run `ruby q <command>`. If ROADMAPS points to your clone of the
+# roadmaps repository, `new` copies the quest brief into the playground header.
+
+require "date"
+require "fileutils"
+require "open3"
+require "rbconfig"
+
+Encoding.default_external = Encoding::UTF_8
+
+HERE = __dir__
+PLAY = File.join(HERE, "playground.rb")
+TEMPLATE = File.join(HERE, "templates", "quest.rb")
+ARCHIVE = File.join(HERE, "quests")
+STASH = File.join(HERE, ".stash")
+ROADMAP_ID = ENV.fetch("ROADMAP_ID", "ruby")
+RUBY = RbConfig.ruby
+
+def die(message) = abort("q: #{message}")
+
+def rel(path) = path.delete_prefix("#{HERE}/")
+
+def same?(a, b) = File.exist?(a) && File.exist?(b) && FileUtils.compare_file(a, b)
+
+def quest_of(path)
+  return nil unless File.exist?(path)
+
+  id = File.read(path)[/^# Quest: *(\S+)/, 1]
+  id unless id == "none"
+end
+
+def archived(quest)
+  rank, qid = quest.delete_suffix(".rb").split("/", 2)
+  die("expected <rank>/<id>, got #{quest.inspect}") unless qid
+  File.join(ARCHIVE, rank.downcase, "#{qid}.rb")
+end
+
+def stash
+  return if !File.exist?(PLAY) || same?(PLAY, TEMPLATE)
+
+  quest = quest_of(PLAY)
+  return if quest && same?(PLAY, archived(quest))
+
+  FileUtils.mkdir_p(STASH)
+  dest = File.join(STASH, "#{Time.now.strftime('%Y%m%d-%H%M%S')}-#{(quest || 'none').tr('/', '-')}.rb")
+  FileUtils.cp(PLAY, dest)
+  puts "q: stashed the previous playground in #{rel(dest)}"
+end
+
+def brief(qid)
+  roadmaps = ENV.fetch("ROADMAPS", nil)
+  system_py = roadmaps && File.join(roadmaps, "system.py")
+  return [] unless system_py && File.exist?(system_py)
+
+  out, status = Open3.capture2({ "NO_COLOR" => "1" }, "python3", system_py, "show", ROADMAP_ID, qid)
+  status.success? ? ["#", *out.lines.map { |line| "# #{line}".rstrip }] : []
+end
+
+def run(*cmd) = system(*cmd, chdir: HERE) ? 0 : 1
+
+def bundled(*cmd) = File.exist?(File.join(HERE, "Gemfile.lock")) ? ["bundle", "exec", *cmd] : cmd
+
+def env
+  File.exist?(File.join(HERE, "Gemfile.lock")) ? { "RUBYOPT" => "-rbundler/setup #{ENV.fetch('RUBYOPT', '')}" } : {}
+end
+
+# Every quest file defines its own top level main and QuestTest, so each one
+# runs in its own process. test/ is one suite for the hunter library.
+def run_tests
+  suite = Dir[File.join(HERE, "test", "**", "*_test.rb")]
+  failed = []
+  unless suite.empty?
+    loader = 'ARGV.each { |f| load f }'
+    failed << "test/" unless system(env, RUBY, "-Ilib", "-Itest", "-rminitest/autorun", "-e", loader, *suite, chdir: HERE)
+  end
+  quests = [*Dir[File.join(ARCHIVE, "*", "*.rb")].sort, PLAY]
+  quests.each do |file|
+    out, status = Open3.capture2e(env, RUBY, "-Ilib", "-rminitest/autorun", "-e", "load ARGV.shift", file, chdir: HERE)
+    next print(".") if status.success?
+
+    failed << rel(file)
+    puts "\n#{rel(file)}\n#{out}"
+  end
+  puts "\nq: #{quests.size} quest files tested, #{failed.empty? ? 'all green' : "failing: #{failed.join(', ')}"}"
+  failed.empty? ? 0 : 1
+end
+
+def create_project(id)
+  root = File.join(HERE, "projects", id)
+  die("projects/#{id} already exists") if Dir.exist?(root)
+  name = id.tr("-", "_")
+  mod = name.split("_").map(&:capitalize).join
+  files = {
+    "lib/#{name}.rb" => "# frozen_string_literal: true\n\n# Quest #{id}.\nmodule #{mod}\n  VERSION = \"0.1.0\"\nend\n",
+    "test/#{name}_test.rb" => "# frozen_string_literal: true\n\nrequire \"minitest/autorun\"\nrequire \"#{name}\"\n\n" \
+                              "class #{mod}Test < Minitest::Test\n  def test_version\n    refute_nil #{mod}::VERSION\n  end\nend\n",
+    "#{id}.gemspec" => "# frozen_string_literal: true\n\nrequire_relative \"lib/#{name}\"\n\n" \
+                       "Gem::Specification.new do |spec|\n  spec.name = \"#{id}\"\n  spec.version = #{mod}::VERSION\n" \
+                       "  spec.summary = \"Quest #{id}.\"\n  spec.authors = [\"Hunter\"]\n" \
+                       "  spec.required_ruby_version = \">= 3.3\"\n  spec.files = Dir[\"lib/**/*.rb\"]\nend\n",
+    "Gemfile" => "# frozen_string_literal: true\n\nsource \"https://rubygems.org\"\ngemspec\n\n" \
+                 "gem \"minitest\"\ngem \"rake\"\n",
+    "Rakefile" => "# frozen_string_literal: true\n\nrequire \"minitest/test_task\"\n\nMinitest::TestTask.create\n" \
+                  "task default: :test\n"
+  }
+  files.each do |path, body|
+    full = File.join(root, path)
+    FileUtils.mkdir_p(File.dirname(full))
+    File.write(full, body)
+  end
+  puts "q: created projects/#{id}. Work in it with: cd projects/#{id} && bundle install && bundle exec rake"
+end
+
+FileUtils.cp(TEMPLATE, PLAY) unless File.exist?(PLAY)
+cmd, *args = ARGV
+
+case cmd
+when "new"
+  die("usage: ./q new <rank> <quest-id>   (for example: ./q new e hello-ruby)") unless args.size == 2
+  quest = "#{args[0].downcase}/#{args[1]}"
+  die("#{rel(archived(quest))} exists. Use: ./q load #{quest}") if File.exist?(archived(quest))
+  stash
+  body = File.read(TEMPLATE).split("\n\n", 2)[1]
+  head = ["# Quest: #{quest}", "# Started: #{Date.today}", *brief(args[1])]
+  File.write(PLAY, "#{head.join("\n")}\n\n#{body}")
+  puts "q: playground ready for #{quest}"
+when "save"
+  quest = quest_of(PLAY) or die("the playground has no '# Quest: <rank>/<id>' header. Use: ./q new")
+  dest = archived(quest)
+  if File.exist?(dest) && !args.include?("-f") && !same?(PLAY, dest)
+    die("#{rel(dest)} exists and differs. Use: ./q save -f")
+  end
+  FileUtils.mkdir_p(File.dirname(dest))
+  FileUtils.cp(PLAY, dest)
+  FileUtils.cp(TEMPLATE, PLAY)
+  puts "q: saved #{rel(dest)} and reset the playground"
+  puts "q: next: git add #{rel(dest)} && git commit -m \"Clear quest #{ROADMAP_ID}/#{quest.split('/')[1]}\""
+when "load"
+  die("usage: ./q load <rank>/<id> (an archived quest)") unless args.size == 1 && File.exist?(archived(args[0]))
+  stash
+  FileUtils.cp(archived(args[0]), PLAY)
+  puts "q: loaded #{rel(archived(args[0]))} into the playground"
+when "run"
+  die("usage: ./q run <rank>/<id> [args...] (an archived quest)") unless args[0] && File.exist?(archived(args[0]))
+  exit run(RUBY, "-Ilib", archived(args[0]), *args[1..])
+when "play"
+  exit run(RUBY, "-Ilib", PLAY, *args)
+when "test"
+  exit run_tests
+when "check"
+  exit 1 unless run(*bundled("rubocop")).zero?
+  exit run_tests
+when "project"
+  die("usage: ./q project <quest-id>") unless args.size == 1
+  create_project(args[0])
+when "list"
+  Dir[File.join(ARCHIVE, "*", "*.rb")].sort.each { |path| puts "#{File.basename(File.dirname(path))}/#{File.basename(path, '.rb')}" }
+when "stash"
+  names = Dir[File.join(STASH, "*.rb")].map { File.basename(_1) }.sort
+  puts names.empty? ? "q: stash is empty" : names
+else
+  puts File.read(__FILE__).lines.drop(3).take_while { _1.start_with?("#") }.map { _1.sub(/^# ?/, "") }.join.strip
+end
