@@ -1,3 +1,1118 @@
 # Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
 # where the track has quests. answer is the 1 based index of the right option.
-# Run `python3 system.py lint ruby` to see which gates still need questions.
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+puts 7 / 2
+puts -7 / 2
+'''
+options = ["3 and -3", "3 and -4", "3.5 and -3.5", "4 and -4"]
+answer = 2
+explain = "Integer division floors toward negative infinity, so -7 / 2 is -4."
+
+[[question]]
+track = "core"
+gate = "E"
+prompt = "Which values are falsy in Ruby?"
+options = ["nil, false, 0 and the empty string", "Only nil and false", "nil, false and 0", "Everything except true"]
+answer = 2
+explain = "Only nil and false are falsy; 0, \"\" and [] are all truthy."
+
+[[question]]
+track = "objects"
+gate = "E"
+prompt = "What happens when this runs?"
+code = '''
+class Dog
+  def initialize(name)
+    @name = name
+  end
+end
+p Dog.new("Rex").name
+'''
+options = ["It prints \"Rex\"", "It prints nil", "It raises NoMethodError", "It prints @name"]
+answer = 3
+explain = "Instance variables are not readable from outside without a reader such as attr_reader."
+
+[[question]]
+track = "objects"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+Card = Struct.new(:rank, :suit)
+p Card.new(10, :hearts) == Card.new(10, :hearts)
+'''
+options = ["true", "false", "nil", "It raises an error"]
+answer = 1
+explain = "Struct defines == to compare the members, not object identity."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "Binary search on a sorted array of 1,000,000 elements needs at most about how many comparisons?"
+options = ["1,000,000", "1,000", "20", "500,000"]
+answer = 3
+explain = "Each step halves the range, and log2 of a million is about 20."
+
+[[question]]
+track = "dsa"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+fib = Hash.new { |h, n| h[n] = n < 2 ? n : h[n - 1] + h[n - 2] }
+p fib[10]
+'''
+options = ["55", "89", "10", "It raises SystemStackError"]
+answer = 1
+explain = "The default block computes and stores each missing value, memoizing the Fibonacci numbers."
+
+[[question]]
+track = "stdlib"
+gate = "E"
+prompt = "What does File.readlines(\"a.txt\", chomp: true) return?"
+options = ["One string with the whole file", "An array of lines without their trailing newlines", "An array of lines, each ending in a newline", "An enumerator over the lines"]
+answer = 2
+explain = "chomp: true strips the line separator from every line."
+
+[[question]]
+track = "stdlib"
+gate = "E"
+prompt = "What does this print?"
+code = '''
+p "2025-03-01 ERROR db".match(/(?<level>[A-Z]+)/)[:level]
+'''
+options = ["\"ERROR\"", "\"2025\"", "nil", "\"E\""]
+answer = 1
+explain = "The named group captures the first run of uppercase letters, and [:level] reads it."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "Which command shows the documentation of String#center in the terminal?"
+options = ["ri String#center", "ruby --doc String#center", "gem help String#center", "irb -h center"]
+answer = 1
+explain = "ri reads the installed Ruby documentation."
+
+[[question]]
+track = "tooling"
+gate = "E"
+prompt = "What does `ruby -ne 'print if /error/' log.txt` do?"
+options = ["Prints every line of log.txt that matches /error/", "Counts the lines that contain error", "Edits log.txt in place", "Fails, because print needs an argument"]
+answer = 1
+explain = "-n wraps the code in a loop over input lines, and a bare regex in a condition matches $_."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "In Minitest, what is the argument order of assert_equal?"
+options = ["assert_equal(actual, expected)", "assert_equal(expected, actual)", "assert_equal(message, expected, actual)", "Any order, the failure message is the same"]
+answer = 2
+explain = "Expected comes first; swapping them makes failure messages misleading."
+
+[[question]]
+track = "testing"
+gate = "E"
+prompt = "Which methods does a Minitest::Test subclass run as tests?"
+options = ["Every public method", "Public methods whose names start with test_", "Methods whose names end with _test", "Methods marked with a test comment"]
+answer = 2
+explain = "Minitest collects public instance methods named test_*."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "Why write db.execute(\"SELECT * FROM books WHERE year > ?\", [year]) instead of interpolating year into the string?"
+options = ["It is the only syntax the sqlite3 gem accepts", "Bound parameters keep values out of the SQL text, which prevents injection", "It makes the query return hashes", "It caches the table in memory"]
+answer = 2
+explain = "Placeholders send values separately, so input can never change the query's structure."
+
+[[question]]
+track = "data"
+gate = "E"
+prompt = "With the sqlite3 gem defaults, what does db.execute(\"SELECT title, year FROM books\") return?"
+options = ["An array of rows, each row an array of values", "An array of hashes keyed by column name", "A single string", "A cursor object you must close"]
+answer = 1
+explain = "Rows come back as arrays unless results_as_hash is turned on."
+
+[[question]]
+track = "games"
+gate = "E"
+prompt = "What does \"ab\" * 3 return?"
+options = ["\"ababab\"", "\"ab3\"", "[\"ab\", \"ab\", \"ab\"]", "It raises TypeError"]
+answer = 1
+explain = "String#* repeats the string."
+
+[[question]]
+track = "games"
+gate = "E"
+prompt = "What does print \"\\e[2J\\e[H\" do in most terminals?"
+options = ["Clears the screen and moves the cursor to the top left corner", "Prints the characters literally", "Rings the terminal bell", "Switches the text color to red"]
+answer = 1
+explain = "These ANSI escape sequences erase the display and home the cursor."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+def run
+  [1, 2, 3].each { |x| return x * 10 if x == 2 }
+  :done
+end
+p run
+'''
+options = ["20", ":done", "[1, 2, 3]", "nil"]
+answer = 1
+explain = "return inside a block returns from the method that defined the block."
+
+[[question]]
+track = "core"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+h = Hash.new([])
+h[:a] << 1
+p h[:b]
+'''
+options = ["[1]", "[]", "nil", "It raises KeyError"]
+answer = 1
+explain = "Every missing key returns the same default array, which << mutated."
+
+[[question]]
+track = "objects"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+module Loud; def speak = super.upcase; end
+class Animal; def speak = "hi"; end
+class Dog < Animal; prepend Loud; def speak = "woof"; end
+p Dog.new.speak
+'''
+options = ["\"WOOF\"", "\"woof\"", "\"HI\"", "It raises NoMethodError"]
+answer = 1
+explain = "A prepended module comes before the class in the lookup, so its super reaches Dog#speak."
+
+[[question]]
+track = "objects"
+gate = "D"
+prompt = "Two Point objects are == to each other, but used as Hash keys they create two entries. What must Point define?"
+options = ["eql? and hash, consistently", "== and <=>", "equal? and object_id", "to_s and inspect"]
+answer = 1
+explain = "Hash uses hash to find a bucket and eql? to compare keys."
+
+[[question]]
+track = "meta"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+class Config
+  def method_missing(name, *args) = name.to_s.end_with?("_url") ? "set" : super
+end
+c = Config.new
+p c.db_url
+p c.respond_to?(:db_url)
+'''
+options = ["\"set\" and true", "\"set\" and false", "It raises NoMethodError", "nil and false"]
+answer = 2
+explain = "Without respond_to_missing?, respond_to? does not know about the dynamic method."
+
+[[question]]
+track = "meta"
+gate = "D"
+prompt = "secret is a private method of obj. What do obj.send(:secret) and obj.public_send(:secret) do?"
+options = ["send calls it, public_send raises NoMethodError", "Both call it", "Both raise NoMethodError", "send raises, public_send calls it"]
+answer = 1
+explain = "send ignores visibility, public_send respects it."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "Which of these sorting algorithms is stable as usually implemented?"
+options = ["Merge sort", "Quicksort with a Lomuto partition", "Heap sort", "Selection sort"]
+answer = 1
+explain = "Merge sort keeps equal keys in their original order when it takes from the left run first."
+
+[[question]]
+track = "dsa"
+gate = "D"
+prompt = "When can Dijkstra's algorithm return wrong shortest paths?"
+options = ["When the graph has negative edge weights", "When the graph has cycles", "When the graph is disconnected", "When the graph is undirected"]
+answer = 1
+explain = "Dijkstra assumes a settled node can never get a shorter path later, which negative edges break."
+
+[[question]]
+track = "stdlib"
+gate = "D"
+prompt = "What does this return?"
+code = '''
+"snake_case_word".gsub(/_(\w)/) { $1.upcase }
+'''
+options = ["\"snakeCaseWord\"", "\"SnakeCaseWord\"", "\"snake_Case_Word\"", "\"snakecaseword\""]
+answer = 1
+explain = "Each underscore and the following letter are replaced by that letter in upper case."
+
+[[question]]
+track = "stdlib"
+gate = "D"
+prompt = "After parser.parse!(ARGV) with OptionParser, what is left in ARGV?"
+options = ["Only the arguments that are not options", "Nothing", "The original arguments, unchanged", "Only the options"]
+answer = 1
+explain = "parse! removes the options it recognized and leaves the rest."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Which versions does gem \"rails\", \"~> 7.1.2\" allow?"
+options = ["At least 7.1.2 and below 7.2", "At least 7.1.2 and below 8.0", "Exactly 7.1.2", "Any 7.x version"]
+answer = 1
+explain = "The pessimistic operator lets only the last given segment grow."
+
+[[question]]
+track = "tooling"
+gate = "D"
+prompt = "Why do applications commit Gemfile.lock?"
+options = ["So every machine and deploy installs exactly the same gem versions", "Because Bundler refuses to run without it in git", "To make gems install faster", "To publish the application as a gem"]
+answer = 1
+explain = "The lock file records the resolved versions of every dependency."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "How does let(:user) { User.new } behave in RSpec?"
+options = ["It is evaluated lazily, once per example, and memoized within that example", "It is evaluated once for the whole file", "It is evaluated eagerly before each example", "It is evaluated again every time user is referenced"]
+answer = 1
+explain = "let is lazy and memoized per example; let! is the eager version."
+
+[[question]]
+track = "testing"
+gate = "D"
+prompt = "Which Minitest assertion checks that a block raises an error?"
+options = ["assert_raises", "assert_error", "assert_throws", "refute_nothing_raised"]
+answer = 1
+explain = "assert_raises checks exceptions; assert_throws is for catch and throw."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "Why do threads speed up downloading ten URLs in CRuby, but not hashing ten large arrays in pure Ruby?"
+options = ["The GVL is released while a thread waits on IO, but only one thread runs Ruby code at a time", "Threads are only allowed to do network work", "Downloads use separate processes behind the scenes", "Hashing code cannot run in threads"]
+answer = 1
+explain = "Blocking IO releases the global VM lock, CPU bound Ruby code does not."
+
+[[question]]
+track = "conc"
+gate = "D"
+prompt = "What does this print?"
+code = '''
+q = Queue.new
+Thread.new { 3.times { |i| q << i }; q << :done }
+items = []
+while (x = q.pop) != :done
+  items << x
+end
+p items
+'''
+options = ["[0, 1, 2]", "[]", "[0, 1, 2, :done]", "Nothing, it deadlocks"]
+answer = 1
+explain = "Queue#pop blocks until an item arrives, and the loop stops at :done."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "What must a Rack application's call(env) return?"
+options = ["An array of status, headers and a body that responds to each", "A String with the response body", "A Rack::Response object and nothing else", "Only the status code"]
+answer = 1
+explain = "The Rack specification requires [status, headers, body]."
+
+[[question]]
+track = "web"
+gate = "D"
+prompt = "Why redirect after a successful form POST?"
+options = ["So that refreshing the page does not submit the form again", "Because HTTP forbids a body in a POST response", "Because sessions only work after a redirect", "To clear the params hash"]
+answer = 1
+explain = "Post, redirect, get turns the final page into a safe GET."
+
+[[question]]
+track = "rails"
+gate = "D"
+prompt = "Which command lists every route with its helper name, verb and controller action?"
+options = ["bin/rails routes", "bin/rails generate routes", "bin/rails console --routes", "bundle exec routes"]
+answer = 1
+explain = "bin/rails routes prints the routing table."
+
+[[question]]
+track = "rails"
+gate = "D"
+prompt = "What do strong parameters protect against?"
+options = ["Mass assignment of attributes the user should not be able to set", "SQL injection", "Cross site scripting", "Cross site request forgery"]
+answer = 1
+explain = "permit lists the attributes a request may assign."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "Which pg gem call keeps user input out of the SQL text?"
+options = ["conn.exec_params(\"SELECT * FROM users WHERE id = $1\", [id])", "conn.exec(\"SELECT * FROM users WHERE id = #{id}\")", "conn.exec(\"SELECT * FROM users WHERE id = '#{id}'\")", "conn.query(\"SELECT * FROM users WHERE id = \" + id.to_s)"]
+answer = 1
+explain = "exec_params sends the value as a bound parameter."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "In Sequel, an exception other than Sequel::Rollback is raised inside DB.transaction { ... }. What happens?"
+options = ["The transaction rolls back and the exception propagates", "The work done so far is committed and the exception propagates", "The transaction rolls back and the exception is swallowed", "The transaction commits and the exception is swallowed"]
+answer = 1
+explain = "Sequel rolls back on any exception and re-raises it, except Sequel::Rollback which is swallowed."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "What does benchmark-ips report for each block?"
+options = ["Iterations per second with a margin of error, and a comparison between blocks", "Total memory allocated", "The number of garbage collections", "Lines of code executed"]
+answer = 1
+explain = "It runs each block for a fixed time and reports throughput."
+
+[[question]]
+track = "perf"
+gate = "D"
+prompt = "Why is Set#include? faster than Array#include? on large collections?"
+options = ["Set uses a hash lookup, Array scans every element", "Set keeps its elements sorted", "Array#include? compares strings slowly", "Set caches the last answer"]
+answer = 1
+explain = "Hash lookup is constant on average, the array scan is linear."
+
+[[question]]
+track = "games"
+gate = "D"
+prompt = "Why multiply movement by the time elapsed since the last frame?"
+options = ["So the speed of objects does not depend on the frame rate", "To reduce the number of draw calls", "Because the game library requires it", "To make collisions pixel perfect"]
+answer = 1
+explain = "Speed times delta time gives the same distance per second at any frame rate."
+
+[[question]]
+track = "games"
+gate = "D"
+prompt = "Two boxes are given as x, y, w, h. When do they overlap?"
+options = ["a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h", "a.x == b.x || a.y == b.y", "(a.x - b.x).abs < a.w", "a.x + a.w > b.x"]
+answer = 1
+explain = "Boxes overlap when their intervals overlap on both axes."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+module Shout
+  refine String do
+    def shout = upcase + "!"
+  end
+end
+def try(s) = s.respond_to?(:shout)
+using Shout
+p "hi".shout, try("hi")
+'''
+options = ["\"HI!\" and true", "\"HI!\" and false", "It raises NoMethodError", "\"hi!\" and false"]
+answer = 2
+explain = "Refined methods are visible to calls in scope, but respond_to? does not see refinements."
+
+[[question]]
+track = "core"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+p (1..Float::INFINITY).lazy.map { _1 * 2 }.select { _1 % 3 == 0 }.first(3)
+'''
+options = ["[6, 12, 18]", "[3, 6, 9]", "[2, 4, 6]", "It never finishes"]
+answer = 1
+explain = "Lazy chains process one element at a time and stop after three matches."
+
+[[question]]
+track = "objects"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+require "forwardable"
+class Playlist
+  extend Forwardable
+  def_delegators :@songs, :size, :first
+  def initialize(songs) = @songs = songs
+end
+p Playlist.new(%w[a b c]).first
+'''
+options = ["\"a\"", "[\"a\"]", "nil", "It raises NoMethodError"]
+answer = 1
+explain = "def_delegators forwards first to the @songs array."
+
+[[question]]
+track = "objects"
+gate = "C"
+prompt = "What does the null object pattern replace?"
+options = ["Repeated nil checks, with an object that responds to the same messages with neutral behavior", "Every subclass, with a single class", "Exceptions, with nil return values", "Default arguments, with keyword arguments"]
+answer = 1
+explain = "A null object, such as a guest user, removes conditionals on nil."
+
+[[question]]
+track = "meta"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+class Foo; end
+Foo.class_eval { def hi = :instance }
+Foo.instance_eval { def hi = :singleton }
+p Foo.new.hi, Foo.hi
+'''
+options = [":instance and :singleton", ":singleton and :instance", ":instance and :instance", "It raises NoMethodError"]
+answer = 1
+explain = "class_eval defines instance methods; def inside instance_eval on a class defines singleton methods."
+
+[[question]]
+track = "meta"
+gate = "C"
+prompt = "What does String.singleton_class.superclass return?"
+options = ["#<Class:Object>", "Class", "Object", "Module"]
+answer = 1
+explain = "A class's singleton class inherits from its superclass's singleton class, so class methods are inherited."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "Which mistake can a Bloom filter make?"
+options = ["It can report an absent element as maybe present", "It can report a present element as absent", "Both kinds of mistake", "Neither, it is exact"]
+answer = 1
+explain = "Bloom filters have false positives but never false negatives."
+
+[[question]]
+track = "dsa"
+gate = "C"
+prompt = "What are the time costs of a point update and a prefix sum query in a Fenwick tree of n elements?"
+options = ["O(log n) and O(log n)", "O(1) and O(n)", "O(n) and O(1)", "O(log n) and O(n)"]
+answer = 1
+explain = "Both walk at most log n indexes by adding or removing the lowest set bit."
+
+[[question]]
+track = "stdlib"
+gate = "C"
+prompt = "What does Process.spawn return?"
+options = ["The child's process ID, without waiting for it to finish", "The child's exit status after it finishes", "The child's standard output", "true or false"]
+answer = 1
+explain = "spawn starts the process and returns at once; you wait for it separately."
+
+[[question]]
+track = "stdlib"
+gate = "C"
+prompt = "A parent forks a child that writes into a pipe. Why must the parent close its own copy of the write end before reading to end of file?"
+options = ["Otherwise read never sees end of file, because a writer is still open", "Otherwise the child cannot write", "Pipes allow only one open end per process", "Closing it flushes the child's buffer"]
+answer = 1
+explain = "End of file arrives only when every write end of the pipe is closed."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "Why should a library's gemspec avoid pinning exact runtime dependency versions?"
+options = ["Applications must resolve the library together with other gems, and tight pins cause conflicts", "RubyGems rejects exact versions", "Exact pins slow down installation", "Bundler ignores version constraints in gemspecs"]
+answer = 1
+explain = "Libraries declare ranges; applications lock exact versions."
+
+[[question]]
+track = "tooling"
+gate = "C"
+prompt = "What does rbs prototype rb lib/shop.rb produce?"
+options = ["Skeleton RBS signatures for the file's classes and methods, mostly untyped", "A fully inferred and checked signature file", "A Sorbet RBI file", "A report of type errors"]
+answer = 1
+explain = "prototype reads the source and writes a starting point you refine by hand."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "What does instance_double(User) add over a plain double?"
+options = ["It checks that stubbed methods exist on User with a compatible signature", "It creates a real User and stubs its database", "It records every call to User", "It makes the double frozen"]
+answer = 1
+explain = "Verifying doubles fail when the interface they fake changes."
+
+[[question]]
+track = "testing"
+gate = "C"
+prompt = "In mutation testing, what does a surviving mutant tell you?"
+options = ["The tests still pass with that code changed, so no test checks that behavior", "The code has a bug in that line", "The test suite is too slow", "The mutation tool could not parse the code"]
+answer = 1
+explain = "Surviving mutants point at behavior the tests do not pin down."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "Why is Timeout.timeout risky around arbitrary code?"
+options = ["It raises in the other thread at any point, possibly inside ensure blocks or while state is half updated", "It only works on IO calls", "It blocks every other thread until the timeout", "It cannot be nested"]
+answer = 1
+explain = "The asynchronous exception can interrupt code that was never written to be interrupted."
+
+[[question]]
+track = "conc"
+gate = "C"
+prompt = "What does this print?"
+code = '''
+f = Fiber.new do
+  x = Fiber.yield 1
+  x * 10
+end
+p f.resume, f.resume(5)
+'''
+options = ["1 and 50", "1 and 10", "5 and 50", "It raises FiberError"]
+answer = 1
+explain = "The first resume runs to Fiber.yield 1; the second resume passes 5 in as the value of Fiber.yield."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "A config.ru has use A, then use B, then run App. Which sees an incoming request first?"
+options = ["A", "B", "App", "The order is undefined"]
+answer = 1
+explain = "Middleware wraps in the order declared, so the first use is the outermost layer."
+
+[[question]]
+track = "web"
+gate = "C"
+prompt = "Which header does a browser send to resume a Server Sent Events stream after reconnecting?"
+options = ["Last-Event-ID", "If-None-Match", "Retry-After", "Range"]
+answer = 1
+explain = "The server can resume from the event after that ID."
+
+[[question]]
+track = "rails"
+gate = "C"
+prompt = "How many SQL queries does Post.includes(:comments).each { |p| p.comments.size } run for 100 posts?"
+options = ["2", "101", "1", "100"]
+answer = 1
+explain = "includes preloads all comments in one extra query."
+
+[[question]]
+track = "rails"
+gate = "C"
+prompt = "What does has_many :tags, through: :taggings need?"
+options = ["A taggings association whose model belongs_to :tag", "A tags column on the table", "A join table with no model", "A tags method returning an array"]
+answer = 1
+explain = "has_many through goes through an existing association to a model that points at the target."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What is the fastest way to load a million rows into PostgreSQL from Ruby?"
+options = ["COPY, streamed with the pg gem's copy_data", "One INSERT per row in a loop", "One INSERT per row, each in its own transaction", "An ORM create call per row"]
+answer = 1
+explain = "COPY avoids per statement overhead entirely."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "EXPLAIN ANALYZE shows a Seq Scan on a one million row orders table for WHERE customer_id = 42, returning 3 rows. What is the likely fix?"
+options = ["Add an index on customer_id", "Run VACUUM FULL", "Increase the connection pool size", "Use LIMIT 3"]
+answer = 1
+explain = "A selective filter without an index forces a full table scan."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Which instruction performs the addition in the YARV bytecode for 1 + 2?"
+options = ["opt_plus", "send :+", "invokeblock", "putobject 3"]
+answer = 1
+explain = "CRuby emits a specialized instruction for +, which falls back to a method call for other types."
+
+[[question]]
+track = "internals"
+gate = "C"
+prompt = "Which parser does CRuby use by default since Ruby 3.4?"
+options = ["Prism", "Ripper", "Lrama", "whitequark parser"]
+answer = 1
+explain = "Prism became the default; Lrama generates the older parse.y parser and Ripper is an event based API."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "How do you turn on YJIT for a single run of a script?"
+options = ["ruby --yjit script.rb", "ruby -O3 script.rb", "ruby --jit=llvm script.rb", "gem install yjit"]
+answer = 1
+explain = "The --yjit flag (or RUBY_YJIT_ENABLE=1) enables YJIT."
+
+[[question]]
+track = "perf"
+gate = "C"
+prompt = "Why does str += \"x\" in a long loop cost more than str << \"x\"?"
+options = ["+= creates a new string every time, << appends in place", "<< is compiled to C and += is not", "+= also freezes the string", "They cost the same"]
+answer = 1
+explain = "Each += allocates a new string and copies the old content."
+
+[[question]]
+track = "games"
+gate = "C"
+prompt = "In a platformer with 16 pixel tiles, which tile column contains pixel x = 37?"
+options = ["2", "3", "37", "21"]
+answer = 1
+explain = "37 / 16 is 2 in integer division, counting from 0."
+
+[[question]]
+track = "games"
+gate = "C"
+prompt = "Why step game physics in fixed time increments, accumulating the frame time?"
+options = ["So physics stays stable and repeatable whatever the frame rate", "To draw more frames per second", "Because floating point cannot represent variable time steps", "To save memory"]
+answer = 1
+explain = "A fixed timestep avoids tunneling and makes results deterministic."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "Which input makes a backtracking regex engine take exponential time, while a Thompson NFA simulation stays linear?"
+options = ["/(a+)+$/ against \"aaaaaaaaaaaaaaaaaaaaaaaaab\"", "/abc/ against \"abc\"", "/a*/ against \"\"", "/[0-9]+/ against \"12345\""]
+answer = 1
+explain = "Nested quantifiers give a backtracker exponentially many ways to fail."
+
+[[question]]
+track = "core"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+p Ractor.shareable?([1, 2].freeze), Ractor.shareable?([+"a"].freeze)
+'''
+options = ["true and false", "true and true", "false and false", "false and true"]
+answer = 1
+explain = "Shareable means deeply frozen; the second array is frozen but holds a mutable string."
+
+[[question]]
+track = "objects"
+gate = "B"
+prompt = "In an event sourced system, how is the current state of an aggregate obtained?"
+options = ["By replaying its events, optionally starting from a snapshot", "By reading the latest row of its table", "By asking the projection", "By diffing the last two commands"]
+answer = 1
+explain = "Events are the source of truth and state is a fold over them."
+
+[[question]]
+track = "objects"
+gate = "B"
+prompt = "In a ports and adapters design, what may the domain core reference?"
+options = ["Only the ports it defines, never adapters or the framework", "The database adapter directly", "Rails models", "Any gem, as long as it is tested"]
+answer = 1
+explain = "Dependencies point inward, so adapters depend on the core and not the reverse."
+
+[[question]]
+track = "meta"
+gate = "B"
+prompt = "What does this print?"
+code = '''
+class A
+  def self.method_added(m) = (@added ||= []) << m
+  def self.added = @added
+  def x; end
+  attr_reader :y
+end
+p A.added
+'''
+options = ["[:x, :y]", "[:x]", "[:added, :x, :y]", "nil"]
+answer = 1
+explain = "attr_reader also triggers method_added; singleton methods trigger singleton_method_added instead."
+
+[[question]]
+track = "meta"
+gate = "B"
+prompt = "A Zeitwerk style autoloader expects Admin::UserReport in which file?"
+options = ["admin/user_report.rb", "admin/UserReport.rb", "admin_user_report.rb", "user_report/admin.rb"]
+answer = 1
+explain = "Namespaces map to folders and CamelCase to snake_case file names."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "Why do LSM trees compact their sorted runs?"
+options = ["To bound the number of runs a read must check and reclaim space from overwritten and deleted keys", "To make writes synchronous", "To convert the tree into a B tree", "To sort the write ahead log"]
+answer = 1
+explain = "Compaction trades extra write work for faster reads and less space."
+
+[[question]]
+track = "dsa"
+gate = "B"
+prompt = "What does a CDCL solver add when it hits a conflict?"
+options = ["A learned clause that prevents the same conflict from happening again", "A random restart only", "A new variable", "Nothing, it just backtracks one level"]
+answer = 1
+explain = "Clause learning plus non chronological backjumping is what makes CDCL fast."
+
+[[question]]
+track = "stdlib"
+gate = "B"
+prompt = "In a DNS message, a name compression pointer starts with which two bits?"
+options = ["11", "00", "10", "01"]
+answer = 1
+explain = "Two high bits set mark a 14 bit offset to an earlier name."
+
+[[question]]
+track = "stdlib"
+gate = "B"
+prompt = "In PNG image data, what does every scanline begin with?"
+options = ["A filter type byte", "The row number", "A CRC", "The row length"]
+answer = 1
+explain = "Each row is preceded by a byte selecting one of five filters."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "What does tapioca generate for a Sorbet project?"
+options = ["RBI files for gems and for methods generated by DSLs", "RBS files for the standard library", "Test files for every class", "A Gemfile.lock"]
+answer = 1
+explain = "tapioca writes RBI so Sorbet knows about code it cannot see statically."
+
+[[question]]
+track = "tooling"
+gate = "B"
+prompt = "In a custom RuboCop cop, what does an on_send(node) callback receive?"
+options = ["Every method call node in the file being inspected", "Every line of the file as a string", "Only calls to send and public_send", "The tokens of each comment"]
+answer = 1
+explain = "RuboCop walks the AST and calls on_send for each send node."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "A stateful property test finds a failing sequence of 40 operations. What does shrinking do?"
+options = ["Removes and simplifies operations to find a minimal sequence that still fails", "Reruns the same sequence until it passes", "Makes the test run with fewer threads", "Compresses the test log"]
+answer = 1
+explain = "Shrinking turns a large failing case into the smallest one it can find."
+
+[[question]]
+track = "testing"
+gate = "B"
+prompt = "When must Coverage.start be called to measure a library?"
+options = ["Before the library's files are loaded", "After the tests finish", "Anywhere, it covers all code already loaded", "Only inside an at_exit block"]
+answer = 1
+explain = "Coverage only instruments code compiled after it starts."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "When does a fiber scheduler's io_wait hook run?"
+options = ["When a non blocking fiber would block waiting for an IO object to become ready", "Every time any thread reads from a file", "Only when the fiber finishes", "When the GVL is released"]
+answer = 1
+explain = "The scheduler intercepts blocking operations in non blocking fibers."
+
+[[question]]
+track = "conc"
+gate = "B"
+prompt = "Why does a preforking server load the application in the master before forking workers?"
+options = ["Workers share the loaded memory copy on write and start faster", "So workers do not need to load Ruby", "Because forking after load is required by Rack", "To give each worker its own copy of every object"]
+answer = 1
+explain = "Preloading lets the operating system share unchanged pages between workers."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "What causes HTTP request smuggling?"
+options = ["A front end and a back end disagreeing on where a request ends, for example Content-Length versus Transfer-Encoding", "Missing TLS", "Cookies without the Secure flag", "Using HTTP/1.0"]
+answer = 1
+explain = "Different request boundaries let an attacker hide a second request inside the first."
+
+[[question]]
+track = "web"
+gate = "B"
+prompt = "What is the classic JWT algorithm confusion bug?"
+options = ["The verifier trusts the token's alg header and checks an HMAC with the RSA public key as the secret", "The token expires too early", "The token is not encrypted", "The signature uses SHA-256 instead of SHA-512"]
+answer = 1
+explain = "Verifiers must fix the expected algorithm instead of reading it from the token."
+
+[[question]]
+track = "rails"
+gate = "B"
+prompt = "A post's cached fragment includes its comments. How does editing a comment expire the post's cache?"
+options = ["belongs_to :post, touch: true updates the post's updated_at, which changes its cache key", "Rails clears the whole cache on every save", "The cache expires after five minutes", "The view is never cached when it has associations"]
+answer = 1
+explain = "Key based expiration relies on updated_at changing up the chain."
+
+[[question]]
+track = "rails"
+gate = "B"
+prompt = "What does isolate_namespace do in a Rails engine?"
+options = ["Keeps the engine's routes, helpers and table names in its own namespace", "Runs the engine in a separate process", "Prevents the engine from reading the host's database", "Loads the engine only in production"]
+answer = 1
+explain = "Isolation avoids collisions with the host application."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "When are PostgreSQL NOTIFY messages delivered to listeners?"
+options = ["After the notifying transaction commits", "Immediately when NOTIFY runs", "At the next checkpoint", "Only when the listener polls with SELECT"]
+answer = 1
+explain = "Notifications from a rolled back transaction are never delivered."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "What identifies a position in PostgreSQL's write ahead log for logical replication?"
+options = ["The LSN, or log sequence number", "The transaction ID only", "The table's OID", "A timestamp"]
+answer = 1
+explain = "Consumers acknowledge LSNs so the server knows what it can recycle."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "What does GC.stat(:minor_gc_count) count?"
+options = ["Collections that only process young objects", "Collections triggered by GC.start", "Compactions", "Objects freed so far"]
+answer = 1
+explain = "Minor collections are the cheap, frequent part of generational GC."
+
+[[question]]
+track = "internals"
+gate = "B"
+prompt = "Why does a TypedData C extension define a dmark function?"
+options = ["To mark Ruby objects referenced from the C struct, so the GC does not free them", "To print the struct in inspect", "To free the struct's memory", "To make the object frozen"]
+answer = 1
+explain = "Without marking, referenced objects can be collected while still in use."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why release the GVL during long native work in an extension?"
+options = ["So other Ruby threads can run while the native code does not touch Ruby objects", "To make the native code itself faster", "Because the GC requires it", "To avoid compiling the extension again"]
+answer = 1
+explain = "Work that touches no Ruby state can run in parallel with Ruby threads."
+
+[[question]]
+track = "perf"
+gate = "B"
+prompt = "Why do jemalloc or MALLOC_ARENA_MAX=2 often shrink the memory of multi threaded Ruby processes?"
+options = ["They reduce fragmentation from many per thread malloc arenas", "They turn off the Ruby GC", "They compress objects in memory", "They lower the number of threads"]
+answer = 1
+explain = "glibc creates many arenas for threads and fragments memory across them."
+
+[[question]]
+track = "games"
+gate = "B"
+prompt = "In an entity component system, where does behavior live?"
+options = ["In systems that iterate over entities having certain components", "In methods on each entity subclass", "In the components themselves", "In the renderer"]
+answer = 1
+explain = "Components hold data, systems hold logic."
+
+[[question]]
+track = "games"
+gate = "B"
+prompt = "What is the display resolution of CHIP-8?"
+options = ["64 by 32 pixels", "128 by 64 pixels", "160 by 144 pixels", "256 by 240 pixels"]
+answer = 1
+explain = "The original CHIP-8 has a monochrome 64 by 32 display."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "foo is a method, not a local variable. How does Ruby parse foo -1?"
+options = ["As foo(-1)", "As foo - 1", "As a syntax error", "As foo.-(1)"]
+answer = 1
+explain = "A space before the minus and none after it makes Ruby read a negative argument, with a warning."
+
+[[question]]
+track = "core"
+gate = "A"
+prompt = "Why must a static analyzer for Ruby treat binding and eval conservatively?"
+options = ["They can read and write any local variable at runtime", "They are deprecated", "They only work in irb", "They always raise in production"]
+answer = 1
+explain = "Code reached through eval cannot be seen by the analyzer, so assumptions about locals may be wrong."
+
+[[question]]
+track = "objects"
+gate = "A"
+prompt = "In a CQRS design with asynchronous projections, what is true of the read models?"
+options = ["They may lag behind the write model, so reads are eventually consistent", "They are always updated in the same transaction as the write", "They are the source of truth", "They cannot be rebuilt"]
+answer = 1
+explain = "Projections catch up after commands, so readers can see slightly old data."
+
+[[question]]
+track = "objects"
+gate = "A"
+prompt = "In a modular monolith with package boundary checks, what is a privacy violation?"
+options = ["Referencing a constant that another package has not made public", "Calling a private method with send", "Reading another package's tests", "Using a gem in two packages"]
+answer = 1
+explain = "Packages expose a public API and keep the rest private to them."
+
+[[question]]
+track = "meta"
+gate = "A"
+prompt = "Why do fast serializers compile a method with class_eval from a string instead of calling send per attribute?"
+options = ["The generated code is plain method calls that the VM can cache and the JIT can optimize", "class_eval code skips garbage collection", "send is not allowed in serializers", "Strings are faster to store than procs"]
+answer = 1
+explain = "Generated code avoids dynamic dispatch per attribute per object."
+
+[[question]]
+track = "meta"
+gate = "A"
+prompt = "Why can't class_attribute be implemented with a class variable such as @@value?"
+options = ["Class variables are shared across the hierarchy, so a subclass setting it would change the parent", "Class variables cannot hold objects", "Class variables are not inherited", "Class variables are frozen"]
+answer = 1
+explain = "class_attribute needs per class values that subclasses can override."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "When can a Raft leader mark a log entry as committed?"
+options = ["Once an entry from its current term is stored on a majority, which commits it and every earlier entry", "As soon as it is written to the leader's disk", "When every follower has acknowledged it", "When any entry, from any term, reaches a majority"]
+answer = 1
+explain = "Counting replicas of older term entries alone is unsafe."
+
+[[question]]
+track = "dsa"
+gate = "A"
+prompt = "Which HNSW parameter mainly trades query speed for recall at search time?"
+options = ["ef, the size of the search candidate list", "M, the number of links per node", "efConstruction", "The vector dimension"]
+answer = 1
+explain = "A larger ef explores more candidates per query, raising recall and latency."
+
+[[question]]
+track = "stdlib"
+gate = "A"
+prompt = "Which Linux feature limits the CPU and memory a container may use?"
+options = ["cgroups", "namespaces", "chroot", "seccomp"]
+answer = 1
+explain = "Namespaces isolate what a process sees, cgroups limit what it uses."
+
+[[question]]
+track = "stdlib"
+gate = "A"
+prompt = "How is the ID of a git blob computed?"
+options = ["SHA-1 of \"blob\", a space, the size, a NUL byte, then the content", "SHA-1 of the file name and content", "SHA-256 of the content only", "A random identifier stored in the index"]
+answer = 1
+explain = "Classic git objects are named by hashing a type and size header plus the content."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "Why can installing a gem with a native extension run untrusted code?"
+options = ["extconf.rb and the build run arbitrary Ruby and shell commands at install time", "RubyGems executes every file in lib on install", "Native code always disables security checks", "It cannot, installation is sandboxed"]
+answer = 1
+explain = "Building extensions executes code from the package."
+
+[[question]]
+track = "tooling"
+gate = "A"
+prompt = "In RBS, how does untyped differ from top?"
+options = ["untyped turns off checking for that value, top accepts any value but allows no method calls without narrowing", "They are the same", "top turns off checking, untyped allows nothing", "untyped is only for return values"]
+answer = 1
+explain = "untyped is the escape hatch; top is the safe supertype."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "A deterministic simulation test fails with seed 1234. What must the simulator control so the failure replays exactly?"
+options = ["Every source of nondeterminism: time, randomness, scheduling and IO", "Only the random number generator", "Only the clock", "Only the network"]
+answer = 1
+explain = "Any uncontrolled source breaks the replay."
+
+[[question]]
+track = "testing"
+gate = "A"
+prompt = "When does a coverage guided fuzzer keep a new input in its corpus?"
+options = ["When it reaches code paths no earlier input reached", "When it crashes the program", "When it is shorter than the others", "Always"]
+answer = 1
+explain = "New coverage is the signal that guides the search."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "Why does a lease based distributed lock need fencing tokens?"
+options = ["A paused client may still write after its lease has expired and another client holds the lock", "Leases cannot expire without them", "Redis needs them to store keys", "They make the lock faster"]
+answer = 1
+explain = "Storage rejects writes carrying an older token than it has seen."
+
+[[question]]
+track = "conc"
+gate = "A"
+prompt = "What happens to an unfrozen Array passed as an argument to Ractor.new?"
+options = ["It is deep copied into the new Ractor", "It is shared by reference", "It is moved and becomes inaccessible", "Ractor.new raises an error"]
+answer = 1
+explain = "Unshareable objects are copied by default when sent to a Ractor."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "In HTTP/2, what does a receiver send to let a sender transmit more data on a stream?"
+options = ["WINDOW_UPDATE", "SETTINGS", "PING", "RST_STREAM"]
+answer = 1
+explain = "WINDOW_UPDATE grows the flow control window."
+
+[[question]]
+track = "web"
+gate = "A"
+prompt = "In OpenID Connect, what must the aud claim of an ID token contain?"
+options = ["The client ID of the relying party", "The user's email address", "The issuer URL", "The token's expiry"]
+answer = 1
+explain = "A token meant for another client must be rejected."
+
+[[question]]
+track = "rails"
+gate = "A"
+prompt = "Before dropping a column during rolling deploys, what is the first step?"
+options = ["Add it to ignored_columns and deploy, then drop it in a later migration", "Drop it and restart all servers at once", "Rename it first", "Set it to NULL in every row"]
+answer = 1
+explain = "Running processes cache the column list and fail if it vanishes under them."
+
+[[question]]
+track = "rails"
+gate = "A"
+prompt = "How do you run a block against a specific shard in Rails horizontal sharding?"
+options = ["ActiveRecord::Base.connected_to(role: :writing, shard: :shard_two) { ... }", "Model.use_shard(:shard_two) { ... }", "ActiveRecord::Base.establish_connection(:shard_two) in every query", "Sharding is configured only in SQL views"]
+answer = 1
+explain = "connected_to switches the connection for the duration of the block."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Which anomaly can snapshot isolation still allow?"
+options = ["Write skew", "Dirty reads", "Lost updates on the same row", "Reading uncommitted rows of another transaction"]
+answer = 1
+explain = "Two transactions can read overlapping data and write disjoint rows, breaking an invariant."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Why is a columnar engine faster than a row store for analytic scans?"
+options = ["It reads only the needed columns, compresses them well and processes values in batches", "It keeps every row in memory", "It has no indexes", "It skips transactions"]
+answer = 1
+explain = "Analytics touch few columns of many rows, which column storage favors."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "Which technique does YJIT use to compile code?"
+options = ["Lazy basic block versioning", "Tracing whole loops", "Ahead of time compilation of every method", "Translating Ruby to C and calling a compiler"]
+answer = 1
+explain = "YJIT compiles small blocks on demand, specialized for the types it observes."
+
+[[question]]
+track = "internals"
+gate = "A"
+prompt = "In CRuby's generational GC, what does a write barrier record?"
+options = ["When an old object starts referencing a young one, so minor collections treat it as a root", "Every write to any object", "Writes to frozen objects", "When a young object is freed"]
+answer = 1
+explain = "Without the remembered set, minor GC could free young objects still referenced from old ones."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Which Linux system call can IO.copy_stream use to send a file to a socket without copying through Ruby?"
+options = ["sendfile", "mmap", "splice into a String", "read and write"]
+answer = 1
+explain = "sendfile moves data from file to socket inside the kernel."
+
+[[question]]
+track = "perf"
+gate = "A"
+prompt = "Why warm up before measuring a benchmark with a JIT enabled?"
+options = ["Methods are only compiled after enough calls, so early iterations measure the interpreter", "To fill the disk cache only", "Because the GC is off at start", "Warmup is only needed without a JIT"]
+answer = 1
+explain = "Steady state performance starts after compilation."
+
+[[question]]
+track = "games"
+gate = "A"
+prompt = "What does greedy meshing do in a voxel renderer?"
+options = ["Merges adjacent faces of the same type into larger quads to cut the vertex count", "Removes voxels the player cannot see by raycasting each frame", "Sorts chunks by distance", "Compresses textures"]
+answer = 1
+explain = "Fewer, larger quads mean fewer vertices for the GPU."
+
+[[question]]
+track = "games"
+gate = "A"
+prompt = "What does a goal oriented action planner search over?"
+options = ["World states, with actions as edges, usually with A*", "A fixed behavior tree", "Pixels of the navigation mesh", "Random actions until the goal holds"]
+answer = 1
+explain = "GOAP finds a cheap sequence of actions from the current state to a goal state."
