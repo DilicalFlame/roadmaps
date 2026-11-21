@@ -1,11 +1,1939 @@
-# B-Rank: TODO theme
-# Level of this rank: Internals, systems, projects of days. Quests and dungeons, a few raids.
+# B-Rank: Into the Control Plane
+# Level of this rank: Internals and projects that take days. Quests and dungeons, some drills, a few raids.
 # List quests in the recommended order. Keep the boss block last.
 
 [[quest]]
-id = "b-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "b-eventual-control-plane"
+title = "The Control Plane Is Eventually Consistent"
+track = "foundations"
+kind = "drill"
+brief = "Create a role and use it immediately, create an instance and describe it at once, and record how often each fails and for how long. Write the rule your automation follows because of it."
+skills = ["control plane consistency", "propagation delay"]
+
+[[quest]]
+id = "b-idempotent-provisioning"
+title = "Provisioning That Survives Retries"
+track = "foundations"
+kind = "quest"
+brief = "Write a provisioning tool for a Bazaar environment that uses client tokens for idempotent creates, waits correctly on eventually consistent reads and resumes from where it crashed. Kill it at random points twenty times and never end with duplicates or leaks."
+skills = ["idempotency tokens", "resumable workflows"]
+
+[[quest]]
+id = "b-mini-cloud-api"
+title = "Your Own Little Cloud"
+track = "foundations"
+kind = "raid"
+brief = "Build a cloud API that creates, lists and deletes VMs on a few hosts of your own using libvirt or Firecracker, with asynchronous operations, idempotency tokens, per tenant quotas and API keys. Provision Bazaar VMs on it from a script."
+skills = ["control planes", "asynchronous operations"]
+
+[[quest]]
+id = "b-metering-billing"
+title = "Meter and Bill"
+track = "foundations"
+kind = "quest"
+brief = "Add metering to your cloud: usage records for VM seconds and storage bytes, aggregated hourly into invoices per tenant. Prove no usage is billed twice or lost when the aggregator crashes."
+skills = ["metering", "usage aggregation"]
+
+[[quest]]
+id = "b-cloud-quotas"
+title = "Quotas and Throttles"
+track = "foundations"
+kind = "quest"
+brief = "Add per tenant quotas and API rate limits to your cloud, with clear errors and a way to request more. Show one noisy tenant unable to slow the others' API calls."
+skills = ["quotas", "API fairness"]
+
+[[quest]]
+id = "b-static-stability"
+title = "Static Stability"
+track = "foundations"
+kind = "quest"
+brief = "Make the Bazaar keep serving with no calls to the cloud control plane: pre provisioned capacity, cached credentials and config, no scaling on the critical path. Deny all control plane calls with a policy and prove orders still flow for an hour."
+skills = ["static stability", "control plane independence"]
+
+[[quest]]
+id = "b-region-dependencies"
+title = "Hidden Global Dependencies"
+track = "foundations"
+kind = "drill"
+brief = "List every global or single region service the Bazaar depends on (IAM, DNS, certificate issuance, the console, your CI) and which region each really runs in. Mark which would stop a regional failover."
+skills = ["global services", "failover dependencies"]
+
+[[quest]]
+id = "b-outage-study"
+title = "Read Their Postmortems"
+track = "foundations"
+kind = "drill"
+brief = "Read three public postmortems of large cloud provider outages and extract the failure pattern of each (control plane overload, bad config push, dependency cycle). Map each pattern to a place it could hit the Bazaar."
+skills = ["outage analysis", "failure patterns"]
+
+[[quest]]
+id = "b-kvm-vmm"
+title = "A VMM From ioctls"
+track = "compute"
+kind = "dungeon"
+brief = "Write a minimal virtual machine monitor on the KVM API that creates a VM, loads a few instructions of guest code and handles its port I/O to print text. Extend it to boot a tiny Linux kernel to a serial console."
+skills = ["KVM API", "virtual machine monitors"]
+
+[[quest]]
+id = "b-firecracker-pool"
+title = "MicroVMs on Demand"
+track = "compute"
+kind = "dungeon"
+brief = "Build a service that runs jobs in Firecracker microVMs from an HTTP API, with a pool of snapshots restored on demand for fast start, per VM networking and cleanup. Run a thousand short jobs and report start latency percentiles."
+skills = ["microVM orchestration", "snapshot restore"]
+
+[[quest]]
+id = "b-snapshot-uniqueness"
+title = "Clones Share Secrets"
+track = "compute"
+kind = "quest"
+brief = "Restore the same microVM snapshot ten times and show the clones sharing random number state, clock offsets and identifiers. Fix each with a post restore hook and test it."
+skills = ["snapshot safety", "entropy"]
+
+[[quest]]
+id = "b-virtio"
+title = "Read the Virtqueues"
+track = "compute"
+kind = "drill"
+brief = "Read the virtio specification's split virtqueue section and find the virtio devices in a guest through `/sys` and `lspci`. Draw how a network packet moves through the descriptor, available and used rings."
+skills = ["virtio", "paravirtual devices"]
+
+[[quest]]
+id = "b-live-migration"
+title = "Live Migration"
+track = "compute"
+kind = "quest"
+brief = "Live migrate a QEMU VM running a load test between two hosts and measure the downtime the client sees. Run a memory heavy workload and show pre copy failing to converge until you allow auto converge or post copy."
+skills = ["live migration", "dirty page tracking"]
+
+[[quest]]
+id = "b-kata"
+title = "Pods in VMs"
+track = "compute"
+kind = "quest"
+brief = "Run catalog pods under Kata Containers with a RuntimeClass and compare startup time, memory overhead and isolation boundary with runc pods. Write when a platform should pay that cost."
+skills = ["Kata Containers", "RuntimeClass"]
+
+[[quest]]
+id = "b-gvisor"
+title = "A Kernel in User Space"
+track = "compute"
+kind = "quest"
+brief = "Run the catalog under gVisor and benchmark a syscall heavy and a compute heavy workload against runc. Explain the difference from how gVisor intercepts system calls."
+skills = ["gVisor", "sandboxing"]
+
+[[quest]]
+id = "b-noisy-neighbor"
+title = "The Noisy Neighbor"
+track = "compute"
+kind = "quest"
+brief = "On one host, run the catalog next to a CPU, memory bandwidth and disk hog and measure the damage to its p99. Contain each with cpusets, cgroup I/O weights and memory limits, and report what could not be contained."
+skills = ["noisy neighbors", "resource isolation"]
+
+[[quest]]
+id = "b-own-autoscaler"
+title = "Your Own Autoscaler"
+track = "compute"
+kind = "quest"
+brief = "Write an autoscaler for the instance group that forecasts load from recent history, scales ahead of it and uses hysteresis to avoid flapping. Replay a week of synthetic traffic and compare cost and SLO with target tracking."
+skills = ["autoscaling algorithms", "forecasting"]
+
+[[quest]]
+id = "b-bin-packing"
+title = "Pack the Hosts"
+track = "compute"
+kind = "quest"
+brief = "Implement first fit decreasing, best fit and a dot product heuristic to place VMs with CPU and memory needs onto hosts. Compare stranded capacity on a realistic request mix and use the best one in your cloud."
+skills = ["bin packing", "placement"]
+
+[[quest]]
+id = "b-steal-time"
+title = "Stolen CPU"
+track = "compute"
+kind = "drill"
+brief = "Measure CPU steal time on shared and dedicated instances during a benchmark and correlate it with throughput drops. Explain what steal time is from the guest's point of view."
+skills = ["steal time"]
+
+[[quest]]
+id = "b-confidential-vm"
+title = "Confidential Computing"
+track = "compute"
+kind = "quest"
+brief = "Launch a confidential VM (SEV-SNP or TDX), fetch its attestation report and verify it against the vendor's certificate chain. Release a secret to it only after verification succeeds."
+skills = ["confidential VMs", "remote attestation"]
+
+[[quest]]
+id = "b-vxlan-by-hand"
+title = "An Overlay by Hand"
+track = "network"
+kind = "quest"
+brief = "Connect network namespaces on two VMs into one flat subnet with a VXLAN overlay built from `ip link` commands and static forwarding entries. Capture the encapsulated packets and annotate every header."
+skills = ["VXLAN", "overlay networks"]
+
+[[quest]]
+id = "b-own-cni"
+title = "Write a CNI Plugin"
+track = "network"
+kind = "dungeon"
+brief = "Write a CNI plugin that creates a veth pair, assigns an address from a per node range, sets routes between nodes and cleans up on delete. Run a multi node kind cluster on it and pass a pod to pod and Service connectivity test."
+skills = ["CNI specification", "IPAM"]
+
+[[quest]]
+id = "b-xdp-lb"
+title = "An XDP Load Balancer"
+track = "network"
+kind = "dungeon"
+brief = "Write an XDP program that load balances UDP or TCP packets to backends by consistent hash, with health state updated from user space through a map. Benchmark packets per second against a user space proxy in your lab."
+skills = ["XDP", "eBPF maps"]
+
+[[quest]]
+id = "b-tc-ebpf-policy"
+title = "Policy in eBPF"
+track = "network"
+kind = "quest"
+brief = "Enforce an allow list between network namespaces with an eBPF program attached at tc, keyed by source and destination identity in a map. Update the policy live and count dropped packets."
+skills = ["tc eBPF", "identity based policy"]
+
+[[quest]]
+id = "b-l4-lb"
+title = "A Layer 4 Load Balancer"
+track = "network"
+kind = "dungeon"
+brief = "Write a user space TCP load balancer with Maglev hashing, active health checks, connection draining and a stats endpoint. Remove a backend under load and count broken connections."
+skills = ["L4 load balancing", "connection draining"]
+
+[[quest]]
+id = "b-maglev"
+title = "Maglev Hashing"
+track = "network"
+kind = "quest"
+brief = "Implement Maglev's lookup table population and compare its balance and disruption on backend changes with your hash ring. Plot both for ten to a thousand backends."
+skills = ["Maglev", "consistent hashing"]
+
+[[quest]]
+id = "b-anycast-lab"
+title = "Anycast in a Lab"
+track = "network"
+kind = "dungeon"
+brief = "Build a lab of FRR routers in containers where two sites announce the same service address over BGP. Withdraw one site's route and measure how long clients take to land on the other."
+skills = ["BGP", "anycast"]
+
+[[quest]]
+id = "b-metallb-bgp"
+title = "Service Addresses Over BGP"
+track = "network"
+kind = "quest"
+brief = "Run MetalLB in BGP mode in your cluster peering with an FRR router container, and expose the gateway with a LoadBalancer Service. Fail a node and watch the routes move."
+skills = ["MetalLB", "bare metal load balancing"]
+
+[[quest]]
+id = "b-gslb-dns"
+title = "A Health Aware DNS Server"
+track = "network"
+kind = "dungeon"
+brief = "Write an authoritative DNS server for your zone that answers with the healthiest, closest region using health checks and the client subnet extension. Serve the Bazaar's records from it in two regions."
+skills = ["authoritative DNS", "global server load balancing"]
+
+[[quest]]
+id = "b-conntrack"
+title = "The Connection Table Is Full"
+track = "network"
+kind = "quest"
+brief = "Exhaust the conntrack table on a NAT node with many short connections and read the kernel's drop messages. Fix it with tuning, connection reuse and a design change, and alert before it happens again."
+skills = ["conntrack", "NAT limits"]
+
+[[quest]]
+id = "b-tcp-cross-region"
+title = "Fast Across Oceans"
+track = "network"
+kind = "drill"
+brief = "Measure bulk transfer throughput between two distant regions with default settings, then with BBR and larger socket buffers. Explain the result with the bandwidth delay product."
+skills = ["TCP tuning", "bandwidth delay product"]
+
+[[quest]]
+id = "b-wireguard-mesh"
+title = "A Mesh Across Clouds"
+track = "network"
+kind = "quest"
+brief = "Join VMs in two clouds into a WireGuard full mesh and route each cluster's pod range across it. Rotate a key with no dropped connections."
+skills = ["WireGuard", "multi cloud networking"]
+
+[[quest]]
+id = "b-virtual-network-study"
+title = "How the Cloud Moves Packets"
+track = "network"
+kind = "drill"
+brief = "Read a published design of a provider's virtual network (Andromeda, Hyperplane, the Nitro card or Azure's SmartNICs) and draw a packet's path from VM to VM. Compare it with your VXLAN overlay."
+skills = ["SDN", "network virtualization"]
+
+[[quest]]
+id = "b-service-dataplane-bench"
+title = "Five Thousand Services"
+track = "network"
+kind = "quest"
+brief = "Create five thousand Services in a test cluster and benchmark iptables, IPVS, nftables and eBPF Service implementations for connection latency and rule update time. Plot the results."
+skills = ["kube-proxy modes", "data plane scaling"]
+
+[[quest]]
+id = "b-own-object-store"
+title = "An Object Store of Your Own"
+track = "storage"
+kind = "raid"
+brief = "Build an object store that speaks enough of the S3 API (put, get, head, delete, list with prefixes, multipart upload) with SigV4 authentication that the AWS CLI and SDK work against it. Store data in content addressed chunks with checksums verified on read."
+skills = ["S3 API", "content addressing"]
+
+[[quest]]
+id = "b-erasure-coding"
+title = "Erasure Coding"
+track = "storage"
+kind = "quest"
+brief = "Implement Reed Solomon coding with four data and two parity shards across six directories standing in for disks. Delete any two and rebuild, and compare storage overhead and rebuild cost with three way replication."
+skills = ["erasure coding", "Reed Solomon"]
+
+[[quest]]
+id = "b-object-store-cluster"
+title = "Spread the Object Store"
+track = "storage"
+kind = "dungeon"
+brief = "Distribute your object store over three nodes with erasure coded shards, placement by hash and background healing. Kill a node during uploads and show every acknowledged object readable."
+skills = ["distributed storage", "healing"]
+
+[[quest]]
+id = "b-ceph-rook"
+title = "Ceph on Kubernetes"
+track = "storage"
+kind = "dungeon"
+brief = "Run Ceph with Rook in a multi node cluster providing block volumes and an S3 gateway, and move the Bazaar's volumes and images onto it. Kill an OSD and watch placement groups recover."
+skills = ["Ceph", "Rook"]
+
+[[quest]]
+id = "b-lsm-engine"
+title = "An LSM Storage Engine"
+track = "storage"
+kind = "dungeon"
+brief = "Write a key value engine with a write ahead log, memtable, sorted string tables, bloom filters and leveled compaction. Crash it during writes and recover without losing acknowledged keys."
+skills = ["LSM trees", "compaction"]
+
+[[quest]]
+id = "b-patroni"
+title = "Highly Available Postgres by Hand"
+track = "storage"
+kind = "quest"
+brief = "Run PostgreSQL with Patroni and etcd on three VMs, read the WAL with `pg_waldump`, and run planned switchovers and unplanned failovers under load. Measure data loss with asynchronous and synchronous replication."
+skills = ["Patroni", "WAL replication"]
+
+[[quest]]
+id = "b-own-csi"
+title = "Write a CSI Driver"
+track = "storage"
+kind = "dungeon"
+brief = "Write a CSI driver with controller and node services that provisions volumes on a host directory or LVM, supports snapshots and resizing, and passes the CSI sanity tests. Run a StatefulSet on it."
+skills = ["CSI specification", "volume lifecycle"]
+
+[[quest]]
+id = "b-cache-eviction"
+title = "Eviction Policies"
+track = "storage"
+kind = "quest"
+brief = "Implement LRU, LFU and W-TinyLFU caches and replay a recorded Bazaar request trace through each at several sizes. Plot hit ratio against size and pick one for catalog."
+skills = ["cache eviction", "TinyLFU"]
+
+[[quest]]
+id = "b-store-consistency-test"
+title = "Test the Store's Promises"
+track = "storage"
+kind = "drill"
+brief = "Write a test of read after write, overwrite and list after write consistency and run it against your provider's object storage, MinIO and your own store. Compare the results with each one's documentation."
+skills = ["storage consistency"]
+
+[[quest]]
+id = "b-dedup-backup"
+title = "A Deduplicating Backup Tool"
+track = "storage"
+kind = "dungeon"
+brief = "Write a backup tool with content defined chunking, encryption and an index, storing to object storage. Back up the Bazaar's volumes daily for a week and report the deduplication ratio and restore time."
+skills = ["content defined chunking", "encrypted backups"]
+
+[[quest]]
+id = "b-db-placement-adr"
+title = "Managed or Operator"
+track = "storage"
+kind = "drill"
+brief = "Benchmark the orders database as a managed service and on your operator in the cluster for latency, cost and the hours of work each took over a month. Write the ADR."
+skills = ["build or buy", "database operations"]
+
+[[quest]]
+id = "b-own-runtime"
+title = "A Container Runtime From Syscalls"
+track = "containers"
+kind = "dungeon"
+brief = "Write a runtime that starts a process in new PID, mount, UTS, IPC and network namespaces, pivots into an image root filesystem, mounts `/proc` and applies cgroup v2 limits. Run the catalog image's rootfs with it."
+skills = ["clone and pivot_root", "cgroup v2"]
+
+[[quest]]
+id = "b-runtime-networking"
+title = "Network Your Runtime"
+track = "containers"
+kind = "quest"
+brief = "Give your runtime's containers a veth into a bridge, addresses from a small IPAM, outbound NAT and published ports. Run catalog and orders with it and have them talk."
+skills = ["container networking", "port publishing"]
+
+[[quest]]
+id = "b-image-puller"
+title = "Pull an Image Yourself"
+track = "containers"
+kind = "quest"
+brief = "Write a registry client that gets a token, resolves a multi architecture manifest list, downloads and verifies every layer by digest, and unpacks them with whiteouts into a root filesystem. Feed it to your runtime."
+skills = ["distribution API", "layer unpacking"]
+
+[[quest]]
+id = "b-own-image-builder"
+title = "Build Images Yourself"
+track = "containers"
+kind = "dungeon"
+brief = "Build OCI images from a Dockerfile subset (FROM, COPY, RUN, ENV, WORKDIR, CMD) using your runtime for RUN steps, with layer caching by instruction hash. Push the result and run it with Docker."
+skills = ["image building", "OCI layout"]
+
+[[quest]]
+id = "b-own-registry"
+title = "A Registry of Your Own"
+track = "containers"
+kind = "dungeon"
+brief = "Implement the OCI distribution specification: chunked blob uploads, manifests by tag and digest, referrers and garbage collection. Pass the OCI conformance tests and push to it from Docker."
+skills = ["OCI distribution spec", "conformance testing"]
+
+[[quest]]
+id = "b-lazy-pulling"
+title = "Start Before the Pull Ends"
+track = "containers"
+kind = "quest"
+brief = "Convert a large image to a lazily pulled format (eStargz, SOCI or Nydus) and run it with the matching snapshotter. Compare time to first request with a full pull."
+skills = ["lazy pulling", "snapshotters"]
+
+[[quest]]
+id = "b-shim-trace"
+title = "Under ctr run"
+track = "containers"
+kind = "drill"
+brief = "Trace everything that happens when containerd starts a container: the shim process, the runc calls and the syscalls, using strace and containerd's debug logs. Draw the process tree and who reaps whom."
+skills = ["containerd shims", "runtime lifecycle"]
+
+[[quest]]
+id = "b-cri-by-hand"
+title = "Speak CRI"
+track = "containers"
+kind = "drill"
+brief = "Create a pod sandbox and a container in it directly through the CRI with `crictl` and JSON configs, the way the kubelet would. Show the pause container and the shared namespaces."
+skills = ["CRI", "pod sandboxes"]
+
+[[quest]]
+id = "b-rootless-runtime"
+title = "Rootless Runtime"
+track = "containers"
+kind = "quest"
+brief = "Make your runtime work as an unprivileged user with user namespaces and `newuidmap`, and with networking through slirp4netns or pasta. List what stops working without root."
+skills = ["rootless containers", "user namespace mapping"]
+
+[[quest]]
+id = "b-checkpoint-restore"
+title = "Freeze and Move"
+track = "containers"
+kind = "quest"
+brief = "Checkpoint a running stateful container with CRIU, move the image to another host and restore it with its TCP connections. Report what had to match between hosts."
+skills = ["CRIU", "container migration"]
+
+[[quest]]
+id = "b-p2p-images"
+title = "Peer to Peer Pulls"
+track = "containers"
+kind = "quest"
+brief = "Run Spegel or Dragonfly in a cluster and roll a large image to many nodes at once. Measure registry egress and rollout time with and without peer to peer distribution."
+skills = ["P2P distribution", "registry load"]
+
+[[quest]]
+id = "b-isolation-overhead"
+title = "The Price of Isolation"
+track = "containers"
+kind = "quest"
+brief = "Benchmark the same workloads on bare metal, runc, gVisor, Kata and a full VM for syscalls, network, disk and startup. Produce a chart and one sentence of guidance per runtime."
+skills = ["runtime benchmarking", "isolation trade offs"]
+
+[[quest]]
+id = "b-wasm-runtime-class"
+title = "Wasm Beside Containers"
+track = "containers"
+kind = "quest"
+brief = "Install a runwasi shim and schedule a WebAssembly workload with a RuntimeClass next to normal pods. Compare density and startup at a hundred replicas."
+skills = ["runwasi", "Wasm workloads"]
+
+[[quest]]
+id = "b-psi"
+title = "Pressure Stall Information"
+track = "containers"
+kind = "drill"
+brief = "Read PSI files for CPU, memory and I/O of a container's cgroup while you create each kind of pressure. Build an alert on memory pressure that fires before the OOM killer."
+skills = ["PSI", "resource pressure"]
+
+[[quest]]
+id = "b-raw-controller"
+title = "A Controller Without a Framework"
+track = "k8s"
+kind = "dungeon"
+brief = "Write a controller with only a client library and informers that reconciles your `BazaarService` resource into a Deployment, Service and HPA with owner references and a work queue with rate limited retries. Delete children and change them by hand and watch it restore them."
+skills = ["reconciliation loops", "work queues"]
+
+[[quest]]
+id = "b-tenant-operator"
+title = "The Tenant Operator"
+track = "k8s"
+kind = "dungeon"
+brief = "Write an operator with controller-runtime or the Operator SDK for a `BazaarTenant` resource that provisions a namespace, quotas, a database through your Postgres operator and a bucket, reporting status conditions. A finalizer cleans every external resource on delete."
+skills = ["operators", "status conditions"]
+
+[[quest]]
+id = "b-finalizers"
+title = "Stuck in Terminating"
+track = "k8s"
+kind = "drill"
+brief = "Make a namespace hang in Terminating with a finalizer whose controller is gone, and diagnose it from the namespace's status conditions. Write the safe way out and the unsafe one."
+skills = ["finalizers", "deletion"]
+
+[[quest]]
+id = "b-envtest"
+title = "Test the Operator"
+track = "k8s"
+kind = "quest"
+brief = "Test your operator's reconcile logic against a real API server with envtest, covering creation, updates, deletion and external failures. Run the suite in CI in under two minutes."
+skills = ["envtest", "controller testing"]
+
+[[quest]]
+id = "b-mutating-webhook"
+title = "A Mutating Webhook"
+track = "k8s"
+kind = "quest"
+brief = "Write a mutating admission webhook that injects a log shipping sidecar and default labels, with certificates from cert-manager. Show what happens to deploys when the webhook is down under each failure policy."
+skills = ["admission webhooks", "failure policies"]
+
+[[quest]]
+id = "b-scheduler-plugin"
+title = "A Scheduler Plugin"
+track = "k8s"
+kind = "dungeon"
+brief = "Write a scheduler framework plugin that scores nodes by the price of their instance type and zone, and run it as a second scheduler profile. Show cheaper placements with no SLO loss."
+skills = ["scheduler framework", "cost aware scheduling"]
+
+[[quest]]
+id = "b-own-scheduler"
+title = "A Scheduler of Your Own"
+track = "k8s"
+kind = "quest"
+brief = "Write a tiny scheduler that watches pods with your `schedulerName`, filters and scores nodes with your bin packing code and creates bindings through the API. Compare packing density with the default scheduler."
+skills = ["pod binding", "custom schedulers"]
+
+[[quest]]
+id = "b-custom-metrics-api"
+title = "Scale on Any Metric"
+track = "k8s"
+kind = "quest"
+brief = "Serve the custom metrics API through an adapter or your own aggregated API server so an HPA scales orders on checkout latency. Show the APIService registration and the metric the HPA reads."
+skills = ["API aggregation", "custom metrics"]
+
+[[quest]]
+id = "b-kubelet-internals"
+title = "Inside the Kubelet"
+track = "k8s"
+kind = "drill"
+brief = "Run a static pod by dropping a manifest on a node, read the kubelet's logs while a pod starts, and explain the pod lifecycle events, PLEG and the eviction thresholds you find in its config."
+skills = ["kubelet", "static pods"]
+
+[[quest]]
+id = "b-apf"
+title = "Protect the API Server"
+track = "k8s"
+kind = "quest"
+brief = "Flood the API server with list calls from a misbehaving client and watch other clients suffer. Configure API Priority and Fairness so the flood is throttled while controllers and humans stay fast."
+skills = ["API Priority and Fairness", "FlowSchema"]
+
+[[quest]]
+id = "b-etcd-ops"
+title = "Operate etcd"
+track = "k8s"
+kind = "quest"
+brief = "Back up and restore the etcd of your kubeadm cluster, defragment it, trigger and clear the space quota alarm, and replace a failed member. Write the runbook for each."
+skills = ["etcd operations", "disaster recovery"]
+
+[[quest]]
+id = "b-cluster-api"
+title = "Clusters as Resources"
+track = "k8s"
+kind = "dungeon"
+brief = "Use Cluster API with the Docker or a cloud provider to create workload clusters from manifests in a management cluster, then upgrade one by changing a version field. Delete a machine and watch it replaced."
+skills = ["Cluster API", "declarative clusters"]
+
+[[quest]]
+id = "b-virtual-kubelet"
+title = "Nodes That Are Not Nodes"
+track = "k8s"
+kind = "quest"
+brief = "Run a virtual kubelet provider that turns pods into serverless containers or your microVMs. Schedule batch pods there with a toleration and list what pod features do not work."
+skills = ["virtual kubelet", "serverless nodes"]
+
+[[quest]]
+id = "b-kwok-scale"
+title = "A Thousand Fake Nodes"
+track = "k8s"
+kind = "quest"
+brief = "Simulate a thousand nodes and fifty thousand pods with KWOK and measure scheduler throughput, API server latency and etcd size. Find the first component to struggle."
+skills = ["KWOK", "scalability testing"]
+
+[[quest]]
+id = "b-garbage-collection"
+title = "Who Deletes the Children"
+track = "k8s"
+kind = "drill"
+brief = "Delete a Deployment with foreground, background and orphan propagation and record what happens to its ReplicaSets and pods each time. Draw the owner reference graph."
+skills = ["owner references", "garbage collection"]
+
+[[quest]]
+id = "b-server-side-apply"
+title = "Field Ownership"
+track = "k8s"
+kind = "drill"
+brief = "Create a conflict between `kubectl apply --server-side` and your controller over the same field, read `managedFields`, and resolve it properly. Explain why client side apply hid such bugs."
+skills = ["server side apply", "field managers"]
+
+[[quest]]
+id = "b-device-plugin"
+title = "A Device Plugin"
+track = "k8s"
+kind = "quest"
+brief = "Write a device plugin that advertises a fake `bazaar.io/accelerator` resource on each node and allocates it to pods that request it. Show the scheduler counting it like CPU."
+skills = ["device plugins", "extended resources"]
+
+[[quest]]
+id = "b-multi-cluster-services"
+title = "Services Across Clusters"
+track = "k8s"
+kind = "quest"
+brief = "Call catalog in cluster A from orders in cluster B by a cluster set name using Cilium ClusterMesh, Submariner or the Multi-Cluster Services API. Fail catalog in A and fail over to a copy in B."
+skills = ["multi cluster networking", "cross cluster failover"]
+
+[[quest]]
+id = "b-vcluster"
+title = "Virtual Clusters"
+track = "k8s"
+kind = "quest"
+brief = "Give two teams virtual clusters inside one host cluster and let each install its own CRDs. Compare isolation, cost and admin effort with team namespaces."
+skills = ["virtual clusters", "tenancy models"]
+
+[[quest]]
+id = "b-control-plane-failures"
+title = "Break the Control Plane"
+track = "k8s"
+kind = "quest"
+brief = "Stop the scheduler, the controller manager and one etcd member in turn, and slow etcd's disk. Record which symptoms users and operators see for each and which workloads keep running."
+skills = ["control plane failure modes"]
+
+[[quest]]
+id = "b-own-tf-provider"
+title = "A Terraform Provider"
+track = "iac"
+kind = "dungeon"
+brief = "Write a Terraform provider with the plugin framework for your little cloud's API, with resources, a data source, import, plan modifiers and acceptance tests. Manage Bazaar VMs on your cloud with it."
+skills = ["Terraform plugin framework", "acceptance tests"]
+
+[[quest]]
+id = "b-plan-internals"
+title = "Inside a Plan"
+track = "iac"
+kind = "drill"
+brief = "Walk through refresh, plan and apply on a small configuration with debug logging, and read the JSON plan format field by field. Explain how Terraform decides between update in place and replace."
+skills = ["plan format", "graph walk"]
+
+[[quest]]
+id = "b-plan-risk-report"
+title = "Risk in the Plan"
+track = "iac"
+kind = "quest"
+brief = "Write a tool that reads plan JSON and reports destroys, replacements of stateful resources, IAM changes and public exposure, with a risk score. Require two approvals in CI above a threshold."
+skills = ["plan analysis", "change risk"]
+
+[[quest]]
+id = "b-drift-service"
+title = "The Drift Patrol"
+track = "iac"
+kind = "quest"
+brief = "Run nightly refresh only plans over every stack in every account and open one issue per drifted resource with the diff and the last audit log entry that touched it. Close issues automatically when drift is gone."
+skills = ["drift detection at scale"]
+
+[[quest]]
+id = "b-own-iac-engine"
+title = "A Provisioning Engine"
+track = "iac"
+kind = "dungeon"
+brief = "Write a declarative provisioning engine: resources in YAML, a dependency graph from references, a state file, diffing, parallel apply and destroy in reverse order, with plugins for two kinds of resource. Show a partial failure resuming correctly."
+skills = ["declarative engines", "dependency graphs"]
+
+[[quest]]
+id = "b-rego-deep"
+title = "Policies With Tests"
+track = "iac"
+kind = "quest"
+brief = "Grow your Rego policies into a tested bundle served to Conftest, Gatekeeper and CI from one source, with decision logs collected centrally. Every rule has passing and failing test cases."
+skills = ["Rego", "policy bundles"]
+
+[[quest]]
+id = "b-cue-config"
+title = "Configuration With Types"
+track = "iac"
+kind = "quest"
+brief = "Generate the Bazaar's Kubernetes manifests and Terraform variables from CUE or a typed config language with schemas and constraints. Show an error caught before any tool runs."
+skills = ["CUE", "configuration languages"]
+
+[[quest]]
+id = "b-automation-api"
+title = "Infrastructure From an API"
+track = "iac"
+kind = "quest"
+brief = "Use Pulumi's Automation API or Terraform driven from code to build a small service that creates a preview environment per request, with status, logs and teardown. Handle two requests for the same stack."
+skills = ["Automation API", "infrastructure services"]
+
+[[quest]]
+id = "b-composition-functions"
+title = "Composition Functions"
+track = "iac"
+kind = "quest"
+brief = "Replace a Crossplane patch and transform composition with a composition function in your language that derives sizes and names from a claim. Unit test the function."
+skills = ["Crossplane functions"]
+
+[[quest]]
+id = "b-state-backend"
+title = "A State Backend"
+track = "iac"
+kind = "quest"
+brief = "Implement Terraform's HTTP state backend with locking, versions and encryption at rest. Point a stack at it and run two applies at once to test the lock."
+skills = ["state backends", "locking protocols"]
+
+[[quest]]
+id = "b-import-at-scale"
+title = "Adopt a Hundred Resources"
+track = "iac"
+kind = "quest"
+brief = "Bring a hundred hand made resources across services under code with generated configuration, then clean the output into modules with zero changes in the final plan. Write a playbook for the next team."
+skills = ["bulk import", "code generation"]
+
+[[quest]]
+id = "b-iac-test-pyramid"
+title = "The IaC Test Pyramid"
+track = "iac"
+kind = "drill"
+brief = "Arrange your infrastructure tests into static checks, plan assertions, module integration tests and end to end environment tests. Measure the run time and the bugs each layer caught in the last month."
+skills = ["test strategy", "infrastructure testing"]
+
+[[quest]]
+id = "b-phoenix-environments"
+title = "Rise From the Ashes"
+track = "iac"
+kind = "quest"
+brief = "Destroy and rebuild the staging environment from scratch every week automatically, with data restored from backups. Fix every manual step the rebuild exposes until it runs unattended."
+skills = ["phoenix environments", "reproducibility"]
+
+[[quest]]
+id = "b-pr-driven-applies"
+title = "Applies From Pull Requests"
+track = "iac"
+kind = "quest"
+brief = "Run Atlantis or a Terraform controller so plans and applies happen from pull request comments with per directory locks. Show two pull requests touching one stack being serialized."
+skills = ["Atlantis", "pull request automation"]
+
+[[quest]]
+id = "b-own-ci"
+title = "A CI System of Your Own"
+track = "delivery"
+kind = "dungeon"
+brief = "Build a CI service that receives git webhooks, queues jobs, runs pipeline steps in containers on several workers, streams logs and reports commit statuses. Build the Bazaar with it."
+skills = ["CI internals", "job scheduling"]
+
+[[quest]]
+id = "b-own-gitops"
+title = "A GitOps Reconciler"
+track = "delivery"
+kind = "dungeon"
+brief = "Write a reconciler that polls a git repo, renders Kustomize, applies with server side apply, prunes removed objects, assesses health and reports sync status in a CRD. Run the Bazaar's dev environment on it instead of Argo CD."
+skills = ["GitOps internals", "pruning"]
+
+[[quest]]
+id = "b-own-canary"
+title = "A Canary Controller"
+track = "delivery"
+kind = "dungeon"
+brief = "Write a controller that runs canaries by shifting mesh or Gateway API weights in steps and querying Prometheus between steps, aborting on regression. Release a bad version through it."
+skills = ["progressive delivery internals", "metric analysis"]
+
+[[quest]]
+id = "b-flag-service"
+title = "A Feature Flag Service"
+track = "delivery"
+kind = "dungeon"
+brief = "Build a feature flag service with targeting rules, percentage rollouts by stable hashing and an OpenFeature provider that evaluates locally and streams updates. Flip a flag for a thousand clients in under a second."
+skills = ["feature flag systems", "OpenFeature"]
+
+[[quest]]
+id = "b-hermetic-builds"
+title = "Hermetic Builds"
+track = "delivery"
+kind = "quest"
+brief = "Build the whole Bazaar monorepo hermetically with Bazel or Nix, producing images with no Dockerfile and a shared remote cache. Show a clean build and a one file change build time."
+skills = ["hermetic builds", "remote caching"]
+
+[[quest]]
+id = "b-slsa-l3"
+title = "SLSA Build Level 3"
+track = "delivery"
+kind = "quest"
+brief = "Move image builds to isolated, ephemeral builders whose provenance the build steps cannot forge, and verify it at admission in the cluster. Document how you meet each SLSA build track requirement."
+skills = ["SLSA build track", "provenance verification"]
+
+[[quest]]
+id = "b-dependency-bot"
+title = "Dependencies Update Themselves"
+track = "delivery"
+kind = "drill"
+brief = "Configure Renovate across the monorepo with grouping, schedules and automerge for patch updates that pass tests. Track the age of your oldest dependency each week."
+skills = ["Renovate", "dependency hygiene"]
+
+[[quest]]
+id = "b-deploy-safety"
+title = "Deployment Safety"
+track = "delivery"
+kind = "quest"
+brief = "Add bake times between environments, automatic rollback on SLO burn after deploy and a change freeze calendar the pipeline respects. Show a bad deploy rolled back with nobody watching."
+skills = ["bake time", "automatic rollback"]
+
+[[quest]]
+id = "b-experiments"
+title = "A/B Experiments"
+track = "delivery"
+kind = "quest"
+brief = "Run an experiment on the checkout button through your flag service with assignment events and conversion events, and compute significance correctly. Write what sample size you needed and why."
+skills = ["experimentation", "statistical significance"]
+
+[[quest]]
+id = "b-migration-lint"
+title = "Dangerous Migrations"
+track = "delivery"
+kind = "quest"
+brief = "Lint schema migrations in CI for operations that lock big tables or break the running version (adding a non null column, renaming, changing types) with squawk, Atlas or your own checker. Block them with a clear fix suggestion."
+skills = ["migration safety", "schema linting"]
+
+[[quest]]
+id = "b-wave-rollouts"
+title = "Waves Across Regions"
+track = "delivery"
+kind = "quest"
+brief = "Deploy to one cell, then one region, then the rest in waves with health gates between them, halting the whole rollout when any wave regresses. Simulate a regression that only shows in one region."
+skills = ["wave deployments", "blast radius control"]
+
+[[quest]]
+id = "b-retention"
+title = "Clean the Registry"
+track = "delivery"
+kind = "drill"
+brief = "Write retention rules that delete old images and artifacts but never anything currently deployed or needed for rollback. Prove it against the list of digests running in every cluster."
+skills = ["artifact retention", "registry garbage collection"]
+
+[[quest]]
+id = "b-ci-attack-lab"
+title = "Attack Your Own Pipeline"
+track = "delivery"
+kind = "quest"
+brief = "In a repository you own, demonstrate script injection through a pull request title and secret theft through a `pull_request_target` workflow that checks out untrusted code. Fix both, pin actions by hash and add actionlint and zizmor checks that catch them."
+skills = ["CI security", "workflow injection"]
+
+[[quest]]
+id = "b-cells"
+title = "Cell Based Architecture"
+track = "design"
+kind = "dungeon"
+brief = "Split the Bazaar into two independent cells, each a full copy of the stack serving a subset of merchants, behind a thin cell router with a placement map. Kill one cell and show the other's merchants unaffected."
+skills = ["cell architecture", "blast radius"]
+
+[[quest]]
+id = "b-anemic-models"
+title = "Anemic Models"
+track = "design"
+kind = "drill"
+brief = "Find services whose models are only getters and setters with all logic in handlers, and move behavior into the domain objects in one of them. Compare test size before and after."
+skills = ["rich domain models"]
+
+[[quest]]
+id = "b-hexagonal"
+title = "Ports and Adapters"
+track = "design"
+kind = "quest"
+brief = "Restructure one service into ports and adapters so its domain has no imports of HTTP, SQL or broker libraries. Swap the database adapter for an in memory one in tests and run the whole suite in under a second."
+skills = ["hexagonal architecture", "dependency inversion"]
+
+[[quest]]
+id = "b-monolith-experiment"
+title = "The Same Feature Twice"
+track = "design"
+kind = "dungeon"
+brief = "Build one new feature, gift cards, both inside a modular monolith and as a separate service. Compare development time, latency, failure modes and deploy effort, and publish the report."
+skills = ["architecture experiments", "evidence based design"]
+
+[[quest]]
+id = "b-rfc-process"
+title = "Write an RFC"
+track = "design"
+kind = "drill"
+brief = "Write an RFC proposing cells for the Bazaar with context, options, risks and a rollout plan, and run a written review with at least two readers. Record the decision and what changed in review."
+skills = ["RFCs", "design review"]
+
+[[quest]]
+id = "b-tenancy-tiers"
+title = "Silo, Pool, Bridge"
+track = "design"
+kind = "dungeon"
+brief = "Offer merchants two tiers: pooled infrastructure with tenant aware routing and limits, and a dedicated silo for large merchants, sharing one code base. Move a merchant between tiers with no downtime."
+skills = ["SaaS tenancy models", "tenant routing"]
+
+[[quest]]
+id = "b-workflow-engines"
+title = "Choose a Workflow Engine"
+track = "design"
+kind = "quest"
+brief = "Run fulfillment on Temporal or another durable execution engine next to your choreography and your cloud state machine. Compare visibility, versioning, failure handling and cost in an ADR."
+skills = ["durable execution", "workflow engines"]
+
+[[quest]]
+id = "b-temporal-saga"
+title = "Saga With Durable Execution"
+track = "design"
+kind = "quest"
+brief = "Implement the order saga as a durable workflow with activities and compensations, and kill workers mid flight. Deploy a new workflow version while old executions are still running."
+skills = ["workflow versioning", "durable sagas"]
+
+[[quest]]
+id = "b-legacy-integration"
+title = "Talk to the Legacy System"
+track = "design"
+kind = "quest"
+brief = "Integrate a simulated legacy warehouse system that only speaks SOAP and nightly CSV drops, through an anticorruption layer, CDC and a file ingestion pipeline. The rest of the Bazaar never sees its model."
+skills = ["legacy integration", "batch interfaces"]
+
+[[quest]]
+id = "b-erosion-detector"
+title = "Architecture Erosion"
+track = "design"
+kind = "quest"
+brief = "Derive the real service dependency graph from traces and compare it automatically with the intended context map. Report every unexpected edge weekly."
+skills = ["architecture conformance", "dependency discovery"]
+
+[[quest]]
+id = "b-consistency-boundaries"
+title = "Strong Where It Matters"
+track = "design"
+kind = "drill"
+brief = "For every business rule in the Bazaar decide whether it needs strong consistency or can be eventual, and write what the user sees during the inconsistent window. Get one product owner to agree."
+skills = ["consistency requirements", "business invariants"]
+
+[[quest]]
+id = "b-data-products"
+title = "A Data Product"
+track = "design"
+kind = "quest"
+brief = "Publish orders data as a data product owned by the orders team, with a schema contract, freshness SLO, documentation and access policy. Have a second consumer use it with no meeting."
+skills = ["data mesh", "data products"]
+
+[[quest]]
+id = "b-cost-per-transaction"
+title = "Cost per Checkout"
+track = "design"
+kind = "drill"
+brief = "Estimate the infrastructure cost of one checkout across every service, call and byte it touches. Redesign one part to cut it by a third without hurting the SLO."
+skills = ["cost aware architecture"]
+
+[[quest]]
+id = "b-composite-slo"
+title = "The Graph Sets the Ceiling"
+track = "design"
+kind = "quest"
+brief = "Compute the best possible availability of checkout from its synchronous dependency graph and each dependency's measured availability. Redesign until the graph allows your SLO."
+skills = ["composite availability", "dependency design"]
+
+[[quest]]
+id = "b-own-sidecar"
+title = "A Sidecar Proxy"
+track = "apis"
+kind = "dungeon"
+brief = "Write a sidecar that transparently intercepts a pod's inbound and outbound traffic with iptables redirects and proxies HTTP/1.1 and HTTP/2 with timeouts, retries and metrics. Inject it into the Bazaar and compare with your mesh."
+skills = ["transparent proxying", "sidecars"]
+
+[[quest]]
+id = "b-xds-control-plane"
+title = "An xDS Control Plane"
+track = "apis"
+kind = "dungeon"
+brief = "Write an xDS server that watches Kubernetes Services and EndpointSlices and serves listeners, routes, clusters and endpoints to Envoy sidecars with incremental updates. Shift traffic by editing a CRD."
+skills = ["xDS", "control plane design"]
+
+[[quest]]
+id = "b-envoy-extension"
+title = "Extend Envoy"
+track = "apis"
+kind = "quest"
+brief = "Write an Envoy extension in Wasm or Lua that verifies a request signature and adds a tenant header, with unit tests. Measure the latency it adds."
+skills = ["Envoy filters", "proxy extensions"]
+
+[[quest]]
+id = "b-ambient-mesh"
+title = "Mesh Without Sidecars"
+track = "apis"
+kind = "quest"
+brief = "Run the Bazaar on Istio ambient mode with ztunnel and a waypoint proxy for L7 policies. Compare memory, CPU and latency with the sidecar mesh under the same load."
+skills = ["ambient mesh", "node proxies"]
+
+[[quest]]
+id = "b-mesh-internals"
+title = "Inside the Mesh"
+track = "apis"
+kind = "drill"
+brief = "Read the iptables or eBPF rules your mesh installs, trace one request through both proxies, and decode the SPIFFE identity in the peer certificate. Draw it."
+skills = ["mesh internals", "SPIFFE identities"]
+
+[[quest]]
+id = "b-grpc-wire"
+title = "gRPC on the Wire"
+track = "apis"
+kind = "drill"
+brief = "Capture a gRPC call with Wireshark using a key log file, and decode the HTTP/2 frames, the length prefixed message and the trailers that carry the status. Find the deadline header."
+skills = ["gRPC wire format", "HTTP/2 frames"]
+
+[[quest]]
+id = "b-proxyless-grpc"
+title = "Proxyless Mesh"
+track = "apis"
+kind = "quest"
+brief = "Point gRPC clients directly at your xDS control plane for discovery and load balancing with no sidecar. Compare latency and features with the sidecar path."
+skills = ["proxyless gRPC", "xDS clients"]
+
+[[quest]]
+id = "b-global-rate-limit"
+title = "A Global Rate Limiter"
+track = "apis"
+kind = "quest"
+brief = "Build a rate limit service compatible with Envoy's rate limit API using sliding windows in Redis, with per tenant and per route descriptors. Show limits holding across ten gateway replicas."
+skills = ["distributed rate limiting", "sliding windows"]
+
+[[quest]]
+id = "b-gateway-plugins"
+title = "Gateway Plugins"
+track = "apis"
+kind = "quest"
+brief = "Give your gateway a plugin interface and write plugins for JWKS rotation, request transformation and response caching. Load and unload a plugin without a restart."
+skills = ["plugin architectures", "JWKS"]
+
+[[quest]]
+id = "b-gateway-performance"
+title = "Fifty Thousand Requests a Second"
+track = "apis"
+kind = "quest"
+brief = "Profile your gateway under load and optimize connection pooling, buffering and allocations until it handles fifty thousand small requests per second on one machine. Show each optimization's gain."
+skills = ["proxy performance", "profiling"]
+
+[[quest]]
+id = "b-own-registry-service"
+title = "A Service Registry"
+track = "apis"
+kind = "dungeon"
+brief = "Build a service registry with registration, health checks, a watch API and a client library that caches and keeps working when the registry is down. Replace Consul in your lab with it."
+skills = ["service registries", "client side caching"]
+
+[[quest]]
+id = "b-protocol-negotiation"
+title = "Which Protocol Did We Speak"
+track = "apis"
+kind = "drill"
+brief = "Configure and capture ALPN negotiation for HTTP/2 over TLS, h2c with prior knowledge and an HTTP/1.1 upgrade. Show a proxy silently downgrading and how to detect it."
+skills = ["ALPN", "protocol negotiation"]
+
+[[quest]]
+id = "b-graphql-protection"
+title = "Protect the Graph"
+track = "apis"
+kind = "quest"
+brief = "Add persisted queries, depth limits and query cost analysis to the federation router, and attack your own graph with a deeply nested query. Show it rejected cheaply."
+skills = ["GraphQL security", "query cost analysis"]
+
+[[quest]]
+id = "b-api-style-guide"
+title = "An API Style Guide in CI"
+track = "apis"
+kind = "drill"
+brief = "Write the Bazaar's API style guide as Spectral rules (naming, pagination, errors, versioning) and lint every OpenAPI file in CI. Fix the existing violations."
+skills = ["API governance", "Spectral"]
+
+[[quest]]
+id = "b-realtime-fanout"
+title = "Live Order Status"
+track = "apis"
+kind = "quest"
+brief = "Push live order status to browsers over WebSockets or server sent events across many gateway replicas using a pub/sub backplane. Survive a replica restart with automatic reconnect and no missed updates."
+skills = ["real time APIs", "pub/sub backplanes"]
+
+[[quest]]
+id = "b-own-broker"
+title = "A Log Based Broker"
+track = "messaging"
+kind = "raid"
+brief = "Build a broker with partitioned append only segment files, sparse offset indexes, retention, consumer groups with committed offsets and a binary TCP protocol. Run notify against it and survive broker restarts with no acknowledged message lost."
+skills = ["commit logs", "broker design"]
+
+[[quest]]
+id = "b-kafka-on-disk"
+title = "Kafka on Disk"
+track = "messaging"
+kind = "drill"
+brief = "Read a partition's log segments, offset index and time index with `kafka-dump-log` and find leader epochs and producer ids. Explain how a consumer finds offset N quickly."
+skills = ["Kafka storage format", "offset index"]
+
+[[quest]]
+id = "b-unclean-election"
+title = "Unclean Leader Election"
+track = "messaging"
+kind = "quest"
+brief = "Produce a sequence where an out of sync replica becomes leader with unclean election enabled and committed messages disappear. Show the same sequence with it disabled and explain the availability cost."
+skills = ["ISR", "durability vs availability"]
+
+[[quest]]
+id = "b-kafka-tuning"
+title = "Throughput Against Latency"
+track = "messaging"
+kind = "quest"
+brief = "Sweep producer batch size, linger, compression and acks, and consumer fetch settings, and plot throughput against p99 end to end latency. Choose settings for orders and for analytics and justify the difference."
+skills = ["Kafka performance", "batching"]
+
+[[quest]]
+id = "b-kafka-operations"
+title = "Operate Kafka"
+track = "messaging"
+kind = "quest"
+brief = "Reassign partitions to a new broker with throttling, enable rack awareness across zones and do a rolling upgrade under load. Record under replicated partitions and latency throughout."
+skills = ["partition reassignment", "rolling upgrades"]
+
+[[quest]]
+id = "b-flink-stateful"
+title = "Stateful Streaming"
+track = "messaging"
+kind = "dungeon"
+brief = "Run a Flink job with event time windows, watermarks, keyed state and checkpoints to object storage, writing to Kafka transactionally. Kill task managers mid stream and verify exactly once output."
+skills = ["Flink", "checkpointing"]
+
+[[quest]]
+id = "b-stream-join"
+title = "Join Two Streams"
+track = "messaging"
+kind = "quest"
+brief = "Join orders with payments in a time window to find orders unpaid after fifteen minutes, handling late and duplicate events. Emit reminders and verify against a batch recomputation."
+skills = ["stream joins", "late data"]
+
+[[quest]]
+id = "b-fraud-patterns"
+title = "Catch the Pattern"
+track = "messaging"
+kind = "quest"
+brief = "Detect a fraud pattern in the event stream (a new account placing three orders to different countries within five minutes) with complex event processing. Generate traffic that does and does not match and measure detection delay."
+skills = ["complex event processing", "pattern detection"]
+
+[[quest]]
+id = "b-tiered-storage"
+title = "Infinite Retention"
+track = "messaging"
+kind = "quest"
+brief = "Enable tiered storage so old Kafka segments live in object storage, and replay a month of orders from it. Compare storage cost and replay speed with local disks."
+skills = ["tiered storage"]
+
+[[quest]]
+id = "b-geo-replication"
+title = "Kafka Across Regions"
+track = "messaging"
+kind = "quest"
+brief = "Replicate order topics to a second region with MirrorMaker 2 or cluster linking, including consumer offset translation. Fail consumers over to the second region and count duplicates and gaps."
+skills = ["geo replication", "offset translation"]
+
+[[quest]]
+id = "b-own-queue"
+title = "A Queue Service of Your Own"
+track = "messaging"
+kind = "dungeon"
+brief = "Build a queue service with visibility timeouts, long polling, delete by receipt handle, dead letter queues and durable storage. Run the D-Rank queue tests against it and pass."
+skills = ["queue semantics", "receipt handles"]
+
+[[quest]]
+id = "b-other-brokers"
+title = "A Different Design"
+track = "messaging"
+kind = "quest"
+brief = "Run Pulsar or Redpanda, read how its storage and replication differ from Kafka's, and benchmark it with the same workload. Write when you would choose it."
+skills = ["Pulsar", "Redpanda"]
+
+[[quest]]
+id = "b-fair-consumption"
+title = "Fair to Every Tenant"
+track = "messaging"
+kind = "quest"
+brief = "Stop one merchant's flood of events from delaying everyone else's by consuming with weighted fair queuing across per tenant queues or partitions. Measure each tenant's latency with and without it."
+skills = ["fair queuing", "tenant isolation"]
+
+[[quest]]
+id = "b-event-catalog"
+title = "An Event Catalog"
+track = "messaging"
+kind = "quest"
+brief = "Publish every event with owner, schema, producers and consumers in an event catalog generated from AsyncAPI files and the schema registry. Add a workflow for breaking changes that notifies every consumer."
+skills = ["event governance", "schema ownership"]
+
+[[quest]]
+id = "b-credit-flow-control"
+title = "Credit Based Flow Control"
+track = "messaging"
+kind = "quest"
+brief = "Add credit based flow control between a fast producer and a slow consumer over your own protocol, so memory stays bounded at both ends. Graph memory with and without it."
+skills = ["flow control", "backpressure"]
+
+[[quest]]
+id = "b-event-sourced-orders"
+title = "Event Sourced Orders"
+track = "data"
+kind = "dungeon"
+brief = "Rebuild orders as an event sourced aggregate on an event store or PostgreSQL, with optimistic concurrency on streams, snapshots and upcasters for old event versions. Rebuild every projection from the events."
+skills = ["event sourcing", "upcasting"]
+
+[[quest]]
+id = "b-projection-rebuild"
+title = "Rebuild Without Downtime"
+track = "data"
+kind = "quest"
+brief = "Change a projection's shape and rebuild it into a new store while the old one serves, then switch reads when it catches up. Measure the catch up time for a million events."
+skills = ["blue green projections"]
+
+[[quest]]
+id = "b-own-cdc"
+title = "CDC From the Protocol"
+track = "data"
+kind = "dungeon"
+brief = "Read PostgreSQL's logical replication stream with the pgoutput protocol, decode inserts, updates and deletes, and publish them to Kafka with exactly once offsets stored in the slot. Restart it without missing or repeating a change."
+skills = ["logical replication protocol", "replication slots"]
+
+[[quest]]
+id = "b-distributed-sql"
+title = "Distributed SQL"
+track = "data"
+kind = "quest"
+brief = "Run CockroachDB or YugabyteDB across three regions, set regional and global table localities and measure read and write latency for each from every region. Kill a region and see what still works."
+skills = ["distributed SQL", "data locality"]
+
+[[quest]]
+id = "b-global-cache"
+title = "Caches in Every Region"
+track = "data"
+kind = "quest"
+brief = "Cache catalog in every region with invalidations sent over an event stream, and measure the staleness distribution across regions. Bound it and alert when it exceeds the bound."
+skills = ["multi region caching", "staleness measurement"]
+
+[[quest]]
+id = "b-online-ddl-tool"
+title = "An Online Schema Change Tool"
+track = "data"
+kind = "dungeon"
+brief = "Write a tool that changes a large table's schema online with a shadow table, a change stream or triggers to copy live writes, throttling and an atomic cutover. Run it under write load with zero errors."
+skills = ["online DDL", "shadow tables"]
+
+[[quest]]
+id = "b-sharding"
+title = "Shard the Orders"
+track = "data"
+kind = "dungeon"
+brief = "Shard the orders database by customer with Vitess, Citus or a routing layer of your own, then reshard from two to four shards live. Show queries routed correctly and cross shard queries flagged."
+skills = ["sharding", "live resharding"]
+
+[[quest]]
+id = "b-id-service"
+title = "An ID Service"
+track = "data"
+kind = "quest"
+brief = "Build a Snowflake style id generator that issues time ordered unique ids from many nodes, handles clock moving backwards and never repeats after a restart. Generate a billion and check."
+skills = ["distributed id generation", "clock rollback"]
+
+[[quest]]
+id = "b-data-contracts"
+title = "Data Contracts"
+track = "data"
+kind = "quest"
+brief = "Write data contracts for order events and the orders data product with schema, semantics and quality rules, and check them in producers' CI. Show a breaking change caught before deploy."
+skills = ["data contracts", "data quality"]
+
+[[quest]]
+id = "b-reconciliation"
+title = "Reconcile the Books"
+track = "data"
+kind = "quest"
+brief = "Run a reconciliation job that compares orders marked paid with captured payments and shipments booked, and reports or repairs mismatches. Inject inconsistencies and show each found."
+skills = ["reconciliation", "cross service invariants"]
+
+[[quest]]
+id = "b-bitemporal"
+title = "Two Kinds of Time"
+track = "data"
+kind = "quest"
+brief = "Store catalog prices bitemporally with valid time and recorded time, and answer what a price was on a date as known on another date. Correct a past price and show both answers."
+skills = ["bitemporal data"]
+
+[[quest]]
+id = "b-streaming-views"
+title = "Incremental Views"
+track = "data"
+kind = "quest"
+brief = "Maintain a live revenue per merchant view with Materialize, RisingWave or a streaming engine over CDC from orders. Compare its freshness and cost with a nightly batch job."
+skills = ["incremental view maintenance", "streaming SQL"]
+
+[[quest]]
+id = "b-saga-scale"
+title = "Ten Thousand Sagas"
+track = "data"
+kind = "quest"
+brief = "Load test your saga orchestrator with ten thousand concurrent sagas, timeouts and random failures, and find what saturates first. Fix it and report throughput before and after."
+skills = ["saga performance", "persistence bottlenecks"]
+
+[[quest]]
+id = "b-data-residency"
+title = "Data Stays in Its Region"
+track = "data"
+kind = "quest"
+brief = "Store and process EU customers' personal data only in an EU region, with routing by customer home region and a policy test that fails if any EU personal field reaches another region's logs or stores."
+skills = ["data residency", "regional routing"]
+
+[[quest]]
+id = "b-raft"
+title = "Raft"
+track = "distsys"
+kind = "raid"
+brief = "Implement Raft leader election, log replication and persistence from the paper, and pass a randomized test suite with partitions, crashes, message loss and reordering. Every committed entry survives and no two leaders share a term."
+skills = ["Raft", "consensus"]
+
+[[quest]]
+id = "b-raft-kv"
+title = "A Linearizable Store on Raft"
+track = "distsys"
+kind = "dungeon"
+brief = "Build a key value store on your Raft with client sessions that deduplicate retried commands and linearizable reads through read index or leases. Check its histories with your linearizability checker."
+skills = ["replicated state machines", "linearizable reads"]
+
+[[quest]]
+id = "b-raft-snapshots"
+title = "Snapshots and Membership"
+track = "distsys"
+kind = "dungeon"
+brief = "Add log compaction with snapshots and InstallSnapshot, and single server membership changes, to your Raft. Grow a cluster from three to five and shrink it to three under load."
+skills = ["log compaction", "membership changes"]
+
+[[quest]]
+id = "b-nemesis"
+title = "A Nemesis of Your Own"
+track = "distsys"
+kind = "dungeon"
+brief = "Write a Jepsen style harness that runs clients against a cluster in containers, injects partitions, clock skew, pauses and kills, records histories and checks them. Run it against your Raft store and against etcd."
+skills = ["fault injection testing", "history checking"]
+
+[[quest]]
+id = "b-paxos"
+title = "Paxos"
+track = "distsys"
+kind = "dungeon"
+brief = "Implement single decree Paxos, then Multi-Paxos with a stable leader, and test both with your nemesis. Write the differences from Raft you felt while building it."
+skills = ["Paxos", "Multi-Paxos"]
+
+[[quest]]
+id = "b-crdts"
+title = "CRDTs"
+track = "distsys"
+kind = "quest"
+brief = "Implement G-Counter, PN-Counter, LWW-Register and OR-Set as state based CRDTs with property based tests for commutativity, associativity and idempotence of merge. Converge three replicas after random partitions."
+skills = ["CRDTs", "property based testing"]
+
+[[quest]]
+id = "b-crdt-cart"
+title = "A Cart in Two Regions"
+track = "distsys"
+kind = "quest"
+brief = "Keep shopping carts active in two regions with a CRDT so both accept writes during a partition and merge afterwards without losing an added item. Document the remove anomaly you chose to accept."
+skills = ["multi master replication", "conflict free merging"]
+
+[[quest]]
+id = "b-chain-replication"
+title = "Chain Replication"
+track = "distsys"
+kind = "quest"
+brief = "Build a chain replicated key value store with writes at the head and reads at the tail, then add CRAQ reads from any node. Measure read throughput and handle a middle node failure."
+skills = ["chain replication", "CRAQ"]
+
+[[quest]]
+id = "b-tla"
+title = "Model Check a Protocol"
+track = "distsys"
+kind = "quest"
+brief = "Specify your two phase commit or saga in TLA+ or PlusCal with safety and liveness properties, and model check it. Introduce a realistic bug and read the counterexample trace."
+skills = ["TLA+", "model checking"]
+
+[[quest]]
+id = "b-deterministic-simulation"
+title = "Deterministic Simulation"
+track = "distsys"
+kind = "dungeon"
+brief = "Run your Raft inside a deterministic simulator with a seeded scheduler, fake clock and simulated network, so any failing seed replays exactly. Find a bug the random tests missed."
+skills = ["deterministic simulation testing"]
+
+[[quest]]
+id = "b-consistency-models"
+title = "The Map of Consistency"
+track = "distsys"
+kind = "drill"
+brief = "Place linearizable, sequential, causal, read your writes, monotonic reads, snapshot isolation and serializable on a map of which implies which. Classify ten real database settings on it."
+skills = ["consistency models", "isolation levels"]
+
+[[quest]]
+id = "b-gossip-glomers"
+title = "Distributed Challenges"
+track = "distsys"
+kind = "dungeon"
+brief = "Solve the Maelstrom challenges (echo, unique ids, broadcast with partitions, grow only counter, replicated log, transactions) in your language. Keep each solution's message counts and latencies within the limits."
+skills = ["Maelstrom", "protocol design"]
+
+[[quest]]
+id = "b-anti-entropy"
+title = "Hinted Handoff and Merkle Trees"
+track = "distsys"
+kind = "quest"
+brief = "Add hinted handoff and Merkle tree anti entropy to your quorum store, so replicas that missed writes catch up. Measure how fast divergence disappears after a partition."
+skills = ["anti entropy", "Merkle trees"]
+
+[[quest]]
+id = "b-classic-papers"
+title = "Five Classic Papers"
+track = "distsys"
+kind = "drill"
+brief = "Read Time, Clocks and the Ordering of Events, Dynamo, Raft, Spanner and Chubby. Write one page each on the problem, the key idea and where it lives in the tools you used this rank."
+skills = ["distributed systems literature"]
+
+[[quest]]
+id = "b-own-tsdb"
+title = "A Time Series Database"
+track = "observe"
+kind = "raid"
+brief = "Build a TSDB with Gorilla style compression, an inverted index on labels, block based storage and a PromQL subset (selectors, rate, sum by, histogram_quantile). Accept Prometheus remote write and serve a Grafana dashboard."
+skills = ["time series storage", "query engines"]
+
+[[quest]]
+id = "b-own-trace-store"
+title = "A Trace Store"
+track = "observe"
+kind = "dungeon"
+brief = "Build a trace backend with an OTLP receiver, columnar storage in object storage and search by trace id, service, duration and attributes. Point your collector at it and find a slow trace."
+skills = ["trace storage", "OTLP"]
+
+[[quest]]
+id = "b-collector-component"
+title = "A Collector Component"
+track = "observe"
+kind = "quest"
+brief = "Write a custom OpenTelemetry Collector processor that redacts card numbers and adds tenant attributes, build a distribution with it using the collector builder, and test it."
+skills = ["collector development", "telemetry redaction"]
+
+[[quest]]
+id = "b-bpf-tools"
+title = "Ask the Kernel"
+track = "observe"
+kind = "quest"
+brief = "Use bpftrace and libbpf tools to get syscall latency histograms per container, TCP retransmits per pod and slow disk I/O for a misbehaving service. Find a cause your metrics could not show."
+skills = ["bpftrace", "kernel tracing"]
+
+[[quest]]
+id = "b-ebpf-exporter"
+title = "An eBPF Exporter"
+track = "observe"
+kind = "dungeon"
+brief = "Write an eBPF program and user space exporter that report bytes and connection counts per pod pair, mapped to Kubernetes names. Draw a live service map from it."
+skills = ["eBPF programming", "service maps"]
+
+[[quest]]
+id = "b-log-pipeline-scale"
+title = "Fifty Thousand Lines a Second"
+track = "observe"
+kind = "quest"
+brief = "Build a log pipeline with Vector or Fluent Bit that parses, routes and ships fifty thousand lines per second with disk buffering. Take the backend down for ten minutes and lose nothing."
+skills = ["log pipelines", "disk buffering"]
+
+[[quest]]
+id = "b-anomaly-detection"
+title = "Seasonal Baselines"
+track = "observe"
+kind = "quest"
+brief = "Detect anomalies in order rate against a seasonal baseline built from previous weeks, and alert only on sustained deviations. Replay a month of synthetic data with injected incidents and score precision and recall."
+skills = ["anomaly detection", "seasonality"]
+
+[[quest]]
+id = "b-slo-as-code"
+title = "SLOs as Code"
+track = "observe"
+kind = "quest"
+brief = "Generate recording rules, burn rate alerts and dashboards for every service from SLO definitions in its service descriptor. Add an SLO to a new service with five lines."
+skills = ["SLO as code", "rule generation"]
+
+[[quest]]
+id = "b-telemetry-cost"
+title = "Half the Telemetry Bill"
+track = "observe"
+kind = "drill"
+brief = "Compute the telemetry cost per service across metrics, logs and traces, and cut it in half while every alert and dashboard still works. List what you removed."
+skills = ["observability cost"]
+
+[[quest]]
+id = "b-semantic-conventions"
+title = "Speak the Conventions"
+track = "observe"
+kind = "drill"
+brief = "Audit the Bazaar's spans and metrics against the OpenTelemetry semantic conventions and fix names and attributes. Show a vendor neutral dashboard working unchanged across services."
+skills = ["semantic conventions"]
+
+[[quest]]
+id = "b-trace-tests"
+title = "Assertions on Traces"
+track = "observe"
+kind = "quest"
+brief = "Write tests in CI that run a checkout and assert on the resulting trace: no more than three calls to catalog, the payment span present, no database span over 50 ms. Break one assertion with a code change."
+skills = ["trace based testing"]
+
+[[quest]]
+id = "b-debug-by-telemetry"
+title = "Debug From Telemetry Alone"
+track = "observe"
+kind = "drill"
+brief = "Have a friend inject a latency regression somewhere in the Bazaar without telling you where, and find it using only dashboards, traces, logs and profiles. Time yourself and write which signal led you there."
+skills = ["telemetry driven debugging"]
+
+[[quest]]
+id = "b-wide-events"
+title = "Wide Events"
+track = "observe"
+kind = "quest"
+brief = "Emit one wide structured event per request with dozens of fields into ClickHouse or a similar column store, and answer questions that no dashboard was built for. Compare cost and power with metrics."
+skills = ["wide events", "high cardinality analysis"]
+
+[[quest]]
+id = "b-own-chaos-tool"
+title = "A Chaos Tool"
+track = "sre"
+kind = "dungeon"
+brief = "Build a chaos tool driven by CRDs that injects latency, loss, pod kills and CPU stress with tc, iptables and cgroups, with a blast radius selector, a duration and an automatic abort on SLO burn. Run your C-Rank experiments with it."
+skills = ["fault injection tooling", "safety guards"]
+
+[[quest]]
+id = "b-adaptive-limits"
+title = "Adaptive Concurrency"
+track = "sre"
+kind = "quest"
+brief = "Implement a gradient or AIMD concurrency limiter that finds a service's capacity from latency alone. Change the backend's capacity mid test and watch the limit follow."
+skills = ["adaptive concurrency limits", "AIMD"]
+
+[[quest]]
+id = "b-hedging"
+title = "Hedged Requests and Retry Budgets"
+track = "sre"
+kind = "quest"
+brief = "Send a hedged second request when the first passes the p95, and cap all retries and hedges with a retry budget per client. Measure tail latency and extra load at several budget sizes."
+skills = ["hedged requests", "retry budgets"]
+
+[[quest]]
+id = "b-metastable"
+title = "A Metastable Failure"
+track = "sre"
+kind = "dungeon"
+brief = "Reproduce a metastable failure where a short trigger (a cache flush or a brief outage) leaves the Bazaar overloaded by retries and cold caches long after the trigger is gone. Find the sustaining effect and break the loop."
+skills = ["metastable failures", "sustaining effects"]
+
+[[quest]]
+id = "b-queueing-theory"
+title = "Queues Predict Latency"
+track = "sre"
+kind = "drill"
+brief = "Predict catalog's latency at 50, 80, 90 and 95 percent utilization with M/M/1 and M/M/c models and compare with load test results. Explain why latency explodes near saturation."
+skills = ["queueing theory", "utilization"]
+
+[[quest]]
+id = "b-tail-at-scale"
+title = "The Tail at Scale"
+track = "sre"
+kind = "quest"
+brief = "Build an endpoint that fans out to ten and then a hundred backends and measure how backend p99 becomes the common case. Cut the effect with hedging, partial results and tied requests."
+skills = ["tail latency", "fan out"]
+
+[[quest]]
+id = "b-failover-as-code"
+title = "Failover as Code"
+track = "sre"
+kind = "quest"
+brief = "Turn the regional failover runbook into an automated, idempotent procedure with health gates, a manual confirmation step and a dry run mode. Rehearse it monthly in staging."
+skills = ["automated failover", "runbook automation"]
+
+[[quest]]
+id = "b-spof-finder"
+title = "Find the Single Points"
+track = "sre"
+kind = "quest"
+brief = "Combine the trace derived dependency graph with deployment data to list every single point of failure: one replica, one zone, one region, one person who knows how. Fix the top three."
+skills = ["dependency analysis", "SPOF elimination"]
+
+[[quest]]
+id = "b-incident-bot"
+title = "An Incident Bot"
+track = "sre"
+kind = "quest"
+brief = "Build a chat bot that opens an incident channel, assigns roles, records a timeline from commands and alerts, and drafts the postmortem document. Use it in your next game day."
+skills = ["incident tooling", "ChatOps"]
+
+[[quest]]
+id = "b-traffic-replay"
+title = "Replay Real Traffic"
+track = "sre"
+kind = "quest"
+brief = "Capture a sample of real request traffic from your lab gateway, scrub it, and replay it against staging at one and five times speed. Find a bug a synthetic load test did not."
+skills = ["traffic replay", "shadow testing"]
+
+[[quest]]
+id = "b-criticality"
+title = "Criticality Travels"
+track = "sre"
+kind = "quest"
+brief = "Tag every request with a criticality at the gateway, propagate it through every hop and shed the least critical work first everywhere. Overload the Bazaar and show checkout untouched."
+skills = ["request criticality", "overload control"]
+
+[[quest]]
+id = "b-readiness-review"
+title = "Production Readiness Review"
+track = "sre"
+kind = "drill"
+brief = "Write a production readiness checklist covering SLOs, alerts, runbooks, capacity, dependencies, rollback and data, and apply it to three Bazaar services. File every gap."
+skills = ["production readiness"]
+
+[[quest]]
+id = "b-dr-exercise"
+title = "Restore in Another Region"
+track = "sre"
+kind = "dungeon"
+brief = "Bring the whole Bazaar up in your second region from backups and code alone, with the primary region treated as gone. Measure the real RTO and RPO against your targets and fix the biggest gap."
+skills = ["disaster recovery exercise", "regional recovery"]
+
+[[quest]]
+id = "b-spire"
+title = "Workload Identity With SPIFFE"
+track = "security"
+kind = "dungeon"
+brief = "Run SPIRE to issue SVIDs to Bazaar workloads on Kubernetes and on VMs, and use them for mTLS without a mesh. Federate two trust domains and call across them."
+skills = ["SPIFFE", "SPIRE"]
+
+[[quest]]
+id = "b-authz-service"
+title = "An Authorization Service"
+track = "security"
+kind = "dungeon"
+brief = "Build fine grained authorization for merchant staff (owner, manager, clerk per store) with OPA, Cedar or a service of your own, called by every service with decision caching. Every decision is logged and explainable."
+skills = ["authorization services", "policy decision points"]
+
+[[quest]]
+id = "b-rebac"
+title = "Relationship Based Access"
+track = "security"
+kind = "quest"
+brief = "Model merchants, stores, staff and orders as relationships in OpenFGA or SpiceDB and answer check and list queries. Compare the model's clarity with your role based policies."
+skills = ["ReBAC", "Zanzibar"]
+
+[[quest]]
+id = "b-dependency-confusion-lab"
+title = "Dependency Confusion in Your Lab"
+track = "security"
+kind = "quest"
+brief = "With a private package registry you run, show a build pulling a higher versioned package of the same name from a public index you simulate locally. Fix it with scoped registries, pinning and hashes, and keep the scenario as a CI test."
+skills = ["dependency confusion", "package pinning"]
+
+[[quest]]
+id = "b-kms-plugin"
+title = "Encrypt Secrets With Your KMS"
+track = "security"
+kind = "quest"
+brief = "Configure Kubernetes encryption at rest with a KMS v2 plugin backed by Vault transit or your cloud KMS. Rotate the key and rewrite all Secrets."
+skills = ["KMS plugins", "key rotation"]
+
+[[quest]]
+id = "b-escape-history"
+title = "Escapes of the Past"
+track = "security"
+kind = "drill"
+brief = "Study three real container escape vulnerabilities, such as the runc binary overwrite, and write the mechanism of each. Check your fleet's versions and settings against each one."
+skills = ["vulnerability analysis", "runtime patching"]
+
+[[quest]]
+id = "b-detections"
+title = "Detections as Code"
+track = "security"
+kind = "quest"
+brief = "Write detections over your audit logs (role use from a new network, logging disabled, a key created for a human) as code with test events, and trigger each in your own account. Route them to on call."
+skills = ["detection engineering", "cloud audit analytics"]
+
+[[quest]]
+id = "b-ir-drill"
+title = "Respond to a Stolen Key"
+track = "security"
+kind = "dungeon"
+brief = "Simulate a leaked access key in your own sandbox being used to create resources, then detect, contain (revoke sessions, quarantine), preserve evidence (disk snapshots, logs), eradicate and recover. Write the report and automate the containment step."
+skills = ["cloud incident response", "forensics"]
+
+[[quest]]
+id = "b-l7-network-policy"
+title = "Policies That Read HTTP"
+track = "security"
+kind = "quest"
+brief = "Restrict orders to `GET /items/*` on catalog with Cilium L7 policy, and limit egress to a list of DNS names. Test each allowed and denied request."
+skills = ["L7 network policy", "DNS egress policy"]
+
+[[quest]]
+id = "b-minimal-images"
+title = "Zero Known Vulnerabilities"
+track = "security"
+kind = "quest"
+brief = "Rebuild every Bazaar image on a minimal, frequently rebuilt base (Wolfi, apko or your own) and reach zero known vulnerabilities in scans. Keep it there for a month with automated rebuilds."
+skills = ["minimal base images", "vulnerability management"]
+
+[[quest]]
+id = "b-iam-graph"
+title = "Privilege Graph"
+track = "security"
+kind = "dungeon"
+brief = "Build a graph of principals, roles, trust relationships and permissions across all your accounts, and search it for privilege escalation paths. Fix every path you find in your own organization."
+skills = ["IAM graph analysis", "privilege escalation paths"]
+
+[[quest]]
+id = "b-tenant-isolation-test"
+title = "Break Out of Your Tenant"
+track = "security"
+kind = "quest"
+brief = "Try to reach another tenant's data from a compromised tenant namespace in your own multi tenant cluster: network, DNS, shared nodes, metadata, CRDs. Close each path and keep the attempts as tests."
+skills = ["tenant isolation", "multi tenant security"]
+
+[[quest]]
+id = "b-secret-leaks"
+title = "Where Secrets Leak"
+track = "security"
+kind = "drill"
+brief = "Search the Bazaar for secrets in environment dumps, logs, crash reports, traces and debug endpoints. Fix each leak and add a redaction test."
+skills = ["secret leakage", "redaction"]
+
+[[quest]]
+id = "b-compliance-as-code"
+title = "Evidence Without Spreadsheets"
+track = "security"
+kind = "quest"
+brief = "Map twenty controls from a common framework (SOC 2 or ISO 27001) to automated checks over your cloud and pipelines, and produce an evidence report nightly. Show a control failing when you break it."
+skills = ["compliance automation", "continuous evidence"]
+
+[[quest]]
+id = "b-own-faas"
+title = "A FaaS Platform"
+track = "serverless"
+kind = "dungeon"
+brief = "Build a functions platform: upload code, route HTTP requests to it, run each function in a container or microVM with a warm pool, scale to zero and back, and meter invocations. Run the cart API on it."
+skills = ["FaaS internals", "warm pools"]
+
+[[quest]]
+id = "b-custom-runtime"
+title = "A Custom Runtime"
+track = "serverless"
+kind = "quest"
+brief = "Implement a function runtime against the Lambda runtime API (or your FaaS's own) in a language the provider does not support. Handle errors, timeouts and the next invocation loop correctly."
+skills = ["runtime APIs", "invocation lifecycle"]
+
+[[quest]]
+id = "b-cold-start-research"
+title = "How Providers Beat Cold Starts"
+track = "serverless"
+kind = "drill"
+brief = "Read the published designs behind microVM snapshotting and on demand image loading for functions and summarize the techniques. Map each to a knob you can turn on your own FaaS."
+skills = ["cold start research"]
+
+[[quest]]
+id = "b-durable-execution-lib"
+title = "Durable Execution From Scratch"
+track = "serverless"
+kind = "dungeon"
+brief = "Write a durable execution library on PostgreSQL that records each step's result and replays a workflow function deterministically after a crash. Run the order saga on it."
+skills = ["durable execution", "deterministic replay"]
+
+[[quest]]
+id = "b-serverless-scale"
+title = "Ten Thousand per Second"
+track = "serverless"
+kind = "quest"
+brief = "Drive ten thousand requests per second through gateway, functions and table, and find every throttle, quota and hot key on the way. Report the cost per million requests at that scale."
+skills = ["serverless scaling limits"]
+
+[[quest]]
+id = "b-edge-state"
+title = "State at the Edge"
+track = "serverless"
+kind = "quest"
+brief = "Keep each user's cart in an edge stateful primitive (Durable Objects or an edge database) close to them. Measure latency from three continents and describe its consistency."
+skills = ["edge state", "single writer objects"]
+
+[[quest]]
+id = "b-wasm-components"
+title = "Wasm Components"
+track = "serverless"
+kind = "quest"
+brief = "Define a WIT interface for gateway plugins and write two plugins as Wasm components in different languages. Load them in your gateway with fuel limits."
+skills = ["component model", "WIT"]
+
+[[quest]]
+id = "b-event-injection"
+title = "Attack Your Own Triggers"
+track = "serverless"
+kind = "quest"
+brief = "Feed your own functions hostile events: object keys with shell metacharacters, oversized queue messages, forged event sources. Fix each with validation and add the payloads to tests."
+skills = ["event injection", "input validation"]
+
+[[quest]]
+id = "b-activator"
+title = "Hold the Request"
+track = "serverless"
+kind = "quest"
+brief = "Write an activator that holds incoming requests for a scaled to zero Deployment, scales it up and forwards them when ready. Measure first request latency and behavior under a burst."
+skills = ["scale from zero", "request buffering"]
+
+[[quest]]
+id = "b-power-tuning"
+title = "Power Tuning"
+track = "serverless"
+kind = "drill"
+brief = "Automate running a function at every memory size and plot duration and cost per invocation. Choose the size for each Bazaar function."
+skills = ["memory tuning"]
+
+[[quest]]
+id = "b-million-events"
+title = "A Million Events"
+track = "serverless"
+kind = "quest"
+brief = "Push a million order events through the event bus to functions with idempotent processing, and verify every effect happened exactly once. Report duration, cost and every quota you hit."
+skills = ["event driven scale", "effectively once processing"]
+
+[[quest]]
+id = "b-platform-api"
+title = "The Application Abstraction"
+track = "platform"
+kind = "dungeon"
+brief = "Design a platform API where a team declares an `Application` with its environments, database, queue and public route, and the platform renders cloud resources, manifests, alerts and dashboards. Onboard two Bazaar services through it."
+skills = ["platform APIs", "abstraction design"]
+
+[[quest]]
+id = "b-workload-spec"
+title = "A Workload Specification"
+track = "platform"
+kind = "quest"
+brief = "Describe a service with Score or a similar workload spec and generate both Compose for local runs and Kubernetes plus cloud resources for deployed ones. Show one file serving both."
+skills = ["workload specifications", "Score"]
+
+[[quest]]
+id = "b-backstage-plugin"
+title = "A Portal Plugin"
+track = "platform"
+kind = "quest"
+brief = "Write a Backstage plugin that shows each service's SLO status, error budget and monthly cost from your own APIs. Use it to spot the most expensive unreliable service."
+skills = ["Backstage plugins"]
+
+[[quest]]
+id = "b-fleet"
+title = "A Fleet of Clusters"
+track = "platform"
+kind = "quest"
+brief = "Manage five clusters from one GitOps repository with cluster generators, cluster labels and staged rollout of platform add ons. Roll a policy change to dev clusters first, then prod."
+skills = ["fleet management", "cluster generators"]
+
+[[quest]]
+id = "b-unit-economics"
+title = "Cost per Order"
+track = "platform"
+kind = "quest"
+brief = "Join cost allocation data with business metrics to report infrastructure cost per order and per merchant over time. Find the merchant who costs more than they pay."
+skills = ["unit economics", "FinOps"]
+
+[[quest]]
+id = "b-cost-anomalies"
+title = "Cost Anomalies"
+track = "platform"
+kind = "quest"
+brief = "Detect daily cost anomalies per service and account from the billing export and alert the owner with the resources that changed. Inject a runaway resource and time the alert."
+skills = ["cost anomaly detection"]
+
+[[quest]]
+id = "b-cost-guardrails"
+title = "Cost Guardrails"
+track = "platform"
+kind = "drill"
+brief = "Add admission and IaC policies that reject unapproved instance families, oversized requests and GPU use without a budget label. Try each from a team account."
+skills = ["cost guardrails", "policy enforcement"]
+
+[[quest]]
+id = "b-devex-metrics"
+title = "Measure Developer Experience"
+track = "platform"
+kind = "drill"
+brief = "Combine a short developer survey with system data (build times, review waits, deploy waits) into a developer experience report. Choose one improvement and set a target."
+skills = ["developer experience metrics", "SPACE"]
+
+[[quest]]
+id = "b-platform-slos"
+title = "SLOs for the Platform"
+track = "platform"
+kind = "drill"
+brief = "Define SLOs for the platform itself: pipeline success rate, deploy duration, environment provisioning time and portal availability. Put them on a dashboard the teams can see."
+skills = ["platform reliability", "internal SLOs"]
+
+[[quest]]
+id = "b-tenant-onboarding"
+title = "Onboard a Merchant in Minutes"
+track = "platform"
+kind = "quest"
+brief = "Automate merchant onboarding end to end through the tenant operator: tier choice, resources, DNS, certificates, monitoring and a welcome report. Onboard ten test merchants in one run."
+skills = ["tenant onboarding", "automation"]
+
+[[quest]]
+id = "b-paved-road-migration"
+title = "Pave the Odd One"
+track = "platform"
+kind = "drill"
+brief = "Move the least standard Bazaar service onto the golden path, recording every place the path did not fit. Fix the path so the next migration is easier."
+skills = ["golden path adoption"]
+
+[[quest]]
+id = "b-consolidation"
+title = "Pack the Cluster Tighter"
+track = "platform"
+kind = "quest"
+brief = "Tune node autoscaler consolidation, requests and node shapes to raise cluster utilization while keeping SLOs. Report allocated against used CPU and memory and the monthly saving."
+skills = ["bin packing efficiency", "node consolidation"]
+
+[[quest]]
+id = "b-boss-own-control-plane"
+title = "BOSS: The Bazaar's Own Control Plane"
+track = "k8s"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from B-Rank."
+brief = "Run the Bazaar on machinery you wrote this rank: merchants provisioned by your tenant operator, traffic through your sidecars configured by your xDS control plane, config in your Raft store, events through your broker or a tuned Kafka with your CDC feed, and metrics in your TSDB. Your chaos tool partitions, kills and slows components while your canary controller ships a release, and the checkout SLO holds."
 skills = ["everything from B-Rank"]
