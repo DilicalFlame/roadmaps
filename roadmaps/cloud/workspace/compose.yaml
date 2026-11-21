@@ -1,0 +1,50 @@
+# Backing stores, emulators and observability for local work.
+# Profiles: core (databases, broker), emulators (cloud APIs), observe (telemetry).
+services:
+  postgres:
+    image: postgres:17
+    profiles: [core]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bazaar-local}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+
+  kafka:
+    image: apache/kafka:3.9.0
+    profiles: [core]
+    ports: ["9092:9092"]
+
+  minio:
+    image: minio/minio
+    profiles: [emulators]
+    command: server /data --console-address :9001
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  localstack:
+    image: localstack/localstack:4
+    profiles: [emulators]
+    ports: ["4566:4566"]
+
+  prometheus:
+    image: prom/prometheus
+    profiles: [observe]
+    volumes: ["./observe/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana
+    profiles: [observe]
+    ports: ["3000:3000"]
+
+  jaeger:
+    image: jaegertracing/all-in-one
+    profiles: [observe]
+    ports: ["16686:16686", "4317:4317", "4318:4318"]
+
+volumes:
+  pgdata:
+  miniodata:
