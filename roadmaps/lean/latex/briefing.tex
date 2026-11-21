@@ -1,4 +1,4 @@
-% Hand written chapter, included after the shared rules of the System.
+% Proof systems and Lean roadmap: hand written briefing chapter, included after the rules of the System.
 
 \clearpage
 \pqUseAccent{pqSys}
@@ -6,15 +6,121 @@
 \pqChapter[chest]{BEFORE THE GATE}
 
 \begin{pqWindow}[SYSTEM]
-TODO why this field matters, in three sentences.
+A proof is an argument so careful that nobody can find a hole in it. A proof assistant is a
+program that holds you to that standard literally: every step is checked by a small kernel, and
+nothing is accepted on trust. This roadmap starts with your first proof by induction on paper
+and ends at the frontier, where machines check research mathematics, find proofs on their own,
+and verify the software the world runs on. You will learn the logic and type theory underneath,
+the craft of formalizing real mathematics in Lean with Mathlib, and how to build provers,
+solvers and kernels yourself.
 \end{pqWindow}
+
+\pqSection{The one rule}
+A theorem is cleared only when it is checked. In Lean that means no {\ttfamily sorry}, no
+{\ttfamily admit}, and {\ttfamily \#print axioms} on the main result shows only the standard
+axioms (and {\ttfamily Lean.ofReduceBool} only where a quest asks for native computation). On
+paper it means a proof a careful reader can follow line by line. For a solver or a checker it
+means a test suite with known answers and, where the quest asks, certificates checked by
+something you did not write. And always read your formal statement again at the end: a proof
+of the wrong statement is worth nothing.
+
+\pqSection{Languages}
+\textbf{Lean 4} with \textbf{Mathlib} carries the roadmap, both as a proof assistant and as the
+programming language for most tools you build. Engines that live outside Lean, such as your SAT
+solver, your HOL kernel, your independent checker and your machine learning experiments, may be
+written in any language you know well; \textbf{Python}, \textbf{Rust} and \textbf{OCaml} are good
+choices. From C-Rank on you will also read and write \textbf{Rocq}, \textbf{Isabelle} and
+\textbf{Agda}, because every proof assistant teaches you something about the others. Informal
+proofs and blueprints are written in \textbf{LaTeX}.
 
 \pqSection{Equipment}
 \begin{itemize}
-  \item TODO tools to install, per OS.
+  \item \textbf{A computer} with Linux, macOS or Windows, 16 GB of RAM or more, and about 10 GB
+        of disk for Mathlib's build cache. Mathlib is large; a slow machine works but hurts.
+  \item \textbf{Lean}: install {\ttfamily elan}, the toolchain manager, then VS Code with the
+        official Lean 4 extension. Every project pins its Lean version in
+        {\ttfamily lean-toolchain}; never fight it.
+  \item \textbf{Mathlib}: always fetch the prebuilt cache with {\ttfamily lake exe cache get}
+        instead of compiling it yourself.
+  \item \textbf{Solvers}: CaDiCaL or Kissat, Z3 and cvc5, E and Vampire, and drat-trim, each
+        installed when a quest asks for it.
+  \item \textbf{Other assistants}: Rocq with MathComp, Isabelle with the Archive of Formal
+        Proofs, and Agda with its cubical library, from C-Rank on.
+  \item \textbf{A TeX distribution} with {\ttfamily amsthm} and, from B-Rank on,
+        {\ttfamily leanblueprint}.
+  \item \textbf{A GPU} only for the machine learning track, or rented by the hour.
 \end{itemize}
 
 \pqSection{The library}
 \begin{itemize}
-  \item TODO the few books, specs and references worth having.
+  \item \emph{How to Prove It} by Velleman, and \emph{Book of Proof} by Hammack, free online: the
+        craft of informal proof.
+  \item \emph{Theorem Proving in Lean 4}, \emph{Functional Programming in Lean} and
+        \emph{Mathematics in Lean}, all free online, with the Natural Number Game for the first
+        evening.
+  \item \emph{Metaprogramming in Lean 4}, free online, for the metaprogramming track.
+  \item \emph{Logic and Structure} by van Dalen, and \emph{A Mathematical Introduction to Logic}
+        by Enderton.
+  \item \emph{Types and Programming Languages} by Pierce, and \emph{Lectures on the Curry Howard
+        Isomorphism} by Sorensen and Urzyczyn.
+  \item \emph{Basic Proof Theory} by Troelstra and Schwichtenberg, and \emph{Proof Theory} by
+        Pohlers for ordinal analysis.
+  \item \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}, free online.
+  \item \emph{Handbook of Practical Logic and Automated Reasoning} by Harrison, and the
+        \emph{Handbook of Satisfiability}.
+  \item \emph{Concrete Semantics} by Nipkow and Klein, and \emph{Software Foundations}, free
+        online, for semantics and verification.
+  \item \emph{Proof Complexity} by Krajicek, and \emph{Computational Complexity: A Modern
+        Approach} by Arora and Barak.
+  \item The Mathlib documentation, Loogle, and the Lean Zulip chat, where most questions have
+        already been answered.
 \end{itemize}
+
+\pqSection{Programs that grow}
+Most quests extend something you built earlier. These are the long lived projects:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+{\ttfamily Hunter} & Your Lean library: one folder per rank, every proof without sorry, built in CI.\\
+{\ttfamily Hunter.Logic} & Propositional then first order logic: syntax, semantics, proof systems, completeness.\\
+{\ttfamily Hunter.Scratch} & Mathematics from scratch: your naturals, groups, quotients and real analysis.\\
+{\ttfamily Hunter.Lang} & Lambda calculi and IMP: checkers, evaluators, semantics, Hoare logic, compilers.\\
+{\ttfamily Hunter.Tactic} & Your macros, tactics, simprocs, linters and reflective decision procedures.\\
+{\ttfamily satkit} & DPLL to CDCL, proof output, DPLL(T), an SMT solver and certified solving.\\
+{\ttfamily holkernel} & An LCF style kernel grown into a HOL system with proof reconstruction.\\
+{\ttfamily checker} & An independent checker for Lean's export format, up to all of Mathlib.\\
+{\ttfamily assistant} & Your own dependently typed proof assistant, the S-Rank campaign.\\
+{\ttfamily proverlab} & Data extraction, premise selection, search and evaluation for learned provers.
+\end{tabular}
+
+\pqSection{Your workspace}
+Keep everything in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/lean/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short: the root
+is a Lake project named {\ttfamily hunter} that depends on Mathlib, {\ttfamily Hunter/} holds the
+Lean sources by rank and by long lived library, {\ttfamily engines/} holds the programs written
+in other languages, {\ttfamily notes/} the informal proofs in LaTeX, and {\ttfamily blueprint/}
+the blueprints of your larger formalizations.
+
+\pqSection{How to formalize a theorem}
+Write the informal proof first, in more detail than you think you need. Split it into lemmas
+with exact statements, and check each statement in Lean before proving anything: state with
+{\ttfamily sorry}, build, and read the statement again. Search Mathlib before proving any
+lemma that sounds standard. Then prove the lemmas bottom up, keep every proof short, and give
+names to every intermediate fact you might need twice. When you are stuck for more than an
+hour, write a minimal example and ask.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
