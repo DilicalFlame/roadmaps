@@ -1,0 +1,18 @@
+# Shared latexmk configuration for the TeX lab. A quest may add its own
+# latexmkrc next to main.tex for anything special.
+$pdf_mode = 4;                 # 1 pdflatex, 4 lualatex, 5 xelatex
+$out_dir = 'build';            # keep the quest folder clean
+$bibtex_use = 2;               # run biber or bibtex when needed
+$max_repeat = 6;
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+$lualatex = 'lualatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+$xelatex  = 'xelatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+
+# glossaries and acronyms
+add_cus_dep('glo', 'gls', 0, 'run_makeglossaries');
+add_cus_dep('acn', 'acr', 0, 'run_makeglossaries');
+sub run_makeglossaries {
+  my ($base, $path) = fileparse($_[0]);
+  return system "makeglossaries -d '$path' '$base'";
+}
+push @generated_exts, 'glo', 'gls', 'glg', 'acn', 'acr', 'alg', 'ist';

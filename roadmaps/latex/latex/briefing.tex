@@ -1,0 +1,94 @@
+% LaTeX roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+TeX is a programming language for putting marks on a page, and LaTeX is the layer most people
+meet first. With it you can make far more than A4 papers: slides and posters, molecules and
+circuits, scores and songbooks, maps and atlases, UI mockups that match a web page pixel for
+pixel, forms, games, sewing patterns, ebooks and the fonts themselves. This roadmap takes you from
+an empty \texttt{.tex} file to the engines and standards underneath.
+\end{pqWindow}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{A full TeX distribution}: TeX Live on Linux and Windows, MacTeX on macOS, or
+        MiKTeX on Windows. Install it in full; partial installs cost more time than disk space.
+        Keep \texttt{tlmgr} or the MiKTeX console at hand.
+  \item \textbf{An editor with a build key and SyncTeX}: VS Code with LaTeX Workshop, TeXstudio,
+        Vim with VimTeX or Emacs with AUCTeX, plus a viewer that reloads (Okular, Zathura, Skim,
+        SumatraPDF). An online editor is fine for quick tries.
+  \item \textbf{Build tools}: \texttt{latexmk}, \texttt{make} or \texttt{just}, \texttt{git}, and
+        later Docker for pinned builds and a CI service.
+  \item \textbf{Helpers named by quests}: Python with Pygments (minted), LilyPond (music),
+        Asymptote (3D art), Inkscape (SVG checks), \texttt{ffmpeg} (animation),
+        \texttt{pandoc}, GDAL with \texttt{ogr2ogr} (geodata), \texttt{epubcheck} and Ace
+        (ebooks), veraPDF (PDF/A and PDF/UA), FontForge and fontTools (fonts), and a print
+        preflight viewer that shows separations.
+  \item \textbf{A browser and a little web stack} for the web and UI tracks: HTML, CSS, a static
+        server, and a headless browser for screenshots.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{The LaTeX Companion}, third edition, for the whole of LaTeX, and the documentation
+        of every package you load: run \texttt{texdoc} before searching the web.
+  \item The \emph{TikZ and PGF Manual}, the \emph{pgfplots} manual and the KOMA-Script and memoir
+        manuals: they are textbooks as much as references.
+  \item \emph{The \TeX book} and \emph{\TeX\ by Topic} for the engine, the \emph{LuaTeX
+        Reference} for Lua, and \texttt{interface3} with \texttt{expl3} for LaTeX3 programming.
+  \item \emph{The Elements of Typographic Style} by Robert Bringhurst and \emph{Practical
+        Typography} by Matthew Butterick for taste; a cartography text such as \emph{Designing
+        Better Maps} for maps; Gould's \emph{Behind Bars} for music engraving.
+  \item The specifications themselves when a track gets there: PDF 2.0, PDF/UA and PDF/A, EPUB 3,
+        OpenType, MathML, WCAG and the ISO drawing standards you use.
+  \item TeX Stack Exchange and the user group journals (TUGboat and others) for answers and for
+        what the experts are working on.
+\end{itemize}
+
+\pqSection{Your lab}
+Everything you make lives in one repository, the \textbf{TeX lab}. The roadmap folder holds a
+guide ({\ttfamily roadmaps/latex/WORKSPACE.md}) and a starter template
+({\ttfamily roadmaps/latex/workspace}). In short:
+\begin{itemize}
+  \item One folder per quest under its track, such as
+        {\ttfamily quests/tikz/first-tikz-picture/}, named after the quest id. Every quest leaves
+        a compiling source and its PDF or other output.
+  \item A shared \texttt{texmf} tree in the lab holds your growing packages: \texttt{lab.sty}
+        from D-Rank, then \texttt{labtype}, \texttt{labtikz}, \texttt{labplots}, \texttt{labui},
+        \texttt{labmap} and the others. Later quests improve them instead of starting over, and
+        at B-Rank they become real packages with tests.
+  \item One \texttt{latexmkrc} and one Makefile build everything, put build files in
+        {\ttfamily build/} and check every log for warnings. CI runs the same command.
+\end{itemize}
+
+\pqSection{Shell escape and untrusted files}
+Some packages (minted, lyluatex, pythontex, external tools) need shell escape, which lets a
+document run programs on your machine. Enable it per project, never globally, and compile files
+you did not write only inside a container or the sandboxed build service you make in the engines
+track. Security quests here are about your own setup: break your own build service, then fix it.
+
+\pqSection{The path}
+The early ranks cover the craft of every kind of document; the middle ranks turn your habits into
+reusable packages, classes and pipelines; the high ranks build the tools underneath (layout,
+math and table engines, compilers for diagrams and schematics, an engraver, a map renderer, a PDF
+library, fonts and a typesetting engine of your own). Generalists can let the assessment skip
+what they know: every quest still open is in your log.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.

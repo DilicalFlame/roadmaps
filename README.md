@@ -58,6 +58,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | Linux: Administration, systemd and the Kernel | [roadmaps/linux](roadmaps/linux) | 1393 quests, 26 tracks, 260 assessment questions |
 | The Java Programming Language | [roadmaps/java](roadmaps/java) | 893 quests, 14 tracks, 138 assessment questions |
 | The Ruby Programming Language | [roadmaps/ruby](roadmaps/ruby) | 889 quests, 14 tracks, 126 assessment questions |
+| LaTeX: Typesetting, Drawing and Publishing Anything | [roadmaps/latex](roadmaps/latex) | 2799 quests, 40 tracks, 340 assessment questions |
 | Proof Systems and Lean: Logic, Type Theory and Formal Mathematics | [roadmaps/lean](roadmaps/lean) | 1058 quests, 17 tracks, 138 assessment questions |
 | Cloud and Microservices: Containers, Orchestration and Distributed Services | [roadmaps/cloud](roadmaps/cloud) | 1146 quests, 18 tracks, 174 assessment questions |
 
