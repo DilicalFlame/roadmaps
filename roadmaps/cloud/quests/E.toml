@@ -1,11 +1,987 @@
-# E-Rank: TODO theme
+# E-Rank: First Light
 # Level of this rank: Absolute beginner. Tools, first programs, core vocabulary. Mostly drills.
 # List quests in the recommended order. Keep the boss block last.
 
 [[quest]]
-id = "e-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "e-cloud-vocabulary"
+title = "Cloud Vocabulary Card"
+track = "foundations"
+kind = "drill"
+brief = "Write a one page glossary, in your own words, of IaaS, PaaS, SaaS, FaaS, region, availability zone, edge location, control plane, data plane and shared responsibility. Name one real service of your provider for each."
+skills = ["service models", "regions and zones"]
+
+[[quest]]
+id = "e-account-lockdown"
+title = "Lock Down a New Account"
+track = "foundations"
+kind = "drill"
+brief = "Create a cloud account (AWS, GCP or Azure), enable MFA on the root or owner identity, and create a separate administrator identity for daily work. Prove the root identity has no access keys and that you never log in with it again."
+skills = ["root account", "MFA"]
+
+[[quest]]
+id = "e-budget-alarm"
+title = "The Budget Alarm"
+track = "foundations"
+kind = "drill"
+brief = "Set a monthly budget of a few dollars with alerts at 50, 80 and 100 percent of actual spend and at 100 percent of forecast. Confirm the alert emails arrive before you create anything that costs money."
+skills = ["budgets", "billing alerts"]
+
+[[quest]]
+id = "e-cli-setup"
+title = "The Provider CLI"
+track = "foundations"
+kind = "drill"
+brief = "Install your provider's CLI, configure two named profiles (admin and read only), and print the caller identity for each. List every region available to the account from the command line."
+skills = ["cloud CLI", "profiles"]
+
+[[quest]]
+id = "e-iam-user-group-role"
+title = "Users, Groups, Roles, Policies"
+track = "security"
+kind = "drill"
+brief = "Create a group with a built in read only policy and a user in it. Prove with the CLI that the user can list storage buckets but cannot create one, and write one sentence each on what a user, group, role and policy are."
+skills = ["IAM basics", "policies"]
+
+[[quest]]
+id = "e-region-latency"
+title = "Pick a Home Region"
+track = "foundations"
+kind = "drill"
+brief = "Measure round trip latency from your machine to at least five regions using public regional endpoints. Tabulate the results with each region's price for a small VM and choose your home region with a written reason."
+skills = ["latency", "regions"]
+
+[[quest]]
+id = "e-tag-everything"
+title = "Tag Everything"
+track = "foundations"
+kind = "drill"
+brief = "Define a tagging scheme with owner, project, env and expiry, and apply it to every resource you create from now on. Write a CLI query that lists resources in your account that are missing any of those tags."
+skills = ["tagging", "resource inventory"]
+
+[[quest]]
+id = "e-console-vs-api"
+title = "Every Click Is an API Call"
+track = "foundations"
+kind = "drill"
+brief = "Create a bucket in the web console, then find that exact API call in the audit log (CloudTrail, Cloud Audit Logs or the Activity Log). Repeat the same call with the CLI and compare the two audit entries."
+skills = ["control plane APIs", "audit logs"]
+
+[[quest]]
+id = "e-audit-log-read"
+title = "Who Did What"
+track = "security"
+kind = "drill"
+brief = "Query the audit log for every write action in your account during the last 24 hours, grouped by identity and service. Find one action you did not expect and explain where it came from."
+skills = ["audit logs", "investigation"]
+
+[[quest]]
+id = "e-pricing-calculator"
+title = "Price a Small Web App"
+track = "foundations"
+kind = "drill"
+brief = "Use the pricing calculator to estimate a month of two small VMs, a load balancer, a 20 GB managed database, 100 GB of object storage and 50 GB of internet egress. Name the line that dominates and one change that halves the total."
+skills = ["pricing", "egress"]
+
+[[quest]]
+id = "e-shared-responsibility"
+title = "Whose Job Is It"
+track = "foundations"
+kind = "drill"
+brief = "For a VM, a managed database and a function, mark which of ten duties (OS patching, backups, encryption keys, network rules, runtime updates, and five more you choose) belong to you and which to the provider. Cite the provider's own documentation for each cell."
+skills = ["shared responsibility"]
+
+[[quest]]
+id = "e-service-catalog-tour"
+title = "The Service Map"
+track = "foundations"
+kind = "drill"
+brief = "Pick fifteen services of your provider and sort them into the tracks of this roadmap (compute, network, storage, messaging, and so on). Give each its closest equivalent on one other provider and on open source software."
+skills = ["service landscape", "multi cloud vocabulary"]
+
+[[quest]]
+id = "e-local-emulators"
+title = "A Cloud on Your Laptop"
+track = "foundations"
+kind = "drill"
+brief = "Run LocalStack, or your provider's emulators, in a container and point the CLI at it with an endpoint override. Create a bucket and a queue locally and confirm nothing appears in the real account."
+skills = ["emulators", "local development"]
+
+[[quest]]
+id = "e-teardown-script"
+title = "The Janitor"
+track = "foundations"
+kind = "quest"
+brief = "Write a script that finds every billable resource carrying your project tag in every region, prints it with its hourly cost estimate, and deletes it after confirmation. Run it after every session from now on; it must leave the bill at zero."
+skills = ["cleanup automation", "cost control"]
+
+[[quest]]
+id = "e-first-vm"
+title = "First Virtual Machine"
+track = "compute"
+kind = "drill"
+brief = "Launch the smallest Linux VM in your home region, SSH in with a key pair, and print the kernel version, vCPU count and memory. Stop it and list what you still pay for while it is stopped, then terminate it."
+skills = ["VM lifecycle", "SSH keys"]
+
+[[quest]]
+id = "e-instance-types"
+title = "Read the Instance Menu"
+track = "compute"
+kind = "drill"
+brief = "Compare one size from four instance families (general purpose, compute optimized, memory optimized, burstable) in a table of vCPUs, memory, network bandwidth and hourly price. Decode the naming scheme of your provider's types."
+skills = ["instance families", "sizing"]
+
+[[quest]]
+id = "e-user-data"
+title = "Hands Off Boot"
+track = "compute"
+kind = "drill"
+brief = "Launch a VM with a cloud-init or user data script that installs a web server and serves a page showing the instance id and zone, with no manual SSH at all. Read the cloud-init log to see each stage run."
+skills = ["cloud-init", "user data"]
+
+[[quest]]
+id = "e-cloud-image-local"
+title = "Cloud Image at Home"
+track = "compute"
+kind = "drill"
+brief = "Boot an official Ubuntu or Debian cloud image under QEMU or Multipass with a NoCloud seed that reuses your user data script. The same page must come up locally without a cloud account."
+skills = ["cloud images", "NoCloud seed"]
+
+[[quest]]
+id = "e-metadata-service"
+title = "Ask the Metadata Service"
+track = "compute"
+kind = "drill"
+brief = "From inside a VM, query the instance metadata service for the instance id, zone, network interfaces and the attached identity. Use the session token flow (IMDSv2 or the metadata header) and show a request without it being refused."
+skills = ["instance metadata", "IMDSv2"]
+
+[[quest]]
+id = "e-disk-snapshot"
+title = "Disks and Snapshots"
+track = "compute"
+kind = "drill"
+brief = "Attach a second disk to a VM, partition, format and mount it, and write a file. Snapshot the disk, restore the snapshot to a new disk on a different VM and read the file back."
+skills = ["block volumes", "snapshots"]
+
+[[quest]]
+id = "e-burstable-credits"
+title = "Burst Credits Run Dry"
+track = "compute"
+kind = "drill"
+brief = "Run a CPU bound loop on a burstable instance until its credit balance empties. Graph CPU utilization and credit balance from the monitoring service and mark the moment throttling begins."
+skills = ["burstable instances", "CPU credits"]
+
+[[quest]]
+id = "e-arm-vs-x86"
+title = "Arm Against x86"
+track = "compute"
+kind = "drill"
+brief = "Run the same benchmark (a compression or hashing workload) on an x86 and an Arm instance of the same size. Report throughput, hourly price and price per million operations."
+skills = ["CPU architectures", "price performance"]
+
+[[quest]]
+id = "e-ip-cidr-drill"
+title = "CIDR by Hand"
+track = "network"
+kind = "drill"
+brief = "Split 10.0.0.0/16 into four /18 subnets and one of those into eight /21 subnets on paper, listing first, last and usable addresses. Check every answer with Python's `ipaddress` module."
+skills = ["CIDR", "subnetting"]
+
+[[quest]]
+id = "e-default-vpc-tour"
+title = "Tour the Default Network"
+track = "network"
+kind = "drill"
+brief = "Inspect your account's default VPC or network: its CIDR blocks, subnets per zone, route tables and internet gateway. Draw it as a diagram you keep in your repo."
+skills = ["VPC", "route tables"]
+
+[[quest]]
+id = "e-public-private-ip"
+title = "Public and Private Addresses"
+track = "network"
+kind = "drill"
+brief = "Launch two VMs in the same network, ping one from the other on its private address, and compare `ip addr` inside each VM with the public address the console shows. Explain where the public address actually lives."
+skills = ["private IPs", "one to one NAT"]
+
+[[quest]]
+id = "e-security-group-drill"
+title = "Firewall in the Sky"
+track = "network"
+kind = "drill"
+brief = "Allow port 80 from anywhere and port 22 only from your own IP, and prove from another network that 22 is closed. Then remove port 22 completely and reach the VM through the provider's session manager or identity aware proxy instead."
+skills = ["security groups", "SSH alternatives"]
+
+[[quest]]
+id = "e-dns-dig"
+title = "Follow a Name"
+track = "network"
+kind = "drill"
+brief = "Use `dig +trace` to follow a domain from the root servers to its answer, and read its A, AAAA, CNAME, MX, TXT and NS records. Explain each TTL you see and what caches it."
+skills = ["DNS", "dig"]
+
+[[quest]]
+id = "e-curl-anatomy"
+title = "Anatomy of a Request"
+track = "network"
+kind = "drill"
+brief = "Use `curl -v` and `-w` timing variables to split one HTTPS request into DNS lookup, TCP connect, TLS handshake, time to first byte and transfer. Compare a nearby and a distant region."
+skills = ["HTTP", "latency breakdown"]
+
+[[quest]]
+id = "e-traceroute-cloud"
+title = "Where the Cloud Begins"
+track = "network"
+kind = "drill"
+brief = "Run `mtr` from home to a VM and from the VM back to home. Mark the hop where your provider's network begins and explain why the two paths differ."
+skills = ["routing", "mtr"]
+
+[[quest]]
+id = "e-first-load-balancer"
+title = "Two Servers, One Address"
+track = "network"
+kind = "quest"
+brief = "Put two VMs from your user data quest behind a managed HTTP load balancer with a health check, and refresh until you see both instance ids. Stop one web server and time how long the balancer takes to stop sending it traffic."
+skills = ["load balancers", "health checks"]
+
+[[quest]]
+id = "e-domain-record"
+title = "A Name for the Bazaar"
+track = "network"
+kind = "drill"
+brief = "Create a DNS zone in your provider for a domain or subdomain you control and point a record at your load balancer with an alias or CNAME. Watch the record propagate from two public resolvers."
+skills = ["DNS zones", "alias records"]
+
+[[quest]]
+id = "e-bucket-basics"
+title = "First Bucket"
+track = "storage"
+kind = "drill"
+brief = "Create a bucket, then upload, list, download and delete objects with the CLI. Set the content type and a custom metadata header on upload and read them back from the object's head."
+skills = ["object storage", "object metadata"]
+
+[[quest]]
+id = "e-static-site"
+title = "A Site Without Servers"
+track = "storage"
+kind = "quest"
+brief = "Host a static product page for the Bazaar from a bucket, served through the provider's CDN with a custom 404 page. The bucket itself must not be publicly readable; only the CDN may fetch from it."
+skills = ["static hosting", "CDN origin access"]
+
+[[quest]]
+id = "e-presigned-url"
+title = "A Link That Expires"
+track = "storage"
+kind = "drill"
+brief = "Generate a presigned or signed URL that allows downloading one private object for five minutes. Show it working, then failing after expiry, and explain who signed it and with what."
+skills = ["presigned URLs"]
+
+[[quest]]
+id = "e-versioning-lifecycle"
+title = "Versions and Lifecycles"
+track = "storage"
+kind = "drill"
+brief = "Enable versioning on a bucket, overwrite and delete an object, then restore an earlier version. Add a lifecycle rule that expires noncurrent versions after seven days and moves current objects to a cold tier after thirty."
+skills = ["versioning", "lifecycle rules"]
+
+[[quest]]
+id = "e-storage-classes"
+title = "The Price of Cold"
+track = "storage"
+kind = "drill"
+brief = "Tabulate the storage classes of your provider with price per GB month, retrieval price, retrieval time and minimum storage duration. Compute the yearly cost of keeping and reading back 1 TB once in each class."
+skills = ["storage tiers", "cost"]
+
+[[quest]]
+id = "e-minio-local"
+title = "S3 on Your Laptop"
+track = "storage"
+kind = "drill"
+brief = "Run MinIO in a container and use your provider's S3 compatible SDK or CLI against it with an endpoint override. One script must work unchanged against MinIO and the real cloud, switched by an environment variable."
+skills = ["S3 API", "MinIO"]
+
+[[quest]]
+id = "e-block-object-file"
+title = "Block, Object, File"
+track = "storage"
+kind = "drill"
+brief = "Write and read back 10,000 small files on a block volume, in object storage and on a managed file share. Time each, and write one paragraph on what each kind of storage is for."
+skills = ["storage types", "access patterns"]
+
+[[quest]]
+id = "e-managed-db-first"
+title = "First Managed Database"
+track = "storage"
+kind = "drill"
+brief = "Create the smallest managed PostgreSQL or MySQL instance with no public address, and connect to it from a VM in the same network. Create a table, then delete the instance with a final snapshot and find that snapshot."
+skills = ["managed databases", "private access"]
+
+[[quest]]
+id = "e-docker-install"
+title = "Hello, Container"
+track = "containers"
+kind = "drill"
+brief = "Install Docker or Podman and run `hello-world`. Explain in five steps what the client, daemon, registry and runtime did between your command and the printed text."
+skills = ["container engine", "client and daemon"]
+
+[[quest]]
+id = "e-run-flags"
+title = "Run, Exec, Logs, Stop"
+track = "containers"
+kind = "drill"
+brief = "Run nginx detached with a name, a published port, an environment variable and a restart policy. Use `logs`, `exec`, `inspect`, `stop` and `rm` on it, and find the container's IP address on the bridge network."
+skills = ["docker run", "container lifecycle"]
+
+[[quest]]
+id = "e-images-layers"
+title = "Layers and Sizes"
+track = "containers"
+kind = "drill"
+brief = "Pull alpine, debian slim, ubuntu and a distroless image, and compare their sizes. Use `docker history` and `docker image inspect` to list the layers of each and say what each layer added."
+skills = ["image layers", "base images"]
+
+[[quest]]
+id = "e-http-service"
+title = "The Catalog Service"
+track = "apis"
+kind = "quest"
+brief = "Start the Bazaar: write a JSON HTTP service in your language with `GET /healthz` and `GET /items` served from an in memory list, plus unit tests. It listens on the port given by the `PORT` environment variable."
+skills = ["HTTP service", "JSON"]
+
+[[quest]]
+id = "e-first-dockerfile"
+title = "Containerize the Catalog"
+track = "containers"
+kind = "drill"
+brief = "Write a Dockerfile for the catalog service, build it, run it with a published port and curl it. The image must not contain your test files or editor junk."
+skills = ["Dockerfile", "docker build"]
+
+[[quest]]
+id = "e-dockerignore-cache"
+title = "Cache the Build"
+track = "containers"
+kind = "drill"
+brief = "Add a `.dockerignore` and reorder the Dockerfile so dependencies install in a layer that survives code changes. Measure the rebuild time after a one line code change before and after."
+skills = ["build cache", ".dockerignore"]
+
+[[quest]]
+id = "e-entrypoint-cmd"
+title = "Entrypoint, Cmd and Signals"
+track = "containers"
+kind = "drill"
+brief = "Show the difference between ENTRYPOINT and CMD, and between exec form and shell form. Demonstrate that in shell form `docker stop` waits ten seconds because your service never receives SIGTERM, then fix it."
+skills = ["ENTRYPOINT", "PID 1 signals"]
+
+[[quest]]
+id = "e-pid-one"
+title = "PID 1 Inside"
+track = "containers"
+kind = "drill"
+brief = "Run `ps` inside a container and on the host while it runs, and match the container's PID 1 to its host PID. Explain why the same process has two numbers."
+skills = ["PID namespace"]
+
+[[quest]]
+id = "e-bind-mount-volume"
+title = "Data That Outlives Containers"
+track = "containers"
+kind = "drill"
+brief = "Persist a SQLite file across container restarts once with a bind mount and once with a named volume. Delete the container, start a new one and read the data back in both cases."
+skills = ["volumes", "bind mounts"]
+
+[[quest]]
+id = "e-container-networking-basics"
+title = "Containers Find Each Other"
+track = "containers"
+kind = "drill"
+brief = "Put two containers on a user defined network and reach one from the other by name. Show that the same name does not resolve on the default bridge network and explain why."
+skills = ["container networks", "embedded DNS"]
+
+[[quest]]
+id = "e-image-tags"
+title = "Tags and Registries"
+track = "containers"
+kind = "drill"
+brief = "Tag the catalog image with a semantic version and the git commit hash and push it to GHCR or Docker Hub. Pull it on a VM by digest and explain why `latest` is a trap."
+skills = ["image tags", "digests"]
+
+[[quest]]
+id = "e-registry-local"
+title = "Your Own Registry"
+track = "containers"
+kind = "drill"
+brief = "Run the open source `registry` image locally and push and pull through it. List repositories and tags through its HTTP API with curl."
+skills = ["registry API"]
+
+[[quest]]
+id = "e-compose-first"
+title = "Compose the Bazaar"
+track = "containers"
+kind = "quest"
+brief = "Write a Compose file with the catalog service, PostgreSQL and a database admin UI, and move the catalog's items into the database. The catalog reads its database URL from the environment and waits for the database to be healthy."
+skills = ["Docker Compose", "service dependencies"]
+
+[[quest]]
+id = "e-container-limits"
+title = "Limits and the OOM Killer"
+track = "containers"
+kind = "drill"
+brief = "Run a container with `--memory` and `--cpus` limits and a program that allocates memory until it dies. Find exit code 137 and the OOM event, and show the CPU limit capping a busy loop."
+skills = ["resource limits", "OOM"]
+
+[[quest]]
+id = "e-container-cleanup"
+title = "Reclaim the Disk"
+track = "containers"
+kind = "drill"
+brief = "Use `docker system df` to find where disk went, then prune stopped containers, dangling images, unused volumes and build cache. Write a weekly cleanup command that never removes named volumes you care about."
+skills = ["pruning", "disk usage"]
+
+[[quest]]
+id = "e-rest-verbs"
+title = "Full CRUD"
+track = "apis"
+kind = "drill"
+brief = "Add create, update and delete for items to the catalog with correct status codes (200, 201 with a Location header, 204, 400, 404). Write a curl script that exercises every path and checks every status."
+skills = ["REST", "status codes"]
+
+[[quest]]
+id = "e-status-codes-drill"
+title = "Pick the Status Code"
+track = "apis"
+kind = "drill"
+brief = "Classify twenty scenarios (duplicate create, expired token, rate limited, upstream timeout, validation error, and so on) to an HTTP status code with a one line reason. Check against RFC 9110."
+skills = ["HTTP semantics"]
+
+[[quest]]
+id = "e-openapi-contract"
+title = "Write the Contract"
+track = "apis"
+kind = "drill"
+brief = "Describe the catalog API as an OpenAPI 3 document, lint it, and render browsable docs. Add a test that fails when a response does not match the schema."
+skills = ["OpenAPI", "contract tests"]
+
+[[quest]]
+id = "e-env-config"
+title = "Config From the Environment"
+track = "apis"
+kind = "drill"
+brief = "Make the catalog read its port, database URL and log level only from environment variables with documented defaults. It must refuse to start with a clear message when a value is invalid."
+skills = ["twelve factor config", "fail fast"]
+
+[[quest]]
+id = "e-curl-jq"
+title = "Script the API"
+track = "apis"
+kind = "drill"
+brief = "Write a shell script using curl and jq that creates ten items, lists them, filters by price and deletes the cheapest. It exits non zero on any unexpected response."
+skills = ["curl", "jq"]
+
+[[quest]]
+id = "e-http-client-timeout"
+title = "Clients Need Timeouts"
+track = "apis"
+kind = "drill"
+brief = "Add a `/slow` endpoint that sleeps for a minute, and write a client that calls it with no timeout and then with connect and total timeouts. Show the first one hanging and the second failing cleanly."
+skills = ["timeouts", "HTTP clients"]
+
+[[quest]]
+id = "e-two-services-talk"
+title = "Orders Meets Catalog"
+track = "apis"
+kind = "quest"
+brief = "Write a second service, orders, that accepts an order and validates every item id by calling catalog over HTTP. Run both in your Compose file and return 422 for unknown items and 503 when catalog is down."
+skills = ["service to service calls", "error mapping"]
+
+[[quest]]
+id = "e-grpc-hello"
+title = "First gRPC Call"
+track = "apis"
+kind = "drill"
+brief = "Define a proto with a `GetItem` RPC, generate server and client code, and serve it next to the catalog's HTTP API. Call it with `grpcurl` using server reflection."
+skills = ["gRPC", "protobuf"]
+
+[[quest]]
+id = "e-monolith-first"
+title = "The Modular Monolith"
+track = "design"
+kind = "quest"
+brief = "Write the whole Bazaar as one process with catalog, cart and orders modules, each with its own package and tests. This is the baseline every later split is measured against."
+skills = ["modular monolith", "modules"]
+
+[[quest]]
+id = "e-what-is-a-service"
+title = "What a Microservice Is"
+track = "design"
+kind = "drill"
+brief = "Read Lewis and Fowler's Microservices article and write one page defining a microservice, with five costs and five benefits of the style. Note which ones apply to the Bazaar today."
+skills = ["microservice definition", "trade offs"]
+
+[[quest]]
+id = "e-module-boundaries"
+title = "Guard the Boundaries"
+track = "design"
+kind = "drill"
+brief = "Add an architecture test or import linter to the monolith that fails when orders reaches into catalog's internals instead of its public interface. Break the rule once to see it fail."
+skills = ["module boundaries", "architecture tests"]
+
+[[quest]]
+id = "e-coupling-spotting"
+title = "Spot the Coupling"
+track = "design"
+kind = "drill"
+brief = "List every place the monolith's modules share data or call each other, and classify each as data, stamp, control or content coupling. Mark the three that would hurt most after a split."
+skills = ["coupling"]
+
+[[quest]]
+id = "e-c4-context"
+title = "Draw the Bazaar"
+track = "design"
+kind = "drill"
+brief = "Draw a C4 context diagram and a container diagram of the Bazaar as code (Structurizr DSL, Mermaid or PlantUML) and keep it in the repo. Update it whenever a later quest adds a box."
+skills = ["C4 model", "diagrams as code"]
+
+[[quest]]
+id = "e-twelve-factor-audit"
+title = "Twelve Factor Audit"
+track = "design"
+kind = "drill"
+brief = "Audit the catalog service against each of the twelve factors in a table of pass, fail and evidence. Fix the two cheapest failures."
+skills = ["twelve factor app"]
+
+[[quest]]
+id = "e-adr-first"
+title = "First Decision Record"
+track = "design"
+kind = "drill"
+brief = "Write the Bazaar's first Architecture Decision Record in a `docs/adr` folder: why it starts as a monolith, the options considered and the consequences. Use the same template for every later decision."
+skills = ["ADR", "decision records"]
+
+[[quest]]
+id = "e-kind-cluster"
+title = "A Cluster in a Minute"
+track = "k8s"
+kind = "drill"
+brief = "Create a local Kubernetes cluster with kind, k3d or minikube, run `kubectl get nodes` and `kubectl cluster-info`, then delete and recreate it. Script both so it takes under a minute."
+skills = ["local clusters", "kubectl"]
+
+[[quest]]
+id = "e-kubectl-basics"
+title = "Kubectl Essentials"
+track = "k8s"
+kind = "drill"
+brief = "Run a pod imperatively, then get, describe, view logs, exec into and delete it. Explain each event listed at the bottom of `kubectl describe pod`."
+skills = ["kubectl", "pod events"]
+
+[[quest]]
+id = "e-kubectl-explain"
+title = "Read the Schema"
+track = "k8s"
+kind = "drill"
+brief = "Answer five questions about Pod and Deployment fields (default restart policy, where probes live, and so on) using only `kubectl explain`. Record the command for each answer."
+skills = ["kubectl explain", "API schema"]
+
+[[quest]]
+id = "e-load-image-kind"
+title = "Get Your Image In"
+track = "k8s"
+kind = "drill"
+brief = "Load your locally built catalog image into the cluster (`kind load` or a local registry) and run it. Explain what `imagePullPolicy` does with a fixed tag and with `latest`."
+skills = ["image loading", "imagePullPolicy"]
+
+[[quest]]
+id = "e-pod-yaml"
+title = "A Pod From YAML"
+track = "k8s"
+kind = "drill"
+brief = "Write a Pod manifest for the catalog with a container port, an environment variable and resource requests. Apply it, port forward and curl it."
+skills = ["Pod spec", "port-forward"]
+
+[[quest]]
+id = "e-deployment-first"
+title = "First Deployment"
+track = "k8s"
+kind = "drill"
+brief = "Run the catalog as a Deployment with three replicas, delete a pod and watch a new one replace it, then scale to five. Find the ReplicaSet the Deployment created and explain its role."
+skills = ["Deployment", "ReplicaSet"]
+
+[[quest]]
+id = "e-service-clusterip"
+title = "A Stable Name"
+track = "k8s"
+kind = "drill"
+brief = "Put a ClusterIP Service in front of the catalog and curl it by DNS name from a temporary debug pod. List the Service's endpoints and watch them change when you scale."
+skills = ["Service", "cluster DNS"]
+
+[[quest]]
+id = "e-labels-selectors"
+title = "Labels Hold It Together"
+track = "k8s"
+kind = "drill"
+brief = "Label pods by app, tier and env and select them with `-l` queries. Break the Service selector with a typo, watch its endpoints go empty, and fix it."
+skills = ["labels", "selectors"]
+
+[[quest]]
+id = "e-namespaces"
+title = "Dev and Prod Namespaces"
+track = "k8s"
+kind = "drill"
+brief = "Create dev and prod namespaces and deploy the catalog into both. Call the prod catalog from a dev pod with its fully qualified service name and explain the name's parts."
+skills = ["namespaces", "service DNS names"]
+
+[[quest]]
+id = "e-rollout-first"
+title = "Roll Out, Roll Back"
+track = "k8s"
+kind = "drill"
+brief = "Change the catalog's image tag, watch `kubectl rollout status`, then deploy a broken tag and roll back with `rollout undo`. Read the rollout history afterwards."
+skills = ["rolling updates", "rollback"]
+
+[[quest]]
+id = "e-iac-why"
+title = "Three Ways to Make a Bucket"
+track = "iac"
+kind = "drill"
+brief = "Create the same tagged bucket through the console, a CLI script and a Terraform file, then change one tag each way. Write which of the three you could repeat exactly in a fresh account, and why."
+skills = ["infrastructure as code", "repeatability"]
+
+[[quest]]
+id = "e-terraform-install"
+title = "Init, Plan, Apply, Destroy"
+track = "iac"
+kind = "drill"
+brief = "Install Terraform or OpenTofu and manage a `local_file` and a `random_pet` resource through the full lifecycle. Explain every symbol (`+`, `-`, `~`, `-/+`) in the plans you see."
+skills = ["Terraform workflow", "plans"]
+
+[[quest]]
+id = "e-tf-first-cloud"
+title = "Terraform Meets the Cloud"
+track = "iac"
+kind = "drill"
+brief = "Manage a tagged bucket in your cloud (or LocalStack) with Terraform, change a tag, and destroy it. Pin the provider version in a `required_providers` block."
+skills = ["providers", "version pinning"]
+
+[[quest]]
+id = "e-tf-variables-outputs"
+title = "Variables and Outputs"
+track = "iac"
+kind = "drill"
+brief = "Add typed variables with defaults and validation rules, a `.tfvars` file per environment and outputs for the bucket name and URL. Make an invalid value fail at plan time."
+skills = ["variables", "outputs"]
+
+[[quest]]
+id = "e-tf-state-peek"
+title = "Look Inside the State"
+track = "iac"
+kind = "drill"
+brief = "Open `terraform.tfstate`, find your bucket in it and list what else it records. Add it to `.gitignore` and write down three reasons state must never be committed."
+skills = ["state", "secrets in state"]
+
+[[quest]]
+id = "e-tf-data-sources"
+title = "Look It Up"
+track = "iac"
+kind = "drill"
+brief = "Use a data source to find the latest official Ubuntu image for your region instead of hard coding its id. Show the plan changing when a newer image is published."
+skills = ["data sources"]
+
+[[quest]]
+id = "e-tf-vm"
+title = "A VM From Code"
+track = "iac"
+kind = "quest"
+brief = "Recreate your user data web server with Terraform: VM, firewall rule, key pair and output of its public address. Destroy and recreate it twice to prove the code alone is enough."
+skills = ["Terraform", "reproducible infrastructure"]
+
+[[quest]]
+id = "e-tf-fmt-validate"
+title = "Keep HCL Clean"
+track = "iac"
+kind = "drill"
+brief = "Add `terraform fmt -check`, `terraform validate` and tflint to a pre-commit hook. Commit badly formatted code once to see it rejected."
+skills = ["tflint", "pre-commit"]
+
+[[quest]]
+id = "e-git-repo-flow"
+title = "The Bazaar Repository"
+track = "delivery"
+kind = "drill"
+brief = "Put the Bazaar in a Git repository with a protected main branch that only accepts pull requests. Merge one change through a pull request with a review checklist template."
+skills = ["branch protection", "pull requests"]
+
+[[quest]]
+id = "e-ci-first"
+title = "First Pipeline"
+track = "delivery"
+kind = "drill"
+brief = "Write a GitHub Actions or GitLab CI workflow that runs the catalog's tests on every push and pull request. Push a failing test to see the check block the merge."
+skills = ["CI", "required checks"]
+
+[[quest]]
+id = "e-ci-lint"
+title = "Lint in the Pipeline"
+track = "delivery"
+kind = "drill"
+brief = "Add your language's linter and hadolint for the Dockerfile to the pipeline as separate jobs. The pipeline fails on any warning."
+skills = ["linters", "hadolint"]
+
+[[quest]]
+id = "e-ci-build-image"
+title = "Build and Push in CI"
+track = "delivery"
+kind = "drill"
+brief = "Make CI build the catalog image and push it to a registry tagged with the commit hash, only on main. Pull that exact tag locally and run it."
+skills = ["image builds", "registry push"]
+
+[[quest]]
+id = "e-ci-secrets"
+title = "Secrets in CI"
+track = "delivery"
+kind = "drill"
+brief = "Store the registry credential as a CI secret, use it in the push step and prove it is masked in logs. Show that pull requests from forks cannot read it."
+skills = ["CI secrets"]
+
+[[quest]]
+id = "e-ci-cache"
+title = "Faster Pipelines"
+track = "delivery"
+kind = "drill"
+brief = "Cache dependencies and Docker layers between pipeline runs. Record the pipeline duration over five runs before and after."
+skills = ["CI caching"]
+
+[[quest]]
+id = "e-semver"
+title = "Version Numbers Mean Things"
+track = "delivery"
+kind = "drill"
+brief = "Decide the semantic version bump for ten changes to the catalog API (a new field, a renamed field, a bug fix, and so on). Tag a release and generate a changelog from conventional commits."
+skills = ["semantic versioning", "changelogs"]
+
+[[quest]]
+id = "e-deploy-script"
+title = "Push Button Deploy"
+track = "delivery"
+kind = "drill"
+brief = "Add a manually triggered CI job that deploys a given image tag to your Terraform VM by pulling and restarting the container. Deploy, then redeploy the previous tag as a rollback."
+skills = ["deployment", "rollback"]
+
+[[quest]]
+id = "e-structured-logs"
+title = "Logs Are Data"
+track = "observe"
+kind = "drill"
+brief = "Switch the catalog to one JSON object per log line with time, level, message and request path. Answer three questions about a log file using only jq."
+skills = ["structured logging", "jq"]
+
+[[quest]]
+id = "e-logs-to-stdout"
+title = "Logs Go to Stdout"
+track = "observe"
+kind = "drill"
+brief = "Follow the catalog's logs with `docker logs -f` and `kubectl logs -f`, find where the engine stores them on disk, and configure log rotation. Write why a container should never write its own log files."
+skills = ["log streams", "log rotation"]
+
+[[quest]]
+id = "e-request-id"
+title = "Follow One Request"
+track = "observe"
+kind = "drill"
+brief = "Generate a request id at orders, pass it to catalog in a header and log it in both services. Find every log line of one order across both services with one command."
+skills = ["correlation ids"]
+
+[[quest]]
+id = "e-metrics-endpoint"
+title = "Count Everything"
+track = "observe"
+kind = "drill"
+brief = "Expose `/metrics` from the catalog in Prometheus format with a request counter labeled by route and status, and a latency histogram. Read the raw text and explain each line type."
+skills = ["Prometheus format", "counters and histograms"]
+
+[[quest]]
+id = "e-prometheus-local"
+title = "First Prometheus"
+track = "observe"
+kind = "drill"
+brief = "Add Prometheus to the Compose stack scraping catalog and orders. Write PromQL for requests per second per route and the ratio of 5xx responses."
+skills = ["Prometheus", "PromQL"]
+
+[[quest]]
+id = "e-grafana-first"
+title = "First Dashboard"
+track = "observe"
+kind = "drill"
+brief = "Add Grafana with Prometheus provisioned as a data source from files, and build a dashboard with request rate, error ratio and p95 latency. Export it as JSON into the repo."
+skills = ["Grafana", "dashboards as code"]
+
+[[quest]]
+id = "e-cloud-monitoring-tour"
+title = "The Provider's Eyes"
+track = "observe"
+kind = "drill"
+brief = "Find your VM's CPU, network and disk graphs in the provider's monitoring service, and create an alarm that emails you when CPU stays above 80 percent for five minutes. Trigger it with a stress tool."
+skills = ["cloud monitoring", "alarms"]
+
+[[quest]]
+id = "e-health-endpoints"
+title = "Alive or Ready"
+track = "sre"
+kind = "drill"
+brief = "Give the catalog a `/livez` that only checks the process and a `/readyz` that also checks the database. Stop the database and show readiness failing while liveness stays green, and explain why that matters."
+skills = ["liveness", "readiness"]
+
+[[quest]]
+id = "e-graceful-shutdown"
+title = "Leave Gracefully"
+track = "sre"
+kind = "drill"
+brief = "On SIGTERM the catalog stops accepting connections, finishes in flight requests and exits within ten seconds. Prove it with a slow request that completes while the container is being stopped."
+skills = ["graceful shutdown", "SIGTERM"]
+
+[[quest]]
+id = "e-nines-drill"
+title = "Counting Nines"
+track = "sre"
+kind = "drill"
+brief = "Compute the allowed downtime per month and per year for 99, 99.9, 99.95 and 99.99 percent availability. Then compute the availability of a request that needs three services in series at 99.9 percent each."
+skills = ["availability math"]
+
+[[quest]]
+id = "e-uptime-check"
+title = "Someone Is Watching"
+track = "sre"
+kind = "drill"
+brief = "Add an external uptime check against your load balancer from the provider or a self hosted Uptime Kuma. Take the service down and record how long until you get the alert."
+skills = ["uptime checks", "alerting"]
+
+[[quest]]
+id = "e-least-privilege-first"
+title = "One Bucket, One Prefix"
+track = "security"
+kind = "drill"
+brief = "Write a policy that allows only reading and writing objects under one prefix of one bucket. Test five allowed and five denied calls from the CLI and read the denial messages."
+skills = ["least privilege", "policy documents"]
+
+[[quest]]
+id = "e-rotate-access-key"
+title = "Rotate a Key"
+track = "security"
+kind = "drill"
+brief = "Create an access key for a test identity, rotate it to a new one without downtime for a script that uses it, and delete the old key. Find each key's last used time."
+skills = ["key rotation"]
+
+[[quest]]
+id = "e-no-keys-in-git"
+title = "Secrets Stay Out of Git"
+track = "security"
+kind = "drill"
+brief = "Install gitleaks as a pre-commit hook and in CI. Try to commit a fake access key and see it blocked in both places."
+skills = ["secret scanning"]
+
+[[quest]]
+id = "e-env-secrets-compose"
+title = "Secrets Out of Images"
+track = "security"
+kind = "drill"
+brief = "Move the database password out of the Compose file into an ignored `.env` file or Compose secrets. Show with `docker history` and `docker inspect` that it is in neither the image nor the committed files."
+skills = ["secret handling", "image history"]
+
+[[quest]]
+id = "e-image-scan-first"
+title = "Scan the Image"
+track = "security"
+kind = "drill"
+brief = "Scan the catalog image with Trivy or Grype and list critical findings with the package that brings them in. Remove at least half by changing the base image."
+skills = ["vulnerability scanning", "base images"]
+
+[[quest]]
+id = "e-queue-concept"
+title = "First Queue"
+track = "messaging"
+kind = "drill"
+brief = "Run RabbitMQ in a container, publish a message from a script and consume it from another. Watch it sit in the queue in the management UI until it is acknowledged."
+skills = ["message queues", "acknowledgements"]
+
+[[quest]]
+id = "e-cloud-queue"
+title = "A Managed Queue"
+track = "messaging"
+kind = "drill"
+brief = "Create a managed queue (SQS, Pub/Sub or Service Bus, or LocalStack SQS) and send, receive and delete messages with the CLI. Show a received but undeleted message reappearing after its visibility timeout."
+skills = ["managed queues", "visibility timeout"]
+
+[[quest]]
+id = "e-producer-consumer"
+title = "Order Placed"
+track = "messaging"
+kind = "quest"
+brief = "Make orders publish an `order.placed` message, and write a notify service that consumes it and logs the confirmation email it would send. Orders must keep working when notify is down."
+skills = ["asynchronous messaging", "temporal decoupling"]
+
+[[quest]]
+id = "e-ack-redelivery"
+title = "At Least Once"
+track = "messaging"
+kind = "drill"
+brief = "Kill the notify consumer after it logs the email but before it acknowledges. Show the message delivered again and the email logged twice, and write down why."
+skills = ["at least once delivery", "redelivery"]
+
+[[quest]]
+id = "e-pubsub-fanout"
+title = "Share or Copy"
+track = "messaging"
+kind = "drill"
+brief = "Run two notify consumers on one work queue and show they share messages, then bind two queues to a fanout or topic and show each gets every message. Draw both topologies."
+skills = ["work queues", "publish subscribe"]
+
+[[quest]]
+id = "e-cloudevents"
+title = "An Envelope for Events"
+track = "messaging"
+kind = "drill"
+brief = "Wrap `order.placed` in a CloudEvents envelope with id, source, type, time and a JSON schema for the data. Reject invalid messages at the consumer and log why."
+skills = ["CloudEvents", "message schemas"]
+
+[[quest]]
+id = "e-first-function"
+title = "First Function"
+track = "serverless"
+kind = "drill"
+brief = "Deploy a hello HTTP function on your provider (Lambda with a function URL, Cloud Run functions or Azure Functions) and invoke it. Find its logs and the duration it was billed for."
+skills = ["FaaS", "function logs"]
+
+[[quest]]
+id = "e-function-local"
+title = "Functions Run Locally Too"
+track = "serverless"
+kind = "drill"
+brief = "Run the same function locally with your provider's emulator or framework and unit test the handler without any cloud. The test feeds it a recorded event payload."
+skills = ["local emulation", "handler tests"]
+
+[[quest]]
+id = "e-function-bucket-trigger"
+title = "Triggered by Upload"
+track = "serverless"
+kind = "drill"
+brief = "Trigger a function when a file lands in a bucket under `incoming/` and write its line count to `counts/`. Make sure the output prefix cannot trigger the function again."
+skills = ["event triggers", "recursive invocations"]
+
+[[quest]]
+id = "e-cold-start-measure"
+title = "Cold and Warm"
+track = "serverless"
+kind = "drill"
+brief = "Invoke your function after twenty idle minutes and then ten times in a row, and record each latency. Repeat with a larger memory size and tabulate the effect."
+skills = ["cold starts", "memory sizing"]
+
+[[quest]]
+id = "e-function-cost-drill"
+title = "Functions or a Server"
+track = "serverless"
+kind = "drill"
+brief = "Compute the monthly cost of three million invocations at 200 ms and 256 MB against a small VM running all month. Find the request rate where the two cost the same."
+skills = ["serverless pricing", "break even"]
+
+[[quest]]
+id = "e-boss-bazaar-goes-live"
+title = "BOSS: The Bazaar Goes Live"
+track = "foundations"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from E-Rank."
+brief = "Ship catalog, orders and notify as containers built and pushed by CI, run them on a Terraform made VM behind a load balancer with a DNS name, and on your local cluster as Deployments with Services. They must log JSON with request ids, expose metrics and health checks, and send order events through a queue. A teardown leaves the bill at zero and a fresh `apply` brings it all back."
 skills = ["everything from E-Rank"]
