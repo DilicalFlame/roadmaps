@@ -1,0 +1,1475 @@
+# D-Rank: The Twelve Factors
+# Level of this rank: Fundamentals used correctly. Mostly drills, some quests.
+# List quests in the recommended order. Keep the boss block last.
+
+[[quest]]
+id = "d-sso-short-lived"
+title = "Short Lived Credentials"
+track = "foundations"
+kind = "drill"
+brief = "Set up your provider's single sign on (IAM Identity Center, Workforce Identity or Entra ID) and log the CLI in through it. Delete every long lived access key on your laptop and show the CLI still works until the session expires."
+skills = ["SSO", "temporary credentials"]
+
+[[quest]]
+id = "d-multi-account"
+title = "Dev and Prod Accounts"
+track = "foundations"
+kind = "quest"
+brief = "Create an organization with separate dev and prod accounts or projects, and a role you assume to move between them. A mistake in dev must be unable to touch anything in prod, and you prove it with a denied call."
+skills = ["account structure", "role assumption"]
+
+[[quest]]
+id = "d-cli-queries"
+title = "Query the CLI"
+track = "foundations"
+kind = "drill"
+brief = "Produce a table of every VM with its name tag, type, zone and state using only the CLI's query and output options (JMESPath, `--format` or `--query`). Handle pagination so it works with more than one page of results."
+skills = ["CLI filtering", "pagination"]
+
+[[quest]]
+id = "d-sdk-inventory"
+title = "Inventory With the SDK"
+track = "foundations"
+kind = "quest"
+brief = "Write an SDK program in your language that inventories buckets, VMs, databases and load balancers in every region into a CSV with their tags. It runs in parallel per region and finishes in under a minute."
+skills = ["cloud SDK", "concurrency"]
+
+[[quest]]
+id = "d-api-throttling"
+title = "Throttled"
+track = "foundations"
+kind = "drill"
+brief = "Call a control plane API in a tight loop until it throttles you and record the error. Add exponential backoff with full jitter and show the same workload completing without errors."
+skills = ["API rate limits", "backoff with jitter"]
+
+[[quest]]
+id = "d-service-quotas"
+title = "Know Your Quotas"
+track = "foundations"
+kind = "drill"
+brief = "List the quotas for vCPUs, public addresses, load balancers and VPCs in your home region. For a planned deployment of 50 VMs behind three load balancers, name the quota you would hit first and how to raise it."
+skills = ["service quotas", "capacity limits"]
+
+[[quest]]
+id = "d-cost-breakdown"
+title = "Where the Money Went"
+track = "foundations"
+kind = "drill"
+brief = "Break last month's spend down by service, region and tag in the cost explorer, and enable the detailed billing export to a bucket or dataset. Find the three largest lines and one you can remove."
+skills = ["cost explorer", "billing export"]
+
+[[quest]]
+id = "d-zones-blast-radius"
+title = "Zones and Blast Radius"
+track = "foundations"
+kind = "drill"
+brief = "Run the catalog on VMs in three zones behind one load balancer and stop every VM in one zone. Write what failed, what kept serving, and which failures a single region cannot survive."
+skills = ["availability zones", "fault domains"]
+
+[[quest]]
+id = "d-sla-credits"
+title = "Read the SLA"
+track = "foundations"
+kind = "drill"
+brief = "Read the SLAs for your provider's VMs, object storage and managed database. For a two hour outage of each, compute the service credit you would get against the revenue a shop like the Bazaar would lose."
+skills = ["SLAs", "service credits"]
+
+[[quest]]
+id = "d-well-architected-review"
+title = "Six Pillar Review"
+track = "foundations"
+kind = "quest"
+brief = "Review your E-Rank boss against the six pillars of a well architected framework (operations, security, reliability, performance, cost, sustainability). List the ten highest risks with an owner quest from this rank for each."
+skills = ["architecture review", "risk register"]
+
+[[quest]]
+id = "d-packer-image"
+title = "Golden Image"
+track = "compute"
+kind = "quest"
+brief = "Build a VM image with Packer that contains the catalog service, its systemd unit and a hardened SSH config. Launch a VM from it and have the catalog serving with no user data at all."
+skills = ["Packer", "immutable images"]
+
+[[quest]]
+id = "d-systemd-service"
+title = "A Proper Unit"
+track = "compute"
+kind = "drill"
+brief = "Run the catalog on a VM as a systemd unit with an environment file, a restart policy and a dedicated user. Kill the process and show systemd restarting it, and read its logs with `journalctl`."
+skills = ["systemd", "journald"]
+
+[[quest]]
+id = "d-instance-group"
+title = "Instance Group"
+track = "compute"
+kind = "quest"
+brief = "Create an autoscaling group or managed instance group from your Packer image with a launch template, minimum two and maximum four instances, attached to a load balancer. Terminate an instance and time its replacement."
+skills = ["autoscaling groups", "launch templates"]
+
+[[quest]]
+id = "d-autoscale-cpu"
+title = "Scale on Load"
+track = "compute"
+kind = "drill"
+brief = "Add a target tracking policy at 50 percent CPU and drive load at the group. Record how long scale out and scale in take and explain the cooldown and warmup settings you see."
+skills = ["target tracking", "cooldowns"]
+
+[[quest]]
+id = "d-instance-refresh"
+title = "Roll the Fleet"
+track = "compute"
+kind = "drill"
+brief = "Build a new image version and roll it through the group with an instance refresh or rolling update that keeps at least half healthy. Keep a load test running and report the errors it saw."
+skills = ["rolling replacement", "immutable deploys"]
+
+[[quest]]
+id = "d-spot-worker"
+title = "Spot Workers"
+track = "compute"
+kind = "quest"
+brief = "Run a batch worker on spot or preemptible VMs that watches for the interruption notice and drains its current job back to the queue. Simulate an interruption and show no job is lost."
+skills = ["spot instances", "interruption handling"]
+
+[[quest]]
+id = "d-vm-sizing-load"
+title = "Right Size by Measurement"
+track = "compute"
+kind = "drill"
+brief = "Load test the catalog on three instance sizes and record throughput at a p99 under 200 ms. Pick the cheapest size per request served."
+skills = ["load testing", "rightsizing"]
+
+[[quest]]
+id = "d-kvm-virsh"
+title = "A Hypervisor at Home"
+track = "compute"
+kind = "drill"
+brief = "Create a VM with libvirt and `virsh` on a Linux host, then read its domain XML and find its vCPU threads in `ps` on the host. Pin one vCPU to a host core and verify."
+skills = ["KVM", "libvirt"]
+
+[[quest]]
+id = "d-virt-flags"
+title = "Am I Virtual"
+track = "compute"
+kind = "drill"
+brief = "Show the hardware virtualization flags on a host CPU and the hypervisor flag inside a cloud VM, and name the hypervisor with `systemd-detect-virt` and DMI data. Write two sentences each on type 1, type 2 and paravirtualized devices."
+skills = ["hardware virtualization", "paravirtualization"]
+
+[[quest]]
+id = "d-placement-spread"
+title = "Spread Them Out"
+track = "compute"
+kind = "drill"
+brief = "Launch four instances with a spread placement policy or group and verify they landed on distinct hardware. Compare with a cluster placement and measure the latency between instances in each."
+skills = ["placement groups"]
+
+[[quest]]
+id = "d-custom-vpc"
+title = "Build a VPC"
+track = "network"
+kind = "quest"
+brief = "Build a VPC with public and private subnets in two zones, an internet gateway, a NAT gateway and route tables, all in Terraform. Draw it and label every route."
+skills = ["VPC design", "route tables"]
+
+[[quest]]
+id = "d-nat-egress"
+title = "Out but Not In"
+track = "network"
+kind = "drill"
+brief = "From a VM in a private subnet, reach the internet through NAT and prove nothing on the internet can reach it. Find the NAT gateway's hourly and per GB price and estimate the cost of pulling a 1 GB image to ten nodes daily."
+skills = ["NAT gateways", "egress cost"]
+
+[[quest]]
+id = "d-private-access"
+title = "No Public Address"
+track = "network"
+kind = "drill"
+brief = "Administer a private VM through the session manager or an identity aware proxy with no public address and no inbound rule. Show the access in the audit log."
+skills = ["private administration"]
+
+[[quest]]
+id = "d-nacl-vs-sg"
+title = "Stateful and Stateless"
+track = "network"
+kind = "drill"
+brief = "Add a network ACL that allows inbound port 80 but blocks ephemeral return ports, and watch requests fail although the security group allows them. Fix it and explain stateful against stateless filtering."
+skills = ["network ACLs", "ephemeral ports"]
+
+[[quest]]
+id = "d-l7-path-routing"
+title = "Route by Path"
+track = "network"
+kind = "drill"
+brief = "Configure an application load balancer that sends `/catalog/*` and `/orders/*` to two target groups and returns a fixed 404 for everything else. Test every rule with curl."
+skills = ["L7 load balancing", "listener rules"]
+
+[[quest]]
+id = "d-tls-certificate"
+title = "HTTPS for the Bazaar"
+track = "network"
+kind = "drill"
+brief = "Attach a managed certificate for your domain to the load balancer and redirect HTTP to HTTPS. Check the configuration with testssl.sh and fix every warning you are able to fix."
+skills = ["TLS termination", "managed certificates"]
+
+[[quest]]
+id = "d-l4-vs-l7"
+title = "Layer 4 Against Layer 7"
+track = "network"
+kind = "drill"
+brief = "Put the catalog behind a network load balancer and an application load balancer and log the client address the service sees in each. Preserve the real client address in both cases with headers or the PROXY protocol."
+skills = ["L4 load balancing", "client IP preservation"]
+
+[[quest]]
+id = "d-private-dns"
+title = "Private Names"
+track = "network"
+kind = "drill"
+brief = "Create a private DNS zone attached to your VPC with records for the database and internal services. Show the names resolving inside the VPC and not from your laptop."
+skills = ["private DNS zones"]
+
+[[quest]]
+id = "d-private-endpoints"
+title = "Storage Without the Internet"
+track = "network"
+kind = "drill"
+brief = "Reach object storage from a private subnet through a gateway or private endpoint, with the NAT gateway removed. Show the route or DNS answer that makes it work and a bucket policy that only allows that endpoint."
+skills = ["VPC endpoints", "private link"]
+
+[[quest]]
+id = "d-flow-logs"
+title = "Read the Flow Logs"
+track = "network"
+kind = "drill"
+brief = "Enable flow logs for the VPC and send them to a log store. Query the rejected connections of the last hour and identify the top source addresses and ports."
+skills = ["flow logs", "network forensics"]
+
+[[quest]]
+id = "d-docker-bridge-internals"
+title = "Under docker0"
+track = "network"
+kind = "drill"
+brief = "For a container with a published port, find its veth pair, the `docker0` bridge, the NAT and filter rules Docker added in iptables or nftables, and the route back. Trace one packet through all of them."
+skills = ["veth pairs", "iptables NAT"]
+
+[[quest]]
+id = "d-multipart-upload"
+title = "Big Files, Many Parts"
+track = "storage"
+kind = "drill"
+brief = "Upload a 5 GB file with the SDK's multipart upload in parallel parts, kill it halfway and resume without resending finished parts. Add a lifecycle rule that aborts incomplete uploads after a day."
+skills = ["multipart uploads", "resumable transfers"]
+
+[[quest]]
+id = "d-bucket-policy"
+title = "Bucket Policy Guards"
+track = "storage"
+kind = "drill"
+brief = "Write a bucket policy that denies unencrypted uploads, non TLS requests and any principal outside your account. Prove each denial with a failing request."
+skills = ["bucket policies", "deny statements"]
+
+[[quest]]
+id = "d-kms-encryption"
+title = "Your Own Keys"
+track = "storage"
+kind = "drill"
+brief = "Encrypt a bucket and a database with a customer managed key. Disable the key and show reads failing, then re enable it and read again."
+skills = ["KMS", "encryption at rest"]
+
+[[quest]]
+id = "d-db-pitr"
+title = "Undo a Bad Delete"
+track = "storage"
+kind = "quest"
+brief = "Delete half the catalog's items by mistake on purpose, then use the managed database's point in time recovery to restore to one minute before. Write the runbook and record how long recovery took."
+skills = ["point in time recovery", "runbooks"]
+
+[[quest]]
+id = "d-read-replica"
+title = "Read Replica"
+track = "storage"
+kind = "drill"
+brief = "Add a read replica and send the catalog's list queries to it. Measure replication lag under write load and show a read your own write bug that lag causes."
+skills = ["read replicas", "replication lag"]
+
+[[quest]]
+id = "d-connection-pooling"
+title = "Too Many Connections"
+track = "storage"
+kind = "drill"
+brief = "Hit the catalog with 300 concurrent requests until the database refuses connections, then fix it with an application pool and PgBouncer or a managed proxy. Graph connections before and after."
+skills = ["connection pooling", "PgBouncer"]
+
+[[quest]]
+id = "d-cache-aside"
+title = "Cache Aside"
+track = "storage"
+kind = "drill"
+brief = "Add a Redis or Valkey cache in front of the catalog's item reads with a TTL, and export hit and miss counters. Show the latency difference at p50 and p99."
+skills = ["cache aside", "Redis"]
+
+[[quest]]
+id = "d-db-migrations"
+title = "Migrations in the Repo"
+track = "storage"
+kind = "drill"
+brief = "Manage the catalog schema with a migration tool (Flyway, Liquibase, golang-migrate, Alembic or similar) and run migrations automatically before the service starts. Add a migration that adds a column and roll it forward on a copy of production data."
+skills = ["schema migrations"]
+
+[[quest]]
+id = "d-bucket-events"
+title = "Bucket Events to a Queue"
+track = "storage"
+kind = "drill"
+brief = "Send object created events from a bucket to a queue and consume them with a small worker that records each new product image. Upload a hundred files and check none are missed."
+skills = ["event notifications"]
+
+[[quest]]
+id = "d-kv-table"
+title = "A Managed Key Value Table"
+track = "storage"
+kind = "quest"
+brief = "Store Bazaar shopping carts in DynamoDB, Firestore or Cosmos DB with a partition key design you justify, and expire abandoned carts with TTL. Show the access pattern every query uses."
+skills = ["NoSQL key design", "TTL"]
+
+[[quest]]
+id = "d-multi-stage"
+title = "Multi Stage Builds"
+track = "containers"
+kind = "drill"
+brief = "Rewrite the catalog Dockerfile with a build stage and a distroless or scratch runtime stage. Report the image size and vulnerability count before and after."
+skills = ["multi stage builds", "distroless"]
+
+[[quest]]
+id = "d-non-root"
+title = "Not Root"
+track = "containers"
+kind = "drill"
+brief = "Run the catalog as a non root user with a read only root filesystem, all capabilities dropped and a tmpfs for scratch space. Show a write outside the tmpfs failing."
+skills = ["non root containers", "capabilities"]
+
+[[quest]]
+id = "d-healthcheck"
+title = "Healthy Before Ready"
+track = "containers"
+kind = "drill"
+brief = "Add a HEALTHCHECK to the catalog image and make Compose start orders only after catalog and the database report healthy. Break the health check and watch the status change."
+skills = ["HEALTHCHECK", "startup ordering"]
+
+[[quest]]
+id = "d-compose-overrides"
+title = "Dev and Prod Compose"
+track = "containers"
+kind = "drill"
+brief = "Split Compose into a base file and a dev override with hot reload and bind mounts, plus profiles for optional tools like the admin UI. One command starts each variant."
+skills = ["Compose overrides", "profiles"]
+
+[[quest]]
+id = "d-buildkit-secrets"
+title = "Build Secrets"
+track = "containers"
+kind = "drill"
+brief = "Fetch a private dependency during the build with a BuildKit secret mount. Prove the token appears in no layer by exporting and grepping the whole image."
+skills = ["BuildKit", "build secrets"]
+
+[[quest]]
+id = "d-multi-arch"
+title = "One Tag, Two Architectures"
+track = "containers"
+kind = "drill"
+brief = "Build the catalog for amd64 and arm64 with buildx and push a single multi architecture tag. Inspect the manifest list and run the image on an Arm VM."
+skills = ["buildx", "manifest lists"]
+
+[[quest]]
+id = "d-oci-labels"
+title = "Label the Image"
+track = "containers"
+kind = "drill"
+brief = "Add OCI annotations for source, revision, version and creation time from CI build arguments. Read them back with `skopeo inspect` without pulling the image."
+skills = ["OCI annotations", "skopeo"]
+
+[[quest]]
+id = "d-namespaces-unshare"
+title = "Namespaces by Hand"
+track = "containers"
+kind = "drill"
+brief = "Use `unshare` to start a shell in new PID, mount, UTS and network namespaces. Change the hostname, mount a fresh `/proc` and show `ps` and the host seeing different worlds."
+skills = ["Linux namespaces", "unshare"]
+
+[[quest]]
+id = "d-cgroups-by-hand"
+title = "Cgroups by Hand"
+track = "containers"
+kind = "drill"
+brief = "Create a cgroup v2 group, set `memory.max` and `cpu.max`, and move a shell into it. Show a memory hog killed and a busy loop capped, reading the group's stat files."
+skills = ["cgroup v2", "resource control"]
+
+[[quest]]
+id = "d-image-tarball"
+title = "An Image Is a Tarball"
+track = "containers"
+kind = "drill"
+brief = "Export an image with `docker save`, unpack it and read its manifest, config and layer archives. Find which layer added a given file and which layer deleted it with a whiteout."
+skills = ["image format", "whiteouts"]
+
+[[quest]]
+id = "d-podman-rootless"
+title = "Rootless Podman"
+track = "containers"
+kind = "drill"
+brief = "Run the Bazaar's Compose stack with rootless Podman and generate Kubernetes YAML from the running pod. Show which user owns the processes on the host."
+skills = ["rootless containers", "Podman"]
+
+[[quest]]
+id = "d-compose-scale"
+title = "Scale Behind a Proxy"
+track = "containers"
+kind = "drill"
+brief = "Scale the catalog to three replicas in Compose behind Traefik or nginx and show requests spreading across them. Kill one replica and show the proxy stops routing to it."
+skills = ["replicas", "reverse proxy"]
+
+[[quest]]
+id = "d-debug-distroless"
+title = "Debug Without a Shell"
+track = "containers"
+kind = "drill"
+brief = "Debug a running distroless catalog container that has no shell by attaching a tool container that shares its PID and network namespaces, or with `nsenter`. Inspect its open sockets and files."
+skills = ["debugging containers", "nsenter"]
+
+[[quest]]
+id = "d-image-diet"
+title = "The Image Diet"
+track = "containers"
+kind = "quest"
+brief = "Make the catalog image as small as your language allows (under 20 MB for compiled languages) without losing health checks or certificates. Document each step and the bytes it saved."
+skills = ["image optimization"]
+
+[[quest]]
+id = "d-configmap-secret"
+title = "Config and Secrets"
+track = "k8s"
+kind = "drill"
+brief = "Feed the catalog its settings from a ConfigMap as environment variables and as a mounted file, and its database password from a Secret. Update the ConfigMap and show the file changing while the environment does not."
+skills = ["ConfigMap", "Secret"]
+
+[[quest]]
+id = "d-probes"
+title = "Three Probes"
+track = "k8s"
+kind = "drill"
+brief = "Give the catalog startup, liveness and readiness probes wired to its health endpoints. Break each one in turn and record what Kubernetes does."
+skills = ["probes"]
+
+[[quest]]
+id = "d-resources-qos"
+title = "Requests, Limits, QoS"
+track = "k8s"
+kind = "drill"
+brief = "Create one pod in each QoS class (Guaranteed, Burstable, BestEffort) and read the class Kubernetes assigned. Fill a node's memory and record which pods are evicted first."
+skills = ["requests and limits", "QoS classes"]
+
+[[quest]]
+id = "d-ingress"
+title = "Ingress"
+track = "k8s"
+kind = "drill"
+brief = "Install an ingress controller and route `bazaar.local/catalog` and `bazaar.local/orders` to their Services with TLS from a self signed certificate. Test with curl and `--resolve`."
+skills = ["Ingress", "ingress controllers"]
+
+[[quest]]
+id = "d-gateway-api"
+title = "Gateway API"
+track = "k8s"
+kind = "drill"
+brief = "Replace the Ingress with Gateway API resources (Gateway and HTTPRoute) on a controller that supports them. Add a header based route that sends testers to a canary Deployment."
+skills = ["Gateway API", "HTTPRoute"]
+
+[[quest]]
+id = "d-statefulset-postgres"
+title = "Postgres in a StatefulSet"
+track = "k8s"
+kind = "quest"
+brief = "Run PostgreSQL as a StatefulSet with a volume claim template and a headless Service. Delete the pod and the node it ran on, and show the data surviving."
+skills = ["StatefulSet", "headless Services"]
+
+[[quest]]
+id = "d-storageclass"
+title = "Volumes on Demand"
+track = "k8s"
+kind = "drill"
+brief = "Create a PersistentVolumeClaim against the default StorageClass and trace it to the PersistentVolume and the real disk it created. Delete the claim under both reclaim policies and see what remains."
+skills = ["PVC", "StorageClass"]
+
+[[quest]]
+id = "d-jobs-cronjobs"
+title = "Jobs and CronJobs"
+track = "k8s"
+kind = "drill"
+brief = "Run database migrations as a Job with a backoff limit, and a nightly sales report as a CronJob that forbids overlapping runs. Make the Job fail on purpose and read its pod history."
+skills = ["Job", "CronJob"]
+
+[[quest]]
+id = "d-daemonset"
+title = "One per Node"
+track = "k8s"
+kind = "drill"
+brief = "Run a log or node exporter agent as a DaemonSet with host paths, and restrict it to labeled nodes with a node selector. Add a node and watch the agent appear on it."
+skills = ["DaemonSet", "node selectors"]
+
+[[quest]]
+id = "d-zero-downtime-rollout"
+title = "Zero Downtime Rollout"
+track = "k8s"
+kind = "quest"
+brief = "Tune `maxSurge`, `maxUnavailable`, readiness and a `preStop` delay so a rollout under constant load produces zero failed requests. Prove it with a load test log before and after the tuning."
+skills = ["rolling updates", "preStop hooks"]
+
+[[quest]]
+id = "d-hpa"
+title = "Horizontal Pod Autoscaler"
+track = "k8s"
+kind = "drill"
+brief = "Install metrics-server and scale the catalog with an HPA on CPU between two and ten replicas. Load test and graph replicas against CPU over time."
+skills = ["HPA", "metrics-server"]
+
+[[quest]]
+id = "d-init-sidecars"
+title = "Init Containers and Sidecars"
+track = "k8s"
+kind = "drill"
+brief = "Add an init container that waits for the database and a native sidecar (an init container with `restartPolicy: Always`) that tails a file to stdout. Show the start and stop order of all three."
+skills = ["init containers", "native sidecars"]
+
+[[quest]]
+id = "d-kustomize"
+title = "Bases and Overlays"
+track = "k8s"
+kind = "drill"
+brief = "Organize the Bazaar's manifests as a Kustomize base with dev and prod overlays that change replicas, image tags and resources. Render both and diff them."
+skills = ["Kustomize", "overlays"]
+
+[[quest]]
+id = "d-helm-install"
+title = "Use a Chart"
+track = "k8s"
+kind = "drill"
+brief = "Install a public chart such as Valkey with your own values file, upgrade it with a changed value, and roll back. Render it with `helm template` and find what your values changed."
+skills = ["Helm", "values"]
+
+[[quest]]
+id = "d-k8s-troubleshoot"
+title = "Six Broken Pods"
+track = "k8s"
+kind = "drill"
+brief = "Break the catalog six ways (bad image, missing ConfigMap, failing probe, impossible resource request, wrong selector, crashing command) and diagnose each from events and status alone. Write one line per symptom you would recognize next time."
+skills = ["troubleshooting", "pod status"]
+
+[[quest]]
+id = "d-kubectl-debug"
+title = "Ephemeral Debugging"
+track = "k8s"
+kind = "drill"
+brief = "Use `kubectl debug` to attach an ephemeral container to the distroless catalog pod and to copy a crashing pod with a changed command. Inspect the network and filesystem of each."
+skills = ["kubectl debug", "ephemeral containers"]
+
+[[quest]]
+id = "d-managed-cluster"
+title = "A Managed Cluster"
+track = "k8s"
+kind = "quest"
+brief = "Create the smallest managed cluster (EKS, GKE or AKS) with Terraform, deploy the Bazaar's manifests to it unchanged, and expose it with the provider's load balancer. Destroy it the same day and check the bill."
+skills = ["managed Kubernetes", "cloud load balancers"]
+
+[[quest]]
+id = "d-remote-state"
+title = "Remote State and Locks"
+track = "iac"
+kind = "drill"
+brief = "Move Terraform state to a versioned, encrypted bucket with state locking. Run two applies at once from two terminals and show the second waiting for the lock."
+skills = ["remote state", "state locking"]
+
+[[quest]]
+id = "d-tf-module-first"
+title = "First Module"
+track = "iac"
+kind = "drill"
+brief = "Extract the web VM, firewall rule and DNS record into a local module with inputs and outputs, and instantiate it twice. Document its interface in a README generated by terraform-docs."
+skills = ["modules", "module interfaces"]
+
+[[quest]]
+id = "d-tf-count-foreach"
+title = "Count Against for_each"
+track = "iac"
+kind = "drill"
+brief = "Create three buckets from a list with `count`, remove the middle one and read the destructive plan. Rewrite with `for_each` over a map and show the same removal touches only one bucket."
+skills = ["count", "for_each"]
+
+[[quest]]
+id = "d-tf-import"
+title = "Adopt a Click Ops Resource"
+track = "iac"
+kind = "drill"
+brief = "Create a resource by hand in the console and bring it under Terraform with an `import` block and generated configuration. Finish when the plan shows no changes."
+skills = ["import blocks", "config generation"]
+
+[[quest]]
+id = "d-tf-environments"
+title = "One Code, Two Environments"
+track = "iac"
+kind = "drill"
+brief = "Deploy the same configuration to dev and prod with separate state, once with workspaces and once with a directory per environment. Write which you keep and why."
+skills = ["environments", "workspaces"]
+
+[[quest]]
+id = "d-tf-lifecycle"
+title = "Lifecycle Rules"
+track = "iac"
+kind = "drill"
+brief = "Demonstrate `prevent_destroy`, `create_before_destroy` and `ignore_changes` on resources where each matters. Show the plan or error each one changes."
+skills = ["lifecycle meta arguments"]
+
+[[quest]]
+id = "d-tf-graph"
+title = "The Dependency Graph"
+track = "iac"
+kind = "drill"
+brief = "Render `terraform graph` for your VPC and VM stack and find each implicit dependency. Add one hidden dependency that needs `depends_on` and explain why references cannot express it."
+skills = ["dependency graph", "depends_on"]
+
+[[quest]]
+id = "d-tf-moved"
+title = "Refactor Without Destroying"
+track = "iac"
+kind = "drill"
+brief = "Move live resources into a module and rename others using `moved` blocks. The plan after the refactor must show zero changes."
+skills = ["moved blocks", "refactoring"]
+
+[[quest]]
+id = "d-tf-vpc-module"
+title = "The Network Module"
+track = "iac"
+kind = "quest"
+brief = "Turn your D-Rank VPC into a reusable module that takes a CIDR and a list of zones and computes subnets with `cidrsubnet`. Use it for dev and prod with non overlapping ranges."
+skills = ["reusable modules", "cidrsubnet"]
+
+[[quest]]
+id = "d-tf-ci-plan"
+title = "Plans in Pull Requests"
+track = "iac"
+kind = "quest"
+brief = "Make CI run `terraform plan` on every pull request and post the plan as a comment, and apply only after merge to main. A failed plan blocks the merge."
+skills = ["Terraform in CI", "plan review"]
+
+[[quest]]
+id = "d-tf-drift"
+title = "Catch the Drift"
+track = "iac"
+kind = "drill"
+brief = "Change a managed resource in the console, detect it with a scheduled `plan -refresh-only`, and decide whether code or reality wins. Record both outcomes."
+skills = ["drift detection"]
+
+[[quest]]
+id = "d-ansible-config"
+title = "Configure, Do Not Provision"
+track = "iac"
+kind = "drill"
+brief = "Write an Ansible playbook that installs packages, creates users and deploys the catalog unit on your VMs from a dynamic cloud inventory. The second run must report zero changes."
+skills = ["Ansible", "idempotence"]
+
+[[quest]]
+id = "d-pipeline-stages"
+title = "Stage by Stage"
+track = "delivery"
+kind = "drill"
+brief = "Structure the catalog pipeline as lint, test, build, scan, push and deploy to dev, passing the built image digest between stages as an artifact. A failure in any stage stops the rest."
+skills = ["pipeline stages", "artifacts"]
+
+[[quest]]
+id = "d-deploy-k8s-ci"
+title = "CI Deploys to Kubernetes"
+track = "delivery"
+kind = "quest"
+brief = "Make the pipeline deploy the built digest to the dev namespace of a cluster and wait for the rollout to finish. A failed rollout fails the pipeline and rolls back."
+skills = ["continuous deployment", "rollout checks"]
+
+[[quest]]
+id = "d-env-promotion"
+title = "Promote, Do Not Rebuild"
+track = "delivery"
+kind = "quest"
+brief = "Promote the exact image digest from dev to staging to prod with a manual approval before prod. Prove the bytes in prod are the ones tested in staging."
+skills = ["promotion", "approval gates"]
+
+[[quest]]
+id = "d-feature-flags"
+title = "Hide It Behind a Flag"
+track = "delivery"
+kind = "drill"
+brief = "Merge an unfinished orders endpoint to main behind a feature flag read from config, and deploy it to prod switched off. Turn it on for dev only."
+skills = ["feature flags", "trunk based development"]
+
+[[quest]]
+id = "d-matrix-builds"
+title = "Matrix Builds"
+track = "delivery"
+kind = "drill"
+brief = "Test the catalog across two language versions and two operating systems with a matrix job. Fail fast is off so you see every broken cell."
+skills = ["build matrix"]
+
+[[quest]]
+id = "d-reusable-workflows"
+title = "Shared Pipelines"
+track = "delivery"
+kind = "drill"
+brief = "Extract the build and push steps into a reusable workflow or CI template used by catalog, orders and notify. A change in one place updates all three pipelines."
+skills = ["reusable workflows", "CI templates"]
+
+[[quest]]
+id = "d-monorepo-paths"
+title = "Build Only What Changed"
+track = "delivery"
+kind = "drill"
+brief = "With all Bazaar services in one repository, build and test only the services whose folders or shared libraries changed. Show a change to a shared library triggering every dependent service."
+skills = ["monorepo CI", "path filters"]
+
+[[quest]]
+id = "d-integration-tests-ci"
+title = "Real Databases in CI"
+track = "delivery"
+kind = "quest"
+brief = "Run integration tests against real PostgreSQL and Kafka in CI with Testcontainers or Compose services. They must clean up after themselves and finish in under five minutes."
+skills = ["integration tests", "Testcontainers"]
+
+[[quest]]
+id = "d-ci-oidc"
+title = "Keyless CI"
+track = "delivery"
+kind = "drill"
+brief = "Let CI authenticate to your cloud through OIDC federation with a role that trusts only your repository's main branch. Delete the stored cloud keys and show a branch build being refused."
+skills = ["OIDC federation", "keyless CI"]
+
+[[quest]]
+id = "d-blue-green-vm"
+title = "Blue and Green"
+track = "delivery"
+kind = "drill"
+brief = "Deploy a new catalog version to a second instance group and switch the load balancer from blue to green in one step. Switch back to prove rollback takes seconds."
+skills = ["blue green deployment"]
+
+[[quest]]
+id = "d-release-automation"
+title = "Automated Releases"
+track = "delivery"
+kind = "drill"
+brief = "Use release-please or semantic-release to cut versions, tags, changelogs and releases from conventional commits. Merging a feature commit produces a minor release with no manual steps."
+skills = ["release automation"]
+
+[[quest]]
+id = "d-event-storming"
+title = "Event Storming the Bazaar"
+track = "design"
+kind = "quest"
+brief = "Run an event storming session (alone with sticky notes or a board tool) over the Bazaar's buy flow: domain events, commands, actors, policies and aggregates. Circle the bounded contexts that emerge and photograph or export the board."
+skills = ["event storming", "bounded contexts"]
+
+[[quest]]
+id = "d-ubiquitous-language"
+title = "One Word, Two Meanings"
+track = "design"
+kind = "drill"
+brief = "Write a glossary per bounded context and find at least three words, like product or order, that mean different things in different contexts. Rename code so each context uses its own meaning."
+skills = ["ubiquitous language"]
+
+[[quest]]
+id = "d-context-map"
+title = "The Context Map"
+track = "design"
+kind = "drill"
+brief = "Draw a context map of the Bazaar labeling each relationship (customer and supplier, conformist, anticorruption layer, shared kernel, published language). Justify each label in one line."
+skills = ["context mapping", "DDD"]
+
+[[quest]]
+id = "d-split-catalog"
+title = "The First Split"
+track = "design"
+kind = "quest"
+brief = "Extract catalog from the modular monolith into its own service with its own database, and make the monolith call it over HTTP. All existing tests still pass, now against two processes."
+skills = ["service extraction", "decomposition"]
+
+[[quest]]
+id = "d-distributed-monolith"
+title = "Distributed Monolith Smells"
+track = "design"
+kind = "drill"
+brief = "List the symptoms of a distributed monolith (lockstep deploys, shared database, chatty calls, shared models library) and check the Bazaar against each. Fix the worst one."
+skills = ["anti patterns", "coupling"]
+
+[[quest]]
+id = "d-sync-vs-async"
+title = "Call or Tell"
+track = "design"
+kind = "drill"
+brief = "For every interaction between Bazaar services, decide request and response or event, with a one line reason about coupling, latency and failure. Mark the ones you would change."
+skills = ["synchronous vs asynchronous", "integration styles"]
+
+[[quest]]
+id = "d-api-first"
+title = "Design the API First"
+track = "design"
+kind = "drill"
+brief = "Write the orders API contract before any code, review it against what the web front end and notify actually need, and record what the review changed. Then implement it to the contract."
+skills = ["API first design", "consumer needs"]
+
+[[quest]]
+id = "d-team-topology"
+title = "Teams and Boundaries"
+track = "design"
+kind = "drill"
+brief = "Assume three teams will own the Bazaar. Assign services so each team can ship alone, and write how Conway's law would bend your boundaries if you assigned them badly."
+skills = ["Conway's law", "team ownership"]
+
+[[quest]]
+id = "d-service-template"
+title = "The Service Template"
+track = "design"
+kind = "quest"
+brief = "Build a template repository that starts a new Bazaar service with health checks, metrics, JSON logs, tracing hooks, a Dockerfile, manifests and CI. Create a new service from it in under ten minutes."
+skills = ["service templates", "paved road"]
+
+[[quest]]
+id = "d-adr-split"
+title = "Record the Split"
+track = "design"
+kind = "drill"
+brief = "Write the ADR for the catalog split with the alternatives you rejected and two fitness functions that check the decision still holds (for example no shared tables). Automate one of them."
+skills = ["ADR", "fitness functions"]
+
+[[quest]]
+id = "d-api-versioning"
+title = "Two Versions at Once"
+track = "apis"
+kind = "drill"
+brief = "Serve v1 and v2 of the catalog item resource side by side, where v2 splits price into amount and currency. Compare URL, header and media type versioning in one paragraph and pick one."
+skills = ["API versioning"]
+
+[[quest]]
+id = "d-pagination"
+title = "Cursor Pagination"
+track = "apis"
+kind = "drill"
+brief = "Page `/items` with offsets, insert items while a client pages, and show duplicates and gaps. Replace it with opaque cursor pagination and show the problem gone."
+skills = ["pagination", "cursors"]
+
+[[quest]]
+id = "d-problem-details"
+title = "One Error Format"
+track = "apis"
+kind = "drill"
+brief = "Return every error from every Bazaar service as RFC 9457 problem details with a type, title, status and detail. Add a shared middleware so no handler builds errors by hand."
+skills = ["problem details", "error contracts"]
+
+[[quest]]
+id = "d-idempotency-keys"
+title = "Idempotency Keys"
+track = "apis"
+kind = "quest"
+brief = "Make `POST /orders` accept an `Idempotency-Key` header and return the original response for a retried request, including concurrent duplicates. Test it with a client that retries on a dropped response."
+skills = ["idempotency", "safe retries"]
+
+[[quest]]
+id = "d-grpc-catalog"
+title = "Catalog Over gRPC"
+track = "apis"
+kind = "quest"
+brief = "Expose the full catalog API over gRPC with a server streaming `ListItems`, and switch orders to call it. Compare payload size and latency with the JSON API."
+skills = ["gRPC services", "streaming RPCs"]
+
+[[quest]]
+id = "d-grpc-deadlines"
+title = "Deadlines Travel"
+track = "apis"
+kind = "drill"
+brief = "Set a deadline at orders and show it propagating to catalog, which stops work when the deadline passes. Map gRPC status codes to HTTP statuses at the edge."
+skills = ["deadlines", "gRPC status codes"]
+
+[[quest]]
+id = "d-reverse-proxy"
+title = "The Front Door"
+track = "apis"
+kind = "drill"
+brief = "Put nginx, Caddy or Traefik in front of the Bazaar with routing, upstream timeouts, compression and access logs. Show what a client sees when an upstream times out."
+skills = ["reverse proxies", "upstream timeouts"]
+
+[[quest]]
+id = "d-rate-limit"
+title = "Too Many Requests"
+track = "apis"
+kind = "drill"
+brief = "Rate limit the public API per client with a token bucket at the proxy, returning 429 with `Retry-After`. Write a client that honors the header."
+skills = ["rate limiting", "token bucket"]
+
+[[quest]]
+id = "d-managed-gateway"
+title = "A Managed Gateway"
+track = "apis"
+kind = "drill"
+brief = "Put the catalog behind a managed API gateway (or Kong) with API keys, a usage plan and request validation against your OpenAPI file. Show a malformed request rejected before it reaches the service."
+skills = ["API gateways", "request validation"]
+
+[[quest]]
+id = "d-contract-tests"
+title = "Consumer Driven Contracts"
+track = "apis"
+kind = "quest"
+brief = "Write Pact (or similar) consumer tests in orders for the catalog calls it makes, and verify them in catalog's CI. Change a field in catalog and see its build fail before anything deploys."
+skills = ["contract testing", "Pact"]
+
+[[quest]]
+id = "d-service-discovery"
+title = "Finding Services"
+track = "apis"
+kind = "drill"
+brief = "Wire orders to catalog three ways: static config, DNS (Compose or Kubernetes) and a Consul registry with health checks. Kill a catalog instance and compare how fast each notices."
+skills = ["service discovery", "Consul"]
+
+[[quest]]
+id = "d-webhooks"
+title = "Signed Webhooks"
+track = "apis"
+kind = "drill"
+brief = "Let orders send signed webhooks to a merchant URL with an HMAC signature, a timestamp and retries with backoff. Write the receiver that rejects bad signatures and replays."
+skills = ["webhooks", "HMAC signatures"]
+
+[[quest]]
+id = "d-db-per-service"
+title = "Database per Service"
+track = "data"
+kind = "quest"
+brief = "Give orders its own database and remove every query that joined order rows with catalog tables. Replace each with an API call or a local copy and write which you chose for each."
+skills = ["database per service", "data ownership"]
+
+[[quest]]
+id = "d-order-snapshot"
+title = "Freeze the Price"
+track = "data"
+kind = "drill"
+brief = "Store the item name and price inside each order line at the moment of purchase. Change the price in catalog and show old orders unchanged, then write why this copy is correct and not a duplication bug."
+skills = ["snapshots", "historical data"]
+
+[[quest]]
+id = "d-cache-invalidation"
+title = "Stale on Purpose"
+track = "data"
+kind = "drill"
+brief = "Show a stale catalog read through the cache with TTL only, then add invalidation on update and measure the stale window again. Write which data in the Bazaar can tolerate which staleness."
+skills = ["cache invalidation", "staleness budgets"]
+
+[[quest]]
+id = "d-optimistic-locking"
+title = "Lost Updates"
+track = "data"
+kind = "drill"
+brief = "Show two concurrent stock updates losing one write, then add a version column with conditional updates and return 409 on conflict. Add an `ETag` and `If-Match` to the HTTP API."
+skills = ["optimistic concurrency", "ETags"]
+
+[[quest]]
+id = "d-local-transactions"
+title = "All or Nothing, Locally"
+track = "data"
+kind = "drill"
+brief = "Create an order and its lines in one database transaction, and inject a failure after the first line to show nothing is half written. Remove the transaction and show the mess."
+skills = ["ACID transactions"]
+
+[[quest]]
+id = "d-dual-write"
+title = "The Dual Write Problem"
+track = "data"
+kind = "drill"
+brief = "Save an order and then publish `order.placed`, and kill the process between the two steps. Show the inconsistency it leaves both ways round, and write down why no reordering of the two calls fixes it."
+skills = ["dual writes", "consistency"]
+
+[[quest]]
+id = "d-ids-across-services"
+title = "IDs Across Services"
+track = "data"
+kind = "drill"
+brief = "Compare database sequences, UUIDv4, UUIDv7 and ULIDs as order ids across services. Benchmark insert speed and index size for a million rows and pick one."
+skills = ["identifiers", "index locality"]
+
+[[quest]]
+id = "d-reference-data-sync"
+title = "A Local Copy of Prices"
+track = "data"
+kind = "quest"
+brief = "Keep a read only copy of catalog prices inside orders, updated from `item.updated` events, so orders no longer calls catalog on the hot path. Measure the latency gain and the staleness."
+skills = ["data replication by events", "local read models"]
+
+[[quest]]
+id = "d-dead-letter"
+title = "Dead Letters"
+track = "messaging"
+kind = "drill"
+brief = "Route messages that fail three deliveries to a dead letter queue, then write a redrive tool that moves them back after a fix. Alarm when the dead letter queue is not empty."
+skills = ["dead letter queues", "redrive"]
+
+[[quest]]
+id = "d-idempotent-consumer"
+title = "Exactly One Email"
+track = "messaging"
+kind = "quest"
+brief = "Make notify idempotent with a processed message table updated in the same transaction as its side effect record. Replay a thousand duplicate messages and count exactly one email per order."
+skills = ["idempotent consumers", "deduplication"]
+
+[[quest]]
+id = "d-message-ordering"
+title = "Out of Order"
+track = "messaging"
+kind = "drill"
+brief = "Show `order.paid` overtaking `order.placed` with competing consumers. Fix it with a FIFO queue or message group per order id and explain the throughput cost."
+skills = ["message ordering", "FIFO queues"]
+
+[[quest]]
+id = "d-kafka-first"
+title = "Kafka Arrives"
+track = "messaging"
+kind = "drill"
+brief = "Run Kafka in KRaft mode in Compose, create a topic with three partitions and produce and consume with the console tools. Start two consumers in one group and see partitions split between them."
+skills = ["Kafka basics", "consumer groups"]
+
+[[quest]]
+id = "d-kafka-offsets"
+title = "Offsets and Replay"
+track = "messaging"
+kind = "drill"
+brief = "Commit offsets manually after processing, crash a consumer mid batch and see what it reprocesses. Reset the group's offsets to the beginning and replay a whole day of orders."
+skills = ["offsets", "replay"]
+
+[[quest]]
+id = "d-kafka-keys"
+title = "Keys Choose Partitions"
+track = "messaging"
+kind = "drill"
+brief = "Produce order events keyed by order id and show every event of one order on one partition, in order. Produce without keys and show the ordering lost."
+skills = ["partition keys", "per key ordering"]
+
+[[quest]]
+id = "d-retry-delays"
+title = "Retry Later"
+track = "messaging"
+kind = "drill"
+brief = "Retry failed messages after 10 seconds, 1 minute and 10 minutes using delay queues or TTL and dead letter exchanges, then dead letter them. Never block the main queue while waiting."
+skills = ["delayed retries", "retry topics"]
+
+[[quest]]
+id = "d-poison-message"
+title = "The Poison Message"
+track = "messaging"
+kind = "drill"
+brief = "Publish a message that crashes the consumer every time, and watch it block or loop. Detect it by delivery count and move it aside so the rest flow."
+skills = ["poison messages"]
+
+[[quest]]
+id = "d-managed-fanout"
+title = "Managed Fanout"
+track = "messaging"
+kind = "drill"
+brief = "Fan order events out to notify and an analytics queue with a managed topic (SNS to SQS, Pub/Sub subscriptions or Service Bus topics) and a filter so analytics only gets paid orders."
+skills = ["managed pub/sub", "subscription filters"]
+
+[[quest]]
+id = "d-backpressure"
+title = "Slow Consumer"
+track = "messaging"
+kind = "drill"
+brief = "Slow notify down to one message a second while orders produces fifty, and graph queue depth and message age. Tune prefetch and add an alarm on the age of the oldest message."
+skills = ["backpressure", "queue depth"]
+
+[[quest]]
+id = "d-fallacies"
+title = "Eight Fallacies"
+track = "distsys"
+kind = "drill"
+brief = "For each of the eight fallacies of distributed computing, find one line of Bazaar code that silently assumes it. Fix three."
+skills = ["fallacies of distributed computing"]
+
+[[quest]]
+id = "d-partial-failure"
+title = "Partial Failure"
+track = "distsys"
+kind = "quest"
+brief = "Put Toxiproxy between orders and catalog and inject latency, dropped connections, a slow close and a connection that accepts but never answers. Record what orders does in each case and fix the worst behavior."
+skills = ["partial failure", "fault injection"]
+
+[[quest]]
+id = "d-clock-skew"
+title = "Clocks Lie"
+track = "distsys"
+kind = "drill"
+brief = "Run two services with clocks skewed by thirty seconds (libfaketime or a container with a shifted clock) and sort their logs by timestamp. Show an effect appearing before its cause."
+skills = ["clock skew", "wall clocks"]
+
+[[quest]]
+id = "d-cap-pacelc"
+title = "CAP and PACELC"
+track = "distsys"
+kind = "drill"
+brief = "Classify the datastores and brokers you use so far under CAP and PACELC, citing each one's documentation for what happens during a partition. Note where the label depends on configuration."
+skills = ["CAP", "PACELC"]
+
+[[quest]]
+id = "d-lamport-clocks"
+title = "Lamport Clocks"
+track = "distsys"
+kind = "drill"
+brief = "Implement Lamport clocks in three processes that exchange messages over sockets, and merge their logs into one causally consistent order. Show a pair of events the clocks cannot order."
+skills = ["logical clocks", "happens before"]
+
+[[quest]]
+id = "d-consistent-hashing"
+title = "Consistent Hashing"
+track = "distsys"
+kind = "drill"
+brief = "Implement a consistent hash ring with virtual nodes and measure the fraction of keys that move when a node joins or leaves. Compare with modulo hashing on the same keys."
+skills = ["consistent hashing", "virtual nodes"]
+
+[[quest]]
+id = "d-otel-traces"
+title = "First Distributed Trace"
+track = "observe"
+kind = "quest"
+brief = "Instrument catalog and orders with the OpenTelemetry SDK, export through an OpenTelemetry Collector to Jaeger or Tempo, and find one order's trace spanning both services and the database."
+skills = ["OpenTelemetry", "distributed tracing"]
+
+[[quest]]
+id = "d-trace-propagation"
+title = "Context Crosses the Queue"
+track = "observe"
+kind = "drill"
+brief = "Propagate W3C `traceparent` through HTTP calls and through message headers so notify's span joins the order's trace. Show the trace before and after."
+skills = ["context propagation", "W3C trace context"]
+
+[[quest]]
+id = "d-log-pipeline"
+title = "Logs in One Place"
+track = "observe"
+kind = "drill"
+brief = "Ship every container's logs through an agent or the Collector into Loki or OpenSearch, labeled by service and namespace. Query all errors of one service in the last hour."
+skills = ["log aggregation", "Loki"]
+
+[[quest]]
+id = "d-red-use"
+title = "RED and USE"
+track = "observe"
+kind = "drill"
+brief = "Build a RED dashboard (rate, errors, duration) per service and a USE dashboard (utilization, saturation, errors) per node. Use them to explain one slowdown you cause on purpose."
+skills = ["RED method", "USE method"]
+
+[[quest]]
+id = "d-alertmanager"
+title = "Alerts That Reach You"
+track = "observe"
+kind = "drill"
+brief = "Write Prometheus alert rules for error ratio and p99 latency with a `for` duration, routed by Alertmanager to email or a chat webhook. Trigger each, then silence one during planned work."
+skills = ["alert rules", "Alertmanager"]
+
+[[quest]]
+id = "d-kube-prometheus"
+title = "Monitor the Cluster"
+track = "observe"
+kind = "drill"
+brief = "Install kube-prometheus-stack with Helm and scrape the catalog through a ServiceMonitor. Find the built in dashboards for nodes, pods and the API server."
+skills = ["kube-prometheus-stack", "ServiceMonitor"]
+
+[[quest]]
+id = "d-logs-traces-link"
+title = "From Log to Trace"
+track = "observe"
+kind = "drill"
+brief = "Put the trace id into every log line and configure Grafana to jump from a log line to its trace and back. Use it to find the slow span behind one error log."
+skills = ["log trace correlation"]
+
+[[quest]]
+id = "d-histogram-quantiles"
+title = "Quantiles From Buckets"
+track = "observe"
+kind = "drill"
+brief = "Compute p50, p95 and p99 by hand from a histogram's bucket counts, then compare with `histogram_quantile`. Choose bad buckets on purpose and show how wrong the estimate gets."
+skills = ["histograms", "quantile estimation"]
+
+[[quest]]
+id = "d-cardinality"
+title = "Cardinality Explosion"
+track = "observe"
+kind = "drill"
+brief = "Add a user id label to a counter, generate traffic from ten thousand users and watch the series count and Prometheus memory grow. Remove it and write a rule for which labels are allowed."
+skills = ["label cardinality"]
+
+[[quest]]
+id = "d-cloud-log-queries"
+title = "Query the Provider's Logs"
+track = "observe"
+kind = "drill"
+brief = "Send load balancer and function logs to your provider's log service and write queries (Logs Insights, Log Analytics or Cloud Logging) for 5xx counts by path and the slowest requests. Save them as a dashboard."
+skills = ["cloud log queries"]
+
+[[quest]]
+id = "d-timeout-budget"
+title = "A Timeout Budget"
+track = "sre"
+kind = "drill"
+brief = "Set a timeout on every network call in the Bazaar and write the budget per hop so inner calls always time out before outer ones. Show what happens when an inner timeout is longer than the outer."
+skills = ["timeout budgets"]
+
+[[quest]]
+id = "d-retries-jitter"
+title = "Retries That Help"
+track = "sre"
+kind = "drill"
+brief = "Add retries with exponential backoff and jitter only to idempotent calls, and a retry limit. Simulate a slow catalog and show retries without limits turning a slowdown into an outage."
+skills = ["retries", "retry storms"]
+
+[[quest]]
+id = "d-sli-define"
+title = "Choose Your SLIs"
+track = "sre"
+kind = "drill"
+brief = "Define availability and latency SLIs for the Bazaar's place order journey as PromQL over load balancer or service metrics. Write why you measure where you measure."
+skills = ["SLIs"]
+
+[[quest]]
+id = "d-slo-first"
+title = "First SLO"
+track = "sre"
+kind = "quest"
+brief = "Set a 30 day SLO for placing orders, compute the remaining error budget in Prometheus and show it on a dashboard. Burn some budget on purpose and watch the number fall."
+skills = ["SLOs", "error budgets"]
+
+[[quest]]
+id = "d-load-test-k6"
+title = "Find the Knee"
+track = "sre"
+kind = "quest"
+brief = "Write a k6 scenario of browsing, carting and ordering and ramp it until p99 crosses 300 ms. Report the knee of the curve and the resource that saturated first."
+skills = ["load testing", "k6"]
+
+[[quest]]
+id = "d-runbook"
+title = "The Catalog Is Down"
+track = "sre"
+kind = "drill"
+brief = "Write a runbook for catalog being down with symptoms, dashboards, diagnosis commands and safe actions. Hand it to a friend, break the service and see if they can follow it."
+skills = ["runbooks"]
+
+[[quest]]
+id = "d-postmortem"
+title = "First Postmortem"
+track = "sre"
+kind = "drill"
+brief = "Write a blameless postmortem for something that really broke in your lab: timeline, impact, contributing factors, what went well and action items with owners. Track the actions to done."
+skills = ["postmortems", "blameless culture"]
+
+[[quest]]
+id = "d-pdb-drain"
+title = "Drain Without Pain"
+track = "sre"
+kind = "drill"
+brief = "Add a PodDisruptionBudget and pod anti affinity to the catalog, then drain a node under load. Zero requests may fail, and you show the drain waiting on the budget."
+skills = ["PodDisruptionBudget", "node drains"]
+
+[[quest]]
+id = "d-vm-instance-role"
+title = "Roles, Not Keys"
+track = "security"
+kind = "drill"
+brief = "Give a VM an instance role that can read one bucket and show the SDK picking up temporary credentials from metadata. Confirm there is no key on disk and the credentials expire."
+skills = ["instance roles", "temporary credentials"]
+
+[[quest]]
+id = "d-k8s-rbac"
+title = "Kubernetes RBAC"
+track = "security"
+kind = "drill"
+brief = "Create a ServiceAccount with a Role that can only read pods in one namespace, and check every verb with `kubectl auth can-i --as`. Bind a ClusterRole by mistake and see what it leaks."
+skills = ["RBAC", "ServiceAccounts"]
+
+[[quest]]
+id = "d-secrets-manager"
+title = "Secrets From a Manager"
+track = "security"
+kind = "quest"
+brief = "Store the database password in your provider's secrets manager or Vault and have the catalog fetch it at startup with its own identity. Rotate the password and show the service picking up the new one without a deploy."
+skills = ["secrets management", "rotation"]
+
+[[quest]]
+id = "d-internal-ca"
+title = "Your Own CA"
+track = "security"
+kind = "drill"
+brief = "Create a lab certificate authority with step-ca or openssl, issue a certificate for the catalog, and make orders verify it over TLS. Show orders refusing a certificate from another CA."
+skills = ["internal PKI", "TLS verification"]
+
+[[quest]]
+id = "d-network-policy"
+title = "Default Deny"
+track = "security"
+kind = "drill"
+brief = "On a cluster with a policy enforcing CNI (Calico or Cilium), apply a default deny NetworkPolicy to the Bazaar namespace and allow only the flows the context map needs. Test each allowed and denied flow."
+skills = ["NetworkPolicy", "default deny"]
+
+[[quest]]
+id = "d-pod-security"
+title = "Restricted Pods"
+track = "security"
+kind = "drill"
+brief = "Label the Bazaar namespace to enforce the restricted Pod Security Standard and fix every manifest it rejects. List each change and the attack it closes."
+skills = ["Pod Security Standards"]
+
+[[quest]]
+id = "d-sbom"
+title = "Bill of Materials"
+track = "security"
+kind = "drill"
+brief = "Generate an SBOM for every Bazaar image in CI with Syft and attach it to the image. Answer which services contain a given library version using only the SBOMs."
+skills = ["SBOM", "Syft"]
+
+[[quest]]
+id = "d-cosign"
+title = "Sign Your Images"
+track = "security"
+kind = "drill"
+brief = "Sign images in CI with cosign keyless signing and verify the signature and its CI identity before deploying. Push an unsigned image under the same name and see verification fail."
+skills = ["image signing", "cosign"]
+
+[[quest]]
+id = "d-envelope-encryption"
+title = "Envelope Encryption"
+track = "security"
+kind = "drill"
+brief = "Encrypt a file with a data key generated by your KMS, store the encrypted data key next to it, and decrypt it later through KMS. Explain why the data key is not sent to KMS for every byte."
+skills = ["envelope encryption", "data keys"]
+
+[[quest]]
+id = "d-audit-own-account"
+title = "Audit Your Own Account"
+track = "security"
+kind = "quest"
+brief = "Run Prowler, ScoutSuite or the provider's security posture service against your own account and fix the ten most severe findings in Terraform. Run it again and show them gone."
+skills = ["posture scanning", "remediation"]
+
+[[quest]]
+id = "d-cart-api-functions"
+title = "Carts on Functions"
+track = "serverless"
+kind = "quest"
+brief = "Build the Bazaar's cart API as functions behind an HTTP API gateway, storing carts in your key value table. Every route has a test that runs locally."
+skills = ["serverless APIs", "API gateway integration"]
+
+[[quest]]
+id = "d-function-roles"
+title = "One Role per Function"
+track = "serverless"
+kind = "drill"
+brief = "Give each cart function its own execution role allowing only the table actions it uses. Prove the read function cannot write."
+skills = ["execution roles", "least privilege"]
+
+[[quest]]
+id = "d-queue-function"
+title = "Batches From a Queue"
+track = "serverless"
+kind = "drill"
+brief = "Trigger a function from a queue with batches of ten and report partial batch failures so only failed messages return. Show a bad message no longer forcing the whole batch to retry."
+skills = ["queue triggers", "partial batch failures"]
+
+[[quest]]
+id = "d-function-config"
+title = "Config and Secrets in Functions"
+track = "serverless"
+kind = "drill"
+brief = "Load a secret once per execution environment, cache it across invocations and refresh it on expiry. Count the secret store calls over a thousand invocations."
+skills = ["execution environment reuse", "secret caching"]
+
+[[quest]]
+id = "d-functions-iac"
+title = "Functions as Code"
+track = "serverless"
+kind = "drill"
+brief = "Define the cart API and all its permissions with SAM, the Serverless Framework, or Terraform, and deploy it with one command. Delete it and redeploy from scratch."
+skills = ["serverless IaC"]
+
+[[quest]]
+id = "d-scheduled-function"
+title = "Night Shift"
+track = "serverless"
+kind = "drill"
+brief = "Schedule a function that deletes carts abandoned for a week and reports how many it removed. Make a second run on the same day a harmless no op."
+skills = ["scheduled functions", "idempotent jobs"]
+
+[[quest]]
+id = "d-serverless-containers"
+title = "Containers That Scale to Zero"
+track = "serverless"
+kind = "quest"
+brief = "Deploy the unchanged catalog image to Cloud Run, App Runner, Container Apps or Fargate with scale to zero. Measure its cold start and compare cost with your cluster for a quiet week."
+skills = ["serverless containers", "scale to zero"]
+
+[[quest]]
+id = "d-function-concurrency"
+title = "Protect the Database"
+track = "serverless"
+kind = "drill"
+brief = "Burst a thousand concurrent requests at a function that writes to PostgreSQL and watch connections run out. Cap the function's concurrency so the database survives and record the throttles."
+skills = ["concurrency limits", "throttling"]
+
+[[quest]]
+id = "d-function-observability"
+title = "See Inside Functions"
+track = "serverless"
+kind = "drill"
+brief = "Add structured logs and OpenTelemetry traces to the cart functions so a trace runs from the gateway through the function to the table. Find the cold start in the trace."
+skills = ["function tracing"]
+
+[[quest]]
+id = "d-one-command-dev"
+title = "One Command Dev"
+track = "platform"
+kind = "drill"
+brief = "Give the Bazaar a single `make up` or `just up` that starts every service, store and tool locally with seed data. A newcomer goes from clone to a placed order in under ten minutes."
+skills = ["developer experience", "task runners"]
+
+[[quest]]
+id = "d-inner-loop"
+title = "The Inner Loop"
+track = "platform"
+kind = "quest"
+brief = "Use Tilt or Skaffold to rebuild and redeploy a changed service into your local cluster in seconds. Measure the edit to running loop before and after."
+skills = ["inner loop", "Tilt"]
+
+[[quest]]
+id = "d-weekly-cost-report"
+title = "The Weekly Bill"
+track = "platform"
+kind = "drill"
+brief = "Automate a weekly report of spend by project and environment tag from the billing export, delivered to email or chat. Flag any line that grew more than twenty percent."
+skills = ["cost reporting", "anomaly flags"]
+
+[[quest]]
+id = "d-rightsizing"
+title = "Find the Waste"
+track = "platform"
+kind = "drill"
+brief = "Find idle VMs, unattached disks, old snapshots, unused addresses and oversized instances in your account with the provider's recommender and your own queries. Remove or resize them and record the monthly saving."
+skills = ["rightsizing", "waste removal"]
+
+[[quest]]
+id = "d-service-metadata"
+title = "Every Service Has an Owner"
+track = "platform"
+kind = "drill"
+brief = "Give every Bazaar service a `catalog-info.yaml` descriptor with owner, lifecycle, dependencies and links to its runbook, dashboard and SLO. Add a CI check that rejects a service without one."
+skills = ["service catalog", "ownership metadata"]
+
+[[quest]]
+id = "d-boss-twelve-factor-bazaar"
+title = "BOSS: The Twelve Factor Bazaar"
+track = "design"
+kind = "boss"
+brief = "Run catalog, orders and notify as separate services with their own databases on a managed cluster built by Terraform, deployed by CI through dev and prod with promoted digests. Secrets come from a secrets manager, events flow through a queue with a dead letter queue and idempotent consumers, and every request is traced, logged and measured against an SLO. A load test during a rollout and a node drain shows zero failed orders."
+skills = ["everything from D-Rank"]

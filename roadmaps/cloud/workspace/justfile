@@ -1,0 +1,35 @@
+# Task runner for the lab. Install `just`, or translate these to a Makefile.
+set dotenv-load := true
+
+# Start backing stores and emulators; `just up observe` adds the observability stack
+up *profiles="core emulators":
+    docker compose {{ prepend("--profile ", profiles) }} up -d
+
+# Stop everything Compose started
+down:
+    docker compose --profile core --profile emulators --profile observe down
+
+# Create the local three zone cluster
+cluster:
+    kind create cluster --name bazaar --config infra/kind/cluster.yaml
+
+# Delete the local cluster
+cluster-down:
+    kind delete cluster --name bazaar
+
+# List every tagged cloud resource you are still paying for
+janitor:
+    sh scripts/janitor.sh
+
+# Run every service's tests (each service adds its own `test` recipe or script)
+test:
+    @for d in services/*/; do if [ -x "$d/test.sh" ]; then echo "== $d"; (cd "$d" && ./test.sh) || exit 1; fi; done
+
+# Lint Dockerfiles, Terraform and manifests
+lint:
+    hadolint services/*/Dockerfile || true
+    terraform -chdir=infra/terraform fmt -check -recursive
+
+# Scan for committed secrets
+scan:
+    gitleaks detect --no-banner

@@ -1,0 +1,915 @@
+# S-Rank: Sovereign Infrastructure
+# Level of this rank: Builds what others build on. Raids and multi part campaigns.
+# List quests in the recommended order. Keep the boss block last.
+
+[[quest]]
+id = "s-cloud-1-hosts"
+title = "Cloud 1: Host Fleet"
+track = "compute"
+kind = "raid"
+brief = "Start your own cloud on a few physical machines or nested VMs: an agent per host that reports capacity and runs VMs through your VMM or Firecracker, a placement service using your bin packing, and host maintenance mode with live migration. Fifty VMs come and go with hosts rebooting underneath them."
+skills = ["host agents", "fleet placement"]
+
+[[quest]]
+id = "s-cloud-2-vpc"
+title = "Cloud 2: Virtual Networks"
+track = "network"
+kind = "raid"
+brief = "Give your cloud's tenants VPCs with overlapping address spaces on an overlay you program from a central controller, with subnets, route tables, security groups enforced in eBPF or nftables, and a metadata service. Two tenants with the same CIDR never see each other's packets."
+skills = ["SDN controllers", "tenant isolation"]
+
+[[quest]]
+id = "s-cloud-3-block"
+title = "Cloud 3: Block Volumes"
+track = "storage"
+kind = "raid"
+brief = "Offer network block volumes to your cloud's VMs, replicated across hosts with your consensus or chain replication, with attach, detach, snapshots and resize. Kill a storage host mid write and keep every volume consistent."
+skills = ["network block storage", "replicated volumes"]
+
+[[quest]]
+id = "s-cloud-4-objects"
+title = "Cloud 4: Object Storage Service"
+track = "storage"
+kind = "raid"
+brief = "Turn your object store into a multi tenant service for your cloud with per tenant buckets, policies, quotas, lifecycle rules, versioning and an event feed. Run the Bazaar's product images on it."
+skills = ["object storage service", "bucket policies"]
+
+[[quest]]
+id = "s-cloud-5-lbaas"
+title = "Cloud 5: Load Balancers as a Service"
+track = "network"
+kind = "raid"
+brief = "Offer L4 and L7 load balancers to tenants, built on your XDP balancer and your proxy, with health checks, TLS termination and a public address announced over BGP. A tenant creates one through your API and survives a balancer node failure."
+skills = ["load balancer service", "control and data plane split"]
+
+[[quest]]
+id = "s-cloud-6-iam"
+title = "Cloud 6: Identity and Access"
+track = "security"
+kind = "raid"
+brief = "Give your cloud an IAM service: principals, roles, policy documents with conditions, signed requests, temporary credentials through the metadata service, and an audit log of every decision. Every other service of your cloud authorizes through it."
+skills = ["IAM design", "policy evaluation"]
+
+[[quest]]
+id = "s-cloud-7-dbaas"
+title = "Cloud 7: Managed Databases"
+track = "storage"
+kind = "raid"
+brief = "Offer managed PostgreSQL on your cloud with provisioning, automated backups to your object store, point in time recovery, failover and minor version upgrades. A tenant never sees a host."
+skills = ["database as a service", "automated operations"]
+
+[[quest]]
+id = "s-cloud-8-console"
+title = "Cloud 8: The Front Door"
+track = "foundations"
+kind = "raid"
+brief = "Give your cloud a public API with consistent resource naming, pagination, long running operations and errors, a CLI, an SDK generated from its spec, a web console and per tenant billing from your metering. Someone else creates a VPC, a VM and a bucket from the docs alone."
+skills = ["cloud API design", "SDK generation"]
+
+[[quest]]
+id = "s-cloud-9-regions"
+title = "Cloud 9: A Second Region"
+track = "foundations"
+kind = "raid"
+brief = "Add a second region to your cloud with independent control planes, a global IAM and DNS, cross region object replication and a status page. Take a whole region down and keep the other serving."
+skills = ["regional isolation", "global services"]
+
+[[quest]]
+id = "s-hypervisor-hardening"
+title = "Hypervisor Hardening"
+track = "compute"
+kind = "raid"
+brief = "Harden your VMM and host fleet against hostile tenants: a jailer, seccomp on the VMM, CPU side channel mitigations and a fuzzing harness for your device emulation. Fix every crash the fuzzer finds."
+skills = ["VMM security", "device fuzzing"]
+
+[[quest]]
+id = "s-gpu-cloud"
+title = "Accelerators for Tenants"
+track = "compute"
+kind = "raid"
+brief = "Pass GPUs or other PCI devices through to tenant VMs in your cloud with VFIO, schedule them as a resource and reset them safely between tenants. Prove nothing leaks from one tenant's device memory to the next."
+skills = ["VFIO passthrough", "device reset"]
+
+[[quest]]
+id = "s-spot-market"
+title = "A Spot Market"
+track = "compute"
+kind = "raid"
+brief = "Sell your cloud's spare capacity as spot VMs with dynamic prices, interruption notices and reclaim when on demand needs the room. Run a simulated month of demand and report utilization and revenue."
+skills = ["spot capacity", "preemption"]
+
+[[quest]]
+id = "s-autoscaling-service"
+title = "Autoscaling as a Service"
+track = "compute"
+kind = "dungeon"
+brief = "Offer instance groups with launch templates, health replacement and scaling policies on your cloud, driven by your metrics. Run the Bazaar's worker group on it."
+skills = ["autoscaling service"]
+
+[[quest]]
+id = "s-dns-service"
+title = "DNS as a Service"
+track = "network"
+kind = "raid"
+brief = "Offer public and private DNS zones to your cloud's tenants with health checked routing policies, built on your authoritative server and served from anycast in both regions. Survive a server loss with no failed queries."
+skills = ["managed DNS", "anycast DNS"]
+
+[[quest]]
+id = "s-private-link"
+title = "Private Service Endpoints"
+track = "network"
+kind = "raid"
+brief = "Let tenants publish services to other tenants through private endpoints in their own VPCs, with overlapping addresses handled by NAT in your data plane. Measure the added latency."
+skills = ["private endpoints", "service NAT"]
+
+[[quest]]
+id = "s-cdn"
+title = "A Small CDN"
+track = "network"
+kind = "raid"
+brief = "Build a CDN with edge caches in several locations, request routing by DNS or anycast, cache keys and purge, and origin shielding. Serve the Bazaar's images through it and report hit ratio and origin offload."
+skills = ["CDN design", "origin shielding"]
+
+[[quest]]
+id = "s-network-programmability"
+title = "Program the Data Plane"
+track = "network"
+kind = "raid"
+brief = "Move your cloud's overlay data path into an eBPF or DPDK fast path with flow caching and a slow path for new flows. Report packets per second and latency against the kernel path."
+skills = ["fast paths", "flow caching"]
+
+[[quest]]
+id = "s-file-service"
+title = "Shared File Systems"
+track = "storage"
+kind = "dungeon"
+brief = "Offer an NFS compatible shared file system to tenants backed by your block or object layer, with snapshots and quotas. Run the image workers on it."
+skills = ["file storage service", "NFS"]
+
+[[quest]]
+id = "s-storage-tiering"
+title = "Automatic Tiering"
+track = "storage"
+kind = "dungeon"
+brief = "Add automatic tiering to your object service that moves objects between fast disks and erasure coded cold storage by access pattern. Report the cost saving on a replayed access trace."
+skills = ["storage tiering", "access pattern analysis"]
+
+[[quest]]
+id = "s-runtime-1-oci"
+title = "Runtime 1: OCI Compliance"
+track = "containers"
+kind = "raid"
+brief = "Grow your container runtime into a full OCI runtime that passes the runtime-tools validation suite: create, start, kill, delete, state, hooks, devices, rlimits, seccomp and cgroups. Swap it in for runc under containerd."
+skills = ["OCI runtime compliance", "runtime-tools"]
+
+[[quest]]
+id = "s-runtime-2-cri"
+title = "Runtime 2: Speak CRI"
+track = "containers"
+kind = "raid"
+brief = "Implement a CRI server with pod sandboxes, image service and container lifecycle on top of your runtime and your image puller. A real kubelet runs the Bazaar's pods through it."
+skills = ["CRI implementation", "pod sandboxes"]
+
+[[quest]]
+id = "s-runtime-3-snapshots"
+title = "Runtime 3: Snapshots and Images"
+track = "containers"
+kind = "raid"
+brief = "Add a snapshotter with overlay and lazy loading modes, image garbage collection and content verification to your runtime. Start a large image before it is fully pulled."
+skills = ["snapshotter design", "image garbage collection"]
+
+[[quest]]
+id = "s-runtime-4-sandboxes"
+title = "Runtime 4: MicroVM Pods"
+track = "containers"
+kind = "raid"
+brief = "Let your runtime run a pod inside a Firecracker microVM with an agent inside the guest, shared volumes and networking, selectable per RuntimeClass. Compare start time and overhead with your plain containers."
+skills = ["VM isolated pods", "guest agents"]
+
+[[quest]]
+id = "s-runtime-5-security"
+title = "Runtime 5: Secure Defaults"
+track = "containers"
+kind = "raid"
+brief = "Make your runtime secure by default: rootless operation, user namespaces for every pod, default seccomp, read only roots and signature verification of images at pull. Attack it with known escape techniques and document the results."
+skills = ["runtime security", "secure defaults"]
+
+[[quest]]
+id = "s-runtime-6-conformance"
+title = "Runtime 6: Node Conformance"
+track = "containers"
+kind = "raid"
+brief = "Run the Kubernetes node conformance tests against a kubelet using your runtime and fix failures until a published subset passes. Publish the results and the gaps."
+skills = ["node conformance", "e2e testing"]
+
+[[quest]]
+id = "s-build-service"
+title = "A Build Service"
+track = "containers"
+kind = "raid"
+brief = "Build a multi tenant image build service on your runtime and builder with isolated builds, a shared cache that cannot be poisoned across tenants, provenance and an API. Let a friend build their project on it."
+skills = ["build service", "cache isolation"]
+
+[[quest]]
+id = "s-orch-1-api"
+title = "Orchestrator 1: API and Store"
+track = "k8s"
+kind = "raid"
+brief = "Start your own orchestrator: an API server with typed resources, validation, optimistic concurrency by resource version and watch streams, storing state in your Raft store. Clients can create, update and watch pods and nodes."
+skills = ["API server design", "watch protocols"]
+
+[[quest]]
+id = "s-orch-2-scheduler"
+title = "Orchestrator 2: Scheduler"
+track = "k8s"
+kind = "raid"
+brief = "Write the orchestrator's scheduler with filters, scores, affinity, spreading, taints and preemption, binding pods through the API. Schedule ten thousand pods and report throughput and placement quality."
+skills = ["scheduler design", "preemption"]
+
+[[quest]]
+id = "s-orch-3-node-agent"
+title = "Orchestrator 3: Node Agent"
+track = "k8s"
+kind = "raid"
+brief = "Write a node agent that registers nodes, runs assigned pods through your CRI runtime, reports status, runs probes and evicts under resource pressure. Kill a node and see its pods rescheduled."
+skills = ["node agents", "pod lifecycle"]
+
+[[quest]]
+id = "s-orch-4-controllers"
+title = "Orchestrator 4: Controllers"
+track = "k8s"
+kind = "raid"
+brief = "Add a controller manager with replica sets, deployments with rolling updates, jobs, daemon sets and garbage collection by owner. Roll a deployment with surge and unavailability limits."
+skills = ["controller manager", "rolling updates"]
+
+[[quest]]
+id = "s-orch-5-networking"
+title = "Orchestrator 5: Service Networking"
+track = "k8s"
+kind = "raid"
+brief = "Give your orchestrator pod networking with your CNI and services with virtual IPs implemented in eBPF or nftables, plus cluster DNS. The Bazaar's services find each other by name."
+skills = ["service virtual IPs", "cluster DNS"]
+
+[[quest]]
+id = "s-orch-6-storage"
+title = "Orchestrator 6: Volumes"
+track = "k8s"
+kind = "raid"
+brief = "Add persistent volume claims, dynamic provisioning through your CSI driver or your cloud's block volumes, attach and detach, and ordered stateful sets. Run PostgreSQL on it through a node failure."
+skills = ["volume orchestration", "stateful workloads"]
+
+[[quest]]
+id = "s-orch-7-autoscaling"
+title = "Orchestrator 7: Autoscaling"
+track = "k8s"
+kind = "raid"
+brief = "Add horizontal pod autoscaling from your metrics and node autoscaling that asks your cloud for VMs. Drive load and watch pods and nodes grow and shrink."
+skills = ["pod autoscaling", "node provisioning"]
+
+[[quest]]
+id = "s-orch-8-tenancy"
+title = "Orchestrator 8: Tenancy and Access"
+track = "k8s"
+kind = "raid"
+brief = "Add namespaces, RBAC through your cloud's IAM, quotas, admission plugins and audit logging to your orchestrator. Host two teams that cannot see each other."
+skills = ["multi tenancy", "admission"]
+
+[[quest]]
+id = "s-orch-9-bazaar"
+title = "Orchestrator 9: Run the Bazaar"
+track = "k8s"
+kind = "raid"
+brief = "Deploy the whole Bazaar on your orchestrator with your existing manifests translated by a tool you write, and run its load test and chaos suite. Write a comparison with Kubernetes covering what you now understand about its design choices."
+skills = ["system integration", "design retrospective"]
+
+[[quest]]
+id = "s-forge-1-engine"
+title = "Forge 1: A Real Engine"
+track = "iac"
+kind = "raid"
+brief = "Grow your provisioning engine into Forge: plans as reviewable artifacts, a provider plugin protocol over gRPC, parallel applies with refresh, and state in your own backend with locking. Manage your cloud through it."
+skills = ["plugin protocols", "plan artifacts"]
+
+[[quest]]
+id = "s-forge-2-providers"
+title = "Forge 2: Providers"
+track = "iac"
+kind = "raid"
+brief = "Write Forge providers for your cloud, your orchestrator and one public cloud, with import, drift detection and generated documentation. Rebuild the Bazaar's whole environment with Forge alone."
+skills = ["provider development", "drift detection"]
+
+[[quest]]
+id = "s-forge-3-language"
+title = "Forge 3: The Language"
+track = "iac"
+kind = "raid"
+brief = "Make your typed configuration language Forge's front end with modules from a registry, a formatter, a language server and helpful type errors. Port the Bazaar's infrastructure to it."
+skills = ["language tooling", "module registries"]
+
+[[quest]]
+id = "s-forge-4-policy"
+title = "Forge 4: Policy and Cost"
+track = "iac"
+kind = "raid"
+brief = "Build policy evaluation and cost estimation into Forge plans, with rules written in your language or Rego and price data for your cloud. Block a plan that breaks a rule or a budget."
+skills = ["integrated policy", "cost estimation"]
+
+[[quest]]
+id = "s-forge-5-service"
+title = "Forge 5: As a Service"
+track = "iac"
+kind = "raid"
+brief = "Run Forge as a multi tenant service with pull request integration, run queues, locks, audit and role based approvals. Two other people manage infrastructure with it."
+skills = ["IaC service", "run orchestration"]
+
+[[quest]]
+id = "s-forge-6-reconcile"
+title = "Forge 6: Continuous Mode"
+track = "iac"
+kind = "raid"
+brief = "Add a continuous reconciliation mode to Forge that runs as controllers and corrects drift, with a switch per stack between plan and apply and reconcile. Compare both modes on a month of drift."
+skills = ["reconciliation engines"]
+
+[[quest]]
+id = "s-ship-1-core"
+title = "Ship 1: The Delivery Core"
+track = "delivery"
+kind = "raid"
+brief = "Combine your CI system and GitOps reconciler into Ship, a delivery system with pipelines as code, artifact tracking by digest, environments and promotion with approvals. Deliver the Bazaar with it."
+skills = ["delivery system design", "artifact tracking"]
+
+[[quest]]
+id = "s-ship-2-progressive"
+title = "Ship 2: Progressive Delivery"
+track = "delivery"
+kind = "raid"
+brief = "Add canaries, blue green and wave rollouts across clusters and regions to Ship with analysis from your telemetry and automatic rollback. Ship a bad release and watch it stopped in the first wave."
+skills = ["progressive delivery", "rollout analysis"]
+
+[[quest]]
+id = "s-ship-3-supply-chain"
+title = "Ship 3: Trusted Artifacts"
+track = "delivery"
+kind = "raid"
+brief = "Make Ship produce hermetic, signed builds with SLSA provenance, SBOMs and a transparency log, and verify all of them at deploy time. Show a tampered artifact rejected anywhere in the chain."
+skills = ["supply chain security", "transparency logs"]
+
+[[quest]]
+id = "s-ship-4-insights"
+title = "Ship 4: Insights"
+track = "delivery"
+kind = "dungeon"
+brief = "Give Ship delivery analytics: DORA metrics, flaky test tracking, pipeline cost and a change risk score from history. Use the risk score to require extra review."
+skills = ["delivery analytics", "change risk scoring"]
+
+[[quest]]
+id = "s-ship-5-scale"
+title = "Ship 5: Scale"
+track = "delivery"
+kind = "raid"
+brief = "Scale Ship to hundreds of services and thousands of pipeline runs a day with sharded schedulers, autoscaled runners and caching. Load test it with generated repositories."
+skills = ["delivery at scale", "runner autoscaling"]
+
+[[quest]]
+id = "s-ship-6-open"
+title = "Ship 6: Someone Else Uses It"
+track = "delivery"
+kind = "raid"
+brief = "Package Ship with docs, a quick start and an upgrade path so another team or open source project adopts it. Support them through their first month and fix what they hit."
+skills = ["product readiness", "user support"]
+
+[[quest]]
+id = "s-reference-architecture"
+title = "A Reference Architecture"
+track = "design"
+kind = "raid"
+brief = "Write a reference architecture for event driven commerce from everything the Bazaar taught you, with diagrams, decision trees, trade offs and runnable templates. Have two teams outside your lab review it."
+skills = ["reference architectures", "technical writing"]
+
+[[quest]]
+id = "s-saas-million-tenants"
+title = "A Million Tenants"
+track = "design"
+kind = "raid"
+brief = "Design a SaaS platform for a million merchants with cells, tenant tiers, placement and migration between cells, and validate the design with a discrete event simulation and a scaled down build. Publish the design and the simulation."
+skills = ["SaaS architecture", "simulation"]
+
+[[quest]]
+id = "s-architecture-teardown"
+title = "Tear Down a Famous System"
+track = "design"
+kind = "raid"
+brief = "Study a large open source distributed system (Kubernetes, Kafka, Vitess or similar) through its code, design docs and issues, and write an architecture teardown with its key decisions and their consequences. Get feedback from one of its maintainers."
+skills = ["architecture analysis", "code archaeology"]
+
+[[quest]]
+id = "s-design-language"
+title = "A Language for Architecture"
+track = "design"
+kind = "raid"
+brief = "Build a tool that describes systems as code (services, data, flows, SLOs, costs) and checks designs against rules, generates diagrams and estimates availability and cost. Model the Bazaar in it and find a flaw."
+skills = ["architecture as code", "design verification"]
+
+[[quest]]
+id = "s-migration-framework"
+title = "A Migration Framework"
+track = "design"
+kind = "raid"
+brief = "Turn your experience of live migrations into a framework for strangling, dual writing, shadow reading and cutting over, with checkpoints and rollback built in. Use it for two migrations in the Bazaar."
+skills = ["migration frameworks", "reversible change"]
+
+[[quest]]
+id = "s-design-mentoring"
+title = "Grow an Architect"
+track = "design"
+kind = "dungeon"
+brief = "Mentor someone through designing and building a microservice system of their own over several weeks, with design reviews at each stage. Write what you changed in how you teach design."
+skills = ["mentoring", "design coaching"]
+
+[[quest]]
+id = "s-economics-model"
+title = "The Economics of Architecture"
+track = "design"
+kind = "raid"
+brief = "Build a model that predicts the cost, latency and availability of an architecture from its components and traffic, calibrate it on the Bazaar's real data and use it to choose between three designs. Publish the model."
+skills = ["architecture economics", "predictive models"]
+
+[[quest]]
+id = "s-mesh-1-proxy"
+title = "Mesh 1: The Proxy"
+track = "apis"
+kind = "raid"
+brief = "Grow your sidecar into a production proxy with HTTP/1.1, HTTP/2 and gRPC, connection pooling, outlier detection, circuit breaking, hot config reload and zero copy where possible. Benchmark it against Envoy."
+skills = ["proxy engineering", "hot reload"]
+
+[[quest]]
+id = "s-mesh-2-identity"
+title = "Mesh 2: Identity"
+track = "apis"
+kind = "raid"
+brief = "Give your mesh a certificate authority that issues short lived SPIFFE identities to every proxy with rotation, and enforce mTLS everywhere. Rotate the root without dropping a connection."
+skills = ["mesh identity", "root rotation"]
+
+[[quest]]
+id = "s-mesh-3-traffic"
+title = "Mesh 3: Traffic Control"
+track = "apis"
+kind = "raid"
+brief = "Drive your proxies from your xDS control plane with routing rules, traffic splits, retries, timeouts and fault injection defined in CRDs. Run a canary of orders through it."
+skills = ["traffic management", "fault injection"]
+
+[[quest]]
+id = "s-mesh-4-policy"
+title = "Mesh 4: Authorization"
+track = "apis"
+kind = "raid"
+brief = "Add identity and request based authorization policy to your mesh evaluated in the proxy, with audit logs and dry run mode. Lock down the Bazaar to its context map."
+skills = ["mesh authorization", "dry run policies"]
+
+[[quest]]
+id = "s-mesh-5-telemetry"
+title = "Mesh 5: Telemetry"
+track = "apis"
+kind = "raid"
+brief = "Emit golden metrics, access logs and trace spans from your proxies in OpenTelemetry formats, with low overhead. Draw a live service graph from them."
+skills = ["proxy telemetry", "service graphs"]
+
+[[quest]]
+id = "s-mesh-6-multicluster"
+title = "Mesh 6: Many Clusters"
+track = "apis"
+kind = "raid"
+brief = "Extend your mesh across clusters and your own orchestrator with shared trust, cross cluster discovery and locality failover. Fail a cluster and keep the Bazaar serving."
+skills = ["multi cluster mesh", "federated discovery"]
+
+[[quest]]
+id = "s-mesh-7-operations"
+title = "Mesh 7: Upgrades and Scale"
+track = "apis"
+kind = "raid"
+brief = "Make your mesh upgradable by revision with canary proxies, and scale the control plane to thousands of proxies with incremental xDS. Upgrade it twice under load with zero failed requests."
+skills = ["control plane scaling", "incremental xDS"]
+
+[[quest]]
+id = "s-broker-1-replicated"
+title = "Broker 1: Replicated Partitions"
+track = "messaging"
+kind = "raid"
+brief = "Replicate each partition of your broker with your Raft or an ISR protocol of your own, with leader failover and configurable acknowledgements. Pass your nemesis suite with no acknowledged message lost."
+skills = ["partition replication", "leader failover"]
+
+[[quest]]
+id = "s-broker-2-protocol"
+title = "Broker 2: The Kafka Protocol"
+track = "messaging"
+kind = "raid"
+brief = "Implement enough of the Kafka wire protocol (metadata, produce, fetch, offsets, API versions) that standard Kafka clients produce to and consume from your broker. Run the Bazaar's consumers unchanged."
+skills = ["Kafka wire protocol", "protocol compatibility"]
+
+[[quest]]
+id = "s-broker-3-groups"
+title = "Broker 3: Group Coordination"
+track = "messaging"
+kind = "raid"
+brief = "Add a group coordinator with join, sync and heartbeat, cooperative rebalancing and committed offsets stored in an internal topic. Roll consumers and measure pauses against Kafka."
+skills = ["group coordination", "cooperative rebalancing"]
+
+[[quest]]
+id = "s-broker-4-transactions"
+title = "Broker 4: Transactions"
+track = "messaging"
+kind = "raid"
+brief = "Add idempotent producers and transactions with a transaction coordinator and read committed fetching. Run your C-Rank exactly once test against your broker and pass."
+skills = ["transaction coordination", "idempotent producers"]
+
+[[quest]]
+id = "s-broker-5-tiered"
+title = "Broker 5: Tiered Storage"
+track = "messaging"
+kind = "raid"
+brief = "Move closed segments to your object storage service and serve fetches for old offsets from it transparently. Replay a month of orders and report cost and speed."
+skills = ["tiered storage design"]
+
+[[quest]]
+id = "s-broker-6-geo"
+title = "Broker 6: Across Regions"
+track = "messaging"
+kind = "raid"
+brief = "Add cross region replication to your broker with offset mapping and a failover protocol for consumers. Fail a region and measure duplicates and gaps."
+skills = ["geo replication", "offset mapping"]
+
+[[quest]]
+id = "s-broker-7-schemas"
+title = "Broker 7: Schemas"
+track = "messaging"
+kind = "dungeon"
+brief = "Build a schema registry for your broker with compatibility modes and broker side validation of produced records. Reject an incompatible producer at the broker."
+skills = ["schema registry design", "broker side validation"]
+
+[[quest]]
+id = "s-broker-8-bench"
+title = "Broker 8: Prove It"
+track = "messaging"
+kind = "raid"
+brief = "Benchmark your broker against Kafka and one alternative on throughput, latency and recovery, and publish a reproducible report with your nemesis results. Invite someone to reproduce it."
+skills = ["benchmark methodology", "reproducibility"]
+
+[[quest]]
+id = "s-db-1-sql"
+title = "Database 1: SQL on Your Store"
+track = "data"
+kind = "raid"
+brief = "Put a SQL layer on your sharded transactional store: a parser for a useful subset, a planner that pushes filters to shards, secondary indexes and distributed joins. Run the orders service on it."
+skills = ["SQL layers", "distributed query planning"]
+
+[[quest]]
+id = "s-db-2-schema-changes"
+title = "Database 2: Online Schema Changes"
+track = "data"
+kind = "raid"
+brief = "Support online schema changes in your database with the multi state protocol from F1 so indexes and columns can be added under load without stopping writes. Prove no index ever misses a row."
+skills = ["online schema change protocol", "F1"]
+
+[[quest]]
+id = "s-db-3-geo"
+title = "Database 3: Geo Partitioning"
+track = "data"
+kind = "raid"
+brief = "Let tables in your database pin rows to regions by a column, with local reads and writes in the home region and global indexes. Measure latency per region."
+skills = ["geo partitioning", "data locality"]
+
+[[quest]]
+id = "s-db-4-cdc"
+title = "Database 4: Changefeeds"
+track = "data"
+kind = "raid"
+brief = "Emit ordered changefeeds with resolved timestamps from your database into your broker, so consumers know when they have seen everything up to a time. Build a projection on it."
+skills = ["changefeeds", "resolved timestamps"]
+
+[[quest]]
+id = "s-db-5-service"
+title = "Database 5: As a Service"
+track = "data"
+kind = "raid"
+brief = "Offer your database on your cloud as a managed service with provisioning, backups to your object store, scaling by adding nodes and tenant isolation. Run the Bazaar's orders and ledger on it."
+skills = ["database service operations"]
+
+[[quest]]
+id = "s-db-6-correctness"
+title = "Database 6: Correctness Campaign"
+track = "data"
+kind = "raid"
+brief = "Run your nemesis, your deterministic simulator and your linearizability and transaction checkers against the database for a month, fixing every anomaly. Publish the analysis in the style of a Jepsen report."
+skills = ["database verification", "anomaly hunting"]
+
+[[quest]]
+id = "s-consensus-library"
+title = "A Consensus Library"
+track = "distsys"
+kind = "raid"
+brief = "Extract your Raft into a reusable library with a clean storage and transport interface, documentation and the full test suite, and make two of your systems use it. Get one outside project to try it."
+skills = ["library design", "consensus APIs"]
+
+[[quest]]
+id = "s-coordination-service"
+title = "A Coordination Service"
+track = "distsys"
+kind = "raid"
+brief = "Build a coordination service on your consensus library with sessions, ephemeral keys, watches, leases and fencing revisions. Replace etcd for your orchestrator's leader elections."
+skills = ["coordination services", "sessions and leases"]
+
+[[quest]]
+id = "s-truetime"
+title = "Your Own TrueTime"
+track = "distsys"
+kind = "raid"
+brief = "Build a time service from GPS or PTP sources where available and NTP otherwise, that exposes bounded uncertainty to clients, and use it for externally consistent transactions in your database. Measure uncertainty across your hosts."
+skills = ["time services", "external consistency"]
+
+[[quest]]
+id = "s-sim-framework"
+title = "A Simulation Framework"
+track = "distsys"
+kind = "raid"
+brief = "Build a deterministic simulation framework that any of your services can run inside with simulated network, disk, clock and failures, with seed replay and shrinking. Port two systems onto it."
+skills = ["simulation frameworks", "failure shrinking"]
+
+[[quest]]
+id = "s-verified-protocol"
+title = "A Verified Protocol"
+track = "distsys"
+kind = "raid"
+brief = "Prove a safety property of your replication protocol with a proof assistant or a verification tool such as Ivy, Dafny or TLAPS, not just model checking. Write what the proof covers and what it assumes."
+skills = ["formal verification", "proof assistants"]
+
+[[quest]]
+id = "s-crdt-database"
+title = "A CRDT Store"
+track = "distsys"
+kind = "raid"
+brief = "Build a geo distributed store of JSON documents with CRDT merge, causal delivery and garbage collection of metadata. Run collaborative carts on it across three regions with partitions."
+skills = ["JSON CRDTs", "causal delivery"]
+
+[[quest]]
+id = "s-chaos-research"
+title = "Find Bugs in Real Systems"
+track = "distsys"
+kind = "raid"
+brief = "Point your nemesis and checkers at two open source distributed databases or brokers you did not write, and look for anomalies against their documented guarantees. Report any finding responsibly to the maintainers."
+skills = ["distributed systems testing", "responsible disclosure"]
+
+[[quest]]
+id = "s-gossip-platform"
+title = "Membership for Everything"
+track = "distsys"
+kind = "dungeon"
+brief = "Package your gossip membership as a library with failure detection, metadata dissemination and encryption, and use it in your broker and your cloud's host fleet. Test it at a thousand simulated nodes."
+skills = ["membership libraries"]
+
+[[quest]]
+id = "s-scheduler-research"
+title = "Better Scheduling"
+track = "distsys"
+kind = "raid"
+brief = "Implement a scheduling approach from a research paper (Borg style, Firmament flow based, or Omega shared state) in your orchestrator and compare it with your first scheduler on replayed traces."
+skills = ["cluster scheduling research", "trace replay"]
+
+[[quest]]
+id = "s-telescope-1-ingest"
+title = "Telescope 1: One Pipeline"
+track = "observe"
+kind = "raid"
+brief = "Start Telescope, your telemetry backend: one OTLP ingestion tier for metrics, logs, traces and profiles with tenant quotas, backpressure and a write ahead log. Ingest everything the Bazaar and your cloud emit."
+skills = ["telemetry ingestion", "multi signal pipelines"]
+
+[[quest]]
+id = "s-telescope-2-storage"
+title = "Telescope 2: Columnar Storage"
+track = "observe"
+kind = "raid"
+brief = "Store all signals in a columnar format on your object storage with compaction, downsampling and retention tiers, merging your TSDB and trace store into one. Report bytes per sample and per span."
+skills = ["columnar telemetry storage", "compaction"]
+
+[[quest]]
+id = "s-telescope-3-query"
+title = "Telescope 3: Query Everything"
+track = "observe"
+kind = "raid"
+brief = "Give Telescope a query language that joins metrics, logs and traces (a PromQL superset or your own) with a distributed query engine. Answer a question that spans all three signals in one query."
+skills = ["query languages", "distributed query execution"]
+
+[[quest]]
+id = "s-telescope-4-alerting"
+title = "Telescope 4: Alerting and SLOs"
+track = "observe"
+kind = "raid"
+brief = "Add rule evaluation, SLO burn rate alerting, routing, silencing and incident grouping to Telescope. Move all your lab's alerts onto it."
+skills = ["alerting engines", "SLO evaluation"]
+
+[[quest]]
+id = "s-telescope-5-ui"
+title = "Telescope 5: Exploring"
+track = "observe"
+kind = "raid"
+brief = "Build an exploration interface for Telescope that pivots from a metric spike to exemplar traces, their logs and profiles in two clicks. Debug a planted incident with nothing else."
+skills = ["observability UX", "signal correlation"]
+
+[[quest]]
+id = "s-telescope-6-scale"
+title = "Telescope 6: Scale and Cost"
+track = "observe"
+kind = "raid"
+brief = "Scale Telescope horizontally to ten times your lab's telemetry with sharding, caching and query limits, and compute its cost per GB against a hosted service. Publish the comparison."
+skills = ["observability at scale", "cost benchmarking"]
+
+[[quest]]
+id = "s-reliability-platform"
+title = "A Reliability Platform"
+track = "sre"
+kind = "raid"
+brief = "Build a reliability platform that ties SLOs, error budget policies, deploy gates, incident records and postmortem actions together with an API. Make error budget exhaustion automatically slow releases for that service."
+skills = ["reliability platforms", "error budget automation"]
+
+[[quest]]
+id = "s-chaos-service"
+title = "Chaos as a Service"
+track = "sre"
+kind = "raid"
+brief = "Turn your chaos tool into a multi tenant service for your cloud and orchestrator with experiment templates, safety limits, scheduling and reports. Let another person run experiments safely on their service."
+skills = ["chaos platforms", "experiment safety"]
+
+[[quest]]
+id = "s-incident-platform"
+title = "An Incident Platform"
+track = "sre"
+kind = "raid"
+brief = "Build an incident management system with paging, escalation, roles, timelines, status pages and postmortem workflows, integrated with Telescope. Run your next game days on it."
+skills = ["incident management systems", "paging"]
+
+[[quest]]
+id = "s-capacity-engine"
+title = "A Capacity Engine"
+track = "sre"
+kind = "raid"
+brief = "Build a capacity planning engine that forecasts demand per service from telemetry, converts it to resources with load test derived models and recommends purchases for your cloud. Backtest it on six months of data."
+skills = ["capacity forecasting", "resource modeling"]
+
+[[quest]]
+id = "s-resilience-benchmark"
+title = "A Resilience Benchmark"
+track = "sre"
+kind = "raid"
+brief = "Design a benchmark that scores how well a microservice system survives standard faults (latency, partitions, crashes, overload) and run it on the Bazaar and on a public demo application. Publish the suite and the scores."
+skills = ["resilience benchmarking", "fault catalogs"]
+
+[[quest]]
+id = "s-sre-book"
+title = "Your Operations Handbook"
+track = "sre"
+kind = "dungeon"
+brief = "Write the operations handbook for your whole cloud: architecture, on call, runbooks, incident process and recovery procedures, tested by having someone else run a recovery from it alone."
+skills = ["operations documentation", "recovery procedures"]
+
+[[quest]]
+id = "s-kms"
+title = "A Key Management Service"
+track = "security"
+kind = "raid"
+brief = "Build a KMS for your cloud with key hierarchies, envelope encryption APIs, rotation, grants through your IAM and a hardware or software HSM root. Make your block and object storage use it."
+skills = ["KMS design", "key hierarchies"]
+
+[[quest]]
+id = "s-secrets-service"
+title = "A Secrets Service"
+track = "security"
+kind = "raid"
+brief = "Build a secrets service with versioned secrets, dynamic database credentials for your DBaaS, leases, rotation and audit, authenticated by workload identity. Remove every static secret from the Bazaar."
+skills = ["secrets service design", "dynamic credentials"]
+
+[[quest]]
+id = "s-identity-ca"
+title = "A Workload Identity Provider"
+track = "security"
+kind = "raid"
+brief = "Build a workload identity provider that attests VMs, pods and functions on your cloud and issues SPIFFE SVIDs and OIDC tokens that other clouds accept through federation. Call a public cloud API from your cloud with no stored key."
+skills = ["workload attestation", "identity federation"]
+
+[[quest]]
+id = "s-detection-platform"
+title = "A Detection Platform"
+track = "security"
+kind = "raid"
+brief = "Build a detection platform over your cloud's audit logs, flow logs and runtime events with detections as code, a test harness, correlation and response actions. Catch a red team run against your own cloud."
+skills = ["detection platforms", "security analytics"]
+
+[[quest]]
+id = "s-security-review-own-cloud"
+title = "Audit Your Own Cloud"
+track = "security"
+kind = "raid"
+brief = "Commission a security review of your own cloud: threat model every service, fuzz every API, attempt tenant escapes at every layer, and fix the findings. Publish the review and the fixes."
+skills = ["security review", "multi tenant threat modeling"]
+
+[[quest]]
+id = "s-faas-1-platform"
+title = "Functions 1: On Your Cloud"
+track = "serverless"
+kind = "raid"
+brief = "Rebuild your FaaS on your cloud and orchestrator with microVM isolation, snapshot restore, event triggers from your broker and object store, and per invocation billing. Run the cart API on it."
+skills = ["FaaS on custom infrastructure", "event sources"]
+
+[[quest]]
+id = "s-faas-2-workflows"
+title = "Functions 2: Durable Workflows"
+track = "serverless"
+kind = "raid"
+brief = "Add durable workflows to your FaaS with your durable execution library, timers, signals and versioning, plus a visual history. Run the order saga on it through crashes."
+skills = ["workflow services", "durable timers"]
+
+[[quest]]
+id = "s-faas-3-edge"
+title = "Functions 3: At the Edge"
+track = "serverless"
+kind = "raid"
+brief = "Run Wasm functions on your CDN's edge nodes with a key value store replicated from the core, deployed globally in seconds. Serve the storefront personalization from it."
+skills = ["edge runtimes", "global deployment"]
+
+[[quest]]
+id = "s-faas-4-scale"
+title = "Functions 4: Scale to the Sky"
+track = "serverless"
+kind = "raid"
+brief = "Scale your FaaS to thousands of concurrent invocations with placement across hosts, warm pool management and fair sharing between tenants. Report cold start rate, density and cost per million invocations."
+skills = ["FaaS scaling", "density"]
+
+[[quest]]
+id = "s-faas-5-dx"
+title = "Functions 5: Developer Experience"
+track = "serverless"
+kind = "dungeon"
+brief = "Give your FaaS a CLI, local emulation, logs and traces streaming and templates, so a newcomer deploys a function in five minutes. Watch someone do it and fix what slowed them."
+skills = ["developer tooling", "local emulation"]
+
+[[quest]]
+id = "s-platform-open-source"
+title = "A Platform Others Install"
+track = "platform"
+kind = "raid"
+brief = "Package your platform pieces (operator, golden paths, portal plugins, policies) as an installable distribution with docs and an upgrade path, and get an outside team running it. Support their first upgrade."
+skills = ["platform distribution", "upgrade paths"]
+
+[[quest]]
+id = "s-platform-on-own-cloud"
+title = "The Platform on Your Cloud"
+track = "platform"
+kind = "raid"
+brief = "Run your internal developer platform entirely on your own cloud, orchestrator, Forge, Ship and Telescope, so a team goes from template to production on infrastructure you wrote. Measure the experience against a public cloud."
+skills = ["full stack platforms", "integration"]
+
+[[quest]]
+id = "s-finops-engine"
+title = "A FinOps Engine"
+track = "platform"
+kind = "raid"
+brief = "Build a cost engine that ingests billing from your cloud and a public one, allocates shared costs, forecasts, detects anomalies and recommends commitments and rightsizing. Run it for three months and verify the savings."
+skills = ["cost engines", "allocation models"]
+
+[[quest]]
+id = "s-policy-engine"
+title = "A Policy Engine"
+track = "platform"
+kind = "raid"
+brief = "Build a policy engine with your own policy language or a Cedar or Rego compatible evaluator, with partial evaluation, decision logs and sub millisecond decisions. Use it for admission, IAM conditions and Forge plans."
+skills = ["policy engines", "partial evaluation"]
+
+[[quest]]
+id = "s-tenancy-framework"
+title = "A Tenancy Framework"
+track = "platform"
+kind = "raid"
+brief = "Extract tenant routing, isolation tiers, metering, quotas and migration between cells into a framework any service of the Bazaar adopts with a few lines. Move one large tenant between cells live."
+skills = ["tenancy frameworks", "cell migration"]
+
+[[quest]]
+id = "s-platform-metrics-research"
+title = "Does the Platform Help"
+track = "platform"
+kind = "dungeon"
+brief = "Run a structured study of whether your platform improves delivery, reliability and developer satisfaction, with a baseline, a comparison group and honest statistics. Publish the findings."
+skills = ["platform research", "measurement"]
+
+[[quest]]
+id = "s-carbon-platform"
+title = "A Carbon Aware Platform"
+track = "platform"
+kind = "raid"
+brief = "Make your platform carbon aware: per workload energy and carbon accounting, carbon aware placement of flexible work across your regions and reports per team. Report the reduction over a month."
+skills = ["carbon accounting", "carbon aware placement"]
+
+[[quest]]
+id = "s-boss-cloud-of-your-own"
+title = "BOSS: A Cloud of Your Own"
+track = "foundations"
+kind = "boss"
+brief = "Run the entire Bazaar on infrastructure you built: your cloud's hosts, VPCs, volumes and object storage, your orchestrator on your runtime, your mesh, your broker, your database, Telescope, Forge and Ship, behind your IAM and KMS. Someone else deploys an application onto it from your docs, and the whole stack survives a region failure, a release and your chaos service without breaking its SLOs."
+skills = ["everything from S-Rank"]

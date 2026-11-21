@@ -1,0 +1,1436 @@
+# Assessment bank. Two questions per (track, gate) for every gate E, D, C, B, A
+# where the track has quests. answer is the 1 based index of the right option.
+# Run `python3 system.py lint cloud` to see which gates still need questions.
+
+# ---------------------------------------------------------------- foundations
+
+[[question]]
+track = "foundations"
+gate = "E"
+prompt = "Which identity should you use for daily administration of a new cloud account?"
+options = ["The root or owner identity, protected with MFA", "A separate administrator identity with MFA", "A shared team login for the root identity", "An access key created for the root identity"]
+answer = 2
+explain = "The root identity is for the few tasks only it can do; daily work uses a separate, MFA protected admin identity."
+
+[[question]]
+track = "foundations"
+gate = "E"
+prompt = "What is an availability zone?"
+options = ["A country in which the provider sells services", "A CDN edge location close to users", "One or more isolated data centers inside a region, with independent power and networking", "A billing boundary for a group of accounts"]
+answer = 3
+explain = "A region contains several zones that fail independently but are connected by low latency links."
+
+[[question]]
+track = "foundations"
+gate = "D"
+prompt = "A script calling a cloud control plane API in a loop starts getting throttling errors. What is the recommended fix?"
+options = ["Retry immediately until the call succeeds", "Switch to another region for the remaining calls", "Sleep exactly one second between every retry", "Retry with exponential backoff and jitter"]
+answer = 4
+explain = "Backoff reduces load on the API and jitter keeps many clients from retrying in lockstep."
+
+[[question]]
+track = "foundations"
+gate = "D"
+prompt = "A VM is stopped, not terminated. What do you typically still pay for?"
+options = ["Its attached block storage volumes", "Its vCPU hours", "Its memory hours", "Nothing at all"]
+answer = 1
+explain = "Compute billing stops, but disks (and reserved addresses) keep costing money."
+
+[[question]]
+track = "foundations"
+gate = "C"
+prompt = "An organization policy (SCP) denies `ec2:RunInstances` outside eu-west-1. An account administrator with full admin rights calls it in us-east-1. What happens?"
+options = ["It succeeds because the caller is an administrator", "It is denied", "It succeeds but is flagged in the audit log", "It succeeds only from the web console"]
+answer = 2
+explain = "SCPs set the maximum permissions for every principal in the account, administrators included."
+
+[[question]]
+track = "foundations"
+gate = "C"
+prompt = "Which kind of traffic is usually the most expensive per GB in a public cloud?"
+options = ["Inbound traffic from the internet", "Traffic within one zone over private addresses", "Outbound traffic to the internet", "Traffic to object storage through a gateway endpoint in the same region"]
+answer = 3
+explain = "Internet egress is billed at the highest rates; ingress and same zone private traffic are usually free."
+
+[[question]]
+track = "foundations"
+gate = "B"
+prompt = "Right after creating an IAM role, an attempt to assume it fails, and the same call succeeds ten seconds later. What is the most likely cause?"
+options = ["Clock skew on your machine", "A regional outage", "API rate limiting", "Eventual consistency in the IAM control plane"]
+answer = 4
+explain = "IAM changes propagate asynchronously; automation must wait or retry after creating principals."
+
+[[question]]
+track = "foundations"
+gate = "B"
+prompt = "What does static stability mean for a service?"
+options = ["It keeps working when a dependency such as the control plane is impaired, without needing to change anything", "Its configuration is stored statically in code", "It runs a fixed number of instances that never change", "It is never redeployed"]
+answer = 1
+explain = "A statically stable data plane has what it needs already provisioned and cached, so control plane failures do not stop it."
+
+[[question]]
+track = "foundations"
+gate = "A"
+prompt = "Moving VMs to the cloud as they are, with no code changes, is which migration strategy?"
+options = ["Refactor", "Rehost", "Repurchase", "Retire"]
+answer = 2
+explain = "Rehosting is lift and shift; replatforming and refactoring change the application."
+
+[[question]]
+track = "foundations"
+gate = "A"
+prompt = "What does an external key store (keys held outside the provider) mainly give a regulated customer?"
+options = ["Faster encryption of large objects", "Free key management", "The ability to make provider held data unreadable by withholding the key", "Automatic replication of keys to every region"]
+answer = 3
+explain = "If the provider must call out to a key you control, revoking it cuts off decryption."
+
+# ---------------------------------------------------------------- compute
+
+[[question]]
+track = "compute"
+gate = "E"
+prompt = "What does IMDSv2 require that IMDSv1 did not?"
+options = ["A TLS client certificate", "Root privileges inside the VM", "A public IP address", "A session token obtained with a PUT request and sent in a header"]
+answer = 4
+explain = "The token step blocks simple GET based SSRF from reaching instance credentials."
+
+[[question]]
+track = "compute"
+gate = "E"
+prompt = "Which component applies user data on the first boot of a typical Linux cloud image?"
+options = ["cloud-init", "cron", "GRUB", "systemd-networkd"]
+answer = 1
+explain = "cloud-init reads the datasource, including user data, and runs its stages at boot."
+
+[[question]]
+track = "compute"
+gate = "D"
+prompt = "A target tracking policy aims for 50 percent average CPU. Four instances average 80 percent. About how many instances will it scale to?"
+options = ["4", "5", "7", "8"]
+answer = 3
+explain = "4 x 80 / 50 = 6.4, and target tracking rounds capacity up, so 7."
+
+[[question]]
+track = "compute"
+gate = "D"
+prompt = "On AWS, how much warning does a Spot Instance get before it is interrupted?"
+options = ["None", "Two minutes", "30 seconds", "Ten minutes"]
+answer = 2
+explain = "AWS sends the interruption notice two minutes ahead; GCP preemptible VMs get about 30 seconds."
+
+[[question]]
+track = "compute"
+gate = "C"
+prompt = "Which tool builds a machine image by launching a temporary VM, provisioning it and saving the result as an image?"
+options = ["Vagrant", "Terraform", "cloud-init", "Packer"]
+answer = 4
+explain = "Packer automates the build, provision and snapshot cycle for many platforms."
+
+[[question]]
+track = "compute"
+gate = "C"
+prompt = "What happens to data on a local instance store (ephemeral NVMe) disk when the instance is stopped and started again?"
+options = ["It is lost", "It is preserved", "It is copied to a snapshot automatically", "It is preserved only on Arm instances"]
+answer = 1
+explain = "Instance store lives on the host; a stop moves the VM to other hardware and the data is gone."
+
+[[question]]
+track = "compute"
+gate = "B"
+prompt = "In the KVM API, which ioctl runs a vCPU until the next VM exit?"
+options = ["KVM_CREATE_VM", "KVM_RUN", "KVM_SET_USER_MEMORY_REGION", "KVM_GET_API_VERSION"]
+answer = 2
+explain = "The VMM loops on KVM_RUN on each vCPU fd and handles the exit reason it returns."
+
+[[question]]
+track = "compute"
+gate = "B"
+prompt = "What does CPU steal time inside a guest measure?"
+options = ["Time spent in the guest kernel", "Time waiting on disk I/O", "Time handling interrupts", "Time the vCPU was ready to run but the hypervisor ran something else"]
+answer = 4
+explain = "Steal time is involuntary wait caused by contention on the physical host."
+
+[[question]]
+track = "compute"
+gate = "A"
+prompt = "What does NVIDIA MIG provide?"
+options = ["Time slicing of one GPU between pods", "GPU access over the network", "Hardware partitioned GPU instances with isolated memory and compute", "Pooling of GPUs across nodes"]
+answer = 3
+explain = "Multi-Instance GPU splits one physical GPU into isolated slices; time slicing shares without isolation."
+
+[[question]]
+track = "compute"
+gate = "A"
+prompt = "How does Kernel Samepage Merging (KSM) increase VM density?"
+options = ["By merging identical memory pages across VMs into one copy on write page", "By compressing guest disks", "By swapping idle VMs to SSD", "By lowering vCPU clock speed"]
+answer = 1
+explain = "KSM deduplicates identical pages, which is common across VMs running the same OS."
+
+# ---------------------------------------------------------------- network
+
+[[question]]
+track = "network"
+gate = "E"
+prompt = "How many IPv4 addresses does a /20 block contain?"
+options = ["1024", "2048", "4096", "8192"]
+answer = 3
+explain = "2 to the power of (32 - 20) is 4096."
+
+[[question]]
+track = "network"
+gate = "E"
+prompt = "A security group allows inbound TCP 80 and has no outbound rules for the return traffic. Do responses reach the client?"
+options = ["No, an outbound rule for ephemeral ports is required", "Yes, because security groups are stateful", "Only for IPv6 clients", "Only if a network ACL also allows them"]
+answer = 2
+explain = "Security groups track connections and allow return traffic automatically; network ACLs are the stateless ones."
+
+[[question]]
+track = "network"
+gate = "D"
+prompt = "A VM in a private subnet with no public address must download packages from the internet. What does its subnet's route table need?"
+options = ["A default route to the internet gateway", "A route to a VPC endpoint", "Nothing, private VMs can always reach out", "A default route to a NAT gateway"]
+answer = 4
+explain = "NAT translates private sources for outbound traffic while keeping the VM unreachable from outside."
+
+[[question]]
+track = "network"
+gate = "D"
+prompt = "Which kind of load balancer can send `/orders` and `/catalog` to different backends?"
+options = ["A layer 7 application load balancer", "A layer 4 network load balancer", "DNS round robin", "A NAT gateway"]
+answer = 1
+explain = "Path routing needs the HTTP request, which only an L7 balancer reads."
+
+[[question]]
+track = "network"
+gate = "C"
+prompt = "A pod with the default `ndots:5` resolves `api.example.com` and DNS logs show several failed queries first. Why?"
+options = ["DNSSEC validation failed", "The name has fewer than five dots, so search domains are tried before the name itself", "CoreDNS only answers AAAA queries", "The cache was cold"]
+answer = 2
+explain = "Names with fewer dots than ndots are tried with each search suffix first; a trailing dot avoids it."
+
+[[question]]
+track = "network"
+gate = "C"
+prompt = "VPC A is peered with B, and B with C. Can A reach C through B?"
+options = ["Yes, routes propagate through B", "Yes, but only for IPv6", "Only through a NAT gateway in B", "No, peering is not transitive"]
+answer = 4
+explain = "Peering connects exactly two VPCs; transit needs a hub such as a transit gateway."
+
+[[question]]
+track = "network"
+gate = "B"
+prompt = "VXLAN carries Ethernet frames inside which transport?"
+options = ["TCP port 443", "GRE", "UDP, usually port 4789", "IPsec ESP"]
+answer = 3
+explain = "VXLAN is MAC in UDP with a 24 bit network identifier."
+
+[[question]]
+track = "network"
+gate = "B"
+prompt = "What is the main advantage of Maglev hashing over hash modulo N when one backend is removed?"
+options = ["Most flows keep their backend, so few connections break", "It encrypts flow keys", "It needs no lookup table", "It always uses less memory"]
+answer = 1
+explain = "Maglev's table changes minimally on membership changes, unlike modulo which remaps almost everything."
+
+[[question]]
+track = "network"
+gate = "A"
+prompt = "Why run BFD alongside BGP over redundant VPN tunnels?"
+options = ["To encrypt BGP sessions", "To compress routes", "To assign tunnel addresses", "To detect a failed path in well under a second instead of waiting for BGP hold timers"]
+answer = 4
+explain = "BFD provides fast liveness detection that tears the BGP session down quickly."
+
+[[question]]
+track = "network"
+gate = "A"
+prompt = "What do NAT64 and DNS64 together let IPv6 only clients do?"
+options = ["Reach IPv6 servers over an IPv4 core", "Reach IPv4 only servers through synthesized AAAA records and translation", "Get IPv4 addresses from DHCP", "Avoid DNS entirely"]
+answer = 2
+explain = "DNS64 synthesizes AAAA records in the NAT64 prefix, and NAT64 translates the packets to IPv4."
+
+# ---------------------------------------------------------------- storage
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "What does a presigned object URL grant?"
+options = ["Permanent public read on the bucket", "Anonymous write to any bucket", "Time limited access to one operation on one object, using the signer's permissions", "Access to every object in the account"]
+answer = 3
+explain = "The URL embeds a signature and expiry; it can do no more than the signer could."
+
+[[question]]
+track = "storage"
+gate = "E"
+prompt = "Which kind of storage is used through an HTTP API with keys, rather than mounted as a disk?"
+options = ["Object storage", "Block storage", "File storage", "Instance store"]
+answer = 1
+explain = "Object stores expose PUT, GET and LIST over HTTP; block and file storage are mounted."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "What does point in time recovery of a managed database usually do?"
+options = ["Rewinds the running instance in place", "Restores only the schema", "Restores the latest nightly snapshot", "Creates a new instance with the data as of the chosen time"]
+answer = 4
+explain = "PITR replays logs on top of a snapshot into a new instance, leaving the original untouched."
+
+[[question]]
+track = "storage"
+gate = "D"
+prompt = "Which problem does PgBouncer solve?"
+options = ["Replicating PostgreSQL across regions", "Too many client connections, by pooling them onto fewer server connections", "Taking backups", "Caching query results"]
+answer = 2
+explain = "Each PostgreSQL connection is a process; a pooler multiplexes many clients onto few."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "In DynamoDB style tables, what does an item's partition key decide?"
+options = ["The sort order of the whole table", "The names of its secondary indexes", "Which partition stores it, and so how load spreads", "Its time to live"]
+answer = 3
+explain = "Keys are hashed to partitions; a skewed key concentrates traffic on one partition."
+
+[[question]]
+track = "storage"
+gate = "C"
+prompt = "What is a cache stampede?"
+options = ["A cache server running out of memory", "Many requests missing on the same expired hot key at once and all hitting the database", "Writes overtaking reads in a replica", "An eviction policy that removes the newest keys"]
+answer = 2
+explain = "Coalescing requests or refreshing early prevents the herd."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "With Reed Solomon coding of 4 data and 2 parity shards, how many lost shards can be tolerated?"
+options = ["1", "2", "4", "6"]
+answer = 2
+explain = "Any 4 of the 6 shards reconstruct the data, so up to 2 may be lost at 1.5x overhead."
+
+[[question]]
+track = "storage"
+gate = "B"
+prompt = "In an LSM tree, what do bloom filters on SSTables save?"
+options = ["Disk reads for keys that are not in a table", "Write amplification during compaction", "Memory used by the memtable", "fsync calls on the write ahead log"]
+answer = 1
+explain = "A negative bloom filter answer lets a read skip that SSTable entirely."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "What does RPO measure?"
+options = ["How long recovery takes", "How often backups are tested", "The share of requests served during recovery", "The maximum acceptable data loss, measured in time"]
+answer = 4
+explain = "Recovery point objective is how far back in time you may lose writes; RTO is the time to recover."
+
+[[question]]
+track = "storage"
+gate = "A"
+prompt = "What does object lock in compliance mode guarantee?"
+options = ["Only the root user may delete locked objects", "No one, the root user included, can delete the object or shorten its retention before it expires", "Objects are replicated to another region", "Objects are encrypted with a customer key"]
+answer = 2
+explain = "Governance mode can be bypassed with a permission; compliance mode cannot."
+
+# ---------------------------------------------------------------- containers
+
+[[question]]
+track = "containers"
+gate = "E"
+prompt = "A container exits with code 137. What usually happened?"
+options = ["It exited normally", "It failed to find its command", "It was killed with SIGKILL, often by the OOM killer", "It received SIGTERM and handled it"]
+answer = 3
+explain = "137 is 128 + 9, the number of SIGKILL."
+
+[[question]]
+track = "containers"
+gate = "E"
+prompt = "Why can containers on a user defined Docker network reach each other by name, but not on the default bridge?"
+options = ["The default bridge has no IP addresses", "Name resolution needs host networking", "User defined networks are faster", "Docker's embedded DNS serves only user defined networks"]
+answer = 4
+explain = "The embedded DNS server resolves container names on user defined networks only."
+
+[[question]]
+track = "containers"
+gate = "D"
+prompt = "With this Dockerfile, `docker stop` always takes ten seconds. Why?"
+code = '''
+FROM python:3.13-slim
+COPY app.py .
+CMD python app.py
+'''
+options = ["Shell form runs `/bin/sh -c` as PID 1, which does not forward SIGTERM to Python", "Python ignores SIGTERM by default", "The image has no HEALTHCHECK", "COPY made the image too large"]
+answer = 1
+explain = "Use exec form, `CMD [\"python\", \"app.py\"]`, so the app is PID 1 and gets the signal."
+
+[[question]]
+track = "containers"
+gate = "D"
+prompt = "Which kernel feature enforces a container's memory limit?"
+options = ["Namespaces", "cgroups", "seccomp", "Capabilities"]
+answer = 2
+explain = "Namespaces isolate what a process sees; cgroups limit what it uses."
+
+[[question]]
+track = "containers"
+gate = "C"
+prompt = "In OverlayFS, what is created when you delete a file that exists in a lower layer?"
+options = ["Nothing, the lower file is deleted", "A copy of the file in the work directory", "A whiteout entry in the upper layer", "A hard link in the lower layer"]
+answer = 3
+explain = "Lower layers are read only, so a whiteout hides the file in the merged view."
+
+[[question]]
+track = "containers"
+gate = "C"
+prompt = "Which mechanism does Docker's default security profile use to block dangerous system calls?"
+options = ["AppArmor", "Capabilities", "SELinux", "seccomp with BPF filters"]
+answer = 4
+explain = "The default seccomp profile filters syscalls; AppArmor and SELinux control file and resource access."
+
+[[question]]
+track = "containers"
+gate = "B"
+prompt = "Why does a container runtime call `pivot_root`?"
+options = ["To make the image's root filesystem the root of the container's mount namespace", "To create a new PID namespace", "To set cgroup limits", "To drop capabilities"]
+answer = 1
+explain = "pivot_root swaps the root mount, and the old root is then unmounted so the host is unreachable."
+
+[[question]]
+track = "containers"
+gate = "B"
+prompt = "What does the pause container in a Kubernetes pod do?"
+options = ["Pauses containers that exceed their limits", "Holds the pod's shared namespaces, such as network and IPC, for the other containers", "Runs the readiness probes", "Pulls images for the pod"]
+answer = 2
+explain = "It is the sandbox anchor; app containers join its namespaces and survive each other's restarts."
+
+[[question]]
+track = "containers"
+gate = "A"
+prompt = "How does gVisor isolate containers?"
+options = ["A full hardware VM per container", "A stricter seccomp profile only", "A user space kernel that handles the application's system calls", "Running containers as root in a user namespace"]
+answer = 3
+explain = "gVisor's Sentry implements the Linux syscall surface in user space; Kata is the VM based approach."
+
+[[question]]
+track = "containers"
+gate = "A"
+prompt = "What can a containerd NRI plugin do?"
+options = ["Replace the image store", "Adjust container specs and resources at lifecycle events", "Serve the Kubernetes API", "Sign images on pull"]
+answer = 2
+explain = "The Node Resource Interface hooks pod and container lifecycle to adjust things like cgroups and devices."
+
+# ---------------------------------------------------------------- k8s
+
+[[question]]
+track = "k8s"
+gate = "E"
+prompt = "You delete one pod of a Deployment with three replicas. What happens?"
+options = ["The Deployment scales down to two", "The ReplicaSet creates a replacement pod", "The Service stops routing to all pods", "Nothing until you run kubectl apply again"]
+answer = 2
+explain = "The ReplicaSet controller keeps the observed pod count at the desired count."
+
+[[question]]
+track = "k8s"
+gate = "E"
+prompt = "What is the fully qualified DNS name of Service `catalog` in namespace `prod` in a default cluster?"
+options = ["prod.catalog.cluster.local", "catalog.prod.pod.cluster.local", "catalog.svc.prod.cluster.local", "catalog.prod.svc.cluster.local"]
+answer = 4
+explain = "Services resolve as name.namespace.svc followed by the cluster domain."
+
+[[question]]
+track = "k8s"
+gate = "D"
+prompt = "Every container in a pod sets CPU and memory requests equal to their limits. What QoS class does the pod get?"
+options = ["Guaranteed", "Burstable", "BestEffort", "Critical"]
+answer = 1
+explain = "Requests equal to limits for all resources in all containers makes the pod Guaranteed."
+
+[[question]]
+track = "k8s"
+gate = "D"
+prompt = "What happens when a pod's readiness probe starts failing?"
+options = ["The container is restarted", "The pod is evicted from the node", "The pod is removed from Service endpoints but keeps running", "The Deployment rolls back"]
+answer = 3
+explain = "Readiness controls traffic; liveness failures cause restarts."
+
+[[question]]
+track = "k8s"
+gate = "C"
+prompt = "A Deployment has 3 replicas, `maxSurge: 1` and `maxUnavailable: 0`. What is the most pods that exist at once during a rollout?"
+options = ["3", "5", "6", "4"]
+answer = 4
+explain = "Surge allows one pod above the desired count, and none may be unavailable."
+
+[[question]]
+track = "k8s"
+gate = "C"
+prompt = "A node has the taint `dedicated=db:NoSchedule`. Which new pods can be scheduled on it?"
+options = ["Only pods with a matching toleration", "Only pods with node affinity for it", "Any pod, the taint is only a hint", "No pods at all"]
+answer = 1
+explain = "A toleration permits scheduling there; it does not force it, which is why affinity is often added too."
+
+[[question]]
+track = "k8s"
+gate = "B"
+prompt = "What does it mean that Kubernetes controllers are level triggered?"
+options = ["They act only on events with a high priority", "They reconcile from the current observed state toward the desired state, without needing every event", "They run only on the control plane leader", "They process events strictly in order"]
+answer = 2
+explain = "A missed event does no harm because the next reconcile compares whole states."
+
+[[question]]
+track = "k8s"
+gate = "B"
+prompt = "What does a finalizer on an object do?"
+options = ["Validates the object on create", "Sets default values", "Blocks the object's deletion until a controller removes the finalizer", "Prevents updates to the object"]
+answer = 3
+explain = "Deletion sets a deletion timestamp, and the object stays until its finalizers list is empty."
+
+[[question]]
+track = "k8s"
+gate = "A"
+prompt = "When does a CRD need a conversion webhook?"
+options = ["When it has a status subresource", "When it has more than one served version with different schemas", "When it uses CEL validation", "When it is cluster scoped"]
+answer = 2
+explain = "Without a webhook only the None strategy is available, which works only if schemas are identical."
+
+[[question]]
+track = "k8s"
+gate = "A"
+prompt = "A latency sensitive pod is throttled heavily although its average CPU use is far below its limit. What is the usual cause?"
+options = ["The node has too little memory", "kube-proxy is in IPVS mode", "The pod is in the BestEffort class", "CFS quota is enforced per short period, so bursts exhaust it"]
+answer = 4
+explain = "The limit becomes a quota per 100 ms period; a burst of threads uses it up early and waits for the next period."
+
+# ---------------------------------------------------------------- iac
+
+[[question]]
+track = "iac"
+gate = "E"
+prompt = "What does `-/+` next to a resource in a Terraform plan mean?"
+options = ["The resource will be updated in place", "The resource will be destroyed and created again", "The resource will be read only", "The resource will be imported"]
+answer = 2
+explain = "A change to an attribute that forces replacement shows as destroy then create."
+
+[[question]]
+track = "iac"
+gate = "E"
+prompt = "Why should `terraform.tfstate` not be committed to git?"
+options = ["It can hold secrets and causes conflicts; it belongs in a locked remote backend", "It is regenerated on every plan", "Git cannot store JSON", "It contains only provider binaries"]
+answer = 1
+explain = "State records every attribute, including passwords, and two people editing it in git corrupts it."
+
+[[question]]
+track = "iac"
+gate = "D"
+prompt = "Three buckets are created with `count` over the list [\"a\", \"b\", \"c\"], each named from the list. You remove \"b\". What does the plan do?"
+options = ["Destroys only bucket b", "Nothing, because count ignores order", "Replaces the bucket at index 1 with c and destroys index 2", "Destroys and recreates all three"]
+answer = 3
+explain = "count tracks instances by index, so shifting the list renames index 1 and drops index 2; for_each fixes this."
+
+[[question]]
+track = "iac"
+gate = "D"
+prompt = "Which block changes a resource's address in configuration without destroying the real resource?"
+options = ["import", "removed", "lifecycle", "moved"]
+answer = 4
+explain = "moved tells Terraform the old and new addresses are the same object."
+
+[[question]]
+track = "iac"
+gate = "C"
+prompt = "What do policy tools like Conftest or OPA usually evaluate in a Terraform pipeline?"
+options = ["The plan rendered as JSON with `terraform show -json`", "The HCL text with regular expressions", "The provider binaries", "The state lock file"]
+answer = 1
+explain = "The JSON plan has resolved values and the planned actions, which policies can reason about."
+
+[[question]]
+track = "iac"
+gate = "C"
+prompt = "What does `terraform plan -refresh-only` show?"
+options = ["The changes needed to match the configuration", "Only the resources with lifecycle rules", "How real infrastructure has drifted from state, without proposing config changes", "The cost of the plan"]
+answer = 3
+explain = "Refresh only mode updates state from reality and reports the drift."
+
+[[question]]
+track = "iac"
+gate = "B"
+prompt = "How does Terraform core talk to a provider?"
+options = ["Through a shared library loaded in process", "Through gRPC with the provider running as a separate process", "Through HTTP calls to a public registry", "Through environment variables"]
+answer = 2
+explain = "Providers are plugins launched as subprocesses speaking the plugin gRPC protocol."
+
+[[question]]
+track = "iac"
+gate = "B"
+prompt = "What does Atlantis mainly provide?"
+options = ["A Terraform language server", "A drift detection database", "A provider registry", "Plan and apply driven by pull request comments, with locks per directory"]
+answer = 4
+explain = "Atlantis runs plans on pull requests and applies them on command, locking the affected stacks."
+
+[[question]]
+track = "iac"
+gate = "A"
+prompt = "What does separating plan credentials from apply credentials mainly protect against?"
+options = ["Slow plans", "Code from an unreviewed pull request running with permission to change infrastructure", "Provider version drift", "State file corruption"]
+answer = 2
+explain = "Plans of untrusted code run with read only roles; only reviewed, merged code reaches the apply role."
+
+[[question]]
+track = "iac"
+gate = "A"
+prompt = "What is the key operating model difference between Crossplane and Terraform?"
+options = ["Crossplane continuously reconciles through controllers; Terraform changes things only when you apply", "Crossplane cannot manage cloud resources", "Terraform runs inside Kubernetes", "Crossplane has no state at all"]
+answer = 1
+explain = "Crossplane resources are Kubernetes objects that controllers keep in sync with reality."
+
+# ---------------------------------------------------------------- delivery
+
+[[question]]
+track = "delivery"
+gate = "E"
+prompt = "Why tag images with the git commit hash and not only `latest`?"
+options = ["Registries reject `latest`", "Hash tags pull faster", "It gives a traceable reference to the exact source of a build", "It makes images smaller"]
+answer = 3
+explain = "`latest` moves; a commit hash tag (and better, a digest) identifies one build."
+
+[[question]]
+track = "delivery"
+gate = "E"
+prompt = "Version 1.4.2 gets a bug fix with no API change. What is the next version under semantic versioning?"
+options = ["1.5.0", "2.0.0", "1.4.2.1", "1.4.3"]
+answer = 4
+explain = "Patch versions are for backward compatible fixes."
+
+[[question]]
+track = "delivery"
+gate = "D"
+prompt = "What is the best practice for getting a tested build into production?"
+options = ["Promote the same image digest that passed earlier environments", "Rebuild from the same commit for production", "Rebuild with production flags", "Copy the source to the production server and build there"]
+answer = 1
+explain = "Rebuilding can produce different bytes; promoting the digest ships exactly what was tested."
+
+[[question]]
+track = "delivery"
+gate = "D"
+prompt = "What does OIDC federation between CI and your cloud remove the need for?"
+options = ["Branch protection", "Long lived cloud access keys stored as CI secrets", "Container registries", "Test environments"]
+answer = 2
+explain = "The CI job trades a signed identity token for short lived cloud credentials."
+
+[[question]]
+track = "delivery"
+gate = "C"
+prompt = "What does self heal do in Argo CD?"
+options = ["Restarts crashed pods", "Rolls back a failed deploy in Git", "Reverts manual changes in the cluster to match Git", "Retries failed CI jobs"]
+answer = 3
+explain = "With self heal on, drift from the Git state is corrected automatically."
+
+[[question]]
+track = "delivery"
+gate = "C"
+prompt = "Which of these is NOT one of the four DORA metrics?"
+options = ["Deployment frequency", "Lead time for changes", "Change failure rate", "Lines of code shipped per day"]
+answer = 4
+explain = "The four are deployment frequency, lead time, change failure rate and time to restore service."
+
+[[question]]
+track = "delivery"
+gate = "B"
+prompt = "When is a GitHub Actions workflow triggered by `pull_request_target` dangerous?"
+options = ["When it checks out and runs the pull request's code with secrets or a write token available", "Whenever it runs on Linux", "When it only labels the pull request", "When the repository is private"]
+answer = 1
+explain = "That trigger runs in the base repository's context, so untrusted code gets privileged access."
+
+[[question]]
+track = "delivery"
+gate = "B"
+prompt = "What does SLSA provenance describe?"
+options = ["The vulnerabilities in an artifact", "How, where and from which sources an artifact was built", "The licenses of dependencies", "The runtime configuration of a deployment"]
+answer = 2
+explain = "Provenance is an attestation of the build process; SBOMs list contents."
+
+[[question]]
+track = "delivery"
+gate = "A"
+prompt = "What does testing every service against the previous version of its dependencies (N minus one) ensure?"
+options = ["Faster CI", "Smaller images", "Old and new versions can run side by side during a rollout in any order", "Fewer dependencies"]
+answer = 3
+explain = "In a real rollout versions coexist, so compatibility across one version step must hold."
+
+[[question]]
+track = "delivery"
+gate = "A"
+prompt = "What does a VEX document state?"
+options = ["Whether a product is actually affected by a known vulnerability", "Which licenses a product uses", "Who built an artifact", "The build cache key of an image"]
+answer = 1
+explain = "VEX lets a supplier say a CVE in a component is not exploitable in their product, cutting scanner noise."
+
+# ---------------------------------------------------------------- design
+
+[[question]]
+track = "design"
+gate = "E"
+prompt = "What is a modular monolith?"
+options = ["A monolith with one huge module", "A set of microservices sharing a database", "One deployable application split into strongly separated modules", "A monolith deployed on several servers"]
+answer = 3
+explain = "It keeps module boundaries without the costs of distribution."
+
+[[question]]
+track = "design"
+gate = "E"
+prompt = "According to the twelve factor app, where should configuration that varies between deploys live?"
+options = ["In the code, behind if statements per environment", "In the environment", "In a file baked into the image", "In the database"]
+answer = 2
+explain = "Environment variables keep one build deployable everywhere."
+
+[[question]]
+track = "design"
+gate = "D"
+prompt = "What is a bounded context in domain driven design?"
+options = ["A deployment unit with its own database", "A team's on call scope", "A security boundary between services", "A boundary within which one model and its language are consistent"]
+answer = 4
+explain = "Contexts often become services, but the concept is about the model, not deployment."
+
+[[question]]
+track = "design"
+gate = "D"
+prompt = "Which symptom most clearly signals a distributed monolith?"
+options = ["Services must be deployed together in lockstep", "Services use different languages", "Each service has its own database", "Services communicate with events"]
+answer = 1
+explain = "If services cannot ship independently, you pay for distribution without its benefits."
+
+[[question]]
+track = "design"
+gate = "C"
+prompt = "What is the strangler fig pattern?"
+options = ["Rewriting the whole system and switching over in one night", "Gradually routing functionality from the legacy system to new services behind a facade", "Splitting a database into shards", "Wrapping every service in a sidecar"]
+answer = 2
+explain = "Routes move one at a time until the old system has nothing left and can be removed."
+
+[[question]]
+track = "design"
+gate = "C"
+prompt = "What is an anticorruption layer for?"
+options = ["Detecting corrupted messages", "Encrypting traffic between services", "Translating an external model so it does not leak into your domain", "Validating database constraints"]
+answer = 3
+explain = "It isolates your model from a foreign or legacy one through translation."
+
+[[question]]
+track = "design"
+gate = "B"
+prompt = "In hexagonal architecture, what does the domain core depend on?"
+options = ["The database driver", "The HTTP framework", "The message broker client", "Only the ports (interfaces) it defines; adapters depend on the core"]
+answer = 4
+explain = "Dependencies point inward, so infrastructure can be swapped without touching the domain."
+
+[[question]]
+track = "design"
+gate = "B"
+prompt = "What is the main benefit of a cell based architecture?"
+options = ["A failure or bad deploy is contained to the customers of one cell", "It removes the need for load balancers", "It makes every request faster", "It allows one shared database"]
+answer = 1
+explain = "Cells are independent full stacks, so blast radius is limited to a fraction of users."
+
+[[question]]
+track = "design"
+gate = "A"
+prompt = "Which of these is NOT one of the four team types in Team Topologies?"
+options = ["Stream aligned team", "Platform team", "Operations team", "Enabling team"]
+answer = 3
+explain = "The four are stream aligned, platform, enabling and complicated subsystem teams."
+
+[[question]]
+track = "design"
+gate = "A"
+prompt = "A request synchronously needs three services, each available 99.9 percent of the time. What is the best availability it can have?"
+options = ["99.9 percent", "About 99.7 percent", "About 99.97 percent", "About 99.0 percent"]
+answer = 2
+explain = "0.999 cubed is about 0.997; serial dependencies multiply."
+
+# ---------------------------------------------------------------- apis
+
+[[question]]
+track = "apis"
+gate = "E"
+prompt = "What is the correct response to a POST that successfully created a resource?"
+options = ["200 OK with an empty body", "204 No Content", "202 Accepted", "201 Created with a Location header"]
+answer = 4
+explain = "201 signals creation and Location points to the new resource."
+
+[[question]]
+track = "apis"
+gate = "E"
+prompt = "Which set of HTTP methods is idempotent by definition?"
+options = ["GET, PUT and DELETE", "GET, POST and PUT", "POST and PATCH", "PATCH and DELETE"]
+answer = 1
+explain = "Repeating GET, PUT or DELETE has the same effect as doing it once; POST and PATCH are not guaranteed to be."
+
+[[question]]
+track = "apis"
+gate = "D"
+prompt = "What does an `Idempotency-Key` header on `POST /orders` let the server do?"
+options = ["Cache the response for all users", "Return the original result for a retried request with the same key instead of creating a second order", "Authenticate the client", "Rate limit the client"]
+answer = 2
+explain = "The server stores the key with the outcome and replays it for duplicates."
+
+[[question]]
+track = "apis"
+gate = "D"
+prompt = "Which response header tells a rate limited client when it may try again?"
+options = ["Expires", "Cache-Control", "Retry-After", "Warning"]
+answer = 3
+explain = "Retry-After carries seconds or a date, and is used with 429 and 503."
+
+[[question]]
+track = "apis"
+gate = "C"
+prompt = "Why do gRPC calls behind a ClusterIP Service often all land on one pod?"
+options = ["gRPC uses UDP", "ClusterIP Services do not support HTTP/2", "The pods have different readiness", "HTTP/2 keeps one long lived connection, and kube-proxy balances per connection, not per request"]
+answer = 4
+explain = "Client side balancing over a headless Service or an L7 proxy spreads the requests."
+
+[[question]]
+track = "apis"
+gate = "C"
+prompt = "Which protobuf change breaks wire compatibility?"
+options = ["Changing an existing field's number", "Renaming a field", "Adding a new field with a new number", "Reserving the number of a removed field"]
+answer = 1
+explain = "The wire format identifies fields by number; names matter only to JSON and code."
+
+[[question]]
+track = "apis"
+gate = "B"
+prompt = "Which xDS API delivers the addresses of the hosts in an upstream cluster to Envoy?"
+options = ["LDS", "RDS", "EDS", "SDS"]
+answer = 3
+explain = "CDS defines clusters, EDS fills them with endpoints, LDS and RDS define listeners and routes, SDS secrets."
+
+[[question]]
+track = "apis"
+gate = "B"
+prompt = "Where does gRPC put a call's final status code on the wire?"
+options = ["In the first HTTP/2 HEADERS frame", "In HTTP/2 trailers as `grpc-status`", "In the length prefix of the message", "In a separate RST_STREAM frame"]
+answer = 2
+explain = "Trailers arrive after the messages, so streaming calls can report status at the end."
+
+[[question]]
+track = "apis"
+gate = "A"
+prompt = "Which RFC defines OAuth 2.0 Token Exchange, used to swap a user token for a downstream token?"
+options = ["RFC 6749", "RFC 7519", "RFC 9457", "RFC 8693"]
+answer = 4
+explain = "RFC 8693 is token exchange; 6749 is OAuth 2.0 itself and 7519 is JWT."
+
+[[question]]
+track = "apis"
+gate = "A"
+prompt = "In Istio ambient mode, which component handles L4 mTLS for pods on a node?"
+options = ["ztunnel", "A waypoint proxy", "A sidecar Envoy", "istiod"]
+answer = 1
+explain = "ztunnel is the per node L4 proxy; waypoints add L7 processing where needed."
+
+# ---------------------------------------------------------------- messaging
+
+[[question]]
+track = "messaging"
+gate = "E"
+prompt = "A consumer processes a message and crashes before acknowledging it. With an at least once queue, what happens?"
+options = ["The message is lost", "The message is delivered again, so processing may happen twice", "The broker acknowledges it automatically", "The message goes straight to the dead letter queue"]
+answer = 2
+explain = "Unacknowledged messages are redelivered, which is why consumers must be idempotent."
+
+[[question]]
+track = "messaging"
+gate = "E"
+prompt = "Two queues are bound to a fanout exchange and one message is published. What does each queue get?"
+options = ["Nothing until a consumer asks", "Half of the message", "One copy each", "Only the first queue gets it"]
+answer = 3
+explain = "Fanout copies the message to every bound queue; competing consumers on one queue share instead."
+
+[[question]]
+track = "messaging"
+gate = "D"
+prompt = "What ordering does Kafka guarantee?"
+options = ["Total order across a topic", "No ordering at all", "Order by message timestamp", "Order within a single partition"]
+answer = 4
+explain = "Use a key so related messages share a partition and stay ordered."
+
+[[question]]
+track = "messaging"
+gate = "D"
+prompt = "A topic has 3 partitions and a consumer group has 5 consumers. What happens?"
+options = ["Two consumers sit idle", "Each consumer reads every partition", "Partitions are split into smaller pieces", "The group refuses the extra consumers"]
+answer = 1
+explain = "A partition is assigned to at most one consumer in a group."
+
+[[question]]
+track = "messaging"
+gate = "C"
+prompt = "With replication factor 3, `min.insync.replicas=2` and `acks=all`, two of the three brokers holding a partition go down. What happens to produce requests?"
+options = ["They succeed with one replica", "They are rejected with not enough replicas errors", "They succeed but are not durable", "They are buffered by the broker until replicas return"]
+answer = 2
+explain = "The setting trades availability for durability: writes need two in sync replicas."
+
+[[question]]
+track = "messaging"
+gate = "C"
+prompt = "What does log compaction keep in a Kafka topic?"
+options = ["Only the newest segment", "Only messages younger than the retention time", "At least the latest value for every key", "One message per partition"]
+answer = 3
+explain = "Older values of a key are removed; a null value (tombstone) eventually removes the key."
+
+[[question]]
+track = "messaging"
+gate = "B"
+prompt = "What is the risk of `unclean.leader.election.enable=true`?"
+options = ["Slower elections", "Higher disk use", "Consumers rebalance more often", "An out of sync replica can become leader and committed messages can be lost"]
+answer = 4
+explain = "It favors availability over durability."
+
+[[question]]
+track = "messaging"
+gate = "B"
+prompt = "In Flink, what is a watermark?"
+options = ["An assertion that event time has progressed, so no earlier events are expected", "A checkpoint marker in state", "A message key for partitioning", "A signature on a record"]
+answer = 1
+explain = "Watermarks let event time windows close despite out of order arrival."
+
+[[question]]
+track = "messaging"
+gate = "A"
+prompt = "Why do consumers failing over to a mirrored Kafka cluster need offset translation?"
+options = ["Mirrored topics have fewer partitions", "Offsets of the same record differ between source and target clusters", "Consumer groups are not allowed on mirrors", "Mirrored records lose their keys"]
+answer = 2
+explain = "Mirroring re-appends records, so positions must be mapped to resume correctly."
+
+[[question]]
+track = "messaging"
+gate = "A"
+prompt = "Which system call lets a Kafka broker send log data from the page cache to a socket without copying it through user space?"
+options = ["mmap", "write", "sendfile", "readv"]
+answer = 3
+explain = "Kafka relies on sendfile for zero copy transfers to consumers (when TLS is off)."
+
+# ---------------------------------------------------------------- data
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "A service saves an order to its database and then publishes `order.placed` to a broker. What is the problem?"
+options = ["Brokers cannot carry orders", "The two writes are not atomic, so a crash between them leaves the database and the events inconsistent", "The event will always arrive before the commit", "Databases cannot be used with brokers"]
+answer = 2
+explain = "This is the dual write problem; the outbox pattern or CDC fixes it."
+
+[[question]]
+track = "data"
+gate = "D"
+prompt = "How does optimistic locking detect a lost update?"
+options = ["By holding a row lock for the whole user session", "By retrying every write twice", "By checking a version column in the UPDATE and failing when it changed", "By serializing all writes through one thread"]
+answer = 3
+explain = "`UPDATE ... WHERE id = ? AND version = ?` affects zero rows if someone else wrote first."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "What does the transactional outbox pattern do?"
+options = ["Writes the event to an outbox table in the same local transaction as the business change, and a relay publishes it", "Sends emails from a dedicated service", "Uses two phase commit between the database and the broker", "Buffers events in memory until shutdown"]
+answer = 1
+explain = "One local transaction covers both writes, and the relay gives at least once publication."
+
+[[question]]
+track = "data"
+gate = "C"
+prompt = "In a saga, what is a compensating transaction?"
+options = ["A database rollback across services", "A retry of the failed step", "A distributed lock release", "A business action that semantically undoes an earlier, already committed step"]
+answer = 4
+explain = "Sagas have no global rollback, so each step needs an explicit undo such as a refund."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "In an event sourced aggregate, how is the current state obtained?"
+options = ["By reading a row that is updated in place", "By replaying its events, optionally starting from a snapshot", "By querying a read model", "By asking the broker for the latest message"]
+answer = 2
+explain = "Events are the source of truth; snapshots only shorten the replay."
+
+[[question]]
+track = "data"
+gate = "B"
+prompt = "Where does PostgreSQL based change data capture read changes from?"
+options = ["Triggers on every table", "Periodic full table scans", "The write ahead log through a logical replication slot", "The pg_stat_activity view"]
+answer = 3
+explain = "Logical decoding turns WAL records into row changes, and the slot tracks the consumer's position."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "How does Apache Iceberg provide time travel queries?"
+options = ["By keeping table snapshots in its metadata, each pointing to a set of data files", "By versioning objects in the bucket", "By storing every row twice", "By replaying a change log on read"]
+answer = 1
+explain = "Each commit creates a snapshot; queries can read any retained snapshot."
+
+[[question]]
+track = "data"
+gate = "A"
+prompt = "Which invariant must every transaction in a double entry ledger satisfy?"
+options = ["Every account balance is positive", "Each transaction touches exactly one account", "Entries can be edited until the end of the day", "Total debits equal total credits"]
+answer = 4
+explain = "Balanced entries make every movement traceable and the books reconcilable."
+
+# ---------------------------------------------------------------- distsys
+
+[[question]]
+track = "distsys"
+gate = "D"
+prompt = "A process with Lamport clock 4 receives a message stamped 7. What is its clock after the receive event?"
+options = ["5", "7", "8", "11"]
+answer = 3
+explain = "On receive, the clock becomes max(local, received) + 1."
+
+[[question]]
+track = "distsys"
+gate = "D"
+prompt = "With consistent hashing over N nodes, roughly what fraction of keys move when one node is added?"
+options = ["All of them", "1/(N+1)", "Half of them", "None of them"]
+answer = 2
+explain = "Only the keys that fall into the new node's ranges move; modulo hashing moves almost all."
+
+[[question]]
+track = "distsys"
+gate = "C"
+prompt = "What problem do fencing tokens solve?"
+options = ["A lock holder that paused past its lease writing after another holder took over", "Clock skew between data centers", "Message reordering in queues", "Slow leader elections"]
+answer = 1
+explain = "The storage rejects writes with a token older than the newest it has seen."
+
+[[question]]
+track = "distsys"
+gate = "C"
+prompt = "In a leaderless store with N=3, W=2 and R=2, why does a read see the latest acknowledged write when no failures occur?"
+options = ["Because W is greater than R", "Because all writes go through a leader", "Because reads are always sent to every replica", "Because R + W > N, so every read quorum overlaps every write quorum"]
+answer = 4
+explain = "Overlapping quorums guarantee at least one replica in the read set has the write."
+
+[[question]]
+track = "distsys"
+gate = "B"
+prompt = "When does a Raft candidate become leader?"
+options = ["When its election timeout fires first", "When it has the longest log in the cluster", "When it receives votes from a majority of servers in its term", "When the previous leader hands over"]
+answer = 3
+explain = "A majority vote in a term guarantees at most one leader per term."
+
+[[question]]
+track = "distsys"
+gate = "B"
+prompt = "Why may a Raft leader not mark an entry from an earlier term committed just because it is stored on a majority?"
+options = ["Because entries from earlier terms are always discarded", "Because such an entry can still be overwritten by a future leader; it commits only indirectly with an entry of the current term", "Because only followers can commit entries", "Because commit needs every server, not a majority"]
+answer = 2
+explain = "This is the scenario in Figure 8 of the Raft paper."
+
+[[question]]
+track = "distsys"
+gate = "A"
+prompt = "Which pieces does Percolator style distributed transactions rely on?"
+options = ["Vector clocks and read repair", "A single global lock", "Gossip and anti entropy", "A timestamp oracle and two phase commit with a primary lock"]
+answer = 4
+explain = "Timestamps order transactions and the primary lock decides each transaction's fate."
+
+[[question]]
+track = "distsys"
+gate = "A"
+prompt = "How many replicas does PBFT need to tolerate f Byzantine faults?"
+options = ["2f + 1", "f + 1", "3f + 1", "4f"]
+answer = 3
+explain = "Byzantine agreement needs 3f + 1; crash fault tolerant protocols like Raft need 2f + 1."
+
+# ---------------------------------------------------------------- observe
+
+[[question]]
+track = "observe"
+gate = "E"
+prompt = "Which Prometheus metric type fits the number of requests served since start?"
+options = ["Counter", "Gauge", "Histogram", "Summary"]
+answer = 1
+explain = "A counter only goes up (and resets on restart); rate() turns it into per second values."
+
+[[question]]
+track = "observe"
+gate = "E"
+prompt = "Why should a containerized service write logs to stdout instead of its own files?"
+options = ["Files are slower to write", "The runtime captures stdout and agents ship it, with no files to rotate inside the container", "stdout logs are encrypted", "Containers cannot write files"]
+answer = 2
+explain = "Treating logs as an event stream is a twelve factor principle."
+
+[[question]]
+track = "observe"
+gate = "D"
+prompt = "Which PromQL expression gives the per second request rate over five minutes from the counter `http_requests_total`?"
+options = ["sum(http_requests_total) / 300", "increase(http_requests_total)", "rate(http_requests_total[5m])", "avg_over_time(http_requests_total[5m])"]
+answer = 3
+explain = "rate() handles counter resets and gives the per second average over the window."
+
+[[question]]
+track = "observe"
+gate = "D"
+prompt = "Which HTTP header carries trace context in the W3C Trace Context standard?"
+options = ["X-Request-ID", "uber-trace-id", "X-B3-TraceId", "traceparent"]
+answer = 4
+explain = "traceparent holds version, trace id, parent span id and flags; tracestate carries vendor data."
+
+[[question]]
+track = "observe"
+gate = "C"
+prompt = "When does tail sampling decide whether to keep a trace?"
+options = ["After all spans of the trace have been seen", "When the first span starts", "When the client sends the request", "Randomly per span"]
+answer = 1
+explain = "Seeing the whole trace lets it keep errors and slow traces; head sampling decides up front."
+
+[[question]]
+track = "observe"
+gate = "C"
+prompt = "What are exemplars in metrics?"
+options = ["Example dashboards", "Trace ids attached to individual metric samples", "Recording rules", "Synthetic test results"]
+answer = 2
+explain = "They let you jump from a point on a latency graph to a trace that produced it."
+
+[[question]]
+track = "observe"
+gate = "B"
+prompt = "How does Gorilla style time series compression encode timestamps?"
+options = ["As full 64 bit values", "With dictionary encoding", "As a delta of deltas", "With gzip per block"]
+answer = 3
+explain = "Regular scrape intervals make the delta of deltas mostly zero; values use XOR encoding."
+
+[[question]]
+track = "observe"
+gate = "B"
+prompt = "Ten instances each report their own p99 latency. Why is the average of those ten numbers not the fleet p99?"
+options = ["Prometheus rounds percentiles", "Percentiles are always lower than averages", "The instances use different clocks", "Percentiles cannot be averaged; aggregate the histogram buckets first, then compute the quantile"]
+answer = 4
+explain = "sum by le of the bucket rates, then histogram_quantile, gives a correct fleet estimate."
+
+[[question]]
+track = "observe"
+gate = "A"
+prompt = "Collectors doing tail sampling sit behind a load balancing tier. By what must that tier route spans?"
+options = ["By trace id, so all spans of a trace reach the same collector", "By service name", "Round robin", "By span kind"]
+answer = 1
+explain = "Tail sampling needs the whole trace in one place to decide."
+
+[[question]]
+track = "observe"
+gate = "A"
+prompt = "A 30 day SLO burns error budget at a rate of 14.4 for one hour. What fraction of the monthly budget is used?"
+options = ["0.5 percent", "2 percent", "14.4 percent", "50 percent"]
+answer = 2
+explain = "14.4 x 1 hour / 720 hours = 0.02, the classic fast burn page threshold."
+
+# ---------------------------------------------------------------- sre
+
+[[question]]
+track = "sre"
+gate = "E"
+prompt = "About how much downtime does 99.9 percent availability allow in a 30 day month?"
+options = ["4 minutes", "43 minutes", "7 hours", "1 day"]
+answer = 2
+explain = "0.1 percent of 43,200 minutes is 43.2 minutes."
+
+[[question]]
+track = "sre"
+gate = "E"
+prompt = "Kubernetes sends SIGTERM to a container being stopped. What does it send if the container is still running after the grace period?"
+options = ["SIGHUP", "SIGINT", "SIGKILL", "Nothing, it waits forever"]
+answer = 3
+explain = "The default grace period is 30 seconds, then the process is killed."
+
+[[question]]
+track = "sre"
+gate = "D"
+prompt = "Why add jitter to retry backoff?"
+options = ["To make retries faster", "To spread retries out so clients do not retry in synchronized waves", "To retry non idempotent calls safely", "To reduce log volume"]
+answer = 2
+explain = "Without jitter, clients that failed together retry together and hit the service in bursts."
+
+[[question]]
+track = "sre"
+gate = "D"
+prompt = "A service has a 99.5 percent success SLO and serves one million requests in the window. How many failed requests does the error budget allow?"
+options = ["500", "50,000", "995,000", "5,000"]
+answer = 4
+explain = "0.5 percent of one million is 5,000."
+
+[[question]]
+track = "sre"
+gate = "C"
+prompt = "What happens in a circuit breaker's half open state?"
+options = ["A limited number of trial requests pass to test whether the dependency recovered", "All requests pass but are logged", "All requests fail fast", "Requests are queued until the breaker closes"]
+answer = 1
+explain = "Success closes the breaker; failure opens it again."
+
+[[question]]
+track = "sre"
+gate = "C"
+prompt = "Why do multi window burn rate alerts require both a long and a short window to exceed the threshold?"
+options = ["To use less memory in Prometheus", "To page only during business hours", "The long window shows significant budget burn and the short one confirms it is still happening, so alerts are fast and reset quickly", "To average out different SLOs"]
+answer = 3
+explain = "This combination gives good precision, recall and reset time."
+
+[[question]]
+track = "sre"
+gate = "B"
+prompt = "For an M/M/1 queue at 90 percent utilization, how does the mean time in the system compare to the mean service time?"
+options = ["About equal", "About twice as long", "About ten times as long", "About ninety times as long"]
+answer = 3
+explain = "Time in system is service time / (1 - utilization) = 1 / 0.1 = 10x."
+
+[[question]]
+track = "sre"
+gate = "B"
+prompt = "What makes a failure metastable?"
+options = ["It happens only during deploys", "It persists after the trigger is removed because a sustaining effect such as retries keeps the system overloaded", "It affects only one zone", "It fixes itself within a minute"]
+answer = 2
+explain = "Breaking the sustaining loop (shedding, retry budgets, cache warming) is the cure."
+
+[[question]]
+track = "sre"
+gate = "A"
+prompt = "What is a hedged request?"
+options = ["A retry sent only after the first request fails", "A request sent to every replica at once", "A request with a lower priority", "A second copy sent after a delay such as the p95, using whichever response arrives first"]
+answer = 4
+explain = "Hedging trims tail latency for a small amount of extra load."
+
+[[question]]
+track = "sre"
+gate = "A"
+prompt = "Before evacuating a region by draining its traffic, what must you confirm first?"
+options = ["The remaining regions have the capacity to absorb its load", "The DNS TTL is above one hour", "All deploys are paused for a month", "Every service runs the same version"]
+answer = 1
+explain = "Draining into regions without headroom turns one regional problem into a global outage."
+
+# ---------------------------------------------------------------- security
+
+[[question]]
+track = "security"
+gate = "E"
+prompt = "What does the principle of least privilege mean?"
+options = ["Give only the permissions needed for the task, and nothing more", "Give administrators fewer permissions than services", "Use the fewest possible accounts", "Grant everything in dev and restrict prod later"]
+answer = 1
+explain = "Smaller permissions mean a smaller blast radius when an identity is compromised."
+
+[[question]]
+track = "security"
+gate = "E"
+prompt = "What does a gitleaks pre-commit hook prevent?"
+options = ["Large files in git", "Merge conflicts", "Committing secrets such as access keys", "Unsigned commits"]
+answer = 3
+explain = "It scans staged changes for secret patterns before the commit exists."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "Where does an SDK on a VM with an instance role get its credentials from?"
+options = ["A key file baked into the image", "The instance metadata service, as temporary credentials", "Environment variables set at launch", "The provider console"]
+answer = 2
+explain = "The metadata service hands out short lived, automatically rotated role credentials."
+
+[[question]]
+track = "security"
+gate = "D"
+prompt = "What protection does base64 encoding of a Kubernetes Secret provide?"
+options = ["Encryption with the cluster CA", "Hashing so the value cannot be read back", "Protection from anyone without the namespace", "None; base64 is an encoding, not encryption"]
+answer = 4
+explain = "Confidentiality comes from RBAC and encryption at rest in etcd, not from base64."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "How does workload identity (IRSA, Pod Identity, GKE Workload Identity) give a pod cloud credentials?"
+options = ["By mounting the node's instance credentials into the pod", "By storing an access key in a Secret", "By exchanging the pod's signed service account token for short lived cloud credentials", "By giving every pod the same role"]
+answer = 3
+explain = "The cloud trusts the cluster's OIDC issuer and maps service accounts to roles."
+
+[[question]]
+track = "security"
+gate = "C"
+prompt = "Why does IMDSv2 blunt SSRF attacks that stole credentials through IMDSv1?"
+options = ["It encrypts the credentials", "Getting credentials needs a token from a PUT request with a header, which simple SSRF through a GET cannot send", "It moves metadata to a public endpoint", "It disables instance roles"]
+answer = 2
+explain = "The token step plus a hop limit of one stops most request forgery paths."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "What is the format of a SPIFFE ID?"
+options = ["spiffe://trust-domain/path", "urn:spiffe:workload:path", "trust-domain.spiffe.io/path", "A certificate serial number"]
+answer = 1
+explain = "The ID is a URI carried in the SAN of an X.509 SVID or the subject of a JWT SVID."
+
+[[question]]
+track = "security"
+gate = "B"
+prompt = "How does a Zanzibar style system such as OpenFGA or SpiceDB represent permissions?"
+options = ["As roles attached to users only", "As firewall rules", "As access control lists stored in each service", "As relationship tuples between objects and subjects, evaluated through a schema"]
+answer = 4
+explain = "Permissions are computed from relationships like store#manager@user."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "In envelope encryption, what does the KMS master key encrypt?"
+options = ["Every byte of the data", "The data keys that encrypt the data", "The TLS session keys", "Nothing, it only signs"]
+answer = 2
+explain = "Data is encrypted locally with a data key, and only that small key goes to KMS."
+
+[[question]]
+track = "security"
+gate = "A"
+prompt = "What does attestation gated secret release guarantee in confidential computing?"
+options = ["Secrets are delivered only to environments whose measured code and platform were verified", "Secrets are rotated hourly", "Secrets are stored in the VM image", "Secrets are visible to the hypervisor only"]
+answer = 1
+explain = "The key broker checks the attestation report before releasing any key."
+
+# ---------------------------------------------------------------- serverless
+
+[[question]]
+track = "serverless"
+gate = "E"
+prompt = "What is a cold start in functions as a service?"
+options = ["A function that fails on its first call", "A function running in a cold region", "Extra latency when a new execution environment must be created and initialized", "A scheduled function at midnight"]
+answer = 3
+explain = "Warm environments are reused; new ones pay for runtime and code initialization."
+
+[[question]]
+track = "serverless"
+gate = "E"
+prompt = "A function triggered by uploads to a bucket writes its output into the same bucket and prefix. What is the risk?"
+options = ["The output is not encrypted", "The bucket runs out of space", "The function times out", "An infinite loop of invocations"]
+answer = 4
+explain = "Each output triggers the function again; use a separate prefix or bucket."
+
+[[question]]
+track = "serverless"
+gate = "D"
+prompt = "What does reporting partial batch failures from a queue triggered function achieve?"
+options = ["Only the failed messages return to the queue, not the whole batch", "The whole batch is deleted", "The function retries itself in process", "Failed messages are logged and dropped"]
+answer = 1
+explain = "Without it, one bad message makes every message in the batch be processed again."
+
+[[question]]
+track = "serverless"
+gate = "D"
+prompt = "What does setting reserved concurrency on a function do?"
+options = ["Keeps instances warm", "Caps how many instances of the function can run at once, and reserves that capacity", "Lowers the price per invocation", "Pins the function to one zone"]
+answer = 2
+explain = "It protects downstream systems like databases and guarantees capacity to the function."
+
+[[question]]
+track = "serverless"
+gate = "C"
+prompt = "What is provisioned concurrency (or minimum instances) for?"
+options = ["Lowering cost for idle functions", "Running functions longer than the timeout", "Keeping environments initialized so requests avoid cold starts", "Increasing memory"]
+answer = 3
+explain = "You pay to keep warm environments ready."
+
+[[question]]
+track = "serverless"
+gate = "C"
+prompt = "Which job suits a managed workflow service such as Step Functions or Workflows best?"
+options = ["Serving static files", "A long CPU bound computation", "Storing user sessions", "Orchestrating several steps with retries, waits and compensation"]
+answer = 4
+explain = "The service keeps state between steps and records the history of every execution."
+
+[[question]]
+track = "serverless"
+gate = "B"
+prompt = "In a custom runtime for the Lambda runtime API, what loop does the runtime run?"
+options = ["GET the next invocation, run the handler, POST the response, repeat", "Listen on port 8080 for HTTP requests", "Poll the event source queue directly", "Read events from stdin"]
+answer = 1
+explain = "The runtime pulls from `/runtime/invocation/next` and posts results per request id."
+
+[[question]]
+track = "serverless"
+gate = "B"
+prompt = "Durable execution engines replay workflow code from recorded history. What must workflow code therefore be?"
+options = ["Stateless", "Deterministic", "Written in one language", "Shorter than the timeout"]
+answer = 2
+explain = "Replay must take the same path; random numbers, clocks and I/O go through recorded activities."
+
+[[question]]
+track = "serverless"
+gate = "A"
+prompt = "What does fuel metering limit in a WebAssembly runtime?"
+options = ["Memory size", "Network bandwidth", "The number of instructions a module may execute", "Disk usage"]
+answer = 3
+explain = "Fuel stops runaway plugins deterministically, independent of wall clock time."
+
+[[question]]
+track = "serverless"
+gate = "A"
+prompt = "An edge function in Sydney must read data that lives only in a database in Virginia. What dominates its latency?"
+options = ["Function startup", "TLS to the user", "JSON parsing", "The round trip to the origin data"]
+answer = 4
+explain = "Moving compute to the edge helps only when data is cached or placed near it too."
+
+# ---------------------------------------------------------------- platform
+
+[[question]]
+track = "platform"
+gate = "D"
+prompt = "Which tool uses `catalog-info.yaml` as its service descriptor?"
+options = ["Backstage", "Argo CD", "Helm", "Terraform"]
+answer = 1
+explain = "Backstage reads these entity files into its software catalog."
+
+[[question]]
+track = "platform"
+gate = "D"
+prompt = "What do Tilt and Skaffold mainly improve?"
+options = ["Production rollouts", "The inner development loop of edit, build and run", "Cost reporting", "Image signing"]
+answer = 2
+explain = "They rebuild and redeploy changed code into a dev cluster in seconds."
+
+[[question]]
+track = "platform"
+gate = "C"
+prompt = "What is the difference between showback and chargeback?"
+options = ["Showback covers compute and chargeback covers storage", "They are the same", "Showback reports costs to teams; chargeback actually bills their budgets", "Chargeback is only for external customers"]
+answer = 3
+explain = "Showback builds awareness; chargeback moves money."
+
+[[question]]
+track = "platform"
+gate = "C"
+prompt = "What is the main risk of a one or three year commitment discount (savings plan, reserved instances, CUDs)?"
+options = ["Higher on demand prices", "Losing access to new instance types", "Mandatory upfront payment in every case", "Paying for committed usage you no longer need"]
+answer = 4
+explain = "Commitments save money only while usage stays at or above them."
+
+[[question]]
+track = "platform"
+gate = "B"
+prompt = "What is a golden path in platform engineering?"
+options = ["A supported, opinionated way to build and run a service, made easy to follow", "The fastest network route between regions", "A mandatory approval chain", "The most expensive tier of a service"]
+answer = 1
+explain = "It is optional but so convenient that most teams choose it."
+
+[[question]]
+track = "platform"
+gate = "B"
+prompt = "What is unit economics in FinOps?"
+options = ["The cost of one VM", "Infrastructure cost per business unit, such as per order or per customer", "The price per unit of storage", "Cost split per engineering unit"]
+answer = 2
+explain = "It ties spend to value, so growth and efficiency can be told apart."
+
+[[question]]
+track = "platform"
+gate = "A"
+prompt = "What does treating the platform as a product imply?"
+options = ["Selling it to other companies", "Making its use mandatory by policy", "Developers are its customers, and adoption is earned through research, roadmaps and support", "Building every feature teams ask for"]
+answer = 3
+explain = "Product thinking means users, problems and outcomes, not mandates."
+
+[[question]]
+track = "platform"
+gate = "A"
+prompt = "In Kubernetes cost allocation, what is idle cost?"
+options = ["The cost of pods in CrashLoopBackOff", "The cost of stopped VMs", "Cost of jobs that run at night", "The cost of provisioned capacity that no workload requested or used"]
+answer = 4
+explain = "Idle cost must be allocated by policy, for example to the platform or proportionally to teams."

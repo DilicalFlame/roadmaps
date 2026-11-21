@@ -1,0 +1,1995 @@
+# C-Rank: Breaking the Monolith
+# Level of this rank: Real structure and real tooling. Half drills, half quests, a few dungeons.
+# List quests in the recommended order. Keep the boss block last.
+
+[[quest]]
+id = "c-landing-zone"
+title = "A Landing Zone"
+track = "foundations"
+kind = "quest"
+brief = "Organize your cloud into security, log archive, shared services, workloads (dev and prod) and sandbox accounts or folders, all in Terraform. Every new account inherits budgets, audit logging and guardrails without a manual step."
+skills = ["landing zones", "organization structure"]
+
+[[quest]]
+id = "c-org-guardrails"
+title = "Guardrails Above Admins"
+track = "foundations"
+kind = "drill"
+brief = "Write organization policies (SCPs or org policy constraints) that deny regions outside your two chosen ones and deny disabling the audit trail. Show an account administrator being refused both."
+skills = ["service control policies", "preventive controls"]
+
+[[quest]]
+id = "c-central-audit"
+title = "The Log Archive"
+track = "foundations"
+kind = "quest"
+brief = "Send the audit trail of every account to a bucket in the log archive account with object lock and a key only that account controls. Prove an administrator of a workload account cannot delete or alter a log."
+skills = ["centralized logging", "tamper resistance"]
+
+[[quest]]
+id = "c-account-vending"
+title = "Account Vending Machine"
+track = "foundations"
+kind = "quest"
+brief = "Create a new account or project from one pull request that adds a file to a config repository. The pipeline creates it with network, budget, roles, tags and baseline alarms, and deletes it when the file is removed."
+skills = ["account vending", "baselines"]
+
+[[quest]]
+id = "c-request-signing"
+title = "Sign a Request by Hand"
+track = "foundations"
+kind = "quest"
+brief = "Implement your provider's request signing (AWS SigV4, or the OAuth token flow for GCP or Azure) from the specification and list buckets with a raw HTTP request and no SDK. Write a test against the provider's published example signatures."
+skills = ["request signing", "cloud API internals"]
+
+[[quest]]
+id = "c-own-cli"
+title = "The bz Tool"
+track = "foundations"
+kind = "quest"
+brief = "Write a CLI called `bz` on the SDK that brings Bazaar environments up and down, tails logs across services, and prints today's cost per environment. It uses the same credential chain as the provider CLI."
+skills = ["SDK tooling", "credential chains"]
+
+[[quest]]
+id = "c-second-cloud"
+title = "A Second Cloud"
+track = "foundations"
+kind = "quest"
+brief = "Deploy the unchanged catalog container on a second provider with its managed database and load balancer. Tabulate the differences in identity, networking, quotas and pricing you had to learn."
+skills = ["multi cloud", "portability"]
+
+[[quest]]
+id = "c-secondary-region"
+title = "Choose a Second Region"
+track = "foundations"
+kind = "drill"
+brief = "Pick a disaster recovery region for the Bazaar using latency, price, service availability, data residency and shared fate with your primary. Write the decision as an ADR."
+skills = ["region selection", "data residency"]
+
+[[quest]]
+id = "c-egress-map"
+title = "Map Every Byte That Leaves"
+track = "foundations"
+kind = "drill"
+brief = "Map every data flow in the Bazaar that crosses a zone, a region or the internet, with its price per GB and an estimated monthly volume. Find the flow that costs the most and a design change that removes it."
+skills = ["data transfer pricing", "cross zone traffic"]
+
+[[quest]]
+id = "c-carbon-aware"
+title = "Carbon Aware"
+track = "foundations"
+kind = "drill"
+brief = "Read your provider's carbon footprint report for your account and compare the carbon intensity of three candidate regions. Move one batch job to a cleaner region or time window and estimate the saving."
+skills = ["sustainability", "carbon intensity"]
+
+[[quest]]
+id = "c-lifecycle-hooks"
+title = "Last Words Before Termination"
+track = "compute"
+kind = "drill"
+brief = "Add a termination lifecycle hook that drains connections and ships the last logs before an instance in the group dies. Scale in and show the hook completing before the instance terminates."
+skills = ["lifecycle hooks", "connection draining"]
+
+[[quest]]
+id = "c-mixed-instances"
+title = "Spot With a Safety Net"
+track = "compute"
+kind = "quest"
+brief = "Run the worker group with an on demand base and spot capacity across six instance types with capacity rebalancing. Simulate interruptions and show capacity holding with no lost jobs."
+skills = ["mixed instance policies", "capacity rebalancing"]
+
+[[quest]]
+id = "c-scheduled-scaling"
+title = "Scale Before the Rush"
+track = "compute"
+kind = "drill"
+brief = "Add scheduled scaling for the Bazaar's daily evening peak and compare it with predictive scaling on two weeks of synthetic history. Graph capacity against load for each."
+skills = ["scheduled scaling", "predictive scaling"]
+
+[[quest]]
+id = "c-backlog-scaling"
+title = "Scale on the Backlog"
+track = "compute"
+kind = "quest"
+brief = "Publish a custom metric of queue backlog per instance and scale the worker group on it with a target based on acceptable latency. Show why CPU based scaling did the wrong thing for this workload."
+skills = ["custom metrics", "queue based scaling"]
+
+[[quest]]
+id = "c-image-pipeline"
+title = "The Image Factory"
+track = "compute"
+kind = "quest"
+brief = "Build patched VM images monthly in CI with Packer, test them with goss or InSpec, and publish them to an image family shared with your workload accounts. Old images are deprecated automatically."
+skills = ["image pipelines", "image testing"]
+
+[[quest]]
+id = "c-firecracker-first"
+title = "First MicroVM"
+track = "compute"
+kind = "quest"
+brief = "Boot a Firecracker microVM with a kernel and root filesystem by driving its API socket with curl. Give it a network tap device and run the catalog inside it."
+skills = ["Firecracker", "microVMs"]
+
+[[quest]]
+id = "c-boot-time-race"
+title = "Boot Time Race"
+track = "compute"
+kind = "drill"
+brief = "Measure time to first log line for the same tiny workload as a container, a Firecracker microVM, a QEMU microvm machine and a full QEMU VM. Explain where the time goes in each."
+skills = ["boot performance", "virtualization overhead"]
+
+[[quest]]
+id = "c-numa-topology"
+title = "Inside a Big Instance"
+track = "compute"
+kind = "drill"
+brief = "On a large instance, read the CPU and NUMA topology with `lscpu` and `numactl`, and run a memory bound benchmark pinned to local and remote nodes. Report the difference."
+skills = ["NUMA", "CPU pinning"]
+
+[[quest]]
+id = "c-instance-store"
+title = "Fast and Forgetful Disks"
+track = "compute"
+kind = "drill"
+brief = "Benchmark a local NVMe instance store against a network block volume with fio. Stop and start the instance and show what happened to each disk's data."
+skills = ["instance storage", "fio"]
+
+[[quest]]
+id = "c-volume-performance"
+title = "Which Limit Did I Hit"
+track = "compute"
+kind = "drill"
+brief = "Provision a block volume with set IOPS and throughput and benchmark it from instances of two sizes. Show when the volume's limit binds and when the instance's own storage bandwidth does."
+skills = ["IOPS", "throughput limits"]
+
+[[quest]]
+id = "c-vm-hardening"
+title = "Hardened Images"
+track = "compute"
+kind = "quest"
+brief = "Scan your golden image against a CIS benchmark with OpenSCAP or Lynis and fix the findings in the Packer build. The image pipeline fails if the score drops."
+skills = ["CIS benchmarks", "image hardening"]
+
+[[quest]]
+id = "c-arm-migration"
+title = "Move the Fleet to Arm"
+track = "compute"
+kind = "quest"
+brief = "Migrate the catalog fleet to Arm instances using your multi architecture images, with a canary group first. Compare cost and p99 latency under the same load test."
+skills = ["Arm migration", "canary groups"]
+
+[[quest]]
+id = "c-vpc-peering"
+title = "Peering Is Not Transitive"
+track = "network"
+kind = "drill"
+brief = "Peer VPC A with B and B with C, and show A cannot reach C through B. Fix it without peering A with C directly and write when peering stops scaling."
+skills = ["VPC peering", "transitive routing"]
+
+[[quest]]
+id = "c-transit-hub"
+title = "Hub and Spoke"
+track = "network"
+kind = "quest"
+brief = "Connect shared services, dev and prod VPCs through a transit gateway, Network Connectivity Center or Virtual WAN hub. Route tables let both reach shared services while dev and prod cannot reach each other."
+skills = ["transit gateways", "route segmentation"]
+
+[[quest]]
+id = "c-ipam-plan"
+title = "An Address Plan"
+track = "network"
+kind = "drill"
+brief = "Write an IP address plan for four regions, three environments and ten accounts each, with room for Kubernetes pod and service ranges and no overlaps. Encode it as data your Terraform reads."
+skills = ["IPAM", "address planning"]
+
+[[quest]]
+id = "c-cdn-cache-rules"
+title = "Cache at the Edge"
+track = "network"
+kind = "quest"
+brief = "Put the CDN in front of the catalog API and product images with cache keys, TTLs and `Cache-Control` set by the origin. Reach a 90 percent hit ratio for images and show the origin load falling."
+skills = ["CDN caching", "cache keys"]
+
+[[quest]]
+id = "c-versioned-assets"
+title = "Never Invalidate"
+track = "network"
+kind = "drill"
+brief = "Serve front end assets with content hashed file names and immutable caching, and compare with invalidating the CDN on each deploy. Count invalidation cost and the stale window of each."
+skills = ["cache busting", "immutable assets"]
+
+[[quest]]
+id = "c-waf-rules"
+title = "A Web Application Firewall"
+track = "network"
+kind = "quest"
+brief = "Put a managed WAF in front of the Bazaar's load balancer with a managed rule set and a rate based rule on login. Attack only your own endpoint with scripted injection payloads and a request flood, and show both blocked in the WAF logs."
+skills = ["WAF", "rate based rules"]
+
+[[quest]]
+id = "c-dns-routing-policies"
+title = "Smart DNS"
+track = "network"
+kind = "quest"
+brief = "Serve the Bazaar from two regions with latency based DNS routing and health checked failover records. Fail one region and time how long clients take to move, given your TTLs."
+skills = ["DNS routing policies", "DNS failover"]
+
+[[quest]]
+id = "c-pod-network-model"
+title = "The Pod Network"
+track = "network"
+kind = "drill"
+brief = "Trace a packet from a pod on one node to a pod on another in your kind cluster: veth, bridge or routes, the node's routing table and back. Draw it and state the three rules of the Kubernetes network model."
+skills = ["Kubernetes network model", "pod routing"]
+
+[[quest]]
+id = "c-kube-proxy-rules"
+title = "Where Services Really Live"
+track = "network"
+kind = "drill"
+brief = "Read the iptables or IPVS rules kube-proxy writes for the catalog Service and follow the DNAT to a pod. Scale the Deployment and watch the rule probabilities change."
+skills = ["kube-proxy", "Service DNAT"]
+
+[[quest]]
+id = "c-cilium"
+title = "An eBPF Data Path"
+track = "network"
+kind = "quest"
+brief = "Rebuild your kind cluster with Cilium replacing kube-proxy, and watch Bazaar flows and policy verdicts with Hubble. Compare its Service implementation with the iptables rules from before."
+skills = ["Cilium", "Hubble"]
+
+[[quest]]
+id = "c-coredns-ndots"
+title = "Five Lookups per Request"
+track = "network"
+kind = "drill"
+brief = "Capture the DNS queries a pod makes to resolve an external name and explain the extra ones from `ndots:5` and the search list. Fix them with a trailing dot or `dnsConfig` and measure the latency saved."
+skills = ["CoreDNS", "ndots"]
+
+[[quest]]
+id = "c-dual-stack"
+title = "Dual Stack"
+track = "network"
+kind = "quest"
+brief = "Make a VPC and a kind cluster dual stack and run the catalog with a dual stack Service. Reach it over IPv6 from a client and show both address families in its access log."
+skills = ["IPv6", "dual stack"]
+
+[[quest]]
+id = "c-private-link-service"
+title = "Share Without Peering"
+track = "network"
+kind = "quest"
+brief = "Expose the catalog from one account to another through a private link endpoint service, with overlapping CIDRs on purpose. The consumer reaches it by a private DNS name and nothing else in the provider's VPC."
+skills = ["private link", "overlapping CIDRs"]
+
+[[quest]]
+id = "c-lb-algorithms"
+title = "Pick the Next Backend"
+track = "network"
+kind = "drill"
+brief = "Simulate round robin, least connections, power of two choices and EWMA latency balancing over backends of uneven speed. Plot p99 latency for each and pick one for the Bazaar's gateway."
+skills = ["load balancing algorithms", "power of two choices"]
+
+[[quest]]
+id = "c-mtu-pmtud"
+title = "The Packet Too Big"
+track = "network"
+kind = "drill"
+brief = "Reproduce a hung connection across a tunnel or overlay with a smaller MTU and blocked ICMP. Diagnose it with `tracepath` and fix it with MSS clamping or the right interface MTU."
+skills = ["MTU", "path MTU discovery"]
+
+[[quest]]
+id = "c-object-lock"
+title = "Write Once, Read Many"
+track = "storage"
+kind = "drill"
+brief = "Enable object lock in compliance mode with a one day retention on a test bucket. Try to delete and overwrite a locked object as the account administrator and record the refusals."
+skills = ["object lock", "WORM storage"]
+
+[[quest]]
+id = "c-cross-region-replication"
+title = "Replicate Across Regions"
+track = "storage"
+kind = "drill"
+brief = "Replicate the product images bucket to your disaster recovery region and measure replication lag for a burst of uploads. Show what happens to deletes and to objects that existed before replication began."
+skills = ["cross region replication"]
+
+[[quest]]
+id = "c-db-failover"
+title = "Database Failover"
+track = "storage"
+kind = "quest"
+brief = "Run the orders database as a multi zone managed instance, force a failover under load and measure the errors orders sees. Fix the driver's DNS caching and reconnect logic until the failover costs only a few seconds of retries."
+skills = ["multi AZ databases", "reconnect logic"]
+
+[[quest]]
+id = "c-db-iam-auth"
+title = "Passwordless Database"
+track = "storage"
+kind = "drill"
+brief = "Connect the catalog to its managed database with short lived IAM authentication tokens instead of a password. Show the token expiring and the pool renewing it."
+skills = ["IAM database auth"]
+
+[[quest]]
+id = "c-search-cluster"
+title = "Product Search"
+track = "storage"
+kind = "quest"
+brief = "Run a managed OpenSearch or Elasticsearch domain for Bazaar product search with an explicit mapping, an analyzer for product names and a typo tolerant query. Feed it from catalog and measure relevance on twenty test queries."
+skills = ["search engines", "analyzers"]
+
+[[quest]]
+id = "c-redis-cluster"
+title = "Sharded Cache"
+track = "storage"
+kind = "drill"
+brief = "Run Redis or Valkey in cluster mode and watch a client follow MOVED redirects. Use hash tags to keep a cart's keys on one shard so a multi key command works."
+skills = ["Redis cluster", "hash slots"]
+
+[[quest]]
+id = "c-cache-stampede"
+title = "The Stampede"
+track = "storage"
+kind = "quest"
+brief = "Expire a hot catalog key under heavy load and record the burst of database queries. Fix it with request coalescing and probabilistic early refresh and show the burst gone."
+skills = ["cache stampede", "request coalescing"]
+
+[[quest]]
+id = "c-single-table"
+title = "Single Table Design"
+track = "storage"
+kind = "quest"
+brief = "Model customers, orders and order lines in one DynamoDB, Firestore or Cosmos container with secondary indexes. List every access pattern first, then show each served by one query."
+skills = ["single table design", "secondary indexes"]
+
+[[quest]]
+id = "c-hot-partition"
+title = "The Hot Partition"
+track = "storage"
+kind = "drill"
+brief = "Write all of a flash sale's events under one partition key and watch throttling while total capacity sits idle. Fix it with write sharding and a scatter read."
+skills = ["hot partitions", "write sharding"]
+
+[[quest]]
+id = "c-shared-files-k8s"
+title = "Shared Files for Pods"
+track = "storage"
+kind = "drill"
+brief = "Mount a managed file system into several pods with a CSI driver and a ReadWriteMany claim for the image processing workers. Measure small file throughput and note what you would use instead."
+skills = ["CSI drivers", "ReadWriteMany"]
+
+[[quest]]
+id = "c-backup-plan"
+title = "One Backup Plan"
+track = "storage"
+kind = "quest"
+brief = "Back up the Bazaar's databases, volumes and buckets with one centrally managed plan and retention rules, copying to the disaster recovery region. Restore each kind once and record the time."
+skills = ["backup policies", "restore testing"]
+
+[[quest]]
+id = "c-storage-analytics"
+title = "What Is in the Buckets"
+track = "storage"
+kind = "drill"
+brief = "Turn on bucket inventory or storage analytics and find the prefixes with the most bytes, the oldest objects and the most noncurrent versions. Write lifecycle rules from what you find and estimate the saving."
+skills = ["storage inventory", "lifecycle tuning"]
+
+[[quest]]
+id = "c-query-the-lake"
+title = "Query the Bucket"
+track = "storage"
+kind = "quest"
+brief = "Export orders as date partitioned Parquet to a bucket and query it with Athena, BigQuery external tables or a serverless SQL pool. Show partition pruning cutting the bytes scanned."
+skills = ["data lakes", "partition pruning"]
+
+[[quest]]
+id = "c-oci-spec"
+title = "Read the OCI Specs"
+track = "containers"
+kind = "drill"
+brief = "Read the OCI image and runtime specifications and annotate a real image manifest, config and `config.json` runtime bundle field by field. Note three fields Docker sets that you never knew existed."
+skills = ["OCI image spec", "OCI runtime spec"]
+
+[[quest]]
+id = "c-runc-bundle"
+title = "Run Without Docker"
+track = "containers"
+kind = "quest"
+brief = "Export the catalog image's filesystem into a bundle, generate and edit `config.json`, and run it with `runc` directly with its own network namespace. Then add a cgroup memory limit in the spec."
+skills = ["runc", "runtime bundles"]
+
+[[quest]]
+id = "c-containerd"
+title = "Talk to containerd"
+track = "containers"
+kind = "drill"
+brief = "Pull and run the catalog with `ctr` or `nerdctl`, list containerd namespaces and snapshots, and find where the layers live on disk. Find your Kubernetes pods in the `k8s.io` namespace."
+skills = ["containerd", "snapshotters"]
+
+[[quest]]
+id = "c-overlayfs"
+title = "OverlayFS by Hand"
+track = "containers"
+kind = "drill"
+brief = "Mount an overlay with two lower layers, an upper and a work directory. Modify and delete lower files and show the copy up and the whiteout files in the upper layer."
+skills = ["OverlayFS", "copy up"]
+
+[[quest]]
+id = "c-seccomp-profile"
+title = "Seccomp Profile"
+track = "containers"
+kind = "quest"
+brief = "Record the syscalls the catalog really makes and generate a seccomp allowlist from them. Run with it, show a forbidden syscall failing with EPERM, and keep the profile in the repo."
+skills = ["seccomp", "syscall filtering"]
+
+[[quest]]
+id = "c-lsm-profile"
+title = "AppArmor or SELinux"
+track = "containers"
+kind = "drill"
+brief = "Write an AppArmor profile or use SELinux labels so the catalog container may read only its own files. Show a denial in the audit log when it reads somewhere else."
+skills = ["AppArmor", "SELinux"]
+
+[[quest]]
+id = "c-capabilities"
+title = "Which Capabilities"
+track = "containers"
+kind = "drill"
+brief = "Starting from no capabilities, find the minimum set to bind port 80, send a ping and change file ownership. Show what each grants beyond what you needed."
+skills = ["Linux capabilities"]
+
+[[quest]]
+id = "c-reproducible-build"
+title = "Same Source, Same Digest"
+track = "containers"
+kind = "quest"
+brief = "Make the catalog image build reproducible with a pinned base digest, pinned dependencies and `SOURCE_DATE_EPOCH`. Two builds on different machines produce the same image digest."
+skills = ["reproducible builds"]
+
+[[quest]]
+id = "c-registry-cache"
+title = "Cache in the Registry"
+track = "containers"
+kind = "drill"
+brief = "Export BuildKit cache to the registry in CI and import it on the next run on a fresh runner. Compare cold and warm build times."
+skills = ["BuildKit remote cache"]
+
+[[quest]]
+id = "c-daemonless-builds"
+title = "Build Without a Daemon"
+track = "containers"
+kind = "drill"
+brief = "Build the catalog image inside a Kubernetes pod without a Docker daemon or privileged mode using Buildah, Kaniko or rootless BuildKit. Push it to your registry."
+skills = ["daemonless builds", "rootless builds"]
+
+[[quest]]
+id = "c-registry-mirror"
+title = "Pull Through Cache"
+track = "containers"
+kind = "quest"
+brief = "Run a pull through cache registry for Docker Hub and configure containerd mirrors in your cluster nodes to use it. Show image pulls surviving an upstream outage and rate limits."
+skills = ["registry mirrors", "pull through cache"]
+
+[[quest]]
+id = "c-no-dockerfile"
+title = "Images Without Dockerfiles"
+track = "containers"
+kind = "drill"
+brief = "Build the catalog with Cloud Native Buildpacks and with your language's daemonless builder (ko, Jib or similar). Compare size, layers, build time and rebuild after a code change with your Dockerfile."
+skills = ["Buildpacks", "ko and Jib"]
+
+[[quest]]
+id = "c-zombie-reaping"
+title = "Zombies in the Container"
+track = "containers"
+kind = "drill"
+brief = "Run a process as PID 1 that spawns children which exit unreaped and watch zombies pile up. Fix it with tini or `--init` and explain what PID 1 owes its children."
+skills = ["init processes", "zombie reaping"]
+
+[[quest]]
+id = "c-compose-to-k8s"
+title = "Compose to Kubernetes"
+track = "containers"
+kind = "quest"
+brief = "Translate the whole Bazaar Compose stack into Kubernetes manifests, starting from kompose and fixing its output by hand. List every Compose feature that had no direct equivalent and what you used instead."
+skills = ["migration to Kubernetes"]
+
+[[quest]]
+id = "c-userns-remap"
+title = "Root Is Not Root"
+track = "containers"
+kind = "drill"
+brief = "Enable user namespace remapping (or Kubernetes user namespaces) and show root inside the container owning files as an unprivileged UID on the host. Explain which attacks it blunts."
+skills = ["user namespaces"]
+
+[[quest]]
+id = "c-escape-lab"
+title = "Escape Your Own Container"
+track = "containers"
+kind = "quest"
+brief = "In a disposable VM of your own, escape to the host from a privileged container and from one with the Docker socket mounted. Fix both setups and add a policy check that rejects them in CI."
+skills = ["container escapes", "privileged containers"]
+
+[[quest]]
+id = "c-helm-chart"
+title = "Your Own Chart"
+track = "k8s"
+kind = "quest"
+brief = "Write a Helm chart for a generic Bazaar service with helpers, a values JSON schema, probes, autoscaling and a PodDisruptionBudget toggle. Lint it, unit test the templates and deploy catalog and orders with it."
+skills = ["Helm charts", "values schema"]
+
+[[quest]]
+id = "c-helm-umbrella"
+title = "The Umbrella Chart"
+track = "k8s"
+kind = "quest"
+brief = "Package the whole Bazaar as an umbrella chart with one dependency per service and values per environment. Install it to a fresh cluster with one command."
+skills = ["chart dependencies"]
+
+[[quest]]
+id = "c-helm-hooks"
+title = "Hooks and Tests"
+track = "k8s"
+kind = "drill"
+brief = "Run database migrations as a pre upgrade Helm hook and add a `helm test` that places an order. Make a migration fail and show the upgrade stopping."
+skills = ["Helm hooks", "helm test"]
+
+[[quest]]
+id = "c-taints-affinity"
+title = "Taints and Affinity"
+track = "k8s"
+kind = "drill"
+brief = "Dedicate a node pool to databases with a taint and node affinity, and keep two catalog replicas off the same node with anti affinity. Show where everything landed."
+skills = ["taints and tolerations", "affinity"]
+
+[[quest]]
+id = "c-topology-spread"
+title = "Spread Across Zones"
+track = "k8s"
+kind = "drill"
+brief = "Label kind nodes with three zones and spread the catalog across them with topology spread constraints. Remove a zone's nodes and see what the scheduler does with `whenUnsatisfiable` set each way."
+skills = ["topology spread constraints"]
+
+[[quest]]
+id = "c-priority-preemption"
+title = "Who Gets Evicted"
+track = "k8s"
+kind = "drill"
+brief = "Create priority classes for checkout, browsing and batch, fill the cluster with batch pods, and deploy checkout. Show batch pods being preempted and checkout scheduled."
+skills = ["PriorityClass", "preemption"]
+
+[[quest]]
+id = "c-quotas-limitranges"
+title = "Quotas and Defaults"
+track = "k8s"
+kind = "drill"
+brief = "Give each team namespace a ResourceQuota and a LimitRange with default requests. Deploy a pod without resources and one that breaks the quota, and read both outcomes."
+skills = ["ResourceQuota", "LimitRange"]
+
+[[quest]]
+id = "c-vpa"
+title = "Vertical Recommendations"
+track = "k8s"
+kind = "drill"
+brief = "Run the Vertical Pod Autoscaler in recommendation mode on the Bazaar for a day of synthetic load. Compare its recommendations with your requests and apply the ones you trust."
+skills = ["VPA", "rightsizing pods"]
+
+[[quest]]
+id = "c-node-autoscaling"
+title = "Nodes on Demand"
+track = "k8s"
+kind = "quest"
+brief = "Run Cluster Autoscaler or Karpenter on your managed cluster, scale the Bazaar until pods are pending, and time the new nodes. Scale down and show empty nodes removed and a PDB respected."
+skills = ["Cluster Autoscaler", "Karpenter"]
+
+[[quest]]
+id = "c-keda"
+title = "Scale on Events"
+track = "k8s"
+kind = "quest"
+brief = "Scale notify on Kafka consumer lag with KEDA, down to zero when idle. Produce a burst of orders and graph lag against replicas."
+skills = ["KEDA", "event driven autoscaling"]
+
+[[quest]]
+id = "c-statefulset-rollouts"
+title = "Careful Stateful Rollouts"
+track = "k8s"
+kind = "drill"
+brief = "Use a partitioned rolling update to upgrade one replica of a three member StatefulSet at a time, checking health between steps. Show the ordered startup and shutdown of members."
+skills = ["StatefulSet updates", "partitions"]
+
+[[quest]]
+id = "c-postgres-operator"
+title = "Let an Operator Run Postgres"
+track = "k8s"
+kind = "quest"
+brief = "Run the orders database with CloudNativePG or a similar operator: three instances, continuous backup to object storage and a scheduled backup. Kill the primary, time the failover and restore to a new cluster from the bucket."
+skills = ["database operators", "continuous archiving"]
+
+[[quest]]
+id = "c-first-crd"
+title = "A Custom Resource"
+track = "k8s"
+kind = "drill"
+brief = "Define a `BazaarService` CRD with an OpenAPI schema, validation rules in CEL and printer columns. Create instances and show invalid ones rejected, with no controller yet."
+skills = ["CRDs", "CEL validation"]
+
+[[quest]]
+id = "c-api-server-curl"
+title = "The API Is Just HTTP"
+track = "k8s"
+kind = "drill"
+brief = "Call the API server with curl using a ServiceAccount token to list pods, then open a watch with a `resourceVersion`. Create a pod and read the watch event that arrives."
+skills = ["Kubernetes API", "watches"]
+
+[[quest]]
+id = "c-informer"
+title = "Watch the Cluster"
+track = "k8s"
+kind = "quest"
+brief = "Write a program with a Kubernetes client library that uses an informer to keep a local cache of pods and prints restarts and OOM kills as they happen. Show it surviving an API server restart."
+skills = ["informers", "client libraries"]
+
+[[quest]]
+id = "c-admission-policy"
+title = "Admission Policies"
+track = "k8s"
+kind = "drill"
+brief = "Write ValidatingAdmissionPolicies in CEL that require resource requests, an owner label and no `latest` tags. Show each rejected manifest's message."
+skills = ["ValidatingAdmissionPolicy", "CEL"]
+
+[[quest]]
+id = "c-etcd-peek"
+title = "Look Inside etcd"
+track = "k8s"
+kind = "quest"
+brief = "Read keys under `/registry` in your kind cluster's etcd and find a Secret stored in plain text. Enable encryption at rest with a key, rewrite all Secrets and show the ciphertext."
+skills = ["etcd", "encryption at rest"]
+
+[[quest]]
+id = "c-kubeadm-cluster"
+title = "Build a Cluster With kubeadm"
+track = "k8s"
+kind = "dungeon"
+brief = "Build a cluster of one control plane and two workers on VMs with kubeadm, containerd and a CNI of your choice, then add two more control plane nodes behind a load balancer. Run the Bazaar on it and survive the loss of one control plane node."
+skills = ["kubeadm", "HA control planes"]
+
+[[quest]]
+id = "c-k8s-from-scratch"
+title = "Kubernetes From Scratch"
+track = "k8s"
+kind = "dungeon"
+brief = "Bring up a cluster by hand from release binaries: your own certificates, etcd, API server, controller manager, scheduler, kubelets and routes between nodes. Document what each certificate authenticates and run a smoke test of DNS, Services and exec."
+skills = ["control plane components", "cluster PKI"]
+
+[[quest]]
+id = "c-cluster-upgrade"
+title = "Upgrade Under Load"
+track = "k8s"
+kind = "quest"
+brief = "Find deprecated APIs in your manifests with a scanner, fix them, and upgrade a cluster by one minor version with the Bazaar under load. Record the failed requests, if any, at each phase."
+skills = ["cluster upgrades", "API deprecations"]
+
+[[quest]]
+id = "c-team-namespaces"
+title = "A Namespace per Team"
+track = "k8s"
+kind = "quest"
+brief = "Give each Bazaar team a namespace with RBAC for its group, quotas, limit ranges and default deny network policies, all generated from one list of teams. Adding a team is one line."
+skills = ["multi tenancy", "namespace provisioning"]
+
+[[quest]]
+id = "c-velero"
+title = "Back Up a Namespace"
+track = "k8s"
+kind = "quest"
+brief = "Back up the Bazaar namespace with its volumes using Velero to object storage, delete the namespace, and restore it to a different cluster. Place an order to prove it works."
+skills = ["Velero", "cluster backup"]
+
+[[quest]]
+id = "c-module-versions"
+title = "Versioned Modules"
+track = "iac"
+kind = "drill"
+brief = "Publish your network and service modules with semantic version tags in a module repository or private registry, and pin every caller to a version. Release a breaking change as a major version and upgrade one caller."
+skills = ["module versioning", "registries"]
+
+[[quest]]
+id = "c-module-tests"
+title = "Test the Network Module"
+track = "iac"
+kind = "quest"
+brief = "Write `terraform test` or Terratest cases for the network module that assert subnet counts, routes and tags, plus one that really applies in a sandbox account and destroys. Run them in CI on every change to the module."
+skills = ["terraform test", "Terratest"]
+
+[[quest]]
+id = "c-layered-stacks"
+title = "Layers of Infrastructure"
+track = "iac"
+kind = "quest"
+brief = "Split the Bazaar's infrastructure into network, data, cluster and application stacks with separate state, passing values through outputs or lookups. Show a change to the application stack unable to touch the network."
+skills = ["stack layering", "blast radius"]
+
+[[quest]]
+id = "c-dry-environments"
+title = "Many Regions, Little Code"
+track = "iac"
+kind = "quest"
+brief = "Deploy the Bazaar's stacks to dev and prod in two regions each with Terragrunt, Terraform Stacks or a small wrapper of your own, without copying configuration. Adding a region is one new file."
+skills = ["DRY infrastructure", "multi region deploys"]
+
+[[quest]]
+id = "c-policy-as-code"
+title = "Policy on the Plan"
+track = "iac"
+kind = "quest"
+brief = "Write OPA or Conftest policies over `terraform show -json` that deny public buckets, untagged resources and security groups open to the world on admin ports. Gate CI on them with a test for every rule."
+skills = ["policy as code", "OPA"]
+
+[[quest]]
+id = "c-iac-scanning"
+title = "Scan the HCL"
+track = "iac"
+kind = "drill"
+brief = "Scan all Terraform with Checkov or Trivy config scanning, fix the findings or suppress each with a written justification next to the code. Fail CI on new high findings."
+skills = ["IaC scanning"]
+
+[[quest]]
+id = "c-pulumi"
+title = "Infrastructure in a Real Language"
+track = "iac"
+kind = "quest"
+brief = "Rebuild the network module in Pulumi with your language, with unit tests that use mocks to assert the subnets without touching the cloud. Write what a general purpose language gave you and what it cost."
+skills = ["Pulumi", "IaC unit tests"]
+
+[[quest]]
+id = "c-cdk-construct"
+title = "A Service Construct"
+track = "iac"
+kind = "quest"
+brief = "Write a CDK or CDKTF construct `BazaarWorker` that creates a queue, a dead letter queue, a worker role and alarms with sane defaults. Use it for two workers and snapshot test the synthesized output."
+skills = ["CDK constructs", "snapshot tests"]
+
+[[quest]]
+id = "c-crossplane"
+title = "Infrastructure From Kubernetes"
+track = "iac"
+kind = "quest"
+brief = "Install Crossplane with your cloud's provider and write a composition so a team can claim a `BazaarBucket` from a Kubernetes manifest. Delete the claim and show the bucket go with it."
+skills = ["Crossplane", "compositions"]
+
+[[quest]]
+id = "c-dynamic-blocks"
+title = "Complex Types"
+track = "iac"
+kind = "drill"
+brief = "Drive security group rules from a typed list of objects with optional attributes, a `dynamic` block and validation that rejects rules open to the world on port 22. Show the validation error."
+skills = ["dynamic blocks", "type constraints"]
+
+[[quest]]
+id = "c-state-surgery"
+title = "State Surgery"
+track = "iac"
+kind = "drill"
+brief = "Practice `state mv`, `state rm` and `import` on a sandbox, then recover from a deleted state file using the bucket's version history and from a stuck lock. Write the recovery runbook."
+skills = ["state manipulation", "state recovery"]
+
+[[quest]]
+id = "c-secrets-out-of-state"
+title = "Secrets Out of State"
+track = "iac"
+kind = "drill"
+brief = "Find every secret in your state files, then rework the configuration so database passwords are generated and stored by the secrets manager and never land in state, using ephemeral or write only values where your tool supports them."
+skills = ["sensitive values", "ephemeral resources"]
+
+[[quest]]
+id = "c-infracost"
+title = "Cost in the Pull Request"
+track = "iac"
+kind = "drill"
+brief = "Post the monthly cost difference of every infrastructure pull request with Infracost, and fail when a change adds more than a set amount without a label. Try it with a change of instance type."
+skills = ["cost estimation", "Infracost"]
+
+[[quest]]
+id = "c-provider-upgrade"
+title = "A Major Provider Upgrade"
+track = "iac"
+kind = "drill"
+brief = "Upgrade your cloud provider plugin across a major version, reading the upgrade guide and fixing every breaking change with zero resource replacements. Commit a lock file with hashes for Linux and macOS."
+skills = ["provider upgrades", "dependency lock file"]
+
+[[quest]]
+id = "c-env-from-scratch"
+title = "An Environment From Nothing"
+track = "iac"
+kind = "dungeon"
+brief = "Make one pipeline run create a complete Bazaar environment from an empty account: network, cluster, databases, queues, DNS, certificates, GitOps bootstrap and seed data, serving orders in under thirty minutes. A second run destroys it and leaves nothing billable."
+skills = ["environment automation", "bootstrapping"]
+
+[[quest]]
+id = "c-argocd"
+title = "GitOps With Argo CD"
+track = "delivery"
+kind = "quest"
+brief = "Install Argo CD and point an Application at the Bazaar's Kustomize overlays in a config repository. Change a replica count by hand in the cluster and watch self healing revert it."
+skills = ["Argo CD", "GitOps reconciliation"]
+
+[[quest]]
+id = "c-flux"
+title = "GitOps With Flux"
+track = "delivery"
+kind = "drill"
+brief = "Deploy the same overlays with Flux's GitRepository and Kustomization resources in a second cluster. Write a table of what Argo CD and Flux each did better for you."
+skills = ["Flux", "GitOps tools"]
+
+[[quest]]
+id = "c-config-repo"
+title = "The Config Repository"
+track = "delivery"
+kind = "quest"
+brief = "Split deployment config into its own repository with a folder per environment, and make each service's CI open a pull request there that bumps the image digest. Prod changes need a review, dev merges itself."
+skills = ["config repositories", "image promotion by PR"]
+
+[[quest]]
+id = "c-applicationsets"
+title = "Apps Generating Apps"
+track = "delivery"
+kind = "quest"
+brief = "Generate one Argo CD Application per service and environment from an ApplicationSet with a git directory or matrix generator. Adding a service folder deploys it everywhere it should go."
+skills = ["ApplicationSet", "app of apps"]
+
+[[quest]]
+id = "c-sync-waves"
+title = "Order of Deployment"
+track = "delivery"
+kind = "drill"
+brief = "Use sync waves and a pre sync hook so the database migration Job runs and succeeds before the new orders Deployment rolls out. Fail the migration and show nothing else changing."
+skills = ["sync waves", "sync hooks"]
+
+[[quest]]
+id = "c-canary-analysis"
+title = "Canary With a Referee"
+track = "delivery"
+kind = "quest"
+brief = "Roll orders out with Argo Rollouts or Flagger at 10, 50 and 100 percent, gated by a Prometheus analysis of error ratio and p99. Ship a deliberately bad version and watch it abort and roll back on its own."
+skills = ["canary releases", "automated analysis"]
+
+[[quest]]
+id = "c-preview-envs"
+title = "An Environment per Pull Request"
+track = "delivery"
+kind = "quest"
+brief = "Create a namespace with the changed service, its dependencies and a URL for every pull request, and destroy it when the pull request closes. Post the URL as a comment."
+skills = ["preview environments", "ephemeral namespaces"]
+
+[[quest]]
+id = "c-sops-gitops"
+title = "Encrypted Secrets in Git"
+track = "delivery"
+kind = "quest"
+brief = "Commit Bazaar secrets to the config repository encrypted with SOPS and age or a cloud KMS key, decrypted only inside the cluster by Flux or an Argo CD plugin. Show a developer can edit a secret without seeing the others."
+skills = ["SOPS", "secrets in GitOps"]
+
+[[quest]]
+id = "c-security-gates"
+title = "Security Gates"
+track = "delivery"
+kind = "drill"
+brief = "Add SAST, dependency scanning and image scanning gates with severity thresholds and an exceptions file where every entry has an owner and an expiry date. An expired exception fails the build."
+skills = ["pipeline security gates", "exception management"]
+
+[[quest]]
+id = "c-provenance"
+title = "Where Did This Image Come From"
+track = "delivery"
+kind = "drill"
+brief = "Generate a SLSA provenance attestation for each image in CI and verify it names your repository, workflow and commit before deploy. Show an image built on a laptop failing the check."
+skills = ["SLSA provenance", "attestations"]
+
+[[quest]]
+id = "c-dora-metrics"
+title = "Measure Delivery"
+track = "delivery"
+kind = "quest"
+brief = "Compute deployment frequency, lead time for changes, change failure rate and time to restore for the Bazaar from git and deploy events. Show them on a dashboard and name the one to improve first."
+skills = ["DORA metrics"]
+
+[[quest]]
+id = "c-rollback-race"
+title = "The Rollback Race"
+track = "delivery"
+kind = "drill"
+brief = "Roll back a bad orders release by git revert in the config repo, by Argo CD rollback and by Rollouts abort. Time each from decision to healthy, and note which leaves Git telling the truth."
+skills = ["rollback strategies"]
+
+[[quest]]
+id = "c-runners-on-k8s"
+title = "Runners on Your Cluster"
+track = "delivery"
+kind = "quest"
+brief = "Run ephemeral CI runners on your cluster with Actions Runner Controller or the GitLab runner operator, scaling from zero with queued jobs. Each job gets a fresh pod and no leftover state."
+skills = ["self hosted runners", "ephemeral runners"]
+
+[[quest]]
+id = "c-merge-queue"
+title = "Keep Main Green"
+track = "delivery"
+kind = "drill"
+brief = "Turn on a merge queue so each pull request is tested against the latest main plus the ones ahead of it. Show two individually green pull requests that break main together being caught."
+skills = ["merge queues"]
+
+[[quest]]
+id = "c-full-decomposition"
+title = "The Great Split"
+track = "design"
+kind = "dungeon"
+brief = "Finish splitting the Bazaar into catalog, inventory, orders, payments (against a fake provider), shipping, notify and accounts, each with its own database, pipeline and owner. The end to end buy flow passes and every boundary has an ADR."
+skills = ["service decomposition", "ownership"]
+
+[[quest]]
+id = "c-strangler-fig"
+title = "Strangle the Monolith"
+track = "design"
+kind = "quest"
+brief = "Put a routing facade in front of what is left of the monolith and move its endpoints to services one route at a time, with a switch to send each route back. The monolith ends with no traffic and is deleted."
+skills = ["strangler fig", "incremental migration"]
+
+[[quest]]
+id = "c-anticorruption-layer"
+title = "An Anticorruption Layer"
+track = "design"
+kind = "quest"
+brief = "Integrate shipping with a mock carrier API whose model is awkward (strange statuses, XML, its own ids) through an anticorruption layer. No carrier term leaks past the layer, and an architecture test enforces it."
+skills = ["anticorruption layer", "translation"]
+
+[[quest]]
+id = "c-bff"
+title = "Backend for Frontend"
+track = "design"
+kind = "quest"
+brief = "Build a web BFF and a mobile BFF that shape the same services into the responses each client needs. Show the mobile screen needing one call instead of five."
+skills = ["BFF pattern"]
+
+[[quest]]
+id = "c-aggregates"
+title = "Guard the Invariants"
+track = "design"
+kind = "drill"
+brief = "Model Order as an aggregate whose invariants (no lines after payment, total equals sum of lines, valid state transitions) are enforced inside it. Write a test per invariant and remove every setter that bypassed them."
+skills = ["aggregates", "invariants"]
+
+[[quest]]
+id = "c-integration-events"
+title = "Domain Events and Integration Events"
+track = "design"
+kind = "drill"
+brief = "Separate orders' internal domain events from the integration events it publishes, with an explicit, versioned public schema. Change an internal event without any consumer noticing."
+skills = ["integration events", "published language"]
+
+[[quest]]
+id = "c-granularity"
+title = "Merge or Split"
+track = "design"
+kind = "drill"
+brief = "Apply granularity disintegrators (scope, code volatility, scale, fault tolerance, security) and integrators (transactions, workflow, shared code, data relationships) to inventory and orders. Decide whether to merge them and record it."
+skills = ["service granularity", "trade off analysis"]
+
+[[quest]]
+id = "c-shared-code"
+title = "What May Be Shared"
+track = "design"
+kind = "drill"
+brief = "Sort every shared library in the Bazaar into allowed (logging, tracing, auth middleware) and forbidden (domain models, database access). Move forbidden ones back into their services."
+skills = ["shared libraries", "coupling"]
+
+[[quest]]
+id = "c-async-request-reply"
+title = "Long Running Requests"
+track = "design"
+kind = "quest"
+brief = "Make order export a long running operation: `202 Accepted` with a status resource, polling with `Retry-After`, and an optional callback. Survive a worker restart mid job."
+skills = ["asynchronous request reply", "long running operations"]
+
+[[quest]]
+id = "c-api-composition"
+title = "Compose the Order Page"
+track = "design"
+kind = "quest"
+brief = "Build the order details endpoint by calling orders, catalog, shipping and payments in parallel, returning partial data with clear markers when one fails. Keep its p99 below the slowest dependency's timeout."
+skills = ["API composition", "partial responses"]
+
+[[quest]]
+id = "c-architecture-kata"
+title = "Architecture Kata"
+track = "design"
+kind = "drill"
+brief = "In one timed hour, design service boundaries, data ownership and integration styles for a new domain (a ride sharing or library system). Write three ADRs and compare them with the Bazaar's."
+skills = ["architecture katas"]
+
+[[quest]]
+id = "c-fitness-ci"
+title = "Fitness Functions in CI"
+track = "design"
+kind = "quest"
+brief = "Build CI checks from the service descriptors that fail on cyclic service dependencies, synchronous call chains deeper than three, and services without an owner. Break each rule once."
+skills = ["fitness functions", "architecture governance"]
+
+[[quest]]
+id = "c-tech-radar"
+title = "A Technology Radar"
+track = "design"
+kind = "drill"
+brief = "Write a technology radar for the Bazaar with adopt, trial, assess and hold rings and a sentence of reasoning per entry. Generate the radar page from a data file in the repo."
+skills = ["technology radar", "technology strategy"]
+
+[[quest]]
+id = "c-merge-back"
+title = "When to Merge Back"
+track = "design"
+kind = "drill"
+brief = "Write the case for merging two Bazaar services back into one, using call graphs, deploy history and incidents as evidence. List the signals that should trigger such a merge in any system."
+skills = ["service consolidation"]
+
+[[quest]]
+id = "c-own-gateway"
+title = "Build the Gateway"
+track = "apis"
+kind = "dungeon"
+brief = "Write the Bazaar's API gateway: a routing table from config, JWT validation, per client rate limits, request ids, timeouts, retries for idempotent routes and access logs. Load test it and keep its added p99 under five milliseconds."
+skills = ["API gateway", "reverse proxy internals"]
+
+[[quest]]
+id = "c-edge-auth"
+title = "Authenticate at the Edge"
+track = "apis"
+kind = "quest"
+brief = "Run Keycloak or another OIDC provider for the accounts context, let the gateway validate access tokens, and pass a verified identity to services. Services reject requests that did not come through the gateway."
+skills = ["OIDC", "edge authentication"]
+
+[[quest]]
+id = "c-service-identity"
+title = "Who Is Calling"
+track = "apis"
+kind = "drill"
+brief = "Make catalog verify which service is calling it with mutual TLS or a signed service token, and log the caller. Reject calls from a service that is not on its allow list."
+skills = ["service identity", "mTLS"]
+
+[[quest]]
+id = "c-grpc-transcoding"
+title = "REST in Front of gRPC"
+track = "apis"
+kind = "drill"
+brief = "Expose the gRPC catalog as JSON over HTTP with grpc-gateway or Envoy's transcoder, driven by HTTP annotations in the proto. One proto now defines both APIs."
+skills = ["gRPC transcoding"]
+
+[[quest]]
+id = "c-grpc-balancing"
+title = "One Pod Gets Everything"
+track = "apis"
+kind = "quest"
+brief = "Show orders sending every gRPC call to one catalog pod behind a ClusterIP Service because HTTP/2 keeps one connection. Fix it with client side balancing over a headless Service and then with an L7 proxy, and compare."
+skills = ["gRPC load balancing", "HTTP/2 connections"]
+
+[[quest]]
+id = "c-envoy"
+title = "Envoy by Hand"
+track = "apis"
+kind = "quest"
+brief = "Run Envoy as the Bazaar's front proxy from a static config with listeners, routes, clusters, retries, outlier detection and an admin endpoint. Kill a backend and read the outlier ejection in the stats."
+skills = ["Envoy", "outlier detection"]
+
+[[quest]]
+id = "c-service-mesh"
+title = "A Service Mesh"
+track = "apis"
+kind = "quest"
+brief = "Install Linkerd or Istio on the Bazaar namespace and verify mutual TLS between every pod pair. Read the golden metrics per route without changing any service code."
+skills = ["service mesh", "automatic mTLS"]
+
+[[quest]]
+id = "c-mesh-traffic"
+title = "Steer the Traffic"
+track = "apis"
+kind = "drill"
+brief = "Split orders traffic 90 to 10 between two versions with the mesh and route requests with a test header always to the new one. Shift to 100 percent with no restarts."
+skills = ["traffic splitting", "header routing"]
+
+[[quest]]
+id = "c-retry-amplification"
+title = "Retries Multiply"
+track = "apis"
+kind = "drill"
+brief = "Configure retries at the gateway, the mesh and the client library, then fail catalog and count how many requests one user click becomes. Keep retries at one layer only and write which one."
+skills = ["retry amplification", "retry budgets"]
+
+[[quest]]
+id = "c-graphql"
+title = "GraphQL Over the Bazaar"
+track = "apis"
+kind = "quest"
+brief = "Serve a GraphQL schema over catalog and orders with resolvers calling the services, and batch calls with a dataloader. Show the query count for a list of orders before and after."
+skills = ["GraphQL", "N+1 queries"]
+
+[[quest]]
+id = "c-graphql-federation"
+title = "Federated Graph"
+track = "apis"
+kind = "quest"
+brief = "Make catalog and orders each own a subgraph and compose them behind a federation router, where an order's items resolve from catalog. Change a subgraph and run composition checks in CI."
+skills = ["GraphQL federation", "schema composition"]
+
+[[quest]]
+id = "c-proto-evolution"
+title = "Breaking the Proto"
+track = "apis"
+kind = "drill"
+brief = "Classify ten proto changes (renumbered field, renamed field, new enum value, removed field, and so on) as wire safe or breaking, then add `buf breaking` to CI and try each."
+skills = ["protobuf compatibility", "buf"]
+
+[[quest]]
+id = "c-asyncapi"
+title = "Document the Events"
+track = "apis"
+kind = "drill"
+brief = "Describe every Bazaar topic and message with AsyncAPI and generate browsable docs from it in CI. Validate real messages against it in a consumer test."
+skills = ["AsyncAPI"]
+
+[[quest]]
+id = "c-api-deprecation"
+title = "Retire v1"
+track = "apis"
+kind = "drill"
+brief = "Mark catalog v1 with `Deprecation` and `Sunset` headers, track which clients still call it, and remove it only when that count reaches zero. Write the deprecation policy you followed."
+skills = ["API deprecation", "client tracking"]
+
+[[quest]]
+id = "c-http-versions"
+title = "HTTP/1.1, 2 and 3"
+track = "apis"
+kind = "drill"
+brief = "Serve the Bazaar's front end over HTTP/1.1, HTTP/2 and HTTP/3 at the edge and load a page with fifty assets over a lossy network. Compare load times and explain the result."
+skills = ["HTTP/2", "HTTP/3"]
+
+[[quest]]
+id = "c-sdk-generation"
+title = "Generated Clients"
+track = "apis"
+kind = "drill"
+brief = "Generate typed client libraries for the orders API in two languages from its OpenAPI file in CI, version them with the API and use one from the BFF. Change the API and see the client update."
+skills = ["SDK generation", "OpenAPI tooling"]
+
+[[quest]]
+id = "c-kafka-cluster"
+title = "Three Brokers, No Loss"
+track = "messaging"
+kind = "quest"
+brief = "Run a three broker Kafka cluster with replication factor 3, `min.insync.replicas` 2 and producers with `acks=all`. Kill a broker during a produce run and prove no acknowledged message is lost, then kill two and explain the errors."
+skills = ["Kafka replication", "durability settings"]
+
+[[quest]]
+id = "c-idempotent-producer"
+title = "Duplicates on Retry"
+track = "messaging"
+kind = "drill"
+brief = "Show a producer retry writing duplicate messages when a broker's response is lost, using a proxy to drop acks. Enable idempotence and show the duplicates gone."
+skills = ["idempotent producers"]
+
+[[quest]]
+id = "c-kafka-transactions"
+title = "Read, Process, Write, Once"
+track = "messaging"
+kind = "quest"
+brief = "Build a consume, transform and produce step with Kafka transactions and `read_committed` consumers. Crash it at random points and show the output topic has no duplicates or gaps."
+skills = ["Kafka transactions", "exactly once processing"]
+
+[[quest]]
+id = "c-schema-registry"
+title = "Schemas With Rules"
+track = "messaging"
+kind = "quest"
+brief = "Move Bazaar events to Avro or Protobuf in a schema registry with backward compatibility. Try to register an incompatible change and see it refused, then evolve a schema the compatible way."
+skills = ["schema registry", "schema evolution"]
+
+[[quest]]
+id = "c-rebalancing"
+title = "Rebalance Storms"
+track = "messaging"
+kind = "drill"
+brief = "Trigger rebalances by rolling a consumer group and measure the pause in processing. Switch to the cooperative sticky assignor and static membership and measure again."
+skills = ["consumer rebalancing", "static membership"]
+
+[[quest]]
+id = "c-kafka-connect"
+title = "Kafka Connect"
+track = "messaging"
+kind = "quest"
+brief = "Run Kafka Connect in distributed mode with a sink connector that writes order events to object storage as Parquet. Kill a worker and show its tasks moving."
+skills = ["Kafka Connect", "sink connectors"]
+
+[[quest]]
+id = "c-choreography"
+title = "A Choreographed Order"
+track = "messaging"
+kind = "quest"
+brief = "Drive the buy flow through events only: orders, inventory, payments and shipping each react to the previous step's event. Draw the flow from the code and from the traces and compare."
+skills = ["choreography", "event driven flows"]
+
+[[quest]]
+id = "c-event-styles"
+title = "Three Kinds of Event"
+track = "messaging"
+kind = "drill"
+brief = "Rewrite `item.updated` as a thin notification, as event carried state transfer and as an event sourced fact. Write what each consumer must do in each style and which you keep."
+skills = ["event notification", "event carried state transfer"]
+
+[[quest]]
+id = "c-stream-processing"
+title = "Orders per Minute"
+track = "messaging"
+kind = "quest"
+brief = "Compute orders per minute per category with tumbling windows in Kafka Streams, Flink or a Python stream library, handling late events with a grace period. Write the results to a topic and a dashboard."
+skills = ["stream processing", "windowing"]
+
+[[quest]]
+id = "c-nats"
+title = "NATS JetStream"
+track = "messaging"
+kind = "drill"
+brief = "Move notify's input to NATS JetStream with a durable consumer and explicit acks. Compare setup, latency and delivery guarantees with Kafka in a short table."
+skills = ["NATS", "JetStream"]
+
+[[quest]]
+id = "c-quorum-queues"
+title = "Replicated Queues"
+track = "messaging"
+kind = "drill"
+brief = "Run a three node RabbitMQ cluster with quorum queues, publish with confirms and kill the leader node mid stream. Show no confirmed message lost."
+skills = ["quorum queues", "publisher confirms"]
+
+[[quest]]
+id = "c-managed-kafka"
+title = "Managed Kafka"
+track = "messaging"
+kind = "drill"
+brief = "Point the Bazaar at a managed Kafka service with IAM or SASL authentication and TLS. List what the provider now does for you and what you still own."
+skills = ["managed Kafka", "SASL"]
+
+[[quest]]
+id = "c-consumer-lag"
+title = "Watch the Lag"
+track = "messaging"
+kind = "drill"
+brief = "Export consumer lag in messages and in seconds for every group, and alert when lag grows for ten minutes. Slow a consumer and see the alert fire."
+skills = ["consumer lag", "lag alerts"]
+
+[[quest]]
+id = "c-replay-bootstrap"
+title = "Born From the Log"
+track = "messaging"
+kind = "quest"
+brief = "Start a new search indexer service that builds its whole index by replaying a compacted items topic from offset zero, then follows live updates. Delete its index and rebuild it the same way."
+skills = ["replay", "bootstrapping consumers"]
+
+[[quest]]
+id = "c-log-compaction"
+title = "Compacted Topics"
+track = "messaging"
+kind = "drill"
+brief = "Create a compacted topic of item states keyed by item id, write many versions and a tombstone, and force compaction. Show only the latest value per key remaining and the tombstone removing a key."
+skills = ["log compaction", "tombstones"]
+
+[[quest]]
+id = "c-outbox"
+title = "The Transactional Outbox"
+track = "data"
+kind = "quest"
+brief = "Write each order and its `order.placed` event to an outbox table in one transaction, and publish from the outbox with a polling relay. Kill the service and the relay at random and show every order published at least once."
+skills = ["transactional outbox", "message relay"]
+
+[[quest]]
+id = "c-cdc-debezium"
+title = "Change Data Capture"
+track = "data"
+kind = "quest"
+brief = "Replace the polling relay with Debezium reading the database log and its outbox event router. Measure end to end latency and the load removed from the database."
+skills = ["CDC", "Debezium"]
+
+[[quest]]
+id = "c-saga-orchestration"
+title = "The Order Saga"
+track = "data"
+kind = "dungeon"
+brief = "Build an orchestrated saga for placing an order: reserve stock, charge the fake payment provider, book shipping, confirm, with a compensation for every step and durable saga state. Inject failures at every step and after every crash, and show each order ending either complete or fully compensated."
+skills = ["saga orchestration", "compensating transactions"]
+
+[[quest]]
+id = "c-saga-choreography"
+title = "The Saga Without a Conductor"
+track = "data"
+kind = "quest"
+brief = "Implement the same saga choreographed through events, with compensations triggered by failure events. Write which one was easier to debug from traces, and why."
+skills = ["saga choreography"]
+
+[[quest]]
+id = "c-compensation-design"
+title = "Some Things Cannot Be Undone"
+track = "data"
+kind = "drill"
+brief = "For each saga step mark it compensatable, pivot or retriable, and reorder the steps so nothing irreversible (like an email or a card capture) happens before the pivot. Justify the new order."
+skills = ["pivot transactions", "saga design"]
+
+[[quest]]
+id = "c-semantic-lock"
+title = "Pending States"
+track = "data"
+kind = "drill"
+brief = "Show another request reading a half finished order during the saga, then add pending states as a semantic lock and make readers respect them. List the other saga countermeasures and when you would use each."
+skills = ["semantic locks", "isolation in sagas"]
+
+[[quest]]
+id = "c-cqrs-read-model"
+title = "A Read Model"
+track = "data"
+kind = "quest"
+brief = "Build an order history read model in a document store or search index from order, payment and shipping events. It answers the customer's history page in one query and can be rebuilt from the log."
+skills = ["CQRS", "projections"]
+
+[[quest]]
+id = "c-expand-contract"
+title = "Rename a Column With No Downtime"
+track = "data"
+kind = "quest"
+brief = "Rename a column in the orders table across three deploys with expand and contract: add, dual write and backfill, switch reads, drop. Run old and new versions side by side under load at every step without an error."
+skills = ["expand and contract", "zero downtime migrations"]
+
+[[quest]]
+id = "c-online-backfill"
+title = "Backfill Ten Million Rows"
+track = "data"
+kind = "drill"
+brief = "Backfill a new column on ten million rows in small batches with throttling based on replica lag, resumable after a crash. Show production latency unaffected while it runs."
+skills = ["backfills", "online migrations"]
+
+[[quest]]
+id = "c-cdc-cache"
+title = "Invalidate From the Log"
+track = "data"
+kind = "drill"
+brief = "Invalidate catalog cache entries from CDC events instead of from application code. Update a row directly in SQL and show the cache still noticing."
+skills = ["CDC driven invalidation"]
+
+[[quest]]
+id = "c-reservations"
+title = "The Last Item"
+track = "data"
+kind = "quest"
+brief = "Let a hundred concurrent buyers race for the last unit of an item and show overselling, then fix it with stock reservations that expire if payment does not complete. Exactly one buyer wins."
+skills = ["reservations", "concurrency control"]
+
+[[quest]]
+id = "c-analytics-not-joins"
+title = "Reports Without Cross Service Joins"
+track = "data"
+kind = "quest"
+brief = "Answer revenue per category per week by streaming events from orders and catalog into a warehouse or lakehouse, instead of querying service databases. Show the report surviving a schema change inside one service."
+skills = ["analytics pipelines", "data products"]
+
+[[quest]]
+id = "c-row-level-security"
+title = "Tenants in One Table"
+track = "data"
+kind = "quest"
+brief = "Add merchants as tenants of the Bazaar with PostgreSQL row level security keyed on a session setting. Prove a bug that forgets the tenant filter in a query still cannot read another tenant's rows."
+skills = ["multi tenant data", "row level security"]
+
+[[quest]]
+id = "c-right-to-erasure"
+title = "Forget a Customer"
+track = "data"
+kind = "quest"
+brief = "Delete one customer's personal data from every service, cache, search index, backup policy and event log, using per customer keys to crypto shred what is in immutable logs. Write the audit record that proves it."
+skills = ["data erasure", "crypto shredding"]
+
+[[quest]]
+id = "c-leader-election"
+title = "Only One Runs the Job"
+track = "distsys"
+kind = "quest"
+brief = "Elect a leader among three replicas of a scheduler with a Kubernetes Lease or an etcd lease, so only the leader runs nightly jobs. Kill and partition the leader and show a new one taking over."
+skills = ["leader election", "leases"]
+
+[[quest]]
+id = "c-fencing-tokens"
+title = "The Paused Leader"
+track = "distsys"
+kind = "quest"
+brief = "Pause a lock holder past its lease (SIGSTOP stands in for a GC pause) and show two writers corrupting a file. Add fencing tokens checked by the storage side and show the stale writer rejected."
+skills = ["fencing tokens", "split brain"]
+
+[[quest]]
+id = "c-vector-clocks"
+title = "Vector Clocks"
+track = "distsys"
+kind = "drill"
+brief = "Implement vector clocks in a replicated key value store and detect concurrent writes to the same key. Return both siblings to the client and let it merge them."
+skills = ["vector clocks", "concurrent writes"]
+
+[[quest]]
+id = "c-gossip"
+title = "Gossip and Failure Detection"
+track = "distsys"
+kind = "quest"
+brief = "Implement SWIM style membership with indirect probes among ten processes, and measure detection time and false positives with packet loss. Compare with a plain heartbeat detector."
+skills = ["gossip protocols", "failure detectors"]
+
+[[quest]]
+id = "c-quorum-kv"
+title = "Quorums"
+track = "distsys"
+kind = "quest"
+brief = "Build a leaderless replicated key value store with N=3 and tunable R and W, with read repair. Partition one replica and show which R and W settings return stale reads."
+skills = ["quorum replication", "read repair"]
+
+[[quest]]
+id = "c-two-phase-commit"
+title = "Two Phase Commit"
+track = "distsys"
+kind = "quest"
+brief = "Implement a 2PC coordinator and two participants with durable logs, then kill the coordinator after prepare. Show the participants blocked holding locks, and write why sagas exist."
+skills = ["two phase commit", "blocking"]
+
+[[quest]]
+id = "c-exactly-once-claims"
+title = "Exactly Once, Really"
+track = "distsys"
+kind = "drill"
+brief = "Take five products that claim exactly once delivery or processing and write precisely what each guarantees and where the guarantee ends. Rephrase each as at least once plus what."
+skills = ["delivery semantics"]
+
+[[quest]]
+id = "c-linearizability-check"
+title = "Check the History"
+track = "distsys"
+kind = "quest"
+brief = "Record concurrent operation histories against your quorum store and check them for linearizability with Porcupine or Knossos. Find a non linearizable history and the setting that caused it."
+skills = ["linearizability", "history checking"]
+
+[[quest]]
+id = "c-hybrid-clocks"
+title = "Hybrid Logical Clocks"
+track = "distsys"
+kind = "drill"
+brief = "Implement hybrid logical clocks and show they stay close to physical time while still respecting causality across skewed nodes. Compare their ordering with Lamport clocks on the same trace."
+skills = ["hybrid logical clocks"]
+
+[[quest]]
+id = "c-distributed-locks"
+title = "Locks You Can Trust"
+track = "distsys"
+kind = "drill"
+brief = "Read the critique of Redlock and its reply, then implement a lock on etcd or ZooKeeper with a session and a fencing revision. Write when a lock service is the wrong tool."
+skills = ["distributed locks", "coordination services"]
+
+[[quest]]
+id = "c-collector-pipeline"
+title = "Collector Pipelines"
+track = "observe"
+kind = "quest"
+brief = "Run the OpenTelemetry Collector as an agent per node and a gateway tier, with memory limiter, batch, attribute redaction and routing processors. Kill the gateway and show the agents buffering."
+skills = ["OpenTelemetry Collector", "telemetry pipelines"]
+
+[[quest]]
+id = "c-tail-sampling"
+title = "Keep the Interesting Traces"
+track = "observe"
+kind = "drill"
+brief = "Configure tail sampling that keeps every error and every trace above 500 ms plus five percent of the rest. Measure storage saved and check no error trace was dropped."
+skills = ["tail sampling"]
+
+[[quest]]
+id = "c-exemplars"
+title = "From a Spike to a Trace"
+track = "observe"
+kind = "drill"
+brief = "Attach exemplars with trace ids to the latency histogram and jump from a p99 spike on a Grafana panel straight to a slow trace. Find the cause of a spike you inject."
+skills = ["exemplars"]
+
+[[quest]]
+id = "c-alert-hygiene"
+title = "Fewer, Better Alerts"
+track = "observe"
+kind = "drill"
+brief = "Audit every alert you have: how often it fired, whether someone acted, and whether it measured a symptom users feel. Delete or demote the noisy cause based ones."
+skills = ["alert design", "symptom based alerting"]
+
+[[quest]]
+id = "c-continuous-profiling"
+title = "Continuous Profiling"
+track = "observe"
+kind = "quest"
+brief = "Run Pyroscope or Parca against the Bazaar and find the hottest function in catalog under load. Fix it and show the flame graph and CPU cost before and after."
+skills = ["continuous profiling", "flame graphs"]
+
+[[quest]]
+id = "c-ebpf-telemetry"
+title = "Telemetry Without Code"
+track = "observe"
+kind = "drill"
+brief = "Get RED metrics and traces for a service you did not instrument using an eBPF tool such as Beyla or Pixie, and compare them with your SDK metrics. Note what eBPF cannot see."
+skills = ["eBPF observability", "zero code instrumentation"]
+
+[[quest]]
+id = "c-k8s-events"
+title = "Cluster Events and Audit"
+track = "observe"
+kind = "drill"
+brief = "Collect Kubernetes events and API audit logs into your log store and build a dashboard of OOM kills, restarts, failed schedules and who changed what. Find the deploy that preceded a restart storm."
+skills = ["Kubernetes events", "audit logs"]
+
+[[quest]]
+id = "c-log-budget"
+title = "A Log Budget"
+track = "observe"
+kind = "drill"
+brief = "Measure daily log volume and cost per service, set a budget, and meet it by dropping debug noise and sampling repetitive lines in the collector. Keep every error line."
+skills = ["log volume", "log sampling"]
+
+[[quest]]
+id = "c-synthetics"
+title = "A Robot Customer"
+track = "observe"
+kind = "quest"
+brief = "Run a synthetic browser journey that browses, carts and buys from three regions every five minutes with a test card. Alert on failure and attach the screenshot and trace id."
+skills = ["synthetic monitoring", "browser checks"]
+
+[[quest]]
+id = "c-dashboards-code"
+title = "Dashboards Under Review"
+track = "observe"
+kind = "drill"
+brief = "Generate every Grafana dashboard from Jsonnet, Grafonnet or Terraform and deploy them from CI. A dashboard edited by hand in the UI is overwritten on the next deploy."
+skills = ["dashboards as code", "Jsonnet"]
+
+[[quest]]
+id = "c-long-term-metrics"
+title = "Metrics for a Year"
+track = "observe"
+kind = "quest"
+brief = "Ship Prometheus data from two clusters into Thanos, Mimir or VictoriaMetrics with object storage and downsampling. Query a year long range and a cross cluster aggregate."
+skills = ["long term storage", "global query"]
+
+[[quest]]
+id = "c-trace-analysis"
+title = "Read the Waterfall"
+track = "observe"
+kind = "quest"
+brief = "Use traces to find an N+1 call pattern and the critical path of the order details page. Fix both and show the new waterfall."
+skills = ["trace analysis", "critical path"]
+
+[[quest]]
+id = "c-auto-instrumentation"
+title = "Injected Instrumentation"
+track = "observe"
+kind = "drill"
+brief = "Install the OpenTelemetry Operator and auto instrument a service by annotation alone. Compare its spans with your hand written instrumentation and keep what each does best."
+skills = ["OpenTelemetry Operator", "auto instrumentation"]
+
+[[quest]]
+id = "c-rum"
+title = "Real User Monitoring"
+track = "observe"
+kind = "drill"
+brief = "Instrument the Bazaar web front end with the OpenTelemetry web SDK and propagate trace context to the BFF. Find a user's slow page load and the backend span behind it."
+skills = ["RUM", "browser tracing"]
+
+[[quest]]
+id = "c-burn-rate-alerts"
+title = "Burn Rate Alerts"
+track = "sre"
+kind = "quest"
+brief = "Replace threshold alerts on orders with multi window, multi burn rate SLO alerts, generated by Sloth or Pyrra or by hand. Burn budget fast and slowly on purpose and show which alert fires for each."
+skills = ["burn rate alerting", "SLO tooling"]
+
+[[quest]]
+id = "c-circuit-breaker"
+title = "Circuit Breaker"
+track = "sre"
+kind = "quest"
+brief = "Implement a circuit breaker in orders around catalog calls with closed, open and half open states driven by error rate and a minimum volume. Export its state as a metric and show it protecting catalog during an outage."
+skills = ["circuit breakers"]
+
+[[quest]]
+id = "c-bulkheads"
+title = "Bulkheads"
+track = "sre"
+kind = "drill"
+brief = "Make shipping hang and show it exhausting the order page's worker pool until catalog calls fail too. Give each dependency its own bounded pool and show the damage contained."
+skills = ["bulkheads", "resource isolation"]
+
+[[quest]]
+id = "c-load-shedding"
+title = "Shed Load, Keep Checkout"
+track = "sre"
+kind = "quest"
+brief = "Push the Bazaar past its capacity and show every request getting slow. Add adaptive concurrency limits that reject excess browsing requests first, so checkout stays fast."
+skills = ["load shedding", "adaptive concurrency"]
+
+[[quest]]
+id = "c-degradation"
+title = "Degrade Gracefully"
+track = "sre"
+kind = "drill"
+brief = "When recommendations or reviews are down, serve a static fallback and keep the product page working. List every dependency of the page as required or optional."
+skills = ["graceful degradation", "fallbacks"]
+
+[[quest]]
+id = "c-chaos-experiment"
+title = "First Chaos Experiment"
+track = "sre"
+kind = "quest"
+brief = "Run Chaos Mesh or Litmus experiments on the Bazaar: pod kills, network delay and a DNS failure, each with a hypothesis, a steady state metric, a blast radius and an abort condition. Write what you learned and fix one weakness."
+skills = ["chaos engineering", "steady state hypothesis"]
+
+[[quest]]
+id = "c-game-day"
+title = "Game Day"
+track = "sre"
+kind = "quest"
+brief = "Run a game day with a friend on call: you inject an unannounced failure, they respond with your runbooks and dashboards. Write a postmortem and fix every gap they hit."
+skills = ["game days", "incident practice"]
+
+[[quest]]
+id = "c-on-call"
+title = "Paging Done Right"
+track = "sre"
+kind = "drill"
+brief = "Set up an on call schedule, escalation policy and paging for burn rate alerts with Grafana OnCall, PagerDuty or ntfy. Page yourself and acknowledge from your phone."
+skills = ["on call", "escalation policies"]
+
+[[quest]]
+id = "c-incident-roles"
+title = "Incident Command"
+track = "sre"
+kind = "drill"
+brief = "Rehearse an incident with an incident commander, an operations lead and a communications lead, a status page update every fifteen minutes and a live timeline. Write the checklist each role follows."
+skills = ["incident command", "status communication"]
+
+[[quest]]
+id = "c-capacity-model"
+title = "A Capacity Model"
+track = "sre"
+kind = "quest"
+brief = "From load tests, derive requests per second per pod for each service and build a model of replicas and nodes needed for a given traffic level with headroom to lose a zone. Check it against a real test at double traffic."
+skills = ["capacity planning", "N plus one"]
+
+[[quest]]
+id = "c-restore-drill"
+title = "Monthly Restore Drill"
+track = "sre"
+kind = "quest"
+brief = "Automate a monthly job that restores the latest orders backup into a scratch instance, runs integrity checks and reports the restore time. A failed check pages you."
+skills = ["restore testing", "backup verification"]
+
+[[quest]]
+id = "c-dr-strategy"
+title = "RTO and RPO"
+track = "sre"
+kind = "drill"
+brief = "Set an RTO and RPO for every Bazaar service and choose backup and restore, pilot light, warm standby or active active for each, with its cost. Get the cheapest plan that meets every target."
+skills = ["disaster recovery strategies", "RTO and RPO"]
+
+[[quest]]
+id = "c-workload-identity"
+title = "Pods With Cloud Identity"
+track = "security"
+kind = "quest"
+brief = "Give each Bazaar service account its own cloud role through EKS Pod Identity, IRSA, GKE Workload Identity or AKS Workload Identity. Remove every cloud key from the cluster and show a pod unable to use another pod's role."
+skills = ["workload identity", "federated credentials"]
+
+[[quest]]
+id = "c-policy-conditions"
+title = "Conditions and Tags"
+track = "security"
+kind = "drill"
+brief = "Write policies with conditions: access only from your VPC endpoint, only to resources tagged with the caller's team, and deletes only with MFA. Test each allowed and denied case."
+skills = ["policy conditions", "ABAC"]
+
+[[quest]]
+id = "c-permission-boundaries"
+title = "Let Teams Make Roles Safely"
+track = "security"
+kind = "drill"
+brief = "Let a team create its own roles only within a permission boundary or delegated admin scope. Show the team failing to create a role more powerful than itself."
+skills = ["permission boundaries", "privilege escalation"]
+
+[[quest]]
+id = "c-access-analysis"
+title = "Shrink the Policies"
+track = "security"
+kind = "drill"
+brief = "Use the provider's access analyzer to generate least privilege policies from a week of real activity and to find resources shared outside your organization. Replace the broad policies and fix the shares."
+skills = ["access analysis", "unused permissions"]
+
+[[quest]]
+id = "c-vault-dynamic"
+title = "Dynamic Database Credentials"
+track = "security"
+kind = "quest"
+brief = "Have Vault issue each orders pod its own database user with a one hour lease through Kubernetes auth. Revoke a lease and show that pod's queries failing at once."
+skills = ["Vault", "dynamic secrets"]
+
+[[quest]]
+id = "c-external-secrets"
+title = "Secrets Synced From the Cloud"
+track = "security"
+kind = "drill"
+brief = "Sync secrets from the cloud secrets manager into Kubernetes with the External Secrets Operator, and rotate one at the source. Show pods getting the new value with a reload controller."
+skills = ["External Secrets Operator", "secret rotation"]
+
+[[quest]]
+id = "c-cert-manager"
+title = "Certificates That Renew Themselves"
+track = "security"
+kind = "quest"
+brief = "Issue internal service certificates from your lab CA with cert-manager, valid for one day and renewed automatically, and public ones from Let's Encrypt for the edge. Watch a renewal with no restart."
+skills = ["cert-manager", "short lived certificates"]
+
+[[quest]]
+id = "c-oidc-kubectl"
+title = "Humans Log In With OIDC"
+track = "security"
+kind = "quest"
+brief = "Make people authenticate to the cluster through OIDC (Dex or Keycloak) with groups mapped to RBAC roles, and delete the shared admin kubeconfig. Remove a user from a group and show their access gone."
+skills = ["OIDC for Kubernetes", "group based RBAC"]
+
+[[quest]]
+id = "c-admission-security"
+title = "Only Signed, Only Safe"
+track = "security"
+kind = "quest"
+brief = "Enforce with Kyverno or Gatekeeper that only images signed by your CI run, nothing runs privileged or as root, and every pod has limits. Write a test manifest for every rule that must be rejected."
+skills = ["Kyverno", "admission control"]
+
+[[quest]]
+id = "c-falco"
+title = "Runtime Detection"
+track = "security"
+kind = "quest"
+brief = "Run Falco on your cluster and trigger its rules yourself: a shell in a container, a read of a sensitive file, an unexpected outbound connection. Route alerts to your chat and write one custom rule for the Bazaar."
+skills = ["Falco", "runtime security"]
+
+[[quest]]
+id = "c-cloud-attack-lab"
+title = "Attack Your Own Cloud"
+track = "security"
+kind = "dungeon"
+brief = "In a sandbox account you own, deploy a deliberately weak app with an SSRF bug, IMDSv1 and an overly broad instance role, then steal the role's credentials through the SSRF and use them. Fix it with IMDSv2, least privilege and input validation, and keep the exploit as a regression test that must fail."
+skills = ["SSRF", "credential theft"]
+
+[[quest]]
+id = "c-k8s-attack-lab"
+title = "Escalate in Your Own Cluster"
+track = "security"
+kind = "quest"
+brief = "In your own kind cluster, start from a compromised pod with a mounted service account token and broad RBAC and escalate to cluster admin. Close each step and keep the attack as a test in CI."
+skills = ["Kubernetes privilege escalation", "RBAC hardening"]
+
+[[quest]]
+id = "c-kube-bench"
+title = "CIS for Kubernetes"
+track = "security"
+kind = "drill"
+brief = "Run kube-bench against your kubeadm cluster and your managed cluster and fix the findings you own. List the ones the provider owns on the managed cluster."
+skills = ["kube-bench", "CIS Kubernetes"]
+
+[[quest]]
+id = "c-threat-model"
+title = "Threat Model the Bazaar"
+track = "security"
+kind = "quest"
+brief = "Draw the Bazaar's data flow diagram with trust boundaries and apply STRIDE to every flow and store. Turn the top ten threats into backlog items with mitigations and link the quests that close them."
+skills = ["threat modeling", "STRIDE"]
+
+[[quest]]
+id = "c-workflows"
+title = "Workflow as a Service"
+track = "serverless"
+kind = "quest"
+brief = "Run order fulfillment as a Step Functions, Workflows or Durable Functions state machine with retries, timeouts, a human approval for large orders and compensation branches. Replay a failed execution from its history."
+skills = ["serverless workflows", "state machines"]
+
+[[quest]]
+id = "c-event-bus"
+title = "An Event Bus"
+track = "serverless"
+kind = "quest"
+brief = "Route Bazaar events through a managed event bus with rules that send them to functions and queues by type and content. Archive all events and replay one day into a test target."
+skills = ["event buses", "event replay"]
+
+[[quest]]
+id = "c-function-idempotency"
+title = "Same Event Twice"
+track = "serverless"
+kind = "drill"
+brief = "Make the payment capture function idempotent with an idempotency store keyed on the event id and a hash of its payload. Invoke it twice with the same event and once with a tampered one."
+skills = ["function idempotency"]
+
+[[quest]]
+id = "c-cold-start-tuning"
+title = "Kill the Cold Start"
+track = "serverless"
+kind = "quest"
+brief = "Cut a function's cold start by shrinking its package, deferring initialization and trying provisioned concurrency, snapshot restore or minimum instances. Report latency and monthly cost for each option."
+skills = ["cold start optimization", "provisioned concurrency"]
+
+[[quest]]
+id = "c-function-in-vpc"
+title = "Functions Meet the Database"
+track = "serverless"
+kind = "drill"
+brief = "Connect a function inside your VPC to the private orders database through a managed database proxy. Compare connections and latency with and without the proxy during a burst."
+skills = ["VPC functions", "database proxies"]
+
+[[quest]]
+id = "c-change-feed-trigger"
+title = "React to Table Changes"
+track = "serverless"
+kind = "drill"
+brief = "Trigger a function from your key value table's change stream to keep the search index in sync. Make it handle out of order and repeated records correctly."
+skills = ["change streams", "stream triggers"]
+
+[[quest]]
+id = "c-image-resizer"
+title = "Image Pipeline"
+track = "serverless"
+kind = "quest"
+brief = "Build a pipeline where a product image upload fans out through a queue to functions that produce four sizes and WebP versions, served by the CDN. Upload a thousand images and report cost and failures."
+skills = ["fan out", "media pipelines"]
+
+[[quest]]
+id = "c-edge-functions"
+title = "Code at the Edge"
+track = "serverless"
+kind = "drill"
+brief = "Write an edge function (Cloudflare Workers, CloudFront Functions or Fastly Compute) that redirects by country and assigns a sticky A/B bucket cookie. Measure added latency from three continents."
+skills = ["edge computing", "edge functions"]
+
+[[quest]]
+id = "c-edge-kv"
+title = "Flags at the Edge"
+track = "serverless"
+kind = "drill"
+brief = "Store feature flags in an edge key value store and read them in the edge function. Change a flag and measure how long until every region sees it."
+skills = ["edge key value", "eventual consistency"]
+
+[[quest]]
+id = "c-wasm-function"
+title = "WebAssembly Functions"
+track = "serverless"
+kind = "quest"
+brief = "Write an HTTP function compiled to WebAssembly with WASI and run it in Spin or wasmtime. Compare cold start, memory and size with the same function in a container."
+skills = ["WebAssembly", "WASI"]
+
+[[quest]]
+id = "c-knative"
+title = "Knative Serving"
+track = "serverless"
+kind = "quest"
+brief = "Run catalog on Knative Serving in your cluster with scale to zero and two revisions splitting traffic. Measure cold start from zero pods and tune the activator settings."
+skills = ["Knative", "revisions"]
+
+[[quest]]
+id = "c-serverless-testing"
+title = "Testing in the Cloud"
+track = "serverless"
+kind = "drill"
+brief = "Give every branch its own ephemeral serverless stack for integration tests against real cloud services, torn down after the run. Write which tests stay local and which must run in the cloud."
+skills = ["ephemeral stacks", "cloud integration tests"]
+
+[[quest]]
+id = "c-backstage"
+title = "A Developer Portal"
+track = "platform"
+kind = "quest"
+brief = "Run Backstage with every Bazaar service in its software catalog from the `catalog-info.yaml` files, with TechDocs built from each repo. Find any service's owner, docs and dependencies in two clicks."
+skills = ["Backstage", "software catalog"]
+
+[[quest]]
+id = "c-golden-path"
+title = "The Golden Path"
+track = "platform"
+kind = "quest"
+brief = "Turn your service template into a Backstage scaffolder template that creates the repo, pipeline, chart values, Argo CD application and dashboards. A new service reaches dev in under an hour without help."
+skills = ["golden paths", "scaffolding"]
+
+[[quest]]
+id = "c-self-service-namespaces"
+title = "Ask for a Namespace"
+track = "platform"
+kind = "quest"
+brief = "Let teams request a namespace by pull request to a platform repo, provisioned automatically with your team namespace setup and a cloud role. Measure request to ready time."
+skills = ["self service infrastructure"]
+
+[[quest]]
+id = "c-k8s-cost-allocation"
+title = "Who Pays for the Cluster"
+track = "platform"
+kind = "quest"
+brief = "Run OpenCost or Kubecost and allocate cluster cost to namespaces and teams, including idle capacity. Send each team a monthly showback report."
+skills = ["cost allocation", "OpenCost"]
+
+[[quest]]
+id = "c-commitments"
+title = "Commit or Not"
+track = "platform"
+kind = "drill"
+brief = "Analyze three months of steady usage and compute coverage and savings for reserved instances, savings plans or committed use discounts at one and three years. Find the commitment where risk outweighs saving."
+skills = ["commitment discounts", "break even analysis"]
+
+[[quest]]
+id = "c-spot-node-pool"
+title = "Spot Node Pools"
+track = "platform"
+kind = "quest"
+brief = "Run the Bazaar's stateless services on a spot node pool with on demand fallback and interruption handling. Show savings and zero failed requests through a simulated interruption."
+skills = ["spot node pools", "interruption handling"]
+
+[[quest]]
+id = "c-scorecards"
+title = "Service Scorecards"
+track = "platform"
+kind = "drill"
+brief = "Score every service on owner, runbook, SLO, alerts, dashboards and up to date dependencies, shown in the developer portal. Raise the lowest scoring service to full marks."
+skills = ["scorecards", "production readiness"]
+
+[[quest]]
+id = "c-platform-product"
+title = "The Platform Is a Product"
+track = "platform"
+kind = "drill"
+brief = "Interview or survey three developers about their worst day shipping a change, and write platform user journeys and a three month roadmap from it. Pick one metric that will show you helped."
+skills = ["platform as a product", "developer research"]
+
+[[quest]]
+id = "c-office-hours"
+title = "Turn the Lights Off"
+track = "platform"
+kind = "drill"
+brief = "Scale non production clusters and databases down at night and on weekends automatically, with a one command override. Report the monthly saving."
+skills = ["scheduled shutdown", "non production cost"]
+
+[[quest]]
+id = "c-tag-enforcement"
+title = "No Tag, No Resource"
+track = "platform"
+kind = "drill"
+brief = "Enforce required tags with an organization tag policy and the IaC policy gate, and report noncompliant resources daily. Try to create an untagged resource both ways."
+skills = ["tag policies", "governance"]
+
+[[quest]]
+id = "c-boss-bazaar-splits"
+title = "BOSS: The Bazaar Splits"
+track = "design"
+kind = "boss"
+brief = "Run the fully split Bazaar on a managed cluster built by layered, tested Terraform and deployed by GitOps with canary analysis. Orders flow through a gateway with OIDC, a saga with an outbox over Kafka with a schema registry, and a mesh with mutual TLS, while pods use workload identity and signed images only. Burn rate alerts, traces and a chaos experiment that kills a zone's pods prove checkout keeps its SLO."
+skills = ["everything from C-Rank"]

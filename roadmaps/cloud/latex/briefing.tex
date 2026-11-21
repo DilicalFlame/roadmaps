@@ -1,0 +1,100 @@
+% Cloud and microservices roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+Almost every application you use runs on rented computers, split into services that talk over a
+network, packed into containers and steered by an orchestrator. This roadmap takes you through that
+whole stack: from a safe first cloud account to the control planes, consensus logs and data paths
+underneath, and finally to building your own small cloud. One system, the \textbf{Bazaar}, a
+marketplace of catalog, orders, payments and shipping services, grows with you from one container
+to an active active platform across regions.
+\end{pqWindow}
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{All systems}: Git, Docker or Podman, kubectl, kind or k3d, Helm, Terraform or
+        OpenTofu, the CLI of your chosen cloud, jq, curl and a task runner such as just or make.
+  \item \textbf{One service language} of your choice (Go, Python, Java, TypeScript, Rust, C\#, \dots)
+        for every service you write. Go is the most common language of cloud native tooling and
+        helps a lot from B-Rank on.
+  \item \textbf{Linux}: everything works natively. The container internals, virtualization and
+        eBPF quests need a Linux machine or VM with root, KVM for the microVM quests.
+  \item \textbf{macOS}: Docker Desktop, OrbStack or Colima for containers, and a Linux VM
+        (Lima or UTM) for namespaces, cgroups, KVM and eBPF.
+  \item \textbf{Windows}: WSL2 with Ubuntu and Docker inside it. Run every quest from WSL.
+  \item \textbf{A cloud account} on AWS, GCP or Azure, locked down and under a budget alarm
+        before anything else (E-Rank does this first). LocalStack, MinIO and kind cover most early
+        quests for free.
+  \item Later ranks: a second cloud account, two or three spare machines or nested VMs for
+        bare metal clusters and your own cloud, and a domain name you control.
+\end{itemize}
+
+\pqSection{Keep the bill at zero}
+\begin{itemize}
+  \item Set a budget alarm before your first resource, tag everything with owner, project and
+        expiry, and run your teardown script after every session.
+  \item Prefer emulators and local clusters, and use the real cloud when a quest needs real
+        managed services, real networks or real failure modes.
+  \item Managed clusters, NAT gateways, load balancers and databases bill by the hour even when
+        idle. Create them, finish the quest, destroy them the same day.
+  \item Every attack quest targets only your own accounts, clusters and lab machines, and
+        load tests hit only endpoints you own, within your provider's testing policy.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item Your provider's own documentation, especially its architecture center and its
+        well architected framework, plus the pricing pages you will read more than you expect.
+  \item \emph{Building Microservices} by Sam Newman, and \emph{Monolith to Microservices} for the
+        migration quests.
+  \item \emph{Domain-Driven Design Distilled} by Vaughn Vernon and \emph{Software Architecture:
+        The Hard Parts} by Ford, Richards, Sadalage and Dehghani for the architecture track.
+  \item \emph{Microservices Patterns} by Chris Richardson for sagas, the outbox and CQRS.
+  \item \emph{Designing Data-Intensive Applications} by Martin Kleppmann for data, messaging and
+        distributed systems, read next to the Raft paper and the Jepsen analyses.
+  \item \emph{Kubernetes in Action} by Marko Luk\v{s}a, the Kubernetes documentation and its
+        API conventions, and \emph{Programming Kubernetes} for controllers and operators.
+  \item \emph{Terraform: Up and Running} by Yevgeniy Brikman for the infrastructure as code track.
+  \item The Google SRE books (\emph{Site Reliability Engineering} and \emph{The Site Reliability
+        Workbook}) and \emph{Observability Engineering} by Majors, Fong-Jones and Miranda.
+  \item \emph{Container Security} by Liz Rice, and the OCI image, runtime and distribution
+        specifications for the containers track.
+  \item \emph{Team Topologies} by Skelton and Pais, and \emph{Platform Engineering} by Fournier
+        and Nowland for the platform track. The FinOps Foundation's framework for cost.
+  \item The OpenTelemetry specification, the CloudEvents specification and the CNCF landscape to
+        see where every tool you meet fits.
+\end{itemize}
+
+\pqSection{Your lab}
+Keep every quest in one lab repository. The roadmap folder contains a ready template
+({\ttfamily roadmaps/cloud/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+
+\begin{itemize}
+  \item {\ttfamily services/} holds one folder per Bazaar service, each with its code, tests,
+        Dockerfile and chart values. Services grow in place from rank to rank.
+  \item {\ttfamily infra/} holds Terraform stacks, Kubernetes manifests and GitOps config.
+        {\ttfamily just cluster} creates a three zone kind cluster in seconds.
+  \item {\ttfamily just up} starts the backing stores, emulators and the observability stack
+        with Compose. {\ttfamily just janitor} lists every tagged cloud resource you are paying for.
+  \item The systems you write from B-Rank on (runtime, broker, Raft store, gateway, cloud) live in
+        {\ttfamily systems/}, each with its own tests, and the Bazaar runs on them.
+\end{itemize}
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
