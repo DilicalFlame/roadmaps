@@ -7,8 +7,7 @@ for log in $(find "$root" -path '*/build/*.log'); do
   hits=$(grep -nE 'Warning|Overfull|Underfull|undefined' "$log")
   if [ -n "$hits" ]; then
     found=1
-    echo "== $log"
-    echo "$hits"
+    printf '== %s\n%s\n' "$log" "$hits"
   fi
 done
 exit $found
