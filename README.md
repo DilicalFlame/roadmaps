@@ -61,6 +61,7 @@ Quests award XP that doubles with every rank, so your level (1 to 100) grows qui
 | LaTeX: Typesetting, Drawing and Publishing Anything | [roadmaps/latex](roadmaps/latex) | 2799 quests, 40 tracks, 340 assessment questions |
 | Proof Systems and Lean: Logic, Type Theory and Formal Mathematics | [roadmaps/lean](roadmaps/lean) | 1058 quests, 17 tracks, 138 assessment questions |
 | Cloud and Microservices: Containers, Orchestration and Distributed Services | [roadmaps/cloud](roadmaps/cloud) | 1146 quests, 18 tracks, 174 assessment questions |
+| Machine Learning and Deep Learning: From Zero to Intelligent Systems | [roadmaps/ml](roadmaps/ml) | 2621 quests, 37 tracks, 360 assessment questions |
 
 ## Quick start
 
