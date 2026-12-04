@@ -1,11 +1,3496 @@
-# D-Rank: TODO theme
-# Level of this rank: Fundamentals used correctly. Mostly drills and quests.
+# D-Rank: First Descent
+# Fundamentals used correctly: gradient descent, classical models from scratch, honest evaluation,
+# backprop by hand, PyTorch, CNNs and RNNs, embeddings. Mostly drills, a quarter quests.
 # List quests in the recommended order. Keep the boss block last.
 
+# --- Linear algebra that models use ---
+
 [[quest]]
-id = "d-boss-todo"
-title = "BOSS: TODO"
-track = "todo-track"
+id = "gaussian-elimination-by-hand"
+title = "Gaussian Elimination by Hand"
+track = "math"
+kind = "drill"
+brief = "Solve a 4 by 4 system by Gaussian elimination with partial pivoting on paper, record every row operation, and check against your `numlab` solver."
+skills = ["elimination", "pivoting"]
+
+[[quest]]
+id = "lu-decomposition"
+title = "LU Decomposition"
+track = "math"
+kind = "quest"
+brief = "Implement LU decomposition with pivoting, use it to solve many right hand sides with one factorization, and time it against repeated solves."
+skills = ["lu decomposition"]
+
+[[quest]]
+id = "gram-schmidt-and-qr"
+title = "Gram Schmidt and QR"
+track = "math"
+kind = "drill"
+brief = "Implement classical and modified Gram Schmidt, show the classical one losing orthogonality on a nearly dependent set, and compare with `np.linalg.qr`."
+skills = ["qr", "orthogonalization"]
+
+[[quest]]
+id = "least-squares-three-ways"
+title = "Least Squares Three Ways"
+track = "math"
+kind = "drill"
+brief = "Solve a least squares problem with the normal equations, with QR and with `lstsq`, and show the normal equations failing on an ill conditioned design matrix."
+skills = ["least squares", "conditioning"]
+
+[[quest]]
+id = "condition-number"
+title = "Condition Number"
+track = "math"
+kind = "drill"
+brief = "Compute condition numbers of Hilbert matrices of growing size and show how relative error in the solution grows with them."
+skills = ["condition number"]
+
+[[quest]]
+id = "eigendecomposition-of-symmetric-matrices"
+title = "Eigendecomposition of Symmetric Matrices"
+track = "math"
+kind = "drill"
+brief = "Diagonalize a symmetric matrix, check `Q diag(l) Q.T` reconstructs it, and show its eigenvectors are orthogonal."
+skills = ["spectral theorem"]
+
+[[quest]]
+id = "positive-definite-matrices"
+title = "Positive Definite Matrices"
+track = "math"
+kind = "drill"
+brief = "Test positive definiteness with eigenvalues and with a Cholesky attempt, and show why covariance matrices are always positive semidefinite."
+skills = ["positive definite", "cholesky"]
+
+[[quest]]
+id = "svd-by-picture"
+title = "SVD by Picture"
+track = "math"
+kind = "drill"
+brief = "Plot how a 2 by 2 matrix maps the unit circle to an ellipse, and draw the singular vectors and values from `np.linalg.svd` on the figure."
+skills = ["svd"]
+
+[[quest]]
+id = "low-rank-approximation"
+title = "Low Rank Approximation"
+track = "math"
+kind = "drill"
+brief = "Compress a grayscale photo with truncated SVD at ranks 5, 20 and 50, and plot reconstruction error against rank."
+skills = ["low rank", "compression"]
+
+[[quest]]
+id = "the-pseudoinverse"
+title = "The Pseudoinverse"
+track = "math"
+kind = "drill"
+brief = "Compute the Moore Penrose pseudoinverse with SVD, and use it to solve an underdetermined and an overdetermined system."
+skills = ["pseudoinverse"]
+
+[[quest]]
+id = "projections-and-subspaces"
+title = "Projections and Subspaces"
+track = "math"
+kind = "drill"
+brief = "Build the projection matrix onto the column space of a matrix, and check it is idempotent and symmetric."
+skills = ["projection matrices"]
+
+[[quest]]
+id = "gradients-of-vector-functions"
+title = "Gradients of Vector Functions"
+track = "math"
+kind = "drill"
+brief = "Derive the gradients of `a.T x`, `x.T A x` and `||Ax - b||^2` by hand, and check all three numerically."
+skills = ["matrix calculus"]
+
+[[quest]]
+id = "the-jacobian"
+title = "The Jacobian"
+track = "math"
+kind = "drill"
+brief = "Compute the Jacobian of a function from R3 to R2 by hand and numerically, and use it for a first order approximation."
+skills = ["jacobian"]
+
+[[quest]]
+id = "the-hessian"
+title = "The Hessian"
+track = "math"
+kind = "drill"
+brief = "Compute the Hessian of three functions, classify their critical points with its eigenvalues, and plot the surfaces."
+skills = ["hessian", "critical points"]
+
+[[quest]]
+id = "chain-rule-for-matrices"
+title = "Chain Rule for Matrices"
+track = "math"
+kind = "drill"
+brief = "Derive the gradient of `sum(sigmoid(Wx + b))` with respect to `W` and `b`, write it in matrix form, and check it numerically."
+skills = ["backprop math"]
+
+[[quest]]
+id = "trace-and-determinant-tricks"
+title = "Trace and Determinant Tricks"
+track = "math"
+kind = "drill"
+brief = "Verify the cyclic property of the trace, `det(AB) = det(A)det(B)` and `tr(A) = sum of eigenvalues` on random matrices."
+skills = ["trace", "determinant"]
+
+[[quest]]
+id = "numlab-decompositions"
+title = "numlab Decompositions"
+track = "math"
+kind = "quest"
+brief = "Add LU, QR, Cholesky and a symmetric eigensolver based on Jacobi rotations to `numlab`, each tested against NumPy, with a benchmark table."
+skills = ["decompositions", "numerical code"]
+
+[[quest]]
+id = "linear-regression-from-linear-algebra"
+title = "Linear Regression from Linear Algebra"
+track = "math"
+kind = "quest"
+brief = "Derive ordinary least squares from the normal equations, implement it with QR in `learnkit`, and add ridge with its closed form, both matching scikit-learn to six digits."
+skills = ["ols", "ridge"]
+
+# --- Statistics with intent ---
+
+[[quest]]
+id = "maximum-likelihood-for-a-gaussian"
+title = "Maximum Likelihood for a Gaussian"
+track = "prob"
+kind = "drill"
+brief = "Derive the maximum likelihood estimates of a Gaussian's mean and variance, and check them by numerically maximizing the log likelihood."
+skills = ["mle"]
+
+[[quest]]
+id = "mle-for-bernoulli-and-poisson"
+title = "MLE for Bernoulli and Poisson"
+track = "prob"
+kind = "drill"
+brief = "Derive the MLE for Bernoulli and Poisson parameters, and plot the log likelihood around the estimate for real count data."
+skills = ["mle", "likelihood"]
+
+[[quest]]
+id = "maximum-a-posteriori"
+title = "Maximum a Posteriori"
+track = "prob"
+kind = "drill"
+brief = "Add a Beta prior to the coin bias problem, derive the MAP estimate, and plot prior, likelihood and posterior for three priors."
+skills = ["map", "priors"]
+
+[[quest]]
+id = "beta-binomial-updating"
+title = "Beta Binomial Updating"
+track = "prob"
+kind = "drill"
+brief = "Update a Beta posterior one coin flip at a time and animate the posterior narrowing as data arrives."
+skills = ["conjugate priors"]
+
+[[quest]]
+id = "multivariate-gaussian"
+title = "Multivariate Gaussian"
+track = "prob"
+kind = "drill"
+brief = "Sample from 2D Gaussians with different covariance matrices, plot their contours, and show how eigenvectors of the covariance give the ellipse axes."
+skills = ["multivariate normal"]
+
+[[quest]]
+id = "conditional-gaussians"
+title = "Conditional Gaussians"
+track = "prob"
+kind = "drill"
+brief = "Compute the conditional distribution of one variable of a 2D Gaussian given the other, and verify with samples near a slice."
+skills = ["conditioning"]
+
+[[quest]]
+id = "hypothesis-testing"
+title = "Hypothesis Testing"
+track = "prob"
+kind = "drill"
+brief = "Run a two sample t test, a chi squared test and a permutation test on real data, and explain what each p value says and does not say."
+skills = ["hypothesis tests"]
+
+[[quest]]
+id = "permutation-test"
+title = "Permutation Test"
+track = "prob"
+kind = "drill"
+brief = "Implement a permutation test for the difference in means from scratch and compare with the t test on skewed and on normal data."
+skills = ["permutation test"]
+
+[[quest]]
+id = "multiple-comparisons"
+title = "Multiple Comparisons"
+track = "prob"
+kind = "drill"
+brief = "Simulate 100 tests where the null is true, count false positives, then correct with Bonferroni and Benjamini Hochberg."
+skills = ["multiple testing"]
+
+[[quest]]
+id = "power-and-sample-size"
+title = "Power and Sample Size"
+track = "prob"
+kind = "drill"
+brief = "Simulate the power of a t test across sample sizes and effect sizes and draw the power curves."
+skills = ["statistical power"]
+
+[[quest]]
+id = "mutual-information"
+title = "Mutual Information"
+track = "prob"
+kind = "drill"
+brief = "Estimate mutual information between discrete variables from counts, and show it catches a nonlinear dependence that correlation misses."
+skills = ["mutual information"]
+
+[[quest]]
+id = "jensen-s-inequality"
+title = "Jensen's Inequality"
+track = "prob"
+kind = "drill"
+brief = "Show numerically that `E[f(X)] >= f(E[X])` for convex f, and connect it to why the log of an average is at least the average of logs."
+skills = ["jensen inequality"]
+
+[[quest]]
+id = "monte-carlo-integration"
+title = "Monte Carlo Integration"
+track = "prob"
+kind = "drill"
+brief = "Estimate pi and three integrals with Monte Carlo, plot the error against samples, and confirm the one over square root of n rate."
+skills = ["monte carlo"]
+
+[[quest]]
+id = "importance-sampling"
+title = "Importance Sampling"
+track = "prob"
+kind = "drill"
+brief = "Estimate a rare event probability with naive sampling and with importance sampling, and compare variances."
+skills = ["importance sampling"]
+
+[[quest]]
+id = "inverse-transform-sampling"
+title = "Inverse Transform Sampling"
+track = "prob"
+kind = "drill"
+brief = "Sample from exponential and a custom distribution by inverting their CDFs, and check with histograms."
+skills = ["sampling methods"]
+
+[[quest]]
+id = "rejection-sampling"
+title = "Rejection Sampling"
+track = "prob"
+kind = "drill"
+brief = "Sample from an unnormalized density with rejection sampling and report the acceptance rate for two proposal distributions."
+skills = ["rejection sampling"]
+
+[[quest]]
+id = "information-theory-notebook"
+title = "Information Theory Notebook"
+track = "prob"
+kind = "quest"
+brief = "Build a notebook that computes entropy, joint and conditional entropy, mutual information and KL for discrete and Gaussian variables, each checked against closed forms."
+skills = ["information theory"]
+
+[[quest]]
+id = "a-b-test-from-raw-events"
+title = "A/B Test from Raw Events"
+track = "prob"
+kind = "quest"
+brief = "Given simulated click logs for two variants, compute conversion rates, a confidence interval for the difference, a p value and the sample size needed for a smaller effect."
+skills = ["ab testing"]
+
+# --- Descent done right ---
+
+[[quest]]
+id = "gradient-check-helper"
+title = "Gradient Check Helper"
+track = "opt"
+kind = "drill"
+brief = "Write `numlab.gradcheck` that compares an analytic gradient with central differences using relative error, and catch a deliberately wrong gradient with it."
+skills = ["gradient checking"]
+
+[[quest]]
+id = "convex-or-not"
+title = "Convex or Not"
+track = "opt"
+kind = "drill"
+brief = "Decide convexity of ten functions by the second derivative or Hessian test, and plot the nonconvex ones with two minima marked."
+skills = ["convexity"]
+
+[[quest]]
+id = "step-size-and-conditioning"
+title = "Step Size and Conditioning"
+track = "opt"
+kind = "drill"
+brief = "Show on quadratics with condition numbers 1, 10 and 1000 how many gradient descent steps are needed, and relate it to the largest stable step."
+skills = ["conditioning", "step size"]
+
+[[quest]]
+id = "momentum"
+title = "Momentum"
+track = "opt"
+kind = "drill"
+brief = "Add heavy ball momentum to gradient descent and plot paths on an elongated quadratic for momentum 0, 0.5 and 0.9."
+skills = ["momentum"]
+
+[[quest]]
+id = "nesterov-acceleration"
+title = "Nesterov Acceleration"
+track = "opt"
+kind = "drill"
+brief = "Implement Nesterov accelerated gradient and compare convergence curves with plain and heavy ball momentum on a convex quadratic."
+skills = ["nesterov"]
+
+[[quest]]
+id = "line-search"
+title = "Line Search"
+track = "opt"
+kind = "drill"
+brief = "Implement backtracking line search with the Armijo condition and compare with fixed step gradient descent on the Rosenbrock function."
+skills = ["line search"]
+
+[[quest]]
+id = "newton-s-method"
+title = "Newton's Method"
+track = "opt"
+kind = "drill"
+brief = "Implement Newton's method on smooth convex functions, show quadratic convergence in a log plot of error, and show it diverging on a nonconvex one."
+skills = ["newton method"]
+
+[[quest]]
+id = "stochastic-gradient-descent"
+title = "Stochastic Gradient Descent"
+track = "opt"
+kind = "drill"
+brief = "Fit linear regression with SGD on single examples and mini batches, and plot noisy loss curves next to full batch descent."
+skills = ["sgd"]
+
+[[quest]]
+id = "learning-rate-decay"
+title = "Learning Rate Decay"
+track = "opt"
+kind = "drill"
+brief = "Run SGD with constant, step, inverse and cosine decay schedules on the same problem and plot the final error of each."
+skills = ["schedules"]
+
+[[quest]]
+id = "adagrad-and-rmsprop"
+title = "AdaGrad and RMSProp"
+track = "opt"
+kind = "drill"
+brief = "Implement AdaGrad and RMSProp and compare them with SGD on a problem with badly scaled features."
+skills = ["adaptive methods"]
+
+[[quest]]
+id = "adam-from-scratch"
+title = "Adam from Scratch"
+track = "opt"
+kind = "quest"
+brief = "Implement Adam with bias correction, show what goes wrong without the correction in the first steps, and match PyTorch's Adam on a test problem."
+skills = ["adam"]
+
+[[quest]]
+id = "coordinate-descent"
+title = "Coordinate Descent"
+track = "opt"
+kind = "quest"
+brief = "Solve lasso with cyclic coordinate descent and soft thresholding, and compare with scikit-learn's `Lasso`."
+skills = ["coordinate descent", "lasso"]
+
+[[quest]]
+id = "numlab-optimizers"
+title = "numlab Optimizers"
+track = "opt"
+kind = "quest"
+brief = "Add an `optim` module to `numlab` with GD, momentum, Nesterov, AdaGrad, RMSProp, Adam and backtracking line search behind one interface, with a benchmark on five test functions."
+skills = ["optimizers", "library design"]
+
+[[quest]]
+id = "optimizer-race-visualizer"
+title = "Optimizer Race Visualizer"
+track = "opt"
+kind = "quest"
+brief = "Animate the paths of five optimizers on Rosenbrock, Beale and a saddle function from the same start, and export the animation with a legend."
+skills = ["visualization", "optimizers"]
+
+# --- Serious numerical Python ---
+
+[[quest]]
+id = "strides-and-memory-layout"
+title = "Strides and Memory Layout"
+track = "py"
+kind = "drill"
+brief = "Inspect `strides` of C order, Fortran order, transposed and sliced arrays, and show when an operation needs `ascontiguousarray`."
+skills = ["strides", "memory layout"]
+
+[[quest]]
+id = "einsum"
+title = "einsum"
+track = "py"
+kind = "drill"
+brief = "Rewrite dot products, matrix multiplication, batched matmul, outer products and traces as `einsum`, and check each against the explicit version."
+skills = ["einsum"]
+
+[[quest]]
+id = "fancy-indexing-gather"
+title = "Fancy Indexing Gather"
+track = "py"
+kind = "drill"
+brief = "Gather the correct class scores from a batch of logits with integer arrays, and compute cross entropy without a loop."
+skills = ["gather", "fancy indexing"]
+
+[[quest]]
+id = "memory-views-and-copies"
+title = "Memory Views and Copies"
+track = "py"
+kind = "drill"
+brief = "Find three operations that silently copy large arrays, measure their memory with `tracemalloc`, and rewrite them in place."
+skills = ["memory", "in place"]
+
+[[quest]]
+id = "vectorize-a-simulation"
+title = "Vectorize a Simulation"
+track = "py"
+kind = "drill"
+brief = "Vectorize a particle simulation of 100000 particles that was written with loops, and report the speedup."
+skills = ["vectorization"]
+
+[[quest]]
+id = "profiling-with-cprofile"
+title = "Profiling with cProfile"
+track = "py"
+kind = "quest"
+brief = "Profile a slow data processing script with cProfile and snakeviz, find the hot spot, and make it five times faster."
+skills = ["profiling"]
+
+[[quest]]
+id = "line-profiler"
+title = "Line Profiler"
+track = "py"
+kind = "drill"
+brief = "Use line_profiler on a function that builds features, and fix the two slowest lines."
+skills = ["line profiling"]
+
+[[quest]]
+id = "numba"
+title = "Numba"
+track = "py"
+kind = "drill"
+brief = "Speed up a loop heavy function that cannot be vectorized with Numba `njit`, and compare with pure Python and NumPy."
+skills = ["numba", "jit"]
+
+[[quest]]
+id = "generators-for-data"
+title = "Generators for Data"
+track = "py"
+kind = "drill"
+brief = "Stream a file too large for memory with a generator, compute running statistics, and keep memory flat while doing it."
+skills = ["generators", "streaming"]
+
+[[quest]]
+id = "classes-for-models"
+title = "Classes for Models"
+track = "py"
+kind = "drill"
+brief = "Refactor your neuron code into a class with `fit`, `predict` and `__repr__`, and add a `dataclass` for its settings."
+skills = ["classes", "dataclasses"]
+
+[[quest]]
+id = "multiprocessing"
+title = "Multiprocessing"
+track = "py"
+kind = "drill"
+brief = "Parallelize image preprocessing over cores with `multiprocessing` and `concurrent.futures`, and plot speedup against worker count."
+skills = ["multiprocessing"]
+
+[[quest]]
+id = "plots-for-papers"
+title = "Plots for Papers"
+track = "py"
+kind = "drill"
+brief = "Make a publication style figure with two panels, shared axes, error bands from five seeds and a consistent font, saved as PDF."
+skills = ["figures"]
+
+[[quest]]
+id = "pandas-method-chains"
+title = "pandas Method Chains"
+track = "py"
+kind = "drill"
+brief = "Rewrite a messy pandas cleaning script as one readable method chain with `assign`, `pipe` and `query`, keeping the output identical."
+skills = ["pandas idioms"]
+
+[[quest]]
+id = "categorical-and-datetime-types"
+title = "Categorical and Datetime Types"
+track = "py"
+kind = "drill"
+brief = "Convert string columns to `category` and timestamps to datetimes, and measure the memory and speed gained."
+skills = ["pandas dtypes"]
+
+[[quest]]
+id = "logging-not-printing"
+title = "Logging not Printing"
+track = "py"
+kind = "drill"
+brief = "Replace prints in a training script with the `logging` module, with levels, timestamps and a file handler."
+skills = ["logging"]
+
+[[quest]]
+id = "command-line-arguments"
+title = "Command Line Arguments"
+track = "py"
+kind = "drill"
+brief = "Give your training script a clean command line with `argparse` or Typer, including defaults, help text and validation."
+skills = ["cli"]
+
+[[quest]]
+id = "numlab-0-1-release"
+title = "numlab 0.1 Release"
+track = "py"
+kind = "quest"
+brief = "Give `numlab` a README, docs for every public function, CI running tests and type checks, and a tagged 0.1 release installable from git."
+skills = ["ci", "release"]
+
+[[quest]]
+id = "vectorized-knn"
+title = "Vectorized kNN"
+track = "py"
+kind = "quest"
+brief = "Write a kNN classifier for `learnkit` with fully vectorized distances, chunked to bound memory, and show it handles 100000 training points."
+skills = ["vectorization", "memory"]
+
+[[quest]]
+id = "unit-tests-for-numerics"
+title = "Unit Tests for Numerics"
+track = "py"
+kind = "drill"
+brief = "Test numerical functions with tolerances, property based tests with Hypothesis and fixed seeds, and catch an off by one in a moving average."
+skills = ["testing", "hypothesis"]
+
+[[quest]]
+id = "polars-quick-look"
+title = "Polars Quick Look"
+track = "py"
+kind = "drill"
+brief = "Repeat a pandas groupby and join pipeline in Polars with lazy evaluation, and compare speed on a ten million row table."
+skills = ["polars"]
+
+# --- Data done right ---
+
+[[quest]]
+id = "fit-on-train-only"
+title = "Fit on Train Only"
+track = "data"
+kind = "drill"
+brief = "Show the leak when a scaler is fit on all data before splitting, by comparing cross validation scores on a small dataset with and without the mistake."
+skills = ["leakage", "preprocessing"]
+
+[[quest]]
+id = "column-transformer"
+title = "Column Transformer"
+track = "data"
+kind = "drill"
+brief = "Build a scikit-learn `ColumnTransformer` that scales numeric columns, one hot encodes categoricals and imputes both, and fit it inside a pipeline."
+skills = ["column transformer"]
+
+[[quest]]
+id = "target-encoding-done-safely"
+title = "Target Encoding Done Safely"
+track = "data"
+kind = "quest"
+brief = "Implement target encoding with out of fold means and smoothing, and show the overfit of naive target encoding on a high cardinality column."
+skills = ["target encoding"]
+
+[[quest]]
+id = "feature-crosses"
+title = "Feature Crosses"
+track = "data"
+kind = "drill"
+brief = "Add pairwise interaction and ratio features to a linear model on a tabular dataset, and measure the gain with cross validation."
+skills = ["feature engineering"]
+
+[[quest]]
+id = "binning-and-splines"
+title = "Binning and Splines"
+track = "data"
+kind = "drill"
+brief = "Compare raw, binned and spline transformed versions of a nonlinear feature in a linear model."
+skills = ["binning", "splines"]
+
+[[quest]]
+id = "date-features"
+title = "Date Features"
+track = "data"
+kind = "drill"
+brief = "Extract day of week, month, holiday and cyclical sine and cosine encodings from timestamps, and test which help a demand model."
+skills = ["temporal features"]
+
+[[quest]]
+id = "text-features"
+title = "Text Features"
+track = "data"
+kind = "drill"
+brief = "Add length, punctuation counts and TF-IDF features to a text classifier and measure the contribution of each with ablations."
+skills = ["text features"]
+
+[[quest]]
+id = "group-aware-splits"
+title = "Group Aware Splits"
+track = "data"
+kind = "drill"
+brief = "Show that a random split leaks when the same patient or user appears in train and test, and fix it with `GroupKFold`."
+skills = ["group splits"]
+
+[[quest]]
+id = "stratification-for-regression"
+title = "Stratification for Regression"
+track = "data"
+kind = "drill"
+brief = "Stratify a regression split by target quantiles and compare the spread of test scores with a plain random split over 50 seeds."
+skills = ["stratification"]
+
+[[quest]]
+id = "class-rebalancing"
+title = "Class Rebalancing"
+track = "data"
+kind = "drill"
+brief = "Compare class weights, random oversampling, undersampling and SMOTE on an imbalanced dataset by PR AUC."
+skills = ["imbalance", "resampling"]
+
+[[quest]]
+id = "image-augmentation-pipeline"
+title = "Image Augmentation Pipeline"
+track = "data"
+kind = "quest"
+brief = "Build an augmentation pipeline with torchvision or Albumentations that applies the same geometric transform to an image and its mask."
+skills = ["augmentation", "segmentation"]
+
+[[quest]]
+id = "duplicate-and-near-duplicate-detection"
+title = "Duplicate and Near Duplicate Detection"
+track = "data"
+kind = "quest"
+brief = "Find exact and near duplicate images with perceptual hashes in a dataset and check whether any cross the train test boundary."
+skills = ["deduplication"]
+
+[[quest]]
+id = "schema-validation"
+title = "Schema Validation"
+track = "data"
+kind = "drill"
+brief = "Validate a dataset with a schema (types, ranges, allowed values, uniqueness) using pandera or Pydantic, and fail loudly on a corrupted file."
+skills = ["data validation"]
+
+[[quest]]
+id = "label-studio-round-trip"
+title = "Label Studio Round Trip"
+track = "data"
+kind = "quest"
+brief = "Label 200 examples in Label Studio or a similar tool, export them, and load them into `datayard`."
+skills = ["labeling tools"]
+
+[[quest]]
+id = "labeling-guidelines"
+title = "Labeling Guidelines"
+track = "data"
+kind = "quest"
+brief = "Write labeling guidelines for a three class text task, label 300 examples twice a week apart, and compute your own agreement with Cohen's kappa."
+skills = ["annotation", "agreement"]
+
+[[quest]]
+id = "datayard-feature-pipeline"
+title = "datayard Feature Pipeline"
+track = "data"
+kind = "quest"
+brief = "Add to `datayard` a fit and transform feature pipeline with imputation, encoding, scaling and a saved schema, that refuses unseen columns at inference time."
+skills = ["feature pipeline"]
+
+# --- The classics from scratch ---
+
+[[quest]]
+id = "logistic-regression-gradient"
+title = "Logistic Regression Gradient"
+track = "classic"
+kind = "drill"
+brief = "Derive the gradient of the logistic log loss by hand, check it with `numlab.gradcheck`, and fit a two class model with gradient descent."
+skills = ["logistic regression", "derivation"]
+
+[[quest]]
+id = "learnkit-logisticregression"
+title = "learnkit LogisticRegression"
+track = "classic"
+kind = "quest"
+brief = "Add logistic regression to `learnkit` with L2 regularization, a Newton or L-BFGS solver and `predict_proba`, matching scikit-learn's coefficients on three datasets."
+skills = ["logistic regression", "solvers"]
+
+[[quest]]
+id = "softmax-regression"
+title = "Softmax Regression"
+track = "classic"
+kind = "drill"
+brief = "Extend your logistic regression to multiple classes with softmax, and compare one versus rest with true multinomial on Digits."
+skills = ["multinomial", "softmax"]
+
+[[quest]]
+id = "regularization-paths"
+title = "Regularization Paths"
+track = "classic"
+kind = "drill"
+brief = "Plot ridge and lasso coefficient paths against the regularization strength on a dataset with correlated features, and explain why lasso zeroes some."
+skills = ["ridge", "lasso"]
+
+[[quest]]
+id = "elastic-net"
+title = "Elastic Net"
+track = "classic"
+kind = "drill"
+brief = "Fit elastic net on a dataset with groups of correlated features and show it keeps groups that lasso splits."
+skills = ["elastic net"]
+
+[[quest]]
+id = "learnkit-decisiontree"
+title = "learnkit DecisionTree"
+track = "classic"
+kind = "quest"
+brief = "Implement CART classification and regression trees in `learnkit` with Gini, entropy and variance criteria, max depth and minimum leaf size, matching scikit-learn's accuracy on five datasets."
+skills = ["cart", "trees"]
+
+[[quest]]
+id = "split-search-by-hand"
+title = "Split Search by Hand"
+track = "classic"
+kind = "drill"
+brief = "Compute Gini impurity for every candidate split of one feature on a ten row table and choose the best split by hand."
+skills = ["gini", "splits"]
+
+[[quest]]
+id = "tree-pruning"
+title = "Tree Pruning"
+track = "classic"
+kind = "drill"
+brief = "Implement cost complexity pruning for your tree and pick alpha by cross validation."
+skills = ["pruning"]
+
+[[quest]]
+id = "bagging"
+title = "Bagging"
+track = "classic"
+kind = "drill"
+brief = "Build bagged trees on bootstrap samples, plot test error against number of trees, and compare with a single tree's variance across seeds."
+skills = ["bagging"]
+
+[[quest]]
+id = "learnkit-randomforest"
+title = "learnkit RandomForest"
+track = "classic"
+kind = "quest"
+brief = "Add a random forest to `learnkit` with feature subsampling, out of bag error and parallel fitting, and compare out of bag error with cross validation."
+skills = ["random forests"]
+
+[[quest]]
+id = "naive-bayes-from-scratch"
+title = "Naive Bayes from Scratch"
+track = "classic"
+kind = "quest"
+brief = "Implement Gaussian and multinomial naive Bayes with Laplace smoothing in `learnkit`, and test on Iris and a spam dataset."
+skills = ["naive bayes"]
+
+[[quest]]
+id = "knn-distance-metrics"
+title = "kNN Distance Metrics"
+track = "classic"
+kind = "drill"
+brief = "Compare Euclidean, Manhattan, cosine and Mahalanobis distances for kNN on three datasets and explain the winner on each."
+skills = ["distance metrics"]
+
+[[quest]]
+id = "weighted-knn-and-regression"
+title = "Weighted kNN and Regression"
+track = "classic"
+kind = "drill"
+brief = "Add distance weighted voting and kNN regression to `learnkit` and plot regression curves for several k."
+skills = ["knn regression"]
+
+[[quest]]
+id = "linear-svm-with-hinge-loss"
+title = "Linear SVM with Hinge Loss"
+track = "classic"
+kind = "quest"
+brief = "Train a linear SVM by subgradient descent on the hinge loss, plot the margin and support vectors, and compare with scikit-learn's `LinearSVC`."
+skills = ["svm", "hinge loss"]
+
+[[quest]]
+id = "the-kernel-trick"
+title = "The Kernel Trick"
+track = "classic"
+kind = "drill"
+brief = "Fit an RBF kernel SVM on concentric circles with scikit-learn and plot the decision boundary for several values of C and gamma."
+skills = ["kernels", "svm"]
+
+[[quest]]
+id = "kernel-ridge-regression"
+title = "Kernel Ridge Regression"
+track = "classic"
+kind = "quest"
+brief = "Implement kernel ridge regression with RBF and polynomial kernels, and fit a noisy sine."
+skills = ["kernel methods"]
+
+[[quest]]
+id = "perceptron-versus-logistic-versus-svm"
+title = "Perceptron versus Logistic versus SVM"
+track = "classic"
+kind = "drill"
+brief = "Train all three on the same linearly separable and noisy datasets and compare their boundaries and margins in one figure."
+skills = ["linear classifiers"]
+
+[[quest]]
+id = "adaboost"
+title = "AdaBoost"
+track = "classic"
+kind = "quest"
+brief = "Implement AdaBoost with decision stumps, plot training and test error against rounds, and show the weights on misclassified points growing."
+skills = ["adaboost", "boosting"]
+
+[[quest]]
+id = "gradient-boosting-by-hand"
+title = "Gradient Boosting by Hand"
+track = "classic"
+kind = "quest"
+brief = "Implement gradient boosting for regression with shallow trees fit to residuals, and compare learning rates 1.0, 0.1 and 0.01."
+skills = ["gradient boosting"]
+
+[[quest]]
+id = "xgboost-and-lightgbm-first-use"
+title = "XGBoost and LightGBM First Use"
+track = "classic"
+kind = "drill"
+brief = "Train XGBoost and LightGBM on a tabular dataset with early stopping on a validation set and compare with your random forest."
+skills = ["xgboost", "lightgbm"]
+
+[[quest]]
+id = "multi-class-strategies"
+title = "Multi Class Strategies"
+track = "classic"
+kind = "drill"
+brief = "Compare one versus rest and one versus one with a binary classifier on a ten class dataset in accuracy and fit time."
+skills = ["multiclass"]
+
+[[quest]]
+id = "tabular-showdown"
+title = "Tabular Showdown"
+track = "classic"
+kind = "quest"
+brief = "On three tabular datasets, compare every `learnkit` model and scikit-learn's equivalents with nested cross validation, and publish a table of mean and spread."
+skills = ["model comparison"]
+
+# --- Clustering and projections from scratch ---
+
+[[quest]]
+id = "learnkit-kmeans"
+title = "learnkit KMeans"
+track = "unsup"
+kind = "quest"
+brief = "Implement k-means with k-means++ initialization, multiple restarts and a convergence tolerance in `learnkit`, matching scikit-learn's inertia."
+skills = ["k-means"]
+
+[[quest]]
+id = "k-means-failure-modes"
+title = "k-means Failure Modes"
+track = "unsup"
+kind = "drill"
+brief = "Show k-means failing on elongated clusters, unequal sizes and nested rings, and plot each failure."
+skills = ["clustering limits"]
+
+[[quest]]
+id = "silhouette-score"
+title = "Silhouette Score"
+track = "unsup"
+kind = "drill"
+brief = "Implement the silhouette score and use it to choose k on three datasets, comparing with the elbow method."
+skills = ["silhouette"]
+
+[[quest]]
+id = "learnkit-pca"
+title = "learnkit PCA"
+track = "unsup"
+kind = "quest"
+brief = "Implement PCA in `learnkit` with SVD, explained variance, whitening and inverse transform, matching scikit-learn up to sign."
+skills = ["pca"]
+
+[[quest]]
+id = "pca-as-compression"
+title = "PCA as Compression"
+track = "unsup"
+kind = "drill"
+brief = "Compress Digits with PCA at several dimensions, reconstruct, and plot original and reconstructed digits side by side."
+skills = ["reconstruction"]
+
+[[quest]]
+id = "eigenfaces"
+title = "Eigenfaces"
+track = "unsup"
+kind = "quest"
+brief = "Compute eigenfaces on a face dataset, show the top components, and classify faces with kNN in PCA space."
+skills = ["eigenfaces"]
+
+[[quest]]
+id = "dbscan"
+title = "DBSCAN"
+track = "unsup"
+kind = "quest"
+brief = "Implement DBSCAN and show it finding clusters of arbitrary shape and labeling noise, with a sensitivity study of eps."
+skills = ["dbscan"]
+
+[[quest]]
+id = "agglomerative-clustering"
+title = "Agglomerative Clustering"
+track = "unsup"
+kind = "drill"
+brief = "Implement agglomerative clustering with single and complete linkage for small data and check it against SciPy."
+skills = ["hierarchical clustering"]
+
+[[quest]]
+id = "gaussian-mixture-by-library"
+title = "Gaussian Mixture by Library"
+track = "unsup"
+kind = "drill"
+brief = "Fit a Gaussian mixture to 2D data with scikit-learn, plot the ellipses, and choose the number of components with BIC."
+skills = ["gmm", "bic"]
+
+[[quest]]
+id = "kernel-density-estimation"
+title = "Kernel Density Estimation"
+track = "unsup"
+kind = "drill"
+brief = "Implement KDE with a Gaussian kernel, choose the bandwidth by likelihood cross validation, and sample from it."
+skills = ["kde"]
+
+[[quest]]
+id = "isolation-forest"
+title = "Isolation Forest"
+track = "unsup"
+kind = "drill"
+brief = "Detect anomalies in a credit card style dataset with Isolation Forest and score them against the labels with PR AUC."
+skills = ["isolation forest"]
+
+[[quest]]
+id = "matrix-factorization-of-ratings"
+title = "Matrix Factorization of Ratings"
+track = "unsup"
+kind = "quest"
+brief = "Factor a small ratings matrix with alternating least squares in NumPy and predict missing entries."
+skills = ["matrix factorization"]
+
+[[quest]]
+id = "clustering-evaluation"
+title = "Clustering Evaluation"
+track = "unsup"
+kind = "drill"
+brief = "Compare clusterings with adjusted Rand index and mutual information against known labels and explain why raw accuracy does not work."
+skills = ["ari", "nmi"]
+
+[[quest]]
+id = "topic-models-first-look"
+title = "Topic Models First Look"
+track = "unsup"
+kind = "drill"
+brief = "Fit LDA on a news dataset with scikit-learn and print the top words of each topic."
+skills = ["lda", "topic models"]
+
+# --- Validation with rigor ---
+
+[[quest]]
+id = "k-fold-from-scratch"
+title = "k-Fold from Scratch"
+track = "eval"
+kind = "quest"
+brief = "Implement k-fold, stratified k-fold and group k-fold splitters in `learnkit` and check every index appears in exactly one test fold."
+skills = ["cross validation"]
+
+[[quest]]
+id = "nested-cross-validation"
+title = "Nested Cross Validation"
+track = "eval"
+kind = "quest"
+brief = "Show that tuning and evaluating on the same folds is optimistic, and implement nested cross validation to fix it."
+skills = ["nested cv"]
+
+[[quest]]
+id = "time-series-validation"
+title = "Time Series Validation"
+track = "eval"
+kind = "drill"
+brief = "Implement expanding window and sliding window splits for time series, and compare scores with shuffled k-fold."
+skills = ["temporal validation"]
+
+[[quest]]
+id = "bootstrap-a-metric"
+title = "Bootstrap a Metric"
+track = "eval"
+kind = "drill"
+brief = "Put 95 percent bootstrap confidence intervals on accuracy, F1 and AUC for one model on one test set."
+skills = ["confidence intervals"]
+
+[[quest]]
+id = "paired-comparison"
+title = "Paired Comparison"
+track = "eval"
+kind = "drill"
+brief = "Compare two classifiers on the same test set with McNemar's test and with a paired bootstrap, and explain why paired beats unpaired."
+skills = ["significance testing"]
+
+[[quest]]
+id = "macro-micro-weighted"
+title = "Macro, Micro, Weighted"
+track = "eval"
+kind = "drill"
+brief = "Compute macro, micro and weighted F1 on an imbalanced multi class problem by hand from the confusion matrix."
+skills = ["averaging"]
+
+[[quest]]
+id = "calibration-curves"
+title = "Calibration Curves"
+track = "eval"
+kind = "drill"
+brief = "Plot reliability diagrams for logistic regression, naive Bayes and a random forest, and compute expected calibration error."
+skills = ["calibration"]
+
+[[quest]]
+id = "platt-and-isotonic"
+title = "Platt and Isotonic"
+track = "eval"
+kind = "quest"
+brief = "Calibrate an overconfident classifier with Platt scaling and isotonic regression on a held out set, and compare ECE before and after."
+skills = ["calibration methods"]
+
+[[quest]]
+id = "ranking-metrics"
+title = "Ranking Metrics"
+track = "eval"
+kind = "drill"
+brief = "Implement precision at k, recall at k, MAP, MRR and NDCG, and test them on hand made rankings."
+skills = ["ranking metrics"]
+
+[[quest]]
+id = "regression-intervals"
+title = "Regression Intervals"
+track = "eval"
+kind = "drill"
+brief = "Evaluate prediction intervals by coverage and width, using quantile regression for two quantiles."
+skills = ["prediction intervals"]
+
+[[quest]]
+id = "cost-sensitive-thresholds"
+title = "Cost Sensitive Thresholds"
+track = "eval"
+kind = "drill"
+brief = "Choose a decision threshold that minimizes expected cost given a cost matrix, and compare with the F1 optimal threshold."
+skills = ["decision theory"]
+
+[[quest]]
+id = "error-analysis"
+title = "Error Analysis"
+track = "eval"
+kind = "quest"
+brief = "Collect 100 errors of a classifier, tag each with a cause, and build a table that says which fix would help most."
+skills = ["error analysis"]
+
+[[quest]]
+id = "scorecard-metrics-library"
+title = "scorecard Metrics Library"
+track = "eval"
+kind = "quest"
+brief = "Start `scorecard`, your evaluation package: classification, regression and ranking metrics, bootstrap intervals and paired tests, each tested against scikit-learn or SciPy."
+skills = ["evaluation library"]
+
+[[quest]]
+id = "leaderboard-overfit-experiment"
+title = "Leaderboard Overfit Experiment"
+track = "eval"
+kind = "quest"
+brief = "Simulate a public leaderboard by repeatedly submitting tuned models against the same test set, and show the gap between leaderboard and fresh holdout scores."
+skills = ["overfitting", "holdout reuse"]
+
+# --- Why learning works ---
+
+[[quest]]
+id = "bias-variance-by-simulation"
+title = "Bias Variance by Simulation"
+track = "theory"
+kind = "drill"
+brief = "Fit polynomials of several degrees to many resampled noisy datasets and decompose test error into bias squared, variance and noise."
+skills = ["bias variance"]
+
+[[quest]]
+id = "train-error-is-optimistic"
+title = "Train Error is Optimistic"
+track = "theory"
+kind = "drill"
+brief = "Show with simulations that training error underestimates test error and that the gap grows with model complexity."
+skills = ["generalization gap"]
+
+[[quest]]
+id = "the-curse-of-dimensionality"
+title = "The Curse of Dimensionality"
+track = "theory"
+kind = "drill"
+brief = "Show that distances between random points concentrate as dimension grows, and that kNN degrades with irrelevant dimensions."
+skills = ["curse of dimensionality"]
+
+[[quest]]
+id = "hoeffding-by-simulation"
+title = "Hoeffding by Simulation"
+track = "theory"
+kind = "drill"
+brief = "Simulate the deviation of a sample mean from its expectation and compare the observed tail with Hoeffding's bound."
+skills = ["concentration inequalities"]
+
+[[quest]]
+id = "occam-with-a-finite-class"
+title = "Occam with a Finite Class"
+track = "theory"
+kind = "drill"
+brief = "Derive the generalization bound for a finite hypothesis class and evaluate it numerically for a class of threshold classifiers."
+skills = ["pac learning"]
+
+[[quest]]
+id = "no-free-lunch-demo"
+title = "No Free Lunch Demo"
+track = "theory"
+kind = "drill"
+brief = "Construct two datasets where model A beats model B and the reverse, and connect the demo to the no free lunch theorem."
+skills = ["no free lunch"]
+
+# --- Thinking in distributions ---
+
+[[quest]]
+id = "bayesian-linear-regression"
+title = "Bayesian Linear Regression"
+track = "bayes"
+kind = "quest"
+brief = "Compute the posterior over weights of linear regression with a Gaussian prior in closed form, and plot samples of lines from prior and posterior."
+skills = ["bayesian regression"]
+
+[[quest]]
+id = "posterior-predictive"
+title = "Posterior Predictive"
+track = "bayes"
+kind = "drill"
+brief = "Plot the predictive mean and uncertainty band of Bayesian linear regression and show it widening away from the data."
+skills = ["predictive distribution"]
+
+[[quest]]
+id = "conjugate-pairs"
+title = "Conjugate Pairs"
+track = "bayes"
+kind = "drill"
+brief = "Implement updates for Beta Bernoulli, Gamma Poisson and Normal Normal models and check each against a grid approximation."
+skills = ["conjugacy"]
+
+[[quest]]
+id = "grid-approximation"
+title = "Grid Approximation"
+track = "bayes"
+kind = "drill"
+brief = "Compute a posterior on a grid for a two parameter model and plot the joint and marginal posteriors."
+skills = ["grid approximation"]
+
+[[quest]]
+id = "naive-bayes-as-a-graphical-model"
+title = "Naive Bayes as a Graphical Model"
+track = "bayes"
+kind = "drill"
+brief = "Draw naive Bayes and logistic regression as graphical models, and write the joint distribution each assumes."
+skills = ["graphical models"]
+
+[[quest]]
+id = "markov-chains"
+title = "Markov Chains"
+track = "bayes"
+kind = "drill"
+brief = "Simulate a discrete Markov chain, compute its stationary distribution from the transition matrix, and check the long run frequencies."
+skills = ["markov chains"]
+
+[[quest]]
+id = "metropolis-sampler"
+title = "Metropolis Sampler"
+track = "bayes"
+kind = "quest"
+brief = "Implement random walk Metropolis for a 2D posterior, plot the chain, and tune the step for a reasonable acceptance rate."
+skills = ["mcmc"]
+
+[[quest]]
+id = "bayesian-a-b-test"
+title = "Bayesian A/B Test"
+track = "bayes"
+kind = "quest"
+brief = "Analyze an A/B test with Beta posteriors, report the probability that B beats A and the expected loss, and compare with the frequentist result."
+skills = ["bayesian testing"]
+
+# --- Networks by hand ---
+
+[[quest]]
+id = "backprop-on-paper"
+title = "Backprop on Paper"
+track = "nn"
+kind = "drill"
+brief = "Run one forward and backward pass through a 2 to 2 to 1 sigmoid network on paper, then verify every gradient with numerical differences."
+skills = ["backpropagation"]
+
+[[quest]]
+id = "vectorized-backprop"
+title = "Vectorized Backprop"
+track = "nn"
+kind = "drill"
+brief = "Write the backward pass of a dense layer in matrix form for a batch, and check it with `numlab.gradcheck`."
+skills = ["vectorized gradients"]
+
+[[quest]]
+id = "softmax-cross-entropy-gradient"
+title = "Softmax Cross Entropy Gradient"
+track = "nn"
+kind = "drill"
+brief = "Derive that the gradient of softmax cross entropy with respect to logits is predictions minus targets, and implement the fused stable version."
+skills = ["softmax gradient"]
+
+[[quest]]
+id = "numpy-mlp"
+title = "NumPy MLP"
+track = "nn"
+kind = "quest"
+brief = "Write a multilayer perceptron in pure NumPy with configurable layers, ReLU, softmax cross entropy and mini batch SGD, reaching 97 percent on MNIST."
+skills = ["mlp", "from scratch"]
+
+[[quest]]
+id = "initialization-matters"
+title = "Initialization Matters"
+track = "nn"
+kind = "drill"
+brief = "Train your NumPy MLP with zero, tiny, large, Xavier and He initialization and plot activation statistics per layer at step 0."
+skills = ["initialization"]
+
+[[quest]]
+id = "vanishing-gradients"
+title = "Vanishing Gradients"
+track = "nn"
+kind = "drill"
+brief = "Train a ten layer sigmoid network and a ten layer ReLU network, and plot gradient norms per layer for both."
+skills = ["vanishing gradients"]
+
+[[quest]]
+id = "dead-relus"
+title = "Dead ReLUs"
+track = "nn"
+kind = "drill"
+brief = "Count dead ReLU units during training with a high learning rate, and fix it with leaky ReLU or a lower rate."
+skills = ["dead neurons"]
+
+[[quest]]
+id = "l2-weight-decay"
+title = "L2 Weight Decay"
+track = "nn"
+kind = "drill"
+brief = "Add weight decay to your NumPy MLP, train on a small subset of MNIST, and plot train and test accuracy for several strengths."
+skills = ["weight decay"]
+
+[[quest]]
+id = "dropout-from-scratch"
+title = "Dropout from Scratch"
+track = "nn"
+kind = "drill"
+brief = "Implement inverted dropout with correct train and eval behavior, and show its effect on overfitting a small dataset."
+skills = ["dropout"]
+
+[[quest]]
+id = "batch-normalization-forward"
+title = "Batch Normalization Forward"
+track = "nn"
+kind = "drill"
+brief = "Implement batch norm's forward pass with running statistics, and show training and eval outputs differ as they should."
+skills = ["batch norm"]
+
+[[quest]]
+id = "batch-normalization-backward"
+title = "Batch Normalization Backward"
+track = "nn"
+kind = "quest"
+brief = "Derive and implement batch norm's backward pass, and check it with `numlab.gradcheck`."
+skills = ["batch norm gradient"]
+
+[[quest]]
+id = "layer-normalization"
+title = "Layer Normalization"
+track = "nn"
+kind = "drill"
+brief = "Implement layer norm forward and backward and explain why it does not depend on batch size."
+skills = ["layer norm"]
+
+[[quest]]
+id = "universal-approximation-demo"
+title = "Universal Approximation Demo"
+track = "nn"
+kind = "drill"
+brief = "Fit sin, a step function and a 2D bump with one hidden layer of growing width and plot the fits."
+skills = ["universal approximation"]
+
+[[quest]]
+id = "depth-versus-width"
+title = "Depth versus Width"
+track = "nn"
+kind = "drill"
+brief = "Compare a wide shallow network and a narrow deep network with the same parameter count on a sawtooth function."
+skills = ["depth", "expressivity"]
+
+[[quest]]
+id = "regression-networks"
+title = "Regression Networks"
+track = "nn"
+kind = "drill"
+brief = "Train an MLP for regression on a tabular dataset with standardized targets, and compare with gradient boosting."
+skills = ["regression", "tabular"]
+
+[[quest]]
+id = "multi-label-outputs"
+title = "Multi Label Outputs"
+track = "nn"
+kind = "drill"
+brief = "Train a network with sigmoid outputs and binary cross entropy for a multi label task and choose per label thresholds."
+skills = ["multi label"]
+
+[[quest]]
+id = "embedding-layers"
+title = "Embedding Layers"
+track = "nn"
+kind = "drill"
+brief = "Replace one hot inputs with a learned embedding layer for a categorical feature, and plot the learned embeddings in 2D."
+skills = ["embeddings"]
+
+[[quest]]
+id = "skip-connections-preview"
+title = "Skip Connections Preview"
+track = "nn"
+kind = "drill"
+brief = "Add residual connections to a 20 layer MLP and show it trains where the plain version stalls."
+skills = ["residual connections"]
+
+[[quest]]
+id = "autoencoder-in-pytorch"
+title = "Autoencoder in PyTorch"
+track = "nn"
+kind = "drill"
+brief = "Train a dense autoencoder on MNIST with a 2D bottleneck and plot the latent space colored by digit."
+skills = ["autoencoders"]
+
+[[quest]]
+id = "custom-nn-module"
+title = "Custom nn.Module"
+track = "nn"
+kind = "drill"
+brief = "Write a custom PyTorch module with its own parameters and buffers, and check `parameters()`, `state_dict()` and device moves all work."
+skills = ["nn.module"]
+
+[[quest]]
+id = "pytorch-port"
+title = "PyTorch Port"
+track = "nn"
+kind = "quest"
+brief = "Port your NumPy MLP to PyTorch module by module, check every layer gives the same output and gradient for the same weights, and compare training speed."
+skills = ["pytorch", "verification"]
+
+[[quest]]
+id = "tabular-network-done-right"
+title = "Tabular Network Done Right"
+track = "nn"
+kind = "quest"
+brief = "Train an MLP on a tabular dataset with embeddings for categoricals, batch norm and dropout, tuned with early stopping, and report it against gradient boosting with honest spread."
+skills = ["tabular deep learning"]
+
+# --- ember grows ---
+
+[[quest]]
+id = "ember-mlp"
+title = "ember MLP"
+track = "autograd"
+kind = "quest"
+brief = "Build a `Neuron`, `Layer` and `MLP` on top of your scalar `Value` in `ember`, train it on a 2D moons dataset, and plot the decision boundary."
+skills = ["neural nets from scalars"]
+
+[[quest]]
+id = "gradient-accumulation-bug"
+title = "Gradient Accumulation Bug"
+track = "autograd"
+kind = "drill"
+brief = "Show what happens in `ember` and in PyTorch when gradients are not zeroed between steps, and when a value is used twice in a graph."
+skills = ["gradient accumulation"]
+
+[[quest]]
+id = "numeric-gradient-tests"
+title = "Numeric Gradient Tests"
+track = "autograd"
+kind = "drill"
+brief = "Add a property based test suite to `ember` that builds random expressions and compares gradients with central differences."
+skills = ["testing autodiff"]
+
+[[quest]]
+id = "forward-mode-with-dual-numbers"
+title = "Forward Mode with Dual Numbers"
+track = "autograd"
+kind = "drill"
+brief = "Implement forward mode differentiation with dual numbers, and compare its cost with reverse mode on a function with many inputs and one output."
+skills = ["forward mode", "dual numbers"]
+
+[[quest]]
+id = "tensors-in-ember"
+title = "Tensors in ember"
+track = "autograd"
+kind = "quest"
+brief = "Replace scalar `Value` with a tensor class wrapping NumPy arrays, supporting add, matmul and sum with correct backward rules."
+skills = ["tensor autograd"]
+
+[[quest]]
+id = "broadcasting-gradients"
+title = "Broadcasting Gradients"
+track = "autograd"
+kind = "quest"
+brief = "Implement the reduction of gradients over broadcast dimensions in `ember`, and test it against PyTorch on ten shape combinations."
+skills = ["broadcast backward"]
+
+[[quest]]
+id = "reshape-transpose-index"
+title = "Reshape, Transpose, Index"
+track = "autograd"
+kind = "drill"
+brief = "Add reshape, transpose and indexing operations with backward to `ember`, each checked against PyTorch."
+skills = ["shape ops"]
+
+[[quest]]
+id = "reductions-and-softmax"
+title = "Reductions and Softmax"
+track = "autograd"
+kind = "drill"
+brief = "Add sum, mean and max over axes and a stable log softmax with backward to `ember`."
+skills = ["reductions"]
+
+[[quest]]
+id = "ember-trains-mnist"
+title = "ember Trains MNIST"
+track = "autograd"
+kind = "quest"
+brief = "Train an MLP on MNIST using only `ember` tensors, an `ember.optim.SGD` and your data loader, reaching 97 percent."
+skills = ["autograd framework"]
+
+[[quest]]
+id = "no-grad-context"
+title = "No Grad Context"
+track = "autograd"
+kind = "drill"
+brief = "Add a `no_grad` context manager to `ember` and show memory use with and without it during evaluation."
+skills = ["inference mode"]
+
+[[quest]]
+id = "detach-and-stop-gradient"
+title = "Detach and Stop Gradient"
+track = "autograd"
+kind = "drill"
+brief = "Implement `detach` in `ember`, and use it to train only the last layer of a network."
+skills = ["detach"]
+
+[[quest]]
+id = "inspect-pytorch-s-graph"
+title = "Inspect PyTorch's Graph"
+track = "autograd"
+kind = "drill"
+brief = "Walk `grad_fn` and `next_functions` from a PyTorch loss back to the leaves, and print the graph as a tree."
+skills = ["pytorch autograd"]
+
+# --- Training that works ---
+
+[[quest]]
+id = "weight-decay-versus-l2-in-adam"
+title = "Weight Decay versus L2 in Adam"
+track = "train"
+kind = "drill"
+brief = "Show that L2 regularization in the loss and decoupled weight decay differ with Adam, and compare Adam with AdamW on a small task."
+skills = ["adamw"]
+
+[[quest]]
+id = "warmup"
+title = "Warmup"
+track = "train"
+kind = "drill"
+brief = "Add linear learning rate warmup to training of a deep network and show it stabilizes the first hundred steps."
+skills = ["warmup"]
+
+[[quest]]
+id = "cosine-schedule"
+title = "Cosine Schedule"
+track = "train"
+kind = "drill"
+brief = "Implement cosine decay with warmup as a function of step, plot it, and compare final accuracy with a constant rate."
+skills = ["lr schedules"]
+
+[[quest]]
+id = "one-cycle"
+title = "One Cycle"
+track = "train"
+kind = "drill"
+brief = "Train with the one cycle policy and compare time to a target accuracy with a step schedule."
+skills = ["one cycle"]
+
+[[quest]]
+id = "gradient-clipping"
+title = "Gradient Clipping"
+track = "train"
+kind = "drill"
+brief = "Add clipping by global norm, log the gradient norm every step, and show it saving a run that otherwise spikes."
+skills = ["gradient clipping"]
+
+[[quest]]
+id = "batch-size-and-learning-rate"
+title = "Batch Size and Learning Rate"
+track = "train"
+kind = "drill"
+brief = "Train with batch sizes 32 to 1024 and the linear scaling rule, and plot final accuracy and time per epoch."
+skills = ["batch size"]
+
+[[quest]]
+id = "gradient-accumulation"
+title = "Gradient Accumulation"
+track = "train"
+kind = "drill"
+brief = "Simulate a large batch with gradient accumulation and check the gradients match a true large batch."
+skills = ["gradient accumulation"]
+
+[[quest]]
+id = "checkpoint-and-resume"
+title = "Checkpoint and Resume"
+track = "train"
+kind = "quest"
+brief = "Save model, optimizer, scheduler, step and RNG state, resume a killed run, and show the loss curve continues exactly."
+skills = ["checkpointing"]
+
+[[quest]]
+id = "mixed-precision"
+title = "Mixed Precision"
+track = "train"
+kind = "drill"
+brief = "Train with `torch.autocast` and a gradient scaler, and compare speed, memory and accuracy with float32."
+skills = ["amp", "mixed precision"]
+
+[[quest]]
+id = "debug-a-silent-bug"
+title = "Debug a Silent Bug"
+track = "train"
+kind = "quest"
+brief = "Train a model with a planted bug (labels shuffled, wrong loss reduction, augmentation on test) and find each with sanity checks."
+skills = ["debugging"]
+
+[[quest]]
+id = "random-search"
+title = "Random Search"
+track = "train"
+kind = "drill"
+brief = "Tune three hyperparameters with random search over 30 trials and compare with a grid of the same budget."
+skills = ["random search"]
+
+[[quest]]
+id = "optuna"
+title = "Optuna"
+track = "train"
+kind = "drill"
+brief = "Tune a model with Optuna's TPE sampler and pruning, and plot the optimization history and parameter importance."
+skills = ["optuna", "hyperparameter tuning"]
+
+[[quest]]
+id = "weights-and-biases-or-mlflow"
+title = "Weights and Biases or MLflow"
+track = "train"
+kind = "drill"
+brief = "Log a training run's config, metrics and artifacts to an experiment tracker, and compare three runs in its interface."
+skills = ["experiment tracking"]
+
+[[quest]]
+id = "throughput-first"
+title = "Throughput First"
+track = "train"
+kind = "drill"
+brief = "Measure samples per second of your training loop, find whether data loading or compute is the bottleneck, and fix it with workers and pinned memory."
+skills = ["data loading", "throughput"]
+
+[[quest]]
+id = "start-foundry"
+title = "Start foundry"
+track = "train"
+kind = "quest"
+brief = "Create `foundry`, your PyTorch training harness: config files, seeded runs, a train and eval loop, checkpoint and resume, AMP and logging to an experiment tracker, with a test that trains a tiny model in seconds."
+skills = ["training harness"]
+
+[[quest]]
+id = "foundry-recipes"
+title = "foundry Recipes"
+track = "train"
+kind = "quest"
+brief = "Add schedules with warmup, gradient clipping and accumulation, early stopping and an LR range test to `foundry`, and reproduce your MNIST and CIFAR results from configs."
+skills = ["training recipes"]
+
+# --- Convolutional networks ---
+
+[[quest]]
+id = "conv-layer-from-scratch"
+title = "Conv Layer from Scratch"
+track = "cnn"
+kind = "quest"
+brief = "Implement a 2D convolution forward and backward in NumPy with im2col, and check it against PyTorch."
+skills = ["im2col", "convolution"]
+
+[[quest]]
+id = "receptive-fields"
+title = "Receptive Fields"
+track = "cnn"
+kind = "drill"
+brief = "Compute the receptive field of each layer of a small CNN by formula and confirm it by gradient of one output pixel."
+skills = ["receptive field"]
+
+[[quest]]
+id = "lenet"
+title = "LeNet"
+track = "cnn"
+kind = "drill"
+brief = "Implement LeNet-5 in PyTorch, train it on MNIST, and compare with your earlier CNN in accuracy and parameters."
+skills = ["lenet"]
+
+[[quest]]
+id = "vgg-style-blocks"
+title = "VGG Style Blocks"
+track = "cnn"
+kind = "quest"
+brief = "Build a small VGG style network for CIFAR-10 with stacks of 3 by 3 convolutions and reach 85 percent."
+skills = ["vgg"]
+
+[[quest]]
+id = "batch-norm-in-cnns"
+title = "Batch Norm in CNNs"
+track = "cnn"
+kind = "drill"
+brief = "Add batch norm to your CIFAR network and compare training speed and final accuracy with and without it."
+skills = ["batch norm"]
+
+[[quest]]
+id = "resnet-basic-block"
+title = "ResNet Basic Block"
+track = "cnn"
+kind = "quest"
+brief = "Implement the ResNet basic block with projection shortcuts and build ResNet-20 for CIFAR-10."
+skills = ["resnet"]
+
+[[quest]]
+id = "data-augmentation-ablation"
+title = "Data Augmentation Ablation"
+track = "cnn"
+kind = "drill"
+brief = "Train your ResNet with no augmentation, flips and crops, and adding cutout, and table the accuracies."
+skills = ["augmentation"]
+
+[[quest]]
+id = "global-average-pooling"
+title = "Global Average Pooling"
+track = "cnn"
+kind = "drill"
+brief = "Replace the dense head of a CNN with global average pooling and compare parameters and accuracy."
+skills = ["gap"]
+
+[[quest]]
+id = "depthwise-separable-convolutions"
+title = "Depthwise Separable Convolutions"
+track = "cnn"
+kind = "drill"
+brief = "Replace standard convolutions with depthwise separable ones, and compare parameters, FLOPs and accuracy."
+skills = ["depthwise convolution"]
+
+[[quest]]
+id = "fine-tune-versus-feature-extract"
+title = "Fine Tune versus Feature Extract"
+track = "cnn"
+kind = "drill"
+brief = "On a small dataset, compare training the head only, fine tuning the last block, and fine tuning everything with a lower learning rate."
+skills = ["fine tuning"]
+
+[[quest]]
+id = "timm-model-zoo"
+title = "timm Model Zoo"
+track = "cnn"
+kind = "drill"
+brief = "Load five architectures from timm, compare their accuracy on your validation set, parameters and throughput in one table."
+skills = ["timm"]
+
+[[quest]]
+id = "test-time-augmentation"
+title = "Test Time Augmentation"
+track = "cnn"
+kind = "drill"
+brief = "Average predictions over flips and crops at test time and measure the gain and the cost."
+skills = ["tta"]
+
+[[quest]]
+id = "class-activation-maps"
+title = "Class Activation Maps"
+track = "cnn"
+kind = "drill"
+brief = "Compute CAM and Grad-CAM for your CNN and overlay them on correct and wrong predictions."
+skills = ["grad-cam"]
+
+[[quest]]
+id = "object-localization-head"
+title = "Object Localization Head"
+track = "cnn"
+kind = "quest"
+brief = "Add a bounding box regression head to a classifier for single object images and evaluate with IoU."
+skills = ["localization", "iou"]
+
+[[quest]]
+id = "semantic-segmentation-first-look"
+title = "Semantic Segmentation First Look"
+track = "cnn"
+kind = "drill"
+brief = "Run a pretrained segmentation model on your photos and overlay the class masks."
+skills = ["segmentation"]
+
+[[quest]]
+id = "detection-first-look"
+title = "Detection First Look"
+track = "cnn"
+kind = "drill"
+brief = "Run a pretrained object detector on your photos, draw boxes with scores, and count misses and false alarms by eye."
+skills = ["object detection"]
+
+[[quest]]
+id = "iris-cifar-pipeline"
+title = "iris CIFAR Pipeline"
+track = "cnn"
+kind = "quest"
+brief = "Start `iris`, your vision codebase built on `foundry`: datasets, augmentations, ResNet models and evaluation, reaching 92 percent on CIFAR-10 from a single config."
+skills = ["vision codebase"]
+
+[[quest]]
+id = "your-own-image-dataset"
+title = "Your Own Image Dataset"
+track = "cnn"
+kind = "quest"
+brief = "Collect and label at least 1000 images in five classes of your choice, train with transfer learning in `iris`, and publish a model card with the confusion matrix."
+skills = ["dataset creation", "transfer learning"]
+
+# --- Reading machines ---
+
+[[quest]]
+id = "line-segmentation"
+title = "Line Segmentation"
+track = "ocr"
+kind = "drill"
+brief = "Split a scanned page into text lines with horizontal projection profiles and save each line as an image."
+skills = ["line segmentation"]
+
+[[quest]]
+id = "word-segmentation"
+title = "Word Segmentation"
+track = "ocr"
+kind = "drill"
+brief = "Split text lines into words with vertical gaps and connected components, and measure how often it splits or merges words."
+skills = ["word segmentation"]
+
+[[quest]]
+id = "character-classifier"
+title = "Character Classifier"
+track = "ocr"
+kind = "quest"
+brief = "Train a CNN on rendered characters from 20 fonts covering letters, digits and punctuation, and test it on fonts it never saw."
+skills = ["character recognition"]
+
+[[quest]]
+id = "synthetic-lines"
+title = "Synthetic Lines"
+track = "ocr"
+kind = "quest"
+brief = "Generate 50000 synthetic text line images with random fonts, sizes, noise, blur and backgrounds, with their transcripts."
+skills = ["synthetic data"]
+
+[[quest]]
+id = "ctc-on-paper"
+title = "CTC on Paper"
+track = "ocr"
+kind = "drill"
+brief = "Work through the CTC collapse rule on five alignments by hand, and compute the probability of a short label from a tiny probability table."
+skills = ["ctc"]
+
+[[quest]]
+id = "greedy-ctc-decoding"
+title = "Greedy CTC Decoding"
+track = "ocr"
+kind = "drill"
+brief = "Implement greedy CTC decoding and test it on hand made probability matrices with blanks and repeats."
+skills = ["ctc decoding"]
+
+[[quest]]
+id = "crnn-line-reader"
+title = "CRNN Line Reader"
+track = "ocr"
+kind = "quest"
+brief = "Train a CNN plus bidirectional LSTM with CTC loss on your synthetic lines, and report character error rate on real scanned lines."
+skills = ["crnn", "ctc"]
+
+[[quest]]
+id = "receipt-fields"
+title = "Receipt Fields"
+track = "ocr"
+kind = "drill"
+brief = "Extract the date, total and merchant from 20 receipt OCR outputs with rules, and measure field accuracy."
+skills = ["information extraction"]
+
+[[quest]]
+id = "image-cleanup"
+title = "Image Cleanup"
+track = "ocr"
+kind = "drill"
+brief = "Remove shadows and uneven lighting from phone photos of pages with morphology and background division, measuring OCR before and after."
+skills = ["preprocessing"]
+
+[[quest]]
+id = "page-perspective"
+title = "Page Perspective"
+track = "ocr"
+kind = "drill"
+brief = "Detect the page outline in a photo, warp it to a flat rectangle, and compare OCR on the raw and flattened images."
+skills = ["perspective correction"]
+
+[[quest]]
+id = "ocr-evaluation-set"
+title = "OCR Evaluation Set"
+track = "ocr"
+kind = "drill"
+brief = "Assemble 50 real page images of varied quality with ground truth transcripts as your fixed OCR test set."
+skills = ["evaluation data"]
+
+[[quest]]
+id = "start-glyph"
+title = "Start glyph"
+track = "ocr"
+kind = "quest"
+brief = "Create `glyph`, your OCR package: page cleanup, deskew, line segmentation and your CRNN reader behind one `read(image) -> text` call, scored on your evaluation set."
+skills = ["ocr pipeline"]
+
+# --- Recurrent networks ---
+
+[[quest]]
+id = "rnn-forward-in-numpy"
+title = "RNN Forward in NumPy"
+track = "seq"
+kind = "drill"
+brief = "Implement a vanilla RNN forward pass over a batch of sequences in NumPy and check it against `nn.RNN` with copied weights."
+skills = ["rnn"]
+
+[[quest]]
+id = "backprop-through-time"
+title = "Backprop Through Time"
+track = "seq"
+kind = "quest"
+brief = "Implement BPTT for your NumPy RNN, verify with gradient checks, and plot gradient norm against time step."
+skills = ["bptt"]
+
+[[quest]]
+id = "exploding-and-vanishing"
+title = "Exploding and Vanishing"
+track = "seq"
+kind = "drill"
+brief = "Show exploding gradients on a long sequence and fix them with clipping, and show vanishing gradients on a copy task."
+skills = ["gradient flow"]
+
+[[quest]]
+id = "lstm-cell"
+title = "LSTM Cell"
+track = "seq"
+kind = "quest"
+brief = "Implement an LSTM cell from its equations in PyTorch, and check it against `nn.LSTM` with copied weights."
+skills = ["lstm"]
+
+[[quest]]
+id = "gru-cell"
+title = "GRU Cell"
+track = "seq"
+kind = "drill"
+brief = "Implement a GRU cell, compare its parameter count with the LSTM, and train both on the adding problem."
+skills = ["gru"]
+
+[[quest]]
+id = "character-language-model"
+title = "Character Language Model"
+track = "seq"
+kind = "quest"
+brief = "Train an LSTM character model on a book and sample text at three temperatures."
+skills = ["language modeling"]
+
+[[quest]]
+id = "padding-and-packing"
+title = "Padding and Packing"
+track = "seq"
+kind = "drill"
+brief = "Batch variable length sequences with padding and `pack_padded_sequence`, and show the bug when padding is not masked."
+skills = ["padding", "masking"]
+
+[[quest]]
+id = "bidirectional-rnns"
+title = "Bidirectional RNNs"
+track = "seq"
+kind = "drill"
+brief = "Train unidirectional and bidirectional LSTMs on a tagging task and compare accuracy."
+skills = ["bidirectional"]
+
+[[quest]]
+id = "sequence-classification"
+title = "Sequence Classification"
+track = "seq"
+kind = "drill"
+brief = "Classify sentences with an LSTM over word embeddings and compare with your TF-IDF baseline."
+skills = ["sequence classification"]
+
+[[quest]]
+id = "lstm-forecaster"
+title = "LSTM Forecaster"
+track = "seq"
+kind = "quest"
+brief = "Forecast a univariate series with an LSTM and compare with your naive and autoregressive baselines on the same split."
+skills = ["forecasting"]
+
+[[quest]]
+id = "multistep-forecasts"
+title = "Multistep Forecasts"
+track = "seq"
+kind = "drill"
+brief = "Compare recursive and direct multistep forecasting strategies for 24 steps ahead."
+skills = ["multistep forecasting"]
+
+[[quest]]
+id = "teacher-forcing"
+title = "Teacher Forcing"
+track = "seq"
+kind = "drill"
+brief = "Train a sequence generator with and without teacher forcing and show exposure bias at sampling time."
+skills = ["teacher forcing"]
+
+[[quest]]
+id = "name-generator"
+title = "Name Generator"
+track = "seq"
+kind = "quest"
+brief = "Train a character level model on names from several languages, conditioned on the language, and sample new names for each."
+skills = ["conditional generation"]
+
+[[quest]]
+id = "forecasting-bake-off"
+title = "Forecasting Bake Off"
+track = "seq"
+kind = "quest"
+brief = "Compare seasonal naive, ARIMA, gradient boosting on lag features and an LSTM on three public series with rolling origin evaluation."
+skills = ["forecasting evaluation"]
+
+# --- Classic NLP built properly ---
+
+[[quest]]
+id = "bigram-language-model"
+title = "Bigram Language Model"
+track = "nlp"
+kind = "drill"
+brief = "Train a word bigram model with add-k smoothing on a corpus and compute perplexity on held out text for several k."
+skills = ["n-gram models", "perplexity"]
+
+[[quest]]
+id = "kneser-ney-smoothing"
+title = "Kneser Ney Smoothing"
+track = "nlp"
+kind = "quest"
+brief = "Implement interpolated Kneser Ney for trigrams and compare perplexity with add-k smoothing."
+skills = ["smoothing"]
+
+[[quest]]
+id = "byte-pair-encoding"
+title = "Byte Pair Encoding"
+track = "nlp"
+kind = "quest"
+brief = "Implement BPE training and encoding from scratch, train a 1000 merge vocabulary on a corpus, and tokenize new text."
+skills = ["bpe", "tokenization"]
+
+[[quest]]
+id = "word2vec-skip-gram"
+title = "Word2Vec Skip Gram"
+track = "nlp"
+kind = "quest"
+brief = "Implement skip gram with negative sampling in PyTorch, train on a corpus, and list nearest neighbors of ten words."
+skills = ["word2vec"]
+
+[[quest]]
+id = "word-analogies"
+title = "Word Analogies"
+track = "nlp"
+kind = "drill"
+brief = "Evaluate pretrained GloVe vectors on analogy questions with vector arithmetic and report accuracy by category."
+skills = ["analogies", "glove"]
+
+[[quest]]
+id = "embedding-bias-probe"
+title = "Embedding Bias Probe"
+track = "nlp"
+kind = "drill"
+brief = "Measure gender and occupation associations in pretrained word vectors with a simple projection test."
+skills = ["embedding bias"]
+
+[[quest]]
+id = "part-of-speech-tagging"
+title = "Part of Speech Tagging"
+track = "nlp"
+kind = "quest"
+brief = "Train a most frequent tag baseline and an HMM tagger with Viterbi decoding on a tagged corpus, and compare accuracy."
+skills = ["pos tagging", "hmm"]
+
+[[quest]]
+id = "named-entity-recognition-with-bio"
+title = "Named Entity Recognition with BIO"
+track = "nlp"
+kind = "quest"
+brief = "Convert entity spans to BIO tags, train a BiLSTM tagger, and compute span level F1."
+skills = ["ner", "bio tags"]
+
+[[quest]]
+id = "text-classification-with-fasttext"
+title = "Text Classification with fastText"
+track = "nlp"
+kind = "drill"
+brief = "Train a fastText style classifier with averaged embeddings and n-gram hashing, and compare speed and accuracy with logistic regression."
+skills = ["fasttext"]
+
+[[quest]]
+id = "spelling-correction"
+title = "Spelling Correction"
+track = "nlp"
+kind = "quest"
+brief = "Build a spelling corrector with edit distance candidates and a unigram language model, and measure accuracy on a misspelling list."
+skills = ["spelling correction"]
+
+[[quest]]
+id = "language-identification"
+title = "Language Identification"
+track = "nlp"
+kind = "drill"
+brief = "Identify the language of short texts with character n-gram profiles across ten languages and report a confusion matrix."
+skills = ["language id"]
+
+[[quest]]
+id = "sentence-splitting"
+title = "Sentence Splitting"
+track = "nlp"
+kind = "drill"
+brief = "Compare a regular expression splitter with a trained splitter on text with abbreviations, decimals and quotes."
+skills = ["sentence segmentation"]
+
+[[quest]]
+id = "dependency-parse-reading"
+title = "Dependency Parse Reading"
+track = "nlp"
+kind = "drill"
+brief = "Parse 20 sentences with spaCy, draw the dependency trees, and extract subject verb object triples."
+skills = ["dependency parsing"]
+
+[[quest]]
+id = "keyword-extraction"
+title = "Keyword Extraction"
+track = "nlp"
+kind = "drill"
+brief = "Extract keywords with TF-IDF, RAKE and TextRank from ten articles and compare them with the article titles."
+skills = ["keyword extraction"]
+
+[[quest]]
+id = "search-engine-for-a-book-shelf"
+title = "Search Engine for a Book Shelf"
+track = "nlp"
+kind = "quest"
+brief = "Build an inverted index with BM25 ranking over 1000 public domain books, with a query parser and evaluation on 20 queries you judge."
+skills = ["inverted index", "bm25"]
+
+[[quest]]
+id = "news-classifier"
+title = "News Classifier"
+track = "nlp"
+kind = "quest"
+brief = "Train and compare naive Bayes, logistic regression and an LSTM on a news topic dataset, with error analysis of the 50 hardest examples."
+skills = ["text classification"]
+
+# --- Attention from scratch ---
+
+[[quest]]
+id = "scaled-dot-product-attention"
+title = "Scaled Dot Product Attention"
+track = "xfmr"
+kind = "drill"
+brief = "Implement scaled dot product attention in PyTorch with an optional mask, and show what happens to softmax without the scaling."
+skills = ["attention"]
+
+[[quest]]
+id = "causal-mask"
+title = "Causal Mask"
+track = "xfmr"
+kind = "drill"
+brief = "Build a causal mask, apply it, and verify that changing a future token never changes an earlier output."
+skills = ["causal masking"]
+
+[[quest]]
+id = "padding-mask"
+title = "Padding Mask"
+track = "xfmr"
+kind = "drill"
+brief = "Combine a padding mask with a causal mask for a batch of uneven sequences and test that padded positions get zero weight."
+skills = ["padding mask"]
+
+[[quest]]
+id = "multi-head-attention"
+title = "Multi Head Attention"
+track = "xfmr"
+kind = "quest"
+brief = "Implement multi head attention with one fused projection, and check it against `nn.MultiheadAttention` with copied weights."
+skills = ["multi head attention"]
+
+[[quest]]
+id = "sinusoidal-positions"
+title = "Sinusoidal Positions"
+track = "xfmr"
+kind = "drill"
+brief = "Implement sinusoidal positional encodings, plot them, and show attention without them is permutation equivariant."
+skills = ["positional encoding"]
+
+[[quest]]
+id = "learned-positions"
+title = "Learned Positions"
+track = "xfmr"
+kind = "drill"
+brief = "Compare learned and sinusoidal positions on a toy task and test both on sequences longer than training."
+skills = ["position embeddings"]
+
+[[quest]]
+id = "transformer-block"
+title = "Transformer Block"
+track = "xfmr"
+kind = "quest"
+brief = "Build a pre-norm transformer block with attention, an MLP, residuals and layer norm, and test shapes and gradient flow."
+skills = ["transformer block"]
+
+[[quest]]
+id = "attention-as-lookup"
+title = "Attention as Lookup"
+track = "xfmr"
+kind = "drill"
+brief = "Train a one layer attention model on a key value retrieval task and plot attention maps that show the lookup."
+skills = ["attention mechanics"]
+
+[[quest]]
+id = "sorting-with-a-transformer"
+title = "Sorting with a Transformer"
+track = "xfmr"
+kind = "quest"
+brief = "Train a small transformer encoder to sort sequences of digits and report exact match accuracy by length."
+skills = ["toy tasks"]
+
+[[quest]]
+id = "attention-complexity"
+title = "Attention Complexity"
+track = "xfmr"
+kind = "drill"
+brief = "Measure time and memory of attention for sequence lengths 128 to 8192 and fit the quadratic curve."
+skills = ["complexity"]
+
+[[quest]]
+id = "tiny-transformer-classifier"
+title = "Tiny Transformer Classifier"
+track = "xfmr"
+kind = "quest"
+brief = "Train a transformer encoder from scratch on a sentiment dataset with your own tokenizer, and compare it with your LSTM classifier."
+skills = ["encoder", "text classification"]
+
+[[quest]]
+id = "character-gpt"
+title = "Character GPT"
+track = "xfmr"
+kind = "quest"
+brief = "Write a decoder only transformer from scratch and train it as a character language model on a book, sampling text and reporting validation loss."
+skills = ["decoder only", "gpt"]
+
+# --- Language model practice ---
+
+[[quest]]
+id = "perplexity-of-real-models"
+title = "Perplexity of Real Models"
+track = "llm"
+kind = "drill"
+brief = "Compute the perplexity of GPT-2 sizes on a held out text with a sliding window, and plot it against parameter count."
+skills = ["perplexity"]
+
+[[quest]]
+id = "greedy-beam-and-sampling"
+title = "Greedy, Beam and Sampling"
+track = "llm"
+kind = "quest"
+brief = "Implement greedy, beam search and top-p sampling over a Hugging Face model's logits yourself, and compare outputs."
+skills = ["decoding"]
+
+[[quest]]
+id = "repetition"
+title = "Repetition"
+track = "llm"
+kind = "drill"
+brief = "Show the repetition loops of greedy decoding and reduce them with a repetition penalty and n-gram blocking."
+skills = ["repetition"]
+
+[[quest]]
+id = "logit-lens-on-outputs"
+title = "Logit Lens on Outputs"
+track = "llm"
+kind = "drill"
+brief = "Print the top 10 next token probabilities at each step of a generation and find where the model was uncertain."
+skills = ["next token distribution"]
+
+[[quest]]
+id = "prompt-engineering-log"
+title = "Prompt Engineering Log"
+track = "llm"
+kind = "drill"
+brief = "Iterate a prompt for an extraction task over ten versions, scoring each on a fixed set of 30 inputs."
+skills = ["prompt iteration"]
+
+[[quest]]
+id = "few-shot-classification"
+title = "Few Shot Classification"
+track = "llm"
+kind = "drill"
+brief = "Classify a text dataset with a chat model using zero, three and ten examples in the prompt, and compare with your trained classifier."
+skills = ["in context learning"]
+
+[[quest]]
+id = "tokenizer-comparison"
+title = "Tokenizer Comparison"
+track = "llm"
+kind = "drill"
+brief = "Compare the vocabularies and token counts of three open tokenizers on English, code, Hindi and emoji text."
+skills = ["tokenizers"]
+
+[[quest]]
+id = "chat-templates"
+title = "Chat Templates"
+track = "llm"
+kind = "drill"
+brief = "Format a conversation with a model's chat template, show the special tokens, and break generation by using the wrong template."
+skills = ["chat templates"]
+
+[[quest]]
+id = "running-a-local-model"
+title = "Running a Local Model"
+track = "llm"
+kind = "drill"
+brief = "Run a small open weight model locally with a quantized runtime, measure tokens per second, and compare answers with a hosted model."
+skills = ["local inference"]
+
+[[quest]]
+id = "llm-evaluation-harness"
+title = "LLM Evaluation Harness"
+track = "llm"
+kind = "quest"
+brief = "Build a script that runs a model over a multiple choice benchmark subset with log likelihood scoring and over a generation task with exact match, reporting both with intervals."
+skills = ["llm evaluation"]
+
+# --- Shaping behavior ---
+
+[[quest]]
+id = "instruction-data"
+title = "Instruction Data"
+track = "align"
+kind = "drill"
+brief = "Format 200 instruction and response pairs in a chat template, mask the prompt tokens in the loss, and verify the mask by decoding."
+skills = ["instruction tuning", "loss masking"]
+
+[[quest]]
+id = "supervised-fine-tune-a-small-model"
+title = "Supervised Fine Tune a Small Model"
+track = "align"
+kind = "quest"
+brief = "Fine tune a small open model on an instruction dataset with LoRA and compare answers before and after on ten held out prompts."
+skills = ["sft", "lora"]
+
+[[quest]]
+id = "preference-pairs"
+title = "Preference Pairs"
+track = "align"
+kind = "drill"
+brief = "Collect 100 preference pairs by ranking two model answers per prompt yourself, and record why you preferred each."
+skills = ["preference data"]
+
+[[quest]]
+id = "reward-model-intuition"
+title = "Reward Model Intuition"
+track = "align"
+kind = "drill"
+brief = "Train a small classifier that predicts which of two answers you preferred from simple features, and inspect what it learned."
+skills = ["reward modeling"]
+
+# --- Retrieval done right ---
+
+[[quest]]
+id = "exact-nearest-neighbors-at-scale"
+title = "Exact Nearest Neighbors at Scale"
+track = "rag"
+kind = "drill"
+brief = "Search one million random vectors exactly with batched matrix multiplication and top-k, and measure queries per second."
+skills = ["knn search"]
+
+[[quest]]
+id = "normalize-then-dot"
+title = "Normalize Then Dot"
+track = "rag"
+kind = "drill"
+brief = "Show that cosine similarity equals dot product after L2 normalization, and that unnormalized embeddings rank differently."
+skills = ["normalization"]
+
+[[quest]]
+id = "faiss-flat-and-ivf"
+title = "FAISS Flat and IVF"
+track = "rag"
+kind = "drill"
+brief = "Index embeddings with FAISS flat and IVF indexes and plot recall at 10 against query time for several `nprobe` values."
+skills = ["faiss", "ivf"]
+
+[[quest]]
+id = "bm25-plus-dense"
+title = "BM25 plus Dense"
+track = "rag"
+kind = "quest"
+brief = "Combine BM25 and dense retrieval with reciprocal rank fusion and compare recall with each alone on a labeled query set."
+skills = ["hybrid search"]
+
+[[quest]]
+id = "retrieval-test-set"
+title = "Retrieval Test Set"
+track = "rag"
+kind = "drill"
+brief = "Write 50 questions over your document collection with the passages that answer them, as a retrieval benchmark."
+skills = ["evaluation data"]
+
+[[quest]]
+id = "recall-at-k-and-mrr"
+title = "Recall at k and MRR"
+track = "rag"
+kind = "drill"
+brief = "Evaluate three retrievers on your test set with recall at 1, 5 and 20 and MRR."
+skills = ["retrieval metrics"]
+
+[[quest]]
+id = "cross-encoder-reranking"
+title = "Cross Encoder Reranking"
+track = "rag"
+kind = "drill"
+brief = "Rerank the top 50 results of a dense retriever with a pretrained cross encoder and measure the gain."
+skills = ["reranking"]
+
+[[quest]]
+id = "chunk-size-study"
+title = "Chunk Size Study"
+track = "rag"
+kind = "drill"
+brief = "Vary chunk size and overlap and plot retrieval recall on your test set."
+skills = ["chunking"]
+
+[[quest]]
+id = "first-rag-answer"
+title = "First RAG Answer"
+track = "rag"
+kind = "quest"
+brief = "Put retrieved chunks into a prompt with citations and answer your 50 questions, scoring answers by hand."
+skills = ["rag"]
+
+[[quest]]
+id = "start-scout"
+title = "Start scout"
+track = "rag"
+kind = "quest"
+brief = "Create `scout`, your retrieval package: loaders, chunkers, embedders, a FAISS index, BM25, fusion and a `search` API, evaluated by a script on your test set."
+skills = ["retrieval library"]
+
+# --- Tools and loops ---
+
+[[quest]]
+id = "tool-schemas"
+title = "Tool Schemas"
+track = "agents"
+kind = "drill"
+brief = "Write JSON schemas for five tools (calculator, clock, file reader, web search stub, unit converter), and test that the model fills arguments correctly."
+skills = ["tool schemas"]
+
+[[quest]]
+id = "parallel-tool-calls"
+title = "Parallel Tool Calls"
+track = "agents"
+kind = "drill"
+brief = "Handle a model response with several tool calls, run them concurrently, and return results in the right order."
+skills = ["parallel tools"]
+
+[[quest]]
+id = "errors-as-observations"
+title = "Errors as Observations"
+track = "agents"
+kind = "drill"
+brief = "Return tool errors to the model as messages and show it recovering from a bad argument."
+skills = ["error handling"]
+
+[[quest]]
+id = "conversation-memory"
+title = "Conversation Memory"
+track = "agents"
+kind = "drill"
+brief = "Keep a running conversation within a token budget by truncation and by summarization, and compare answers to questions about early turns."
+skills = ["memory", "context"]
+
+[[quest]]
+id = "react-pattern"
+title = "ReAct Pattern"
+track = "agents"
+kind = "quest"
+brief = "Implement a thought, action, observation loop with a text protocol instead of native tool calling, and parse it robustly."
+skills = ["react"]
+
+[[quest]]
+id = "cost-and-latency-meter"
+title = "Cost and Latency Meter"
+track = "agents"
+kind = "drill"
+brief = "Wrap your agent loop to record tokens, cost and latency per step and print a run summary."
+skills = ["observability"]
+
+[[quest]]
+id = "start-steward"
+title = "Start steward"
+track = "agents"
+kind = "quest"
+brief = "Create `steward`, your agent harness: a tool registry, the loop with limits, structured logging of every step, and a ten task test suite it runs end to end."
+skills = ["agent harness"]
+
+[[quest]]
+id = "research-assistant-agent"
+title = "Research Assistant Agent"
+track = "agents"
+kind = "quest"
+brief = "Give an agent a search tool over your `scout` index and a note taking tool, and have it answer ten multi part questions with citations, graded by you."
+skills = ["research agent"]
+
+# --- Generative basics ---
+
+[[quest]]
+id = "autoencoder-reconstructions"
+title = "Autoencoder Reconstructions"
+track = "gen"
+kind = "drill"
+brief = "Train a convolutional autoencoder on Fashion MNIST and show reconstructions for several bottleneck sizes."
+skills = ["autoencoder"]
+
+[[quest]]
+id = "latent-interpolation"
+title = "Latent Interpolation"
+track = "gen"
+kind = "drill"
+brief = "Interpolate linearly between the codes of two images in your autoencoder and decode the path."
+skills = ["latent space"]
+
+[[quest]]
+id = "autoencoder-sampling-fails"
+title = "Autoencoder Sampling Fails"
+track = "gen"
+kind = "drill"
+brief = "Sample random codes for your plain autoencoder's decoder and show why the samples are poor."
+skills = ["latent structure"]
+
+[[quest]]
+id = "the-reparameterization-trick"
+title = "The Reparameterization Trick"
+track = "gen"
+kind = "drill"
+brief = "Show that sampling blocks gradients and that `mu + sigma * eps` lets them through, with a tiny PyTorch example."
+skills = ["reparameterization"]
+
+[[quest]]
+id = "elbo-by-hand"
+title = "ELBO by Hand"
+track = "gen"
+kind = "drill"
+brief = "Derive the evidence lower bound for a VAE and compute its two terms for a Gaussian encoder by hand."
+skills = ["elbo"]
+
+[[quest]]
+id = "vae-on-mnist"
+title = "VAE on MNIST"
+track = "gen"
+kind = "quest"
+brief = "Train a VAE on MNIST, plot the 2D latent space, sample new digits, and report the ELBO on the test set."
+skills = ["vae"]
+
+[[quest]]
+id = "gan-on-1d-data"
+title = "GAN on 1D Data"
+track = "gen"
+kind = "drill"
+brief = "Train a tiny GAN to match a 1D mixture of Gaussians and plot the generated histogram over training."
+skills = ["gan"]
+
+[[quest]]
+id = "mode-collapse"
+title = "Mode Collapse"
+track = "gen"
+kind = "drill"
+brief = "Train a GAN on an eight Gaussian ring and show mode collapse, then reduce it with a different loss or minibatch features."
+skills = ["mode collapse"]
+
+[[quest]]
+id = "pixelcnn-masks"
+title = "PixelCNN Masks"
+track = "gen"
+kind = "drill"
+brief = "Build masked convolutions for an autoregressive image model and verify that no output sees its own or future pixels."
+skills = ["autoregressive models"]
+
+[[quest]]
+id = "dcgan"
+title = "DCGAN"
+track = "gen"
+kind = "quest"
+brief = "Train a DCGAN on a faces or fashion dataset, show samples over training, and interpolate in the noise space."
+skills = ["dcgan"]
+
+# --- Toward diffusion ---
+
+[[quest]]
+id = "noise-schedules"
+title = "Noise Schedules"
+track = "diff"
+kind = "drill"
+brief = "Implement linear and cosine noise schedules, plot signal to noise ratio against time, and show images at several steps of each."
+skills = ["noise schedule"]
+
+[[quest]]
+id = "closed-form-forward-process"
+title = "Closed Form Forward Process"
+track = "diff"
+kind = "drill"
+brief = "Sample `x_t` directly from `x_0` with the closed form, and check it matches applying noise step by step."
+skills = ["forward process"]
+
+[[quest]]
+id = "denoiser-on-2d-data"
+title = "Denoiser on 2D Data"
+track = "diff"
+kind = "drill"
+brief = "Train an MLP to predict the noise added to 2D points at a given time, and plot its error against time."
+skills = ["noise prediction"]
+
+[[quest]]
+id = "score-fields"
+title = "Score Fields"
+track = "diff"
+kind = "drill"
+brief = "Plot the score of a known 2D Gaussian mixture as a vector field and run Langevin dynamics to sample from it."
+skills = ["score", "langevin"]
+
+[[quest]]
+id = "diffusion-on-a-swiss-roll"
+title = "Diffusion on a Swiss Roll"
+track = "diff"
+kind = "quest"
+brief = "Train a tiny DDPM on 2D Swiss roll data and animate the reverse process from noise to the spiral."
+skills = ["ddpm"]
+
+[[quest]]
+id = "ddpm-on-mnist"
+title = "DDPM on MNIST"
+track = "diff"
+kind = "quest"
+brief = "Train a DDPM with a small U-Net on MNIST, sample a grid of digits, and plot samples at intermediate reverse steps."
+skills = ["ddpm", "unet"]
+
+# --- Audio learning ---
+
+[[quest]]
+id = "audio-datasets"
+title = "Audio Datasets"
+track = "audio"
+kind = "drill"
+brief = "Load a spoken digits or keyword dataset, resample to 16 kHz, pad or trim to fixed length, and listen to five random examples per class."
+skills = ["audio preprocessing"]
+
+[[quest]]
+id = "mfccs"
+title = "MFCCs"
+track = "audio"
+kind = "drill"
+brief = "Compute MFCCs with librosa and from scratch (mel filterbank, log, DCT), and compare."
+skills = ["mfcc"]
+
+[[quest]]
+id = "keyword-spotting-cnn"
+title = "Keyword Spotting CNN"
+track = "audio"
+kind = "quest"
+brief = "Train a CNN on log mel spectrograms of spoken keywords to over 90 percent accuracy."
+skills = ["keyword spotting"]
+
+[[quest]]
+id = "specaugment"
+title = "SpecAugment"
+track = "audio"
+kind = "drill"
+brief = "Add time and frequency masking to your keyword model's training and measure the gain on noisy test audio."
+skills = ["specaugment"]
+
+[[quest]]
+id = "noise-robustness"
+title = "Noise Robustness"
+track = "audio"
+kind = "drill"
+brief = "Mix test audio with background noise at several SNRs and plot accuracy against SNR."
+skills = ["robustness", "snr"]
+
+[[quest]]
+id = "voice-activity-detection"
+title = "Voice Activity Detection"
+track = "audio"
+kind = "drill"
+brief = "Detect speech segments in recordings with an energy threshold and with a small pretrained model, and compare with hand labels."
+skills = ["vad"]
+
+[[quest]]
+id = "environmental-sound-classification"
+title = "Environmental Sound Classification"
+track = "audio"
+kind = "drill"
+brief = "Classify environmental sounds with a pretrained audio model's embeddings and logistic regression."
+skills = ["audio embeddings"]
+
+[[quest]]
+id = "pitch-tracking"
+title = "Pitch Tracking"
+track = "audio"
+kind = "drill"
+brief = "Estimate the pitch of a sung melody with autocorrelation and with a pretrained pitch model, and plot both."
+skills = ["pitch"]
+
+[[quest]]
+id = "start-echo"
+title = "Start echo"
+track = "audio"
+kind = "quest"
+brief = "Create `echo`, your audio package: loading, resampling, features, augmentation and a training entry point on `foundry`, with your keyword model as its first recipe."
+skills = ["audio library"]
+
+[[quest]]
+id = "speaker-identification"
+title = "Speaker Identification"
+track = "audio"
+kind = "quest"
+brief = "Identify speakers from short clips with speaker embeddings and cosine scoring on a public set, reporting equal error rate."
+skills = ["speaker recognition"]
+
+# --- Joining modalities ---
+
+[[quest]]
+id = "image-text-retrieval"
+title = "Image Text Retrieval"
+track = "mm"
+kind = "drill"
+brief = "Use CLIP embeddings to retrieve images from text queries and text from images on a small captioned set, and report recall at 5."
+skills = ["retrieval", "clip"]
+
+[[quest]]
+id = "prompt-ensembles-for-clip"
+title = "Prompt Ensembles for CLIP"
+track = "mm"
+kind = "drill"
+brief = "Improve zero shot CLIP classification with prompt templates like \"a photo of a {}\" and an ensemble of templates."
+skills = ["prompt ensembling"]
+
+[[quest]]
+id = "visual-question-answering-try"
+title = "Visual Question Answering Try"
+track = "mm"
+kind = "drill"
+brief = "Ask an open vision language model 20 questions about your photos and grade the answers."
+skills = ["vqa"]
+
+[[quest]]
+id = "image-search-app"
+title = "Image Search App"
+track = "mm"
+kind = "quest"
+brief = "Build a small app that searches your photo folder by text with CLIP embeddings in a FAISS index."
+skills = ["semantic image search"]
+
+[[quest]]
+id = "linear-probe-on-clip"
+title = "Linear Probe on CLIP"
+track = "mm"
+kind = "drill"
+brief = "Train a linear probe on CLIP image features for a dataset and compare with zero shot accuracy."
+skills = ["linear probe"]
+
+[[quest]]
+id = "caption-model-from-pieces"
+title = "Caption Model from Pieces"
+track = "mm"
+kind = "quest"
+brief = "Train a captioner that feeds frozen CNN features to an LSTM decoder on a small caption dataset and report BLEU and CIDEr with examples."
+skills = ["captioning"]
+
+# --- Useful features ---
+
+[[quest]]
+id = "denoising-autoencoder-features"
+title = "Denoising Autoencoder Features"
+track = "repr"
+kind = "drill"
+brief = "Train a denoising autoencoder and evaluate its bottleneck features with a linear probe against raw pixels."
+skills = ["denoising autoencoder"]
+
+[[quest]]
+id = "siamese-network"
+title = "Siamese Network"
+track = "repr"
+kind = "drill"
+brief = "Train a Siamese network with contrastive loss to tell whether two digits are the same class, and plot the embedding."
+skills = ["siamese", "contrastive loss"]
+
+[[quest]]
+id = "triplet-loss"
+title = "Triplet Loss"
+track = "repr"
+kind = "quest"
+brief = "Train embeddings with triplet loss and semi hard mining, and evaluate with nearest neighbor recall at 1."
+skills = ["triplet loss", "metric learning"]
+
+[[quest]]
+id = "rotation-prediction"
+title = "Rotation Prediction"
+track = "repr"
+kind = "drill"
+brief = "Pretrain a CNN to predict image rotation, then linear probe its features on CIFAR-10."
+skills = ["pretext tasks"]
+
+[[quest]]
+id = "knn-evaluation-of-embeddings"
+title = "kNN Evaluation of Embeddings"
+track = "repr"
+kind = "drill"
+brief = "Evaluate three feature extractors with kNN accuracy on frozen embeddings, and compare with linear probes."
+skills = ["knn eval"]
+
+[[quest]]
+id = "few-shot-with-prototypes"
+title = "Few Shot with Prototypes"
+track = "repr"
+kind = "quest"
+brief = "Implement prototypical networks on an Omniglot style dataset and report 5 way 1 shot and 5 shot accuracy."
+skills = ["few shot", "prototypes"]
+
+# --- Learning on graphs ---
+
+[[quest]]
+id = "graph-laplacian"
+title = "Graph Laplacian"
+track = "graph"
+kind = "drill"
+brief = "Compute the graph Laplacian of small graphs, its eigenvectors, and plot the Fiedler vector on a two community graph."
+skills = ["laplacian", "spectral"]
+
+[[quest]]
+id = "spectral-clustering"
+title = "Spectral Clustering"
+track = "graph"
+kind = "drill"
+brief = "Implement spectral clustering with the normalized Laplacian and recover communities in a planted partition graph."
+skills = ["spectral clustering"]
+
+[[quest]]
+id = "pagerank"
+title = "PageRank"
+track = "graph"
+kind = "drill"
+brief = "Implement PageRank by power iteration and compare scores with NetworkX on a citation graph."
+skills = ["pagerank"]
+
+[[quest]]
+id = "node-features-from-structure"
+title = "Node Features from Structure"
+track = "graph"
+kind = "drill"
+brief = "Compute degree, clustering coefficient and centrality features and train a classifier on node labels with them."
+skills = ["graph features"]
+
+[[quest]]
+id = "random-walk-embeddings"
+title = "Random Walk Embeddings"
+track = "graph"
+kind = "quest"
+brief = "Implement DeepWalk with random walks and skip gram, and classify nodes on Cora with logistic regression."
+skills = ["deepwalk"]
+
+[[quest]]
+id = "message-passing-by-hand"
+title = "Message Passing by Hand"
+track = "graph"
+kind = "drill"
+brief = "Run two rounds of mean aggregation message passing on a five node graph by hand, then in NumPy."
+skills = ["message passing"]
+
+[[quest]]
+id = "gcn-from-scratch"
+title = "GCN from Scratch"
+track = "graph"
+kind = "quest"
+brief = "Implement a two layer GCN with the normalized adjacency in PyTorch without a GNN library, and reach the published accuracy on Cora."
+skills = ["gcn"]
+
+[[quest]]
+id = "link-prediction-baselines"
+title = "Link Prediction Baselines"
+track = "graph"
+kind = "drill"
+brief = "Predict held out edges with common neighbors, Adamic Adar and Jaccard scores and report AUC."
+skills = ["link prediction"]
+
+# --- Classic RL ---
+
+[[quest]]
+id = "mdp-on-paper"
+title = "MDP on Paper"
+track = "rl"
+kind = "drill"
+brief = "Write the states, actions, transitions and rewards of a small MDP and compute the value of a fixed policy by solving linear equations."
+skills = ["mdp"]
+
+[[quest]]
+id = "policy-evaluation"
+title = "Policy Evaluation"
+track = "rl"
+kind = "drill"
+brief = "Implement iterative policy evaluation on your grid world and show the value map converging."
+skills = ["policy evaluation"]
+
+[[quest]]
+id = "value-iteration"
+title = "Value Iteration"
+track = "rl"
+kind = "drill"
+brief = "Implement value iteration on your grid world and plot the greedy policy as arrows."
+skills = ["value iteration"]
+
+[[quest]]
+id = "policy-iteration"
+title = "Policy Iteration"
+track = "rl"
+kind = "drill"
+brief = "Implement policy iteration and compare the number of sweeps with value iteration."
+skills = ["policy iteration"]
+
+[[quest]]
+id = "monte-carlo-control"
+title = "Monte Carlo Control"
+track = "rl"
+kind = "quest"
+brief = "Learn blackjack strategy with first visit Monte Carlo control and plot the policy."
+skills = ["monte carlo rl"]
+
+[[quest]]
+id = "td-0-prediction"
+title = "TD(0) Prediction"
+track = "rl"
+kind = "drill"
+brief = "Estimate state values on a random walk with TD(0) and Monte Carlo and compare learning curves."
+skills = ["td learning"]
+
+[[quest]]
+id = "q-learning"
+title = "Q-Learning"
+track = "rl"
+kind = "drill"
+brief = "Train tabular Q-learning on FrozenLake and Taxi, and plot success rate over episodes."
+skills = ["q-learning"]
+
+[[quest]]
+id = "sarsa-versus-q-learning"
+title = "SARSA versus Q-Learning"
+track = "rl"
+kind = "drill"
+brief = "Compare SARSA and Q-learning on cliff walking, and explain the safe versus optimal path they learn."
+skills = ["sarsa"]
+
+[[quest]]
+id = "ucb-and-thompson-sampling"
+title = "UCB and Thompson Sampling"
+track = "rl"
+kind = "drill"
+brief = "Implement UCB1 and Thompson sampling for Bernoulli bandits and plot cumulative regret against epsilon greedy."
+skills = ["ucb", "thompson sampling"]
+
+[[quest]]
+id = "function-approximation"
+title = "Function Approximation"
+track = "rl"
+kind = "quest"
+brief = "Replace a Q table with linear features (tile coding) on Mountain Car and train semi gradient SARSA."
+skills = ["function approximation"]
+
+[[quest]]
+id = "start-arena"
+title = "Start arena"
+track = "rl"
+kind = "quest"
+brief = "Create `arena`, your RL package: an environment interface compatible with Gymnasium, your grid worlds, tabular agents, a replay of episodes and a plotting tool for learning curves over seeds."
+skills = ["rl library"]
+
+[[quest]]
+id = "reinforce-on-cartpole"
+title = "REINFORCE on CartPole"
+track = "rl"
+kind = "quest"
+brief = "Implement REINFORCE with a baseline in PyTorch, solve CartPole, and plot learning curves over five seeds."
+skills = ["policy gradient"]
+
+# --- Recommendation basics ---
+
+[[quest]]
+id = "train-test-split-for-ratings"
+title = "Train Test Split for Ratings"
+track = "recsys"
+kind = "drill"
+brief = "Split interactions by user with a leave last out protocol and by time, and explain why random splits flatter recommenders."
+skills = ["evaluation protocol"]
+
+[[quest]]
+id = "user-based-collaborative-filtering"
+title = "User Based Collaborative Filtering"
+track = "recsys"
+kind = "drill"
+brief = "Implement user based kNN collaborative filtering with mean centering and predict held out ratings with RMSE."
+skills = ["user knn"]
+
+[[quest]]
+id = "item-based-top-n"
+title = "Item Based Top-N"
+track = "recsys"
+kind = "drill"
+brief = "Build item based top-N recommendations from implicit feedback and evaluate with recall at 10 and NDCG at 10."
+skills = ["item knn", "implicit feedback"]
+
+[[quest]]
+id = "matrix-factorization-with-sgd"
+title = "Matrix Factorization with SGD"
+track = "recsys"
+kind = "quest"
+brief = "Factor a ratings matrix with biased SGD matrix factorization and compare RMSE with your kNN methods."
+skills = ["matrix factorization"]
+
+[[quest]]
+id = "implicit-als"
+title = "Implicit ALS"
+track = "recsys"
+kind = "quest"
+brief = "Implement weighted ALS for implicit feedback and compare it with item kNN on a click dataset."
+skills = ["als"]
+
+[[quest]]
+id = "cold-start-with-content"
+title = "Cold Start with Content"
+track = "recsys"
+kind = "drill"
+brief = "Recommend new items with content features (genres, text TF-IDF) and compare with popularity for items with no ratings."
+skills = ["cold start", "content based"]
+
+[[quest]]
+id = "diversity-and-coverage"
+title = "Diversity and Coverage"
+track = "recsys"
+kind = "drill"
+brief = "Measure catalog coverage, popularity bias and intra list diversity of your recommenders."
+skills = ["beyond accuracy"]
+
+[[quest]]
+id = "negative-sampling"
+title = "Negative Sampling"
+track = "recsys"
+kind = "drill"
+brief = "Show how evaluating against 100 sampled negatives changes the ranking of models compared with full ranking."
+skills = ["sampled metrics"]
+
+[[quest]]
+id = "start-curator"
+title = "Start curator"
+track = "recsys"
+kind = "quest"
+brief = "Create `curator`, your recommender package with data splits, baselines, kNN and MF models and a ranking metrics evaluator built on `scorecard`."
+skills = ["recommender library"]
+
+[[quest]]
+id = "movie-night-recommender"
+title = "Movie Night Recommender"
+track = "recsys"
+kind = "quest"
+brief = "Build a small web app that recommends movies from a few rated favorites using your best model, with explanations by similar items."
+skills = ["recommender app"]
+
+# --- Thinking about scale ---
+
+[[quest]]
+id = "count-the-flops"
+title = "Count the FLOPs"
+track = "scale"
+kind = "drill"
+brief = "Estimate the FLOPs of a forward and backward pass of an MLP and a transformer layer by formula, and compare with a profiler's count."
+skills = ["flops"]
+
+[[quest]]
+id = "memory-budget"
+title = "Memory Budget"
+track = "scale"
+kind = "drill"
+brief = "Estimate the memory of weights, gradients, optimizer state and activations for a model and batch, and check against measured peak memory."
+skills = ["memory estimation"]
+
+[[quest]]
+id = "multiple-gpus-in-one-process"
+title = "Multiple GPUs in One Process"
+track = "scale"
+kind = "drill"
+brief = "List devices and run data parallel inference across two GPUs or simulated CPU devices, splitting the batch by hand."
+skills = ["multi device"]
+
+[[quest]]
+id = "collective-operations"
+title = "Collective Operations"
+track = "scale"
+kind = "drill"
+brief = "Use `torch.distributed` with the gloo backend on CPU processes to run all-reduce, broadcast and all-gather, and check results."
+skills = ["collectives"]
+
+# --- How GPUs run ---
+
+[[quest]]
+id = "threads-blocks-grids"
+title = "Threads, Blocks, Grids"
+track = "gpu"
+kind = "drill"
+brief = "Write a vector add kernel in Numba CUDA or CuPy raw kernels, and vary the block size to see the effect on time."
+skills = ["cuda model"]
+
+[[quest]]
+id = "memory-bandwidth"
+title = "Memory Bandwidth"
+track = "gpu"
+kind = "drill"
+brief = "Measure achieved memory bandwidth of a copy kernel and compare with the card's specification."
+skills = ["bandwidth"]
+
+[[quest]]
+id = "kernel-launch-overhead"
+title = "Kernel Launch Overhead"
+track = "gpu"
+kind = "drill"
+brief = "Time a thousand tiny kernel launches against one fused operation, and show why small ops are slow."
+skills = ["launch overhead"]
+
+[[quest]]
+id = "the-pytorch-profiler"
+title = "The PyTorch Profiler"
+track = "gpu"
+kind = "drill"
+brief = "Profile a training step with the PyTorch profiler, view the trace, and name the three most expensive kernels."
+skills = ["profiling"]
+
+[[quest]]
+id = "cpu-gpu-transfers"
+title = "CPU GPU Transfers"
+track = "gpu"
+kind = "drill"
+brief = "Measure host to device transfer speed with pageable and pinned memory, and find a hidden transfer in a training loop."
+skills = ["data transfer"]
+
+[[quest]]
+id = "elementwise-fusion"
+title = "Elementwise Fusion"
+track = "gpu"
+kind = "drill"
+brief = "Show that a chain of elementwise operations is memory bound, and speed it up with `torch.compile`."
+skills = ["fusion"]
+
+[[quest]]
+id = "arithmetic-intensity"
+title = "Arithmetic Intensity"
+track = "gpu"
+kind = "drill"
+brief = "Compute arithmetic intensity of vector add, matrix vector and matrix matrix multiply, and place them on a roofline for your GPU."
+skills = ["roofline"]
+
+[[quest]]
+id = "tensor-cores"
+title = "Tensor Cores"
+track = "gpu"
+kind = "drill"
+brief = "Compare matrix multiply speed in float32, TF32, float16 and bfloat16, and explain the difference with tensor cores."
+skills = ["tensor cores"]
+
+[[quest]]
+id = "triton-vector-add"
+title = "Triton Vector Add"
+track = "gpu"
+kind = "drill"
+brief = "Write a vector add kernel in Triton with masking, test it against PyTorch, and benchmark it."
+skills = ["triton"]
+
+[[quest]]
+id = "start-kern"
+title = "Start kern"
+track = "gpu"
+kind = "quest"
+brief = "Create `kern`, your kernel package with a benchmark harness that reports time, bandwidth and FLOP per second against PyTorch baselines, and your first Triton kernels."
+skills = ["kernel library"]
+
+# --- Making models practical ---
+
+[[quest]]
+id = "onnx-export"
+title = "ONNX Export"
+track = "infer"
+kind = "drill"
+brief = "Export a trained PyTorch classifier to ONNX, run it with ONNX Runtime, and assert outputs match within tolerance."
+skills = ["onnx"]
+
+[[quest]]
+id = "dynamic-shapes"
+title = "Dynamic Shapes"
+track = "infer"
+kind = "drill"
+brief = "Export a model with a dynamic batch dimension and test it on batch sizes 1, 7 and 64."
+skills = ["dynamic axes"]
+
+[[quest]]
+id = "torchscript-and-torch-export"
+title = "TorchScript and torch.export"
+track = "infer"
+kind = "drill"
+brief = "Export a model with `torch.export`, load it in a fresh process without the model class, and run it."
+skills = ["model export"]
+
+[[quest]]
+id = "post-training-dynamic-quantization"
+title = "Post Training Dynamic Quantization"
+track = "infer"
+kind = "drill"
+brief = "Apply dynamic int8 quantization to an LSTM or transformer classifier and compare size, speed and accuracy."
+skills = ["dynamic quantization"]
+
+[[quest]]
+id = "static-quantization"
+title = "Static Quantization"
+track = "infer"
+kind = "quest"
+brief = "Quantize a CNN statically with calibration data and compare accuracy and latency with float32."
+skills = ["static quantization"]
+
+[[quest]]
+id = "magnitude-pruning"
+title = "Magnitude Pruning"
+track = "infer"
+kind = "drill"
+brief = "Prune 50, 80 and 95 percent of weights by magnitude, fine tune, and plot accuracy against sparsity."
+skills = ["pruning"]
+
+[[quest]]
+id = "knowledge-distillation"
+title = "Knowledge Distillation"
+track = "infer"
+kind = "quest"
+brief = "Distill a ResNet teacher into a small CNN student with soft targets and temperature, and compare with training the student alone."
+skills = ["distillation"]
+
+[[quest]]
+id = "latency-benchmarking"
+title = "Latency Benchmarking"
+track = "infer"
+kind = "drill"
+brief = "Write a benchmark that warms up, measures p50, p95 and p99 latency, and reports throughput for a model on CPU."
+skills = ["latency measurement"]
+
+[[quest]]
+id = "browser-inference"
+title = "Browser Inference"
+track = "infer"
+kind = "quest"
+brief = "Run your ONNX model in the browser with ONNX Runtime Web and measure latency on a laptop and a phone."
+skills = ["web inference"]
+
+[[quest]]
+id = "start-relay"
+title = "Start relay"
+track = "infer"
+kind = "quest"
+brief = "Create `relay`, your inference server: model loading, request validation, batching of concurrent requests, health checks and metrics, serving your ONNX model."
+skills = ["inference server"]
+
+# --- Reproducible ML ---
+
+[[quest]]
+id = "data-versioning"
+title = "Data Versioning"
+track = "mlops"
+kind = "drill"
+brief = "Version a dataset with DVC or a similar tool, change it, and reproduce an old model from the old data version."
+skills = ["data versioning"]
+
+[[quest]]
+id = "pipeline-as-code"
+title = "Pipeline as Code"
+track = "mlops"
+kind = "quest"
+brief = "Express prepare, train and evaluate as a pipeline with declared inputs and outputs, so only changed stages rerun."
+skills = ["pipelines"]
+
+[[quest]]
+id = "model-registry"
+title = "Model Registry"
+track = "mlops"
+kind = "drill"
+brief = "Register two model versions in MLflow's registry with metrics and stage labels, and load the production one by name."
+skills = ["model registry"]
+
+[[quest]]
+id = "unit-tests-for-ml-code"
+title = "Unit Tests for ML Code"
+track = "mlops"
+kind = "drill"
+brief = "Write tests for a feature function, a model's output shape, a loss that decreases on a tiny batch, and deterministic outputs with a seed."
+skills = ["ml testing"]
+
+[[quest]]
+id = "data-tests"
+title = "Data Tests"
+track = "mlops"
+kind = "drill"
+brief = "Add data tests that check schema, null rates and value ranges in the pipeline, and make the pipeline fail on a bad file."
+skills = ["data quality"]
+
+[[quest]]
+id = "ci-for-a-model-repo"
+title = "CI for a Model Repo"
+track = "mlops"
+kind = "quest"
+brief = "Run linting, unit tests and a tiny training smoke test in CI on every push."
+skills = ["ci"]
+
+[[quest]]
+id = "batch-scoring-job"
+title = "Batch Scoring Job"
+track = "mlops"
+kind = "drill"
+brief = "Write a batch job that scores a file of new records with the registered model and writes predictions with the model version."
+skills = ["batch inference"]
+
+[[quest]]
+id = "request-logging"
+title = "Request Logging"
+track = "mlops"
+kind = "drill"
+brief = "Log inputs, predictions, latency and model version for every request to your served model, without logging personal fields."
+skills = ["logging", "privacy"]
+
+[[quest]]
+id = "model-card"
+title = "Model Card"
+track = "mlops"
+kind = "drill"
+brief = "Write a model card for one of your models with intended use, data, metrics by subgroup, limitations and ethical notes."
+skills = ["model cards"]
+
+[[quest]]
+id = "environment-capture"
+title = "Environment Capture"
+track = "mlops"
+kind = "drill"
+brief = "Record Python version, package versions, git commit, GPU and driver with every run automatically."
+skills = ["provenance"]
+
+[[quest]]
+id = "start-conveyor"
+title = "Start conveyor"
+track = "mlops"
+kind = "quest"
+brief = "Create `conveyor`, your ML pipeline template: data validation, training with `foundry`, evaluation with `scorecard`, registry upload and a served model, runnable with one command."
+skills = ["ml pipeline"]
+
+[[quest]]
+id = "retrain-on-schedule"
+title = "Retrain on Schedule"
+track = "mlops"
+kind = "quest"
+brief = "Run your pipeline on new data every day with a scheduler, compare the new model with production on a fixed test set, and promote only if it is better."
+skills = ["continuous training"]
+
+# --- Looking inside ---
+
+[[quest]]
+id = "permutation-importance-from-scratch"
+title = "Permutation Importance from Scratch"
+track = "interp"
+kind = "drill"
+brief = "Implement permutation importance with repeats in `scorecard`, and show how correlated features split importance."
+skills = ["permutation importance"]
+
+[[quest]]
+id = "partial-dependence"
+title = "Partial Dependence"
+track = "interp"
+kind = "drill"
+brief = "Implement partial dependence and individual conditional expectation plots and apply them to a gradient boosting model."
+skills = ["pdp", "ice"]
+
+[[quest]]
+id = "shap-values"
+title = "SHAP Values"
+track = "interp"
+kind = "drill"
+brief = "Explain a gradient boosting model with SHAP, and plot a summary, a dependence plot and one local explanation."
+skills = ["shap"]
+
+[[quest]]
+id = "lime"
+title = "LIME"
+track = "interp"
+kind = "drill"
+brief = "Explain ten text classifier predictions with LIME and judge whether the highlighted words make sense."
+skills = ["lime"]
+
+[[quest]]
+id = "integrated-gradients"
+title = "Integrated Gradients"
+track = "interp"
+kind = "quest"
+brief = "Implement integrated gradients for an image classifier, check the completeness property, and compare with plain gradients."
+skills = ["integrated gradients"]
+
+[[quest]]
+id = "activation-maximization"
+title = "Activation Maximization"
+track = "interp"
+kind = "drill"
+brief = "Generate inputs that maximize a neuron or class of a small CNN with regularized gradient ascent."
+skills = ["feature visualization"]
+
+# --- Breaking your own models ---
+
+[[quest]]
+id = "fgsm"
+title = "FGSM"
+track = "trust"
+kind = "drill"
+brief = "Attack your own CIFAR model with the fast gradient sign method and plot accuracy against epsilon."
+skills = ["adversarial examples", "fgsm"]
+
+[[quest]]
+id = "pgd-attack"
+title = "PGD Attack"
+track = "trust"
+kind = "quest"
+brief = "Implement projected gradient descent attacks on your model and compare their strength with FGSM."
+skills = ["pgd"]
+
+[[quest]]
+id = "corruption-robustness"
+title = "Corruption Robustness"
+track = "trust"
+kind = "drill"
+brief = "Evaluate your CIFAR model on blur, noise, fog and JPEG corruptions at five severities."
+skills = ["corruptions"]
+
+[[quest]]
+id = "out-of-distribution-detection"
+title = "Out of Distribution Detection"
+track = "trust"
+kind = "drill"
+brief = "Detect out of distribution inputs with maximum softmax probability and energy scores, and report AUROC on a far and a near OOD set."
+skills = ["ood detection"]
+
+[[quest]]
+id = "mc-dropout-uncertainty"
+title = "MC Dropout Uncertainty"
+track = "trust"
+kind = "drill"
+brief = "Estimate predictive uncertainty with MC dropout and show it rising on out of distribution inputs."
+skills = ["uncertainty"]
+
+[[quest]]
+id = "fairness-metrics"
+title = "Fairness Metrics"
+track = "trust"
+kind = "drill"
+brief = "Compute demographic parity, equalized odds and calibration by group for a classifier on a public dataset."
+skills = ["fairness metrics"]
+
+[[quest]]
+id = "membership-inference-on-your-model"
+title = "Membership Inference on Your Model"
+track = "trust"
+kind = "drill"
+brief = "Run a loss threshold membership inference attack on your own overfit model and on a regularized one, and compare success rates."
+skills = ["privacy attacks"]
+
+[[quest]]
+id = "prompt-injection-on-your-agent"
+title = "Prompt Injection on Your Agent"
+track = "trust"
+kind = "quest"
+brief = "Plant instructions inside a document your own `steward` agent reads, show the agent following them, then add a defense and a regression test."
+skills = ["prompt injection"]
+
+# --- Science meets learning ---
+
+[[quest]]
+id = "fit-a-physical-law"
+title = "Fit a Physical Law"
+track = "sci"
+kind = "drill"
+brief = "Recover the exponent of a power law and a damping constant from noisy simulated measurements with regression, with uncertainty."
+skills = ["scientific fitting"]
+
+[[quest]]
+id = "neural-network-ode-fit"
+title = "Neural Network ODE Fit"
+track = "sci"
+kind = "drill"
+brief = "Fit a pendulum trajectory with an MLP of time and compare extrapolation with a fitted physical model."
+skills = ["extrapolation"]
+
+[[quest]]
+id = "molecules-as-graphs"
+title = "Molecules as Graphs"
+track = "sci"
+kind = "quest"
+brief = "Parse SMILES strings with RDKit, draw molecules, compute fingerprints and predict solubility with a random forest."
+skills = ["cheminformatics"]
+
+[[quest]]
+id = "medical-images-carefully"
+title = "Medical Images Carefully"
+track = "sci"
+kind = "quest"
+brief = "Train a classifier on a public medical imaging dataset with patient level splits and report sensitivity and specificity with intervals."
+skills = ["medical imaging"]
+
+# --- The gate ---
+
+[[quest]]
+id = "d-boss-the-first-descent"
+title = "BOSS: The First Descent"
+track = "nn"
 kind = "boss"
-brief = "TODO the rank exam: one project that combines everything from D-Rank."
+brief = "Build one project that uses only code you wrote this rank: a `datayard` pipeline into `learnkit` baselines, an `ember` or NumPy network checked against PyTorch, a CNN and an LSTM trained in `foundry`, every result scored by `scorecard` with intervals over seeds, served by `relay`, and a report that explains every gap."
 skills = ["everything from D-Rank"]
