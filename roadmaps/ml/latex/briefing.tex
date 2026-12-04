@@ -1,0 +1,120 @@
+% Machine learning and deep learning roadmap: hand written briefing chapter, included after the rules of the System.
+
+\clearpage
+\pqUseAccent{pqSys}
+\renewcommand\pqRunningRank{BRIEFING}
+\pqChapter[chest]{BEFORE THE GATE}
+
+\begin{pqWindow}[SYSTEM]
+A model is a function with millions or billions of numbers in it, and learning is the craft of
+finding those numbers from data. This roadmap starts with a single array and a straight line and
+ends at the research frontier: language models you pretrain and align yourself, diffusion models,
+vision and speech systems, agents, recommenders, kernels, inference engines and the science of
+understanding what models learned. You build each piece before you trust anyone else's, and you
+prove every claim with a measurement.
+\end{pqWindow}
+
+\pqSection{The one rule}
+Use data you are allowed to use: read every dataset's license and terms, track where each file
+came from, and keep personal data out of shared datasets unless consent allows it. Record or
+clone a voice or a face only with that person's consent. Attacks (adversarial examples,
+jailbreaks, prompt injection, membership inference, model extraction, poisoning) target only
+models, agents and services you built or run yourself, always followed by the fix and a
+regression test. Generative models you release carry their limits, a model card and, where it
+fits, a watermark.
+
+\pqSection{Languages}
+\textbf{Python} with NumPy, pandas, scikit-learn, PyTorch and JAX is the working language of the
+field and of most quests. GPU kernels are written in \textbf{Triton} and \textbf{CUDA C++}.
+\textbf{C++} and \textbf{Rust} carry the tensor library, data loaders and runtime work where the
+brief says so, \textbf{Go} or Rust the serving glue, and \textbf{SQL} the data work. You will read
+\textbf{R}, \textbf{Julia} and MATLAB code in papers and port it when needed.
+
+\pqSection{Equipment}
+\begin{itemize}
+  \item \textbf{A computer} with Linux, macOS or Windows with WSL2, 16 GB of RAM or more, Python
+        3.11 or newer, Git, Docker and a C++ compiler.
+  \item \textbf{A GPU}: an NVIDIA card with 8 GB or more from D-Rank on, 24 GB makes C-Rank and
+        B-Rank comfortable. Without one, rent cloud GPUs by the hour; quests from B-Rank up state
+        their budget, and multi node quests use rented clusters.
+  \item \textbf{Accounts}: a hosted model API key kept in an environment variable, a Hugging Face
+        account for models and datasets, and an experiment tracker.
+  \item \textbf{Devices} for the deployment and audio quests: a microphone, a phone, and later
+        (each listed in its quest) a microcontroller board and a camera.
+  \item \textbf{Libraries}: NumPy, SciPy, pandas, Polars, Matplotlib, scikit-learn, LightGBM,
+        PyTorch, torchvision, timm, Hugging Face Transformers and Datasets, JAX, Triton, ONNX
+        Runtime, FAISS, Gymnasium, PyMC or NumPyro, and vLLM.
+\end{itemize}
+
+\pqSection{The library}
+\begin{itemize}
+  \item \emph{Mathematics for Machine Learning} by Deisenroth, Faisal and Ong, free online: the
+        algebra, calculus and probability.
+  \item \emph{An Introduction to Statistical Learning} and \emph{The Elements of Statistical
+        Learning} by Hastie, Tibshirani and Friedman for the classical tracks.
+  \item \emph{Pattern Recognition and Machine Learning} by Bishop and \emph{Probabilistic Machine
+        Learning} by Murphy, free online, for the probabilistic view.
+  \item \emph{Deep Learning} by Goodfellow, Bengio and Courville, \emph{Dive into Deep Learning}
+        and \emph{Understanding Deep Learning} by Prince, both free online.
+  \item \emph{Reinforcement Learning: An Introduction} by Sutton and Barto, free online.
+  \item \emph{Speech and Language Processing} by Jurafsky and Martin, free online, for NLP and
+        speech.
+  \item \emph{Programming Massively Parallel Processors} by Hwu, Kirk and El Hajj for GPUs, and
+        \emph{Designing Machine Learning Systems} by Huyen for production.
+  \item The papers themselves, read in the order the quests cite them, with their code.
+\end{itemize}
+
+\pqSection{Programs that grow}
+Most quests extend something you built earlier. These are the long lived projects:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+{\ttfamily numlab} & Your numerical toolkit: linear algebra, distributions, optimizers, 1.0 at B-Rank.\\
+{\ttfamily learnkit} & Classical ML from scratch: linear models, trees, boosting, SVMs, clustering.\\
+{\ttfamily datayard} & Loaders, feature pipelines, validation, shards and your labeling tool.\\
+{\ttfamily scorecard} & Metrics, intervals, paired tests, slices, judges and evaluation reports.\\
+{\ttfamily ember} & An autograd engine from scalars to a GPU framework with a compiler.\\
+{\ttfamily foundry} & Your PyTorch training harness: configs, AMP, sweeps, distributed, resume.\\
+{\ttfamily iris}, {\ttfamily glyph} & Vision models from CNNs to detection; OCR and document AI.\\
+{\ttfamily quill} & Your GPT, from a character model to a pretrained and aligned chat model.\\
+{\ttfamily scout}, {\ttfamily steward} & Embeddings, indexes and RAG; your agent harness.\\
+{\ttfamily bloom}, {\ttfamily echo} & Diffusion and flow models; speech and audio.\\
+{\ttfamily arena}, {\ttfamily curator} & Reinforcement learning; recommenders and ranking.\\
+{\ttfamily kern}, {\ttfamily relay} & GPU kernels in Triton and CUDA; your inference server.\\
+{\ttfamily conveyor}, {\ttfamily lens} & ML pipelines and monitoring; your interpretability toolkit.
+\end{tabular}
+
+\pqSection{Your workspace}
+Keep everything in one repository. The roadmap folder contains a template
+({\ttfamily roadmaps/ml/workspace}) and a guide ({\ttfamily WORKSPACE.md}). In short:
+{\ttfamily projects/} holds one folder per long lived program, {\ttfamily data/} holds manifests
+and licenses but never large files, {\ttfamily runs/} holds checkpoints and logs outside git, and
+{\ttfamily reports/} keeps the figures and numbers that prove each quest.
+
+\pqSection{How to run an experiment}
+Write down the question and the number that would answer it before you train. Fix the data
+split, the seed list and the metric first, start from a baseline, change one thing at a time,
+run at least three seeds before you believe a difference, and report the spread. A run is a
+config plus a commit plus a data version; nothing else may change its result.
+
+\pqSection{How to read a paper}
+Read the abstract, the figures and the main table first, then the method, then the experiments
+and the appendix. Write down every number you intend to reproduce and every detail the text
+leaves out. Run the official code when there is some, then your own version, and compare on the
+same data before you change anything.
+
+\pqSection{How to read a quest}
+\noindent
+\begin{minipage}[t]{\linewidth}
+\begin{pqQuest}{quest}{0042}{Title of the quest}{20}{THE TRACK}{12}{0}
+The brief: what to build and what it must do. This is the specification. Everything not
+written here is your decision.
+\pqSkills{what you will practice}
+\pqBonus{an optional extra challenge, no XP}
+\end{pqQuest}
+\end{minipage}
+
+The icon on the left shows the kind, below it the catalog number and a box to tick if you print
+this book. The right side gives the title, XP, kind, track and the level you reach at that point
+of the catalog.
