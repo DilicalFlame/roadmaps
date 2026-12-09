@@ -18,4 +18,4 @@ npm install
 ./q save
 ```
 
-Run `./q` for every command. `npm test` runs every `*.test.js` file with the Node test runner.
+Run `./q` (or `./q.ps1` in PowerShell) for every command. `npm test` runs every `*.test.js` file with the Node test runner.

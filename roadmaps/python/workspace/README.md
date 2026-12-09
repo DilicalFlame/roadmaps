@@ -18,4 +18,4 @@ uv sync
 ./q save
 ```
 
-Run `./q` (or `py q.py` on Windows) for every command. `./q test` runs every test, `./q check` runs Ruff, mypy and the tests.
+Run `./q` (or `./q.ps1` in PowerShell, `py q.py` anywhere) for every command. `./q test` runs every test, `./q check` runs Ruff, mypy and the tests.

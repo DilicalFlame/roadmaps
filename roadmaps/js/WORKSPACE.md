@@ -28,7 +28,7 @@ js-hunter/
 ├── projects/<id>/       dungeons, raids and bosses: npm workspace packages with their own package.json
 ├── data/                input files shared by quests
 ├── templates/           the blank playground
-├── tools/q.mjs          helper for the playground cycle (./q is a shortcut)
+├── tools/q.mjs          helper for the playground cycle (./q and ./q.ps1 are shortcuts)
 └── package.json         workspaces, and the test, play and serve scripts
 ```
 
@@ -39,7 +39,7 @@ js-hunter/
 3. When the quest is cleared, `./q save` archives the folder to `quests/<rank>/<id>/`, resets the playground and prints the commit command.
 4. `./q run <rank>/<id>` runs any old quest at any time without touching your playground. `./q load <rank>/<id>` brings it back into the playground to extend it.
 
-Nothing is ever lost: before `new` or `load` overwrites a playground that was not saved, it is copied into `.stash/`. On Windows, use `node tools/q.mjs <command>` or `npm run q -- <command>`.
+Nothing is ever lost: before `new` or `load` overwrites a playground that was not saved, it is copied into `.stash/`. On Windows, use `./q.ps1 <command>` in PowerShell 7, `node tools/q.mjs <command>` or `npm run q -- <command>`.
 
 ## Rules that keep the workspace healthy
 
