@@ -8,3 +8,5 @@ make test
 ```
 
 Record only people who agreed and places where you may record. Large data and runs stay out of git.
+
+Without make, `./make.ps1 test` does the same in PowerShell 7.

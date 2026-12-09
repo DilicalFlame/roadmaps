@@ -8,3 +8,5 @@ make test
 ```
 
 Use only data you are allowed to use, and attack only models you own. Large data, checkpoints and runs stay out of git.
+
+Without make, `./make.ps1 test` does the same in PowerShell 7.
