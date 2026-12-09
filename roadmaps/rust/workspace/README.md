@@ -14,4 +14,4 @@ My workspace for the Rust roadmap. The full guide is `WORKSPACE.md` in the roadm
 ./q save
 ```
 
-Run `./q` for every command.
+Run `./q` (or `./q.ps1` in PowerShell) for every command.

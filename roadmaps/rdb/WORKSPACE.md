@@ -10,6 +10,8 @@ cp -r roadmaps/rdb/workspace ~/src/rdb-hunter
 cd ~/src/rdb-hunter && git init && createdb hunter && ./q new e select-star pg
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 This roadmap reuses its own results all the time: the archive from the E-Rank boss, the bookshop, the marketplace, your SQLite reader, your B+ tree and finally Forge. If each quest lives in a random folder, nothing is there when a later quest says "put your B+ tree under ..." or "grow your bookshop to ten million orders". One repository keeps every query, schema and program within reach.
@@ -28,7 +30,8 @@ rdb-hunter/
 │   ├── apps/<id>/        applications: CLIs, services, tools
 │   └── engine/<id>/      storage engines, parsers, executors, Raft, Forge
 ├── templates/playground.sql
-└── q                     helper script for the playground cycle
+├── q                     helper script for the playground cycle
+└── q.ps1                 the same helper for PowerShell
 ```
 
 ## The playground cycle

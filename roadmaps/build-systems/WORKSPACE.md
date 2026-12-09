@@ -10,6 +10,8 @@ cp -r roadmaps/build-systems/workspace ~/src/build-hunter
 cd ~/src/build-hunter && git init && ./q new e first-rule
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 Almost every quest here is a small project of several files: sources, a Makefile, a CMakeLists.txt, a script. Keeping them in one repository lets later quests reuse what earlier ones built, and lets you compare tools on the same code. Your toolkit grows with you instead of being rewritten for every quest.
@@ -28,7 +30,8 @@ build-hunter/
 ├── engine/               your own build tool, from B-Rank on
 ├── projects/<id>/        dungeons, raids, campaigns and bosses
 ├── templates/quest/      Makefile, CMakeLists.txt, CMakePresets.json, src/main.c, NOTES.md
-└── q                     helper script
+├── q                     helper script
+└── q.ps1                 the same helper for PowerShell
 ```
 
 ## The quest cycle

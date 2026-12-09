@@ -18,4 +18,4 @@ My workspace for the linux roadmap. The full guide is `WORKSPACE.md` in the road
 ./q save
 ```
 
-Run `./q` for every command and `lab/lab.sh` for the lab VMs.
+Run `./q` (or `./q.ps1` in PowerShell) for every command and `lab/lab.sh` for the lab VMs.

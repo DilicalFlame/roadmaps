@@ -10,6 +10,8 @@ cp -r roadmaps/go/workspace ~/src/go-hunter
 cd ~/src/go-hunter && git init && ./q new e install-go
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 If every quest is its own `go mod init`, you rewrite the same helpers again and again, and nothing you build at E-Rank is there to help you at C-Rank. The roadmap is designed so that concepts stack, so your code should stack too.
@@ -28,7 +30,8 @@ go-hunter/
 ├── projects/<id>/          dungeons, raids and bosses: one module each
 ├── data/                   input files shared by quests
 ├── templates/              the blank playground (main.go and main_test.go)
-└── q                       helper script for the playground cycle
+├── q                       helper script for the playground cycle
+└── q.ps1                   the same helper for PowerShell
 ```
 
 ## The playground cycle

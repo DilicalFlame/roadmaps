@@ -14,4 +14,4 @@ My workspace for the C# roadmap. The full guide is `WORKSPACE.md` in the roadmap
 ./q save
 ```
 
-Run `./q` for every command.
+Run `./q` (or `./q.ps1` in PowerShell) for every command.

@@ -10,6 +10,8 @@ cp -r roadmaps/embedded/workspace ~/src/embedded-hunter
 cd ~/src/embedded-hunter && git init && ./q new e register-blink
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 Embedded quests stack harder than most: the ring buffer from D-Rank feeds the UART driver, which feeds the shell, which becomes the bootloader's transport at B-Rank. If every quest lives in its own vendor IDE project, you rewrite the same drivers for every board and lose the captures that proved they worked. One repository keeps code, boards, schematics and evidence together.
@@ -31,7 +33,8 @@ embedded-hunter/
 ├── tools/             host scripts: plotters, protocol tools, flashers
 ├── templates/         the blank playground
 ├── Makefile           cross builds for a BOARD, host builds and host tests
-└── q                  helper script for the playground cycle
+├── q                  helper script for the playground cycle
+└── q.ps1              the same helper for PowerShell
 ```
 
 ## The playground cycle
