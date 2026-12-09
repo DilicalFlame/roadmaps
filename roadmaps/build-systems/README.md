@@ -12,6 +12,7 @@ From your first Makefile rule to designing build engines, toolchains and package
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your quests while you play |
 | [workspace/](workspace) | a ready to copy workspace with a quest template, a specimen library and a kit |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess build-systems

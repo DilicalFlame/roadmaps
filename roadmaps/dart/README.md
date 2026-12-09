@@ -12,6 +12,7 @@ From your first `dart run` to contributing to the Dart SDK, Flutter and the ecos
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your Dart and Flutter code while you play |
 | [workspace/](workspace) | a ready to copy pub workspace template |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess dart

@@ -18,4 +18,4 @@ bundle install
 ./q save
 ```
 
-Run `./q` (or `ruby q` on Windows) for every command. `./q test` runs every test, `./q check` runs RuboCop and the tests.
+Run `./q` (or `./q.ps1` in PowerShell, `ruby q` anywhere) for every command. `./q test` runs every test, `./q check` runs RuboCop and the tests.

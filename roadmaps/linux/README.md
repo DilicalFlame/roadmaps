@@ -12,6 +12,7 @@ From the first login prompt to running fleets and reading every corner of the ke
 | [WORKSPACE.md](WORKSPACE.md) | how to organize notes, lab VMs, scripts, modules and projects while you play |
 | [workspace/](workspace) | a ready to copy workspace with the `q` helper, a QEMU lab script and quest starters |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess linux

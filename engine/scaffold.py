@@ -104,6 +104,7 @@ TODO one line pitch.
 | [CATALOG.md](CATALOG.md) | the whole catalog as a Markdown tasklist (generated) |
 | [latex/](latex) | hand written chapters of the PDF codex |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess {id}
@@ -115,6 +116,15 @@ BUILD_SH = '''#!/bin/sh
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 exec python3 "$here/../../system.py" build {id} "$@"
+'''
+
+BUILD_PS1 = '''#!/usr/bin/env pwsh
+# Build CATALOG.md and every PDF for this roadmap, the PowerShell twin of build.sh.
+# Extra arguments go to `system.py build`, for example: ./build.ps1 --rank B
+$python = Get-Command py, python3, python -CommandType Application -ErrorAction Ignore | Select-Object -First 1
+if (-not $python) {{ [Console]::Error.WriteLine('build: Python 3.11 or newer is needed'); exit 1 }}
+& $python (Join-Path $PSScriptRoot '../../system.py') build {id} @args
+exit $LASTEXITCODE
 '''
 
 
@@ -138,4 +148,7 @@ def create(rid: str, title: str) -> Path:
     build = folder / "build.sh"
     build.write_text(BUILD_SH.format(id=rid))
     os.chmod(build, 0o755)
+    build_ps1 = folder / "build.ps1"
+    build_ps1.write_text(BUILD_PS1.format(id=rid))
+    os.chmod(build_ps1, 0o755)
     return folder

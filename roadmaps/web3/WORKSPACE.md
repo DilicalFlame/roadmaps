@@ -14,6 +14,8 @@ cd ~/src/web3-hunter && git init && forge install foundry-rs/forge-std && npm in
 ./q new e counter-contract
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 The roadmap stacks: the Merkle library from E-Rank becomes the airdrop of D-Rank, the allowlist of C-Rank and the membership circuit after that. If every quest is a fresh `forge init`, you rebuild the same token, the same `Ownable` and the same RPC client again and again. One Foundry project with a growing library keeps all of it in reach, and one `./q test` keeps every contract you ever wrote passing.
@@ -32,7 +34,8 @@ web3-hunter/
 ├── data/                   shared inputs: CSVs, test vectors, ABIs, captured transactions
 ├── templates/              the blank quest files
 ├── .env.example            RPC endpoints and explorer keys only
-└── q                       helper script for the playground cycle
+├── q                       helper script for the playground cycle
+└── q.ps1                   the same helper for PowerShell
 ```
 
 ## The playground cycle

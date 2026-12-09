@@ -12,6 +12,7 @@ From a safe first cloud account to running a small cloud of your own: containers
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your lab while you play |
 | [workspace/](workspace) | a ready to copy lab template (Compose, kind, justfile, janitor) |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess cloud

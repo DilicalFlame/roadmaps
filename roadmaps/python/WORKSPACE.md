@@ -10,7 +10,7 @@ cp -r roadmaps/python/workspace ~/src/python-hunter
 cd ~/src/python-hunter && git init && uv sync && ./q new e install-python
 ```
 
-Without uv: `python3 -m venv .venv`, activate it, then `pip install -e . pytest hypothesis ruff mypy`. On Windows use `py q.py` wherever this guide says `./q`.
+Without uv: `python3 -m venv .venv`, activate it, then `pip install -e . pytest hypothesis ruff mypy`. On Windows use `./q.ps1` in PowerShell 7, or `py q.py`, wherever this guide says `./q`.
 
 ## Why one workspace
 
@@ -31,7 +31,7 @@ python-hunter/
 ├── notebooks/            notebooks for the data and machine learning tracks
 ├── data/                 input files shared by quests
 ├── templates/quest.py    the blank playground
-└── q, q.py               helper for the playground cycle
+└── q, q.ps1, q.py               helper for the playground cycle
 ```
 
 ## The playground cycle

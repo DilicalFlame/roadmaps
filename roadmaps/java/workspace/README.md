@@ -14,4 +14,4 @@ My workspace for the Java roadmap. The full guide is `WORKSPACE.md` in the roadm
 ./q save
 ```
 
-Run `./q` for every command. Builds use the Gradle wrapper when present (`gradle wrapper` creates it), otherwise `gradle` on your `PATH`.
+Run `./q` (or `./q.ps1` in PowerShell) for every command. Builds use the Gradle wrapper when present (`gradle wrapper` creates it), otherwise `gradle` on your `PATH`.

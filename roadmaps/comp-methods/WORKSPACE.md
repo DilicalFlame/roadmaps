@@ -10,6 +10,8 @@ cp -r roadmaps/comp-methods/workspace ~/src/numerics-hunter
 cd ~/src/numerics-hunter && git init && make test
 ```
 
+Without GNU make (on Windows, for example), `./make.ps1 test` in PowerShell 7 runs the same targets.
+
 ## Why one workspace
 
 Numerical programs feed each other: `densela` and `sparsela` solve the systems `fdlab`, `femto` and `flowsim` assemble, `odekit` steps them in time, `optkit` and `assim` wrap all of them in optimization and inference loops, `convkit` proves their orders and `benchkit` times them. Keeping them in one repository means a B-Rank solver can import your C-Rank preconditioner and your D-Rank convergence harness without copying code, and every number in a report can be traced to a commit.
@@ -23,6 +25,7 @@ A number without an error estimate is not a result. Every report states how it w
 ```
 numerics-hunter/
 ├── Makefile              runs the tests of every project, Python, C++ and Julia
+├── make.ps1              the same targets for PowerShell, without make
 ├── projects/             one folder per long lived program, each with its own build
 │   ├── numkit/  numcore/  convkit/  benchkit/  densela/  sparsela/  odekit/
 │   └── fdlab/  flowsim/  femto/  mcarlo/  mdsim/  optkit/  assim/  ...

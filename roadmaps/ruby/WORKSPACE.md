@@ -10,7 +10,7 @@ cp -r roadmaps/ruby/workspace ~/src/ruby-hunter
 cd ~/src/ruby-hunter && git init && bundle install && ./q new e install-ruby
 ```
 
-On Windows use `ruby q` wherever this guide says `./q`. Bundler arrives at D-Rank; until you run `bundle install`, `./q` works with the gems Ruby ships with, Minitest included.
+On Windows use `./q.ps1` in PowerShell 7, or `ruby q`, wherever this guide says `./q`. Bundler arrives at D-Rank; until you run `bundle install`, `./q` works with the gems Ruby ships with, Minitest included.
 
 ## Why one workspace
 
@@ -32,7 +32,8 @@ ruby-hunter/
 ├── projects/<id>/        dungeons, raids and bosses: full gems with their own gemspec
 ├── data/                 input files shared by quests
 ├── templates/quest.rb    the blank playground
-└── q                     helper for the playground cycle, written in Ruby
+├── q                     helper for the playground cycle, written in Ruby
+└── q.ps1                 shortcut for PowerShell: ruby q
 ```
 
 ## The playground cycle

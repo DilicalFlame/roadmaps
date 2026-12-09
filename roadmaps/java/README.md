@@ -12,6 +12,7 @@ From your first `javac` to contributing to OpenJDK, its garbage collectors and c
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your Java code while you play |
 | [workspace/](workspace) | a ready to copy Gradle workspace with the `q` helper |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess java

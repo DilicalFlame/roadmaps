@@ -9,3 +9,5 @@ Template for the Build Systems roadmap. See [../WORKSPACE.md](../WORKSPACE.md) f
 ```bash
 ./q check e first-rule
 ```
+
+Run `./q` (or `./q.ps1` in PowerShell) for every command.

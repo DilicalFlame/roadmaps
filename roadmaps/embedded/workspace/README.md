@@ -18,4 +18,4 @@ make test
 ./q save
 ```
 
-Run `./q` for every command and see the top of the `Makefile` for build options.
+Run `./q` (or `./q.ps1` in PowerShell) for every command and see the top of the `Makefile` for build options.

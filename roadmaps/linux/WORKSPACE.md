@@ -14,6 +14,8 @@ cd ~/src/linux-hunter && git init && export ROADMAPS=~/src/roadmaps
 ./q new e lab-vm-install
 ```
 
+In a PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. The quests themselves still run on Linux, so `play`, `run`, `vm` and `kernel` need a Linux machine or WSL2. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 The roadmap stacks: the report script of E-Rank becomes the toolkit of C-Rank and the fleet tool of A-Rank; the hello module grows into a misc device, a PCI driver and finally a driver for a device you designed; the lab VM becomes a fleet rebuilt by one command. If every quest starts from an empty directory and a hand configured VM, you repeat the same setup a hundred times and lose the notes that explain why things work. One git repository with a lab you can recreate keeps all of it in reach.
@@ -23,6 +25,7 @@ The roadmap stacks: the report script of E-Rank becomes the toolkit of C-Rank an
 ```
 linux-hunter/
 ├── q                       helper for the playground cycle, lab VMs and test kernels
+├── q.ps1                   the same helper for PowerShell
 ├── lab/                    lab.sh (QEMU plus cloud-init), user-data.yaml; images/ and vms/ are ignored
 ├── toolkit/                your admin scripts, promoted from quests, with bats tests in tests/
 ├── ansible/                inventory, site.yml and roles/: the lab as code

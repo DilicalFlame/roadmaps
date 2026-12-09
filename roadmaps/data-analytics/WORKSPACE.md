@@ -10,6 +10,8 @@ cp -r roadmaps/data-analytics/workspace ~/src/analytics-hunter
 cd ~/src/analytics-hunter && git init && make test
 ```
 
+Without GNU make (on Windows, for example), `./make.ps1 test` in PowerShell 7 runs the same targets.
+
 ## Why one workspace
 
 Analytics work feeds itself: `shop` is the dataset most quests analyze, `statlib` and `rstat` compute their statistics, `sqlbook` holds the queries, `pipe` loads the warehouse that dashboards read, `expkit` and `forecast` turn analyses into tools, and `chartlab` sets the style of every chart. Keeping them in one repository means a B-Rank causal study can reuse your C-Rank cleaning functions and your D-Rank `shop` generator without copying code, and every number in a report can be traced to a commit and a data version.
@@ -23,6 +25,7 @@ A number is a claim, so prove it. Every reported number is reproducible from raw
 ```
 analytics-hunter/
 ├── Makefile              runs the tests of every project and rebuilds every analysis
+├── make.ps1              the same targets for PowerShell, without make
 ├── projects/             one folder per long lived library or tool, each with its own tests
 │   ├── shop/  statlib/  rstat/  sqlbook/  chartlab/  expkit/  forecast/
 │   └── pipe/  fmtlab/  squeeze/  minicol/  ...

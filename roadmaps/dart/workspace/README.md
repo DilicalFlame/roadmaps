@@ -18,4 +18,4 @@ dart pub get
 ./q save
 ```
 
-Run `./q` for every command.
+Run `./q` (or `./q.ps1` in PowerShell) for every command.

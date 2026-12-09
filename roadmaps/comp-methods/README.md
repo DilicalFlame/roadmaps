@@ -12,6 +12,7 @@ From your first rounding error to simulations that run on whole machines: floati
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your projects, studies, runs and reports |
 | [workspace/](workspace) | a ready to copy workspace template |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess comp-methods

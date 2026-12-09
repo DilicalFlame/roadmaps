@@ -10,6 +10,8 @@ cp -r roadmaps/graphics/workspace ~/src/graphics-hunter
 cd ~/src/graphics-hunter && git init && make test
 ```
 
+Without GNU make (on Windows, for example), `./make.ps1 test` in PowerShell 7 runs the same targets.
+
 ## Why one workspace
 
 Graphics programs feed each other: `gmath` is used by every renderer, `imagekit` loads and compares every image, `pixels` is the CPU reference for your GPU renderers, `tracer` is the ground truth for your real-time lighting, `meshkit` and `cook` prepare the assets that `forge` streams, and `rhi` runs all of them on OpenGL, Vulkan, Direct3D 12, Metal and WebGPU. Keeping them in one repository means a B-Rank render graph can use your C-Rank shader library and your D-Rank image tests without copying code, and every number in a report can be traced to a commit.
@@ -23,6 +25,7 @@ An image is a claim, so prove it. Every renderer is compared with a reference (a
 ```
 graphics-hunter/
 ├── Makefile              runs the tests of every project, C++, web and Python
+├── make.ps1              the same targets for PowerShell, without make
 ├── projects/             one folder per long lived program, each with its own build
 │   ├── gmath/  pixels/  imagekit/  tracer/  shaderlab/  webgfx/  rhi/
 │   └── forge/  meshkit/  vecdraw/  animkit/  physkit/  gpuprims/  cook/  ...

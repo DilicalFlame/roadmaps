@@ -8,15 +8,16 @@ Every quest in this roadmap leaves something behind: a source, a PDF, a package,
 tex-lab/
   latexmkrc              shared build settings (LuaLaTeX, build/ folder, biber, glossaries)
   Makefile               make, make Q=quests/<track>/<quest>, make check, make clean
+  make.ps1               the same targets for PowerShell, without make
   texmf/tex/latex/lab/   your packages: lab.sty first, then labtype, labtikz, labplots, ...
   templates/quest/       the starting main.tex for a new quest
   quests/<track>/<quest>/main.tex
-  scripts/               new-quest.sh, check-logs.sh, and the tools you write
+  scripts/               new-quest.sh, check-logs.sh, their .ps1 twins, and the tools you write
 ```
 
-- **One folder per quest**, named after its id in the catalog (`quests/tikz/first-tikz-picture`). `scripts/new-quest.sh <track> <quest>` creates it from the template.
+- **One folder per quest**, named after its id in the catalog (`quests/tikz/first-tikz-picture`). `scripts/new-quest.sh <track> <quest>` (or `scripts/new-quest.ps1` in PowerShell) creates it from the template.
 - **One shared texmf tree.** The Makefile puts `texmf/` on `TEXINPUTS`, so every quest can `\usepackage{lab}`. When a quest says "add this to `labtikz.sty`", it goes here, and every earlier drawing picks it up. At B-Rank these files become real packages with `l3build` tests.
-- **One build command.** `make` builds every quest that changed, `make check` lists warnings in every log and fails when there are any. CI runs the same two commands, ideally in a pinned TeX Live container.
+- **One build command.** `make` builds every quest that changed, `make check` lists warnings in every log and fails when there are any. CI runs the same two commands, ideally in a pinned TeX Live container. Without make, `./make.ps1` and `./make.ps1 check` do the same in PowerShell 7.
 - **Outputs stay in `build/`** next to each `main.tex` and are ignored by git. Commit the sources, the data and the scripts that make figures, not the PDFs.
 
 ## Habits

@@ -1,5 +1,7 @@
 # Task runner for the lab. Install `just`, or translate these to a Makefile.
+# On Windows the recipes run in PowerShell 7; the [windows] ones replace sh syntax.
 set dotenv-load := true
+set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 # Bring the whole lab up
 up:
@@ -26,8 +28,14 @@ seed:
     @echo "wire your seed script here"
 
 # Run the attack kit against the running lab (all pass = all blocked)
+[unix]
 attack:
     @for s in lab/attacks/*.sh; do echo "== $s"; sh "$s" || exit 1; done
+
+# On Windows *.ps1 attacks run in PowerShell, *.sh attacks through sh
+[windows]
+attack:
+    @foreach ($s in Get-ChildItem lab/attacks -File | Where-Object Extension -in '.ps1', '.sh' | Sort-Object Name) { "== lab/attacks/$($s.Name)"; if ($s.Extension -eq '.ps1') { pwsh -NoProfile -File $s.FullName } else { sh $s.FullName }; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
 
 # Secret scan
 scan:

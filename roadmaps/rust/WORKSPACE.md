@@ -10,6 +10,8 @@ cp -r roadmaps/rust/workspace ~/src/rust-hunter
 cd ~/src/rust-hunter && git init && ./q new e install-the-toolchain
 ```
 
+On Windows, or in any PowerShell 7 session, run `./q.ps1` wherever this guide says `./q`: the same commands on the same files. Point it at the briefs with `$env:ROADMAPS = "$HOME/src/roadmaps"`.
+
 ## Why one workspace
 
 If every quest is its own `cargo new`, you rewrite the same helpers again and again, every project downloads and compiles its own copy of every dependency, and nothing you build at E-Rank is there to help you at C-Rank. The roadmap is designed so that concepts stack, so your code should stack too.
@@ -27,7 +29,8 @@ rust-hunter/
 ├── projects/<id>/        dungeons, raids and bosses: full crates, picked up by projects/*
 ├── data/                 input files shared by quests
 ├── templates/main.rs     the blank playground
-└── q                     helper script for the playground cycle
+├── q                     helper script for the playground cycle
+└── q.ps1                 the same helper for PowerShell
 ```
 
 ## The playground cycle

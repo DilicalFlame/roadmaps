@@ -10,6 +10,8 @@ cp -r roadmaps/cv/workspace ~/src/vision-hunter
 cd ~/src/vision-hunter && git init && make test
 ```
 
+Without GNU make (on Windows, for example), `./make.ps1 test` in PowerShell 7 runs the same targets.
+
 ## Why one workspace
 
 Vision programs feed each other: `pixkit` filters feed `stitch`, `camrig` calibrations feed `sfmlite` and `vslam`, `tagger` labels feed `detlab`, `forge` trains everything, `evalkit` scores everything and `edgebox` ships it. Keeping them in one repository means a B-Rank quest can import your C-Rank calibration and your D-Rank loader without copying code, and every number in a report can be traced to a commit.
@@ -23,6 +25,7 @@ Record only people who agreed and places where you may record. Keep personal dat
 ```
 vision-hunter/
 ├── Makefile              runs the tests of every project, Python, C++ and Rust
+├── make.ps1              the same targets for PowerShell, without make
 ├── projects/             one folder per long lived program, each with its own build
 │   ├── pixkit/  pixcore/  pixcore-rs/  cukern/  gradlet/  forge/  datakit/
 │   ├── tagger/  evalkit/  camrig/  rawlab/  stitch/  sfmlite/  vslam/  trackr/

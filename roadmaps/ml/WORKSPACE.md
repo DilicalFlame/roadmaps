@@ -10,6 +10,8 @@ cp -r roadmaps/ml/workspace ~/src/ml-hunter
 cd ~/src/ml-hunter && git init && make test
 ```
 
+Without GNU make (on Windows, for example), `./make.ps1 test` in PowerShell 7 runs the same targets.
+
 ## Why one workspace
 
 The programs of this roadmap feed each other: `numlab` underpins `learnkit` and `ember`, `datayard` feeds every model, `foundry` trains `iris`, `quill`, `bloom` and `echo`, `scorecard` scores all of them, `scout` and `steward` turn `quill` into a system, `kern` speeds up `foundry` and `relay`, `conveyor` ships it and `lens` explains it. Keeping them in one repository means a B-Rank quest can import your D-Rank loader and your C-Rank harness without copying code, and every number in a report can be traced to a commit.
@@ -23,6 +25,7 @@ Use data you are allowed to use and record its license the day you download it. 
 ```
 ml-hunter/
 ├── Makefile              runs the tests of every project, Python, C++ and Rust
+├── make.ps1              the same targets for PowerShell, without make
 ├── projects/             one folder per long lived program, each with its own build
 │   ├── numlab/  learnkit/  datayard/  scorecard/  ember/  foundry/
 │   ├── iris/  glyph/  quill/  scout/  steward/  bloom/  echo/
