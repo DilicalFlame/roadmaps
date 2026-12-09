@@ -25,7 +25,7 @@ Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, p
 | `assets/` | shared fonts, `latex/pixelquest.sty` theme, `latex/pqsprites.tex`, `latex/chapters/system.tex` |
 | `docs/THE_SYSTEM.md` | the game rules for learners |
 | `docs/AUTHORING.md` | the same authoring rules, for humans |
-| `roadmaps/<id>/` | one field: `roadmap.toml`, `quests/<RANK>.toml`, `assessment.toml`, `latex/*.tex`, `CATALOG.md`, `README.md`, `build.sh` |
+| `roadmaps/<id>/` | one field: `roadmap.toml`, `quests/<RANK>.toml`, `assessment.toml`, `latex/*.tex`, `CATALOG.md`, `README.md`, `build.sh`, `build.ps1` |
 
 ## Workflow: create a new roadmap
 
@@ -35,7 +35,7 @@ Project driven learning roadmaps, one folder per field under `roadmaps/<id>/`, p
 4. Write `quests/E.toml`, run `lint` and `stats`, commit. Repeat for D, C, B, A, S, N, **one commit per rank file**.
 5. Run `stats` and check the "open quests left" line. Add quests to C, B and A until placement at C still leaves about 450 or more. Commit each expansion.
 6. Write `assessment.toml` until `lint` reports no missing gates. Commit.
-7. Fill `latex/briefing.tex` (tools, references, how to organize work in this field). For a programming field, also add a `WORKSPACE.md` and, if useful, a `workspace/` template. Commit.
+7. Fill `latex/briefing.tex` (tools, references, how to organize work in this field). For a programming field, also add a `WORKSPACE.md` and, if useful, a `workspace/` template. Every sh helper in a workspace (`q`, scripts, sh recipes in a justfile or a glue Makefile) gets a PowerShell 7 twin next to it (`q.ps1`, `make.ps1`, `[windows]` recipes) with the same commands and the same files. Commit.
 8. Fill `README.md`, add the roadmap to the table in the root `README.md`, run `python3 system.py build <id> --markdown-only` to write `CATALOG.md`, then `python3 system.py build <id> --rank E` once to check the PDF. Commit.
 
 Commands: `lint <id>`, `stats <id>`, `show <id> <n>`, `build <id> [--rank X | --markdown-only | --no-pdf | --rebuild]`, `assess <id> --set 'all=D'` (quick non interactive test), `arsenal [--only <id> --no-assess]` (every roadmap at once).
