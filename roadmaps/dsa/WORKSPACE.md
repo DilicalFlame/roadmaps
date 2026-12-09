@@ -31,7 +31,8 @@ dsa-hunter/
 ├── common/bench.h      benchmark helper: monotonic clock, median of repetitions, CSV rows
 ├── reports/            accelerator reports and benchmark write ups
 ├── Makefile            make test, make bench, make algo A=..., SAN=1, OPT=1
-└── new-ds              creates ds/<name>/ from the template
+├── new-ds              creates ds/<name>/ from the template
+└── new-ds.ps1          the same in PowerShell
 ```
 
 ## The header is the design
@@ -58,7 +59,7 @@ Structures allocate through `xmalloc`, `xcalloc`, `xrealloc` and `xfree` from `c
 
 ## The cycle
 
-1. `./new-ds <name>` creates the folder from the template, renamed.
+1. `./new-ds <name>` (or `./new-ds.ps1 <name>` in PowerShell) creates the folder from the template, renamed.
 2. Replace the example bag in `<name>.h` with your PCA block, invariants and struct. Then write the `.c` and adapt the reference in the test.
 3. `make test DS=<name>` while you work, `make SAN=1 test` before you commit. Use `OPT=1` only for benchmarks.
 4. For an accelerator quest, add `bench_<name>.c`, measure with and without the accelerator (a compile time switch is easiest), and fill in a copy of `reports/TEMPLATE.md`.
