@@ -12,6 +12,7 @@ From your first compile to engines, fonts and standards of national level: every
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your TeX lab while you play |
 | [workspace/](workspace) | a ready to copy lab template (latexmkrc, Makefile, lab.sty) |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess latex

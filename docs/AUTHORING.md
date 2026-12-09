@@ -18,6 +18,7 @@ roadmaps/<id>/
 ├── latex/*.tex        hand written chapters, included in file name order after the shared rules
 ├── README.md          short index of the folder
 ├── build.sh           calls system.py build <id>
+├── build.ps1          the same for PowerShell
 └── CATALOG.md         generated, committed so it can be browsed on GitHub
 ```
 

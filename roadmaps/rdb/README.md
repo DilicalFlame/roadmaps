@@ -12,6 +12,7 @@ From your first `SELECT` to building, operating and changing database engines, w
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your SQL and code while you play |
 | [workspace/](workspace) | a ready to copy workspace template with the `q` helper |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 MySQL appears only in quests that compare its design, and a PostgreSQL compatible distributed database only from B-Rank on. The build your own quests take any systems language and assume Rust.
 

@@ -12,6 +12,7 @@ From your first prompt to writing shells, interpreters and standards. Bash 5.3, 
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your quests while you play |
 | [workspace/](workspace) | a ready to copy workspace with quest skeletons, linter settings and a helper |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess shell

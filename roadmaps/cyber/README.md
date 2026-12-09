@@ -12,6 +12,7 @@ All seven ranks are written: 1213 quests across sixteen tracks, with 150 assessm
 | [CATALOG.md](CATALOG.md) | the whole catalog as a Markdown tasklist (generated) |
 | [latex/](latex) | hand written chapters of the PDF codex |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess cyber

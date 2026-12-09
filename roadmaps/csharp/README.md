@@ -12,6 +12,7 @@ From your first `dotnet run` to contributing to the runtime, the compiler and th
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your C# code while you play |
 | [workspace/](workspace) | a ready to copy workspace template with file based apps |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess csharp

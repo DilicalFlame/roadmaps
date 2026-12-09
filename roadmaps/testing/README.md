@@ -12,6 +12,7 @@ From your first assertion to the oracle of the field: test design, test driven d
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your workbench while you play |
 | [workspace/](workspace) | a ready to copy workbench template (lab services, justfile, journal templates) |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess testing

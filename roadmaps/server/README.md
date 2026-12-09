@@ -12,6 +12,7 @@ From your first socket to an identity platform of national level: server enginee
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your lab while you play |
 | [workspace/](workspace) | a ready to copy lab template (Compose, justfile, attack kit) |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess server

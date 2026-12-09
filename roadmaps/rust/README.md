@@ -12,6 +12,7 @@ From your first `cargo new` to contributing to the compiler, kernels and the asy
 | [WORKSPACE.md](WORKSPACE.md) | how to organize your Rust code while you play |
 | [workspace/](workspace) | a ready to copy Cargo workspace template |
 | [build.sh](build.sh) | builds CATALOG.md and all PDFs |
+| [build.ps1](build.ps1) | the same build from PowerShell |
 
 ```bash
 python3 ../../system.py assess rust
