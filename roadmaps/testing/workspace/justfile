@@ -1,4 +1,6 @@
 # Common tasks. Each target folder adds its own recipes as it grows.
+# On Windows the recipes run in PowerShell 7 and use test.ps1 where a folder has one.
+set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 up:
     docker compose up -d --wait
@@ -7,13 +9,28 @@ down:
     docker compose down -v
 
 # Fast suites of every kata and target that has a test script.
+[unix]
 test:
     for d in katas/* targets/*; do [ -x "$d/test.sh" ] && (cd "$d" && ./test.sh) || true; done
 
+[windows]
+test:
+    foreach ($d in Get-ChildItem katas, targets -Directory -ErrorAction Ignore) { $t = @('test.ps1', 'test.sh' | Where-Object { Test-Path (Join-Path $d.FullName $_) })[0]; if (-not $t) { continue }; Push-Location $d.FullName; if ($t -eq 'test.ps1') { pwsh -NoProfile -File ./test.ps1 } else { sh ./test.sh }; Pop-Location }
+
 # Everything for one target, including containers and browsers.
+[unix]
 test-all target:
     cd targets/{{target}} && ./test.sh --all
 
+[windows]
+test-all target:
+    Set-Location targets/{{target}}; if (Test-Path test.ps1) { pwsh -NoProfile -File ./test.ps1 --all } else { sh ./test.sh --all }; exit $LASTEXITCODE
+
 # Merge JUnit XML from every suite into one summary.
+[unix]
 report:
     find . -path '*/reports/*.xml' -print
+
+[windows]
+report:
+    Get-ChildItem -Recurse -File -Filter *.xml | Where-Object { $_.Directory.FullName -match '[\\/]reports([\\/]|$)' } | Resolve-Path -Relative

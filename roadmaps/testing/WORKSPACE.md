@@ -36,7 +36,7 @@ test-hunter/
 
 ## Conventions
 
-- **Every target has one command per level**: `just test <target>` runs the fast suite, `just test-all <target>` runs everything including containers and browsers.
+- **Every target has one command per level**: `just test <target>` runs the fast suite, `just test-all <target>` runs everything including containers and browsers. On Windows `just` uses PowerShell 7 and prefers a folder's `test.ps1` over its `test.sh`.
 - **Every bug gets a test first.** A bug report in `journal/bugs/` links to the failing test that reproduced it and the commit that fixed it.
 - **Session notes use one template** (`journal/sessions/TEMPLATE.md`): charter, areas, notes, bugs, issues, time split.
 - **Reports are artifacts.** Every suite writes JUnit XML into `reports/` (ignored by git) so one pipeline can merge them.

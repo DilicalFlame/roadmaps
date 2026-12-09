@@ -27,7 +27,7 @@ bazaar-lab/
 │   └── k8s/              Kustomize bases and overlays, Helm charts, GitOps config
 ├── systems/              what you build from B-Rank on: runtime, broker, Raft store, gateway, cloud
 ├── observe/              Prometheus, Grafana and collector config, dashboards as code
-├── scripts/              janitor and other helpers
+├── scripts/              janitor (sh and PowerShell) and other helpers
 └── docs/
     ├── adr/              architecture decision records, one per decision
     └── postmortems/      every incident in your lab, written blameless
@@ -43,7 +43,7 @@ bazaar-lab/
 
 ## The cloud bill
 
-`just janitor` lists every resource in your cloud account that carries the lab's `project` tag, in every region. The E-Rank quest *The Janitor* grows it into a script that deletes them. Run it at the end of every session. Keep the budget alarm on, tag everything and destroy managed clusters, NAT gateways and databases the same day you create them.
+`just janitor` lists every resource in your cloud account that carries the lab's `project` tag, in every region. The E-Rank quest *The Janitor* grows it into a script that deletes them. Run it at the end of every session (on Windows `just` uses PowerShell 7 and runs `scripts/janitor.ps1`). Keep the budget alarm on, tag everything and destroy managed clusters, NAT gateways and databases the same day you create them.
 
 ## Secrets
 

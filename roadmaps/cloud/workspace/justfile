@@ -1,5 +1,7 @@
 # Task runner for the lab. Install `just`, or translate these to a Makefile.
+# On Windows the recipes run in PowerShell 7; the [windows] ones replace sh syntax.
 set dotenv-load := true
+set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 # Start backing stores and emulators; `just up observe` adds the observability stack
 up *profiles="core emulators":
@@ -18,16 +20,33 @@ cluster-down:
     kind delete cluster --name bazaar
 
 # List every tagged cloud resource you are still paying for
+[unix]
 janitor:
     sh scripts/janitor.sh
 
+[windows]
+janitor:
+    pwsh -NoProfile -File scripts/janitor.ps1
+
 # Run every service's tests (each service adds its own `test` recipe or script)
+[unix]
 test:
     @for d in services/*/; do if [ -x "$d/test.sh" ]; then echo "== $d"; (cd "$d" && ./test.sh) || exit 1; fi; done
 
+# On Windows a service's test.ps1 runs, or its test.sh through sh
+[windows]
+test:
+    @foreach ($d in Get-ChildItem services -Directory -ErrorAction Ignore) { $t = @('test.ps1', 'test.sh' | Where-Object { Test-Path (Join-Path $d.FullName $_) })[0]; if (-not $t) { continue }; "== services/$($d.Name)/"; Push-Location $d.FullName; if ($t -eq 'test.ps1') { pwsh -NoProfile -File ./test.ps1 } else { sh ./test.sh }; $code = $LASTEXITCODE; Pop-Location; if ($code) { exit $code } }
+
 # Lint Dockerfiles, Terraform and manifests
+[unix]
 lint:
     hadolint services/*/Dockerfile || true
+    terraform -chdir=infra/terraform fmt -check -recursive
+
+[windows]
+lint:
+    $f = @(Resolve-Path services/*/Dockerfile -ErrorAction Ignore); if ($f) { hadolint @f }; exit 0
     terraform -chdir=infra/terraform fmt -check -recursive
 
 # Scan for committed secrets

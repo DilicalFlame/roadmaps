@@ -49,7 +49,7 @@ server-hunter/
 
 ## The attack kit
 
-Every attack quest ends the same way: you reproduce the flaw against your own target, fix it, and add a script to `lab/attacks/` that runs the attack and asserts it is now blocked. `just attack` runs the whole kit against the running lab, and CI runs it on every push, so a regression fails the build. By the higher ranks the kit is a security regression suite covering injection, auth, authorization, crypto, protocols and your own memory safety.
+Every attack quest ends the same way: you reproduce the flaw against your own target, fix it, and add a script to `lab/attacks/` that runs the attack and asserts it is now blocked. `just attack` runs the whole kit against the running lab (on Windows `just` uses PowerShell 7 and also runs `*.ps1` attacks), and CI runs it on every push, so a regression fails the build. By the higher ranks the kit is a security regression suite covering injection, auth, authorization, crypto, protocols and your own memory safety.
 
 ## Keep secrets out of git
 
