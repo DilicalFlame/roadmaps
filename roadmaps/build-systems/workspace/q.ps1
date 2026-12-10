@@ -36,14 +36,15 @@ function Get-Brief([string] $Id) {  # the quest brief from system.py show, or no
     if (-not $system -or -not (Test-Path -LiteralPath $system)) { return }
     $python = Get-Command py, python3, python -CommandType Application -ErrorAction Ignore | Select-Object -First 1
     if (-not $python) { return }
-    $saved = $env:PYTHONUTF8
+    $saved = $env:PYTHONUTF8, [Console]::OutputEncoding
     try {
         $env:PYTHONUTF8 = '1'
+        [Console]::OutputEncoding = [Text.Encoding]::UTF8
         $brief = @(& $python $system show build-systems $Id)
         if ($LASTEXITCODE) { [Console]::Error.WriteLine("q: could not fetch the brief for $Id") }
         $brief
     } finally {
-        $env:PYTHONUTF8 = $saved
+        $env:PYTHONUTF8, [Console]::OutputEncoding = $saved
     }
 }
 

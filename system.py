@@ -9,4 +9,7 @@ if sys.version_info < (3, 11):
 from engine.cli import main
 
 if __name__ == "__main__":
+    # A redirected stream on Windows defaults to the ANSI code page, which has no box characters.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

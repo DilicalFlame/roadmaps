@@ -54,7 +54,10 @@ switch ($Command) {
         Copy-Template 'NOTES.md'
         if ($env:ROADMAPS -and (Test-Path (Join-Path $env:ROADMAPS 'system.py'))) {
             $python = Get-Command py, python3, python -CommandType Application -ErrorAction Ignore | Select-Object -First 1
+            $encoding = [Console]::OutputEncoding
+            [Console]::OutputEncoding = [Text.Encoding]::UTF8
             $brief = if ($python) { & $python (Join-Path $env:ROADMAPS 'system.py') show shell $Id }
+            [Console]::OutputEncoding = $encoding
             if ($python -and -not $LASTEXITCODE) {
                 Add-Content (Join-Path $dir 'NOTES.md') -Value @('', '```text', $brief, '```')
             } else {
@@ -113,7 +116,10 @@ switch ($Command) {
         foreach ($name in 'dash', 'bash', 'ksh', 'mksh', 'zsh', 'yash', 'busybox') {
             if (-not (Test-Tool $name)) { continue }
             $run = switch ($name) { 'busybox' { @('ash') } 'zsh' { @('--emulate', 'sh') } default { @() } }
+            $encoding = [Console]::OutputEncoding
+            [Console]::OutputEncoding = [Text.Encoding]::UTF8
             $out = & $name @run $script 2>&1
+            [Console]::OutputEncoding = $encoding
             $status = if ($LASTEXITCODE) { "failed ($LASTEXITCODE)" } else { 'ok' }
             '{0,-8} {1}' -f $name, $status
             if ($status -ne 'ok') { $out | ForEach-Object { "    $_" } }
